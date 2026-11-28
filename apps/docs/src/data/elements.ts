@@ -585,6 +585,28 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     ],
     api: [["kashi-change", "detail: { start, end, value: { start: \"YYYY-MM-DD\", end } }"], ["element.value", "{ start, end } با Date"]],
   },
+  "/docs/persian/time-picker/": {
+    tags: ["kashi-time-picker", "kashi-time-clock"],
+    module: "time",
+    html: `<kashi-time-picker label="ساعت جلسه" value="09:30" name="time"></kashi-time-picker>`,
+    note: "تغییرهای روی صفحهٔ ساعت تا «تأیید» ثبت نمی‌شوند؛ مقدار فرم همیشه `HH:MM` با ارقام لاتین است.",
+    items: [["kashi-time-picker", "فیلد ساعت با دکمه‌ای که صفحهٔ ساعت را باز می‌کند"], ["kashi-time-clock", "فقط صفحهٔ ساعت، همیشه روی صفحه"]],
+    attrs: [
+      ["label / hint / error / required / disabled", "", "", "مثل بقیهٔ فیلدها"],
+      ["value", "09:30", "", "ساعت با ارقام لاتین"],
+      ["min / max", "08:00", "", "بازهٔ مجاز؛ بیرون از آن روی صفحه خط می‌خورد"],
+      ["step", "عدد", "5", "گام دقیقه روی صفحه و با ↑↓ در فیلد"],
+      ["name / digits / placeholder", "", "", "نام فرم، خط ارقام و متن خالی"],
+      ["no-now", "", "", "بدون دکمهٔ «اکنون»"],
+      ["view", "hour | minute", "hour", "فقط kashi-time-clock: صفحهٔ ساعت یا دقیقه"],
+    ],
+    api: [
+      ["kashi-change", "detail: { value: \"HH:MM\" }؛ در kashi-time-picker پس از «تأیید» یا تایپ، در kashi-time-clock با هر انتخاب"],
+      ["kashi-complete", "فقط kashi-time-clock: دقیقه انتخاب شد"],
+      ["element.value", "\"HH:MM\" یا رشتهٔ خالی"],
+      ["open() / close()", "باز و بسته کردن صفحهٔ ساعت در kashi-time-picker"],
+    ],
+  },
   "/docs/persian/month-picker/": {
     tags: ["kashi-month-picker"],
     module: "pickers",

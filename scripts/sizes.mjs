@@ -46,7 +46,9 @@ for (const f of readdirSync(reactDist).filter((f) => f.endsWith(".js")).sort()) 
 
 const elements = {};
 const elDist = join(root, "packages/elements/dist");
-const MODULES = ["inputs", "fields", "combobox", "map", "calendar", "display", "overlay", "toast", "menu", "controls", "table", "forms", "pickers", "charts", "nav", "basic", "appointment"];
+// همهٔ بخش‌های بارگذاری تنبل از cdn.ts خوانده می‌شوند تا بخش تازه بدون سقف حجم جا نماند
+const cdnSrc = readFileSync(join(root, "packages/elements/src/cdn.ts"), "utf8");
+const MODULES = ["toast", ...new Set([...cdnSrc.matchAll(/import\("\.\/([a-z-]+)\.js"\)/g)].map((m) => m[1]))];
 for (const m of MODULES) if (existsSync(join(elDist, `${m}.js`))) elements[m] = gz(await bundle(join(elDist, `${m}.js`), ["@kashi-ui/bank-logos"]));
 elements["cdn-loader"] = gz(readFileSync(join(elDist, "cdn/kashi-elements.js")));
 

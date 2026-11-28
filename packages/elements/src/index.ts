@@ -21,6 +21,7 @@ import { KashiBanner, KashiInput, KashiTextarea } from "./basic.js";
 import { KashiAppointmentPicker } from "./appointment.js";
 import { KashiCarousel, KashiCommandPalette, KashiContextMenu, KashiSideNav, KashiSplitter, KashiTour, KashiTreeView } from "./nav.js";
 import { KashiCalendar, KashiDatePicker } from "./calendar.js";
+import { KashiTimeClock, KashiTimePicker } from "./time.js";
 import { KashiCountdown, KashiDate, KashiMoney, KashiRelativeTime } from "./display.js";
 import { KashiCopyButton, KashiDialog, KashiTabs, KashiTooltip } from "./overlay.js";
 import { KashiToaster, toast } from "./toast.js";
@@ -29,6 +30,7 @@ import { KashiPriceRange, KashiSearchSuggest, KashiSwatchGroup } from "./commerc
 export {
   KashiCardNumber, KashiIban, KashiLandline, KashiLegalId, KashiMobile, KashiNationalId, KashiPostalCode, KashiPrice, KashiSayad, KashiEconomicCode, KashiTaxId,
   KashiOtp, KashiProvinceSelect, KashiCombobox, KashiCitySelect, KashiIranMap, KashiAddressForm, KashiCalendar, KashiDatePicker,
+  KashiTimePicker, KashiTimeClock,
   KashiCountdown, KashiDate, KashiMoney, KashiRelativeTime,
   KashiCopyButton, KashiDialog, KashiTabs, KashiTooltip, KashiToaster, toast,
   KashiDropdownMenu, KashiPopover, KashiTagInput, KashiNumberInput, KashiRating, KashiPagination, KashiDataTable,
@@ -57,7 +59,7 @@ export const KASHI_ELEMENTS = [
   "kashi-dialog", "kashi-tabs", "kashi-tooltip", "kashi-copy-button", "kashi-toaster",
   "kashi-dropdown-menu", "kashi-popover", "kashi-tag-input", "kashi-number-input", "kashi-rating", "kashi-pagination", "kashi-data-table",
   "kashi-multi-select", "kashi-slider", "kashi-chip-group", "kashi-password-strength", "kashi-persian-textarea", "kashi-keyboard-fix",
-  "kashi-time-input", "kashi-plate-input", "kashi-inline-edit",
+  "kashi-time-input", "kashi-time-picker", "kashi-time-clock", "kashi-plate-input", "kashi-inline-edit",
   "kashi-date-range-picker", "kashi-month-picker", "kashi-file-upload", "kashi-color-picker",
   "kashi-bar-chart", "kashi-line-chart", "kashi-pie-chart", "kashi-bar-list", "kashi-proportion-bar", "kashi-sparkline", "kashi-activity-heatmap",
   "kashi-command-palette", "kashi-context-menu", "kashi-carousel", "kashi-tree-view", "kashi-tour", "kashi-splitter", "kashi-side-nav",
@@ -110,6 +112,8 @@ declare global {
     "kashi-persian-textarea": KashiPersianTextarea;
     "kashi-keyboard-fix": KashiKeyboardFix;
     "kashi-time-input": KashiTimeInput;
+    "kashi-time-picker": KashiTimePicker;
+    "kashi-time-clock": KashiTimeClock;
     "kashi-plate-input": KashiPlateInput;
     "kashi-inline-edit": KashiInlineEdit;
     "kashi-date-range-picker": KashiDateRangePicker;

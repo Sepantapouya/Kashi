@@ -126,6 +126,8 @@
     "nav": 18300,
     "basic": 11300,
     "appointment": 13100,
+    "commerce": 12300,
+    "time": 13200,
     "cdn-loader": 2800
   },
   "icons": {
