@@ -292,7 +292,7 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
               {fresh && fresh.names.length > 0 && (
                 <a href="#new" className="ix-jump__chip ix-jump__chip--new"><Icon name="sparkle" size={16} />تازه‌ها</a>
               )}
-              <a href="/docs/icons/motion/" className="ix-jump__chip ix-jump__chip--motion"><Icon name="play-circle" size={16} />متحرک<span className="ix-jump__count">{faNum(MOTION_ICONS.size)}</span></a>
+              <a href="/docs/icons/animated/" className="ix-jump__chip ix-jump__chip--motion"><Icon name="play-circle" size={16} />متحرک<span className="ix-jump__count">{faNum(MOTION_ICONS.size)}</span></a>
               {categoryGroups.map((g) => (
                 <a key={g.id} data-g={g.id} href={`#g-${g.id}`} className="ix-jump__chip" aria-current={active === g.id ? "true" : undefined}>
                   <Icon name={groupIcon[g.id] ?? "grid"} size={16} />{g.title}

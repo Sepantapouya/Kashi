@@ -35,7 +35,7 @@ function MotionRow({ motion }: { motion: IconMotion | null }) {
     return (
       <div className="ib-motion ib-motion--soon">
         <span className="ib-motion__label">موشن</span>
-        <p className="ib-motion__text">حرکت این آیکون هنوز ساخته نشده و به زودی اضافه می‌شود. <a href="/docs/icons/motion/">آیکون‌هایی که تا امروز موشن گرفته‌اند</a></p>
+        <p className="ib-motion__text">حرکت این آیکون هنوز ساخته نشده و به زودی اضافه می‌شود. <a href="/docs/icons/animated/">آیکون‌هایی که تا امروز موشن گرفته‌اند</a></p>
         <Badge size="sm" tone="brand">به زودی</Badge>
       </div>
     );
@@ -56,7 +56,7 @@ function MotionRow({ motion }: { motion: IconMotion | null }) {
       <div className="ib-motion__actions">
         <button type="button" className="k-btn k-btn--secondary k-btn--sm" onClick={() => replayMotion(stage.current)}>پخش دوباره</button>
         <CopyButton value={motion.svg} size="sm" labels={{ copy: "کپی SVG متحرک", copied: "کپی شد" }} />
-        <a className="k-btn k-btn--tertiary k-btn--sm" href="/docs/icons/motion/">استودیوی حرکت</a>
+        <a className="k-btn k-btn--tertiary k-btn--sm" href="/docs/icons/animated/">استودیوی حرکت</a>
       </div>
     </div>
   );
