@@ -1,5 +1,12 @@
 # @kashi-ui/tailwind
 
+## 2.18.0
+
+### Patch Changes
+
+- Updated dependencies [187774e]
+  - @kashi-ui/css@2.18.0
+
 ## 2.17.0
 
 ### Patch Changes
