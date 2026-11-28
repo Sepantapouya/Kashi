@@ -1,4 +1,4 @@
-// استودیوی حرکت آیکون‌ها در /docs/icons/motion/
+// استودیوی حرکت آیکون‌ها در /docs/icons/animated/
 // صحنهٔ بزرگ با محور چرخش هر قطعه، خط زمان قابل کشیدن و آهسته، و شبکهٔ همهٔ آیکون‌های متحرک.
 // داده از /motion-icons/catalog.json می‌آید (n نام، t عنوان، c و ct دسته، g و gt گروه، همان دسته‌بندی صفحهٔ آیکون‌ها؛ d توضیح حرکت، s خود SVG).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -306,7 +306,7 @@ export function MotionIcons() {
         <div className="mi-toolbar">
           <nav className="mi-type" aria-label="نوع آیکون">
             <a href="/docs/icons/">همهٔ آیکون‌ها</a>
-            <a href="/docs/icons/motion/" aria-current="page">متحرک<span>{fa(items?.length ?? 0)}</span></a>
+            <a href="/docs/icons/animated/" aria-current="page">متحرک<span>{fa(items?.length ?? 0)}</span></a>
           </nav>
           <div className="mi-toolbar__search">
             <label className="k-sr-only" htmlFor="mi-q">جستجو در آیکون‌های متحرک</label>
