@@ -2,6 +2,12 @@
  "generated": "node packages/icons/scripts/releases.mjs",
  "releases": [
   {
+   "version": "2.20.0",
+   "date": "2026-11-28",
+   "total": 15000,
+   "added": []
+  },
+  {
    "version": "2.19.0",
    "date": "2026-11-28",
    "total": 15000,
@@ -1031,25 +1037,6 @@
    "date": "2026-11-23",
    "total": 14012,
    "added": []
-  },
-  {
-   "version": "2.13.0",
-   "date": "2026-11-22",
-   "total": 14012,
-   "added": [
-    "black-friday-banner",
-    "black-friday-flash-sale",
-    "black-friday-early-access",
-    "black-friday-sale-deadline",
-    "black-friday-peel-coupon",
-    "black-friday-compare-deals",
-    "black-friday-buy-one-get-one",
-    "black-friday-low-stock",
-    "black-friday-savings-total",
-    "black-friday-deal-preview",
-    "black-friday-gift-with-purchase",
-    "black-friday-deal-unlocked"
-   ]
   }
  ]
 }
