@@ -1,5 +1,12 @@
 # @kashi-ui/vue
 
+## 2.20.0
+
+### Patch Changes
+
+- @kashi-ui/css@2.20.0
+  - @kashi-ui/elements@2.20.0
+
 ## 2.19.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/vue",
-  "version": "2.19.0",
+  "version": "2.20.0",
   "description": "کامپوننت‌های Vue 3 کاشی با v-model: فیلدهای فارسی، تقویم شمسی، فرم نشانی، نقشهٔ ایران و بیشتر، روی وب کامپوننت‌های @kashi-ui/elements",
   "type": "module",
   "main": "./dist/index.js",
@@ -22,10 +22,10 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@kashi-ui/elements": "^2.19.0"
+    "@kashi-ui/elements": "^2.20.0"
   },
   "peerDependencies": {
-    "@kashi-ui/css": "^2.19.0",
+    "@kashi-ui/css": "^2.20.0",
     "vue": "^3.3.0"
   },
   "devDependencies": {

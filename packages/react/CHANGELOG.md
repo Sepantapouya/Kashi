@@ -1,5 +1,13 @@
 # @kashi-ui/react
 
+## 2.20.0
+
+### Patch Changes
+
+- @kashi-ui/bank-logos@2.20.0
+  - @kashi-ui/css@2.20.0
+  - @kashi-ui/persian@2.20.0
+
 ## 2.19.0
 
 ### Patch Changes
