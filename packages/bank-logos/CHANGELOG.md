@@ -1,5 +1,9 @@
 # @kashi-ui/bank-logos
 
+## 2.19.0
+
+No changes in this release.
+
 ## 2.18.0
 
 No changes in this release.
