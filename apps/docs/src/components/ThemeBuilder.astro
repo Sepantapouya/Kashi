@@ -1,6 +1,21 @@
 ---
-// تم‌ساز زنده: تغییرات فوراً روی کل صفحه اعمال می‌شود و کد آماده تولید می‌کند
+// تم‌ساز زنده: تغییرات فوراً روی کل صفحه اعمال می‌شود، طیف برند و کنتراست هر دو تم را نشان می‌دهد و کد آماده تولید می‌کند
 import CodeBlock from "./CodeBlock.astro";
+
+// جفت‌هایی که به رنگ برند وابسته‌اند، به ترتیب اهمیت؛ همان قواعد بیلد (@kashi-ui/tokens/src/contrast.js)
+const ROWS = [
+  ["text-on-brand", "bg-brand", "متن دکمهٔ اصلی"],
+  ["text-on-brand", "bg-brand-hover", "دکمهٔ اصلی با hover"],
+  ["text-brand", "bg-primary", "متن و پیوند برند"],
+  ["text-brand", "bg-secondary", "متن برند روی کارت"],
+  ["text-brand", "bg-tertiary", "متن برند روی زمینهٔ سوم"],
+  ["text-brand", "bg-brand-subtle", "متن نشان برند"],
+  ["border-brand", "bg-primary", "حاشیهٔ فیلد فعال"],
+];
+const MIN: Record<string, number> = { "border-brand|bg-primary": 3 };
+for (const [fg, bg] of ROWS) MIN[fg + "|" + bg] ??= 4.5;
+const STEPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
+const fa = (s: string) => s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]).replace(".", "٫");
 ---
 <div class="builder">
   <div class="builder__controls">
@@ -21,17 +36,68 @@ import CodeBlock from "./CodeBlock.astro";
     </div>
     <button type="button" class="k-btn k-btn--secondary k-btn--sm" id="tb-reset">بازنشانی</button>
   </div>
-  <div class="builder__preview" aria-label="پیش‌نمایش تم" role="group">
-    <div class="builder__row">
-      <button class="k-btn k-btn--primary" type="button">دکمهٔ اصلی</button>
-      <button class="k-btn k-btn--secondary" type="button">ثانویه</button>
-      <span class="k-badge k-badge--brand">نشان</span>
+
+  <div class="builder__scale" role="list" aria-label="طیف رنگ برند">
+    {STEPS.map((s) => (
+      <div class="builder__step" role="listitem" data-step={s}>
+        <span class="builder__chip"></span>
+        <b>{fa(s)}</b>
+        <code dir="ltr"></code>
+      </div>
+    ))}
+  </div>
+
+  <div class="builder__split">
+    <div class="builder__preview" aria-label="پیش‌نمایش تم" role="group">
+      <div class="builder__row">
+        <button class="k-btn k-btn--primary" type="button">دکمهٔ اصلی</button>
+        <button class="k-btn k-btn--secondary" type="button">ثانویه</button>
+        <span class="k-badge k-badge--brand">نشان</span>
+      </div>
+      <div class="k-input"><input class="k-input__control" placeholder="یک فیلد نمونه" aria-label="فیلد نمونه" /></div>
+      <div class="builder__row">
+        <label class="k-check"><input type="checkbox" class="k-checkbox" checked /><span class="k-check__label">چک‌باکس</span></label>
+        <label class="k-check"><input type="checkbox" role="switch" class="k-switch" checked /><span class="k-check__label">سوییچ</span></label>
+        <a href="#theme-contrast" class="builder__link">یک پیوند</a>
+      </div>
     </div>
-    <div class="k-input"><input class="k-input__control" placeholder="یک فیلد نمونه" aria-label="فیلد نمونه" /></div>
-    <div class="builder__row">
-      <label class="k-check"><input type="checkbox" class="k-checkbox" checked /><span class="k-check__label">چک‌باکس</span></label>
-      <label class="k-check"><input type="checkbox" role="switch" class="k-switch" checked /><span class="k-check__label">سوییچ</span></label>
+
+    <section class="builder__contrast" id="theme-contrast" aria-labelledby="tb-contrast-title">
+      <div class="builder__verdict" id="tb-verdict" role="status" aria-live="polite">
+        <span class="builder__mark" aria-hidden="true"></span>
+        <div>
+          <strong id="tb-contrast-title"></strong>
+          <span id="tb-contrast-sub"></span>
+        </div>
+        <button type="button" class="k-btn k-btn--secondary k-btn--sm builder__fix" id="tb-fix" hidden>
+          <span class="builder__fixchip" aria-hidden="true"></span><span id="tb-fix-label"></span>
+        </button>
+      </div>
+      <table class="builder__table">
+        <caption class="k-sr-only">کنتراست جفت‌های رنگ برند در تم تیره و روشن</caption>
+        <thead><tr><th scope="col">کجا</th><th scope="col">تیره</th><th scope="col">روشن</th></tr></thead>
+        <tbody>
+          {ROWS.map(([fg, bg, label]) => (
+            <tr data-fg={fg} data-bg={bg}>
+              <th scope="row">{label}<small>حداقل {fa(String(MIN[fg + "|" + bg]))}</small></th>
+              {["dark", "light"].map((t) => (
+                <td data-theme-cell={t}><span class="builder__sample" aria-hidden="true">آ</span><span class="builder__ratio"></span></td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p class="builder__note" id="tb-high"></p>
+    </section>
+  </div>
+
+  <div class="builder__out">
+    <div class="k-segmented k-segmented--sm" role="radiogroup" aria-label="قالب خروجی">
+      <label class="k-segmented__item"><input type="radio" class="k-sr-only" name="tb-format" value="css" checked />CSS</label>
+      <label class="k-segmented__item"><input type="radio" class="k-sr-only" name="tb-format" value="hex" />CSS با hex</label>
+      <label class="k-segmented__item"><input type="radio" class="k-sr-only" name="tb-format" value="js" />createTheme</label>
     </div>
+    <span class="builder__hint" id="tb-format-hint"></span>
   </div>
   <div class="builder__code" id="tb-code"><CodeBlock code=":root {}" lang="css" /></div>
 </div>
@@ -49,21 +115,66 @@ import CodeBlock from "./CodeBlock.astro";
     background: var(--k-bg-secondary);
   }
   .builder__color { inline-size: 1.75rem; block-size: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
-  .builder__range { inline-size: 100%; accent-color: var(--k-bg-brand); block-size: 2.75rem; }
-  .builder__preview {
+  .builder__range { inline-size: 100%; margin: 0; accent-color: var(--k-bg-brand); block-size: 2.75rem; }
+
+  /* طیف ۱۱ پله‌ای: روشن در شروع (راست) */
+  .builder__scale { display: grid; grid-template-columns: repeat(11, minmax(0, 1fr)); gap: var(--k-space-1); }
+  .builder__step { display: grid; gap: var(--k-space-1); justify-items: center; min-inline-size: 0; }
+  .builder__chip { inline-size: 100%; block-size: 2.75rem; border-radius: var(--k-radius-md); box-shadow: inset 0 0 0 1px var(--k-border-secondary); }
+  .builder__step b { font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); color: var(--k-text-secondary); }
+  .builder__step code { font-family: var(--k-font-mono); font-size: 0.625rem; color: var(--k-text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-inline-size: 100%; }
+  .builder__step[data-step="500"] .builder__chip { box-shadow: 0 0 0 2px var(--k-bg-primary), 0 0 0 4px var(--k-border-brand); }
+
+  .builder__split { display: grid; gap: var(--k-space-4); }
+  .builder__preview, .builder__contrast {
     display: grid;
+    align-content: start;
     gap: var(--k-space-4);
-    padding: var(--k-space-6);
+    padding: var(--k-space-5);
     border: 1px solid var(--k-border-secondary);
     border-radius: var(--k-radius-xl);
     background: var(--k-bg-primary);
   }
   .builder__row { display: flex; flex-wrap: wrap; gap: var(--k-space-3); align-items: center; }
+  .builder__link { color: var(--k-text-brand); font-weight: var(--k-weight-medium); }
+
+  .builder__verdict { display: flex; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+  .builder__verdict > div { display: grid; flex: 1; min-inline-size: 12rem; }
+  .builder__verdict strong { font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); color: var(--k-text-primary); }
+  .builder__verdict span { font-size: var(--k-text-xs); color: var(--k-text-tertiary); }
+  .builder__mark { flex: none; inline-size: 2rem; block-size: 2rem; border-radius: var(--k-radius-full); display: grid; place-items: center;
+    background: var(--k-bg-success-subtle); color: var(--k-text-success); font-weight: var(--k-weight-bold); }
+  .builder__mark::before { content: "✓"; }
+  .builder__verdict[data-fail] .builder__mark { background: var(--k-bg-error-subtle); color: var(--k-text-error); }
+  .builder__verdict[data-fail] .builder__mark::before { content: "!"; }
+  .builder__fix[hidden] { display: none; }
+  .builder__fixchip { inline-size: 1rem; block-size: 1rem; border-radius: var(--k-radius-sm); background: var(--fix, transparent); box-shadow: inset 0 0 0 1px var(--k-border-secondary); }
+  #tb-fix-label { font-family: var(--k-font-mono); direction: ltr; unicode-bidi: isolate; }
+
+  .builder__table { inline-size: 100%; border-collapse: collapse; font-size: var(--k-text-sm); }
+  .builder__table th, .builder__table td { padding-block: var(--k-space-2); text-align: start; border-block-end: 1px solid var(--k-border-secondary); }
+  .builder__table thead th { font-size: var(--k-text-xs); font-weight: var(--k-weight-medium); color: var(--k-text-tertiary); }
+  .builder__table tbody th { font-weight: var(--k-weight-regular); color: var(--k-text-secondary); padding-inline-end: var(--k-space-3); white-space: nowrap; }
+  .builder__table tbody th small { margin-inline-start: var(--k-space-2); font-size: var(--k-text-xs); color: var(--k-text-quaternary); }
+  .builder__table tbody tr:last-child > * { border-block-end: 0; }
+  .builder__table td { white-space: nowrap; inline-size: 7rem; }
+  .builder__sample {
+    display: inline-grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; margin-inline-end: var(--k-space-2);
+    border-radius: var(--k-radius-sm); font-weight: var(--k-weight-bold); vertical-align: middle; box-shadow: inset 0 0 0 1px var(--k-border-secondary);
+  }
+  .builder__ratio { font-variant-numeric: tabular-nums; color: var(--k-text-primary); }
+  td[data-fail] .builder__ratio { color: var(--k-text-error); font-weight: var(--k-weight-semibold); }
+  td[data-fail] .builder__ratio::after { content: " ✗"; }
+  td:not([data-fail]) .builder__ratio::after { content: " ✓"; color: var(--k-text-success); }
+  .builder__note { margin: 0; font-size: var(--k-text-xs); color: var(--k-text-tertiary); }
+
+  .builder__out { display: flex; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }
+  .builder__hint { font-size: var(--k-text-xs); color: var(--k-text-tertiary); }
   .builder__code :global(pre) { border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); }
 </style>
 
 <script>
-  import { createTheme } from "@kashi-ui/tokens";
+  import { createTheme, brandHexScale, checkContrast, suggestBrand, palette } from "@kashi-ui/tokens";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const brand = $<HTMLInputElement>("tb-brand");
@@ -74,33 +185,90 @@ import CodeBlock from "./CodeBlock.astro";
   const copy = $("tb-code").querySelector<HTMLButtonElement>("[data-copy]")!;
   const style = document.createElement("style");
   document.head.append(style);
-  const fa = (v: string) => v.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+  const fa = (v: string | number) => String(v).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]).replace(".", "٫");
   const DEFAULT = "#0fa89b";
+  const HINT: Record<string, string> = {
+    css: "طیف با color-mix در خود مرورگر ساخته می‌شود.",
+    hex: "همان رنگ‌ها به hex؛ برای مرورگرهای قدیمی، فیگما یا ابزار دیگر.",
+    js: "همین تم در کد، با @kashi-ui/tokens.",
+  };
 
-  function apply() {
-    const isDefault = brand.value.toLowerCase() === DEFAULT;
-    const css = createTheme({
-      brand: isDefault ? undefined : brand.value,
-      radius: +radius.value,
-      density: +density.value,
-    });
-    style.textContent = css;
-    pre.textContent = css.trim();
-    copy.dataset.copy = css.trim();
+  function render() {
+    const value = brand.value.toLowerCase();
+    const isDefault = value === DEFAULT;
+    const scale: Record<string, string> = isDefault ? palette.firoozeh : brandHexScale(value);
+    const opts = { brand: isDefault ? undefined : value, radius: +radius.value, density: +density.value };
+
+    // پیش‌نمایش زنده روی کل صفحه
+    style.textContent = createTheme(opts);
+
+    // طیف
+    for (const el of document.querySelectorAll<HTMLElement>(".builder__step")) {
+      const c = scale[el.dataset.step!];
+      el.querySelector<HTMLElement>(".builder__chip")!.style.background = c;
+      el.querySelector("code")!.textContent = c;
+    }
+
+    // کنتراست، همان قواعد بیلد
+    const { results, pass, highPass } = checkContrast({ brand: opts.brand });
+    const normal = results.filter((r) => !r.high);
+    for (const row of document.querySelectorAll<HTMLTableRowElement>(".builder__table tbody tr")) {
+      for (const cell of row.querySelectorAll<HTMLElement>("td")) {
+        const r = normal.find((x) => x.theme === cell.dataset.themeCell && x.fg === row.dataset.fg && x.bg === row.dataset.bg)!;
+        const sample = cell.querySelector<HTMLElement>(".builder__sample")!;
+        sample.style.color = r.fgColor;
+        sample.style.background = r.bgColor;
+        cell.querySelector(".builder__ratio")!.textContent = fa(r.ratio.toFixed(2));
+        cell.toggleAttribute("data-fail", !r.pass);
+        cell.title = r.pass ? "" : `کمتر از ${fa(r.min)} به ۱`;
+      }
+    }
+    const failed = normal.filter((r) => !r.pass).length;
+    const verdict = $("tb-verdict");
+    verdict.toggleAttribute("data-fail", !pass);
+    $("tb-contrast-title").textContent = pass ? "کنتراست کافی در هر دو تم" : `${fa(failed)} جفت کنتراست کافی ندارد`;
+    $("tb-contrast-sub").textContent = pass ? "همهٔ جفت‌های برند WCAG AA را رد می‌کنند." : "این رنگ برای متن یا دکمه در یک تم خوانا نیست.";
+    const fix = $<HTMLButtonElement>("tb-fix");
+    const suggestion = pass ? null : suggestBrand(value);
+    fix.hidden = !suggestion;
+    if (suggestion) {
+      fix.style.setProperty("--fix", suggestion);
+      $("tb-fix-label").textContent = suggestion;
+      fix.setAttribute("aria-label", `استفاده از رنگ پیشنهادی ${suggestion}`);
+      fix.dataset.color = suggestion;
+    }
+    const high = results.filter((r) => r.high && !r.pass).length;
+    $("tb-high").textContent = highPass
+      ? "حالت کنتراست بالا (AAA) هم با این رنگ قبول است."
+      : `حالت کنتراست بالا (AAA): ${fa(high)} جفت به ۷ به ۱ نمی‌رسد؛ کاربرانی که آن را روشن کرده‌اند متن برند کم‌رنگ‌تری می‌بینند.`;
+
+    // خروجی
+    const format = (document.querySelector<HTMLInputElement>('input[name="tb-format"]:checked')?.value ?? "css") as keyof typeof HINT;
+    let code: string;
+    if (format === "hex") code = createTheme({ ...opts, brand: isDefault ? undefined : scale }).trim() || ":root {}";
+    else if (format === "js") {
+      const args = [opts.brand && `brand: "${opts.brand}"`, opts.radius !== 1 && `radius: ${opts.radius}`, opts.density !== 1 && `density: ${opts.density}`].filter(Boolean);
+      code = `import { createTheme } from "@kashi-ui/tokens";\n\nconst css = createTheme({ ${args.join(", ")} });`.replace("({  })", "()");
+    } else code = createTheme(opts).trim() || ":root {}";
+    pre.textContent = code;
+    copy.dataset.copy = code;
+    $("tb-format-hint").textContent = HINT[format];
     $("tb-radius-out").textContent = fa(radius.value);
     $("tb-density-out").textContent = fa(density.value);
   }
 
-  brand.addEventListener("input", () => { hex.value = brand.value; apply(); });
+  const setBrand = (c: string) => { brand.value = hex.value = c; render(); };
+  brand.addEventListener("input", () => { hex.value = brand.value; render(); });
   hex.addEventListener("change", () => {
-    if (/^#[0-9a-f]{6}$/i.test(hex.value)) { brand.value = hex.value; apply(); }
+    if (/^#[0-9a-f]{6}$/i.test(hex.value)) setBrand(hex.value.toLowerCase());
   });
-  radius.addEventListener("input", apply);
-  density.addEventListener("input", apply);
+  radius.addEventListener("input", render);
+  density.addEventListener("input", render);
+  for (const r of document.querySelectorAll<HTMLInputElement>('input[name="tb-format"]')) r.addEventListener("change", render);
+  $("tb-fix").addEventListener("click", (e) => setBrand((e.currentTarget as HTMLElement).dataset.color!));
   $("tb-reset").addEventListener("click", () => {
-    brand.value = hex.value = DEFAULT;
     radius.value = density.value = "1";
-    apply();
+    setBrand(DEFAULT);
   });
-  apply();
+  render();
 </script>
