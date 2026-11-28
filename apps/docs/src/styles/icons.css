@@ -443,3 +443,27 @@
 .ib-split--rest { margin-block-start: var(--k-space-8); color: var(--k-text-secondary); }
 /* وقتی فقط پرکاربردها نمایش داده می‌شوند، نقطه چیزی را متمایز نمی‌کند */
 .ix-results[data-scope="core"] .ib-cell[data-core]::after { display: none; }
+
+/* موشن: نشانهٔ کوچک روی کارت آیکون‌هایی که حرکتشان ساخته شده، و ردیف «موشن» در صفحهٔ هر آیکون */
+.ib-cell__motion {
+  position: absolute; inset-block-start: 7px; inset-inline-end: 7px;
+  inline-size: 0; block-size: 0; border-block: 3.5px solid transparent; border-left: 6px solid var(--k-text-brand);
+}
+.ix-jump__chip--motion { color: var(--k-text-brand); }
+.ix-jump__chip--motion svg { color: currentColor; }
+.ix-jump__count { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.ib-motion {
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-3) var(--k-space-4);
+  margin-block: var(--k-space-4); padding: var(--k-space-3) var(--k-space-4);
+  border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated);
+}
+.ib-motion__stage {
+  display: grid; place-items: center; flex: none; inline-size: 4rem; block-size: 4rem;
+  border-radius: var(--k-radius-lg); background: var(--k-bg-secondary); color: var(--k-text-primary);
+}
+.ib-motion__stage svg { inline-size: 2.5rem; block-size: 2.5rem; }
+.ib-motion__body { flex: 1 1 14rem; min-inline-size: 0; }
+.ib-motion__label { color: var(--k-text-brand); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
+.ib-motion__text { margin: var(--k-space-1) 0 0; color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: 1.8; }
+.ib-motion--soon .ib-motion__text { flex: 1 1 16rem; margin: 0; }
+.ib-motion__actions { display: flex; flex-wrap: wrap; gap: var(--k-space-2); }

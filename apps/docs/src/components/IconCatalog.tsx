@@ -6,6 +6,7 @@ import { categories, categoryGroups, coreIcons, icons, isCoreIcon, searchIcons, 
 import { Icon } from "@kashi-ui/icons/react";
 import { fa, useScope, useSlash, useVariant, variantLabels, withVariant, type IconScope } from "./iconShared";
 import { author } from "../data/author";
+import { MOTION_ICONS } from "../data/motionIcons";
 import "../styles/icons.css";
 
 type Category = keyof typeof categories;
@@ -291,6 +292,7 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
               {fresh && fresh.names.length > 0 && (
                 <a href="#new" className="ix-jump__chip ix-jump__chip--new"><Icon name="sparkle" size={16} />تازه‌ها</a>
               )}
+              <a href="/docs/icons/motion/" className="ix-jump__chip ix-jump__chip--motion"><Icon name="play-circle" size={16} />متحرک<span className="ix-jump__count">{faNum(MOTION_ICONS.size)}</span></a>
               {categoryGroups.map((g) => (
                 <a key={g.id} data-g={g.id} href={`#g-${g.id}`} className="ix-jump__chip" aria-current={active === g.id ? "true" : undefined}>
                   <Icon name={groupIcon[g.id] ?? "grid"} size={16} />{g.title}
@@ -354,6 +356,7 @@ export function IconGrid({ names, variant, size = 24, stroke = 1.5 }: { names: I
           <li key={n}>
             <a className="ib-cell" data-core={isCoreIcon(n) || undefined} href={withVariant(`/docs/icons/${n}/`, variant)} aria-label={`${icons[n].title} (${n})`} title={`${icons[n].title}\n${n}${isCoreIcon(n) ? "\nپرکاربرد" : ""}`}>
               <span className="ib-cell__art"><Icon name={n} size={size} strokeWidth={stroke} variant={variant} /></span>
+              {MOTION_ICONS.has(n) && <span className="ib-cell__motion" title="موشن دارد" aria-label="موشن دارد" />}
               <span className="ib-cell__title">{icons[n].title}</span>
               <span className="ib-cell__name" dir="ltr">{n}</span>
             </a>

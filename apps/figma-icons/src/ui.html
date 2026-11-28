@@ -118,11 +118,22 @@ svg { display: block; }
 .tile:active { transform: scale(0.94); }
 .tile[aria-selected="true"] { background: var(--brand-soft); color: var(--brand); box-shadow: inset 0 0 0 1.5px var(--brand); }
 .tile .fav { position: absolute; inset-block-start: 4px; inset-inline-end: 4px; inline-size: 6px; block-size: 6px; border-radius: 50%; background: #f5b544; }
+.tile .mo { position: absolute; inset-block-end: 4px; inset-inline-start: 4px; inline-size: 0; block-size: 0; border-block: 3px solid transparent; border-inline-start: 5px solid var(--brand); opacity: 0.85; }
 .tile.dragging { opacity: 0.5; }
 .more { block-size: 1px; }
 .empty { padding: 48px 12px; text-align: center; color: var(--muted); }
 .empty svg { inline-size: 40px; block-size: 40px; margin: 0 auto 10px; color: var(--faint); }
 .empty b { display: block; color: var(--fg); font-size: 13px; margin-bottom: 4px; }
+
+/* ---------- ردیف موشن در بازرس ---------- */
+.motion { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border-radius: 12px; background: var(--panel); border: 1px solid var(--line); font-size: 11.5px; color: var(--muted); }
+.motion[hidden] { display: none; }
+.motion .mo-stage { flex: none; inline-size: 36px; block-size: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--bg); color: var(--fg); }
+.motion .mo-stage svg { inline-size: 24px; block-size: 24px; }
+.motion .mo-text { flex: 1; min-width: 0; line-height: 1.6; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.motion .mo-text b { color: var(--fg); font-weight: 800; margin-inline-end: 4px; }
+.motion .mo-soon { flex: none; padding: 2px 8px; border-radius: 999px; background: var(--brand-soft); color: var(--brand); font-weight: 700; font-size: 10.5px; }
+.motion .btn { flex: none; }
 
 /* ---------- بازرس پایین ---------- */
 .inspector { border-top: 1px solid var(--line); background: var(--bg); padding: 12px 14px 14px; display: grid; gap: 10px; box-shadow: 0 -8px 24px rgba(16, 24, 40, 0.04); }
@@ -256,6 +267,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
       <div class="meta"><b id="ins-title"></b><button class="name" id="ins-name" data-t-title="copyName" title="کپی نام"></button></div>
       <button class="star" id="star" aria-pressed="false" data-t-title="fav" title="علاقه‌مندی" data-icon="star"></button>
     </div>
+    <div class="motion" id="motion" hidden></div>
     <div class="controls">
       <div class="ctl"><label data-t="color">رنگ</label><div class="swatches" id="swatches"></div></div>
       <div class="ctl"><label data-t="size">اندازه</label><div class="seg" id="sizes"></div></div>
@@ -316,6 +328,8 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
       svgCopied: "کد SVG کپی شد", reactCopied: "کد React کپی شد", htmlCopied: "کد HTML کپی شد", nameCopied: "نام کپی شد",
       compAdded: "کامپوننت اضافه شد", compAddedN: "%n کامپوننت اضافه شد", added: "به فیگما اضافه شد", addedN: "%n آیکون به فیگما اضافه شد",
       total: "%n آیکون · ۶ سبک",
+      motionCat: "متحرک", motionIcons: "آیکون‌های متحرک", motionLabel: "موشن", motionSoon: "به زودی", motionSoonText: "حرکت این آیکون هنوز ساخته نشده و به زودی اضافه می‌شود.",
+      motionPlay: "پخش", motionCopy: "کپی SVG متحرک", motionCopied: "SVG متحرک کپی شد", motionTip: "موشن دارد", motionStatic: "روی بوم فیگما ساکن می‌نشیند.",
       styles: { light: "خطی", bold: "توپر", bulk: "حجمی", "two-tone": "دورنگ", broken: "شکسته", curved: "منحنی" },
       colors: ["رنگ متن", "سیاه", "سفید", "فیروزه‌ای", "لاجوردی", "زعفرانی", "اناری"],
     },
@@ -337,6 +351,8 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
       svgCopied: "SVG code copied", reactCopied: "React code copied", htmlCopied: "HTML code copied", nameCopied: "Name copied",
       compAdded: "Component added", compAddedN: "%n components added", added: "Added to Figma", addedN: "%n icons added to Figma",
       total: "%n icons · 6 styles",
+      motionCat: "Animated", motionIcons: "Animated icons", motionLabel: "Motion", motionSoon: "Soon", motionSoonText: "This icon's motion is not made yet and is coming soon.",
+      motionPlay: "Play", motionCopy: "Copy animated SVG", motionCopied: "Animated SVG copied", motionTip: "Has motion", motionStatic: "On the Figma canvas it stays static.",
       styles: { light: "Light", bold: "Bold", bulk: "Bulk", "two-tone": "Two-tone", broken: "Broken", curved: "Curved" },
       colors: ["Text color", "Black", "White", "Teal", "Blue", "Saffron", "Red"],
     },
@@ -384,6 +400,9 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
     CAT_COUNT[icon.c] = (CAT_COUNT[icon.c] || 0) + 1;
     if (CORE[icon.n] !== undefined) CORE_COUNT[icon.c] = (CORE_COUNT[icon.c] || 0) + 1;
   });
+  // موشن: SVG متحرک و توضیح حرکتِ آیکون‌هایی که تا امروز ساخته شده‌اند
+  var MOTION = DATA.motion || {};
+  var MOTION_NAMES = Object.keys(MOTION);
   var CAT_LABEL = {}; DATA.cats.forEach(function (c) { CAT_LABEL[c[0]] = c[1]; });
   function fold(s) {
     return String(s || "").toLowerCase()
@@ -475,7 +494,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
   function countOf(c) { return (state.scope === "core" ? CORE_COUNT[c] : CAT_COUNT[c]) || 0; }
   function renderSide() {
     var core = state.scope === "core";
-    var h = catButton("all", core ? t("core") : t("all"), core ? DATA.core.length : NAMES.length, core ? "flame" : "apps") + catButton("fav", t("favs"), state.favs.length, "star") + catButton("recent", t("recent"), state.recent.length, "clock");
+    var h = catButton("all", core ? t("core") : t("all"), core ? DATA.core.length : NAMES.length, core ? "flame" : "apps") + catButton("fav", t("favs"), state.favs.length, "star") + catButton("recent", t("recent"), state.recent.length, "clock") + catButton("motion", t("motionCat"), MOTION_NAMES.length, "play-circle");
     DATA.groups.forEach(function (g) {
       // در حالت پرکاربرد، دسته‌ای که پرکاربرد ندارد پنهان می‌شود
       var cats = g[1].filter(function (c) { return countOf(c) > 0; });
@@ -493,7 +512,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
   function setScope(s) {
     if (state.scope === s) return;
     state.scope = s;
-    if (state.cat !== "all" && state.cat !== "fav" && state.cat !== "recent" && !countOf(state.cat)) state.cat = "all";
+    if (state.cat !== "all" && state.cat !== "fav" && state.cat !== "recent" && state.cat !== "motion" && !countOf(state.cat)) state.cat = "all";
     renderScope(); renderSide(); filter(); $("content").scrollTop = 0; save();
   }
   $("scope").addEventListener("click", function (e) {
@@ -518,11 +537,12 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
       title = t("result", undefined, q);
     } else if (state.cat === "fav") { list = state.favs.filter(function (n) { return BY[n]; }); title = t("favs"); }
     else if (state.cat === "recent") { list = state.recent.filter(function (n) { return BY[n]; }); title = t("recent"); }
+    else if (state.cat === "motion") { list = MOTION_NAMES.slice(); title = t("motionIcons"); }
     else if (state.cat === "all") { list = state.scope === "core" ? DATA.core.filter(function (n) { return BY[n]; }) : NAMES; title = state.scope === "core" ? t("coreIcons") : t("allIcons"); }
     else { list = coreFirst(NAMES.filter(function (n) { return BY[n].c === state.cat; })); title = catLabel(state.cat); }
     // در حالت پرکاربرد بقیه پنهان‌اند و فقط شمارشان با یک دکمه می‌آید (علاقه‌مندی‌ها و اخیر دست نمی‌خورند)
     var hidden = 0;
-    if (state.scope === "core" && (q || (state.cat !== "fav" && state.cat !== "recent"))) {
+    if (state.scope === "core" && (q || (state.cat !== "fav" && state.cat !== "recent" && state.cat !== "motion"))) {
       var full = list.length;
       list = list.filter(isCore);
       hidden = full - list.length;
@@ -543,7 +563,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
   }
   function tileHtml(n) {
     var sel = selected.indexOf(n) !== -1;
-    return '<button class="tile" role="option" draggable="true" data-n="' + n + '"' + (isCore(n) ? " data-core" : "") + ' aria-selected="' + sel + '" title="' + titleOf(n) + (isCore(n) ? " · " + t("coreTip") : "") + '">' + uiSvg(n, 24) + (state.favs.indexOf(n) !== -1 ? '<i class="fav"></i>' : "") + "</button>";
+    return '<button class="tile" role="option" draggable="true" data-n="' + n + '"' + (isCore(n) ? " data-core" : "") + ' aria-selected="' + sel + '" title="' + titleOf(n) + (isCore(n) ? " · " + t("coreTip") : "") + '">' + uiSvg(n, 24) + (state.favs.indexOf(n) !== -1 ? '<i class="fav"></i>' : "") + (MOTION[n] ? '<i class="mo" title="' + t("motionTip") + '"></i>' : "") + "</button>";
   }
   function more() {
     if (shown >= list.length) return;
@@ -553,7 +573,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
   }
   new IntersectionObserver(function (es) { if (es[0].isIntersecting) more(); }, { root: $("content"), rootMargin: "400px" }).observe($("more"));
   function redrawTiles() {
-    $("grid").querySelectorAll(".tile").forEach(function (t) { var n = t.getAttribute("data-n"); t.innerHTML = uiSvg(n, 24) + (state.favs.indexOf(n) !== -1 ? '<i class="fav"></i>' : ""); });
+    $("grid").querySelectorAll(".tile").forEach(function (t) { var n = t.getAttribute("data-n"); t.innerHTML = uiSvg(n, 24) + (state.favs.indexOf(n) !== -1 ? '<i class="fav"></i>' : "") + (MOTION[n] ? '<i class="mo" title="' + t("motionTip") + '"></i>' : ""); });
   }
   function syncSelection() {
     $("grid").querySelectorAll(".tile").forEach(function (t) { t.setAttribute("aria-selected", selected.indexOf(t.getAttribute("data-n")) !== -1); });
@@ -618,6 +638,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
     var hasSel = selected.length > 0;
     ["insert", "as-comp", "dl-svg", "png-btn", "copy-btn"].forEach(function (id) { $(id).disabled = !hasSel; });
     renderSelbar();
+    renderMotion(many || none ? null : n);
     $("copy-btn").disabled = !hasSel || many;
     $("stroke-ctl").classList.toggle("disabled", !!FILLED[state.variant]);
     $("stroke").value = state.sw; $("stroke-out").textContent = fa(state.sw);
@@ -625,6 +646,35 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
     $("swatches").querySelectorAll(".sw[data-c]").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-c") === state.color); });
     [1, 2, 3].forEach(function (s) { $("px" + s).textContent = state.size * s + "px"; });
   }
+  // ردیف موشن: اگر آیکون حرکت دارد پخش و کپی می‌شود، وگرنه «به زودی»
+  var motionShown = null;
+  function renderMotion(n) {
+    var box = $("motion");
+    if (!n) { box.hidden = true; motionShown = null; return; }
+    box.hidden = false;
+    if (motionShown === n + state.lang) return;
+    motionShown = n + state.lang;
+    var m = MOTION[n];
+    if (!m) {
+      box.innerHTML = '<span class="mo-text"><b>' + t("motionLabel") + "</b>" + t("motionSoonText") + '</span><span class="mo-soon">' + t("motionSoon") + "</span>";
+      return;
+    }
+    var text = state.lang === "en" ? t("motionStatic") : m[1] + " " + t("motionStatic");
+    box.innerHTML = '<span class="mo-stage" id="mo-stage" aria-hidden="true">' + m[0].replace("<svg ", '<svg data-motion-preview="" ') + '</span><span class="mo-text" title="' + text + '"><b>' + t("motionLabel") + "</b>" + text + '</span><button class="btn" id="mo-play">' + chrome("play-circle", 14) + t("motionPlay") + '</button><button class="btn" id="mo-copy">' + chrome("copy", 14) + t("motionCopy") + "</button>";
+    playMotion();
+  }
+  function playMotion() {
+    var svg = document.querySelector("#mo-stage svg"); if (!svg) return;
+    svg.removeAttribute("data-motion-play"); svg.getBoundingClientRect(); svg.setAttribute("data-motion-play", "");
+  }
+  $("motion").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "mo-play") playMotion();
+    else if (b.id === "mo-copy" && MOTION[focus]) copyText(MOTION[focus][0], t("motionCopied"));
+  });
+  $("grid").addEventListener("pointerover", function (e) {
+    var tile = e.target.closest(".tile"); if (tile && tile.getAttribute("data-n") === focus) playMotion();
+  });
   function renderControls() {
     $("sizes").innerHTML = SIZES.map(function (s) { return '<button data-s="' + s + '">' + fa(s) + "</button>"; }).join("");
     $("swatches").innerHTML = COLORS.map(function (c, i) {

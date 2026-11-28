@@ -11,8 +11,13 @@ const { icons, categories, categoryGroups, coreIcons } = await import(join(root,
 const version = JSON.parse(readFileSync(join(root, "packages/icons/package.json"), "utf8")).version;
 
 // فقط آیکون‌هایی که پنل برای دکمه‌های خودش لازم دارد باید حتماً وجود داشته باشند
-const chromeIcons = ["search", "close", "star", "plus", "download", "image", "copy", "apps", "clock", "sun", "moon", "maximize-diagonal", "minimize-diagonal", "heart", "component", "refresh", "flame"];
+const chromeIcons = ["search", "close", "star", "plus", "download", "image", "copy", "apps", "clock", "sun", "moon", "maximize-diagonal", "minimize-diagonal", "heart", "component", "refresh", "flame", "play-circle"];
 for (const n of chromeIcons) if (!icons[n]) throw new Error(`panel icon "${n}" is missing from @kashi-ui/icons`);
+
+// آیکون‌هایی که تا امروز موشن گرفته‌اند (حرکت هر کدام جداگانه طراحی شده)؛ همان فایل سایت
+// پنل فقط پیش‌نمایش و کپی SVG متحرک را دارد؛ آنچه روی بوم فیگما می‌نشیند ساکن است
+const motion = Object.fromEntries(JSON.parse(readFileSync(join(root, "apps/docs/public/motion-icons/catalog.json"), "utf8")).map((i) => [i.n, [i.s, i.d]]));
+for (const n of Object.keys(motion)) if (!icons[n]) throw new Error(`motion icon "${n}" is missing from @kashi-ui/icons`);
 
 const catIds = Object.keys(categories);
 const catIndex = Object.fromEntries(catIds.map((c, i) => [c, i]));
@@ -23,6 +28,8 @@ const data = {
   // [نام، عنوان فارسی، دسته، کلیدواژه‌ها، بدنهٔ SVG، نام کامپوننت React]
   // آیکون‌های پرکاربرد به ترتیب اهمیت؛ پنل پیش‌فرض فقط این‌ها را نشان می‌دهد
   core: coreIcons,
+  // { نام: [SVG متحرک، توضیح حرکت] }
+  motion,
   icons: Object.entries(icons).map(([n, i]) => [n, i.title, catIndex[i.category], i.keywords.join(" "), i.body, i.component]),
 };
 
