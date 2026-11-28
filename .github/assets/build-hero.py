@@ -43,12 +43,12 @@ def hero(t, font_css):
                 field.append(star(x, y, 1.1, t["brand_txt"], f"{o:.3f}"))
     chips = []
     cx = 64
-    for label in ["React", "Web Components", "CSS", "Tailwind", "Figma kit", "MCP"]:
+    for label in ["React", "Vue", "Svelte", "Web Components", "Figma kit", "MCP"]:
         w = len(label) * 8.1 + 30
         chips.append(f'<rect x="{cx}" y="316" width="{w:.0f}" height="32" rx="16" fill="{t["surface2"]}" stroke="{t["line"]}"/>'
                      f'<text x="{cx + w/2:.0f}" y="337" text-anchor="middle" class="f" font-size="14" font-weight="500" fill="{t["muted"]}">{label}</text>')
         cx += w + 8
-    stats = [("65+", "components"), ("13,000", "icons"), ("9", "packages"), ("WCAG 2.2", "AA")]
+    stats = [("100+", "components"), ("15,000", "icons"), ("13", "packages"), ("WCAG 2.2", "AA")]
     sx, st = 64, []
     for big, small in stats:
         st.append(f'<text x="{sx}" y="436" class="f" font-size="34" font-weight="750" letter-spacing="-1" fill="{t["text"]}">{big}</text>'
