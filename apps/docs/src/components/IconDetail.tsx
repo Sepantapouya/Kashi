@@ -1,5 +1,5 @@
 // صفحهٔ هر آیکون: شبکهٔ طراحی، اندازه‌ها، ضخامت دلخواه، دانلود و کد استفاده
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Badge, CopyButton, Slider, Tab, TabList, TabPanel, Tabs } from "@kashi-ui/react";
 import { categories, icons, iconSvg, isCoreIcon, type IconName } from "@kashi-ui/icons";
 import { Icon } from "@kashi-ui/icons/react";
@@ -17,7 +17,52 @@ function Code({ code }: { code: string }) {
   );
 }
 
-export function IconDetail({ name }: { name: IconName }) {
+export interface IconMotion { svg: string; description: string }
+
+function replayMotion(box: HTMLElement | null) {
+  const svg = box?.querySelector("svg");
+  if (!svg) return;
+  svg.removeAttribute("data-motion-play");
+  svg.getBoundingClientRect();
+  svg.setAttribute("data-motion-play", "");
+}
+
+/** ردیف «موشن»: آیکونی که حرکتش ساخته شده پخش می‌شود؛ بقیه «به زودی» */
+function MotionRow({ motion }: { motion: IconMotion | null }) {
+  const stage = useRef<HTMLSpanElement>(null);
+  useEffect(() => replayMotion(stage.current), [motion]);
+  if (!motion) {
+    return (
+      <div className="ib-motion ib-motion--soon">
+        <span className="ib-motion__label">موشن</span>
+        <p className="ib-motion__text">حرکت این آیکون هنوز ساخته نشده و به زودی اضافه می‌شود. <a href="/docs/icons/motion/">آیکون‌هایی که تا امروز موشن گرفته‌اند</a></p>
+        <Badge size="sm" tone="brand">به زودی</Badge>
+      </div>
+    );
+  }
+  return (
+    <div className="ib-motion">
+      <span
+        ref={stage}
+        className="ib-motion__stage"
+        aria-hidden="true"
+        onPointerEnter={() => replayMotion(stage.current)}
+        dangerouslySetInnerHTML={{ __html: motion.svg.replace("<svg ", '<svg data-motion-preview="" ') }}
+      />
+      <div className="ib-motion__body">
+        <span className="ib-motion__label">موشن</span>
+        <p className="ib-motion__text">{motion.description}</p>
+      </div>
+      <div className="ib-motion__actions">
+        <button type="button" className="k-btn k-btn--secondary k-btn--sm" onClick={() => replayMotion(stage.current)}>پخش دوباره</button>
+        <CopyButton value={motion.svg} size="sm" labels={{ copy: "کپی SVG متحرک", copied: "کپی شد" }} />
+        <a className="k-btn k-btn--tertiary k-btn--sm" href="/docs/icons/motion/">استودیوی حرکت</a>
+      </div>
+    </div>
+  );
+}
+
+export function IconDetail({ name, motion = null }: { name: IconName; motion?: IconMotion | null }) {
   const codeId = "code-" + name;
   const [stroke, setStroke] = useState(1);
   const [variant, setVariant] = useVariant();
@@ -60,6 +105,7 @@ export function IconDetail({ name }: { name: IconName }) {
           </div>
         </div>
       </div>
+      <MotionRow motion={motion} />
       {icon.directional && (
         <p className="ib-note">در رابط راست‌به‌چپ «بعدی» به چپ اشاره می‌کند؛ اگر طرح شما دوجهته است، با <code dir="ltr">mirror</code> قرینه‌اش کنید.</p>
       )}

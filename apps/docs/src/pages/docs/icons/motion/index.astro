@@ -1,0 +1,70 @@
+---
+// آیکون‌های متحرک: هر آیکون حرکت مخصوص خودش را دارد؛ استودیوی حرکت، راهنمای استفاده و دانلود
+import Docs from "../../../../layouts/Docs.astro";
+import CodeBlock from "../../../../components/CodeBlock.astro";
+import { MotionIcons } from "../../../../components/MotionIcons";
+import catalog from "../../../../../public/motion-icons/catalog.json";
+
+const n = (x: number) => x.toLocaleString("fa-IR");
+const count = catalog.length;
+const headings = [
+  { depth: 2, slug: "استودیوی-حرکت", text: "استودیوی حرکت" },
+  { depth: 2, slug: "چه-چیزی-تازه-است", text: "دربارهٔ موشن‌ها" },
+  { depth: 2, slug: "استفاده", text: "استفاده" },
+  { depth: 2, slug: "دسترس‌پذیری", text: "دسترس‌پذیری" },
+];
+const once = `<!-- فایل SVG را مستقیم در صفحه بگذارید؛ هنگام نمایش یک بار حرکت می‌کند -->
+<span class="icon">
+  <svg viewBox="0 0 20 20" data-kashi-motion="scissors" …>…</svg>
+</span>`;
+const hover = `<!-- data-motion-preview آیکون را ساکن نگه می‌دارد؛ با data-motion-play دوباره پخش می‌شود -->
+<button class="k-btn">
+  <svg data-motion-preview data-kashi-motion="scissors" …>…</svg>
+  برش
+</button>
+
+<script>
+  document.querySelectorAll("[data-motion-preview]").forEach((svg) => {
+    const host = svg.closest("button, a") ?? svg;
+    host.addEventListener("pointerenter", () => {
+      svg.removeAttribute("data-motion-play");
+      svg.getBoundingClientRect(); // شروع دوبارهٔ انیمیشن
+      svg.setAttribute("data-motion-play", "");
+    });
+  });
+</script>`;
+---
+<Docs title="آیکون‌های متحرک" seoTitle="آیکون‌های متحرک SVG فارسی · کاشی" description={`تا امروز ${n(count)} آیکون کاشی موشن گرفته‌اند و حرکت هر کدام جداگانه برای همان آیکون طراحی شده است. SVG خالص، بدون JavaScript و با احترام به کاهش حرکت. بقیهٔ آیکون‌ها به زودی.`} headings={headings}>
+  <p class="mi-intro">
+    <span class="k-badge k-badge--brand">جدید</span>
+    تا امروز {n(count)} آیکون کاشی موشن گرفته‌اند و حرکت هر کدام جداگانه برای همان آیکون طراحی شده است؛ تیغه‌های قیچی حول پیچ وسط باز و بسته می‌شوند و کفه‌های ترازو عمودی آویزان می‌مانند. بقیهٔ آیکون‌ها به زودی موشن می‌گیرند.
+  </p>
+
+  <h2 id="استودیوی-حرکت">استودیوی حرکت</h2>
+  <p>روی هر آیکون بزنید تا در صحنه باز شود. علامت‌های + محور هر قطعه‌اند و خط زمان نشان می‌دهد هر قطعه کی شروع می‌کند و چقدر طول می‌کشد؛ می‌توانید آن را بکشید یا آهسته پخش کنید.</p>
+  <MotionIcons client:visible />
+
+  <h2 id="چه-چیزی-تازه-است">دربارهٔ موشن‌ها</h2>
+  <ul class="mi-points">
+    <li><strong>هر آیکون، حرکت خودش.</strong> برای هر آیکون قطعه‌ها، نقطهٔ محور، ترتیب و زمان‌بندی جدا طراحی شده تا حرکت همان کاری باشد که آیکون نشان می‌دهد.</li>
+    <li><strong>همان شکل همیشگی.</strong> حالت ساکن، قاب ۲۰×۲۰ و <code>currentColor</code> دست نخورده‌اند؛ حرکت با CSS داخل خود SVG است و JavaScript لازم ندارد.</li>
+    <li><strong>همه جا.</strong> در فهرست آیکون‌ها کنار آیکون‌های متحرک یک نشانهٔ کوچک هست، صفحهٔ هر آیکون موشنش را پخش می‌کند یا «به زودی» می‌گوید، و پلاگین فیگمای آیکون‌ها هم بخش «متحرک» دارد.</li>
+  </ul>
+
+  <h2 id="استفاده">استفاده</h2>
+  <p>از استودیو SVG را کپی یا دانلود کنید، یا <a href="/downloads/kashi-animated-icons.zip" download>همهٔ آیکون‌های متحرک را یک‌جا در ZIP</a> بگیرید. آیکونی که مستقیم در صفحه قرار بگیرد، هنگام نمایش یک بار حرکت می‌کند:</p>
+  <CodeBlock code={once} lang="html" label="یک بار هنگام نمایش" />
+  <p>برای پخش با هاور یا کلیک، آیکون را با <code>data-motion-preview</code> ساکن نگه دارید و هر بار <code>data-motion-play</code> را دوباره بگذارید:</p>
+  <CodeBlock code={hover} lang="html" label="پخش با هاور" />
+  <p>حرکت فقط وقتی SVG داخل صفحه (inline) باشد قابل کنترل است. در تگ <code>&lt;img&gt;</code> یک بار پخش می‌شود ولی نمی‌شود دوباره پخشش کرد. در فیگما آیکون روی بوم ساکن می‌نشیند و پیش‌نمایش حرکت در پنل پلاگین است.</p>
+
+  <h2 id="دسترس‌پذیری">دسترس‌پذیری</h2>
+  <p>همهٔ حرکت‌ها داخل <code>@media (prefers-reduced-motion: no-preference)</code> نوشته شده‌اند. اگر کاربر «کاهش حرکت» را روشن کرده باشد، آیکون‌ها ساکن می‌مانند و چیزی از معنایشان کم نمی‌شود، چون حالت پایانی هر حرکت همان شکل ساکن آیکون است.</p>
+</Docs>
+
+<style>
+  .mi-intro { color: var(--k-text-secondary); line-height: 2; }
+  .mi-intro .k-badge { margin-inline-end: var(--k-space-2); vertical-align: 0.1em; }
+  .mi-points { padding-inline-start: 1.25rem; }
+  .mi-points li { margin-block: var(--k-space-2); line-height: 1.9; }
+</style>
