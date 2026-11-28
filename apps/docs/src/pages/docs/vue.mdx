@@ -1,0 +1,79 @@
+---
+layout: ../../layouts/Docs.astro
+title: Vue
+description: کامپوننت‌های کاشی با v-model در Vue 3 و Nuxt برای فیلدهای فارسی، دیت‌پیکر شمسی، فرم نشانی، نقشهٔ ایران، جدول، نمودار، منو و پنجره.
+---
+
+پکیج `@kashi-ui/vue` برای هر [وب کامپوننت کاشی](/docs/web-components/) یک کامپوننت Vue دارد، با `v-model` و بدون تنظیم `isCustomElement`. رفتار، دسترس‌پذیری، اعتبارسنجی و متن‌های فارسی همه از خود وب کامپوننت‌ها می‌آیند، پس هر چه در صفحهٔ هر کامپوننت دربارهٔ نسخهٔ وب کامپوننت آمده، در Vue هم درست است.
+
+## نصب
+
+```bash
+npm i @kashi-ui/vue @kashi-ui/css
+```
+
+```ts
+// main.ts
+import "@kashi-ui/css";
+```
+
+## نمونه
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { KashiMobile, KashiDatePicker, KashiNationalId, KashiDialog } from "@kashi-ui/vue";
+
+const mobile = ref("");
+const birth = ref("");
+const open = ref(false);
+</script>
+
+<template>
+  <form>
+    <KashiMobile v-model="mobile" label="موبایل" name="mobile" required />
+    <KashiNationalId label="کد ملی" name="national_id" @kashi-change="(e) => console.log(e.detail.valid)" />
+    <KashiDatePicker v-model="birth" label="تاریخ تولد" name="birth" />
+  </form>
+  <button type="button" @click="open = true">باز کردن</button>
+  <KashiDialog v-model="open" heading="تأیید">آیا مطمئن هستید؟</KashiDialog>
+</template>
+```
+
+`v-model` مقدار خام را برمی‌گرداند، همان که در فرم ارسال می‌شود: موبایل `09123456789` با ارقام لاتین، تاریخ به شکل `YYYY-MM-DD` میلادی.
+
+## نام‌ها، ویژگی‌ها و رویدادها
+
+- **نام:** تگ با حروف PascalCase؛ `<kashi-date-picker>` می‌شود `KashiDatePicker`.
+- **ویژگی‌ها:** همان ویژگی‌های وب کامپوننت، با همان نام (`label`، `digits="latin"`، `bank-logo="false"`). آرایه و شیء مستقیم داده می‌شوند: `:options="cities"`، `:rows="orders"`، `:data="sales"`.
+- **رویدادها:** همان رویدادهای `kashi-*`؛ `@kashi-change`، `@kashi-select`، `@kashi-sort`. جزئیات در `$event.detail` است.
+- **دسترسی به خود عنصر:** با `ref` روی کامپوننت، `el` همان عنصر `kashi-*` است: `picker.value.el.focus()`.
+
+## v-model
+
+| کامپوننت | v-model به | به‌روز می‌شود پس از |
+|---|---|---|
+| فیلدها، انتخاب‌ها، تقویم‌ها، اسلایدر و همهٔ کامپوننت‌هایی که مقدار دارند | `value` | `kashi-change` |
+| `KashiDialog` و `KashiPopover` | `open` | `kashi-open` و `kashi-close` |
+| `KashiPagination` | `page` | `kashi-change` |
+
+کامپوننت‌های نمایشی (نمودارها، `KashiMoney`، `KashiDate`، `KashiCountdown` و…) `v-model` ندارند و فقط داده می‌گیرند.
+
+## Nuxt
+
+کامپوننت‌ها در رندر سرور هم کار می‌کنند: HTML با ویژگی‌ها روی سرور ساخته می‌شود و عنصر در مرورگر فعال می‌شود. فقط فایل CSS را در `nuxt.config.ts` اضافه کنید:
+
+```ts
+export default defineNuxtConfig({ css: ["@kashi-ui/css"] });
+```
+
+## زبان انگلیسی
+
+```ts
+import { setLocale } from "@kashi-ui/vue";
+setLocale("en");
+```
+
+## حجم
+
+هر کامپوننت فقط بخش خودش از `@kashi-ui/elements` را وارد می‌کند؛ صفحه‌ای که فقط `KashiMobile` دارد، نمودار و نقشه را در باندل نمی‌آورد.

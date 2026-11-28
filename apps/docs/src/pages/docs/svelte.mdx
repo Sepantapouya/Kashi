@@ -1,0 +1,77 @@
+---
+layout: ../../layouts/Docs.astro
+title: Svelte
+description: کامپوننت‌های کاشی با bind:value در Svelte 5 و SvelteKit برای فیلدهای فارسی، دیت‌پیکر شمسی، فرم نشانی، نقشهٔ ایران، جدول، نمودار، منو و پنجره.
+---
+
+پکیج `@kashi-ui/svelte` برای هر [وب کامپوننت کاشی](/docs/web-components/) یک کامپوننت Svelte 5 دارد، با `bind:value`. رفتار، دسترس‌پذیری، اعتبارسنجی و متن‌های فارسی همه از خود وب کامپوننت‌ها می‌آیند، پس هر چه در صفحهٔ هر کامپوننت دربارهٔ نسخهٔ وب کامپوننت آمده، در Svelte هم درست است.
+
+## نصب
+
+```bash
+npm i @kashi-ui/svelte @kashi-ui/css
+```
+
+```svelte
+<!-- src/routes/+layout.svelte -->
+<script>
+  import "@kashi-ui/css";
+  let { children } = $props();
+</script>
+
+{@render children()}
+```
+
+## نمونه
+
+```svelte
+<script>
+  import { KashiMobile, KashiDatePicker, KashiNationalId, KashiDialog } from "@kashi-ui/svelte";
+
+  let mobile = $state("");
+  let birth = $state("");
+  let open = $state(false);
+</script>
+
+<form>
+  <KashiMobile bind:value={mobile} label="موبایل" name="mobile" required />
+  <KashiNationalId label="کد ملی" name="national_id" onkashi-change={(e) => console.log(e.detail.valid)} />
+  <KashiDatePicker bind:value={birth} label="تاریخ تولد" name="birth" />
+</form>
+<button type="button" onclick={() => (open = true)}>باز کردن</button>
+<KashiDialog bind:open heading="تأیید">آیا مطمئن هستید؟</KashiDialog>
+```
+
+مقدار bind‌شده مقدار خام است، همان که در فرم ارسال می‌شود: موبایل `09123456789` با ارقام لاتین، تاریخ به شکل `YYYY-MM-DD` میلادی.
+
+## نام‌ها، ویژگی‌ها و رویدادها
+
+- **نام:** تگ با حروف PascalCase؛ `<kashi-date-picker>` می‌شود `KashiDatePicker`.
+- **ویژگی‌ها:** همان ویژگی‌های وب کامپوننت، با همان نام (`label`، `digits="latin"`، `bank-logo="false"`). آرایه و شیء مستقیم داده می‌شوند: `options={cities}`، `rows={orders}`، `data={sales}`.
+- **رویدادها:** با پیشوند `on` و نام کامل رویداد: `onkashi-change`، `onkashi-select`، `onkashi-sort`. جزئیات در `e.detail` است.
+- **دسترسی به خود عنصر:** `bind:element={el}` همان عنصر `kashi-*` را می‌دهد.
+
+## bind
+
+| کامپوننت | bind | به‌روز می‌شود پس از |
+|---|---|---|
+| فیلدها، انتخاب‌ها، تقویم‌ها، اسلایدر و همهٔ کامپوننت‌هایی که مقدار دارند | `bind:value` | `kashi-change` |
+| `KashiDialog` و `KashiPopover` | `bind:open` | `kashi-open` و `kashi-close` |
+| `KashiPagination` | `bind:page` | `kashi-change` |
+
+کامپوننت‌های نمایشی (نمودارها، `KashiMoney`، `KashiDate`، `KashiCountdown` و…) bind ندارند و فقط داده می‌گیرند.
+
+## SvelteKit
+
+کامپوننت‌ها در رندر سرور هم کار می‌کنند: HTML با ویژگی‌ها روی سرور ساخته می‌شود و عنصر در مرورگر فعال می‌شود.
+
+## زبان انگلیسی
+
+```js
+import { setLocale } from "@kashi-ui/svelte";
+setLocale("en");
+```
+
+## حجم
+
+هر کامپوننت فقط بخش خودش از `@kashi-ui/elements` را وارد می‌کند؛ صفحه‌ای که فقط `KashiMobile` دارد، نمودار و نقشه را در باندل نمی‌آورد.

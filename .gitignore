@@ -16,3 +16,12 @@ tests/visual/results/
 .env.*
 !.env.example
 .vercel
+
+# کامپایل .svelte در تست
+packages/svelte/.test-build
+# ساختگی از @kashi-ui/elements/manifest.json (npm run build)
+packages/vue/src/components
+packages/vue/src/index.ts
+packages/svelte/src/components
+packages/svelte/src/index.js
+packages/svelte/src/index.d.ts
