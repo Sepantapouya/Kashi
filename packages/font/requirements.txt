@@ -1,0 +1,6 @@
+# Build tools for the Kashi fonts (sources/build.sh and sources/config.yaml)
+gftools
+fontmake
+fonttools[ufo,woff]
+ufoLib2
+brotli
