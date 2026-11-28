@@ -7,11 +7,11 @@ import { withIconHtmlNotice, iconLicenseZipEntries } from "../../scripts/icon-at
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "../..");
-const { icons, categories, categoryGroups } = await import(join(root, "packages/icons/dist/index.js"));
+const { icons, categories, categoryGroups, coreIcons } = await import(join(root, "packages/icons/dist/index.js"));
 const version = JSON.parse(readFileSync(join(root, "packages/icons/package.json"), "utf8")).version;
 
 // فقط آیکون‌هایی که پنل برای دکمه‌های خودش لازم دارد باید حتماً وجود داشته باشند
-const chromeIcons = ["search", "close", "star", "plus", "download", "image", "copy", "apps", "clock", "sun", "moon", "maximize-diagonal", "minimize-diagonal", "heart", "component", "refresh"];
+const chromeIcons = ["search", "close", "star", "plus", "download", "image", "copy", "apps", "clock", "sun", "moon", "maximize-diagonal", "minimize-diagonal", "heart", "component", "refresh", "flame"];
 for (const n of chromeIcons) if (!icons[n]) throw new Error(`panel icon "${n}" is missing from @kashi-ui/icons`);
 
 const catIds = Object.keys(categories);
@@ -21,6 +21,8 @@ const data = {
   cats: catIds.map((c) => [c, categories[c]]),
   groups: categoryGroups.map((g) => [g.title, g.categories, g.id]),
   // [نام، عنوان فارسی، دسته، کلیدواژه‌ها، بدنهٔ SVG، نام کامپوننت React]
+  // آیکون‌های پرکاربرد به ترتیب اهمیت؛ پنل پیش‌فرض فقط این‌ها را نشان می‌دهد
+  core: coreIcons,
   icons: Object.entries(icons).map(([n, i]) => [n, i.title, catIndex[i.category], i.keywords.join(" "), i.body, i.component]),
 };
 
@@ -92,4 +94,4 @@ writeFileSync(join(downloads, "kashi-icons-figma-plugin.zip"), zip([
 // همان پنل به‌صورت صفحهٔ وب: دانلود SVG و PNG و کپی کد بیرون از فیگما
 writeFileSync(join(root, "apps/docs/public/icon-exporter.html"), ui);
 
-console.log(`figma-icons: ${data.icons.length} icons, ${data.cats.length} categories, ui ${(ui.length / 1024 / 1024).toFixed(1)} MB`);
+console.log(`figma-icons: ${data.icons.length} icons (${data.core.length} core), ${data.cats.length} categories, ui ${(ui.length / 1024 / 1024).toFixed(1)} MB`);

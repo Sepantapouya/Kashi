@@ -2,9 +2,9 @@
 // با جستجو، نتیجه‌ها جای گروه‌ها می‌آیند.
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from "react";
 import { CopyButton, EmptyState, Input, Kbd, SegmentedControl } from "@kashi-ui/react";
-import { categories, categoryGroups, icons, searchIcons, variants, type IconName, type IconVariant } from "@kashi-ui/icons";
+import { categories, categoryGroups, coreIcons, icons, isCoreIcon, searchIcons, variants, type IconName, type IconVariant } from "@kashi-ui/icons";
 import { Icon } from "@kashi-ui/icons/react";
-import { fa, useSlash, useVariant, variantLabels, withVariant } from "./iconShared";
+import { fa, useScope, useSlash, useVariant, variantLabels, withVariant, type IconScope } from "./iconShared";
 import { author } from "../data/author";
 import "../styles/icons.css";
 
@@ -16,7 +16,14 @@ for (const n of all) {
   if (!byCat.has(c)) byCat.set(c, []);
   byCat.get(c)!.push(n);
 }
-const inCat = (c: string) => byCat.get(c) ?? [];
+// پرکاربردهای هر دسته به ترتیب اهمیت؛ پیش‌نمایش کارت‌ها هم از همین‌ها
+const coreByCat = new Map<string, IconName[]>();
+for (const n of coreIcons as IconName[]) {
+  const c = icons[n].category;
+  if (!coreByCat.has(c)) coreByCat.set(c, []);
+  coreByCat.get(c)!.push(n);
+}
+const inCat = (c: string, scope: IconScope = "all") => (scope === "core" ? coreByCat.get(c) : byCat.get(c)) ?? [];
 const faNum = (n: number) => n.toLocaleString("fa-IR");
 
 const groupIcon: Record<string, IconName> = {
@@ -73,6 +80,7 @@ const faVer = (v: string) => v.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])
 export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
   const [query, setQuery] = useState("");
   const [variant, setVariant] = useVariant();
+  const [scope, setScope] = useScope();
   const [size, setSize] = useState("24");
   const [active, setActive] = useState(categoryGroups[0].id);
   const searchRef = useRef<HTMLInputElement>(null);
@@ -81,7 +89,10 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
 
   // نوشتن هیچ‌وقت منتظر رسم نتیجه‌ها نمی‌ماند؛ فهرست جستجو هم یک بار در زمان بیکاری ساخته می‌شود
   const q = useDeferredValue(query.trim());
-  const found = useMemo(() => (q ? searchIcons(q) : []), [q]);
+  const allFound = useMemo(() => (q ? searchIcons(q) as IconName[] : []), [q]);
+  // searchIcons پرکاربردها را اول می‌آورد؛ در دامنهٔ «پرکاربرد» بقیه فقط با یک دکمه دیده می‌شوند
+  const found = useMemo(() => (scope === "core" ? allFound.filter((n) => isCoreIcon(n)) : allFound), [allFound, scope]);
+  const hiddenCount = allFound.length - found.length;
   useEffect(() => {
     const warm = () => searchIcons("آ");
     if ("requestIdleCallback" in window) requestIdleCallback(warm); else setTimeout(warm, 300);
@@ -108,17 +119,20 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
   const groupsView = useMemo(() => (
           <div className="ix-groups">
             {categoryGroups.map((g) => {
-              const total = g.categories.reduce((n, c) => n + inCat(c).length, 0);
+              const cats = (g.categories as Category[]).filter((c) => inCat(c, scope).length > 0);
+              const total = cats.reduce((n, c) => n + inCat(c, scope).length, 0);
+              if (!total) return null;
               return (
                 <section key={g.id} id={`g-${g.id}`} className="ix-group" aria-labelledby={`gt-${g.id}`}>
                   <h2 id={`gt-${g.id}`} className="ix-h">
                     <span className="ix-h__icon" aria-hidden="true"><Icon name={groupIcon[g.id] ?? "grid"} size={18} /></span>
                     {g.title}
-                    <span>{faNum(g.categories.length)} دسته · {faNum(total)} آیکون</span>
+                    <span>{faNum(cats.length)} دسته · {faNum(total)} آیکون{scope === "core" ? " پرکاربرد" : ""}</span>
                   </h2>
                   <ul className="ix-cats" role="list">
-                    {(g.categories as Category[]).map((c) => {
-                      const list = inCat(c);
+                    {cats.map((c) => {
+                      const list = inCat(c, scope);
+                      const full = inCat(c).length;
                       return (
                         <li key={c}>
                           <a className={c === "black-friday" ? "ix-cat ix-cat--black-friday" : "ix-cat"} href={withVariant(`/docs/icons/category/${c}/`, variant)}>
@@ -127,7 +141,9 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
                             </span>
                             <span className="ix-cat__foot">
                               <span className="ix-cat__title">{categories[c]}</span>
-                              <span className="ix-cat__count">{faNum(list.length)}</span>
+                              <span className="ix-cat__count" title={scope === "core" ? `${faNum(list.length)} پرکاربرد از ${faNum(full)}` : undefined}>
+                                {faNum(list.length)}{scope === "core" && full > list.length && <span className="ix-cat__of"> / {faNum(full)}</span>}
+                              </span>
                               <span className="ix-cat__arrow" aria-hidden="true"><Icon name="arrow-left" size={14} /></span>
                             </span>
                           </a>
@@ -139,13 +155,13 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
               );
             })}
           </div>
-  ), [variant]);
+  ), [variant, scope]);
 
   const stats: [string, string][] = [
     [faNum(all.length), "آیکون"],
+    [faNum(coreIcons.length), "پرکاربرد"],
     [faNum(Object.keys(categories).length), "دسته"],
     [faNum(variants.length), "سبک"],
-    ["۲۰×۲۰", "شبکهٔ طراحی"],
     ["MIT", "رایگان، حتی تجاری"],
   ];
 
@@ -175,6 +191,7 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
               addonEnd={query ? undefined : <Kbd>/</Kbd>}
             />
           </div>
+          <ScopeSwitch scope={scope} onChange={setScope} />
           <p className="ix-popular">
             <span>مثلاً:</span>
             {popular.map((p) => <button key={p} type="button" className="ix-chip" onClick={() => { setQuery(p); searchRef.current?.focus(); }}><bdi>{p}</bdi></button>)}
@@ -192,12 +209,19 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
       </dl>
 
       {q && (
-        <section className="ix-results" aria-label="نتیجه‌های جستجو">
+        <section className="ix-results" data-scope={scope} aria-label="نتیجه‌های جستجو">
           <div className="ix-results__bar">
-            <p className="ib-count" aria-live="polite">{faNum(found.length)} نتیجه برای «{q}» در سبک {variantLabels[variant]}</p>
+            <p className="ib-count" aria-live="polite">{faNum(found.length)} نتیجه{scope === "core" ? " پرکاربرد" : ""} برای «{q}» در سبک {variantLabels[variant]}</p>
             <SegmentedControl size="sm" aria-label="اندازهٔ پیش‌نمایش" options={[16, 20, 24, 32].map((s) => ({ value: String(s), label: fa(s) }))} value={size} onChange={setSize} />
           </div>
-          {found.length === 0 ? (
+          {found.length === 0 && hiddenCount > 0 ? (
+            <EmptyState
+              title="در پرکاربردها نبود"
+              description={`${faNum(hiddenCount)} آیکون در مجموعهٔ کامل برای «${q}» پیدا شد.`}
+              actions={<button type="button" className="k-btn k-btn--secondary k-btn--sm" onClick={() => setScope("all")}>نمایش در همهٔ آیکون‌ها</button>}
+              bordered
+            />
+          ) : found.length === 0 ? (
             <EmptyState
               preset="noResults"
               title="آیکونی پیدا نشد"
@@ -206,7 +230,16 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
               bordered
             />
           ) : (
-            <IconGrid key={q} names={found} variant={variant} size={Number(size)} />
+            <>
+              <IconGrid key={q + scope} names={found} variant={variant} size={Number(size)} />
+              {hiddenCount > 0 && (
+                <p className="ix-more-scope">
+                  <button type="button" className="k-btn k-btn--tertiary k-btn--sm" onClick={() => setScope("all")}>
+                    و {faNum(hiddenCount)} آیکون دیگر در مجموعهٔ کامل<Icon name="arrow-left" size={14} />
+                  </button>
+                </p>
+              )}
+            </>
           )}
         </section>
       )}
@@ -279,6 +312,25 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
   );
 }
 
+/** «پرکاربرد» یا «همه»: پرکاربردها حدود ۲٬۶۰۰ آیکونی‌اند که در بیشتر محصول‌ها لازم می‌شوند */
+function ScopeSwitch({ scope, onChange }: { scope: IconScope; onChange: (s: IconScope) => void }) {
+  return (
+    <div className="ix-scope">
+      <SegmentedControl
+        size="sm"
+        aria-label="کدام آیکون‌ها"
+        options={[
+          { value: "core", label: `پرکاربرد · ${faNum(coreIcons.length)}` },
+          { value: "all", label: `همه · ${faNum(all.length)}` },
+        ]}
+        value={scope}
+        onChange={(v) => onChange(v as IconScope)}
+      />
+      <span className="ix-scope__hint">{scope === "core" ? "آیکون‌هایی که بیشتر محصول‌ها لازم دارند" : "پرکاربردها با نقطه مشخص‌اند و اول می‌آیند"}</span>
+    </div>
+  );
+}
+
 const PAGE = 120;
 
 /** شبکهٔ آیکون‌ها؛ هر کارت به صفحهٔ همان آیکون می‌رود.
@@ -300,7 +352,7 @@ export function IconGrid({ names, variant, size = 24, stroke = 1.5 }: { names: I
       <ul className="ib-grid" role="list" style={{ "--ib-size": `${size}px` } as React.CSSProperties}>
         {shown.map((n) => (
           <li key={n}>
-            <a className="ib-cell" href={withVariant(`/docs/icons/${n}/`, variant)} aria-label={`${icons[n].title} (${n})`} title={`${icons[n].title}\n${n}`}>
+            <a className="ib-cell" data-core={isCoreIcon(n) || undefined} href={withVariant(`/docs/icons/${n}/`, variant)} aria-label={`${icons[n].title} (${n})`} title={`${icons[n].title}\n${n}${isCoreIcon(n) ? "\nپرکاربرد" : ""}`}>
               <span className="ib-cell__art"><Icon name={n} size={size} strokeWidth={stroke} variant={variant} /></span>
               <span className="ib-cell__title">{icons[n].title}</span>
               <span className="ib-cell__name" dir="ltr">{n}</span>

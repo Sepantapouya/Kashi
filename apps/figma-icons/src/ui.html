@@ -82,6 +82,16 @@ svg { display: block; }
 .style:hover { color: var(--fg); background: var(--tile); }
 .style:active { transform: scale(0.96); }
 .style[aria-pressed="true"] { background: var(--fg); border-color: var(--fg); color: var(--bg); }
+/* پرکاربرد / همه */
+.scope { display: flex; gap: 4px; padding: 0 14px 8px; }
+.scope-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; block-size: 28px; border-radius: 9px; border: 1px solid var(--line); color: var(--muted); font-size: 11.5px; transition: background 0.15s, color 0.15s, border-color 0.15s; }
+.scope-btn svg { inline-size: 14px; block-size: 14px; flex: none; }
+.scope-btn:hover { color: var(--fg); background: var(--tile); }
+.scope-btn[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand); color: var(--brand); font-weight: 700; }
+.grid.mark-core .tile[data-core]::before { content: ""; position: absolute; inset-block-start: 5px; inset-inline-start: 5px; inline-size: 5px; block-size: 5px; border-radius: 50%; background: var(--brand); }
+.more-all { display: block; margin: 12px auto 4px; padding: 6px 14px; border-radius: 9px; border: 1px solid var(--line); color: var(--brand); font-size: 12px; }
+.more-all:hover { background: var(--brand-soft); }
+.more-all[hidden] { display: none; }
 
 /* ---------- میانه ---------- */
 .main { display: grid; grid-template-columns: clamp(186px, 30%, 210px) minmax(0, 1fr); min-height: 0; border-top: 1px solid var(--line); }
@@ -222,6 +232,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
       <button class="clear" id="clear" data-t-aria="clear" aria-label="پاک کردن جست‌وجو" data-icon="close"></button>
     </div>
     <div class="styles" id="styles" role="toolbar" data-t-aria="style" aria-label="سبک آیکون"></div>
+    <div class="scope" id="scope" role="toolbar" data-t-aria="scope" aria-label="کدام آیکون‌ها"></div>
   </header>
 
   <div class="main">
@@ -229,6 +240,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
     <section class="content" id="content">
       <div class="content-head"><b id="view-title"></b><span id="view-count"></span><span class="hint only-figma" data-t="hint">برای افزودن دوبار بزنید یا بکشید روی بوم</span></div>
       <div class="grid" id="grid" role="listbox" aria-multiselectable="true" data-t-aria="icons" aria-label="آیکون‌ها"></div>
+      <button class="more-all" id="more-all" hidden></button>
       <div class="more" id="more"></div>
     </section>
   </div>
@@ -292,7 +304,8 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
       hint: "برای افزودن دوبار بزنید یا بکشید روی بوم", copyName: "کپی نام", fav: "علاقه‌مندی", color: "رنگ", size: "اندازه", stroke: "ضخامت",
       comp: "کامپوننت", compTitle: "کامپوننت با ویژگی‌های Style و Size؛ رنگ از متغیر «Kashi Icons / icon»", dlSvg: "دانلود SVG", copy: "کپی",
       codeSvg: "کد SVG", codeReact: "کد React", codeHtml: "کد HTML", iconName: "نام آیکون",
-      all: "همه", favs: "علاقه‌مندی‌ها", recent: "استفادهٔ اخیر", allIcons: "همهٔ آیکون‌ها", result: "نتیجهٔ «%s»", nIcons: "%n آیکون",
+      all: "همه", favs: "علاقه‌مندی‌ها", core: "پرکاربرد", coreIcons: "آیکون‌های پرکاربرد", scope: "کدام آیکون‌ها",
+      scopeCore: "پرکاربرد · %n", scopeAll: "همه · %n", moreAll: "%n آیکون دیگر در مجموعهٔ کامل", coreTip: "پرکاربرد", recent: "استفادهٔ اخیر", allIcons: "همهٔ آیکون‌ها", result: "نتیجهٔ «%s»", nIcons: "%n آیکون",
       noResult: "آیکونی با این نام پیدا نشد", noFav: "هنوز علاقه‌مندی ندارید", noRecent: "هنوز آیکونی استفاده نکرده‌اید",
       noResultSub: "واژهٔ دیگری امتحان کنید؛ فارسی و انگلیسی هر دو کار می‌کنند.", noFavSub: "روی ستارهٔ پایین پنل بزنید تا آیکون اینجا بماند.", noRecentSub: "آیکون‌هایی که اضافه یا دانلود می‌کنید اینجا می‌آیند.",
       pick: "یک آیکون انتخاب کنید", nSelected: "%n آیکون انتخاب شده", hintFigma: "دوبار کلیک یا کشیدن: افزودن", hintWeb: "⌘ کلیک: چند آیکون با هم", hintMany: "⌘ کلیک: افزودن یا برداشتن",
@@ -312,7 +325,8 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
       hint: "Double-click or drag onto the canvas", copyName: "Copy name", fav: "Favorite", color: "Color", size: "Size", stroke: "Stroke",
       comp: "Component", compTitle: "Component with Style and Size properties; color from the “Kashi Icons / icon” variable", dlSvg: "Download SVG", copy: "Copy",
       codeSvg: "SVG code", codeReact: "React code", codeHtml: "HTML code", iconName: "Icon name",
-      all: "All", favs: "Favorites", recent: "Recently used", allIcons: "All icons", result: "Results for “%s”", nIcons: "%n icons",
+      all: "All", favs: "Favorites", core: "Popular", coreIcons: "Popular icons", scope: "Which icons",
+      scopeCore: "Popular · %n", scopeAll: "All · %n", moreAll: "%n more in the full set", coreTip: "Popular", recent: "Recently used", allIcons: "All icons", result: "Results for “%s”", nIcons: "%n icons",
       noResult: "No icon with that name", noFav: "No favorites yet", noRecent: "No recent icons yet",
       noResultSub: "Try another word. English and Persian both work.", noFavSub: "Tap the star at the bottom of the panel to keep an icon here.", noRecentSub: "Icons you add or download show up here.",
       pick: "Select an icon", nSelected: "%n icons selected", hintFigma: "Double-click or drag to add", hintWeb: "⌘-click to pick several", hintMany: "⌘-click to add or remove",
@@ -355,11 +369,20 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
   var COLORS = ["currentColor", "#15171c", "#ffffff", "#0b8077", "#2740ed", "#f98307", "#e51d2a"];
 
   // ---------- داده ----------
-  var NAMES = [], BY = {}, CAT_COUNT = {};
+  var NAMES = [], BY = {}, CAT_COUNT = {}, CORE_COUNT = {};
+  // رتبهٔ پرکاربردها: هرچه کوچک‌تر، رایج‌تر
+  var CORE = {}; (DATA.core || []).forEach(function (n, i) { CORE[n] = i; });
+  function isCore(n) { return CORE[n] !== undefined; }
+  // پرکاربردها اول و به ترتیب اهمیت، بعد بقیه به ترتیب کاتالوگ
+  function coreFirst(names) {
+    var a = names.filter(isCore).sort(function (x, y) { return CORE[x] - CORE[y]; });
+    return a.concat(names.filter(function (n) { return !isCore(n); }));
+  }
   DATA.icons.forEach(function (row) {
     var icon = { n: row[0], t: row[1], c: DATA.cats[row[2]][0], k: row[3], b: row[4], comp: row[5] };
     NAMES.push(icon.n); BY[icon.n] = icon;
     CAT_COUNT[icon.c] = (CAT_COUNT[icon.c] || 0) + 1;
+    if (CORE[icon.n] !== undefined) CORE_COUNT[icon.c] = (CORE_COUNT[icon.c] || 0) + 1;
   });
   var CAT_LABEL = {}; DATA.cats.forEach(function (c) { CAT_LABEL[c[0]] = c[1]; });
   function fold(s) {
@@ -376,7 +399,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
   }
 
   // ---------- وضعیت ----------
-  var state = { variant: "light", size: 24, sw: 1.5, color: "currentColor", cat: "all", favs: [], recent: [], theme: null, panel: "normal", lang: /^fa\b/i.test(navigator.language || "") ? "fa" : "en" };
+  var state = { variant: "light", size: 24, sw: 1.5, color: "currentColor", cat: "all", scope: "core", favs: [], recent: [], theme: null, panel: "normal", lang: /^fa\b/i.test(navigator.language || "") ? "fa" : "en" };
   var q = "";
   var selected = [];
   var focus = null;
@@ -385,7 +408,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
   var PAGE = 168;
 
   function save() {
-    var s = { variant: state.variant, size: state.size, sw: state.sw, color: state.color, favs: state.favs, recent: state.recent, theme: state.theme, panel: state.panel, lang: state.lang };
+    var s = { variant: state.variant, size: state.size, sw: state.sw, color: state.color, scope: state.scope, favs: state.favs, recent: state.recent, theme: state.theme, panel: state.panel, lang: state.lang };
     if (inFigma) parent.postMessage({ pluginMessage: { type: "save", state: s } }, "*");
     else try { localStorage.setItem("kashi-icons", JSON.stringify(s)); } catch (e) {}
   }
@@ -449,13 +472,34 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
     return '<button class="cat" data-cat="' + id + '" title="' + label + '" aria-current="' + (state.cat === id) + '">' + (icon && BY[icon] ? chrome(icon, 16) : "") + "<span>" + label + "</span><em>" + fa(count) + "</em></button>";
   }
   function firstOf(cat) { for (var i = 0; i < NAMES.length; i++) if (BY[NAMES[i]].c === cat) return NAMES[i]; }
+  function countOf(c) { return (state.scope === "core" ? CORE_COUNT[c] : CAT_COUNT[c]) || 0; }
   function renderSide() {
-    var h = catButton("all", t("all"), NAMES.length, "apps") + catButton("fav", t("favs"), state.favs.length, "star") + catButton("recent", t("recent"), state.recent.length, "clock");
+    var core = state.scope === "core";
+    var h = catButton("all", core ? t("core") : t("all"), core ? DATA.core.length : NAMES.length, core ? "flame" : "apps") + catButton("fav", t("favs"), state.favs.length, "star") + catButton("recent", t("recent"), state.recent.length, "clock");
     DATA.groups.forEach(function (g) {
-      h += "<h4>" + (state.lang === "en" ? GROUP_EN[g[2]] || g[0] : g[0]) + "</h4>" + g[1].map(function (c) { return catButton(c, catLabel(c), CAT_COUNT[c] || 0, firstOf(c)); }).join("");
+      // در حالت پرکاربرد، دسته‌ای که پرکاربرد ندارد پنهان می‌شود
+      var cats = g[1].filter(function (c) { return countOf(c) > 0; });
+      if (!cats.length) return;
+      h += "<h4>" + (state.lang === "en" ? GROUP_EN[g[2]] || g[0] : g[0]) + "</h4>" + cats.map(function (c) { return catButton(c, catLabel(c), countOf(c), firstOf(c)); }).join("");
     });
     $("side").innerHTML = h;
   }
+  // «پرکاربرد / همه»
+  function renderScope() {
+    $("scope").innerHTML = ["core", "all"].map(function (s) {
+      return '<button class="scope-btn" data-s="' + s + '" aria-pressed="' + (state.scope === s) + '">' + (s === "core" ? chrome("flame", 14) : chrome("apps", 14)) + t(s === "core" ? "scopeCore" : "scopeAll", s === "core" ? DATA.core.length : NAMES.length) + "</button>";
+    }).join("");
+  }
+  function setScope(s) {
+    if (state.scope === s) return;
+    state.scope = s;
+    if (state.cat !== "all" && state.cat !== "fav" && state.cat !== "recent" && !countOf(state.cat)) state.cat = "all";
+    renderScope(); renderSide(); filter(); $("content").scrollTop = 0; save();
+  }
+  $("scope").addEventListener("click", function (e) {
+    var b = e.target.closest(".scope-btn"); if (b) setScope(b.getAttribute("data-s"));
+  });
+  $("more-all").addEventListener("click", function () { setScope("all"); });
   $("side").addEventListener("click", function (e) {
     var b = e.target.closest(".cat"); if (!b) return;
     state.cat = b.getAttribute("data-cat");
@@ -470,26 +514,36 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
     var title;
     if (q) {
       var f = fold(q);
-      list = index().filter(function (r) { return r[1].indexOf(f) !== -1; }).map(function (r) { return r[0]; });
+      list = coreFirst(index().filter(function (r) { return r[1].indexOf(f) !== -1; }).map(function (r) { return r[0]; }));
       title = t("result", undefined, q);
     } else if (state.cat === "fav") { list = state.favs.filter(function (n) { return BY[n]; }); title = t("favs"); }
     else if (state.cat === "recent") { list = state.recent.filter(function (n) { return BY[n]; }); title = t("recent"); }
-    else if (state.cat === "all") { list = NAMES; title = t("allIcons"); }
-    else { list = NAMES.filter(function (n) { return BY[n].c === state.cat; }); title = catLabel(state.cat); }
+    else if (state.cat === "all") { list = state.scope === "core" ? DATA.core.filter(function (n) { return BY[n]; }) : NAMES; title = state.scope === "core" ? t("coreIcons") : t("allIcons"); }
+    else { list = coreFirst(NAMES.filter(function (n) { return BY[n].c === state.cat; })); title = catLabel(state.cat); }
+    // در حالت پرکاربرد بقیه پنهان‌اند و فقط شمارشان با یک دکمه می‌آید (علاقه‌مندی‌ها و اخیر دست نمی‌خورند)
+    var hidden = 0;
+    if (state.scope === "core" && (q || (state.cat !== "fav" && state.cat !== "recent"))) {
+      var full = list.length;
+      list = list.filter(isCore);
+      hidden = full - list.length;
+    }
+    $("more-all").hidden = !hidden;
+    if (hidden) $("more-all").textContent = t("moreAll", hidden);
+    $("grid").classList.toggle("mark-core", state.scope === "all");
     $("view-title").textContent = title;
     $("view-count").textContent = t("nIcons", list.length);
     shown = 0;
     $("grid").innerHTML = "";
     if (!list.length) {
-      var msg = q ? t("noResult") : state.cat === "fav" ? t("noFav") : t("noRecent");
-      var sub = q ? t("noResultSub") : state.cat === "fav" ? t("noFavSub") : t("noRecentSub");
+      var msg = q && hidden ? t("moreAll", hidden) : q ? t("noResult") : state.cat === "fav" ? t("noFav") : t("noRecent");
+      var sub = q && hidden ? "" : q ? t("noResultSub") : state.cat === "fav" ? t("noFavSub") : t("noRecentSub");
       $("grid").innerHTML = '<div class="empty" style="grid-column:1/-1">' + chrome(q ? "search" : state.cat === "fav" ? "star" : "clock", 40) + "<b>" + msg + "</b>" + sub + "</div>";
     }
     more();
   }
   function tileHtml(n) {
     var sel = selected.indexOf(n) !== -1;
-    return '<button class="tile" role="option" draggable="true" data-n="' + n + '" aria-selected="' + sel + '" title="' + titleOf(n) + '">' + uiSvg(n, 24) + (state.favs.indexOf(n) !== -1 ? '<i class="fav"></i>' : "") + "</button>";
+    return '<button class="tile" role="option" draggable="true" data-n="' + n + '"' + (isCore(n) ? " data-core" : "") + ' aria-selected="' + sel + '" title="' + titleOf(n) + (isCore(n) ? " · " + t("coreTip") : "") + '">' + uiSvg(n, 24) + (state.favs.indexOf(n) !== -1 ? '<i class="fav"></i>' : "") + "</button>";
   }
   function more() {
     if (shown >= list.length) return;
@@ -799,7 +853,7 @@ body.web #dl-svg { flex: 1; background: var(--brand); color: var(--brand-fg); bo
     document.title = t("brand");
     $("lang-toggle").textContent = en ? "فا" : "EN";
     $("total").innerHTML = t("total", NAMES.length) + ' · <bdi dir="ltr">v' + DATA.version + "</bdi>";
-    renderStyles(); renderSide(); renderControls();
+    renderStyles(); renderScope(); renderSide(); renderControls();
     if (booted) { filter(); renderInspector(); }
     if (inFigma) parent.postMessage({ pluginMessage: { type: "lang", lang: state.lang } }, "*");
   }

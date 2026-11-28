@@ -16,6 +16,17 @@ import { IconSearch, Icon } from "@kashi-ui/icons/react";
 
 هر کامپوننت فقط طرح خودش را دارد و tree-shake می‌شود: سه آیکون حدود ۴ کیلوبایت gzip. `<Icon name>` برای نام‌های پویاست و همهٔ آیکون‌ها را به باندل می‌آورد؛ اگر نام‌ها معلوم‌اند، آیکون‌ها را جدا import کنید.
 
+### پرکاربردها
+
+حدود ۲٬۶۰۰ آیکون پرکاربردند (`coreIcons`، به ترتیب اهمیت؛ از آمار Material Symbols، هم‌نظری شش مجموعهٔ رایج دیگر و استفادهٔ خود کاشی). `searchIcons` آن‌ها را اول برمی‌گرداند و سایت و پلاگین‌های فیگما پیش‌فرض فقط آن‌ها را نشان می‌دهند. برای `<Icon name>` سبک‌تر (حدود یک‌سوم):
+
+```tsx
+import { Icon } from "@kashi-ui/icons/core/react"; // core/vue و core (iconSvg، searchIcons) هم هست
+import { isCoreIcon } from "@kashi-ui/icons";
+```
+
+اسپرایت پرکاربردها: `@kashi-ui/icons/sprite-core.svg` (و `sprite-core-<variant>.svg`).
+
 ```vue
 <script setup>
 import { IconSearch, Icon } from "@kashi-ui/icons/vue";

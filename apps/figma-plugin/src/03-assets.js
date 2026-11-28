@@ -9,7 +9,7 @@ const svgOf = (inner, sw) =>
   `<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#000" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${inner.replace(/currentColor/g, "#000")}</svg>`;
 
 /**
- * تنظیمات آیکون از پنل: export = صفحهٔ کامل آیکون‌ها، styles = سبک‌ها (یک یا چند)، stroke = ضخامت خط.
+ * تنظیمات آیکون از پنل: export = "core" (فقط پرکاربردها)، true (همهٔ آیکون‌ها) یا false (فقط آیکون‌های کیت)، styles = سبک‌ها (یک یا چند)، stroke = ضخامت خط.
  * سبک light همیشه ساخته می‌شود چون کامپوننت‌های کیت از آن استفاده می‌کنند؛ اگر export خاموش باشد
  * فقط آیکون‌هایی ساخته می‌شوند که خود کیت لازم دارد.
  */
@@ -17,30 +17,40 @@ function iconOptions() {
   const o = S.opts || {};
   const styles = (o.iconStyles && o.iconStyles.length ? o.iconStyles : ["light"]).filter((v) => STYLE_TITLES[v]);
   const stroke = Number(o.iconStroke) > 0 ? Number(o.iconStroke) : 1;
-  return { exportAll: o.exportIcons !== false, styles: styles.length ? styles : ["light"], stroke };
+  const set = o.exportIcons === false ? "kit" : o.exportIcons === "core" ? "core" : "all";
+  return { exportAll: set !== "kit", set, styles: styles.length ? styles : ["light"], stroke };
 }
 
 /** صفحه‌های آیکون و لوگو؛ هر کدام کامپوننت با کلید ثابت تا در به‌روزرسانی‌ها instance ها وصل بمانند */
 function buildAssets() {
   const root = kitPage("🧩", "Assets", "آیکون‌ها و لوگوها", "");
-  const { exportAll, styles, stroke } = iconOptions();
-  const count = exportAll ? Object.keys(ICONS).length : ICON_USED.length;
+  const { exportAll, set, styles, stroke } = iconOptions();
+  const names = iconNamesFor(set);
+  const count = names.length;
   const strokeFa = fa(String(stroke).replace(".", "٫"));
   // light همیشه اول؛ صفحهٔ «Icons» همان کلیدهای نسخه‌های قبلی را نگه می‌دارد
   const order = ["light"].concat(exportAll ? styles.filter((v) => v !== "light") : []);
   for (const style of order) {
     const title = style === "light" ? "Icons · آیکون‌ها" : `Icons ${STYLE_TITLES[style]} · آیکون‌ها، سبک ${STYLE_TITLES[style]}`;
     const desc = exportAll
-      ? `${fa(count)} آیکون ۲۰×۲۰ با خط ${strokeFa} در ${fa(Object.keys(ICON_CATEGORIES).length)} دسته، سبک ${STYLE_TITLES[style]}. در پنل Assets هم پوشه‌بندی شده‌اند و در طرح‌ها با Instance swap عوض می‌شوند.`
+      ? `${fa(count)} آیکون${set === "core" ? " پرکاربرد" : ""} ۲۰×۲۰ با خط ${strokeFa}، سبک ${STYLE_TITLES[style]}. در پنل Assets هم پوشه‌بندی شده‌اند و در طرح‌ها با Instance swap عوض می‌شوند.${set === "core" ? ` بقیهٔ ${fa(Object.keys(ICONS).length - count)} آیکون در پلاگین «آیکون‌های کاشی» یا با گزینهٔ «همهٔ آیکون‌ها» در دسترس است.` : ""}`
       : `${fa(count)} آیکونی که کامپوننت‌های کیت به کار می‌برند. برای همهٔ ${fa(Object.keys(ICONS).length)} آیکون، «ساخت صفحهٔ آیکون‌ها» را در پنل پلاگین روشن کنید.`;
-    section(root, title, desc, (holder) => buildIcons(holder, style, order.length > 1, exportAll, stroke), { stack: true });
+    section(root, title, desc, (holder) => buildIcons(holder, style, order.length > 1, names, stroke), { stack: true });
   }
   section(root, "Bank logos · لوگوی بانک‌ها", `${fa(BANKS.length)} لوگوی بانک و درگاه پرداخت از @kashi-ui/bank-logos.`, buildBankLogos);
 }
 
 /** هر دسته یک بلوک با عنوان و شبکهٔ خودش؛ نام کامپوننت «Icon / [سبک /] دسته / نام» تا پنل Assets پوشه‌بندی شود */
-function buildIcons(holder, style, multi, exportAll, stroke) {
-  const names = exportAll ? Object.keys(ICONS) : ICON_USED;
+/** پرکاربردها همیشه آیکون‌های خود کیت را هم دارند تا instance ها وصل بمانند */
+function iconNamesFor(set) {
+  if (set === "kit") return ICON_USED;
+  if (set === "all") return Object.keys(ICONS);
+  const core = {};
+  for (const n of ICON_CORE.concat(ICON_USED)) if (ICONS[n]) core[n] = true;
+  return Object.keys(ICONS).filter((n) => core[n]);
+}
+
+function buildIcons(holder, style, multi, names, stroke) {
   const byCat = {};
   for (const name of names) (byCat[ICON_CATEGORY[name]] = byCat[ICON_CATEGORY[name]] || []).push(name);
   for (const [cat, title] of Object.entries(ICON_CATEGORIES)) {

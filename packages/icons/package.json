@@ -23,6 +23,18 @@
       "svelte": "./dist/svelte/index.js",
       "default": "./dist/svelte/index.js"
     },
+    "./core": {
+      "types": "./dist/core/index.d.ts",
+      "default": "./dist/core/index.js"
+    },
+    "./core/react": {
+      "types": "./dist/core/react.d.ts",
+      "default": "./dist/core/react.js"
+    },
+    "./core/vue": {
+      "types": "./dist/core/vue.d.ts",
+      "default": "./dist/core/vue.js"
+    },
     "./svg/*": "./dist/svg/*",
     "./sprite.svg": "./dist/sprite.svg",
     "./sprite-*.svg": "./dist/sprite-*.svg",

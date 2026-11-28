@@ -21,7 +21,7 @@
 .ib-specs__show span:nth-child(3n + 2) { color: var(--k-text-brand, var(--k-text-primary)); }
 .ib-specs__stats {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   margin: 0;
   border-block-start: 1px solid var(--k-border-secondary);
 }
@@ -424,3 +424,22 @@
 .nw-cat .ib-grid { margin: 0; padding: 0; list-style: none; }
 .nw-cat .ib-cell { --ib-size: 24px; }
 .nw-cat .ib-cell svg { inline-size: 24px; block-size: 24px; }
+
+/* پرکاربرد / همه */
+.ix-scope { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2) var(--k-space-3); margin-block-end: var(--k-space-3); }
+.ix-scope__hint { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.ix-cat__of { color: var(--k-text-tertiary); font-weight: normal; }
+.ix-more-scope { display: flex; justify-content: center; margin: var(--k-space-4) 0 0; }
+/* نقطهٔ «پرکاربرد» روی کارت آیکون */
+.ib-cell { position: relative; }
+.ib-cell[data-core]::after {
+  content: ""; position: absolute; inset-block-start: 7px; inset-inline-start: 7px;
+  inline-size: 6px; block-size: 6px; border-radius: 50%;
+  background: var(--k-bg-brand);
+}
+.ib-split { display: flex; align-items: center; gap: var(--k-space-2); margin: var(--k-space-5) 0 var(--k-space-3); font-size: var(--k-text-md); }
+.ib-split svg { color: var(--k-text-brand); }
+.ib-split span { color: var(--k-text-tertiary); font-size: var(--k-text-sm); font-weight: normal; }
+.ib-split--rest { margin-block-start: var(--k-space-8); color: var(--k-text-secondary); }
+/* وقتی فقط پرکاربردها نمایش داده می‌شوند، نقطه چیزی را متمایز نمی‌کند */
+.ix-results[data-scope="core"] .ib-cell[data-core]::after { display: none; }

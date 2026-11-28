@@ -60,3 +60,18 @@ export function VariantPicker({ value, onChange }: { value: IconVariant; onChang
     />
   );
 }
+
+/** دامنهٔ نمایش آیکون‌ها: «پرکاربرد» (پیش‌فرض) یا «همه»؛ انتخاب کاربر در مرورگر می‌ماند */
+export type IconScope = "core" | "all";
+const SCOPE_KEY = "kashi-icons-scope";
+export function useScope(): [IconScope, (s: IconScope) => void] {
+  const [s, setS] = useState<IconScope>("core");
+  useEffect(() => {
+    try { if (localStorage.getItem(SCOPE_KEY) === "all") setS("all"); } catch {}
+  }, []);
+  const set = (next: IconScope) => {
+    setS(next);
+    try { localStorage.setItem(SCOPE_KEY, next); } catch {}
+  };
+  return [s, set];
+}

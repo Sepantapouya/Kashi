@@ -68,7 +68,9 @@
 
   <fieldset id="iconSet">
     <legend>آیکون‌ها</legend>
-    <label><input type="checkbox" id="exportIcons" checked /> ساخت صفحهٔ همهٔ آیکون‌ها <small id="iconTotal"></small></label>
+    <label><input type="radio" name="iconSet" value="core" checked /> آیکون‌های پرکاربرد <small id="coreTotal"></small></label>
+    <label><input type="radio" name="iconSet" value="all" /> همهٔ آیکون‌ها <small id="iconTotal"></small></label>
+    <label><input type="radio" name="iconSet" value="kit" /> فقط آیکون‌هایی که کیت لازم دارد</label>
     <div id="iconOpts">
       <div class="sub">سبک <small class="muted">(یک یا چند سبک)</small></div>
       <div class="styles" id="styles"></div>
@@ -104,21 +106,23 @@
   $("styles").innerHTML = Object.keys(STYLES).map((v) => `<label><input type="checkbox" name="style" value="${v}"${v === "light" ? " checked" : ""} />${PREVIEWS[v] || ""}<span dir="ltr">${STYLES[v]}</span></label>`).join("");
   $("stroke").innerHTML = STROKES.map((w) => `<label><input type="radio" name="stroke" value="${w}"${w === 1 ? " checked" : ""} />${fa(w)}</label>`).join("");
   $("iconTotal").textContent = `(${fa(ICON_TOTAL)} آیکون)`;
+  $("coreTotal").textContent = `(${fa(ICON_CORE_TOTAL)} آیکون، فایل سبک‌تر)`;
+  const iconSet = () => document.querySelector('input[name="iconSet"]:checked').value;
   const chosenStyles = () => [...document.querySelectorAll('input[name="style"]:checked')].map((i) => i.value);
   const chosenStroke = () => Number(document.querySelector('input[name="stroke"]:checked').value);
   function syncIcons() {
-    const on = $("exportIcons").checked && $("components").checked;
+    const on = iconSet() !== "kit" && $("components").checked;
     $("iconOpts").setAttribute("aria-disabled", String(!on));
-    $("exportIcons").disabled = !$("components").checked;
+    for (const r of document.querySelectorAll('input[name="iconSet"]')) r.disabled = !$("components").checked;
     const styles = chosenStyles();
-    const total = ICON_TOTAL * styles.length;
+    const total = (iconSet() === "core" ? ICON_CORE_TOTAL : ICON_TOTAL) * styles.length;
     for (const svg of $("styles").querySelectorAll("svg")) svg.setAttribute("stroke-width", chosenStroke());
     $("iconHint").innerHTML = !styles.length
       ? `<span class="warn">حداقل یک سبک انتخاب کنید.</span>`
       : `${fa(total)} کامپوننت آیکون، هر سبک در یک صفحهٔ جدا.` + (total > 9000 ? ` <span class="warn">ساخت چند سبک ممکن است چند دقیقه طول بکشد و فایل را سنگین کند.</span>` : "");
     $("build").disabled = on && !styles.length;
   }
-  for (const el of document.querySelectorAll("#exportIcons, #components, #styles input, #stroke input")) el.addEventListener("change", syncIcons);
+  for (const el of document.querySelectorAll('input[name="iconSet"], #components, #styles input, #stroke input')) el.addEventListener("change", syncIcons);
   syncIcons();
   $("build").onclick = () => {
     $("build").disabled = true;
@@ -128,7 +132,7 @@
       components: $("components").checked,
       theme: document.querySelector('input[name="theme"]:checked').value,
       font: $("font").value,
-      exportIcons: $("exportIcons").checked,
+      exportIcons: iconSet() === "core" ? "core" : iconSet() === "all",
       iconStyles: chosenStyles(),
       iconStroke: chosenStroke(),
     } }, "*");

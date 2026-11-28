@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { palette, space, radius, font, shadow, themes, contrastThemes } from "../../packages/tokens/src/tokens.js";
 import { icons as ICON_SOURCE, categories as ICON_CATEGORIES } from "../../packages/icons/src/icons.js";
+import { coreIcons as ICON_CORE } from "../../packages/icons/src/core.js";
 import { renderBody, variants as ICON_VARIANTS } from "../../packages/icons/src/render.js";
 import { withIconHtmlNotice, iconJsNotice, iconLicenseZipEntries } from "../../scripts/icon-attribution.mjs";
 
@@ -203,6 +204,8 @@ const code = [
   // آیکون‌ها از همان منبع @kashi-ui/icons؛ فیگما و کد همیشه یک شکل دارند
   `const ICONS = ${JSON.stringify(Object.fromEntries(Object.entries(ICON_SOURCE).map(([n, i]) => [n, i.body])))};`,
   `const ICON_USED = ${JSON.stringify(usedIcons)};`,
+  // آیکون‌های پرکاربرد (src/core.js)؛ گزینهٔ پیش‌فرض صفحهٔ آیکون‌ها فقط این‌ها را می‌سازد
+  `const ICON_CORE = ${JSON.stringify(ICON_CORE)};`,
   `const ICON_RENDER = (function () {\n${renderSrc}\nreturn { renderBody, variants };\n})();`,
   `const ICON_TITLES = ${JSON.stringify(Object.fromEntries(Object.entries(ICON_SOURCE).map(([n, i]) => [n, i.title])))};`,
   // دسته‌ها به همان ترتیب صفحهٔ آیکون‌های سایت
@@ -227,7 +230,7 @@ const previewIcon = ICON_SOURCE["heart"] ? "heart" : Object.keys(ICON_SOURCE)[0]
 const previews = Object.fromEntries(ICON_VARIANTS.map((v) => [v, `<svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${renderBody(ICON_SOURCE[previewIcon].body, v, { uid: `p-${v}` })}</svg>`]));
 const ui = withIconHtmlNotice(readFileSync(join(here, "src/ui.html"), "utf8")
   .replace("/*KASHI_FONT*/", `@font-face { font-family: "Vazirmatn"; src: url(data:font/woff2;base64,${fontB64}) format("woff2"); font-weight: 100 900; font-display: block; }`)
-  .replace("/*KASHI_PREVIEWS*/", `const PREVIEWS = ${JSON.stringify(previews)}; const ICON_TOTAL = ${Object.keys(ICON_SOURCE).length};`));
+  .replace("/*KASHI_PREVIEWS*/", `const PREVIEWS = ${JSON.stringify(previews)}; const ICON_TOTAL = ${Object.keys(ICON_SOURCE).length}; const ICON_CORE_TOTAL = ${ICON_CORE.length};`));
 writeFileSync(join(out, "ui.html"), ui);
 // هر دو manifest کار می‌کنند: ریشه به plugin/ اشاره می‌کند و این یکی به فایل‌های کنار خودش
 const manifest = JSON.parse(readFileSync(join(here, "manifest.json"), "utf8"));

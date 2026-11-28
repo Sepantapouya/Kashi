@@ -217,5 +217,13 @@ const kept = multi.figma.root.findAll((n) => n.type === "COMPONENT" && n.name.st
 console.log(`  icons off: ${kept} icons kept for the kit`);
 assert.ok(kept > 20 && kept < 400, `only kit icons kept, got ${kept}`);
 assert.ok(!libIcon.removed, "plus icon component kept in place");
+// گزینهٔ پیش‌فرض پنل: فقط پرکاربردها (به‌علاوهٔ آیکون‌های خود کیت)
+await multi.figma.ui.onmessage({ type: "build", components: true, theme: "dark", font: "Vazirmatn", exportIcons: "core", iconStyles: ["light"], iconStroke: 1.5 });
+const coreRun = multi.figma._messages.filter((m) => m.type === "done").pop().summary;
+assert.equal(coreRun.errors.length, 0, coreRun.errors.join(" | "));
+const coreCount = multi.figma.root.findAll((n) => n.type === "COMPONENT" && n.name.startsWith("Icon / ")).length;
+console.log(`  core icons: ${coreCount}`);
+assert.ok(coreCount > 2000 && coreCount < 3500, `core set built, got ${coreCount}`);
+assert.ok(!libIcon.removed, "plus icon component still kept");
 
 console.log("✓ figma plugin OK");

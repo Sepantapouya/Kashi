@@ -3,7 +3,7 @@ import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { EmptyState, Input, Kbd, SegmentedControl, Slider } from "@kashi-ui/react";
 import { IconGrid } from "./IconCatalog";
 import { VariantPicker, fa, useSlash, useVariant } from "./iconShared";
-import { categories, icons, searchIcons, type IconName } from "@kashi-ui/icons";
+import { categories, coreIcons, icons, isCoreIcon, searchIcons, type IconName } from "@kashi-ui/icons";
 import { Icon } from "@kashi-ui/icons/react";
 import "../styles/icons.css";
 
@@ -16,6 +16,7 @@ const showcase: IconName[] = ["home", "search", "calendar", "user", "bell", "wal
 export function IconSpecs() {
   const stats = [
     [fa(all.length), "آیکون"],
+    [fa(coreIcons.length), "پرکاربرد"],
     [fa(catKeys.length), "دسته"],
     ["۲۰×۲۰", "شبکه"],
     ["۱٫۵", "ضخامت خط"],
@@ -66,7 +67,12 @@ export function IconBrowser({ category }: { category: Category }) {
   useSlash(searchRef);
 
   const q = useDeferredValue(query.trim());
-  const inCat = useMemo(() => all.filter((n) => icons[n].category === category), [category]);
+  // پرکاربردهای دسته اول و به ترتیب اهمیت، بعد بقیه به ترتیب کاتالوگ
+  const inCat = useMemo(() => {
+    const list = all.filter((n) => icons[n].category === category);
+    const rank = new Map(coreIcons.map((n, i) => [n, i]));
+    return [...list.filter((n) => rank.has(n)).sort((a, b) => rank.get(a)! - rank.get(b)!), ...list.filter((n) => !rank.has(n))];
+  }, [category]);
   const found = useMemo(() => {
     if (!q) return inCat;
     const hits = new Set(searchIcons(q));
@@ -103,8 +109,23 @@ export function IconBrowser({ category }: { category: Category }) {
       {found.length === 0 ? (
         <EmptyState title="آیکونی پیدا نشد" description={`در این دسته برای «${q}» نتیجه‌ای نبود.`} />
       ) : (
-        <IconGrid key={q} names={found} variant={variant} size={Number(size)} stroke={stroke} />
+        <CoreSplit names={found} render={(names) => <IconGrid key={q + names.length} names={names} variant={variant} size={Number(size)} stroke={stroke} />} />
       )}
     </div>
+  );
+}
+
+/** پرکاربردها و بقیه در دو بخش جدا؛ اگر یکی خالی باشد، بی‌عنوان */
+function CoreSplit({ names, render }: { names: IconName[]; render: (names: IconName[]) => React.ReactNode }) {
+  const core = names.filter((n) => isCoreIcon(n));
+  const rest = names.filter((n) => !isCoreIcon(n));
+  if (!core.length || !rest.length) return <>{render(names)}</>;
+  return (
+    <>
+      <h2 className="ib-split"><Icon name="star" size={16} />پرکاربرد<span>{fa(core.length)}</span></h2>
+      {render(core)}
+      <h2 className="ib-split ib-split--rest">بقیهٔ آیکون‌های این دسته<span>{fa(rest.length)}</span></h2>
+      {render(rest)}
+    </>
   );
 }

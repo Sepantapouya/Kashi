@@ -5,9 +5,11 @@
 //   dist/svelte/       Icon.svelte و دادهٔ هر آیکون (iconSearch، ...) برای Svelte
 //   dist/render.js     ساخت شش سبک (light، bold، bulk، two-tone، broken، curved) از طرح خطی
 //   dist/svg/*.svg     فایل جدا برای هر آیکون؛ سبک‌های دیگر در dist/svg/<variant>/
+//   dist/core/         همان API فقط با آیکون‌های پرکاربرد (src/core.js)؛ <Icon name> سبک‌تر و فهرست کوتاه‌تر
 //   dist/sprite.svg    همهٔ آیکون‌ها به شکل <symbol> برای <use href>؛ سبک‌های دیگر در dist/sprite-<variant>.svg
 import { mkdirSync, readFileSync, writeFileSync, rmSync, copyFileSync } from "node:fs";
 import { icons, categories, categoryGroups, aliases } from "./src/icons.js";
+import { coreIcons } from "./src/core.js";
 // هر دسته دقیقاً در یک گروه
 {
   const used = categoryGroups.flatMap((g) => g.categories);
@@ -36,6 +38,13 @@ for (const [old, to] of Object.entries(aliases)) {
   if (icons[old] || !icons[to] || seen.has(pascal(old))) throw new Error(`bad alias ${old} → ${to}`);
 }
 const aliasNames = Object.keys(aliases);
+// پرکاربردها: هر نام یک بار و همه از آیکون‌های اصلی (نه نام قدیمی)
+{
+  const set = new Set(coreIcons);
+  if (set.size !== coreIcons.length) throw new Error("src/core.js has duplicate names");
+  for (const n of coreIcons) if (!icons[n]) throw new Error(`core icon ${n} does not exist; run node scripts/core.mjs`);
+}
+const coreSet = new Set(coreIcons);
 
 // این دو فضای نام نشان رسمی‌اند؛ SVG آن‌ها در شش سبک عیناً یکسان است.
 // exports مسیر سبک را به فایل پایه می‌رساند تا آرشیو npm فایل تکراری نداشته باشد.
@@ -59,14 +68,21 @@ copyFileSync("src/render.js", "dist/render.js");
 
 const data = Object.fromEntries(names.map((n) => [n, Object.assign({ component: pascal(n) }, icons[n])]));
 
-writeFileSync("dist/index.js", `// @kashi-ui/icons — این فایل خودکار ساخته شده است
-import { renderBody, variants } from "./render.js";
-export const categories = ${JSON.stringify(categories)};
-export const categoryGroups = ${JSON.stringify(categoryGroups)};
-export const icons = ${JSON.stringify(data)};
+// index.js و core/index.js یک قالب دارند؛ نسخهٔ core فقط آیکون‌های پرکاربرد و دسته‌های آن‌ها را دارد
+const coreCats = new Set(coreIcons.map((n) => icons[n].category));
+const indexModule = (core) => `// @kashi-ui/icons${core ? "/core" : ""} — این فایل خودکار ساخته شده است
+import { renderBody, variants } from "${core ? "../" : "./"}render.js";
+export const categories = ${JSON.stringify(core ? Object.fromEntries(Object.entries(categories).filter(([c]) => coreCats.has(c))) : categories)};
+export const categoryGroups = ${JSON.stringify(core ? categoryGroups.map((g) => ({ ...g, categories: g.categories.filter((c) => coreCats.has(c)) })).filter((g) => g.categories.length) : categoryGroups)};
+export const icons = ${JSON.stringify(core ? Object.fromEntries(coreIcons.map((n) => [n, data[n]])) : data)};
 export const iconNames = Object.keys(icons);
+/** آیکون‌های پرکاربرد، به ترتیب اهمیت؛ حدود ${coreIcons.length} آیکون از ${names.length} */
+export const coreIcons = ${JSON.stringify(coreIcons)};
+const coreRank = new Map(coreIcons.map((n, i) => [n, i]));
+/** آیا این آیکون جزو پرکاربردهاست؟ */
+export const isCoreIcon = (name) => coreRank.has(aliases[name] ?? name);
 /** نام‌های قدیمی (منسوخ) → نام اصلی؛ iconSvg هنوز آن‌ها را می‌شناسد */
-export const aliases = ${JSON.stringify(aliases)};
+export const aliases = ${JSON.stringify(core ? Object.fromEntries(Object.entries(aliases).filter(([, to]) => coreSet.has(to))) : aliases)};
 export { variants };
 
 let uid = 0;
@@ -95,14 +111,19 @@ const fold = (s) => String(s || "").toLowerCase()
 
 let index;
 
-/** جستجوی فارسی و انگلیسی در نام، عنوان و کلیدواژه‌ها */
+/** جستجوی فارسی و انگلیسی در نام، عنوان و کلیدواژه‌ها؛ پرکاربردها اول و به ترتیب اهمیت می‌آیند */
 export function searchIcons(query) {
   const q = fold(query);
   if (!q) return iconNames;
   index ??= iconNames.map((n) => [n, [n, icons[n].title, ...icons[n].keywords, categories[icons[n].category]].map(fold)]);
-  return index.filter(([, words]) => words.some((t) => t.includes(q))).map(([n]) => n);
+  const hits = index.filter(([, words]) => words.some((t) => t.includes(q))).map(([n]) => n);
+  const top = hits.filter((n) => coreRank.has(n)).sort((a, b) => coreRank.get(a) - coreRank.get(b));
+  return top.concat(hits.filter((n) => !coreRank.has(n)));
 }
-`);
+`;
+writeFileSync("dist/index.js", indexModule(false));
+mkdirSync("dist/core", { recursive: true });
+writeFileSync("dist/core/index.js", indexModule(true));
 
 const union = names.map((n) => JSON.stringify(n)).join(" | ");
 writeFileSync("dist/index.d.ts", `export type IconName = ${union};
@@ -121,6 +142,26 @@ export declare const variants: IconVariant[];
 export interface IconSvgOptions { size?: number | string; strokeWidth?: number; title?: string; className?: string; mirror?: boolean; variant?: IconVariant; /** Stable, instance-unique SVG id prefix for SSR */ idPrefix?: string }
 export declare function iconSvg(name: IconName | IconAlias | (string & {}), options?: IconSvgOptions): string | null;
 export declare function searchIcons(query: string): IconName[];
+/** نام آیکون‌های پرکاربرد */
+export type CoreIconName = ${coreIcons.map((n) => JSON.stringify(n)).join(" | ")};
+/** آیکون‌های پرکاربرد، به ترتیب اهمیت */
+export declare const coreIcons: CoreIconName[];
+export declare function isCoreIcon(name: string): boolean;
+`);
+// core: همان تایپ‌ها، ولی نام‌ها فقط پرکاربردها
+writeFileSync("dist/core/index.d.ts", `import type { CoreIconName, IconCategory, IconData, IconVariant, IconSvgOptions } from "../index.js";
+export type { IconCategory, IconData, IconVariant, IconSvgOptions, CoreIconName };
+export type IconName = CoreIconName;
+export declare const categories: Partial<Record<IconCategory, string>>;
+export declare const categoryGroups: { id: string; title: string; categories: IconCategory[] }[];
+export declare const icons: Record<CoreIconName, IconData>;
+export declare const iconNames: CoreIconName[];
+export declare const coreIcons: CoreIconName[];
+export declare function isCoreIcon(name: string): boolean;
+export declare const aliases: Record<string, CoreIconName>;
+export declare const variants: IconVariant[];
+export declare function iconSvg(name: CoreIconName | (string & {}), options?: IconSvgOptions): string | null;
+export declare function searchIcons(query: string): CoreIconName[];
 `);
 
 // هر کامپوننت فقط بدنهٔ SVG خودش را دارد و با /*#__PURE__*/ ساخته می‌شود تا باندلر آیکون‌های استفاده‌نشده را حذف کند؛
@@ -190,6 +231,57 @@ export type KashiIcon = ForwardRefExoticComponent<IconProps & RefAttributes<SVGS
 ${names.map((n) => `export declare const ${pascal(n)}: KashiIcon;`).join("\n")}
 ${aliasNames.map((n) => `/** @deprecated از ${pascal(aliases[n])} استفاده کنید */\nexport declare const ${pascal(n)}: KashiIcon;`).join("\n")}
 export declare const Icon: ForwardRefExoticComponent<IconProps & { name: IconName | IconAlias } & RefAttributes<SVGSVGElement>>;
+`);
+
+// <Icon name> پرکاربردها: فقط ${coreIcons.length} آیکون را به باندل می‌آورد؛ کامپوننت‌ها از همان react.js دوباره صادر می‌شوند
+const coreAliasNames = aliasNames.filter((n) => coreSet.has(aliases[n]));
+const coreMap = [...coreIcons, ...coreAliasNames].map((n) => `${JSON.stringify(n)}: ${pascal(aliases[n] ?? n)}`).join(", ");
+writeFileSync("dist/core/react.js", `// @kashi-ui/icons/core/react — این فایل خودکار ساخته شده است
+import { createElement, forwardRef } from "react";
+import { ${coreIcons.map(pascal).join(", ")} } from "../react.js";
+export { ${coreIcons.map(pascal).join(", ")} };
+
+/** آیکون پرکاربرد با نام: <Icon name="search" />؛ فقط آیکون‌های پرکاربرد را به باندل می‌آورد */
+export const Icon = /*#__PURE__*/ (() => {
+  const C = forwardRef(function Icon({ name, ...rest }, ref) {
+    const I = ({ ${coreMap} })[name];
+    return I ? createElement(I, Object.assign({ ref }, rest)) : null;
+  });
+  C.displayName = "Icon";
+  return C;
+})();
+`);
+writeFileSync("dist/core/react.d.ts", `import type { ForwardRefExoticComponent, RefAttributes } from "react";
+import type { IconProps, KashiIcon } from "../react.js";
+import type { CoreIconName } from "../index.js";
+export type { IconProps, KashiIcon };
+${coreIcons.map((n) => `export declare const ${pascal(n)}: KashiIcon;`).join("\n")}
+export declare const Icon: ForwardRefExoticComponent<IconProps & { name: CoreIconName } & RefAttributes<SVGSVGElement>>;
+`);
+writeFileSync("dist/core/vue.js", `// @kashi-ui/icons/core/vue — این فایل خودکار ساخته شده است
+import * as Vue from "vue";
+import { ${coreIcons.map(pascal).join(", ")} } from "../vue.js";
+export { ${coreIcons.map(pascal).join(", ")} };
+
+/** آیکون پرکاربرد با نام: <Icon name="search" />؛ فقط آیکون‌های پرکاربرد را به باندل می‌آورد */
+export const Icon = /*#__PURE__*/ Vue.defineComponent({
+  name: "Icon",
+  inheritAttrs: false,
+  props: { name: { type: String, required: true } },
+  setup(p, { attrs }) {
+    return () => {
+      const C = ({ ${coreMap} })[p.name];
+      return C ? Vue.h(C, attrs) : null;
+    };
+  },
+});
+`);
+writeFileSync("dist/core/vue.d.ts", `import type { DefineComponent } from "vue";
+import type { IconProps, KashiIcon } from "../vue.js";
+import type { CoreIconName } from "../index.js";
+export type { IconProps, KashiIcon };
+${coreIcons.map((n) => `export declare const ${pascal(n)}: KashiIcon;`).join("\n")}
+export declare const Icon: DefineComponent<IconProps & { name: CoreIconName }>;
 `);
 
 // ---- Vue: مثل React، یک کامپوننت برای هر آیکون با /*#__PURE__*/ تا باندلر آیکون‌های استفاده‌نشده را حذف کند
@@ -362,4 +454,12 @@ for (const v of variants) {
     `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${[...names, ...aliasNames].map((n) => `<symbol id="k-${n}${v === "light" ? "" : `--${v}`}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${renderBody(icons[aliases[n] ?? n].body, v, { uid: `k-${n}-${v}` })}</symbol>`).join("\n")}\n</svg>\n`,
   );
 }
+// اسپرایت پرکاربردها: حدود یک‌سوم حجم اسپرایت کامل
+for (const v of variants) {
+  writeFileSync(
+    `dist/sprite-core${v === "light" ? "" : `-${v}`}.svg`,
+    `<svg xmlns="http://www.w3.org/2000/svg" style="display:none">\n${coreIcons.map((n) => `<symbol id="k-${n}${v === "light" ? "" : `--${v}`}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${renderBody(icons[n].body, v, { uid: `k-${n}-${v}` })}</symbol>`).join("\n")}\n</svg>\n`,
+  );
+}
+console.log(`core: ${coreIcons.length} icons`);
 console.log(`icons: ${names.length} icons (+${aliasNames.length} deprecated aliases) × ${variants.length} variants in ${Object.keys(categories).length} categories`);

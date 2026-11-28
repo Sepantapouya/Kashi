@@ -1,7 +1,7 @@
 // صفحهٔ هر آیکون: شبکهٔ طراحی، اندازه‌ها، ضخامت دلخواه، دانلود و کد استفاده
 import { useState } from "react";
 import { Badge, CopyButton, Slider, Tab, TabList, TabPanel, Tabs } from "@kashi-ui/react";
-import { categories, icons, iconSvg, type IconName } from "@kashi-ui/icons";
+import { categories, icons, iconSvg, isCoreIcon, type IconName } from "@kashi-ui/icons";
 import { Icon } from "@kashi-ui/icons/react";
 import { VariantPicker, fa, useVariant } from "./iconShared";
 import "../styles/icons.css";
@@ -23,6 +23,7 @@ export function IconDetail({ name }: { name: IconName }) {
   const [variant, setVariant] = useVariant();
   const vp = variant === "light" ? "" : ` variant="${variant}"`;
   const icon = icons[name];
+  const core = isCoreIcon(name);
   const sw = (stroke === 1.5 ? "" : ` strokeWidth={${stroke}}`) + vp;
   const svgCode = iconSvg(name, { size: 24, strokeWidth: stroke, variant, idPrefix: codeId }) ?? "";
 
@@ -36,6 +37,7 @@ export function IconDetail({ name }: { name: IconName }) {
           <div className="ib-meta__tags">
             <Badge size="sm">{categories[icon.category as Category]}</Badge>
             <Badge size="sm" tone="brand"><span dir="ltr">{icon.component}</span></Badge>
+            {core ? <Badge size="sm" tone="success">پرکاربرد</Badge> : <Badge size="sm">مجموعهٔ کامل</Badge>}
             {icon.directional && <Badge tone="warning" size="sm">جهت‌دار</Badge>}
           </div>
           <VariantPicker value={variant} onChange={setVariant} />
@@ -69,7 +71,7 @@ export function IconDetail({ name }: { name: IconName }) {
           <Tab value="js">JavaScript</Tab>
           <Tab value="figma">فیگما</Tab>
         </TabList>
-        <TabPanel value="react"><Code code={`import { ${icon.component} } from "@kashi-ui/icons/react";\n\n<${icon.component}${sw} />\n<${icon.component} size={24} title="${icon.title}" />\n\n// یا با نام\nimport { Icon } from "@kashi-ui/icons/react";\n<Icon name="${name}"${vp} />`} /></TabPanel>
+        <TabPanel value="react"><Code code={`import { ${icon.component} } from "@kashi-ui/icons/react";\n\n<${icon.component}${sw} />\n<${icon.component} size={24} title="${icon.title}" />\n\n// یا با نام\nimport { Icon } from "@kashi-ui/icons/${core ? "core/" : ""}react";\n<Icon name="${name}"${vp} />${core ? "\n// core/react فقط پرکاربردها را دارد؛ باندل <Icon> حدود سه برابر سبک‌تر" : ""}`} /></TabPanel>
         <TabPanel value="html"><Code code={svgCode} /></TabPanel>
         <TabPanel value="sprite"><Code code={`<svg width="20" height="20" aria-hidden="true">\n  <use href="/sprite${variant === "light" ? "" : `-${variant}`}.svg#k-${name}${variant === "light" ? "" : `--${variant}`}" />\n</svg>\n\n<!-- فایل جدا: @kashi-ui/icons/svg/${variant === "light" ? "" : `${variant}/`}${name}.svg -->`} /></TabPanel>
         <TabPanel value="js"><Code code={`import { iconSvg } from "@kashi-ui/icons";\n\nel.innerHTML = iconSvg("${name}", { size: 24${stroke === 1.5 ? "" : `, strokeWidth: ${stroke}`}${variant === "light" ? "" : `, variant: "${variant}"`} });`} /></TabPanel>
