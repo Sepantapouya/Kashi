@@ -1,0 +1,45 @@
+{
+  "name": "@kashi-ui/svelte",
+  "version": "2.18.0",
+  "description": "کامپوننت‌های Svelte 5 کاشی با bind:value: فیلدهای فارسی، تقویم شمسی، فرم نشانی، نقشهٔ ایران و بیشتر، روی وب کامپوننت‌های @kashi-ui/elements",
+  "type": "module",
+  "svelte": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "svelte": "./src/index.js",
+      "default": "./src/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/generate.mjs",
+    "test": "node --conditions=browser --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@kashi-ui/elements": "^2.18.0"
+  },
+  "peerDependencies": {
+    "@kashi-ui/css": "^2.18.0",
+    "svelte": "^5.0.0"
+  },
+  "devDependencies": {
+    "svelte": "^5.30.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sepantapouya/Kashi.git",
+    "directory": "packages/svelte"
+  },
+  "homepage": "https://kashi.sepantapouya.com/docs/svelte/",
+  "bugs": "https://github.com/Sepantapouya/Kashi/issues",
+  "author": "Sepanta Pouya (https://sepantapouya.com)",
+  "keywords": ["design-system", "persian", "farsi", "rtl", "svelte", "svelte5", "jalali", "shamsi", "kashi"]
+}

@@ -11,7 +11,7 @@ import ElementsScript from "../../components/ElementsScript.astro";
 پکیج `@kashi-ui/elements` کامپوننت‌های تعاملی کاشی را به‌شکل **وب کامپوننت** (Custom Elements استاندارد مرورگر) دارد. با هر فریم‌ورکی کار می‌کنند، یا بدون فریم‌ورک:
 
 - **HTML ساده و وردپرس:** یک خط CSS و یک خط script، بدون ابزار ساخت.
-- **Vue، Svelte و Angular:** مثل هر تگ HTML دیگری.
+- **Vue، Svelte و Angular:** مثل هر تگ HTML دیگری؛ برای Vue و Svelte پکیج آماده با v-model هم هست.
 - **فرم معمولی HTML:** مقدار هر فیلد با `name` ارسال می‌شود و فرم با مقدار نامعتبر ارسال نمی‌شود.
 
 ظاهر از همان `@kashi-ui/css` می‌آید و عنصرها Shadow DOM ندارند؛ پس تم، رنگ برند، حالت روشن و تیره و CSS خودتان بی‌تغییر روی آن‌ها اعمال می‌شود. در پروژهٔ React همان [`@kashi-ui/react`](/docs/installation/) را به کار ببرید.
@@ -154,6 +154,8 @@ setLocale("en");
 جزئیات و عوض کردن متن‌های دلخواه: [دوزبانه، فارسی و انگلیسی](/docs/i18n/)
 
 ## Vue، Svelte و Angular
+
+برای Vue و Svelte پکیج آماده هست، با `v-model` و `bind:value` و بدون هیچ تنظیمی: [کاشی در Vue](/docs/vue/) با `@kashi-ui/vue` و [کاشی در Svelte](/docs/svelte/) با `@kashi-ui/svelte`. اگر خود تگ‌ها را مستقیم می‌نویسید:
 
 **Vue:** به Vue بگویید تگ‌های `kashi-` کامپوننت Vue نیستند:
 

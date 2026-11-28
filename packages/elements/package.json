@@ -11,6 +11,7 @@
       "default": "./dist/index.js"
     },
     "./cdn": "./dist/cdn/kashi-elements.js",
+    "./manifest.json": "./dist/manifest.json",
     "./*.js": {
       "types": "./dist/*.d.ts",
       "default": "./dist/*.js"
@@ -23,7 +24,7 @@
   ],
   "sideEffects": true,
   "scripts": {
-    "build": "node scripts/sync-map.mjs && tsc -p tsconfig.json && node scripts/bundle.mjs",
+    "build": "node scripts/sync-map.mjs && tsc -p tsconfig.json && node scripts/bundle.mjs && node scripts/manifest.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {

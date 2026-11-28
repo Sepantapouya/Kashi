@@ -1,0 +1,45 @@
+{
+  "name": "@kashi-ui/vue",
+  "version": "2.18.0",
+  "description": "کامپوننت‌های Vue 3 کاشی با v-model: فیلدهای فارسی، تقویم شمسی، فرم نشانی، نقشهٔ ایران و بیشتر، روی وب کامپوننت‌های @kashi-ui/elements",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "node scripts/generate.mjs && tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@kashi-ui/elements": "^2.18.0"
+  },
+  "peerDependencies": {
+    "@kashi-ui/css": "^2.18.0",
+    "vue": "^3.3.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vue": "^3.5.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Sepantapouya/Kashi.git",
+    "directory": "packages/vue"
+  },
+  "homepage": "https://kashi.sepantapouya.com/docs/vue/",
+  "bugs": "https://github.com/Sepantapouya/Kashi/issues",
+  "author": "Sepanta Pouya (https://sepantapouya.com)",
+  "keywords": ["design-system", "persian", "farsi", "rtl", "vue", "vue3", "jalali", "shamsi", "kashi"]
+}
