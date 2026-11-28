@@ -24,6 +24,8 @@ const ATTRS = {
   "kashi-password-strength": 'password="abc"',
   "kashi-persian-textarea": 'value="two  spaces"',
   "kashi-time-input": 'value="25:70"',
+  "kashi-time-picker": 'value="09:30" min="08:00"',
+  "kashi-time-clock": 'value="21:40"',
   "kashi-inline-edit": 'label="Name"',
   "kashi-date-range-picker": "",
   "kashi-month-picker": 'value="1405-08"',

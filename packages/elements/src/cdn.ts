@@ -10,6 +10,7 @@ const MODULES: [string[], () => Promise<unknown>][] = [
   [["kashi-combobox", "kashi-province-select", "kashi-city-select"], () => import("./combobox.js")],
   [["kashi-iran-map", "kashi-address-form"], () => import("./map.js")],
   [["kashi-calendar", "kashi-date-picker"], () => import("./calendar.js")],
+  [["kashi-time-picker", "kashi-time-clock"], () => import("./time.js")],
   [["kashi-money", "kashi-date", "kashi-relative-time", "kashi-countdown"], () => import("./display.js")],
   [["kashi-dialog", "kashi-tabs", "kashi-tooltip", "kashi-copy-button"], () => import("./overlay.js")],
   [["kashi-dropdown-menu", "kashi-popover"], () => import("./menu.js")],

@@ -14,9 +14,9 @@ export const featured: {
   /** پیش‌نمایش کوچک داخل کارت */
   art: FeaturedArt;
 } = {
-  since: "2.17",
-  href: "/font/",
-  title: "فونت کاشی",
-  text: "فونت پیش‌فرض تازهٔ کاشی: نُه وزن، دو پهنا و سه سبک نقطه در یک فایل متغیر.",
-  art: "type",
+  since: "2.18",
+  href: "/docs/persian/time-picker/",
+  title: "انتخاب ساعت",
+  text: "صفحهٔ ساعت ۲۴ساعته کنار دیت‌پیکر شمسی، در React، وب کامپوننت و فیگما؛ پیشنهاد MrArvand.",
+  art: "sheet",
 };
