@@ -26,6 +26,8 @@ function resolve(theme: Theme, value: string, backdrop: number[]): number[] {
     const scale = m[1] === "brand" ? "firoozeh" : m[1];
     return hex((palette as Record<string, Record<string, string>>)[scale][m[2]]);
   }
+  // a semantic token may also be a plain hex (the dark surfaces are)
+  if (/^#[0-9a-f]{6}$/i.test(value)) return hex(value);
   if ((m = value.match(/^var\(--k-([a-z-]+)\)$/))) return resolve(theme, theme[m[1]], backdrop);
   if ((m = value.match(/^rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)$/))) return over([+m[1], +m[2], +m[3]], +m[4], backdrop);
   if ((m = value.match(/^color-mix\(in srgb, (var\([^)]+\)) (\d+)%, transparent\)$/)))
