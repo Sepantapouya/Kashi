@@ -1,0 +1,107 @@
+---
+layout: ../../layouts/Docs.astro
+title: Flutter
+description: پکیج kashi برای Flutter؛ تم Material از توکن‌های کاشی، فونت کاشی، دیت‌پیکر شمسی و فیلدهای فارسی (کد ملی، کارت، شبا، موبایل، مبلغ).
+---
+
+پکیج `kashi` کاشی را به اپ‌های Flutter می‌آورد: همان رنگ‌ها، گردی‌ها و تایپوگرافیِ وب، فونت کاشی در ۹ وزن، ابزارهای فارسی (تاریخ شمسی، ارقام، کد ملی، کارت، شبا، موبایل، عدد به حروف)، فیلدهای فارسی و دیت‌پیکر شمسی. رنگ‌ها از همان فایل توکن‌های وب ساخته می‌شوند، پس اپ موبایل و سایت همیشه یک‌جور می‌مانند.
+
+## نصب
+
+```bash
+flutter pub add kashi
+flutter pub add flutter_localizations --sdk=flutter
+```
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:kashi/kashi.dart';
+
+void main() => runApp(MaterialApp(
+      theme: KashiTheme.light(),
+      darkTheme: KashiTheme.dark(),
+      locale: const Locale('fa'),
+      supportedLocales: const [Locale('fa'), Locale('en')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: const HomePage(),
+    ));
+```
+
+با `Locale('fa')` همهٔ صفحه راست‌به‌چپ می‌شود. فونت کاشی داخل پکیج است و لازم نیست جداگانه اضافه‌اش کنید.
+
+## یکی با وب، پیکسل‌به‌پیکسل
+
+رنگ‌ها، فاصله‌ها، گردی‌ها، اندازهٔ کنترل‌ها (ارتفاع دکمه و فیلد، فاصلهٔ برچسب، روز تقویم، حلقهٔ فوکوس) و حرکت از همان فایل توکن‌هایی ساخته می‌شوند که CSS کاشی از آن ساخته می‌شود (`--k-control-*`). تست‌های پکیج اندازه‌های واقعی را با فونت کاشی می‌سنجند و با اندازه‌های همان کامپوننت روی وب مقایسه می‌کنند: دکمه ۴۰، فیلد ۴۰ با ۶ پیکسل فاصله از برچسب، تقویم ۲۹۴ با روزهای ۴۰ پیکسلی. تنها تفاوت: Flutter ارتفاع هر خط متن را به پیکسل کامل بالا گرد می‌کند (۲۲٫۹۵ ← ۲۳).
+
+```dart
+KashiButton(variant: KashiButtonVariant.primary, label: 'پرداخت', onPressed: pay);   // .k-btn--primary
+KashiButton(label: 'انصراف', size: KashiButtonSize.sm, onPressed: cancel);           // .k-btn--sm
+KashiCard(title: 'سفارش', description: '۳ کالا', child: ..., footer: [...]);         // .k-card
+KashiField(label: 'ایمیل', builder: (context, d) => TextField(decoration: d));        // .k-field
+```
+
+`FilledButton`، `OutlinedButton` و `TextButton` خود Flutter هم در تم کاشی همان اندازه و رنگ‌های primary، secondary و tertiary را دارند.
+
+## فیلدهای فارسی
+
+هر رقمی که کاربر تایپ کند (فارسی، عربی یا لاتین) پذیرفته و با ارقام فارسی نمایش داده می‌شود. خطا فقط وقتی نشان داده می‌شود که طول فیلد کامل شده باشد.
+
+```dart
+Column(children: [
+  NationalIdField(onChanged: (id) => print(id)),          // رقم کنترل بررسی می‌شود
+  CardNumberField(onChanged: (card) {}),                   // ۴ تا ۴ تا، Luhn، نام بانک
+  IbanField(onChanged: (iban) {}),                         // IR + ۲۴ رقم، mod 97، نام بانک
+  MobileField(onChanged: (m) {}),                          // +98 و 0098 را یکدست می‌کند، نام اپراتور
+  PostalCodeField(onChanged: (p) {}),                      // 12345-67890
+  PriceField(onChanged: (int? toman) {}),                  // جداکنندهٔ هزارگان و مبلغ به حروف
+])
+```
+
+## تقویم و دیت‌پیکر شمسی
+
+هفته از شنبه شروع می‌شود، جمعه‌ها و تعطیلات رسمی قرمزند و امروز با حاشیه مشخص است.
+
+```dart
+JalaliDateField(label: 'تاریخ تولد', onChanged: (DateTime? d) {});
+
+final d = await showJalaliDatePicker(context,
+    initialDate: DateTime.now(),
+    holidays: {'2026-03-20': 'تعطیل رسمی'}); // تعطیلات قمری هر سال جابه‌جا می‌شوند؛ خودتان بدهید
+
+JalaliCalendar(selected: d, onSelected: (day) {});
+```
+
+مقدار همیشه یک `DateTime` میلادی است؛ برای نمایش از `formatJalali` استفاده کنید.
+
+## ابزارهای فارسی
+
+همان API پکیج [`@kashi-ui/persian`](/docs/persian/utilities/)، به Dart:
+
+```dart
+toJalali(DateTime(2025, 3, 21));                    // JalaliDate(1404, 1, 1)
+formatJalali(d, style: JalaliStyle.full);           // «جمعه ۱ فروردین ۱۴۰۴»
+parseJalali('۱۴۰۳/۵/۱۲');                           // DateTime(2024, 8, 2)
+toFaDigits(1403);                                   // «۱۴۰۳»
+isValidNationalId('0013542419');                    // true
+bankByCard('603799')?.name;                         // «بانک ملی»
+mobileOperator('0935')?.name;                       // «ایرانسل»
+numberToWords(1250000);                             // «یک میلیون و دویست و پنجاه هزار»
+formatMoney(1250000);                               // «۱٬۲۵۰٬۰۰۰ تومان»
+```
+
+## رنگ‌ها و توکن‌ها
+
+```dart
+final k = context.kashi;                  // رنگ‌های معنایی تم فعلی (روشن یا تیره)
+Container(color: k.bgBrandSubtle, child: Text('سلام', style: TextStyle(color: k.textBrand)));
+
+KashiPalette.firoozeh500;                 // پالت خام
+KashiSpace.s4;  KashiRadius.surface;  KashiMotion.normal;  KashiMotion.emphasized;
+```
+
+رنگ برند خودتان: `KashiTheme.light(brand: Color(0xFF7C3AED))`.
+
+## انگلیسی
+
+با `locale: Locale('en')` متن‌های داخلی، نام ماه‌ها و ارقام فیلدها انگلیسی می‌شوند.

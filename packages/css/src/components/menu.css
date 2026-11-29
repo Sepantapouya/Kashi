@@ -26,7 +26,7 @@
   align-items: center;
   gap: var(--k-space-2);
   inline-size: 100%;
-  min-block-size: var(--k-menu-item-height, calc(2.25rem * var(--k-density)));
+  min-block-size: var(--k-menu-item-height, var(--k-control-height-sm));
   padding-inline: var(--k-space-2_5, 0.625rem);
   border: 0;
   border-radius: var(--k-radius-md);

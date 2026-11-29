@@ -4,7 +4,7 @@
  * متغیرها: --k-calendar-day-size  --k-calendar-radius  --k-calendar-bg  --k-datepicker-width
  */
 .k-calendar {
-  --_day: var(--k-calendar-day-size, calc(2.5rem * var(--k-density)));
+  --_day: var(--k-calendar-day-size, var(--k-control-calendar-day));
 
   display: grid;
   gap: var(--k-space-2);

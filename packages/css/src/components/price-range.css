@@ -9,7 +9,7 @@
   display: flex;
   align-items: center;
   gap: var(--k-space-2);
-  block-size: var(--k-input-height-md, calc(2.75rem * var(--k-density)));
+  block-size: var(--k-input-height-md, var(--k-control-height-lg));
   padding-inline: var(--k-space-3);
   border: 1px solid var(--k-border-control);
   border-radius: var(--k-radius-control);

@@ -1,0 +1,19 @@
+/// Kashi for Flutter: Persian, RTL-first.
+///
+/// ```dart
+/// MaterialApp(
+///   theme: KashiTheme.light(),
+///   darkTheme: KashiTheme.dark(),
+///   locale: const Locale('fa'),
+///   supportedLocales: const [Locale('fa'), Locale('en')],
+///   localizationsDelegates: GlobalMaterialLocalizations.delegates,
+/// )
+/// ```
+library;
+
+export 'src/persian/persian.dart';
+export 'src/theme.dart';
+export 'src/tokens.g.dart';
+export 'src/widgets/fields.dart' show KashiStrings, KashiField, KashiInputBorder, NationalIdField, CardNumberField, IbanField, MobileField, PostalCodeField, PriceField;
+export 'src/widgets/jalali.dart';
+export 'src/widgets/surfaces.dart';

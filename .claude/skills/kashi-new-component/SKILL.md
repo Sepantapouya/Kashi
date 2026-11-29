@@ -22,6 +22,7 @@ Kashi is a monorepo (`packages/*`, `apps/docs`, `apps/figma-plugin`) where every
 | React component | `packages/react/src/<Name>.tsx` | `"use client"`, `forwardRef` for fields, `useKashi()` for messages/digits, controlled + uncontrolled (`value`/`defaultValue`), hidden `<input name>` for forms. One file = one shadcn registry item, so a standalone sub-part gets its own file (Calendar ↔ DatePicker, TimeClock ↔ TimePicker). |
 | Exports | `packages/react/src/index.ts` | Export the component **and** its `Props`/types, next to its relatives. |
 | CSS | `packages/css/src/components/<name>.css` | Picked up automatically by `build.mjs`. Only `--k-*` tokens; logical properties; `prefers-reduced-motion` and `forced-colors` blocks; no `!important` (raise specificity instead). Document custom `--k-<name>-*` variables in the header comment. |
+| Sizes | (in the CSS) | **One source**: control heights, inline padding, the field gap, the calendar day and the ring width come from `control` in `packages/tokens/src/tokens.js` as `--k-control-*` (`var(--k-<name>-height, var(--k-control-height-md))`). Never write `calc(2.5rem * var(--k-density))` in a component: `packages/tokens/test/control.test.mjs` fails, and Flutter (generated from the same file) would drift. A new shared size goes into `control` first. |
 | Built-in strings | `packages/persian/src/messages.ts` | Add the key to **both** `faMessages` and `enMessages`; never hard-code Persian in a component. |
 | Persian helpers | `packages/persian/src/*.ts` + `index.ts` | Only if the component needs new pure logic (validators, formatters), with tests in `packages/persian/test`. |
 
@@ -73,6 +74,12 @@ The Figma test fails CI with **"docs pages without a Figma component"** if the n
 | Changeset | `.changeset/<name>.md`, `minor` for new components, listing every package touched (`react`, `css`, `persian`, `elements`…). Persian description; credit the issue author ("پیشنهاد از X در #28"). |
 
 Don't commit generated files that a build touches: `apps/docs/src/data/sizes.json`, `apps/docs/src/data/releases.json`.
+
+## 5b. Flutter (`packages/flutter`, pub package `kashi`)
+
+Only for Persian fields, pickers and utilities so far. Colors, sizes and motion come from `lib/src/tokens.g.dart`, which `npm run build -w @kashi-ui/tokens` regenerates; never hard-code a number a token has. Match the web exactly (label above, `KashiField`, `KashiInputBorder` ring, the React placeholders and messages), add a measurement to `test/metrics_test.dart`, and run `flutter analyze && flutter test` in `packages/flutter`.
+
+`node scripts/audit-components.mjs --missing` lists every docs page that is missing from the nav, gallery, English data, guidelines, web components or Flutter.
 
 ## 6. Verify before you push
 

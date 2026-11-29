@@ -9,7 +9,7 @@
  * ارتفاع‌ها با دکمه یکی است (۳۶، ۴۰، ۴۴ پیکسل) تا فیلد و دکمه در یک ردیف هم‌قد باشند.
  */
 .k-input {
-  --_h: var(--k-input-height-md, calc(2.5rem * var(--k-density)));
+  --_h: var(--k-input-height-md, var(--k-control-height-md));
   --_border: var(--k-input-border, var(--k-border-control));
   --_ring: var(--k-ring-brand);
 
@@ -17,7 +17,7 @@
   align-items: center;
   gap: var(--k-space-2);
   min-block-size: var(--_h);
-  padding-inline: calc(0.875rem * var(--k-density));
+  padding-inline: var(--k-control-padding-x-md);
   border: 1px solid var(--_border);
   border-radius: var(--k-input-radius, var(--k-radius-control));
   background: var(--k-input-bg, var(--k-bg-primary));
@@ -131,14 +131,14 @@
   color: var(--k-text-tertiary);
   font-size: var(--k-text-md);
 }
-.k-input__addon svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.k-input__addon svg { inline-size: var(--k-control-icon-size); block-size: var(--k-control-icon-size); }
 
 /* چندخطی */
 .k-input--textarea { align-items: stretch; padding-block: calc(0.625rem * var(--k-density)); }
 .k-input--textarea .k-input__control { min-block-size: 5lh; resize: vertical; line-height: var(--k-leading-normal); }
 
-.k-input--sm { --_h: var(--k-input-height-sm, calc(2.25rem * var(--k-density))); }
-.k-input--lg { --_h: var(--k-input-height-lg, calc(2.75rem * var(--k-density))); }
+.k-input--sm { --_h: var(--k-input-height-sm, var(--k-control-height-sm)); }
+.k-input--lg { --_h: var(--k-input-height-lg, var(--k-control-height-lg)); }
 
 @media (forced-colors: active) {
   .k-input { border-color: FieldText; }
@@ -162,7 +162,7 @@
 }
 .k-input__action:hover { color: var(--k-text-primary); background: var(--k-bg-hover); }
 .k-input__action:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
-.k-input__action svg { inline-size: 1.125rem; block-size: 1.125rem; }
+.k-input__action svg { inline-size: var(--k-control-action-icon-size); block-size: var(--k-control-action-icon-size); }
 .k-input__control::-ms-reveal { display: none; }
 
 /* ارتفاع خودکار textarea */

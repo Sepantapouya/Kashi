@@ -6,7 +6,7 @@
  * اندازه‌ها: k-segmented--sm | k-segmented--block (تمام‌عرض)
  */
 .k-segmented {
-  --_h: calc(2.5rem * var(--k-density));
+  --_h: var(--k-control-height-md);
   display: inline-flex;
   gap: 2px;
   padding: 3px;
@@ -22,7 +22,7 @@
   scroll-padding-inline: var(--k-space-6);
 }
 .k-segmented::-webkit-scrollbar { display: none; }
-.k-segmented--sm { --_h: calc(2.25rem * var(--k-density)); }
+.k-segmented--sm { --_h: var(--k-control-height-sm); }
 .k-segmented--block { display: flex; }
 .k-segmented--block .k-segmented__item { flex: 1; }
 .k-segmented__item {

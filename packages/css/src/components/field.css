@@ -10,7 +10,7 @@
   display: grid;
   /* ستون تنها با عرض فیلد کوچک می‌شود؛ وگرنه input در ستون باریک (مثل «پلاک») از فیلد بیرون می‌زند */
   grid-template-columns: minmax(0, 1fr);
-  gap: var(--k-field-gap, var(--k-space-1_5));
+  gap: var(--k-field-gap, var(--k-control-field-gap));
   /* فیلدهای کنار هم در یک ردیف (grid یا flex) هم‌قد کشیده می‌شوند؛ وقتی یکی خطا یا راهنما دارد،
      جای اضافه نباید بین برچسب و کادر پخش شود، تا کادرهای ردیف از بالا هم‌تراز بمانند */
   align-content: start;
