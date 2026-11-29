@@ -136,16 +136,18 @@ const p = (scale, step) => `var(--k-${scale}-${String(step).replace(".", "_")})`
  *  رویکرد neutral-first: خاکستری‌ها صفحه را می‌سازند، رنگ برند فقط برای تأکید. */
 export const themes = {
   dark: {
+    // تیرهٔ عمیق نسخهٔ ۲ (همان که سایت کاشی نشان می‌دهد): سطح‌ها خنثی‌تر و تیره‌تر از shab،
+    // و حاشیه‌ها و hover نیمه‌شفاف تا روی هر سطحی یک‌جور دیده شوند
     // پس‌زمینه
-    "bg-primary": p("shab", 1000),
-    "bg-secondary": p("shab", 950),
-    "bg-tertiary": p("shab", 900),
-    "bg-elevated": p("shab", 925),
+    "bg-primary": "#07080a",
+    "bg-secondary": "#0b0c0f",
+    "bg-tertiary": "#121419",
+    "bg-elevated": "#101216",
     // نسخهٔ ۲: ریل و دستگیرهٔ کنترل‌های پُرزمینه (سگمنت، زبانه‌ها)؛ بدون حاشیه، فقط با تفاوت زمینه
-    "bg-muted": p("shab", 900),
-    "bg-raised": p("shab", 800),
-    "bg-hover": "rgb(255 255 255 / 0.05)",
-    "bg-active": "rgb(255 255 255 / 0.08)",
+    "bg-muted": "#14161b",
+    "bg-raised": "#22252c",
+    "bg-hover": "rgb(255 255 255 / 0.045)",
+    "bg-active": "rgb(255 255 255 / 0.075)",
     // رنگ برند پررنگ با متن سفید، مثل Untitled UI و Linear؛ فیروزه‌ای روشن روی تیره اسباب‌بازی‌گونه دیده می‌شد
     "bg-brand": p("brand", 600),
     "bg-brand-hover": p("brand", 700),
@@ -169,8 +171,8 @@ export const themes = {
     "text-success": p("pesteh", 400),
     "text-info": p("lajvard", 300),
     // حاشیه
-    "border-primary": p("shab", 700),
-    "border-secondary": p("shab", 800),
+    "border-primary": "rgb(255 255 255 / 0.13)",
+    "border-secondary": "rgb(255 255 255 / 0.075)",
     "border-brand": p("brand", 400),
     // حاشیهٔ فیلدها، چک‌باکس و سوییچ خاموش — حداقل ۳:۱ (WCAG 1.4.11)
     "border-input": p("shab", 550),

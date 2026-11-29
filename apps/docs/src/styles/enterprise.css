@@ -3,18 +3,8 @@
    فقط سایت مستندات را عوض می‌کند؛ پکیج‌های کاشی دست نمی‌خورند.
    ───────────────────────────────────────────────────────────── */
 
-/* ───────── پالت تیرهٔ عمیق ───────── */
+/* ───────── رنگ‌های خود سایت (پالت تیره از @kashi-ui/tokens می‌آید، نه از اینجا) ───────── */
 [data-theme="dark"] {
-  --k-bg-primary: #07080a;
-  --k-bg-secondary: #0b0c0f;
-  --k-bg-tertiary: #121419;
-  --k-bg-elevated: #101216;
-  --k-bg-muted: #14161b;
-  --k-bg-raised: #22252c;
-  --k-bg-hover: rgb(255 255 255 / 0.045);
-  --k-bg-active: rgb(255 255 255 / 0.075);
-  --k-border-secondary: rgb(255 255 255 / 0.075);
-  --k-border-primary: rgb(255 255 255 / 0.13);
   --code-bg: #0a0b0e;
   --site-glow: color-mix(in srgb, var(--k-brand-500) 16%, transparent);
   --site-line: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.14), transparent);
