@@ -9,7 +9,7 @@
 .k-badge {
   --_bg: var(--k-bg-tertiary);
   --_fg: var(--k-text-secondary);
-  --_px: var(--k-badge-padding, 0.625rem);
+  --_px: var(--k-badge-padding, var(--k-badge-padding-default));
 
   display: inline-flex;
   align-items: center;

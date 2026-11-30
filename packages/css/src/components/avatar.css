@@ -9,7 +9,7 @@
  * متغیرها: --k-avatar-size  --k-avatar-radius  --k-avatar-bg  --k-avatar-fg
  */
 .k-avatar {
-  --_s: var(--k-avatar-size, 2.5rem);
+  --_s: var(--k-avatar-size, var(--k-avatar-size-md));
 
   position: relative;
   display: inline-grid;
@@ -37,11 +37,11 @@
   border-radius: inherit;
 }
 
-.k-avatar--xs { --_s: var(--k-avatar-size, 1.5rem); }
-.k-avatar--sm { --_s: var(--k-avatar-size, 2rem); }
-.k-avatar--lg { --_s: var(--k-avatar-size, 3rem); }
-.k-avatar--xl { --_s: var(--k-avatar-size, 3.5rem); }
-.k-avatar--2xl { --_s: var(--k-avatar-size, 4rem); }
+.k-avatar--xs { --_s: var(--k-avatar-size, var(--k-avatar-size-xs)); }
+.k-avatar--sm { --_s: var(--k-avatar-size, var(--k-avatar-size-sm)); }
+.k-avatar--lg { --_s: var(--k-avatar-size, var(--k-avatar-size-lg)); }
+.k-avatar--xl { --_s: var(--k-avatar-size, var(--k-avatar-size-xl)); }
+.k-avatar--2xl { --_s: var(--k-avatar-size, var(--k-avatar-size-2xl)); }
 
 .k-avatar--square { border-radius: var(--k-avatar-radius, var(--k-radius-md)); }
 .k-avatar--brand {

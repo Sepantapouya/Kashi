@@ -5,7 +5,7 @@
   inset-block-start: calc(100% + 8px);
   inset-inline-start: 0;
   z-index: var(--k-z-dropdown);
-  inline-size: var(--k-popover-width, 20rem);
+  inline-size: var(--k-popover-width, var(--k-popover-width-default));
   max-inline-size: calc(100vw - 2rem);
   padding: var(--k-popover-padding, var(--k-space-4));
   border: 1px solid var(--k-border-secondary);

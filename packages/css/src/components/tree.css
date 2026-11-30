@@ -2,13 +2,13 @@
  * <ul role="tree" class="k-tree"><li role="treeitem" aria-expanded="true" class="k-tree__item">…<ul role="group">…</ul></li></ul>
  */
 .k-tree, .k-tree [role="group"] { margin: 0; padding: 0; list-style: none; }
-.k-tree [role="group"] { padding-inline-start: var(--k-tree-indent, 1.25rem); }
+.k-tree [role="group"] { padding-inline-start: var(--k-tree-indent, var(--k-tree-indent-default)); }
 .k-tree__item { outline: 0; }
 .k-tree__row {
   display: flex;
   align-items: center;
   gap: var(--k-space-1_5);
-  min-block-size: var(--k-tree-row-height, 2.25rem);
+  min-block-size: var(--k-tree-row-height, var(--k-tree-row-height-default));
   padding-inline: var(--k-space-2);
   border-radius: var(--k-radius-md);
   color: var(--k-text-secondary);

@@ -89,7 +89,7 @@ async function buildVariables() {
   // ---- گردی گوشه‌ها با چهار حالت (همان --k-radius-factor)
   const radius = await getCollection("Kashi · Radius", ["Default", "Sharp", "Soft", "Round"]);
   const factors = { Default: 1, Sharp: 0, Soft: 0.5, Round: 1.75 };
-  const radii = Object.assign({}, TOKENS.radius, { checkbox: 5 });
+  const radii = Object.assign({}, TOKENS.radius, { checkbox: TOKENS.component.checkbox.radius });
   for (const [k, base] of Object.entries(radii)) {
     const v = await getVariable(radius.c, `radius/${k}`, "FLOAT", ["CORNER_RADIUS"]);
     for (const [mode, f] of Object.entries(factors)) setVal(v, radius.ids, mode, k === "full" ? 9999 : base * f);
@@ -155,10 +155,33 @@ async function buildVariables() {
       S.vars[`font/line-height/${kind}-${k}`] = lh;
     }
   }
-  // خط ثابت متن کنار چک‌باکس، رادیو و سوییچ (1.25rem در CSS)
+  // خط ثابت متن کنار چک‌باکس، رادیو و سوییچ (--k-check-line-height-default)
   const ctl = await getVariable(typo.c, "font/line-height/control", "FLOAT", ["LINE_HEIGHT"]);
-  for (const [mode, f] of Object.entries(scales)) setVal(ctl, typo.ids, mode, Math.round(20 * f));
+  for (const [mode, f] of Object.entries(scales)) setVal(ctl, typo.ids, mode, Math.round(TOKENS.component.check["line-height"] * f));
   S.vars["font/line-height/control"] = ctl;
+
+  // نقش‌های متن (text در @kashi-ui/tokens): اندازه، وزن و فونت ارجاع به متغیرهای بالا، ارتفاع خط به پیکسل در هر حالت
+  for (const role of Object.keys(TOKENS.text)) {
+    const r = TOKENS.text[role];
+    const base = TOKENS.font.size[r.size];
+    const size = await getVariable(typo.c, `text/${role}/size`, "FLOAT", ["FONT_SIZE"]);
+    const lh = await getVariable(typo.c, `text/${role}/line-height`, "FLOAT", ["LINE_HEIGHT"]);
+    const weight = await getVariable(typo.c, `text/${role}/weight`, "STRING", ["FONT_STYLE"]);
+    for (const [mode, f] of Object.entries(scales)) {
+      setVal(size, typo.ids, mode, figma.variables.createVariableAlias(S.vars[`font/size/${r.size}`]));
+      setVal(lh, typo.ids, mode, Math.round(base * f * TOKENS.font.leading[r.leading]));
+      setVal(weight, typo.ids, mode, figma.variables.createVariableAlias(S.vars[`font/weight/${r.weight}`]));
+    }
+    S.vars[`text/${role}/size`] = size;
+    S.vars[`text/${role}/line-height`] = lh;
+    S.vars[`text/${role}/weight`] = weight;
+    // کد (mono) فونت سیستم است و در فیگما متغیر فونت ندارد
+    if (r.family !== "mono") {
+      const fam2 = await getVariable(typo.c, `text/${role}/family`, "STRING", ["FONT_FAMILY"]);
+      for (const mode of Object.keys(typo.ids)) setVal(fam2, typo.ids, mode, figma.variables.createVariableAlias(S.vars[`font/family/${r.family}`]));
+      S.vars[`text/${role}/family`] = fam2;
+    }
+  }
 
   await buildEffectVariables();
 }

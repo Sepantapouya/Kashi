@@ -1,5 +1,5 @@
 // خروجی توکن‌ها با قالب استاندارد W3C Design Tokens (DTCG 2025.10) برای Figma Variables، Style Dictionary و Tokens Studio.
-//   dist/dtcg/kashi.tokens.json          مقادیر پایه (رنگ، فاصله، گوشه، فونت، نقش‌های متن، اندازهٔ کنترل‌ها، حرکت، لایه، نقطهٔ شکست)
+//   dist/dtcg/kashi.tokens.json          مقادیر پایه (رنگ، فاصله، گوشه، فونت، نقش‌های متن، اندازهٔ کنترل‌ها و کامپوننت‌ها، حرکت، لایه، نقطهٔ شکست)
 //   dist/dtcg/theme-dark.tokens.json     توکن‌های معنایی و سایه‌های تم تیره، با ارجاع به مقادیر پایه
 //   dist/dtcg/theme-light.tokens.json    …روشن
 //   dist/dtcg/theme-*-contrast.tokens.json  …با کنتراست بالا (کل تم، نه فقط تفاوت‌ها؛ هر حالت در فیگما کامل است)
@@ -177,6 +177,19 @@ function primitives(t) {
   }
 
   // سایه‌ها در CSS هم پایه‌اند و هم در هر تم بازنویسی می‌شوند؛ در DTCG فقط در فایل تم‌اند تا دو فایل با هم برخورد نکنند
+
+  // اندازه‌های خاص کامپوننت‌ها (پیش‌فرض --k-avatar-size و مانند آن)؛ مقدارهای بیرون از px و rem (50dvh، calc با متغیر) در DTCG جا ندارند
+  out.component = { $type: "dimension", $description: "Component size defaults at density and radius factor 1." };
+  const dim = (v) => { try { return dimension(v); } catch { return null; } };
+  for (const [c, props] of Object.entries(t.component)) {
+    for (const [prop, v] of Object.entries(props)) {
+      const steps = typeof v === "object" ? v : { default: v };
+      for (const [step, x] of Object.entries(steps)) {
+        const d = dim(x);
+        if (d) set(out.component, [c, prop, key(step)], { $value: d });
+      }
+    }
+  }
 
   out.duration = { $type: "duration" };
   for (const [k, v] of Object.entries(t.motion.duration)) out.duration[k] = { $value: { value: parseFloat(v), unit: "ms" } };

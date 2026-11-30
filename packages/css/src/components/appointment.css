@@ -27,7 +27,7 @@
 }
 .k-appt__day {
   /* روزها کل ردیف را پر می‌کنند تا با شبکهٔ ساعت‌ها هم‌عرض باشند؛ اگر جا نشوند، اسکرول */
-  flex: 1 0 var(--k-appt-day-width, 4.75rem);
+  flex: 1 0 var(--k-appt-day-width, var(--k-appt-day-width-default));
   display: grid;
   justify-items: center;
   gap: 2px;
@@ -59,7 +59,7 @@
 .k-appt__slots { display: grid; gap: var(--k-space-4); }
 .k-appt__group { display: grid; gap: var(--k-space-2); }
 .k-appt__period { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
-.k-appt__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--k-appt-time-width, 5.25rem), 1fr)); gap: var(--k-space-2); }
+.k-appt__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--k-appt-time-width, var(--k-appt-time-width-default)), 1fr)); gap: var(--k-space-2); }
 .k-appt__time {
   block-size: var(--k-control-height-md);
   border: 1px solid var(--k-border-primary);

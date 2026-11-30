@@ -9,7 +9,7 @@
 .k-search-suggest__box {
   display: flex;
   align-items: center;
-  gap: var(--k-space-2_5, 0.625rem);
+  gap: var(--k-space-2_5);
   block-size: var(--k-search-height, var(--k-control-height-xl));
   padding-inline: var(--k-space-4);
   border: 1px solid transparent;

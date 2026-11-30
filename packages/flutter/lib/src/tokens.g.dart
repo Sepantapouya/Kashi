@@ -83,8 +83,26 @@ abstract final class KashiPalette {
   static const shab935 = Color(0xFF101216);
   static const shab950 = Color(0xFF0D0E11);
   static const shab975 = Color(0xFF0B0C0F);
+  static const shab985 = Color(0xFF0A0D12);
   static const shab1000 = Color(0xFF09090B);
   static const shab1050 = Color(0xFF07080A);
+  static const shab1100 = Color(0xFF000000);
+  static const nemoodar1 = Color(0xFF2A78D6);
+  static const nemoodar2 = Color(0xFFEB6834);
+  static const nemoodar3 = Color(0xFF1BAF7A);
+  static const nemoodar4 = Color(0xFFEDA100);
+  static const nemoodar5 = Color(0xFFE87BA4);
+  static const nemoodar6 = Color(0xFF008300);
+  static const nemoodar7 = Color(0xFF6250D6);
+  static const nemoodar8 = Color(0xFFE34948);
+  static const nemoodar101 = Color(0xFF3987E5);
+  static const nemoodar102 = Color(0xFFD95926);
+  static const nemoodar103 = Color(0xFF199E70);
+  static const nemoodar104 = Color(0xFFC98500);
+  static const nemoodar105 = Color(0xFFD55181);
+  static const nemoodar106 = Color(0xFF0CA30C);
+  static const nemoodar107 = Color(0xFF9085E9);
+  static const nemoodar108 = Color(0xFFE66767);
 }
 
 /// Kashi's semantic colors for the current theme: `Theme.of(context).extension<KashiColors>()!` or `KashiColors.of(context)`.
@@ -289,6 +307,7 @@ abstract final class KashiSpace {
   static const px = 1.0;
   static const s0_5 = 2.0;
   static const s1_5 = 6.0;
+  static const s2_5 = 10.0;
 }
 
 /// Corner radii in logical pixels. `control` for buttons and fields, `surface` for cards and dialogs.
@@ -416,6 +435,75 @@ abstract final class KashiText {
   static const mono = KashiTextRole(family: 'mono', size: KashiFontSize.xs, weight: KashiWeight.regular, height: KashiLeading.normal);
 }
 
+/// Component size defaults, the same as `--k-<component>-<prop>-<step>` (e.g. `--k-avatar-size-md`).
+abstract final class KashiComponent {
+  static const alertPaddingSm = 12.0;
+  static const apptDayWidth = 76.0;
+  static const apptTimeWidth = 84.0;
+  static const avatarSizeXs = 24.0;
+  static const avatarSizeSm = 32.0;
+  static const avatarSizeMd = 40.0;
+  static const avatarSizeLg = 48.0;
+  static const avatarSizeXl = 56.0;
+  static const avatarSize2xl = 64.0;
+  static const badgePadding = 10.0;
+  static const bankcardWidth = 336.0;
+  static const breadcrumbMaxItem = 224.0;
+  static const carouselThumbSize = 64.0;
+  static const chartHeightMd = 224.0;
+  static const chartHeightSkeleton = 192.0;
+  static const chatHeight = 512.0;
+  static const checkLineHeight = 20.0;
+  static const checkboxSizeMd = 18.0;
+  static const checkboxSizeLg = 20.0;
+  static const checkboxRadius = 5.0;
+  static const clockSize = 256.0;
+  static const dialogWidthMd = 480.0;
+  static const dialogWidthLg = 640.0;
+  static const drawerWidth = 416.0;
+  static const heatmapCell = 12.0;
+  static const listboxMaxHeight = 288.0;
+  static const menuMinWidth = 192.0;
+  static const monthpickerWidth = 288.0;
+  static const navbarHeightMd = 64.0;
+  static const navbarHeightFloating = 56.0;
+  static const navbarMaxWidthMd = 1280.0;
+  static const navbarMaxWidthFloating = 1024.0;
+  static const notifHeight = 416.0;
+  static const otpSizeSm = 40.0;
+  static const otpSizeMd = 52.0;
+  static const paginationSize = 40.0;
+  static const plateHeight = 56.0;
+  static const popoverWidth = 320.0;
+  static const progressHeight = 8.0;
+  static const progressRingSizeSm = 40.0;
+  static const progressRingSizeMd = 56.0;
+  static const progressRingSizeLg = 80.0;
+  static const radioSize = 18.0;
+  static const ratingSizeSm = 18.0;
+  static const ratingSizeMd = 24.0;
+  static const ratingSizeLg = 32.0;
+  static const rteMaxHeight = 448.0;
+  static const schedHeight = 576.0;
+  static const sidenavWidth = 272.0;
+  static const sidenavItemHeight = 40.0;
+  static const stepSize = 32.0;
+  static const swatchSizeSm = 40.0;
+  static const swatchSizeMd = 56.0;
+  static const swatchSizeLg = 72.0;
+  static const switchWidthSm = 28.0;
+  static const switchWidthMd = 36.0;
+  static const switchWidthLg = 44.0;
+  static const switchHeightSm = 16.0;
+  static const switchHeightMd = 20.0;
+  static const switchHeightLg = 24.0;
+  static const tabsListWidth = 208.0;
+  static const toastWidth = 384.0;
+  static const tooltipMaxWidth = 256.0;
+  static const treeIndent = 20.0;
+  static const treeRowHeight = 36.0;
+}
+
 /// Sizes after Kashi's global knobs, the same as `--k-density`, `--k-radius-factor` and `--k-text-scale` on the web.
 /// `KashiTheme.light(density: 0.875)` puts one in the theme; widgets read `KashiMetrics.of(context)`.
 class KashiMetrics extends ThemeExtension<KashiMetrics> {
@@ -457,6 +545,8 @@ class KashiMetrics extends ThemeExtension<KashiMetrics> {
   double get radiusFull => KashiRadius.full;
   double get radiusControl => radiusMd;
   double get radiusSurface => radiusXl;
+  double get componentAlertPaddingSm => KashiComponent.alertPaddingSm * density;
+  double get componentCheckboxRadius => KashiComponent.checkboxRadius * radiusFactor;
   double get fontSizeXs => KashiFontSize.xs * textScale;
   double get fontSizeSm => KashiFontSize.sm * textScale;
   double get fontSizeMd => KashiFontSize.md * textScale;

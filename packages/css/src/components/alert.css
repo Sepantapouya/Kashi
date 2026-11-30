@@ -95,7 +95,7 @@
 }
 
 /* فشرده */
-.k-alert--sm { gap: var(--k-space-3); padding: var(--k-alert-padding, calc(0.75rem * var(--k-density))); border-radius: var(--k-alert-radius, var(--k-radius-lg)); }
+.k-alert--sm { gap: var(--k-space-3); padding: var(--k-alert-padding, var(--k-alert-padding-sm)); border-radius: var(--k-alert-radius, var(--k-radius-lg)); }
 .k-alert--sm .k-alert__icon { inline-size: 1rem; block-size: 1rem; margin: 0.25rem; }
 .k-alert--sm .k-alert__icon::before, .k-alert--sm .k-alert__icon::after { display: none; }
 /* نوار بالای صفحه */

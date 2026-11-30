@@ -38,7 +38,7 @@
 .k-notif__tab:hover { color: var(--k-text-primary); }
 .k-notif__tab[aria-pressed="true"] { background: var(--k-bg-tertiary); color: var(--k-text-primary); }
 .k-notif__count { min-inline-size: 1.25rem; padding-inline: 0.3rem; border-radius: var(--k-radius-full); background: var(--k-bg-error); color: #fff; font-size: var(--k-text-xs); line-height: 1.25rem; text-align: center; }
-.k-notif__scroll { max-block-size: var(--k-notif-height, 26rem); overflow-y: auto; overscroll-behavior: contain; }
+.k-notif__scroll { max-block-size: var(--k-notif-height, var(--k-notif-height-default)); overflow-y: auto; overscroll-behavior: contain; }
 .k-notif__group-title { position: sticky; inset-block-start: 0; z-index: var(--k-z-raised); margin: 0; padding: var(--k-space-2) var(--k-space-4) var(--k-space-1); background: var(--k-bg-elevated); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-medium); }
 .k-notif__list { margin: 0; padding: 0 var(--k-space-2) var(--k-space-2); list-style: none; }
 .k-notif__item { position: relative; display: flex; align-items: flex-start; border-radius: var(--k-radius-lg); transition: background-color var(--k-duration-fast); animation: k-notif-in var(--k-duration-normal) var(--k-ease-emphasized) both; }

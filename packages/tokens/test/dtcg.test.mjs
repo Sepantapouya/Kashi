@@ -121,3 +121,15 @@ test("DTCG: رنگ‌های نیمه‌شفاف تم تیره همان مقدا�
   assert.equal(dark.bg["error-subtle"].$value.hex, "#f83b47");
   assert.equal(dark.bg.primary.$value, "{color.shab.1050}");
 });
+
+test("DTCG: اندازه‌های کامپوننت‌ها و رنگ‌های نمودار از پالت", () => {
+  const map = index(base);
+  assert.deepEqual(map.get("component.avatar.size.md").value, { value: 2.5, unit: "rem" });
+  assert.deepEqual(map.get("component.drawer.width.default").value, { value: 26, unit: "rem" });
+  assert.deepEqual(map.get("component.alert.padding.sm").value, { value: 0.75, unit: "rem" });
+  assert.equal(map.get("component.sheet.height.default"), undefined); // 50dvh
+  const dark = read("theme-dark.tokens.json"), light = read("theme-light.tokens.json");
+  assert.equal(dark.chart["1"].$value, "{color.nemoodar.101}");
+  assert.equal(light.chart["8"].$value, "{color.nemoodar.8}");
+  assert.equal(map.get("color.shab.985").value.hex, "#0a0d12");
+});

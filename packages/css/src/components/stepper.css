@@ -7,8 +7,8 @@
   z-index: var(--k-z-raised);
   display: grid;
   place-items: center;
-  inline-size: var(--k-step-size, 2rem);
-  block-size: var(--k-step-size, 2rem);
+  inline-size: var(--k-step-size, var(--k-step-size-default));
+  block-size: var(--k-step-size, var(--k-step-size-default));
   border: 2px solid var(--k-border-secondary);
   border-radius: 50%;
   background: var(--k-bg-primary);

@@ -35,6 +35,10 @@ const primitives = [
   ...decls("z-", t.zIndex),
   ...decls("breakpoint-", t.breakpoint),
   ...Object.entries(t.control).flatMap(([k, v]) => (typeof v === "object" ? decls(`control-${k}-`, v) : decls("control-", { [k]: v }))),
+  // پیش‌فرض اندازه‌های کامپوننت‌ها: --k-avatar-size-md، --k-drawer-width-default
+  ...Object.entries(t.component).flatMap(([c, props]) =>
+    Object.entries(props).flatMap(([prop, v]) => (typeof v === "object" ? decls(`${c}-${prop}-`, v) : decls(`${c}-${prop}-`, { default: v }))),
+  ),
 ];
 
 const hc = (name, indent) => decls("", t.contrastThemes[name]).map((d) => indent + d.trim()).join("\n");

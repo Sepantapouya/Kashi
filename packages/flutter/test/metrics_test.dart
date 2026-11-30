@@ -122,4 +122,14 @@ void main() {
     expect(KashiShadows.light.xl.last, const BoxShadow(color: Color(0x080A0D12), offset: Offset(0, 8), blurRadius: 8, spreadRadius: -4));
     expect(KashiTheme.dark().extension<KashiShadows>(), KashiShadows.dark);
   });
+
+  test('component sizes are the web --k-<component>-*-defaults', () {
+    expect(KashiComponent.avatarSizeMd, 40);
+    expect(KashiComponent.dialogWidthMd, 480);
+    expect(KashiComponent.switchWidthMd, 36);
+    expect(KashiComponent.checkLineHeight, 20);
+    expect(const KashiMetrics(density: 0.875).componentAlertPaddingSm, 12 * 0.875);
+    expect(KashiPalette.nemoodar101, const Color(0xFF3987E5));
+    expect(KashiColors.dark.chart1, KashiPalette.nemoodar101);
+  });
 }

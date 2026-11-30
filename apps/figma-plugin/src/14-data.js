@@ -26,7 +26,8 @@ function badge({ tone = "Neutral", variant = "Soft", size = "md", label = "فع�
   ]);
 }
 
-const AVATAR_SIZES = { xs: 24, sm: 32, md: 40, lg: 48, xl: 56, "2xl": 64 };
+// --k-avatar-size-*
+const AVATAR_SIZES = TOKENS.component.avatar.size;
 function avatar({ size = "md", type = "Initials", tone = "Neutral", status, initials = "سپ" } = {}) {
   const s = AVATAR_SIZES[size];
   const t = BADGE_TONES[tone] || BADGE_TONES.Brand;
@@ -200,11 +201,11 @@ function buildData() {
         // k-table: خانه‌ها ۱۲/۲۴؛ سربرگ ۱۲ پیکسلی Semibold روی bg-secondary
         const cell = (w, kids, o = {}) => F(Object.assign({ name: "Cell", dir: "H", gap: "space/3", w, px: "space/6", py: "space/3", h: o.head ? undefined : 57, cross: "center" }, o), kids);
         const header = F({ name: "Header row", dir: "H", gap: 0, w: "fill", fill: "bg-secondary", stroke: "border-secondary", sides: [0, 0, 1, 0] }, [
-          sel && cell(56, [checkMark("checkbox", { checked: "Indeterminate", size: 18 })], { head: true, ps: 24, px: 0 }),
+          sel && cell(56, [checkMark("checkbox", { checked: "Indeterminate" })], { head: true, ps: 24, px: 0 }),
           ...cols.map(([c, w]) => cell(w, [T(c || " ", { style: "Text xs/Semibold", color: "text-tertiary", css: c ? "k-table__num" : undefined })], { head: true })),
         ]);
         const body = rows.map((r, i) => F({ name: "Row", dir: "H", gap: 0, w: "fill", fill: sel && i === 1 ? "bg-brand-subtle" : p.Style === "Striped" && i % 2 ? "bg-secondary" : undefined, stroke: "border-secondary", sides: i < rows.length - 1 ? [0, 0, 1, 0] : [0, 0, 0, 0] }, [
-          sel && cell(56, [checkMark("checkbox", { checked: i === 1 ? "On" : "Off", size: 18 })], { ps: 24, px: 0 }),
+          sel && cell(56, [checkMark("checkbox", { checked: i === 1 ? "On" : "Off" })], { ps: 24, px: 0 }),
           cell(cols[0][1], [avatar({ size: "sm", tone: ["Brand", "Info", "Success", "Warning"][i], initials: r[0].slice(0, 2) }), T(r[0], { style: "Text sm/Medium", color: "text-primary" })]),
           cell(cols[1][1], [badge({ tone: r[1], size: "sm", label: statusLabel[r[1]] })]),
           cell(cols[2][1], [T(r[2], { style: "Text sm/Regular", color: "text-tertiary" })], { align: "end" }),

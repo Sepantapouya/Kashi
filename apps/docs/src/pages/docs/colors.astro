@@ -9,8 +9,12 @@ const NAMES: Record<string, [string, string]> = {
   zafaran: ["زعفرانی", "هشدار"],
   anar: ["اناری", "خطا و عملیات مخرب"],
   pesteh: ["پسته‌ای", "موفقیت"],
-  shab: ["شب", "خاکستری‌ها: پس‌زمینه، متن و حاشیه"],
+  shab: ["شب", "خاکستری‌ها: پس‌زمینه، متن، حاشیه و رنگ سایه‌ها"],
+  nemoodar: ["نمودار", "رنگ‌های دسته‌ای نمودار؛ ۱ تا ۸ برای تم روشن، ۱۰۱ تا ۱۰۸ برای تم تیره"],
 };
+const faNum = (n: number) => n.toLocaleString("fa-IR");
+const scaleCount = Object.keys(palette).length;
+const stepCount = Object.values(palette).reduce((n, s) => n + Object.keys(s).length, 0);
 
 const hex = (h: string) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const lin = (c: number) => ((c /= 255) <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -19,7 +23,7 @@ const onDark = (h: string) => lum(h) < 0.18;
 const headings = Object.keys(palette).map((k) => ({ depth: 2, slug: k, text: NAMES[k]?.[0] ?? k }));
 ---
 <Docs title="رنگ‌ها" seoTitle="رنگ‌ها و پالت رنگی کاشی؛ الهام از کاشی‌کاری ایرانی" description="رنگ‌های پایهٔ کاشی، الهام‌گرفته از کاشی‌کاری و رنگ‌های ایرانی. کامپوننت‌ها از توکن‌های معنایی استفاده می‌کنند، نه مستقیم از این طیف‌ها." headings={headings}>
-  <IsoBanner variant="palette" title="شش طیف، شصت‌وشش پله" text="هر ستون یک پلهٔ رنگ است؛ هرچه پررنگ‌تر، بلندتر. کامپوننت‌ها این رنگ‌ها را از راه توکن‌های معنایی می‌گیرند." href="/tokens/" link="مسیر رنگ تا کامپوننت" />
+  <IsoBanner variant="palette" title={`${faNum(scaleCount)} طیف، ${faNum(stepCount)} پله`} text="هر ستون یک پلهٔ رنگ است؛ هرچه پررنگ‌تر، بلندتر. کامپوننت‌ها این رنگ‌ها را از راه توکن‌های معنایی می‌گیرند." href="/tokens/" link="مسیر رنگ تا کامپوننت" />
   <p>هر طیف یازده پله دارد و با متغیر <code>--k-{"{نام}"}-{"{پله}"}</code> در دسترس است؛ برای مثال <code>--k-firoozeh-500</code>. برای کپی، روی هر رنگ کلیک کنید.</p>
   {Object.entries(palette).map(([name, scale]) => (
     <section class="palette" aria-labelledby={name}>

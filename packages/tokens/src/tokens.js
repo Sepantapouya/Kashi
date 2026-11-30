@@ -38,8 +38,27 @@ export const palette = {
     // تیرهٔ عمیق نسخهٔ ۲ (سطح‌های تم تیره، همان که سایت کاشی نشان می‌دهد): خنثی‌تر از پله‌های بالا،
     // لای همان پله‌ها به ترتیب روشنی جا گرفته‌اند
     825: "#22252c", 910: "#14161b", 920: "#121419", 935: "#101216", 975: "#0b0c0f", 1050: "#07080a",
+    // رنگ سایه‌ها: ۹۸۵ سایهٔ نرم تم روشن (Untitled UI)، ۱۱۰۰ مشکی خالص برای سایه‌های تم تیره
+    985: "#0a0d12", 1100: "#000000",
+  },
+  // نمودار — رنگ‌های دسته‌ای chart-1..8 (روش dataviz، اعتبارسنجی‌شده با scripts/validate_palette.js).
+  // ۱ تا ۸ برای تم روشن؛ ۱۰۱ تا ۱۰۸ همان دسته‌ها برای تم تیره (روشن‌تر، همه ≥ ۳:۱ روی سطح تیره)
+  nemoodar: {
+    1: "#2a78d6", 2: "#eb6834", 3: "#1baf7a", 4: "#eda100", 5: "#e87ba4", 6: "#008300", 7: "#6250d6", 8: "#e34948",
+    101: "#3987e5", 102: "#d95926", 103: "#199e70", 104: "#c98500", 105: "#d55181", 106: "#0ca30c", 107: "#9085e9", 108: "#e66767",
   },
 };
+
+const p = (scale, step) => `var(--k-${scale}-${String(step).replace(".", "_")})`;
+// رنگ نیمه‌شفاف = یک پلهٔ پالت با آلفا؛ عدد رنگ فقط در palette نوشته می‌شود.
+// سفید = shab-0 (hover و حاشیهٔ تیره)، زمینهٔ کم‌رنگ وضعیت‌ها = پلهٔ ۵۰۰ همان رنگ.
+// خروجی rgb(… / آلفا) است، نه color-mix: مرورگر آلفای rgb را ۸بیتی نگه می‌دارد و color-mix را اعشاری،
+// پس با color-mix رنگ نهایی یک ذره عوض می‌شد. برند استثناست (brandA): باید با createTheme و --k-brand-* عوض شود.
+const a = (scale, step, alpha) => {
+  const h = palette[scale][step];
+  return `rgb(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(" ")} / ${alpha})`;
+};
+const brandA = (step, percent) => `color-mix(in srgb, ${p("brand", step)} ${percent}%, transparent)`;
 
 /** پیچ‌های سراسری — با تغییر یک عدد کل ظاهر عوض می‌شود */
 export const knobs = {
@@ -51,9 +70,9 @@ export const knobs = {
   "text-scale": "1",
 };
 
-/** فاصله‌ها — مضرب ۴ پیکسل */
+/** فاصله‌ها — مضرب ۴ پیکسل، به‌اضافهٔ نیم‌پله‌های ۰٫۵، ۱٫۵ و ۲٫۵ (۲، ۶ و ۱۰ پیکسل) */
 export const space = {
-  0: "0", px: "1px", 0.5: "0.125rem", 1: "0.25rem", 1.5: "0.375rem", 2: "0.5rem", 3: "0.75rem",
+  0: "0", px: "1px", 0.5: "0.125rem", 1: "0.25rem", 1.5: "0.375rem", 2: "0.5rem", 2.5: "0.625rem", 3: "0.75rem",
   4: "1rem", 5: "1.25rem", 6: "1.5rem", 8: "2rem", 10: "2.5rem", 12: "3rem", 16: "4rem",
   20: "5rem", 24: "6rem",
 };
@@ -118,11 +137,11 @@ const noShadow = "0 0 #0000";
 // Flutter (KashiShadows) و فیگما (افکت‌ها) از همین رشته‌ها ساخته می‌شوند
 export const shadow = {
   xs: noShadow,
-  sm: "0 1px 3px rgb(10 13 18 / 0.1), 0 1px 2px -1px rgb(10 13 18 / 0.1)",
-  md: "0 4px 6px -1px rgb(10 13 18 / 0.1), 0 2px 4px -2px rgb(10 13 18 / 0.06)",
-  lg: "0 12px 16px -4px rgb(10 13 18 / 0.08), 0 4px 6px -2px rgb(10 13 18 / 0.03)",
-  xl: "0 20px 24px -4px rgb(10 13 18 / 0.08), 0 8px 8px -4px rgb(10 13 18 / 0.03)",
-  "2xl": "0 24px 48px -12px rgb(10 13 18 / 0.18)",
+  sm: `0 1px 3px ${a("shab", 985, 0.1)}, 0 1px 2px -1px ${a("shab", 985, 0.1)}`,
+  md: `0 4px 6px -1px ${a("shab", 985, 0.1)}, 0 2px 4px -2px ${a("shab", 985, 0.06)}`,
+  lg: `0 12px 16px -4px ${a("shab", 985, 0.08)}, 0 4px 6px -2px ${a("shab", 985, 0.03)}`,
+  xl: `0 20px 24px -4px ${a("shab", 985, 0.08)}, 0 8px 8px -4px ${a("shab", 985, 0.03)}`,
+  "2xl": `0 24px 48px -12px ${a("shab", 985, 0.18)}`,
 };
 
 export const motion = {
@@ -160,16 +179,58 @@ export const control = {
   "surface-padding": { sm: d(1), md: d(1.5), lg: d(2) },
 };
 
-const p = (scale, step) => `var(--k-${scale}-${String(step).replace(".", "_")})`;
-// رنگ نیمه‌شفاف = یک پلهٔ پالت با آلفا؛ عدد رنگ فقط در palette نوشته می‌شود.
-// سفید = shab-0 (hover و حاشیهٔ تیره)، زمینهٔ کم‌رنگ وضعیت‌ها = پلهٔ ۵۰۰ همان رنگ.
-// خروجی rgb(… / آلفا) است، نه color-mix: مرورگر آلفای rgb را ۸بیتی نگه می‌دارد و color-mix را اعشاری،
-// پس با color-mix رنگ نهایی یک ذره عوض می‌شد. برند استثناست (brandA): باید با createTheme و --k-brand-* عوض شود.
-const a = (scale, step, alpha) => {
-  const h = palette[scale][step];
-  return `rgb(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(" ")} / ${alpha})`;
+/** اندازه‌های خاص هر کامپوننت (آواتار، دیالوگ، نمودار…): پیش‌فرض متغیر قابل‌بازنویسی همان کامپوننت.
+ *  رشته = یک مقدار → --k-<کامپوننت>-<ویژگی>-default؛ شیء = پله‌ها → --k-<کامپوننت>-<ویژگی>-<پله>.
+ *  CSS: var(--k-avatar-size, var(--k-avatar-size-md))؛ پس --k-avatar-size مثل قبل کار می‌کند.
+ *  فقط چیزی که با تراکم یا گردی عوض می‌شود d() یا r() دارد؛ بقیه عمداً ثابت‌اند (همان رفتار قبلی).
+ *  Flutter (KashiComponent)، فیگما و DTCG از همین ساخته می‌شوند؛ packages/tokens/test/component.test.mjs جلوی عدد دستی را می‌گیرد. */
+export const component = {
+  alert: { padding: { sm: d(0.75) } },
+  appt: { "day-width": "4.75rem", "time-width": "5.25rem" },
+  avatar: { size: { xs: "1.5rem", sm: "2rem", md: "2.5rem", lg: "3rem", xl: "3.5rem", "2xl": "4rem" } },
+  badge: { padding: "0.625rem" },
+  bankcard: { width: "21rem" },
+  breadcrumb: { "max-item": "14rem" },
+  carousel: { "thumb-size": "4rem" },
+  // نمودار و جای‌نگه‌دار در حال بارگذاری‌اش
+  chart: { height: { md: "14rem", skeleton: "12rem" } },
+  chat: { height: "32rem" },
+  // ارتفاع خط متن کنار چک‌باکس، رادیو و سوییچ (.k-check) تا متن با کنترل هم‌تراز شود
+  check: { "line-height": "1.25rem" },
+  checkbox: { size: { md: "1.125rem", lg: "1.25rem" }, radius: r(0.3125) },
+  clock: { size: "16rem" },
+  // md: دیالوگ وسط صفحه؛ lg: دیالوگ پایین و شیت
+  dialog: { width: { md: "30rem", lg: "40rem" } },
+  drawer: { width: "26rem" },
+  heatmap: { cell: "0.75rem" },
+  listbox: { "max-height": "18rem" },
+  menu: { "min-width": "12rem" },
+  monthpicker: { width: "18rem" },
+  // md: نوار عادی؛ floating: نوار شناور
+  navbar: { height: { md: "4rem", floating: "3.5rem" }, "max-width": { md: "80rem", floating: "64rem" } },
+  notif: { height: "26rem" },
+  otp: { size: { sm: "2.5rem", md: "3.25rem" } },
+  pagination: { size: "2.5rem" },
+  plate: { height: "3.5rem" },
+  popover: { width: "20rem" },
+  progress: { height: "0.5rem", "ring-size": { sm: "2.5rem", md: "3.5rem", lg: "5rem" } },
+  radio: { size: "1.125rem" },
+  rating: { size: { sm: "1.125rem", md: "1.5rem", lg: "2rem" } },
+  rte: { "max-height": "28rem" },
+  sched: { height: "36rem" },
+  sheet: { height: "50dvh" },
+  sidenav: { width: "17rem", "item-height": "2.5rem" },
+  step: { size: "2rem" },
+  swatch: { size: { sm: "2.5rem", md: "3.5rem", lg: "4.5rem" } },
+  switch: { width: { sm: "1.75rem", md: "2.25rem", lg: "2.75rem" }, height: { sm: "1rem", md: "1.25rem", lg: "1.5rem" } },
+  // دستگیرهٔ سگمنت: ۳px کوچک‌تر از گوشهٔ ریلش
+  tab: { radius: "calc(var(--k-radius-control) - 3px)" },
+  tabs: { "list-width": "13rem" },
+  toast: { width: "24rem" },
+  tooltip: { "max-width": "16rem" },
+  tree: { indent: "1.25rem", "row-height": "2.25rem" },
 };
-const brandA = (step, percent) => `color-mix(in srgb, ${p("brand", step)} ${percent}%, transparent)`;
+
 
 /** توکن‌های معنایی — کامپوننت‌ها فقط از این‌ها استفاده می‌کنند، نه از palette.
  *  نام‌گذاری به سبک Untitled UI: primary = پررنگ‌ترین، tertiary = کم‌رنگ‌تر.
@@ -229,15 +290,14 @@ export const themes = {
     "highlight": noShadow,
     // سایه‌ها در تیره باید پررنگ‌تر باشند تا دیده شوند
     "shadow-xs": noShadow,
-    "shadow-sm": "0 1px 3px rgb(0 0 0 / 0.45), 0 1px 2px -1px rgb(0 0 0 / 0.4)",
-    "shadow-md": "0 4px 8px -2px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.35)",
-    "shadow-lg": "0 12px 24px -4px rgb(0 0 0 / 0.55), 0 4px 8px -4px rgb(0 0 0 / 0.35)",
-    "shadow-xl": "0 20px 32px -6px rgb(0 0 0 / 0.6), 0 8px 12px -6px rgb(0 0 0 / 0.4)",
-    "shadow-2xl": "0 28px 56px -12px rgb(0 0 0 / 0.7)",
+    "shadow-sm": `0 1px 3px ${a("shab", 1100, 0.45)}, 0 1px 2px -1px ${a("shab", 1100, 0.4)}`,
+    "shadow-md": `0 4px 8px -2px ${a("shab", 1100, 0.5)}, 0 2px 4px -2px ${a("shab", 1100, 0.35)}`,
+    "shadow-lg": `0 12px 24px -4px ${a("shab", 1100, 0.55)}, 0 4px 8px -4px ${a("shab", 1100, 0.35)}`,
+    "shadow-xl": `0 20px 32px -6px ${a("shab", 1100, 0.6)}, 0 8px 12px -6px ${a("shab", 1100, 0.4)}`,
+    "shadow-2xl": `0 28px 56px -12px ${a("shab", 1100, 0.7)}`,
     // داده‌نمایی — طبق روش dataviz و اعتبارسنجی‌شده روی سطح کاشی (scripts/validate_palette.js):
     // chart-1..8 دسته‌ای با ترتیب ثابت (CVD ΔE ≥ ۸ بین هم‌جوارها، همه ≥ ۳:۱ روی سطح تیره)
-    "chart-1": "#3987e5", "chart-2": "#d95926", "chart-3": "#199e70", "chart-4": "#c98500",
-    "chart-5": "#d55181", "chart-6": "#0ca30c", "chart-7": "#9085e9", "chart-8": "#e66767",
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((i) => [`chart-${i}`, p("nemoodar", 100 + i)])),
     // chart-seq-1..5 ترتیبی/پیوسته با رنگ برند: کم ← زیاد؛ در تیره «زیاد» روشن‌تر است
     "chart-seq-1": p("brand", 800), "chart-seq-2": p("brand", 700), "chart-seq-3": p("brand", 600),
     "chart-seq-4": p("brand", 500), "chart-seq-5": p("brand", 400),
@@ -294,8 +354,7 @@ export const themes = {
     "shadow-xl": shadow.xl,
     "shadow-2xl": shadow["2xl"],
     // سه رنگ دسته‌ای روشن (۳، ۴، ۵) زیر ۳:۱ روی سفیدند؛ نمودارهای کاشی همیشه راهنما و جدول پنهان دارند
-    "chart-1": "#2a78d6", "chart-2": "#eb6834", "chart-3": "#1baf7a", "chart-4": "#eda100",
-    "chart-5": "#e87ba4", "chart-6": "#008300", "chart-7": "#6250d6", "chart-8": "#e34948",
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((i) => [`chart-${i}`, p("nemoodar", i)])),
     "chart-seq-1": p("brand", 400), "chart-seq-2": p("brand", 500), "chart-seq-3": p("brand", 600),
     "chart-seq-4": p("brand", 700), "chart-seq-5": p("brand", 800),
     "chart-div-1": p("anar", 800), "chart-div-2": p("anar", 600), "chart-div-3": p("anar", 400),

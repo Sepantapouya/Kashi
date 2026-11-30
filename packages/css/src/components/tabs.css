@@ -87,7 +87,7 @@
 .k-tabs--sm .k-tabs__tab { --k-tab-height: calc(2rem * var(--k-density)); padding-inline: var(--k-space-2); font-size: var(--k-text-xs); }
 
 /* عمودی: فهرست در ستون کناری */
-.k-tabs--vertical { grid-template-columns: var(--k-tabs-list-width, 13rem) minmax(0, 1fr); align-items: start; gap: var(--k-tabs-gap, var(--k-space-8)); }
+.k-tabs--vertical { grid-template-columns: var(--k-tabs-list-width, var(--k-tabs-list-width-default)) minmax(0, 1fr); align-items: start; gap: var(--k-tabs-gap, var(--k-space-8)); }
 .k-tabs--vertical .k-tabs__list { flex-direction: column; overflow: visible; }
 .k-tabs--vertical .k-tabs__tab { justify-content: flex-start; }
 .k-tabs--vertical.k-tabs--line .k-tabs__list { gap: var(--k-space-1); border-block-end: 0; border-inline-start: 1px solid var(--k-border-secondary); }
@@ -117,6 +117,6 @@
 .k-tabs--pill .k-tabs__list[data-indicator] .k-tabs__tab[aria-selected="true"] { background: transparent; }
 .k-tabs--pill .k-tabs__indicator { border-radius: var(--k-tab-radius, var(--k-radius-md)); background: var(--k-bg-brand-subtle); }
 .k-tabs--segmented .k-tabs__list[data-indicator] .k-tabs__tab[aria-selected="true"] { background: transparent; box-shadow: none; }
-.k-tabs--segmented .k-tabs__indicator { border-radius: var(--k-tab-radius, calc(var(--k-radius-control) - 3px)); background: var(--k-bg-raised); }
+.k-tabs--segmented .k-tabs__indicator { border-radius: var(--k-tab-radius, var(--k-tab-radius-default)); background: var(--k-bg-raised); }
 @media (prefers-reduced-motion: reduce) { .k-tabs__indicator { transition: none; } }
 @media (forced-colors: active) { .k-tabs__indicator { background: Highlight; } }

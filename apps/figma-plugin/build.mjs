@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { palette, space, radius, font, shadow, themes, contrastThemes, control } from "../../packages/tokens/src/tokens.js";
+import { palette, space, radius, font, shadow, themes, contrastThemes, control, component, text } from "../../packages/tokens/src/tokens.js";
 import { icons as ICON_SOURCE, categories as ICON_CATEGORIES } from "../../packages/icons/src/icons.js";
 import { coreIcons as ICON_CORE } from "../../packages/icons/src/core.js";
 import { renderBody, variants as ICON_VARIANTS } from "../../packages/icons/src/render.js";
@@ -177,6 +177,12 @@ const TOKENS = {
   effects: effectOut,
   space: mapValues(space, remToPx),
   control: mapValues(control, (v) => (typeof v === "object" ? mapValues(v, controlPx) : controlPx(v))),
+  // اندازه‌های کامپوننت‌ها (آواتار، سوییچ، دیالوگ…) با تراکم و گردی ۱؛ مقدارهای غیرپیکسلی (50dvh، calc با متغیر) کنار می‌روند
+  component: mapValues(component, (props) => Object.fromEntries(Object.entries(props)
+    .map(([k, v]) => [k, typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([s, x]) => [s, remToPx(x)]).filter(([, x]) => Number.isFinite(x))) : remToPx(v)])
+    .filter(([, v]) => (typeof v === "object" ? Object.keys(v).length : Number.isFinite(v))))),
+  // نقش‌های متن (همان text در tokens.js): نام پله‌های font
+  text,
   radius: mapValues(radius, remToPx),
   font: {
     family: "Vazirmatn",

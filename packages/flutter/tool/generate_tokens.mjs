@@ -123,8 +123,25 @@ out.push("/// Kashi's text roles, the same as `text` in @kashi-ui/tokens.", "abs
 for (const [role, r] of Object.entries(T.text)) out.push(`  static const ${camel(role)} = KashiTextRole(family: '${r.family}', size: KashiFontSize.${fsName(r.size)}, weight: KashiWeight.${r.weight}, height: KashiLeading.${r.leading});`);
 out.push("}", "");
 
-// ---------- KashiMetrics: the web's three knobs (density, radius-factor, text-scale) applied to the sizes above
 const knobOf = (v) => (String(v).includes("var(--k-density)") ? "density" : String(v).includes("var(--k-radius-factor)") ? "radiusFactor" : String(v).includes("var(--k-text-scale)") ? "textScale" : null);
+// ---------- component sizes: T.component → KashiComponent (px at density/radius factor 1; dvh and calc(var…) are web-only)
+const compEntries = [];
+for (const [c, props] of Object.entries(T.component)) {
+  for (const [prop, v] of Object.entries(props)) {
+    const steps = typeof v === "object" ? Object.entries(v) : [[null, v]];
+    for (const [step, x] of steps) {
+      const name = camel([c, prop, step].filter(Boolean).join("-"));
+      const plain = String(x).match(/^(?:calc\()?([\d.]+)rem(?: \* var\(--k-[a-z-]+\)\))?$/) || String(x).match(/^([\d.]+)px$/);
+      if (!plain) continue;
+      compEntries.push([name, rem(x), knobOf(x)]);
+    }
+  }
+}
+out.push("/// Component size defaults, the same as `--k-<component>-<prop>-<step>` (e.g. `--k-avatar-size-md`).", "abstract final class KashiComponent {");
+for (const [name, n] of compEntries) out.push(`  static const ${name} = ${num(n)};`);
+out.push("}", "");
+
+// ---------- KashiMetrics: the web's three knobs (density, radius-factor, text-scale) applied to the sizes above
 const getters = [];
 for (const [k, v] of Object.entries(T.control)) {
   const entries = typeof v === "object" ? Object.entries(v).map(([s2, x]) => [`${k}-${s2}`, x]) : [[k, v]];
@@ -139,6 +156,7 @@ for (const [k, v] of Object.entries(T.radius)) {
   if (alias) getters.push(`  double get ${G} => radius${radName(alias[1])[0].toUpperCase() + radName(alias[1]).slice(1)};`);
   else { const f = knobOf(v); getters.push(`  double get ${G} => KashiRadius.${radName(k)}${f ? ` * ${f}` : ""};`); }
 }
+for (const [name, , f] of compEntries) if (f) getters.push(`  double get component${name[0].toUpperCase() + name.slice(1)} => KashiComponent.${name} * ${f};`);
 for (const [k, v] of Object.entries(T.font.size)) { const f = knobOf(v); const n = fsName(k); getters.push(`  double get fontSize${n[0].toUpperCase() + n.slice(1)} => KashiFontSize.${n}${f ? ` * ${f}` : ""};`); }
 out.push(
   "/// Sizes after Kashi's global knobs, the same as `--k-density`, `--k-radius-factor` and `--k-text-scale` on the web.",

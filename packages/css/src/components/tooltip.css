@@ -53,7 +53,7 @@
 .k-tooltip--start::after { inset-inline: 100% auto; border-inline-start-color: var(--k-tooltip-bg, var(--k-text-primary)); }
 .k-tooltip--end::after { inset-inline: auto 100%; border-inline-end-color: var(--k-tooltip-bg, var(--k-text-primary)); }
 @keyframes k-tip-side { from { opacity: 0; } }
-.k-tooltip { max-inline-size: var(--k-tooltip-max-width, 16rem); border-radius: var(--k-tooltip-radius, var(--k-radius-md)); }
+.k-tooltip { max-inline-size: var(--k-tooltip-max-width, var(--k-tooltip-max-width-default)); border-radius: var(--k-tooltip-radius, var(--k-radius-md)); }
 
 @media (forced-colors: active) {
   .k-tooltip { border: 1px solid CanvasText; }

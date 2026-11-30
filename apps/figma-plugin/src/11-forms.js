@@ -81,7 +81,7 @@ function tagBox({ state = "Default", tags = [], placeholder = "", end = [] }) {
   ]);
 }
 
-function checkMark(kind, { checked, state = "Default", size = 18 }) {
+function checkMark(kind, { checked, state = "Default", size = TOKENS.component.checkbox.size.md }) {
   const disabled = state === "Disabled";
   const on = checked && checked !== "Off";
   const isRadio = kind === "radio";
@@ -90,7 +90,7 @@ function checkMark(kind, { checked, state = "Default", size = 18 }) {
   // در CSS چک‌باکس و رادیو سایهٔ xs دارند؛ در فوکوس حلقهٔ برند هم اضافه می‌شود
   const shadow = state === "Focus" ? "Input focus" : disabled ? undefined : "Shadow/xs";
   const box = F({ name: isRadio ? "Radio" : "Checkbox", dir: "H", w: size, h: size, align: "center", cross: "center", radius: isRadio ? "radius/full" : "radius/checkbox", fill, stroke, shadow,
-    css: on && state === "Default" && checked !== "Indeterminate" ? (isRadio ? "k-radio" : size === 20 ? "k-checkbox k-checkbox--lg" : "k-checkbox") : undefined, cssCheck: ["radius", "bg", "border", "h", "w"] }, [
+    css: on && state === "Default" && checked !== "Indeterminate" ? (isRadio ? "k-radio" : size === TOKENS.component.checkbox.size.lg ? "k-checkbox k-checkbox--lg" : "k-checkbox") : undefined, cssCheck: ["radius", "bg", "border", "h", "w"] }, [
     on && (isRadio
       ? R({ ellipse: true, w: size * 0.4, h: size * 0.4, fill: disabled ? "text-quaternary" : "text-on-brand", name: "Dot" })
       : checked === "Indeterminate"
@@ -101,7 +101,8 @@ function checkMark(kind, { checked, state = "Default", size = 18 }) {
 }
 
 function switchTrack({ checked, state = "Default", size = "md" }) {
-  const [w, h] = { sm: [28, 16], md: [36, 20], lg: [44, 24] }[size];
+  // --k-switch-width-* و --k-switch-height-*
+  const w = TOKENS.component.switch.width[size], h = TOKENS.component.switch.height[size];
   const on = checked === "On";
   const disabled = state === "Disabled";
   const track = disabled ? "bg-tertiary" : on ? (state === "Hover" ? "bg-brand-hover" : "bg-brand") : state === "Hover" ? "text-quaternary" : "border-input";
@@ -334,7 +335,7 @@ function buildForms() {
   safe("Checkbox", () => section(root, "Checkbox · چک‌باکس", "سه وضعیت (خاموش، روشن، نامعین) و چهار حالت.", (h) => {
     componentSet(h, "Checkbox", {
       axes: { Checked: ["Off", "On", "Indeterminate"], State: ["Default", "Hover", "Focus", "Disabled"], Size: ["md", "lg"] },
-      build: (p) => checkRow(checkMark("checkbox", { checked: p.Checked, state: p.State, size: p.Size === "lg" ? 20 : 18 }), { disabled: p.State === "Disabled" }),
+      build: (p) => checkRow(checkMark("checkbox", { checked: p.Checked, state: p.State, size: TOKENS.component.checkbox.size[p.Size === "lg" ? "lg" : "md"] }), { disabled: p.State === "Disabled" }),
       text: { Label: ["Label", "مرا به خاطر بسپار"], Description: ["Description", "تا ۳۰ روز وارد حساب بمانید."] },
       bools: { "Show description": ["Description", true] },
       cols: 4,
@@ -376,7 +377,7 @@ function buildForms() {
             F({ dir: "H", gap: "space/2", cross: "center" }, [T("پلن حرفه‌ای", { style: "Text sm/Semibold", color: "text-primary", name: "Title" }), p.Badge === "On" && badge({ tone: "Brand", size: "sm", label: "پیشنهادی", dot: false }), T("۴۹۰ هزار تومان/ماه", { style: "Text sm/Regular", color: "text-tertiary", name: "Price" })]),
             T("تا ۲۰ کاربر، پشتیبانی اولویت‌دار و گزارش‌های پیشرفته.", { style: "Text sm/Regular", color: "text-tertiary", name: "Description", w: 220 }),
           ]),
-          checkMark(p.Type === "Radio" ? "radio" : "checkbox", { checked: p.Selected, size: 18 }),
+          checkMark(p.Type === "Radio" ? "radio" : "checkbox", { checked: p.Selected, size: TOKENS.component.radio.size }),
         ]);
       },
       text: { Title: ["Title", "پلن حرفه‌ای"], Description: ["Description", "تا ۲۰ کاربر، پشتیبانی اولویت‌دار و گزارش‌های پیشرفته."] },
@@ -587,7 +588,7 @@ function buildForms() {
     componentSet(h, "Swatch", {
       axes: { Selected: ["Off", "On"], Size: ["sm", "md", "lg"] },
       build: (p) => {
-        const s = { sm: 40, md: 56, lg: 72 }[p.Size];
+        const s = TOKENS.component.swatch.size[p.Size];
         const on = p.Selected === "On";
         return F({ name: "Swatch", dir: "V", gap: "space/1.5", cross: "center" }, [
           F({ name: "Ring", dir: "H", p: 3, radius: "radius/xl", stroke: on ? "border-brand" : "border-secondary", sw: on ? 2 : 1, main: "center", cross: "center" }, [

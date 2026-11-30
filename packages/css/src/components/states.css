@@ -105,7 +105,7 @@
   background: var(--k-text-quaternary);
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round'%3E%3Ccircle cx='9' cy='9' r='5.5'/%3E%3Cpath d='m13 13 3.5 3.5M7 9h4'/%3E%3C/svg%3E") center / contain no-repeat;
 }
-.k-chart__skeleton { position: relative; inset: auto; block-size: var(--k-chart-height, 12rem); margin-block-start: var(--k-space-3); }
+.k-chart__skeleton { position: relative; inset: auto; block-size: var(--k-chart-height, var(--k-chart-height-skeleton)); margin-block-start: var(--k-space-3); }
 
 /* نمودار و جدول بی‌داده */
 .k-chart__empty { display: grid; place-items: center; align-content: center; gap: var(--k-space-2); min-block-size: 10rem; color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; }

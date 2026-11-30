@@ -10,7 +10,7 @@
   position: absolute;
   inset-inline: 0;
   z-index: var(--k-z-dropdown);
-  max-block-size: var(--k-listbox-max-height, 18rem);
+  max-block-size: var(--k-listbox-max-height, var(--k-listbox-max-height-default));
   margin: 0;
   padding: var(--k-space-1_5);
   overflow-y: auto;
@@ -28,7 +28,7 @@
   align-items: center;
   gap: var(--k-space-2);
   min-block-size: var(--k-option-height, var(--k-control-height-md));
-  padding-inline: var(--k-space-2_5, 0.625rem);
+  padding-inline: var(--k-space-2_5);
   border-radius: var(--k-radius-md);
   color: var(--k-text-secondary);
   font-size: var(--k-text-sm);
@@ -42,7 +42,7 @@
 .k-option__desc { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .k-option__body { display: grid; min-inline-size: 0; }
 .k-option mark { background: none; color: var(--k-text-brand); font-weight: var(--k-weight-semibold); }
-.k-listbox__group { padding: var(--k-space-2) var(--k-space-2_5, 0.625rem) var(--k-space-1); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
+.k-listbox__group { padding: var(--k-space-2) var(--k-space-2_5) var(--k-space-1); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
 .k-listbox__empty { padding: var(--k-space-6) var(--k-space-3); color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; }
 
 /* پالت فرمان */

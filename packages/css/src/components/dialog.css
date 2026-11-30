@@ -7,7 +7,7 @@
 .k-dialog {
   --_p: var(--k-dialog-padding, var(--k-space-6));
 
-  inline-size: min(var(--k-dialog-width, 30rem), calc(100vw - 2rem));
+  inline-size: min(var(--k-dialog-width, var(--k-dialog-width-md)), calc(100vw - 2rem));
   max-block-size: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
@@ -74,7 +74,7 @@
 
 /* کشوی کناری و برگهٔ پایین */
 .k-dialog:is(.k-dialog--start, .k-dialog--end) {
-  inline-size: min(var(--k-drawer-width, 26rem), 100vw);
+  inline-size: min(var(--k-drawer-width, var(--k-drawer-width-default)), 100vw);
   max-block-size: none;
   block-size: 100dvh;
   margin: 0;
@@ -97,7 +97,7 @@
 .k-dialog--end[open]:dir(ltr) { animation-name: k-drawer-start; }
 
 .k-dialog--bottom {
-  inline-size: min(var(--k-dialog-width, 40rem), 100vw);
+  inline-size: min(var(--k-dialog-width, var(--k-dialog-width-lg)), 100vw);
   max-block-size: 90dvh;
   margin-block: auto 0;
   border-block-end: 0;
