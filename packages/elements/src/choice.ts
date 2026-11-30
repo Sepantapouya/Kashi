@@ -163,7 +163,10 @@ export class KashiRadioGroup extends HTMLBase {
     const opts = [...this.querySelectorAll<HTMLOptionElement>(":scope > option")];
     if (this.current === null) this.current = this.getAttribute("value") ?? opts.find((o) => o.hasAttribute("selected"))?.value ?? null;
     const box = document.createElement("fieldset");
-    box.innerHTML = `<legend class="k-label"></legend>`;
+    // نقش radiogroup تا aria-required و aria-readonly مجاز باشند؛ نام از همان legend
+    box.setAttribute("role", "radiogroup");
+    box.setAttribute("aria-labelledby", `${this.key}-legend`);
+    box.innerHTML = `<legend class="k-label" id="${this.key}-legend"></legend>`;
     opts.forEach((o, i) => {
       const id = `${this.key}-${i}`;
       const desc = o.dataset.description, badge = o.dataset.badge, meta = o.dataset.meta;

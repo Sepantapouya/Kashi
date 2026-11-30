@@ -35,6 +35,8 @@ test("kashi-radio-group: fieldset، گزینه‌ها، خطا و فرم", () =>
   const fs = g.querySelector("fieldset.k-radio-group");
   assert.match(fs.querySelector("legend").textContent, /ارسال/);
   assert.equal(fs.getAttribute("aria-invalid"), "true");
+  assert.equal(fs.getAttribute("role"), "radiogroup", "aria-required روی fieldset ساده مجاز نیست");
+  assert.equal(document.getElementById(fs.getAttribute("aria-labelledby")).tagName, "LEGEND");
   assert.ok(fs.querySelector(".k-hint--error"));
   assert.ok(fs.querySelector(".k-badge"));
   assert.ok(fs.querySelector(".k-check__meta"));
