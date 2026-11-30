@@ -43,7 +43,10 @@ const found = versions.map((v) => ({ v, ref: refOf(v) })).filter((x) => x.ref);
 if (!refOf(pkgVersion)) found.unshift({ v: pkgVersion, ref: null });
 const rows = [];
 let next = null;
-for (let i = 0; i < found.length && rows.length < KEEP; i++) {
+// دست‌کم KEEP نسخه، و اگر هیچ‌کدام آیکون تازه نداشت تا رسیدن به نسخه‌ای که داشت (صفحهٔ «آیکون‌های تازه» خالی نماند
+// و تست releases.test.mjs نشکند؛ انتشار ۲.۲۲ به همین دلیل روی npm نرفت)
+const enough = () => rows.length >= KEEP && rows.some((r) => r.added.length);
+for (let i = 0; i < found.length && !enough(); i++) {
   const cur = next ?? (await catalog(found[i].ref));
   const prev = found[i + 1] ? await catalog(found[i + 1].ref) : null;
   next = prev;
