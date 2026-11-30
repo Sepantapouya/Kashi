@@ -41,7 +41,7 @@
 .k-hours__day:not([data-open]) { background: var(--k-bg-secondary); }
 .k-hours__day:first-child { border-start-start-radius: inherit; border-start-end-radius: inherit; }
 .k-hours__day:last-child { border-end-start-radius: inherit; border-end-end-radius: inherit; }
-.k-hours__toggle { display: inline-flex; align-items: center; gap: var(--k-space-2_5, 0.625rem); min-block-size: 2rem; cursor: pointer; }
+.k-hours__toggle { display: inline-flex; align-items: center; gap: var(--k-space-2_5); min-block-size: 2rem; cursor: pointer; }
 .k-hours__name { color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); transition: color var(--k-duration-fast); }
 .k-hours__day:not([data-open]) .k-hours__name { color: var(--k-text-tertiary); }
 /* باز و بسته شدن نرم بدنهٔ روز */
@@ -78,7 +78,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--k-space-1_5);
-  padding: 0.125rem var(--k-space-2_5, 0.625rem);
+  padding: 0.125rem var(--k-space-2_5);
   border-radius: var(--k-radius-full);
   background: var(--k-bg-tertiary);
   color: var(--k-text-tertiary);

@@ -35,8 +35,30 @@ export const palette = {
     450: "#848fa7", 500: "#687491", 550: "#5a637a", 600: "#535d78", 700: "#3e4350", 800: "#262a33",
     // سطوح تیره کم‌رنگ‌مایه‌تر از قبل؛ خاکستری خیلی آبی ارزان دیده می‌شد
     850: "#1c1f26", 900: "#15171c", 925: "#111317", 950: "#0d0e11", 1000: "#09090b",
+    // تیرهٔ عمیق نسخهٔ ۲ (سطح‌های تم تیره، همان که سایت کاشی نشان می‌دهد): خنثی‌تر از پله‌های بالا،
+    // لای همان پله‌ها به ترتیب روشنی جا گرفته‌اند
+    825: "#22252c", 910: "#14161b", 920: "#121419", 935: "#101216", 975: "#0b0c0f", 1050: "#07080a",
+    // رنگ سایه‌ها: ۹۸۵ سایهٔ نرم تم روشن (Untitled UI)، ۱۱۰۰ مشکی خالص برای سایه‌های تم تیره
+    985: "#0a0d12", 1100: "#000000",
+  },
+  // نمودار — رنگ‌های دسته‌ای chart-1..8 (روش dataviz، اعتبارسنجی‌شده با scripts/validate_palette.js).
+  // ۱ تا ۸ برای تم روشن؛ ۱۰۱ تا ۱۰۸ همان دسته‌ها برای تم تیره (روشن‌تر، همه ≥ ۳:۱ روی سطح تیره)
+  nemoodar: {
+    1: "#2a78d6", 2: "#eb6834", 3: "#1baf7a", 4: "#eda100", 5: "#e87ba4", 6: "#008300", 7: "#6250d6", 8: "#e34948",
+    101: "#3987e5", 102: "#d95926", 103: "#199e70", 104: "#c98500", 105: "#d55181", 106: "#0ca30c", 107: "#9085e9", 108: "#e66767",
   },
 };
+
+const p = (scale, step) => `var(--k-${scale}-${String(step).replace(".", "_")})`;
+// رنگ نیمه‌شفاف = یک پلهٔ پالت با آلفا؛ عدد رنگ فقط در palette نوشته می‌شود.
+// سفید = shab-0 (hover و حاشیهٔ تیره)، زمینهٔ کم‌رنگ وضعیت‌ها = پلهٔ ۵۰۰ همان رنگ.
+// خروجی rgb(… / آلفا) است، نه color-mix: مرورگر آلفای rgb را ۸بیتی نگه می‌دارد و color-mix را اعشاری،
+// پس با color-mix رنگ نهایی یک ذره عوض می‌شد. برند استثناست (brandA): باید با createTheme و --k-brand-* عوض شود.
+const a = (scale, step, alpha) => {
+  const h = palette[scale][step];
+  return `rgb(${[1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(" ")} / ${alpha})`;
+};
+const brandA = (step, percent) => `color-mix(in srgb, ${p("brand", step)} ${percent}%, transparent)`;
 
 /** پیچ‌های سراسری — با تغییر یک عدد کل ظاهر عوض می‌شود */
 export const knobs = {
@@ -48,9 +70,9 @@ export const knobs = {
   "text-scale": "1",
 };
 
-/** فاصله‌ها — مضرب ۴ پیکسل */
+/** فاصله‌ها — مضرب ۴ پیکسل، به‌اضافهٔ نیم‌پله‌های ۰٫۵، ۱٫۵ و ۲٫۵ (۲، ۶ و ۱۰ پیکسل) */
 export const space = {
-  0: "0", px: "1px", 0.5: "0.125rem", 1: "0.25rem", 1.5: "0.375rem", 2: "0.5rem", 3: "0.75rem",
+  0: "0", px: "1px", 0.5: "0.125rem", 1: "0.25rem", 1.5: "0.375rem", 2: "0.5rem", 2.5: "0.625rem", 3: "0.75rem",
   4: "1rem", 5: "1.25rem", 6: "1.5rem", 8: "2rem", 10: "2.5rem", 12: "3rem", 16: "4rem",
   20: "5rem", 24: "6rem",
 };
@@ -81,17 +103,45 @@ export const font = {
   },
   weight: { light: "300", regular: "400", medium: "500", semibold: "600", bold: "700", black: "900" },
   // حروف فارسی نقطه و دندانه دارند و به ارتفاع خط بیشتری نیاز دارند
-  leading: { tight: "1.35", normal: "1.75", relaxed: "2" },
+  leading: { none: "1", tight: "1.35", normal: "1.75", relaxed: "2" },
 };
 
-// سایه‌ها به سبک Untitled UI (نرم و لایه‌ای)
+/** نقش‌های متن: هر نقش فقط به پله‌های font ارجاع می‌دهد (اندازه، وزن، ارتفاع خط و در صورت نیاز خانواده).
+ *  CSS: --k-type-<نقش>-size / -weight / -leading / -family؛ Flutter: TextTheme و KashiText؛ فیگما و DTCG: typography.
+ *  کامپوننتی که همین ترکیب را دارد از نقش می‌خواند (packages/tokens/test/text.test.mjs) */
+export const text = {
+  // متن بدنهٔ صفحه (body و .k-root)
+  body: { family: "sans", size: "md", weight: "regular", leading: "normal" },
+  // متن توضیح کوتاه (توضیح دیالوگ، پاپ‌اوور و حالت خالی)
+  "body-sm": { family: "sans", size: "sm", weight: "regular", leading: "normal" },
+  // برچسب فیلد (.k-label)
+  label: { family: "sans", size: "sm", weight: "medium", leading: "tight" },
+  // راهنما و پیام خطای زیر فیلد (.k-hint)
+  hint: { family: "sans", size: "sm", weight: "regular", leading: "tight" },
+  // نوشتهٔ ریز: سرستون روزهای هفته، برچسب کوچک
+  caption: { family: "sans", size: "xs", weight: "medium", leading: "tight" },
+  // عنوان کارت و دیالوگ
+  title: { family: "sans", size: "lg", weight: "semibold", leading: "tight" },
+  // عنوان‌های h1 تا h6 (اندازه را خود سطح عنوان تعیین می‌کند؛ این اندازهٔ کوچک‌ترین عنوان است)
+  heading: { family: "display", size: "xl", weight: "bold", leading: "tight" },
+  // متن دکمه (.k-btn اندازهٔ md)؛ ارتفاع خط ۱ چون ارتفاع را خود کنترل می‌دهد
+  button: { family: "sans", size: "sm", weight: "semibold", leading: "none" },
+  // کد (.k-code__pre)
+  mono: { family: "mono", size: "xs", weight: "regular", leading: "normal" },
+};
+
+// سایهٔ خالی: نسخهٔ ۲ تخت است و چند توکن سایه برای سازگاری فقط «هیچ» هستند
+const noShadow = "0 0 #0000";
+
+// سایه‌ها به سبک Untitled UI (نرم و لایه‌ای)؛ همین‌ها سایه‌های تم روشن‌اند.
+// Flutter (KashiShadows) و فیگما (افکت‌ها) از همین رشته‌ها ساخته می‌شوند
 export const shadow = {
-  xs: "0 0 #0000",
-  sm: "0 1px 3px rgb(10 13 18 / 0.1), 0 1px 2px -1px rgb(10 13 18 / 0.1)",
-  md: "0 4px 6px -1px rgb(10 13 18 / 0.1), 0 2px 4px -2px rgb(10 13 18 / 0.06)",
-  lg: "0 12px 16px -4px rgb(10 13 18 / 0.08), 0 4px 6px -2px rgb(10 13 18 / 0.03)",
-  xl: "0 20px 24px -4px rgb(10 13 18 / 0.08), 0 8px 8px -4px rgb(10 13 18 / 0.03)",
-  "2xl": "0 24px 48px -12px rgb(10 13 18 / 0.18)",
+  xs: noShadow,
+  sm: `0 1px 3px ${a("shab", 985, 0.1)}, 0 1px 2px -1px ${a("shab", 985, 0.1)}`,
+  md: `0 4px 6px -1px ${a("shab", 985, 0.1)}, 0 2px 4px -2px ${a("shab", 985, 0.06)}`,
+  lg: `0 12px 16px -4px ${a("shab", 985, 0.08)}, 0 4px 6px -2px ${a("shab", 985, 0.03)}`,
+  xl: `0 20px 24px -4px ${a("shab", 985, 0.08)}, 0 8px 8px -4px ${a("shab", 985, 0.03)}`,
+  "2xl": `0 24px 48px -12px ${a("shab", 985, 0.18)}`,
 };
 
 export const motion = {
@@ -129,35 +179,86 @@ export const control = {
   "surface-padding": { sm: d(1), md: d(1.5), lg: d(2) },
 };
 
-const p = (scale, step) => `var(--k-${scale}-${String(step).replace(".", "_")})`;
+/** اندازه‌های خاص هر کامپوننت (آواتار، دیالوگ، نمودار…): پیش‌فرض متغیر قابل‌بازنویسی همان کامپوننت.
+ *  رشته = یک مقدار → --k-<کامپوننت>-<ویژگی>-default؛ شیء = پله‌ها → --k-<کامپوننت>-<ویژگی>-<پله>.
+ *  CSS: var(--k-avatar-size, var(--k-avatar-size-md))؛ پس --k-avatar-size مثل قبل کار می‌کند.
+ *  فقط چیزی که با تراکم یا گردی عوض می‌شود d() یا r() دارد؛ بقیه عمداً ثابت‌اند (همان رفتار قبلی).
+ *  Flutter (KashiComponent)، فیگما و DTCG از همین ساخته می‌شوند؛ packages/tokens/test/component.test.mjs جلوی عدد دستی را می‌گیرد. */
+export const component = {
+  alert: { padding: { sm: d(0.75) } },
+  appt: { "day-width": "4.75rem", "time-width": "5.25rem" },
+  avatar: { size: { xs: "1.5rem", sm: "2rem", md: "2.5rem", lg: "3rem", xl: "3.5rem", "2xl": "4rem" } },
+  badge: { padding: "0.625rem" },
+  bankcard: { width: "21rem" },
+  breadcrumb: { "max-item": "14rem" },
+  carousel: { "thumb-size": "4rem" },
+  // نمودار و جای‌نگه‌دار در حال بارگذاری‌اش
+  chart: { height: { md: "14rem", skeleton: "12rem" } },
+  chat: { height: "32rem" },
+  // ارتفاع خط متن کنار چک‌باکس، رادیو و سوییچ (.k-check) تا متن با کنترل هم‌تراز شود
+  check: { "line-height": "1.25rem" },
+  checkbox: { size: { md: "1.125rem", lg: "1.25rem" }, radius: r(0.3125) },
+  clock: { size: "16rem" },
+  // md: دیالوگ وسط صفحه؛ lg: دیالوگ پایین و شیت
+  dialog: { width: { md: "30rem", lg: "40rem" } },
+  drawer: { width: "26rem" },
+  heatmap: { cell: "0.75rem" },
+  listbox: { "max-height": "18rem" },
+  menu: { "min-width": "12rem" },
+  monthpicker: { width: "18rem" },
+  // md: نوار عادی؛ floating: نوار شناور
+  navbar: { height: { md: "4rem", floating: "3.5rem" }, "max-width": { md: "80rem", floating: "64rem" } },
+  notif: { height: "26rem" },
+  otp: { size: { sm: "2.5rem", md: "3.25rem" } },
+  pagination: { size: "2.5rem" },
+  plate: { height: "3.5rem" },
+  popover: { width: "20rem" },
+  progress: { height: "0.5rem", "ring-size": { sm: "2.5rem", md: "3.5rem", lg: "5rem" } },
+  radio: { size: "1.125rem" },
+  rating: { size: { sm: "1.125rem", md: "1.5rem", lg: "2rem" } },
+  rte: { "max-height": "28rem" },
+  sched: { height: "36rem" },
+  sheet: { height: "50dvh" },
+  sidenav: { width: "17rem", "item-height": "2.5rem" },
+  step: { size: "2rem" },
+  swatch: { size: { sm: "2.5rem", md: "3.5rem", lg: "4.5rem" } },
+  switch: { width: { sm: "1.75rem", md: "2.25rem", lg: "2.75rem" }, height: { sm: "1rem", md: "1.25rem", lg: "1.5rem" } },
+  // دستگیرهٔ سگمنت: ۳px کوچک‌تر از گوشهٔ ریلش
+  tab: { radius: "calc(var(--k-radius-control) - 3px)" },
+  tabs: { "list-width": "13rem" },
+  toast: { width: "24rem" },
+  tooltip: { "max-width": "16rem" },
+  tree: { indent: "1.25rem", "row-height": "2.25rem" },
+};
+
 
 /** توکن‌های معنایی — کامپوننت‌ها فقط از این‌ها استفاده می‌کنند، نه از palette.
  *  نام‌گذاری به سبک Untitled UI: primary = پررنگ‌ترین، tertiary = کم‌رنگ‌تر.
  *  رویکرد neutral-first: خاکستری‌ها صفحه را می‌سازند، رنگ برند فقط برای تأکید. */
 export const themes = {
   dark: {
-    // تیرهٔ عمیق نسخهٔ ۲ (همان که سایت کاشی نشان می‌دهد): سطح‌ها خنثی‌تر و تیره‌تر از shab،
-    // و حاشیه‌ها و hover نیمه‌شفاف تا روی هر سطحی یک‌جور دیده شوند
+    // تیرهٔ عمیق نسخهٔ ۲ (همان که سایت کاشی نشان می‌دهد): سطح‌ها پله‌های خنثی‌تر shab (۸۲۵ تا ۱۰۵۰)،
+    // و حاشیه‌ها و hover سفیدِ نیمه‌شفاف (shab-0 با آلفا) تا روی هر سطحی یک‌جور دیده شوند
     // پس‌زمینه
-    "bg-primary": "#07080a",
-    "bg-secondary": "#0b0c0f",
-    "bg-tertiary": "#121419",
-    "bg-elevated": "#101216",
+    "bg-primary": p("shab", 1050),
+    "bg-secondary": p("shab", 975),
+    "bg-tertiary": p("shab", 920),
+    "bg-elevated": p("shab", 935),
     // نسخهٔ ۲: ریل و دستگیرهٔ کنترل‌های پُرزمینه (سگمنت، زبانه‌ها)؛ بدون حاشیه، فقط با تفاوت زمینه
-    "bg-muted": "#14161b",
-    "bg-raised": "#22252c",
-    "bg-hover": "rgb(255 255 255 / 0.045)",
-    "bg-active": "rgb(255 255 255 / 0.075)",
+    "bg-muted": p("shab", 910),
+    "bg-raised": p("shab", 825),
+    "bg-hover": a("shab", 0, 0.045),
+    "bg-active": a("shab", 0, 0.075),
     // رنگ برند پررنگ با متن سفید، مثل Untitled UI و Linear؛ فیروزه‌ای روشن روی تیره اسباب‌بازی‌گونه دیده می‌شد
     "bg-brand": p("brand", 600),
     "bg-brand-hover": p("brand", 700),
-    "bg-brand-subtle": "color-mix(in srgb, var(--k-brand-500) 14%, transparent)",
+    "bg-brand-subtle": brandA(500, 14),
     "bg-error": p("anar", 600),
     "bg-error-hover": p("anar", 700),
-    "bg-error-subtle": "rgb(248 59 71 / 0.14)",
-    "bg-warning-subtle": "rgb(249 131 7 / 0.14)",
-    "bg-success-subtle": "rgb(106 174 51 / 0.14)",
-    "bg-info-subtle": "rgb(61 94 248 / 0.16)",
+    "bg-error-subtle": a("anar", 500, 0.14),
+    "bg-warning-subtle": a("zafaran", 500, 0.14),
+    "bg-success-subtle": a("pesteh", 500, 0.14),
+    "bg-info-subtle": a("lajvard", 500, 0.16),
     // متن
     "text-primary": p("shab", 50),
     "text-secondary": p("shab", 200),
@@ -171,8 +272,8 @@ export const themes = {
     "text-success": p("pesteh", 400),
     "text-info": p("lajvard", 300),
     // حاشیه
-    "border-primary": "rgb(255 255 255 / 0.13)",
-    "border-secondary": "rgb(255 255 255 / 0.075)",
+    "border-primary": a("shab", 0, 0.13),
+    "border-secondary": a("shab", 0, 0.075),
     "border-brand": p("brand", 400),
     // حاشیهٔ فیلدها، چک‌باکس و سوییچ خاموش — حداقل ۳:۱ (WCAG 1.4.11)
     "border-input": p("shab", 550),
@@ -180,24 +281,23 @@ export const themes = {
     "border-control": p("shab", 550),
     "border-error": p("anar", 400),
     // حلقهٔ فوکوس نرم و پهن (Untitled UI)
-    "ring-brand": "0 0 0 4px color-mix(in srgb, var(--k-brand-400) 28%, transparent)",
-    "ring-error": "0 0 0 4px rgb(248 59 71 / 0.28)",
+    "ring-brand": `0 0 0 4px ${brandA(400, 28)}`,
+    "ring-error": `0 0 0 4px ${a("anar", 500, 0.28)}`,
     // سایهٔ اسکئومورفیک دکمه‌ها و فیلدها (Untitled UI)
     // نسخهٔ ۲ تخت است: سایهٔ اسکئومورفیک، برق لبه و سایهٔ xs روی کنترل‌ها حذف شده‌اند (توکن‌ها برای سازگاری می‌مانند)
-    "shadow-skeuomorphic": "0 0 #0000",
+    "shadow-skeuomorphic": noShadow,
     // خط روشن بالای سطوح برجسته در تم تیره؛ حس عمق می‌دهد
-    "highlight": "0 0 #0000",
+    "highlight": noShadow,
     // سایه‌ها در تیره باید پررنگ‌تر باشند تا دیده شوند
-    "shadow-xs": "0 0 #0000",
-    "shadow-sm": "0 1px 3px rgb(0 0 0 / 0.45), 0 1px 2px -1px rgb(0 0 0 / 0.4)",
-    "shadow-md": "0 4px 8px -2px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.35)",
-    "shadow-lg": "0 12px 24px -4px rgb(0 0 0 / 0.55), 0 4px 8px -4px rgb(0 0 0 / 0.35)",
-    "shadow-xl": "0 20px 32px -6px rgb(0 0 0 / 0.6), 0 8px 12px -6px rgb(0 0 0 / 0.4)",
-    "shadow-2xl": "0 28px 56px -12px rgb(0 0 0 / 0.7)",
+    "shadow-xs": noShadow,
+    "shadow-sm": `0 1px 3px ${a("shab", 1100, 0.45)}, 0 1px 2px -1px ${a("shab", 1100, 0.4)}`,
+    "shadow-md": `0 4px 8px -2px ${a("shab", 1100, 0.5)}, 0 2px 4px -2px ${a("shab", 1100, 0.35)}`,
+    "shadow-lg": `0 12px 24px -4px ${a("shab", 1100, 0.55)}, 0 4px 8px -4px ${a("shab", 1100, 0.35)}`,
+    "shadow-xl": `0 20px 32px -6px ${a("shab", 1100, 0.6)}, 0 8px 12px -6px ${a("shab", 1100, 0.4)}`,
+    "shadow-2xl": `0 28px 56px -12px ${a("shab", 1100, 0.7)}`,
     // داده‌نمایی — طبق روش dataviz و اعتبارسنجی‌شده روی سطح کاشی (scripts/validate_palette.js):
     // chart-1..8 دسته‌ای با ترتیب ثابت (CVD ΔE ≥ ۸ بین هم‌جوارها، همه ≥ ۳:۱ روی سطح تیره)
-    "chart-1": "#3987e5", "chart-2": "#d95926", "chart-3": "#199e70", "chart-4": "#c98500",
-    "chart-5": "#d55181", "chart-6": "#0ca30c", "chart-7": "#9085e9", "chart-8": "#e66767",
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((i) => [`chart-${i}`, p("nemoodar", 100 + i)])),
     // chart-seq-1..5 ترتیبی/پیوسته با رنگ برند: کم ← زیاد؛ در تیره «زیاد» روشن‌تر است
     "chart-seq-1": p("brand", 800), "chart-seq-2": p("brand", 700), "chart-seq-3": p("brand", 600),
     "chart-seq-4": p("brand", 500), "chart-seq-5": p("brand", 400),
@@ -241,20 +341,20 @@ export const themes = {
     "border-input": p("shab", 450),
     "border-control": p("shab", 450),
     "border-error": p("anar", 500),
-    "ring-brand": "0 0 0 4px color-mix(in srgb, var(--k-brand-500) 20%, transparent)",
-    "ring-error": "0 0 0 4px rgb(229 29 42 / 0.2)",
-    "shadow-skeuomorphic": "0 0 #0000",
-    "highlight": "0 0 #0000",
+    "ring-brand": `0 0 0 4px ${brandA(500, 20)}`,
+    "ring-error": `0 0 0 4px ${a("anar", 600, 0.2)}`,
+    "shadow-skeuomorphic": noShadow,
+    "highlight": noShadow,
     // بازگرداندن سایه‌های روشن برای زیرشاخه‌هایی که داخل تم تیره روشن شده‌اند
-    "shadow-xs": "0 0 #0000",
-    "shadow-sm": "0 1px 3px rgb(10 13 18 / 0.1), 0 1px 2px -1px rgb(10 13 18 / 0.1)",
-    "shadow-md": "0 4px 6px -1px rgb(10 13 18 / 0.1), 0 2px 4px -2px rgb(10 13 18 / 0.06)",
-    "shadow-lg": "0 12px 16px -4px rgb(10 13 18 / 0.08), 0 4px 6px -2px rgb(10 13 18 / 0.03)",
-    "shadow-xl": "0 20px 24px -4px rgb(10 13 18 / 0.08), 0 8px 8px -4px rgb(10 13 18 / 0.03)",
-    "shadow-2xl": "0 24px 48px -12px rgb(10 13 18 / 0.18)",
+    // همان سایه‌های پایه (shadow)، نه کپی‌شان
+    "shadow-xs": shadow.xs,
+    "shadow-sm": shadow.sm,
+    "shadow-md": shadow.md,
+    "shadow-lg": shadow.lg,
+    "shadow-xl": shadow.xl,
+    "shadow-2xl": shadow["2xl"],
     // سه رنگ دسته‌ای روشن (۳، ۴، ۵) زیر ۳:۱ روی سفیدند؛ نمودارهای کاشی همیشه راهنما و جدول پنهان دارند
-    "chart-1": "#2a78d6", "chart-2": "#eb6834", "chart-3": "#1baf7a", "chart-4": "#eda100",
-    "chart-5": "#e87ba4", "chart-6": "#008300", "chart-7": "#6250d6", "chart-8": "#e34948",
+    ...Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8].map((i) => [`chart-${i}`, p("nemoodar", i)])),
     "chart-seq-1": p("brand", 400), "chart-seq-2": p("brand", 500), "chart-seq-3": p("brand", 600),
     "chart-seq-4": p("brand", 700), "chart-seq-5": p("brand", 800),
     "chart-div-1": p("anar", 800), "chart-div-2": p("anar", 600), "chart-div-3": p("anar", 400),
@@ -277,8 +377,8 @@ export const contrastThemes = {
     "text-warning": p("zafaran", 200),
     "text-success": p("pesteh", 200),
     "text-info": p("lajvard", 200),
-    "bg-hover": "rgb(255 255 255 / 0.1)",
-    "bg-active": "rgb(255 255 255 / 0.16)",
+    "bg-hover": a("shab", 0, 0.1),
+    "bg-active": a("shab", 0, 0.16),
     "bg-brand": p("brand", 800),
     "bg-brand-hover": p("brand", 900),
     "bg-error": p("anar", 800),

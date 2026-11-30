@@ -4,7 +4,7 @@
 .k-rte__box { overflow: hidden; border: 1px solid var(--k-border-primary); border-radius: var(--k-radius-control, var(--k-radius-lg)); background: var(--k-bg-elevated); box-shadow: var(--k-shadow-xs); transition: border-color var(--k-duration-fast), box-shadow var(--k-duration-normal) var(--k-ease-standard); }
 .k-rte__box:focus-within { border-color: var(--k-border-brand); box-shadow: var(--k-shadow-xs), var(--k-ring-brand); }
 .k-rte[data-invalid] .k-rte__box { border-color: var(--k-border-error); }
-.k-rte[data-disabled] .k-rte__box { background: var(--k-bg-disabled, var(--k-bg-secondary)); opacity: 0.7; }
+.k-rte[data-disabled] .k-rte__box { background: var(--k-bg-secondary); opacity: 0.7; }
 .k-rte__bar { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: var(--k-space-1); border-block-end: 1px solid var(--k-border-secondary); background: var(--k-bg-secondary); }
 .k-rte__sep { inline-size: 1px; block-size: 1.25rem; margin-inline: var(--k-space-1); background: var(--k-border-secondary); }
 .k-rte__tool {
@@ -32,7 +32,7 @@
   position: relative;
   padding: var(--k-space-3) var(--k-space-4);
   overflow-y: auto;
-  max-block-size: var(--k-rte-max-height, 28rem);
+  max-block-size: var(--k-rte-max-height, var(--k-rte-max-height-default));
   color: var(--k-text-primary);
   font-size: var(--k-text-sm);
   line-height: 2;

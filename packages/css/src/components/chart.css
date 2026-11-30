@@ -8,7 +8,7 @@
 .k-chart__legend { display: flex; flex-wrap: wrap; gap: var(--k-space-1) var(--k-space-4); margin: 0; padding: 0; list-style: none; color: var(--k-text-secondary); }
 .k-chart__legend li { display: inline-flex; align-items: center; gap: var(--k-space-1_5); }
 .k-chart__key { inline-size: 0.875rem; block-size: 2px; border-radius: 1px; background: var(--_c); }
-.k-chart__plot { position: relative; block-size: var(--k-chart-height, 14rem); }
+.k-chart__plot { position: relative; block-size: var(--k-chart-height, var(--k-chart-height-md)); }
 .k-chart__svg { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; overflow: visible; }
 .k-chart__grid line { stroke: var(--k-border-secondary); stroke-width: 1; shape-rendering: crispEdges; }
 .k-chart__tick { fill: var(--k-text-tertiary); font-size: 11px; }
@@ -89,7 +89,7 @@
 .k-barlist__row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--k-space-4); }
 .k-barlist__track { position: relative; display: flex; align-items: center; min-block-size: 2rem; }
 .k-barlist__fill { position: absolute; inset-block: 0; inset-inline-start: 0; border-radius: var(--k-radius-sm); background: color-mix(in srgb, var(--k-bg-brand) 22%, transparent); }
-.k-barlist__label { position: relative; padding-inline: var(--k-space-2_5, 0.625rem); color: var(--k-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
+.k-barlist__label { position: relative; padding-inline: var(--k-space-2_5); color: var(--k-text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-decoration: none; }
 a.k-barlist__label:hover { text-decoration: underline; }
 a.k-barlist__label:focus-visible { outline: 2px solid transparent; border-radius: var(--k-radius-sm); box-shadow: var(--k-ring-brand); }
 .k-barlist__value { color: var(--k-text-secondary); font-weight: var(--k-weight-semibold); }

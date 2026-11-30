@@ -40,9 +40,9 @@
   padding: var(--k-space-3) 0;
   overflow: auto;
   color: var(--k-text-primary);
-  font-family: var(--k-font-mono);
-  font-size: var(--k-text-xs);
-  line-height: 1.75;
+  font-family: var(--k-type-mono-family);
+  font-size: var(--k-type-mono-size);
+  line-height: var(--k-type-mono-leading);
   text-align: left;
   tab-size: 2;
 }

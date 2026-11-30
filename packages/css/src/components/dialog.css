@@ -7,7 +7,7 @@
 .k-dialog {
   --_p: var(--k-dialog-padding, var(--k-space-6));
 
-  inline-size: min(var(--k-dialog-width, 30rem), calc(100vw - 2rem));
+  inline-size: min(var(--k-dialog-width, var(--k-dialog-width-md)), calc(100vw - 2rem));
   max-block-size: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
@@ -57,8 +57,8 @@
 .k-dialog__icon svg { inline-size: 1.5rem; block-size: 1.5rem; }
 .k-dialog--danger .k-dialog__icon { background: var(--k-bg-error-subtle); color: var(--k-text-error); box-shadow: 0 0 0 8px color-mix(in srgb, var(--k-bg-error-subtle) 50%, transparent); }
 .k-dialog__heading { flex: 1; display: grid; gap: var(--k-space-1); padding-block-start: var(--k-space-1); }
-.k-dialog__title { margin: 0; font-size: var(--k-text-lg); font-weight: var(--k-weight-semibold); line-height: var(--k-leading-tight); }
-.k-dialog__description { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); line-height: var(--k-leading-normal); }
+.k-dialog__title { margin: 0; font-size: var(--k-type-title-size); font-weight: var(--k-type-title-weight); line-height: var(--k-type-title-leading); }
+.k-dialog__description { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-type-body-sm-size); line-height: var(--k-type-body-sm-leading); }
 .k-dialog__close { margin-block: -0.25rem; margin-inline-end: -0.5rem; }
 .k-dialog__body { padding: var(--k-space-5) var(--_p) 0; }
 .k-dialog__footer {
@@ -74,7 +74,7 @@
 
 /* کشوی کناری و برگهٔ پایین */
 .k-dialog:is(.k-dialog--start, .k-dialog--end) {
-  inline-size: min(var(--k-drawer-width, 26rem), 100vw);
+  inline-size: min(var(--k-drawer-width, var(--k-drawer-width-default)), 100vw);
   max-block-size: none;
   block-size: 100dvh;
   margin: 0;
@@ -97,7 +97,7 @@
 .k-dialog--end[open]:dir(ltr) { animation-name: k-drawer-start; }
 
 .k-dialog--bottom {
-  inline-size: min(var(--k-dialog-width, 40rem), 100vw);
+  inline-size: min(var(--k-dialog-width, var(--k-dialog-width-lg)), 100vw);
   max-block-size: 90dvh;
   margin-block: auto 0;
   border-block-end: 0;

@@ -108,7 +108,7 @@ class _PersianDigitsFieldState extends State<_PersianDigitsField> {
 
   @override
   Widget build(BuildContext context) {
-    final k = context.kashi, t = Theme.of(context).textTheme;
+    final k = context.kashi, t = Theme.of(context).textTheme, m = KashiMetrics.of(context);
     final trailing = widget.trailing?.call(_digits);
     final error = _error(_digits);
     return KashiField(
@@ -139,7 +139,7 @@ class _PersianDigitsFieldState extends State<_PersianDigitsField> {
           suffixIcon: trailing == null
               ? null
               : Padding(
-                  padding: const EdgeInsetsDirectional.only(start: KashiSpace.s2, end: _padX),
+                  padding: EdgeInsetsDirectional.only(start: KashiSpace.s2, end: m.controlPaddingXMd),
                   // .k-input__meta
                   child: Text(trailing, style: t.bodySmall!.copyWith(color: k.textTertiary)),
                 ),
@@ -186,9 +186,6 @@ class KashiInputBorder extends OutlineInputBorder {
   int get hashCode => Object.hash(super.hashCode, ring);
 }
 
-/// `--k-control-padding-x-md`
-const _padX = KashiControl.paddingXMd;
-
 /// Kashi's field frame, the same as `.k-field` on the web: the label above, a 40px control with a 4px focus ring,
 /// a hover border, and the hint or error below. Wrap any input in it:
 ///
@@ -211,17 +208,18 @@ class _KashiFieldState extends State<KashiField> {
 
   @override
   Widget build(BuildContext context) {
-    final k = context.kashi, t = Theme.of(context).textTheme;
+    final k = context.kashi, t = Theme.of(context).textTheme, m = KashiMetrics.of(context);
     final bad = widget.error != null;
     final ring = bad ? k.ringError : k.ringBrand;
-    KashiInputBorder b(Color c, [Color ring = const Color(0x00000000)]) => KashiInputBorder(borderSide: BorderSide(color: c), ring: ring);
+    KashiInputBorder b(Color c, [Color ring = const Color(0x00000000)]) =>
+        KashiInputBorder(borderSide: BorderSide(color: c), borderRadius: BorderRadius.circular(m.radiusControl), ring: ring);
     final edge = bad ? k.borderError : _focus ? k.borderBrand : _hover ? k.textQuaternary : k.borderControl;
     final decoration = InputDecoration(
       isDense: true,
       filled: true,
       fillColor: k.bgPrimary,
-      // 40px: one line of md text (15 × 1.75 = 26.25) plus the padding, like --k-control-height-md
-      contentPadding: EdgeInsets.symmetric(horizontal: _padX, vertical: (KashiControl.heightMd - KashiFontSize.md * KashiLeading.normal - 2) / 2),
+      // 40px: one line of body text (15 × 1.75 = 26.25) plus the padding, like --k-control-height-md
+      contentPadding: EdgeInsets.symmetric(horizontal: m.controlPaddingXMd, vertical: (m.controlHeightMd - m.fontSizeMd * KashiText.body.height - 2) / 2),
       border: b(edge),
       enabledBorder: b(edge),
       focusedBorder: b(edge, ring),
@@ -229,15 +227,15 @@ class _KashiFieldState extends State<KashiField> {
       focusedErrorBorder: b(k.borderError, ring),
       // the message is drawn under the frame, like .k-hint--error
       errorStyle: const TextStyle(height: 0, fontSize: 0),
-      constraints: const BoxConstraints(minHeight: KashiControl.heightMd),
+      constraints: BoxConstraints(minHeight: m.controlHeightMd),
     );
     final message = widget.error ?? widget.hint;
     return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
       if (widget.label != null)
         Padding(
-          padding: const EdgeInsets.only(bottom: KashiControl.fieldGap),
+          padding: EdgeInsets.only(bottom: m.controlFieldGap),
           child: Text.rich(TextSpan(text: widget.label, children: [if (widget.required) TextSpan(text: ' *', style: TextStyle(color: k.textError))]),
-              style: t.labelMedium!.copyWith(fontWeight: KashiWeight.medium, color: k.textSecondary)),
+              style: t.labelLarge!.merge(m.text(KashiText.label, color: k.textSecondary))),
         ),
       MouseRegion(
         onEnter: (_) => setState(() => _hover = true),
@@ -259,8 +257,8 @@ class _KashiFieldState extends State<KashiField> {
         child: message == null
             ? const SizedBox(width: double.infinity)
             : Padding(
-                padding: const EdgeInsets.only(top: KashiControl.fieldGap),
-                child: Text(message, key: ValueKey(message), style: t.bodySmall!.copyWith(height: KashiLeading.tight, color: bad ? k.textError : k.textTertiary)),
+                padding: EdgeInsets.only(top: m.controlFieldGap),
+                child: Text(message, key: ValueKey(message), style: t.bodySmall!.merge(m.text(KashiText.hint, color: bad ? k.textError : k.textTertiary))),
               ),
       ),
     ]);

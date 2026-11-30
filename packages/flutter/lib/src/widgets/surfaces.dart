@@ -24,19 +24,20 @@ class KashiButton extends StatefulWidget {
   /// full width (`inline-size: 100%`)
   final bool expand;
 
-  static double heightOf(KashiButtonSize s) => switch (s) {
-        KashiButtonSize.xs => KashiControl.heightXs,
-        KashiButtonSize.sm => KashiControl.heightSm,
-        KashiButtonSize.md => KashiControl.heightMd,
-        KashiButtonSize.lg => KashiControl.heightLg,
-        KashiButtonSize.xl => KashiControl.heightXl,
+  /// Height of size [s]; pass the theme's [KashiMetrics] to follow its density (`KashiMetrics.of(context)`).
+  static double heightOf(KashiButtonSize s, [KashiMetrics m = KashiMetrics.standard]) => switch (s) {
+        KashiButtonSize.xs => m.controlHeightXs,
+        KashiButtonSize.sm => m.controlHeightSm,
+        KashiButtonSize.md => m.controlHeightMd,
+        KashiButtonSize.lg => m.controlHeightLg,
+        KashiButtonSize.xl => m.controlHeightXl,
       };
-  static double paddingOf(KashiButtonSize s) => switch (s) {
-        KashiButtonSize.xs => KashiControl.paddingXXs,
-        KashiButtonSize.sm => KashiControl.paddingXSm,
-        KashiButtonSize.md => KashiControl.paddingXMd,
-        KashiButtonSize.lg => KashiControl.paddingXLg,
-        KashiButtonSize.xl => KashiControl.paddingXXl,
+  static double paddingOf(KashiButtonSize s, [KashiMetrics m = KashiMetrics.standard]) => switch (s) {
+        KashiButtonSize.xs => m.controlPaddingXXs,
+        KashiButtonSize.sm => m.controlPaddingXSm,
+        KashiButtonSize.md => m.controlPaddingXMd,
+        KashiButtonSize.lg => m.controlPaddingXLg,
+        KashiButtonSize.xl => m.controlPaddingXXl,
       };
 
   @override
@@ -48,7 +49,7 @@ class _KashiButtonState extends State<KashiButton> {
 
   @override
   Widget build(BuildContext context) {
-    final k = context.kashi, t = Theme.of(context).textTheme;
+    final k = context.kashi, t = Theme.of(context).textTheme, m = KashiMetrics.of(context);
     final enabled = widget.onPressed != null;
     // the --_bg / --_bg-hover / --_fg / --_border of each variant in button.css
     final (Color bg, Color bgHover, Color fg, Color fgHover, Color border, Color ring) = switch (widget.variant) {
@@ -64,11 +65,10 @@ class _KashiButtonState extends State<KashiButton> {
     // :active → color-mix(… , #000 8%)
     if (_down && enabled && !link) fill = widget.variant == KashiButtonVariant.tertiary ? bgHover : Color.lerp(bgHover, Colors.black, 0.08)!;
     final color = _hover && enabled ? fgHover : fg;
-    final h = link ? null : KashiButton.heightOf(widget.size);
-    final style = t.labelMedium!.copyWith(
-      fontSize: widget.size == KashiButtonSize.xs ? KashiFontSize.xs : widget.size == KashiButtonSize.xl ? KashiFontSize.md : KashiFontSize.sm,
-      fontWeight: KashiWeight.semibold,
-      height: 1,
+    final h = link ? null : KashiButton.heightOf(widget.size, m);
+    // the button text role (--k-type-button-*); xs and xl change only the size, like --_fs in button.css
+    final style = t.labelMedium!.merge(m.text(KashiText.button)).copyWith(
+      fontSize: widget.size == KashiButtonSize.xs ? m.fontSizeXs : widget.size == KashiButtonSize.xl ? m.fontSizeMd : null,
       color: color,
       decoration: link && _hover ? TextDecoration.underline : null,
       decorationColor: color,
@@ -106,12 +106,12 @@ class _KashiButtonState extends State<KashiButton> {
                 curve: KashiMotion.standard,
                 height: h,
                 width: iconOnly && h != null ? h : null,
-                padding: EdgeInsets.symmetric(horizontal: link || iconOnly ? 0 : KashiButton.paddingOf(widget.size)),
+                padding: EdgeInsets.symmetric(horizontal: link || iconOnly ? 0 : KashiButton.paddingOf(widget.size, m)),
                 decoration: BoxDecoration(
                   color: fill,
-                  borderRadius: BorderRadius.circular(KashiRadius.control),
+                  borderRadius: BorderRadius.circular(m.radiusControl),
                   border: link ? null : Border.all(color: border),
-                  boxShadow: _focus ? [BoxShadow(color: ring, spreadRadius: KashiControl.ringWidth)] : null,
+                  boxShadow: _focus ? [BoxShadow(color: ring, spreadRadius: m.controlRingWidth)] : null,
                 ),
                 child: content,
               ),
@@ -141,33 +141,30 @@ class KashiCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final k = context.kashi, t = Theme.of(context).textTheme;
+    final k = context.kashi, t = Theme.of(context).textTheme, m = KashiMetrics.of(context);
     final p = switch (padding) {
       KashiCardPadding.none => 0.0,
-      KashiCardPadding.sm => KashiControl.surfacePaddingSm,
-      KashiCardPadding.md => KashiControl.surfacePaddingMd,
-      KashiCardPadding.lg => KashiControl.surfacePaddingLg,
+      KashiCardPadding.sm => m.controlSurfacePaddingSm,
+      KashiCardPadding.md => m.controlSurfacePaddingMd,
+      KashiCardPadding.lg => m.controlSurfacePaddingLg,
     };
-    final dark = Theme.of(context).brightness == Brightness.dark;
     final hasHeader = title != null || description != null || actions != null;
     final heading = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-      if (title != null) Text(title!, style: t.titleLarge!.copyWith(fontSize: KashiFontSize.lg, fontWeight: KashiWeight.semibold, height: KashiLeading.tight, color: k.textPrimary)),
+      if (title != null) Text(title!, style: t.titleLarge!.merge(m.text(KashiText.title, color: k.textPrimary))),
       if (title != null && description != null) const SizedBox(height: KashiSpace.s1),
-      if (description != null) Text(description!, style: t.bodyMedium!.copyWith(fontSize: KashiFontSize.sm, height: KashiLeading.normal, color: k.textTertiary)),
+      if (description != null) Text(description!, style: t.bodyMedium!.merge(m.text(KashiText.bodySm, color: k.textTertiary))),
     ]);
     final card = Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         color: variant == KashiCardVariant.filled ? k.bgSecondary : k.bgElevated,
-        borderRadius: BorderRadius.circular(KashiRadius.surface),
+        borderRadius: BorderRadius.circular(m.radiusSurface),
         border: Border.all(color: variant == KashiCardVariant.outlined ? k.borderSecondary : Colors.transparent),
         // .k-card--elevated: --k-shadow-lg plus a 1px ring of border-secondary
         boxShadow: variant == KashiCardVariant.elevated
             ? [
                 BoxShadow(color: k.borderSecondary, spreadRadius: 1),
-                ...(dark
-                    ? const [BoxShadow(color: Color(0x8C000000), offset: Offset(0, 12), blurRadius: 24, spreadRadius: -4), BoxShadow(color: Color(0x59000000), offset: Offset(0, 4), blurRadius: 8, spreadRadius: -4)]
-                    : const [BoxShadow(color: Color(0x140A0D12), offset: Offset(0, 12), blurRadius: 16, spreadRadius: -4), BoxShadow(color: Color(0x080A0D12), offset: Offset(0, 4), blurRadius: 6, spreadRadius: -2)]),
+                ...KashiShadows.of(context).lg,
               ]
             : null,
       ),
@@ -192,6 +189,6 @@ class KashiCard extends StatelessWidget {
           ),
       ]),
     );
-    return onTap == null ? card : Material(type: MaterialType.transparency, child: InkWell(borderRadius: BorderRadius.circular(KashiRadius.surface), onTap: onTap, child: card));
+    return onTap == null ? card : Material(type: MaterialType.transparency, child: InkWell(borderRadius: BorderRadius.circular(m.radiusSurface), onTap: onTap, child: card));
   }
 }

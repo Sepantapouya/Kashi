@@ -89,7 +89,7 @@ async function buildVariables() {
   // ---- گردی گوشه‌ها با چهار حالت (همان --k-radius-factor)
   const radius = await getCollection("Kashi · Radius", ["Default", "Sharp", "Soft", "Round"]);
   const factors = { Default: 1, Sharp: 0, Soft: 0.5, Round: 1.75 };
-  const radii = Object.assign({}, TOKENS.radius, { checkbox: 5 });
+  const radii = Object.assign({}, TOKENS.radius, { checkbox: TOKENS.component.checkbox.radius });
   for (const [k, base] of Object.entries(radii)) {
     const v = await getVariable(radius.c, `radius/${k}`, "FLOAT", ["CORNER_RADIUS"]);
     for (const [mode, f] of Object.entries(factors)) setVal(v, radius.ids, mode, k === "full" ? 9999 : base * f);
@@ -108,13 +108,19 @@ async function buildVariables() {
   // ---- تراکم: ارتفاع و فاصلهٔ داخلی کنترل‌ها (همان --k-density)
   const density = await getCollection("Kashi · Density", ["Default", "Compact", "Comfortable"]);
   const dens = { Default: 1, Compact: 0.875, Comfortable: 1.125 };
-  const controls = {
-    "control/height/xs": 28, "control/height/sm": 36, "control/height/md": 40, "control/height/lg": 44, "control/height/xl": 48,
-    "control/padding/xs": 8, "control/padding/sm": 12, "control/padding/md": 14, "control/padding/lg": 18, "control/padding/xl": 20,
-    "input/height/sm": 36, "input/height/md": 40, "input/height/lg": 44, "input/padding": 14,
-    "card/padding/sm": 16, "card/padding/md": 24, "card/padding/lg": 32,
-    "menu/item-height": 36, "tab/height": 40, "alert/padding": 16,
-  };
+  // همه از control در @kashi-ui/tokens (همان --k-control-* که CSS می‌خواند)؛ هیچ عددی این‌جا نوشته نمی‌شود
+  const C = TOKENS.control;
+  const controls = {};
+  Object.keys(C.height).forEach((s) => { controls["control/height/" + s] = C.height[s]; });
+  Object.keys(C["padding-x"]).forEach((s) => { controls["control/padding/" + s] = C["padding-x"][s]; });
+  // .k-input: --k-input-height-* پیش‌فرضش --k-control-height-* است
+  ["sm", "md", "lg"].forEach((s) => { controls["input/height/" + s] = C.height[s]; });
+  controls["input/padding"] = C["padding-x"].md;
+  // .k-card و .k-alert: --k-control-surface-padding-*
+  Object.keys(C["surface-padding"]).forEach((s) => { controls["card/padding/" + s] = C["surface-padding"][s]; });
+  controls["menu/item-height"] = C.height.sm; // .k-menu__item
+  controls["tab/height"] = C.height.md; // .k-tabs__tab
+  controls["alert/padding"] = C["surface-padding"].sm;
   for (const [k, base] of Object.entries(controls)) {
     const v = await getVariable(density.c, k, "FLOAT", [k.includes("height") ? "WIDTH_HEIGHT" : "GAP"]);
     for (const [mode, f] of Object.entries(dens)) setVal(v, density.ids, mode, Math.round(base * f));
@@ -149,10 +155,33 @@ async function buildVariables() {
       S.vars[`font/line-height/${kind}-${k}`] = lh;
     }
   }
-  // خط ثابت متن کنار چک‌باکس، رادیو و سوییچ (1.25rem در CSS)
+  // خط ثابت متن کنار چک‌باکس، رادیو و سوییچ (--k-check-line-height-default)
   const ctl = await getVariable(typo.c, "font/line-height/control", "FLOAT", ["LINE_HEIGHT"]);
-  for (const [mode, f] of Object.entries(scales)) setVal(ctl, typo.ids, mode, Math.round(20 * f));
+  for (const [mode, f] of Object.entries(scales)) setVal(ctl, typo.ids, mode, Math.round(TOKENS.component.check["line-height"] * f));
   S.vars["font/line-height/control"] = ctl;
+
+  // نقش‌های متن (text در @kashi-ui/tokens): اندازه، وزن و فونت ارجاع به متغیرهای بالا، ارتفاع خط به پیکسل در هر حالت
+  for (const role of Object.keys(TOKENS.text)) {
+    const r = TOKENS.text[role];
+    const base = TOKENS.font.size[r.size];
+    const size = await getVariable(typo.c, `text/${role}/size`, "FLOAT", ["FONT_SIZE"]);
+    const lh = await getVariable(typo.c, `text/${role}/line-height`, "FLOAT", ["LINE_HEIGHT"]);
+    const weight = await getVariable(typo.c, `text/${role}/weight`, "STRING", ["FONT_STYLE"]);
+    for (const [mode, f] of Object.entries(scales)) {
+      setVal(size, typo.ids, mode, figma.variables.createVariableAlias(S.vars[`font/size/${r.size}`]));
+      setVal(lh, typo.ids, mode, Math.round(base * f * TOKENS.font.leading[r.leading]));
+      setVal(weight, typo.ids, mode, figma.variables.createVariableAlias(S.vars[`font/weight/${r.weight}`]));
+    }
+    S.vars[`text/${role}/size`] = size;
+    S.vars[`text/${role}/line-height`] = lh;
+    S.vars[`text/${role}/weight`] = weight;
+    // کد (mono) فونت سیستم است و در فیگما متغیر فونت ندارد
+    if (r.family !== "mono") {
+      const fam2 = await getVariable(typo.c, `text/${role}/family`, "STRING", ["FONT_FAMILY"]);
+      for (const mode of Object.keys(typo.ids)) setVal(fam2, typo.ids, mode, figma.variables.createVariableAlias(S.vars[`font/family/${r.family}`]));
+      S.vars[`text/${role}/family`] = fam2;
+    }
+  }
 
   await buildEffectVariables();
 }

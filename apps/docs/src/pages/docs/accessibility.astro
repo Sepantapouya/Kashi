@@ -30,7 +30,7 @@ function resolve(theme: Theme, value: string, backdrop: number[]): number[] {
   if (/^#[0-9a-f]{6}$/i.test(value)) return hex(value);
   if ((m = value.match(/^var\(--k-([a-z-]+)\)$/))) return resolve(theme, theme[m[1]], backdrop);
   if ((m = value.match(/^rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)$/))) return over([+m[1], +m[2], +m[3]], +m[4], backdrop);
-  if ((m = value.match(/^color-mix\(in srgb, (var\([^)]+\)) (\d+)%, transparent\)$/)))
+  if ((m = value.match(/^color-mix\(in srgb, (var\([^)]+\)) ([\d.]+)%, transparent\)$/)))
     return over(resolve(theme, m[1], backdrop), +m[2] / 100, backdrop);
   throw new Error(`cannot resolve ${value}`);
 }

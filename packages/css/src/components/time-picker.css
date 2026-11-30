@@ -33,7 +33,7 @@
   --_num: 2.25rem;
 
   position: relative;
-  inline-size: var(--k-clock-size, 16rem);
+  inline-size: var(--k-clock-size, var(--k-clock-size-default));
   max-inline-size: 100%;
   aspect-ratio: 1;
   border-radius: var(--k-radius-full);

@@ -1,5 +1,5 @@
 /* نقشهٔ فعالیت سالانه با ماه‌های شمسی — طیف تک‌رنگ برند از کم‌رنگ به پررنگ */
-.k-heatmap { --_cell: var(--k-heatmap-cell, 0.75rem); position: relative; display: grid; gap: var(--k-space-2); font-size: var(--k-text-xs); }
+.k-heatmap { --_cell: var(--k-heatmap-cell, var(--k-heatmap-cell-default)); position: relative; display: grid; gap: var(--k-space-2); font-size: var(--k-text-xs); }
 .k-heatmap__scroll { overflow-x: auto; padding-block-end: var(--k-space-1); border-radius: var(--k-radius-sm); scrollbar-width: thin; }
 .k-heatmap__scroll:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
 .k-heatmap__months { display: grid; grid-auto-flow: column; grid-auto-columns: calc(var(--_cell) + 3px); margin-inline-start: 1.75rem; color: var(--k-text-tertiary); }

@@ -11,7 +11,7 @@
 .k-sched__icon:active { scale: 0.9; }
 .k-sched__icon:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
 .k-sched__title { flex: 1; margin: 0; color: var(--k-text-primary); font-size: var(--k-text-md); font-weight: var(--k-weight-semibold); }
-.k-sched__scroll { max-block-size: var(--k-sched-height, 36rem); overflow: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); overscroll-behavior: contain; }
+.k-sched__scroll { max-block-size: var(--k-sched-height, var(--k-sched-height-default)); overflow: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); overscroll-behavior: contain; }
 .k-sched__grid { display: grid; grid-template-columns: 3.5rem repeat(var(--k-sched-days), minmax(4.75rem, 1fr)); min-inline-size: max-content; }
 .k-sched[data-view="day"] .k-sched__grid { min-inline-size: 0; grid-template-columns: 3.5rem 1fr; }
 .k-sched__corner, .k-sched__dayhead { position: sticky; inset-block-start: 0; z-index: var(--k-z-sticky); border-block-end: 1px solid var(--k-border-secondary); background: var(--k-bg-elevated); }

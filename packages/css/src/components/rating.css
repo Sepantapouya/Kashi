@@ -1,7 +1,7 @@
 /* امتیاز ستاره‌ای (Rating) — روی رادیوهای بومی؛ نسخهٔ فقط‌خواندنی با role="img" */
-.k-rating { --_s: var(--k-rating-size, 1.5rem); display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 0; border: 0; }
-.k-rating--sm { --_s: var(--k-rating-size, 1.125rem); }
-.k-rating--lg { --_s: var(--k-rating-size, 2rem); }
+.k-rating { --_s: var(--k-rating-size, var(--k-rating-size-md)); display: inline-flex; align-items: center; gap: 2px; margin: 0; padding: 0; border: 0; }
+.k-rating--sm { --_s: var(--k-rating-size, var(--k-rating-size-sm)); }
+.k-rating--lg { --_s: var(--k-rating-size, var(--k-rating-size-lg)); }
 .k-rating__star { position: relative; display: inline-grid; place-items: center; inline-size: var(--_s); block-size: var(--_s); border-radius: var(--k-radius-sm); color: var(--k-border-primary); cursor: pointer; transition: color var(--k-duration-fast), scale var(--k-duration-fast) var(--k-ease-emphasized); }
 .k-rating__star svg { inline-size: 100%; block-size: 100%; }
 .k-rating__star[data-filled] { color: var(--k-rating-color, var(--k-zafaran-400)); }

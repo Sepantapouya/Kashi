@@ -20,12 +20,25 @@ const primitives = [
   ...decls("text-", t.font.size),
   ...decls("weight-", t.font.weight),
   ...decls("leading-", t.font.leading),
+  // نقش‌های متن: فقط ارجاع به پله‌های بالا، مثلاً --k-type-label-size: var(--k-text-sm)
+  ...Object.entries(t.text).flatMap(([role, r]) =>
+    decls(`type-${role}-`, {
+      family: `var(--k-font-${r.family})`,
+      size: `var(--k-text-${key(r.size)})`,
+      weight: `var(--k-weight-${r.weight})`,
+      leading: `var(--k-leading-${r.leading})`,
+    }),
+  ),
   ...decls("shadow-", t.shadow),
   ...decls("duration-", t.motion.duration),
   ...decls("ease-", t.motion.easing),
   ...decls("z-", t.zIndex),
   ...decls("breakpoint-", t.breakpoint),
   ...Object.entries(t.control).flatMap(([k, v]) => (typeof v === "object" ? decls(`control-${k}-`, v) : decls("control-", { [k]: v }))),
+  // پیش‌فرض اندازه‌های کامپوننت‌ها: --k-avatar-size-md، --k-drawer-width-default
+  ...Object.entries(t.component).flatMap(([c, props]) =>
+    Object.entries(props).flatMap(([prop, v]) => (typeof v === "object" ? decls(`${c}-${prop}-`, v) : decls(`${c}-${prop}-`, { default: v }))),
+  ),
 ];
 
 const hc = (name, indent) => decls("", t.contrastThemes[name]).map((d) => indent + d.trim()).join("\n");

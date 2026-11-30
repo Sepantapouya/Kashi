@@ -42,7 +42,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--k-space-1_5);
-  max-inline-size: var(--k-breadcrumb-max-item, 14rem);
+  max-inline-size: var(--k-breadcrumb-max-item, var(--k-breadcrumb-max-item-default));
   min-block-size: 1.75rem;
   padding: var(--k-space-1) var(--k-space-2);
   border: 0;

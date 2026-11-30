@@ -10,7 +10,7 @@
  * متغیرها: --k-radio-size
  */
 .k-radio {
-  --_s: var(--k-radio-size, 1.125rem);
+  --_s: var(--k-radio-size, var(--k-radio-size-default));
   --_border: var(--k-border-input);
 
   appearance: none;
@@ -46,7 +46,7 @@
 .k-radio:disabled { --_border: var(--k-border-secondary); background: var(--k-bg-tertiary); cursor: not-allowed; }
 .k-radio:disabled::before { background: var(--k-text-quaternary); }
 
-.k-check > .k-radio { margin-block-start: calc((1.25rem - var(--_s)) / 2); }
+.k-check > .k-radio { margin-block-start: calc((var(--k-check-line-height, var(--k-check-line-height-default)) - var(--_s)) / 2); }
 
 .k-radio-group {
   display: grid;

@@ -1,5 +1,5 @@
 /* انتخاب ماه و سال شمسی */
-.k-monthpicker { display: grid; gap: var(--k-space-3); inline-size: var(--k-monthpicker-width, 18rem); }
+.k-monthpicker { display: grid; gap: var(--k-space-3); inline-size: var(--k-monthpicker-width, var(--k-monthpicker-width-default)); }
 .k-monthpicker__header { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-2); }
 .k-monthpicker__year { color: var(--k-text-primary); font-size: var(--k-text-md); font-weight: var(--k-weight-semibold); }
 .k-monthpicker__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--k-space-1); }

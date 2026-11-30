@@ -10,7 +10,7 @@
 .k-btn {
   --_h: var(--k-btn-height-md, var(--k-control-height-md));
   --_px: var(--k-btn-padding-md, var(--k-control-padding-x-md));
-  --_fs: var(--k-text-sm);
+  --_fs: var(--k-type-button-size);
   --_bg: var(--k-btn-secondary-bg, var(--k-bg-elevated));
   --_bg-hover: color-mix(in srgb, var(--_bg), var(--k-text-primary) 5%);
   --_fg: var(--k-text-secondary);
@@ -36,8 +36,8 @@
   box-shadow: var(--_shadow);
   font: inherit;
   font-size: var(--_fs);
-  font-weight: var(--k-btn-font-weight, var(--k-weight-semibold));
-  line-height: 1;
+  font-weight: var(--k-btn-font-weight, var(--k-type-button-weight));
+  line-height: var(--k-type-button-leading);
   white-space: nowrap;
   text-decoration: none;
   cursor: pointer;

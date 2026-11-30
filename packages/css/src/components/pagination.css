@@ -5,8 +5,8 @@
 .k-pagination__page {
   display: inline-grid;
   place-items: center;
-  min-inline-size: var(--k-pagination-size, 2.5rem);
-  block-size: var(--k-pagination-size, 2.5rem);
+  min-inline-size: var(--k-pagination-size, var(--k-pagination-size-default));
+  block-size: var(--k-pagination-size, var(--k-pagination-size-default));
   padding-inline: var(--k-space-2);
   border: 0;
   border-radius: var(--k-pagination-radius, var(--k-radius-md));

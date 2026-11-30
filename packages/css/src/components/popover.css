@@ -5,7 +5,7 @@
   inset-block-start: calc(100% + 8px);
   inset-inline-start: 0;
   z-index: var(--k-z-dropdown);
-  inline-size: var(--k-popover-width, 20rem);
+  inline-size: var(--k-popover-width, var(--k-popover-width-default));
   max-inline-size: calc(100vw - 2rem);
   padding: var(--k-popover-padding, var(--k-space-4));
   border: 1px solid var(--k-border-secondary);
@@ -19,4 +19,4 @@
 .k-popover--end { inset-inline: auto 0; }
 .k-popover--top { inset-block: auto calc(100% + 8px); }
 .k-popover__title { margin: 0 0 var(--k-space-1); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
-.k-popover__body { color: var(--k-text-tertiary); font-size: var(--k-text-sm); line-height: var(--k-leading-normal); }
+.k-popover__body { color: var(--k-text-tertiary); font-size: var(--k-type-body-sm-size); line-height: var(--k-type-body-sm-leading); }

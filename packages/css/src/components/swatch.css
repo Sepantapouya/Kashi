@@ -7,9 +7,9 @@
  */
 .k-swatches { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
 .k-swatches__legend { margin-block-end: var(--k-space-3); padding: 0; }
-.k-swatches { --_s: var(--k-swatch-size, 3.5rem); }
-.k-swatches--sm { --_s: var(--k-swatch-size, 2.5rem); }
-.k-swatches--lg { --_s: var(--k-swatch-size, 4.5rem); }
+.k-swatches { --_s: var(--k-swatch-size, var(--k-swatch-size-md)); }
+.k-swatches--sm { --_s: var(--k-swatch-size, var(--k-swatch-size-sm)); }
+.k-swatches--lg { --_s: var(--k-swatch-size, var(--k-swatch-size-lg)); }
 .k-swatches__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(calc(var(--_s) + 1rem), 1fr)); gap: var(--k-space-4) var(--k-space-2); }
 .k-swatch { display: grid; justify-items: center; gap: var(--k-space-1_5); cursor: pointer; }
 .k-swatch__color {

@@ -1,6 +1,6 @@
 /* کد تأیید یک‌بارمصرف (OTP) — یک input واقعی روی خانه‌های نمایشی؛ پر شدن خودکار پیامک کار می‌کند */
 .k-otp {
-  --_s: var(--k-otp-size, 3.25rem);
+  --_s: var(--k-otp-size, var(--k-otp-size-md));
   position: relative;
   display: inline-flex;
   gap: var(--k-space-2);
@@ -54,6 +54,6 @@
 .k-otp--invalid:has(.k-otp__input:focus) .k-otp__slot[data-active] { box-shadow: var(--k-ring-error); border-color: var(--k-border-error); }
 .k-otp:has(.k-otp__input:disabled) .k-otp__slot { background: var(--k-bg-secondary); color: var(--k-text-quaternary); box-shadow: none; }
 .k-otp__sep { align-self: center; inline-size: 0.75rem; block-size: 2px; background: var(--k-border-primary); }
-.k-otp--sm { --_s: var(--k-otp-size, 2.5rem); }
+.k-otp--sm { --_s: var(--k-otp-size, var(--k-otp-size-sm)); }
 @media (prefers-reduced-motion: reduce) { .k-otp__slot::after { animation: none !important; } }
 @media (forced-colors: active) { .k-otp__slot { border-color: CanvasText; } .k-otp__slot[data-active] { outline: 2px solid Highlight; } }

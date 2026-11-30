@@ -4,7 +4,7 @@
 .k-sheet {
   display: none;
   flex-direction: column;
-  inline-size: min(var(--k-dialog-width, 40rem), 100vw);
+  inline-size: min(var(--k-dialog-width, var(--k-dialog-width-lg)), 100vw);
   border-start-start-radius: var(--k-sheet-radius, var(--k-radius-2xl));
   border-start-end-radius: var(--k-sheet-radius, var(--k-radius-2xl));
   overflow: hidden;
@@ -13,7 +13,7 @@
 }
 .k-sheet[open] { display: flex; }
 .k-sheet::before { display: none; }
-.k-sheet--snap { block-size: var(--k-sheet-height, 50dvh); max-block-size: 96dvh; }
+.k-sheet--snap { block-size: var(--k-sheet-height, var(--k-sheet-height-default)); max-block-size: 96dvh; }
 .k-sheet[data-dragging] { transition: none; user-select: none; }
 
 .k-sheet__grab { flex: none; touch-action: none; cursor: grab; }

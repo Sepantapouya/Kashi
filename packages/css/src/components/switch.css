@@ -9,8 +9,8 @@
  * متغیرها: --k-switch-width  --k-switch-height  --k-switch-track-on  --k-switch-track-off  --k-switch-thumb
  */
 .k-switch {
-  --_w: var(--k-switch-width, 2.25rem);
-  --_h: var(--k-switch-height, 1.25rem);
+  --_w: var(--k-switch-width, var(--k-switch-width-md));
+  --_h: var(--k-switch-height, var(--k-switch-height-md));
   --_pad: 2px;
   --_track: var(--k-switch-track-off, var(--k-border-input));
 
@@ -62,8 +62,8 @@
 }
 .k-switch:disabled::before { background: var(--k-bg-secondary); box-shadow: none; }
 
-.k-switch--sm { --_w: var(--k-switch-width, 1.75rem); --_h: var(--k-switch-height, 1rem); }
-.k-switch--lg { --_w: var(--k-switch-width, 2.75rem); --_h: var(--k-switch-height, 1.5rem); }
+.k-switch--sm { --_w: var(--k-switch-width, var(--k-switch-width-sm)); --_h: var(--k-switch-height, var(--k-switch-height-sm)); }
+.k-switch--lg { --_w: var(--k-switch-width, var(--k-switch-width-lg)); --_h: var(--k-switch-height, var(--k-switch-height-lg)); }
 
 @media (forced-colors: active) {
   .k-switch { border: 1px solid ButtonText; background: Canvas; }

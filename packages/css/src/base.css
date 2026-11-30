@@ -10,9 +10,9 @@
   margin: 0;
   background: var(--k-bg-primary);
   color: var(--k-text-primary);
-  font-family: var(--k-font-sans);
-  font-size: var(--k-text-md);
-  line-height: var(--k-leading-normal);
+  font-family: var(--k-type-body-family);
+  font-size: var(--k-type-body-size);
+  line-height: var(--k-type-body-leading);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   /* نوار اسکرول هم‌رنگ تم */
@@ -31,9 +31,9 @@
 /* فونت عنوان‌ها جدا قابل‌تغییر است: --k-font-display */
 :where(h1, h2, h3, h4, h5, h6) {
   margin: 0;
-  font-family: var(--k-font-display);
-  line-height: var(--k-leading-tight);
-  font-weight: var(--k-weight-bold);
+  font-family: var(--k-type-heading-family);
+  line-height: var(--k-type-heading-leading);
+  font-weight: var(--k-type-heading-weight);
 }
 
 :where(:focus-visible) {

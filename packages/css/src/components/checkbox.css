@@ -11,7 +11,7 @@
  * متغیرها: --k-checkbox-size  --k-checkbox-radius
  */
 .k-checkbox {
-  --_s: var(--k-checkbox-size, 1.125rem);
+  --_s: var(--k-checkbox-size, var(--k-checkbox-size-md));
   --_border: var(--k-border-input);
 
   appearance: none;
@@ -22,7 +22,7 @@
   block-size: var(--_s);
   margin: 0;
   border: 1px solid var(--_border);
-  border-radius: var(--k-checkbox-radius, calc(0.3125rem * var(--k-radius-factor)));
+  border-radius: var(--k-checkbox-radius, var(--k-checkbox-radius-default));
   background: var(--k-bg-elevated);
   color: var(--k-text-on-brand);
   box-shadow: var(--k-shadow-xs);
@@ -72,7 +72,7 @@
   cursor: not-allowed;
 }
 
-.k-checkbox--lg { --_s: var(--k-checkbox-size, 1.25rem); }
+.k-checkbox--lg { --_s: var(--k-checkbox-size, var(--k-checkbox-size-lg)); }
 
 /* ردیف برچسب — مشترک بین چک‌باکس و سوییچ */
 .k-check {
@@ -81,9 +81,9 @@
   gap: var(--k-space-2);
   cursor: pointer;
   /* ارتفاع خط متن با کنترل هم‌تراز شود */
-  line-height: 1.25rem;
+  line-height: var(--k-check-line-height, var(--k-check-line-height-default));
 }
-.k-check > :is(.k-checkbox, .k-switch) { margin-block-start: calc((1.25rem - var(--_h, var(--_s))) / 2); }
+.k-check > :is(.k-checkbox, .k-switch) { margin-block-start: calc((var(--k-check-line-height, var(--k-check-line-height-default)) - var(--_h, var(--_s))) / 2); }
 .k-check:has(:disabled) { cursor: not-allowed; }
 /* برچسب در ابتدا، کنترل در انتهای ردیف (فهرست تنظیمات) */
 .k-check--start { display: flex; flex-direction: row-reverse; justify-content: space-between; gap: var(--k-space-4); inline-size: 100%; }

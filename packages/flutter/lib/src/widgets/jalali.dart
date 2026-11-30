@@ -26,7 +26,7 @@ class JalaliCalendar extends StatefulWidget {
   final bool persianDigits;
   /// the «امروز» link under the grid
   final bool showToday;
-  /// 7 days × (40 + 2 × 1)
+  /// 7 days × (40 + 2 × 1) at the default density; the calendar itself follows [KashiMetrics.density]
   static const double width = 7 * (KashiControl.calendarDay + 2 * _cellPad);
   @override
   State<JalaliCalendar> createState() => _JalaliCalendarState();
@@ -54,23 +54,26 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
 
   @override
   Widget build(BuildContext context) {
-    final k = context.kashi, t = Theme.of(context).textTheme, s = KashiStrings.of(context);
+    final k = context.kashi, t = Theme.of(context).textTheme, s = KashiStrings.of(context), m = KashiMetrics.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     String n(Object v) => widget.persianDigits ? toFaDigits(v) : '$v';
     final first = toGregorian(_y, _m, 1), len = jalaliMonthLength(_y, _m), lead = jalaliWeekday(first);
     final today = _day(DateTime.now());
-    final selectStyle = t.labelMedium!.copyWith(fontWeight: KashiWeight.semibold, color: k.textPrimary);
+    // the label role at 600 (.k-calendar__select, the «امروز» link)
+    final strong = t.labelLarge!.merge(m.text(KashiText.label)).copyWith(fontWeight: KashiWeight.semibold);
+    final selectStyle = strong.copyWith(color: k.textPrimary);
+    final cell = m.controlCalendarDay + 2 * _cellPad;
 
     // .k-btn--tertiary.k-btn--icon.k-btn--sm: 36 × 36, radius control, secondary text
     Widget navButton(String tip, bool next) => SizedBox.square(
-          dimension: KashiControl.heightSm,
+          dimension: m.controlHeightSm,
           child: IconButton(
             tooltip: tip,
             padding: EdgeInsets.zero,
             style: IconButton.styleFrom(
               foregroundColor: k.textSecondary,
               hoverColor: k.bgHover,
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(KashiRadius.control)),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(m.radiusControl)),
             ),
             onPressed: () => _go(_y, _m + (next ? 1 : -1)),
             // «previous» sits on the right in RTL and points right; drawn without auto-mirroring
@@ -88,15 +91,15 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
         onSelected: onChanged,
         color: k.bgElevated,
         constraints: const BoxConstraints(maxHeight: 320),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(KashiRadius.control), side: BorderSide(color: k.borderSecondary)),
-        itemBuilder: (_) => [for (final i in items) PopupMenuItem(value: i, height: KashiControl.heightSm, child: Text(text(i), style: selectStyle))],
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(m.radiusControl), side: BorderSide(color: k.borderSecondary)),
+        itemBuilder: (_) => [for (final i in items) PopupMenuItem(value: i, height: m.controlHeightSm, child: Text(text(i), style: selectStyle))],
         style: ButtonStyle(
           padding: const WidgetStatePropertyAll(EdgeInsets.zero),
           overlayColor: WidgetStatePropertyAll(k.bgHover),
-          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(KashiRadius.control))),
+          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(m.radiusControl))),
         ),
         child: SizedBox(
-          height: KashiControl.heightSm,
+          height: m.controlHeightSm,
           width: widest.ceilToDouble() + KashiSpace.s3 + KashiSpace.s6 + 2,
           child: Stack(alignment: AlignmentDirectional.centerStart, children: [
             Padding(padding: const EdgeInsetsDirectional.only(start: KashiSpace.s3 + 1), child: Text(text(value), style: selectStyle)),
@@ -120,7 +123,7 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
           enabled: !off,
           label: '${formatJalali(date, style: JalaliStyle.full, english: s.en)}${hol != null && hol != 'جمعه' ? '، $hol' : ''}',
           child: SizedBox.square(
-            dimension: KashiControl.calendarDay,
+            dimension: m.controlCalendarDay,
             child: Material(
               color: sel ? k.bgBrand : Colors.transparent,
               shape: const CircleBorder(),
@@ -158,23 +161,29 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
       widthFactor: 1,
       heightFactor: 1,
       child: SizedBox(
-      width: JalaliCalendar.width,
+      width: 7 * cell,
       child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
         SizedBox(
-          height: KashiControl.heightSm,
+          height: m.controlHeightSm,
           child: Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             navButton(s.prevMonth, false),
-            Row(mainAxisSize: MainAxisSize.min, children: [
-              select(s.month, _m, [for (var i = 1; i <= 12; i++) i], (i) => (s.en ? jalaliMonthsEn : jalaliMonths)[i - 1], (v) => _go(_y, v)),
-              const SizedBox(width: KashiSpace.s1),
-              select(s.year, _y, [for (var y = _maxYear; y >= _minYear; y--) y], n, (v) => _go(v, _m)),
-            ]),
+            // a compact density narrows the calendar but not the month names; shrink the selects instead of overflowing
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(mainAxisSize: MainAxisSize.min, children: [
+                  select(s.month, _m, [for (var i = 1; i <= 12; i++) i], (i) => (s.en ? jalaliMonthsEn : jalaliMonths)[i - 1], (v) => _go(_y, v)),
+                  const SizedBox(width: KashiSpace.s1),
+                  select(s.year, _y, [for (var y = _maxYear; y >= _minYear; y--) y], n, (v) => _go(v, _m)),
+                ]),
+              ),
+            ),
             navButton(s.nextMonth, true),
           ]),
         ),
         const SizedBox(height: _gap),
         Table(
-          defaultColumnWidth: const FixedColumnWidth(KashiControl.calendarDay + 2 * _cellPad),
+          defaultColumnWidth: FixedColumnWidth(cell),
           children: [
             TableRow(children: [
               for (final w in weekNames)
@@ -191,7 +200,7 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
             decoration: BoxDecoration(border: Border(top: BorderSide(color: k.borderSecondary))),
             alignment: AlignmentDirectional.centerStart,
             child: InkWell(
-              borderRadius: BorderRadius.circular(KashiRadius.sm),
+              borderRadius: BorderRadius.circular(m.radiusSm),
               onTap: () {
                 final now = toJalali(today);
                 _go(now.year, now.month);
@@ -199,7 +208,7 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
               },
               child: SizedBox(
                 height: KashiSpace.s6,
-                child: Center(widthFactor: 1, child: Text(s.today, style: t.labelMedium!.copyWith(fontWeight: KashiWeight.semibold, color: k.textBrand))),
+                child: Center(widthFactor: 1, child: Text(s.today, style: strong.copyWith(color: k.textBrand))),
               ),
             ),
           ),
@@ -214,6 +223,7 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
 /// shadow xl) as a dialog. Picking a day returns it at once, like the web; tapping outside returns null.
 Future<DateTime?> showJalaliDatePicker(BuildContext context, {DateTime? initialDate, DateTime? firstDate, DateTime? lastDate, Map<String, String> holidays = const {}}) {
   final dark = Theme.of(context).brightness == Brightness.dark;
+  final shadows = KashiShadows.of(context), m = KashiMetrics.of(context);
   return showDialog<DateTime>(
     context: context,
     barrierColor: Colors.black.withValues(alpha: dark ? 0.5 : 0.25),
@@ -226,12 +236,9 @@ Future<DateTime?> showJalaliDatePicker(BuildContext context, {DateTime? initialD
             padding: const EdgeInsets.all(KashiSpace.s4),
             decoration: BoxDecoration(
               color: k.bgElevated,
-              borderRadius: BorderRadius.circular(KashiRadius.surface),
+              borderRadius: BorderRadius.circular(m.radiusSurface),
               border: Border.all(color: k.borderSecondary),
-              // --k-shadow-xl
-              boxShadow: dark
-                  ? const [BoxShadow(color: Color(0x99000000), offset: Offset(0, 20), blurRadius: 32, spreadRadius: -6), BoxShadow(color: Color(0x66000000), offset: Offset(0, 8), blurRadius: 12, spreadRadius: -6)]
-                  : const [BoxShadow(color: Color(0x140A0D12), offset: Offset(0, 20), blurRadius: 24, spreadRadius: -4), BoxShadow(color: Color(0x080A0D12), offset: Offset(0, 8), blurRadius: 8, spreadRadius: -4)],
+              boxShadow: shadows.xl, // --k-shadow-xl
             ),
             child: JalaliCalendar(selected: initialDate, firstDate: firstDate, lastDate: lastDate, holidays: holidays, onSelected: (d) => Navigator.pop(ctx, d)),
           ),
@@ -264,7 +271,7 @@ class _JalaliDateFieldState extends State<JalaliDateField> {
 
   @override
   Widget build(BuildContext context) {
-    final s = KashiStrings.of(context), k = context.kashi, t = Theme.of(context).textTheme;
+    final s = KashiStrings.of(context), k = context.kashi, t = Theme.of(context).textTheme, m = KashiMetrics.of(context);
     Future<void> open() async {
       final d = await showJalaliDatePicker(context, initialDate: _v, firstDate: widget.firstDate, lastDate: widget.lastDate, holidays: widget.holidays);
       if (d != null) {
@@ -277,7 +284,7 @@ class _JalaliDateFieldState extends State<JalaliDateField> {
       label: widget.label ?? s.date,
       hint: widget.hint,
       builder: (context, decoration) => InkWell(
-        borderRadius: BorderRadius.circular(KashiRadius.control),
+        borderRadius: BorderRadius.circular(m.radiusControl),
         onTap: open,
         child: InputDecorator(
           textAlign: TextAlign.start,
@@ -286,7 +293,7 @@ class _JalaliDateFieldState extends State<JalaliDateField> {
             hintStyle: t.bodyMedium!.copyWith(color: k.textQuaternary),
             suffixIcon: Padding(
               padding: const EdgeInsetsDirectional.only(start: KashiSpace.s2, end: KashiSpace.s2),
-              child: Tooltip(message: s.calendar, child: Icon(Icons.calendar_today_outlined, size: KashiControl.actionIconSize, color: k.textSecondary)),
+              child: Tooltip(message: s.calendar, child: Icon(Icons.calendar_today_outlined, size: m.controlActionIconSize, color: k.textSecondary)),
             ),
             suffixIconConstraints: const BoxConstraints(),
           ),

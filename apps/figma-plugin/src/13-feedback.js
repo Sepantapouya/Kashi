@@ -95,7 +95,7 @@ function buildFeedback() {
       build: (p) => {
         const t = TONES[p.Tone];
         const titles = { Neutral: "پیش‌نویس ذخیره شد", Success: "پرداخت انجام شد", Error: "ارسال ناموفق بود", Warning: "اتصال ضعیف است", Info: "نسخهٔ جدید آماده است", Loading: "در حال آپلود…" };
-        return F({ name: "Toast", dir: "V", gap: 0, w: 384, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover", clip: true }, [
+        return F({ name: "Toast", dir: "V", gap: 0, w: TOKENS.component.toast.width, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover", clip: true }, [
           F({ name: "Body", dir: "H", gap: "space/3", p: "space/4", w: "fill", cross: "start" }, [
             p.Tone === "Loading" ? spinner(20) : I(t ? t.icon : "check", 20, t ? t.fg : "text-secondary"),
             F({ name: "Content", dir: "V", gap: 2, grow: true }, [
@@ -132,7 +132,7 @@ function buildFeedback() {
     componentSet(h, "Progress circle", {
       axes: { Size: ["sm", "md", "lg"] },
       build: (p) => {
-        const s = { sm: 40, md: 56, lg: 80 }[p.Size];
+        const s = TOKENS.component.progress["ring-size"][p.Size];
         return F({ name: "Ring", dir: "none", w: s, h: s }, [
           R({ ellipse: true, w: s, h: s, fill: "bg-tertiary", arc: { startingAngle: 0, endingAngle: Math.PI * 2, innerRadius: 1 - 8 / s }, name: "Track", x: 0, y: 0 }),
           R({ ellipse: true, w: s, h: s, fill: "bg-brand", arc: { startingAngle: -Math.PI / 2, endingAngle: -Math.PI / 2 + Math.PI * 2 * 0.68, innerRadius: 1 - 8 / s }, name: "Value", x: 0, y: 0 }),
@@ -218,7 +218,7 @@ function buildFeedback() {
   safe("Popover", () => section(root, "Popover · پاپ‌اور", "محتوای تعاملی کنار یک دکمه؛ فوکوس داخل آن به دام می‌افتد.", (h) => {
     componentSet(h, "Popover", {
       // k-popover: عرض ۳۲۰، فاصلهٔ ۱۶، گوشهٔ ۱۶
-      build: () => F({ name: "Popover", dir: "V", gap: 0, p: "space/4", w: 320, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover", css: "k-popover" }, [
+      build: () => F({ name: "Popover", dir: "V", gap: 0, p: "space/4", w: TOKENS.component.popover.width, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover", css: "k-popover" }, [
         T("اشتراک‌گذاری", { style: "Text sm/Semibold", color: "text-primary", name: "Title", css: "k-popover__title" }),
         F({ dir: "V", gap: "space/3", pt: "space/1", w: "fill" }, [
           T("هر کسی با لینک می‌تواند ببیند.", { style: "Text sm/Regular", color: "text-tertiary", name: "Body", w: "fill" }),
@@ -235,7 +235,7 @@ function buildFeedback() {
       build: (p) => {
         const danger = p.Type === "Danger";
         const form = p.Type === "Form";
-        return F({ name: "Dialog", dir: "V", gap: 0, w: 480, radius: "radius/2xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Dialog", clip: true }, [
+        return F({ name: "Dialog", dir: "V", gap: 0, w: TOKENS.component.dialog.width.md, radius: "radius/2xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Dialog", clip: true }, [
           F({ name: "Header", dir: "H", gap: "space/4", pt: "space/6", px: "space/6", w: "fill", cross: "start" }, [
             featuredIcon(danger ? "trash" : form ? "users" : "sparkle", danger ? "Error" : "Brand", 48, 8),
             F({ name: "Heading", dir: "V", gap: "space/1", grow: true, pt: "space/1" }, [
@@ -258,7 +258,7 @@ function buildFeedback() {
       docs: "dialog",
     });
     componentSet(h, "Drawer", {
-      build: () => F({ name: "Drawer", dir: "V", gap: 0, w: 400, h: 560, fill: "bg-elevated", stroke: "border-secondary", sides: [0, 0, 0, 1], shadow: "Popover" }, [
+      build: () => F({ name: "Drawer", dir: "V", gap: 0, w: TOKENS.component.drawer.width, h: 560, fill: "bg-elevated", stroke: "border-secondary", sides: [0, 0, 0, 1], shadow: "Popover" }, [
         F({ name: "Header", dir: "H", p: "space/6", w: "fill", align: "between", stroke: "border-secondary", sides: [0, 0, 1, 0] }, [T("فیلترها", { style: "Text lg/Semibold", color: "text-primary", name: "Title" }), I("close", 20, "text-quaternary")]),
         F({ name: "Body", dir: "V", gap: "space/5", p: "space/6", w: "fill", grow: true }, [
           field({ label: "دسته‌بندی", w: "fill", control: inputBox({ text: "همه", end: [I("chevron-down", 20, "text-tertiary")] }) }),

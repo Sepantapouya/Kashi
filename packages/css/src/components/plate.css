@@ -3,7 +3,7 @@
  * رنگ با data-type: private سفید، taxi/public/agricultural زرد، government قرمز، police سبز، army قهوه‌ای روشن، defense آبی روشن
  */
 .k-plate {
-  --_h: var(--k-plate-height, 3.5rem);
+  --_h: var(--k-plate-height, var(--k-plate-height-default));
   --_bg: #fff;
   --_ink: #111;
   display: inline-grid;

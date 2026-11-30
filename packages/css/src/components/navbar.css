@@ -22,8 +22,8 @@
   display: flex;
   align-items: center;
   gap: var(--k-space-6);
-  max-inline-size: var(--k-navbar-max-width, 80rem);
-  block-size: var(--k-navbar-height, 4rem);
+  max-inline-size: var(--k-navbar-max-width, var(--k-navbar-max-width-md));
+  block-size: var(--k-navbar-height, var(--k-navbar-height-md));
   margin-inline: auto;
   padding-inline: var(--k-space-4);
 }
@@ -94,7 +94,7 @@
 .k-navbar__icon { display: inline-flex; color: var(--k-text-quaternary); }
 .k-navbar__icon svg { inline-size: 1.125rem; block-size: 1.125rem; }
 .k-navbar__badge {
-  padding: 0 var(--k-space-1-5, 0.375rem);
+  padding: 0 var(--k-space-1_5);
   border-radius: var(--k-radius-full);
   background: var(--k-bg-brand-subtle);
   color: var(--k-text-brand);
@@ -183,8 +183,8 @@
 /* شناور: قاب جدا از لبه‌ها */
 .k-navbar--floating { padding: var(--k-space-3) var(--k-space-4) 0; border: 0; background: transparent; }
 .k-navbar--floating .k-navbar__inner {
-  max-inline-size: var(--k-navbar-max-width, 64rem);
-  block-size: var(--k-navbar-height, 3.5rem);
+  max-inline-size: var(--k-navbar-max-width, var(--k-navbar-max-width-floating));
+  block-size: var(--k-navbar-height, var(--k-navbar-height-floating));
   padding-inline: var(--k-space-3) var(--k-space-2);
   border: 1px solid var(--k-border-secondary);
   border-radius: var(--k-radius-2xl);

@@ -26,7 +26,7 @@
 .k-money__unit { color: var(--k-text-tertiary); font-size: 0.8em; font-weight: var(--k-weight-medium); }
 .k-money--sm { --k-money-size: var(--k-text-sm); }
 .k-money--lg { --k-money-size: var(--k-text-xl); }
-.k-money--xl { --k-money-size: var(--k-text-3xl, 1.875rem); }
+.k-money--xl { --k-money-size: var(--k-text-3xl); }
 .k-money--lg .k-money__unit, .k-money--xl .k-money__unit { font-size: var(--k-text-sm); }
 .k-money[data-tone="positive"] .k-money__amount { color: var(--k-text-success); }
 .k-money[data-tone="negative"] .k-money__amount { color: var(--k-text-error); }
@@ -40,7 +40,7 @@
   display: grid;
   grid-template-rows: auto 1fr auto;
   box-sizing: border-box;
-  inline-size: var(--k-bankcard-width, 21rem);
+  inline-size: var(--k-bankcard-width, var(--k-bankcard-width-default));
   max-inline-size: 100%;
   aspect-ratio: 85.6 / 54;
   margin: 0;
@@ -94,7 +94,7 @@
 .k-datetile--sm { --_s: 0.75; font-size: var(--k-text-sm); }
 .k-datetile--lg { --_s: 1.35; }
 .k-datetile__head { justify-self: stretch; padding: calc(0.35rem * var(--_s)) 0.5rem; background: var(--k-bg-brand); color: var(--k-text-on-brand); font-size: calc(0.8rem * var(--_s)); font-weight: var(--k-weight-semibold); }
-.k-datetile__day { margin-block-start: calc(0.25rem * var(--_s)); font-size: calc(2.75rem * var(--_s)); font-weight: var(--k-weight-bold, 700); line-height: 1.15; color: var(--k-text-primary); }
+.k-datetile__day { margin-block-start: calc(0.25rem * var(--_s)); font-size: calc(2.75rem * var(--_s)); font-weight: var(--k-weight-bold); line-height: 1.15; color: var(--k-text-primary); }
 .k-datetile__weekday { color: var(--k-text-secondary); font-size: calc(0.85rem * var(--_s)); font-weight: var(--k-weight-medium); }
 .k-datetile__occasion { margin-block-start: 0.15rem; padding-inline: 0.5rem; color: var(--k-text-error); font-size: calc(0.72rem * var(--_s)); font-weight: var(--k-weight-semibold); }
 .k-datetile__greg { justify-self: stretch; margin-block-start: calc(0.45rem * var(--_s)); padding: calc(0.3rem * var(--_s)) 0.5rem; border-block-start: 1px dashed var(--k-border-secondary); color: var(--k-text-tertiary); font-size: calc(0.72rem * var(--_s)); }
@@ -122,7 +122,7 @@
 .k-receipt__title { margin: 0; font-size: var(--k-text-lg); font-weight: var(--k-weight-semibold); color: var(--_tone); }
 .k-receipt__desc { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
 .k-receipt__amount { margin-block-start: var(--k-space-3); }
-.k-receipt__words { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs, 0.75rem); }
+.k-receipt__words { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 /* لبهٔ سوراخ‌دار بین بالا و جزئیات */
 .k-receipt__rows {
   position: relative;

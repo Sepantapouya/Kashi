@@ -7,7 +7,7 @@
 .k-progress-field__value { color: var(--k-text-tertiary); }
 
 .k-progress {
-  --_h: var(--k-progress-height, 0.5rem);
+  --_h: var(--k-progress-height, var(--k-progress-height-default));
   --_c: var(--k-progress-color, var(--k-bg-brand));
   position: relative;
   block-size: var(--_h);
@@ -37,7 +37,7 @@
 
 /* حلقهٔ پیشرفت */
 .k-progress-ring {
-  --_s: var(--k-progress-ring-size, 3.5rem);
+  --_s: var(--k-progress-ring-size, var(--k-progress-ring-size-md));
   --_c: var(--k-progress-color, var(--k-bg-brand));
   position: relative;
   display: inline-grid;
@@ -45,8 +45,8 @@
   inline-size: var(--_s);
   block-size: var(--_s);
 }
-.k-progress-ring--sm { --_s: var(--k-progress-ring-size, 2.5rem); }
-.k-progress-ring--lg { --_s: var(--k-progress-ring-size, 5rem); }
+.k-progress-ring--sm { --_s: var(--k-progress-ring-size, var(--k-progress-ring-size-sm)); }
+.k-progress-ring--lg { --_s: var(--k-progress-ring-size, var(--k-progress-ring-size-lg)); }
 .k-progress-ring.k-progress--success { --_c: var(--k-text-success); }
 .k-progress-ring.k-progress--warning { --_c: var(--k-text-warning); }
 .k-progress-ring.k-progress--error { --_c: var(--k-text-error); }
