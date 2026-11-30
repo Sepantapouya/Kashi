@@ -34,9 +34,9 @@
 
 .k-card__title {
   margin: 0;
-  font-size: var(--k-text-lg);
-  font-weight: var(--k-weight-semibold);
-  line-height: var(--k-leading-tight);
+  font-size: var(--k-type-title-size);
+  font-weight: var(--k-type-title-weight);
+  line-height: var(--k-type-title-leading);
 }
 
 .k-card__description {

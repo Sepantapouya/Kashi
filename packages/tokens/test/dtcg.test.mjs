@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { themes, contrastThemes } from "../dist/index.js";
+import { themes, contrastThemes, control, text } from "../dist/index.js";
 
 const read = (f) => JSON.parse(readFileSync(new URL(`../dist/dtcg/${f}`, import.meta.url), "utf8"));
 const base = read("kashi.tokens.json");
@@ -46,6 +46,12 @@ function checkValue({ path, type, value }, lookup) {
         checkValue({ path: `${path}.color`, type: "color", value: layer.color }, lookup);
       }
       break;
+    case "typography":
+      for (const [k, t] of [["fontFamily", "fontFamily"], ["fontSize", "dimension"], ["fontWeight", "fontWeight"], ["lineHeight", "number"], ["letterSpacing", "dimension"]]) {
+        assert.ok(k in value, `${path}: typography without ${k}`);
+        checkValue({ path: `${path}.${k}`, type: t, value: value[k] }, lookup);
+      }
+      break;
     case "fontFamily":
       assert.ok(Array.isArray(value) && value.length > 0, path);
       break;
@@ -80,4 +86,38 @@ test("DTCG: کنتراست بالا مقادیر تم را عوض می‌کند"
   const doc = read("theme-light-contrast.tokens.json");
   assert.equal(doc.text.tertiary.$value, "{color.shab.800}");
   assert.equal(Object.keys(contrastThemes.light).length > 10, true);
+});
+
+test("DTCG: اندازهٔ کنترل‌ها همان control در tokens.js است (تراکم ۱)", () => {
+  const map = index(base);
+  const px = (v) => (v.unit === "rem" ? v.value * 16 : v.value);
+  const resolve = (p) => { const t = map.get(p); return typeof t.value === "string" ? resolve(t.value.slice(1, -1)) : t.value; };
+  assert.equal(px(resolve("control.height.md")), 40);
+  assert.equal(px(resolve("control.padding-x.md")), 14);
+  assert.equal(px(resolve("control.surface-padding.lg")), 32);
+  assert.equal(map.get("control.field-gap").value, "{space.1_5}");
+  assert.equal(px(resolve("control.field-gap")), 6);
+  assert.equal(px(resolve("control.ring-width")), 4);
+  // هر کلید control یک توکن DTCG دارد
+  const n = Object.values(control).reduce((s, v) => s + (typeof v === "object" ? Object.keys(v).length : 1), 0);
+  assert.equal([...map.keys()].filter((p) => p.startsWith("control.")).length, n);
+  for (const t of map.values()) if (t.path.startsWith("control.")) assert.equal(t.type, "dimension", t.path);
+});
+
+test("DTCG: نقش‌های متن typography با ارجاع به font هستند", () => {
+  const map = index(base);
+  assert.deepEqual(Object.keys(base.text).filter((k) => !k.startsWith("$")), Object.keys(text));
+  const label = map.get("text.label").value;
+  assert.equal(label.fontSize, "{font.size.sm}");
+  assert.equal(label.fontWeight, "{font.weight.medium}");
+  assert.equal(label.lineHeight, "{font.leading.tight}");
+  assert.equal(map.get("text.mono").value.fontFamily, "{font.family.mono}");
+});
+
+test("DTCG: رنگ‌های نیمه‌شفاف تم تیره همان مقدار قبلی‌اند", () => {
+  const dark = read("theme-dark.tokens.json");
+  assert.deepEqual(dark.bg.hover.$value, { colorSpace: "srgb", components: [1, 1, 1], alpha: 0.045, hex: "#ffffff" });
+  assert.equal(dark.border.primary.$value.alpha, 0.13);
+  assert.equal(dark.bg["error-subtle"].$value.hex, "#f83b47");
+  assert.equal(dark.bg.primary.$value, "{color.shab.1050}");
 });

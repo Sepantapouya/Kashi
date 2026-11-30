@@ -19,4 +19,4 @@
 .k-popover--end { inset-inline: auto 0; }
 .k-popover--top { inset-block: auto calc(100% + 8px); }
 .k-popover__title { margin: 0 0 var(--k-space-1); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
-.k-popover__body { color: var(--k-text-tertiary); font-size: var(--k-text-sm); line-height: var(--k-leading-normal); }
+.k-popover__body { color: var(--k-text-tertiary); font-size: var(--k-type-body-sm-size); line-height: var(--k-type-body-sm-leading); }

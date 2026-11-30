@@ -3,7 +3,7 @@
 import { readFileSync, readdirSync, writeFileSync, mkdirSync, copyFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { palette, space, radius, font, shadow, themes, contrastThemes } from "../../packages/tokens/src/tokens.js";
+import { palette, space, radius, font, shadow, themes, contrastThemes, control } from "../../packages/tokens/src/tokens.js";
 import { icons as ICON_SOURCE, categories as ICON_CATEGORIES } from "../../packages/icons/src/icons.js";
 import { coreIcons as ICON_CORE } from "../../packages/icons/src/core.js";
 import { renderBody, variants as ICON_VARIANTS } from "../../packages/icons/src/render.js";
@@ -37,7 +37,7 @@ function color(s, ctx) {
   if (s.startsWith("#")) return { rgba: hex(s) };
   let m = /^rgb\((\d+) (\d+) (\d+)(?: \/ ([\d.]+))?\)$/.exec(s);
   if (m) return { rgba: [m[1] / 255, m[2] / 255, m[3] / 255, m[4] === undefined ? 1 : Number(m[4])] };
-  m = /^color-mix\(in srgb, (var\([^)]+\)) (\d+)%, transparent\)$/.exec(s);
+  m = /^color-mix\(in srgb, (var\([^)]+\)) ([\d.]+)%, transparent\)$/.exec(s);
   if (m) {
     const [r, g, b] = hex(lookup(varRef(m[1])));
     return { rgba: [r, g, b, Number(m[2]) / 100], mixOf: varRef(m[1]) };
@@ -102,6 +102,11 @@ const remToPx = (v) => {
   return m ? parseFloat(m[1]) * REM : Number(v);
 };
 const mapValues = (o, f) => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, f(v)]));
+// اندازهٔ کنترل‌ها با تراکم ۱؛ ارجاع به فاصله‌ها (var(--k-space-1_5)) هم باز می‌شود
+const controlPx = (v) => {
+  const ref = /^var\(--k-space-([\d_]+)\)$/.exec(v);
+  return ref ? remToPx(space[ref[1].replace("_", ".")]) : remToPx(v);
+};
 
 // ---------- بانک‌ها ----------
 const cardSrc = readFileSync(join(root, "packages/persian/src/card.ts"), "utf8");
@@ -171,6 +176,7 @@ const TOKENS = {
   themes: themeOut,
   effects: effectOut,
   space: mapValues(space, remToPx),
+  control: mapValues(control, (v) => (typeof v === "object" ? mapValues(v, controlPx) : controlPx(v))),
   radius: mapValues(radius, remToPx),
   font: {
     family: "Vazirmatn",

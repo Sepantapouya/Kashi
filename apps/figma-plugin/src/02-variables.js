@@ -108,13 +108,19 @@ async function buildVariables() {
   // ---- تراکم: ارتفاع و فاصلهٔ داخلی کنترل‌ها (همان --k-density)
   const density = await getCollection("Kashi · Density", ["Default", "Compact", "Comfortable"]);
   const dens = { Default: 1, Compact: 0.875, Comfortable: 1.125 };
-  const controls = {
-    "control/height/xs": 28, "control/height/sm": 36, "control/height/md": 40, "control/height/lg": 44, "control/height/xl": 48,
-    "control/padding/xs": 8, "control/padding/sm": 12, "control/padding/md": 14, "control/padding/lg": 18, "control/padding/xl": 20,
-    "input/height/sm": 36, "input/height/md": 40, "input/height/lg": 44, "input/padding": 14,
-    "card/padding/sm": 16, "card/padding/md": 24, "card/padding/lg": 32,
-    "menu/item-height": 36, "tab/height": 40, "alert/padding": 16,
-  };
+  // همه از control در @kashi-ui/tokens (همان --k-control-* که CSS می‌خواند)؛ هیچ عددی این‌جا نوشته نمی‌شود
+  const C = TOKENS.control;
+  const controls = {};
+  Object.keys(C.height).forEach((s) => { controls["control/height/" + s] = C.height[s]; });
+  Object.keys(C["padding-x"]).forEach((s) => { controls["control/padding/" + s] = C["padding-x"][s]; });
+  // .k-input: --k-input-height-* پیش‌فرضش --k-control-height-* است
+  ["sm", "md", "lg"].forEach((s) => { controls["input/height/" + s] = C.height[s]; });
+  controls["input/padding"] = C["padding-x"].md;
+  // .k-card و .k-alert: --k-control-surface-padding-*
+  Object.keys(C["surface-padding"]).forEach((s) => { controls["card/padding/" + s] = C["surface-padding"][s]; });
+  controls["menu/item-height"] = C.height.sm; // .k-menu__item
+  controls["tab/height"] = C.height.md; // .k-tabs__tab
+  controls["alert/padding"] = C["surface-padding"].sm;
   for (const [k, base] of Object.entries(controls)) {
     const v = await getVariable(density.c, k, "FLOAT", [k.includes("height") ? "WIDTH_HEIGHT" : "GAP"]);
     for (const [mode, f] of Object.entries(dens)) setVal(v, density.ids, mode, Math.round(base * f));

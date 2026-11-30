@@ -1,9 +1,9 @@
 // خروجی توکن‌ها با قالب استاندارد W3C Design Tokens (DTCG 2025.10) برای Figma Variables، Style Dictionary و Tokens Studio.
-//   dist/dtcg/kashi.tokens.json          مقادیر پایه (رنگ، فاصله، گوشه، فونت، حرکت، لایه، نقطهٔ شکست)
+//   dist/dtcg/kashi.tokens.json          مقادیر پایه (رنگ، فاصله، گوشه، فونت، نقش‌های متن، اندازهٔ کنترل‌ها، حرکت، لایه، نقطهٔ شکست)
 //   dist/dtcg/theme-dark.tokens.json     توکن‌های معنایی و سایه‌های تم تیره، با ارجاع به مقادیر پایه
 //   dist/dtcg/theme-light.tokens.json    …روشن
 //   dist/dtcg/theme-*-contrast.tokens.json  …با کنتراست بالا (کل تم، نه فقط تفاوت‌ها؛ هر حالت در فیگما کامل است)
-// گوشه و اندازهٔ متن با ضریب ۱ حساب می‌شوند (knobs پیش‌فرض)؛ ضریب‌ها خودشان هم به‌صورت number در فایل پایه هستند.
+// گوشه، اندازهٔ متن و اندازهٔ کنترل‌ها با ضریب ۱ حساب می‌شوند (knobs پیش‌فرض)؛ ضریب‌ها خودشان هم به‌صورت number در فایل پایه هستند.
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const SCHEMA = "https://www.designtokens.org/schemas/2025.10/format.json";
@@ -30,7 +30,8 @@ function colorValue(v, t, ctx) {
   if ((m = v.match(/^var\(--k-([a-z]+)-(\d+)\)$/)) && (m[1] === "brand" || t.palette[m[1]])) return `{color.${m[1]}.${m[2]}}`;
   if ((m = v.match(/^var\(--k-([a-z-]+)\)$/)) && ctx?.[m[1]] !== undefined) return `{${semanticPath(m[1]).join(".")}}`;
   if ((m = v.match(/^rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)$/))) return color([+m[1] / 255, +m[2] / 255, +m[3] / 255], +m[4]);
-  if ((m = v.match(/^color-mix\(in srgb, var\(--k-([a-z]+)-(\d+)\) (\d+)%, transparent\)$/))) {
+  // پلهٔ پالت با آلفا (a() در tokens.js)؛ درصد می‌تواند اعشاری باشد (4.5%)
+  if ((m = v.match(/^color-mix\(in srgb, var\(--k-([a-z]+)-(\d+)\) ([\d.]+)%, transparent\)$/))) {
     const scale = m[1] === "brand" ? "firoozeh" : m[1];
     return color(hexToRgb(t.palette[scale][m[2]]), +m[3] / 100);
   }
@@ -146,6 +147,34 @@ function primitives(t) {
   for (const [k, v] of Object.entries(t.font.size)) out.font.size[k] = { $value: dimension(v) };
   for (const [k, v] of Object.entries(t.font.weight)) out.font.weight[k] = { $value: +v };
   for (const [k, v] of Object.entries(t.font.leading)) out.font.leading[k] = { $value: +v };
+
+  // نقش‌های متن (label، title، button…) به‌صورت typography با ارجاع به پله‌های font
+  out.text = { $type: "typography", $description: "Text roles; every part refers to a font token." };
+  for (const [role, r] of Object.entries(t.text)) {
+    out.text[role] = {
+      $value: {
+        fontFamily: `{font.family.${r.family}}`,
+        fontSize: `{font.size.${r.size}}`,
+        fontWeight: `{font.weight.${r.weight}}`,
+        lineHeight: `{font.leading.${r.leading}}`,
+        letterSpacing: { value: 0, unit: "px" },
+      },
+    };
+  }
+
+  // اندازهٔ کنترل‌ها (دکمه، فیلد، منو، زبانه، روز تقویم، فاصلهٔ سطح‌ها) با تراکم ۱
+  out.control = { $type: "dimension", $description: "Control sizes at density 1 (multiply by knob.density)." };
+  const controlValue = (v) => {
+    const m = String(v).match(/^var\(--k-space-([\d_]+)\)$/);
+    return m ? `{space.${m[1]}}` : dimension(v);
+  };
+  for (const [k, v] of Object.entries(t.control)) {
+    if (typeof v !== "object") out.control[k] = { $value: controlValue(v) };
+    else {
+      out.control[k] = {};
+      for (const [s2, x] of Object.entries(v)) out.control[k][key(s2)] = { $value: controlValue(x) };
+    }
+  }
 
   // سایه‌ها در CSS هم پایه‌اند و هم در هر تم بازنویسی می‌شوند؛ در DTCG فقط در فایل تم‌اند تا دو فایل با هم برخورد نکنند
 

@@ -83,7 +83,7 @@ function resolve(theme, value, backdrop, scales) {
   if ((m = value.match(/^var\(--k-([a-z]+)-(\d+)\)$/))) return hexToRgb(scales[m[1]][m[2]]);
   if ((m = value.match(/^var\(--k-([a-z-]+)\)$/))) return resolve(theme, theme[m[1]], backdrop, scales);
   if ((m = value.match(/^rgb\((\d+) (\d+) (\d+) \/ ([\d.]+)\)$/))) return over([+m[1], +m[2], +m[3]], +m[4], backdrop);
-  if ((m = value.match(/^color-mix\(in srgb, (var\([^)]+\)) (\d+)%, transparent\)$/)))
+  if ((m = value.match(/^color-mix\(in srgb, (var\([^)]+\)) ([\d.]+)%, transparent\)$/)))
     return over(resolve(theme, m[1], backdrop, scales), +m[2] / 100, backdrop);
   throw new Error(`cannot resolve ${value}`);
 }

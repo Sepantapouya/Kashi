@@ -81,4 +81,45 @@ void main() {
     expect(KashiColors.light.ringBrand, KashiPalette.firoozeh500.withValues(alpha: 0.2));
     expect(KashiColors.dark.ringError, const Color(0x47F83B47));
   });
+
+  testWidgets('density, radiusFactor and textScale work like --k-density, --k-radius-factor and --k-text-scale', (tester) async {
+    Widget themed(ThemeData theme, Widget child) => MaterialApp(theme: theme, home: Scaffold(body: Center(child: child)));
+    await tester.pumpWidget(themed(KashiTheme.light(density: 0.875, radiusFactor: 0, textScale: 1.125), Row(children: [KashiButton(label: 'x', onPressed: () {})])));
+    expect(tester.getSize(find.byType(KashiButton)).height, KashiControl.heightMd * 0.875);
+    expect(tester.widget<Text>(find.text('x')).style!.fontSize, KashiFontSize.sm * 1.125);
+    final m = Theme.of(tester.element(find.byType(KashiButton))).extension<KashiMetrics>()!;
+    expect(m.radiusControl, 0);
+    expect(m.radiusFull, KashiRadius.full);
+    expect(m.controlRingWidth, KashiControl.ringWidth); // not a density size on the web either
+    expect(Theme.of(tester.element(find.byType(KashiButton))).textTheme.titleLarge!.fontSize, KashiFontSize.lg * 1.125);
+
+    await tester.pumpWidget(themed(KashiTheme.light(density: 1.125), JalaliCalendar(selected: toGregorian(1404, 1, 10))));
+    await tester.pumpAndSettle(); // MaterialApp animates from the previous theme
+    expect(tester.getSize(find.byType(Table)).width, moreOrLessEquals(7 * (KashiControl.calendarDay * 1.125 + 2)));
+    await tester.pumpWidget(themed(KashiTheme.light(density: 0.875), JalaliCalendar(selected: toGregorian(1404, 1, 10))));
+    await tester.pumpAndSettle();
+    expect(tester.getSize(find.byType(Table)).width, moreOrLessEquals(7 * (KashiControl.calendarDay * 0.875 + 2)));
+    expect(tester.takeException(), isNull); // the header still fits
+    // the defaults are the old constants
+    expect(KashiMetrics.standard.controlHeightMd, KashiControl.heightMd);
+    expect(KashiButton.heightOf(KashiButtonSize.lg), KashiControl.heightLg);
+  });
+
+  test('text roles are the web --k-type-* roles', () {
+    expect(KashiText.label.size, 14);
+    expect(KashiText.label.weight, FontWeight.w500);
+    expect(KashiText.label.height, 1.35);
+    expect(KashiText.title.size, 17);
+    expect(KashiText.button.height, 1);
+    final t = KashiTheme.light().textTheme;
+    expect(t.labelLarge!.fontSize, KashiText.label.size);
+    expect(t.bodyMedium!.height, KashiText.body.height);
+  });
+
+  test('shadows are the web --k-shadow-* (light = the base shadows, dark = the dark theme)', () {
+    expect(KashiShadows.light.xs, isEmpty);
+    expect(KashiShadows.dark.lg.first, const BoxShadow(color: Color(0x8C000000), offset: Offset(0, 12), blurRadius: 24, spreadRadius: -4));
+    expect(KashiShadows.light.xl.last, const BoxShadow(color: Color(0x080A0D12), offset: Offset(0, 8), blurRadius: 8, spreadRadius: -4));
+    expect(KashiTheme.dark().extension<KashiShadows>(), KashiShadows.dark);
+  });
 }

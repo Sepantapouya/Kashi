@@ -19,17 +19,17 @@
 
 .k-label {
   color: var(--k-text-secondary);
-  font-size: var(--k-text-sm);
-  font-weight: var(--k-weight-medium);
-  line-height: var(--k-leading-tight);
+  font-size: var(--k-type-label-size);
+  font-weight: var(--k-type-label-weight);
+  line-height: var(--k-type-label-leading);
 }
 .k-label__required { color: var(--k-text-error); margin-inline-start: 0.125em; }
 
 .k-hint {
   margin: 0;
   color: var(--k-text-tertiary);
-  font-size: var(--k-text-sm);
-  line-height: var(--k-leading-tight);
+  font-size: var(--k-type-hint-size);
+  line-height: var(--k-type-hint-leading);
 }
 .k-hint--error { color: var(--k-text-error); animation: k-hint-in var(--k-duration-normal) var(--k-ease-standard); }
 /* ریزتعامل: پیام خطا نرم از بالا می‌آید و خود فیلد یک بار کوتاه می‌لرزد */

@@ -6,16 +6,20 @@ import 'widgets/fields.dart' show KashiInputBorder;
 /// The Kashi typeface bundled with this package (SIL OFL 1.1).
 const kashiFontFamily = 'packages/kashi/Kashi';
 
-/// Material themes built from Kashi's tokens: the same colors, radii and type as the web.
+/// Material themes built from Kashi's tokens: the same colors, radii, shadows and text roles as the web.
+///
+/// The three knobs are the web's `--k-density`, `--k-radius-factor` and `--k-text-scale`:
 ///
 /// ```dart
-/// MaterialApp(theme: KashiTheme.light(), darkTheme: KashiTheme.dark(), locale: const Locale('fa'), ...)
+/// MaterialApp(theme: KashiTheme.light(), darkTheme: KashiTheme.dark(density: 0.875), locale: const Locale('fa'), ...)
 /// ```
 abstract final class KashiTheme {
-  static ThemeData light({Color? brand}) => _build(Brightness.light, KashiColors.light, brand);
-  static ThemeData dark({Color? brand}) => _build(Brightness.dark, KashiColors.dark, brand);
+  static ThemeData light({Color? brand, double density = 1, double radiusFactor = 1, double textScale = 1}) =>
+      _build(Brightness.light, KashiColors.light, KashiShadows.light, brand, KashiMetrics(density: density, radiusFactor: radiusFactor, textScale: textScale, fontFamily: kashiFontFamily));
+  static ThemeData dark({Color? brand, double density = 1, double radiusFactor = 1, double textScale = 1}) =>
+      _build(Brightness.dark, KashiColors.dark, KashiShadows.dark, brand, KashiMetrics(density: density, radiusFactor: radiusFactor, textScale: textScale, fontFamily: kashiFontFamily));
 
-  static ThemeData _build(Brightness b, KashiColors c0, Color? brand) {
+  static ThemeData _build(Brightness b, KashiColors c0, KashiShadows shadows, Color? brand, KashiMetrics m) {
     final c = brand == null ? c0 : c0.copyWith(bgBrand: brand, borderBrand: brand, textBrand: brand, ringBrand: brand.withValues(alpha: c0.ringBrand.a));
     final scheme = ColorScheme(
       brightness: b,
@@ -40,33 +44,35 @@ abstract final class KashiTheme {
       outline: c.borderControl,
       outlineVariant: c.borderSecondary,
     );
-    TextStyle s(double size, FontWeight w, double h) => TextStyle(fontFamily: kashiFontFamily, fontSize: size, fontWeight: w, height: h, color: c.textPrimary);
+    // every slot is a Kashi text role (KashiText, from `text` in @kashi-ui/tokens); larger slots only change the size
+    TextStyle s(KashiTextRole role, [double? size]) => m.text(role, color: c.textPrimary).copyWith(fontSize: size == null ? null : size * m.textScale);
     final text = TextTheme(
-      displayLarge: s(KashiFontSize.xl6, KashiWeight.bold, KashiLeading.tight),
-      displayMedium: s(KashiFontSize.xl5, KashiWeight.bold, KashiLeading.tight),
-      displaySmall: s(KashiFontSize.xl4, KashiWeight.bold, KashiLeading.tight),
-      headlineLarge: s(KashiFontSize.xl3, KashiWeight.bold, KashiLeading.tight),
-      headlineMedium: s(KashiFontSize.xl2, KashiWeight.bold, KashiLeading.tight),
-      headlineSmall: s(KashiFontSize.xl, KashiWeight.bold, KashiLeading.tight),
-      titleLarge: s(KashiFontSize.lg, KashiWeight.bold, KashiLeading.normal),
-      titleMedium: s(KashiFontSize.md, KashiWeight.semibold, KashiLeading.normal),
-      titleSmall: s(KashiFontSize.sm, KashiWeight.semibold, KashiLeading.normal),
-      bodyLarge: s(KashiFontSize.lg, KashiWeight.regular, KashiLeading.normal),
-      bodyMedium: s(KashiFontSize.md, KashiWeight.regular, KashiLeading.normal),
-      bodySmall: s(KashiFontSize.sm, KashiWeight.regular, KashiLeading.normal).copyWith(color: c.textTertiary),
-      labelLarge: s(KashiFontSize.md, KashiWeight.semibold, KashiLeading.tight),
-      labelMedium: s(KashiFontSize.sm, KashiWeight.semibold, KashiLeading.tight),
-      labelSmall: s(KashiFontSize.xs, KashiWeight.medium, KashiLeading.tight),
+      displayLarge: s(KashiText.heading, KashiFontSize.xl6),
+      displayMedium: s(KashiText.heading, KashiFontSize.xl5),
+      displaySmall: s(KashiText.heading, KashiFontSize.xl4),
+      headlineLarge: s(KashiText.heading, KashiFontSize.xl3),
+      headlineMedium: s(KashiText.heading, KashiFontSize.xl2),
+      headlineSmall: s(KashiText.heading),
+      titleLarge: s(KashiText.title),
+      titleMedium: s(KashiText.title, KashiFontSize.md),
+      titleSmall: s(KashiText.title, KashiFontSize.sm),
+      bodyLarge: s(KashiText.body, KashiFontSize.lg),
+      bodyMedium: s(KashiText.body),
+      bodySmall: s(KashiText.bodySm).copyWith(color: c.textTertiary),
+      labelLarge: s(KashiText.label),
+      labelMedium: s(KashiText.button),
+      labelSmall: s(KashiText.caption),
     );
-    KashiInputBorder border(Color col, [Color ring = const Color(0x00000000)]) => KashiInputBorder(borderSide: BorderSide(color: col), ring: ring);
+    final control = BorderRadius.circular(m.radiusControl), surface = BorderRadius.circular(m.radiusSurface);
+    KashiInputBorder border(Color col, [Color ring = const Color(0x00000000)]) => KashiInputBorder(borderSide: BorderSide(color: col), borderRadius: control, ring: ring);
     ButtonStyle btn(Color bg, Color bgHover, Color fg, Color fgHover, Color border) => ButtonStyle(
-          minimumSize: const WidgetStatePropertyAll(Size(KashiControl.heightMd, KashiControl.heightMd)),
-          fixedSize: const WidgetStatePropertyAll(Size.fromHeight(KashiControl.heightMd)),
-          padding: const WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: KashiControl.paddingXMd)),
+          minimumSize: WidgetStatePropertyAll(Size(m.controlHeightMd, m.controlHeightMd)),
+          fixedSize: WidgetStatePropertyAll(Size.fromHeight(m.controlHeightMd)),
+          padding: WidgetStatePropertyAll(EdgeInsets.symmetric(horizontal: m.controlPaddingXMd)),
           elevation: const WidgetStatePropertyAll(0),
-          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: BorderRadius.circular(KashiRadius.control))),
+          shape: WidgetStatePropertyAll(RoundedRectangleBorder(borderRadius: control)),
           side: WidgetStatePropertyAll(BorderSide(color: border)),
-          textStyle: WidgetStatePropertyAll(TextStyle(fontFamily: kashiFontFamily, fontSize: KashiFontSize.sm, fontWeight: KashiWeight.semibold, height: 1)),
+          textStyle: WidgetStatePropertyAll(m.text(KashiText.button)),
           backgroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.hovered) || s.contains(WidgetState.pressed) ? bgHover : bg),
           foregroundColor: WidgetStateProperty.resolveWith((s) => s.contains(WidgetState.hovered) ? fgHover : fg),
           overlayColor: const WidgetStatePropertyAll(Colors.transparent),
@@ -83,13 +89,13 @@ abstract final class KashiTheme {
       scaffoldBackgroundColor: c.bgPrimary,
       canvasColor: c.bgPrimary,
       dividerColor: c.borderSecondary,
-      extensions: [c],
+      extensions: [c, shadows, m],
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         isDense: true,
         fillColor: c.bgPrimary,
         floatingLabelBehavior: FloatingLabelBehavior.never,
-        contentPadding: const EdgeInsets.symmetric(horizontal: KashiControl.paddingXMd, vertical: KashiSpace.s2),
+        contentPadding: EdgeInsets.symmetric(horizontal: m.controlPaddingXMd, vertical: KashiSpace.s2),
         border: border(c.borderControl),
         enabledBorder: border(c.borderControl),
         focusedBorder: border(c.borderBrand, c.ringBrand),
@@ -98,17 +104,17 @@ abstract final class KashiTheme {
         labelStyle: text.labelLarge!.copyWith(color: c.textSecondary),
         floatingLabelStyle: text.labelLarge!.copyWith(color: c.textBrand),
         hintStyle: text.bodyMedium!.copyWith(color: c.textQuaternary),
-        helperStyle: text.bodySmall,
-        errorStyle: text.bodySmall!.copyWith(color: c.textError),
+        helperStyle: m.text(KashiText.hint, color: c.textTertiary),
+        errorStyle: m.text(KashiText.hint, color: c.textError),
         suffixStyle: text.bodySmall,
       ),
       // .k-btn: 40px, padding-x 14, 14/600 with line-height 1, radius control, no elevation
       filledButtonTheme: FilledButtonThemeData(style: btn(c.bgBrand, c.bgBrandHover, c.textOnBrand, c.textOnBrand, Colors.transparent)),
       outlinedButtonTheme: OutlinedButtonThemeData(style: btn(c.bgElevated, Color.lerp(c.bgElevated, c.textPrimary, 0.05)!, c.textSecondary, c.textPrimary, c.borderControl)),
       textButtonTheme: TextButtonThemeData(style: btn(Colors.transparent, c.bgHover, c.textSecondary, c.textPrimary, Colors.transparent)),
-      cardTheme: CardThemeData(color: c.bgElevated, elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(KashiRadius.surface), side: BorderSide(color: c.borderSecondary))),
-      dialogTheme: DialogThemeData(backgroundColor: c.bgElevated, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(KashiRadius.surface))),
-      snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, backgroundColor: c.bgElevated, contentTextStyle: text.bodyMedium, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(KashiRadius.control), side: BorderSide(color: c.borderSecondary))),
+      cardTheme: CardThemeData(color: c.bgElevated, elevation: 0, margin: EdgeInsets.zero, shape: RoundedRectangleBorder(borderRadius: surface, side: BorderSide(color: c.borderSecondary))),
+      dialogTheme: DialogThemeData(backgroundColor: c.bgElevated, shape: RoundedRectangleBorder(borderRadius: surface)),
+      snackBarTheme: SnackBarThemeData(behavior: SnackBarBehavior.floating, backgroundColor: c.bgElevated, contentTextStyle: text.bodyMedium, shape: RoundedRectangleBorder(borderRadius: control, side: BorderSide(color: c.borderSecondary))),
     );
   }
 }

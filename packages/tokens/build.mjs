@@ -20,6 +20,15 @@ const primitives = [
   ...decls("text-", t.font.size),
   ...decls("weight-", t.font.weight),
   ...decls("leading-", t.font.leading),
+  // نقش‌های متن: فقط ارجاع به پله‌های بالا، مثلاً --k-type-label-size: var(--k-text-sm)
+  ...Object.entries(t.text).flatMap(([role, r]) =>
+    decls(`type-${role}-`, {
+      family: `var(--k-font-${r.family})`,
+      size: `var(--k-text-${key(r.size)})`,
+      weight: `var(--k-weight-${r.weight})`,
+      leading: `var(--k-leading-${r.leading})`,
+    }),
+  ),
   ...decls("shadow-", t.shadow),
   ...decls("duration-", t.motion.duration),
   ...decls("ease-", t.motion.easing),
