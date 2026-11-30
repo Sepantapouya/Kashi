@@ -10,11 +10,13 @@ export const HTMLBase: typeof HTMLElement =
 
 const BLOCK_TAGS: string[] = [];
 const CONTENTS_TAGS: string[] = [];
+const ALL_TAGS: string[] = [];
 let style: HTMLStyleElement | null = null;
 
 /** ثبت عنصر، فقط در مرورگر و فقط یک بار (اگر پکیج دو بار بارگذاری شود خطا نمی‌دهد) */
 export function define(tag: string, ctor: CustomElementConstructor, display: "block" | "inline" | "contents" = "inline") {
   if (typeof customElements === "undefined" || customElements.get(tag)) return;
+  ALL_TAGS.push(tag);
   if (display === "block") BLOCK_TAGS.push(tag);
   if (display === "contents") CONTENTS_TAGS.push(tag);
   upgradeProperties(ctor);
@@ -31,6 +33,8 @@ export function define(tag: string, ctor: CustomElementConstructor, display: "bl
     CONTENTS_TAGS.length && `:where(${CONTENTS_TAGS.join(",")}) { display: contents; }`,
     // display بالا قاعدهٔ hidden مرورگر را از کار می‌اندازد؛ عنصر پنهان‌شده باید پنهان بماند
     `:where(${[...BLOCK_TAGS, ...CONTENTS_TAGS].join(",")})[hidden] { display: none; }`,
+    // بخش‌های داخلی که با hidden پنهان می‌شوند، حتی اگر کلاس k-* آن‌ها display داشته باشد (important داخل لایه بر CSS بیرون لایه می‌چربد)
+    `:where(${ALL_TAGS.join(",")}) [hidden]:not([hidden="until-found"]) { display: none !important; }`,
   ].filter(Boolean);
   style.textContent = `@layer kashi.elements { ${rules.join(" ")} }`;
 }

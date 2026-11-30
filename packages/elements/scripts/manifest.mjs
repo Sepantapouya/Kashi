@@ -20,6 +20,11 @@ const MODEL_OVERRIDES = {
   "kashi-dialog": { prop: "open", events: ["kashi-open", "kashi-close"] },
   "kashi-popover": { prop: "open", events: ["kashi-open", "kashi-close"] },
   "kashi-pagination": { prop: "page", events: ["kashi-change"] },
+  "kashi-drawer": { prop: "open", events: ["kashi-open", "kashi-close"] },
+  "kashi-bottom-sheet": { prop: "open", events: ["kashi-open", "kashi-close"] },
+  "kashi-notification-center": { prop: "open", events: ["kashi-open", "kashi-close"] },
+  "kashi-checkbox": { prop: "checked", events: ["kashi-change"] },
+  "kashi-switch": { prop: "checked", events: ["kashi-change"] },
 };
 
 const elements = KASHI_ELEMENTS.map((tag) => {

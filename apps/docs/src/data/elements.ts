@@ -865,6 +865,651 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["element.value", "{ date, time }"],
     ],
   },
+  "/docs/components/badge/": {
+    tags: ["kashi-badge"],
+    module: "content",
+    html: `<kashi-badge tone="success" dot>فعال</kashi-badge>
+<kashi-badge tone="brand" variant="solid">جدید</kashi-badge>
+<kashi-badge tone="warning" variant="outline">در انتظار</kashi-badge>
+<kashi-badge removable>تهران</kashi-badge>`,
+    note: "متن خود عنصر متن نشان است و `slot=\"icon\"` آیکون پیش از آن. با `removable`، رویداد `kashi-remove` قابل لغو است و بدون لغو خود نشان حذف می‌شود.",
+    attrs: [
+      ["tone", "neutral | brand | info | success | warning | error", "neutral", "رنگ"],
+      ["variant", "soft | solid | outline", "soft", "ظاهر"],
+      ["size", "sm | md | lg", "md", "اندازه"],
+      ["dot / square", "بولی", "", "نقطهٔ رنگی و گوشهٔ کم"],
+      ["removable / remove-label", "بولی / متن", "حذف {متن}", "دکمهٔ حذف، مثل برچسب فیلتر"],
+    ],
+    api: [["kashi-remove", "پیش از حذف؛ با event.preventDefault() حذف نمی‌شود"]],
+  },
+  "/docs/components/avatar/": {
+    tags: ["kashi-avatar", "kashi-avatar-group"],
+    module: "content",
+    html: `<kashi-avatar name="سارا محمدی" color="auto" status="online"></kashi-avatar>
+<kashi-avatar name="علی رضایی" size="lg" brand></kashi-avatar>
+<kashi-avatar-group max="3">
+  <kashi-avatar name="مریم کاظمی" color="auto"></kashi-avatar>
+  <kashi-avatar name="رضا احمدی" color="auto"></kashi-avatar>
+  <kashi-avatar name="نگار صادقی" color="auto"></kashi-avatar>
+  <kashi-avatar name="حسین نوری" color="auto"></kashi-avatar>
+</kashi-avatar-group>`,
+    items: [
+      ["kashi-avatar", "تصویر یا حروف اول؛ اگر تصویر بارگذاری نشود حروف اول می‌آید"],
+      ["kashi-avatar-group", "آواتارهای روی هم؛ با max بقیه «+n» می‌شوند"],
+    ],
+    attrs: [
+      ["name", "متن", "", "نام شخص؛ برای صفحه‌خوان و حروف اول"],
+      ["src", "نشانی", "", "تصویر"],
+      ["size", "xs | sm | md | lg | xl | 2xl", "md", "اندازه"],
+      ["color", "auto | brand | info | success | warning | error", "neutral", "auto یعنی رنگ ثابت از روی نام"],
+      ["status / status-label", "online | offline | busy | away", "", "نشان وضعیت"],
+      ["square / brand", "بولی", "", "گوشهٔ کم و رنگ برند"],
+      ["max / more-label", "عدد / متن", "", "kashi-avatar-group: حداکثر تعداد و برچسب «+n» ({n})"],
+    ],
+  },
+  "/docs/components/divider/": {
+    tags: ["kashi-divider"],
+    module: "content",
+    html: `<kashi-divider></kashi-divider>
+<kashi-divider label="یا"></kashi-divider>`,
+    note: "کلید میان‌بر فقط CSS است: `<kbd class=\"k-kbd\">Ctrl</kbd>`.",
+    attrs: [
+      ["label", "متن", "", "متن وسط خط"],
+      ["vertical", "بولی", "", "جداکنندهٔ عمودی داخل ردیف"],
+    ],
+  },
+  "/docs/components/skeleton/": {
+    tags: ["kashi-skeleton"],
+    module: "content",
+    html: `<div aria-busy="true" style="display: flex; gap: 0.75rem; align-items: center">
+  <kashi-skeleton circle width="48"></kashi-skeleton>
+  <div style="flex: 1"><kashi-skeleton lines="2"></kashi-skeleton></div>
+</div>`,
+    note: "اسکلت تزئینی است؛ روی ظرف والد `aria-busy=\"true\"` بگذارید.",
+    attrs: [
+      ["width / height", "عدد (پیکسل) یا اندازهٔ CSS", "", "ابعاد"],
+      ["circle", "بولی", "", "دایره، مثل جای آواتار"],
+      ["lines", "عدد", "", "چند خط متن"],
+    ],
+  },
+  "/docs/components/card/": {
+    tags: ["kashi-card"],
+    module: "content",
+    html: `<kashi-card heading="اشتراک سالانه" description="تمدید خودکار در ۱ فروردین" style="max-width: 22rem">
+  <button slot="actions" class="k-btn k-btn--tertiary k-btn--sm">ویرایش</button>
+  <p>۱۲ ماه دسترسی کامل به همهٔ امکانات، با پشتیبانی تلفنی.</p>
+  <div slot="footer"><button class="k-btn k-btn--primary k-btn--sm">تمدید</button></div>
+</kashi-card>`,
+    note: "محتوای خود عنصر بدنهٔ کارت است؛ `slot=\"media\"` تصویر بالا، `slot=\"actions\"` دکمه‌های سربرگ و `slot=\"footer\"` پایین کارت.",
+    attrs: [
+      ["heading / description", "متن", "", "عنوان و توضیح سربرگ"],
+      ["heading-level", "۱ تا ۶", "3", "سطح عنوان، هماهنگ با ساختار صفحه"],
+      ["variant", "outlined | elevated | filled", "outlined", "ظاهر"],
+      ["padding", "none | sm | md | lg", "md", "فاصلهٔ داخلی"],
+      ["flat / interactive", "بولی", "", "بدون سایه و قابل‌کلیک (با a.k-card__link داخلش)"],
+    ],
+  },
+  "/docs/components/empty-state/": {
+    tags: ["kashi-empty-state"],
+    module: "content",
+    html: `<kashi-empty-state preset="no-results" bordered>
+  <button slot="actions" class="k-btn k-btn--secondary k-btn--sm">پاک کردن فیلترها</button>
+</kashi-empty-state>`,
+    attrs: [
+      ["preset", "no-data | no-results | error | offline | no-access | done", "", "آیکون، عنوان و توضیح آماده (فارسی و انگلیسی)"],
+      ["heading / description", "متن", "", "عنوان و توضیح دلخواه"],
+      ["size", "sm | md | lg", "md", "اندازه"],
+      ["bordered", "بولی", "", "قاب خط‌چین"],
+    ],
+    note: "`slot=\"actions\"` دکمه‌ها و `slot=\"icon\"` آیکون دلخواه.",
+  },
+  "/docs/components/stat-card/": {
+    tags: ["kashi-stat-card"],
+    module: "content",
+    html: `<kashi-stat-card label="فروش این ماه" value="۴۸٬۲۰۰٬۰۰۰" unit="تومان" change="12.5" caption="نسبت به ماه قبل" style="max-width: 18rem"></kashi-stat-card>`,
+    note: "بقیهٔ محتوای عنصر (مثلاً `<kashi-sparkline>`) پایین کارت می‌آید؛ `slot=\"icon\"` آیکون کنار برچسب.",
+    attrs: [
+      ["label / value / unit", "متن", "", "نام شاخص، عدد و واحد"],
+      ["change", "عدد", "", "درصد تغییر؛ مثبت افزایش، منفی کاهش"],
+      ["invert-trend", "بولی", "", "کاهش خوب است، مثل نرخ خطا"],
+      ["caption", "متن", "", "متن کنار روند"],
+      ["loading", "بولی", "", "aria-busy هنگام بارگذاری"],
+    ],
+  },
+  "/docs/components/alert/": {
+    tags: ["kashi-alert"],
+    module: "content",
+    html: `<kashi-alert tone="warning" heading="پرداخت در انتظار تأیید" dismissible>
+  تأیید بانک ممکن است تا ۷۲ ساعت طول بکشد.
+  <a slot="actions" class="k-btn k-btn--secondary k-btn--sm" href="#">پیگیری</a>
+</kashi-alert>`,
+    note: "متن خود عنصر توضیح هشدار است؛ `slot=\"actions\"` دکمه‌ها و `slot=\"icon\"` آیکون دلخواه. خطا و هشدار با role=\"alert\" فوراً خوانده می‌شوند.",
+    attrs: [
+      ["tone", "neutral | brand | info | success | warning | error", "neutral", "رنگ و آیکون"],
+      ["heading", "متن", "", "عنوان"],
+      ["tinted", "بولی", "", "پس‌زمینهٔ رنگی کم‌رنگ"],
+      ["layout / size", "banner / sm", "card / md", "تمام‌عرض و فشرده"],
+      ["dismissible / close-label", "بولی / متن", "بستن", "دکمهٔ بستن"],
+      ["icon", "false", "", "بدون آیکون"],
+    ],
+    api: [["kashi-close", "پیش از پنهان شدن؛ با event.preventDefault() بسته نمی‌شود"], ["element.close()", "بستن با JavaScript"]],
+  },
+  "/docs/components/meter/": {
+    tags: ["kashi-meter"],
+    module: "content",
+    html: `<kashi-meter label="فضای ذخیره" value="8.6" max="10" unit="گیگابایت" style="max-width: 22rem"></kashi-meter>`,
+    attrs: [
+      ["label / value / max", "متن / عدد", "— / — / 100", "نام، مقدار و سقف"],
+      ["warning / critical", "عدد", "۸۰٪ / ۹۵٪ max", "مرز هشدار و بحرانی"],
+      ["unit / of", "متن", "/ ", "واحد کنار عددها و کلمهٔ بین مقدار و سقف"],
+      ["ok-label / warning-label / critical-label", "متن", "", "متن وضعیت‌ها"],
+    ],
+  },
+  "/docs/components/progress/": {
+    tags: ["kashi-progress"],
+    module: "content",
+    html: `<kashi-progress label="بارگذاری فایل" value="64" show-value style="max-width: 22rem"></kashi-progress>
+<kashi-progress variant="circular" value="72" show-value aria-label="پیشرفت دوره"></kashi-progress>
+<kashi-progress aria-label="در حال بارگذاری" style="max-width: 22rem"></kashi-progress>`,
+    attrs: [
+      ["value / max", "عدد", "— / 100", "بدون value نوار «نامعین» است"],
+      ["label / show-value", "متن / بولی", "", "برچسب و درصد"],
+      ["variant", "linear | circular", "linear", "نوار یا حلقه"],
+      ["size / tone", "sm | md | lg / brand | success | warning | error", "md / brand", "اندازه و رنگ"],
+    ],
+  },
+  "/docs/components/timeline/": {
+    tags: ["kashi-timeline"],
+    module: "content",
+    html: `<kashi-timeline>
+  <div data-title="سفارش ثبت شد" data-time="ساعت ۹:۱۵" data-tone="brand"></div>
+  <div data-title="پرداخت تأیید شد" data-time="ساعت ۹:۱۶" data-tone="success"></div>
+  <div data-title="یادداشت فروشنده" data-time="ساعت ۱۰:۴۰">بسته‌بندی کادویی انجام شود.</div>
+</kashi-timeline>`,
+    note: "هر فرزند با `data-title` یک رویداد است؛ `data-time` تاریخ ISO (به شکل «۵ دقیقه پیش») یا هر متن، و محتوای فرزند کادر زیر عنوان.",
+    attrs: [["digits", "fa | latin", "fa", "ارقام زمان نسبی"]],
+    api: [["element.items", "[{ title, time, tone, content }]"]],
+  },
+  "/docs/components/stepper/": {
+    tags: ["kashi-stepper"],
+    module: "content",
+    html: `<kashi-stepper current="1">
+  <li>سبد خرید</li>
+  <li data-description="تهران، خیابان ولیعصر">نشانی</li>
+  <li>پرداخت</li>
+</kashi-stepper>`,
+    attrs: [
+      ["current", "عدد از صفر", "0", "مرحلهٔ فعلی"],
+      ["steps", "JSON", "", "به‌جای فرزندان: [{\"title\":\"…\",\"description\":\"…\"}]"],
+      ["orientation", "horizontal | vertical", "horizontal", "جهت"],
+      ["label", "متن", "مراحل", "نام برای صفحه‌خوان"],
+    ],
+    api: [["element.current / element.steps", "مرحلهٔ فعلی و فهرست مراحل"]],
+  },
+  "/docs/components/button/": {
+    tags: ["kashi-button"],
+    module: "buttons",
+    html: `<kashi-button variant="primary">ذخیره</kashi-button>
+<kashi-button>انصراف</kashi-button>
+<kashi-button variant="primary" loading>در حال ارسال</kashi-button>
+<kashi-button variant="link" href="/docs/">مستندات</kashi-button>`,
+    note: "یک `<button>` واقعی داخل عنصر است، پس `type=\"submit\"` فرم را ارسال می‌کند؛ با `href` به پیوند تبدیل می‌شود. بدون نیاز به JavaScript همان کلاس `k-btn` را روی دکمهٔ بومی بگذارید.",
+    attrs: [
+      ["variant", "primary | secondary | outline | tertiary | link | danger | danger-secondary", "secondary", "ظاهر"],
+      ["size", "xs | sm | md | lg | xl", "md", "اندازه"],
+      ["shape", "pill | square", "", "شکل"],
+      ["loading / loading-label", "بولی / متن", "در حال بارگذاری", "اسپینر؛ فوکوس می‌ماند ولی کلیک نمی‌گیرد"],
+      ["type / href / disabled", "", "button", "مثل دکمه و پیوند معمولی"],
+      ["block / icon-only / label", "بولی / متن", "", "تمام‌عرض، فقط آیکون (label نام آن)"],
+    ],
+  },
+  "/docs/components/button-group/": {
+    tags: ["kashi-button-group"],
+    module: "buttons",
+    html: `<kashi-button-group label="تراز متن" toggle="single">
+  <button class="k-btn k-btn--secondary" data-value="right" aria-pressed="true">راست</button>
+  <button class="k-btn k-btn--secondary" data-value="center">وسط</button>
+  <button class="k-btn k-btn--secondary" data-value="left">چپ</button>
+</kashi-button-group>`,
+    note: "فرزندان `<button class=\"k-btn\">` بومی‌اند. با `toggle` دکمه‌ها `aria-pressed` می‌گیرند.",
+    attrs: [
+      ["label", "متن", "", "نام گروه برای صفحه‌خوان"],
+      ["toggle", "single | multiple", "", "دکمه‌های روشن و خاموش"],
+    ],
+    api: [["kashi-change", "detail: { value } (data-value دکمه‌های فشرده)"]],
+  },
+  "/docs/components/segmented-control/": {
+    tags: ["kashi-segmented-control"],
+    module: "buttons",
+    html: `<kashi-segmented-control label="نمایش" value="list">
+  <option value="list">فهرست</option>
+  <option value="grid">کارت</option>
+  <option value="table">جدول</option>
+</kashi-segmented-control>`,
+    note: "روی رادیوهای بومی؛ کلیدهای جهت بین گزینه‌ها می‌روند و با `name` مقدار در فرم ارسال می‌شود.",
+    attrs: [
+      ["value / name", "متن", "اولین گزینه", "گزینهٔ انتخاب‌شده و نام فرم"],
+      ["label", "متن", "", "نام گروه برای صفحه‌خوان"],
+      ["size / block", "sm / بولی", "", "اندازه و تمام‌عرض"],
+      ["disabled / readonly", "بولی", "", "حالت‌ها"],
+    ],
+    api: [["kashi-change", "detail: { value }"]],
+  },
+  "/docs/components/breadcrumb/": {
+    tags: ["kashi-breadcrumb"],
+    module: "buttons",
+    html: `<kashi-breadcrumb max-items="3">
+  <a href="/">خانه</a>
+  <a href="/docs/">مستندات</a>
+  <a href="/docs/components/">کامپوننت‌ها</a>
+  <span>بردکرامب</span>
+</kashi-breadcrumb>`,
+    note: "آخرین فرزند صفحهٔ فعلی است و `aria-current=\"page\"` می‌گیرد. `data-icon-only` روی پیوندی با آیکون، متن را فقط برای صفحه‌خوان نگه می‌دارد.",
+    attrs: [
+      ["max-items", "عدد", "", "مسیر بلندتر از این، وسطش به «…» جمع می‌شود"],
+      ["separator", "chevron | slash", "chevron", "جداکننده"],
+      ["label / expand-label", "متن", "مسیر / نمایش مسیر کامل", "نام‌ها برای صفحه‌خوان"],
+    ],
+  },
+  "/docs/components/accordion/": {
+    tags: ["kashi-accordion"],
+    module: "buttons",
+    html: `<kashi-accordion type="single">
+  <details open><summary>ارسال چقدر طول می‌کشد؟</summary>تهران یک روز کاری، شهرستان دو تا چهار روز.</details>
+  <details><summary>می‌توانم سفارش را لغو کنم؟</summary>تا پیش از ارسال، از صفحهٔ سفارش‌ها.</details>
+  <section data-title="بازگشت کالا">تا ۷ روز پس از تحویل.</section>
+</kashi-accordion>`,
+    note: "روی `<details>` بومی؛ بدون JavaScript هم کار می‌کند. هر فرزند با `data-title` هم به یک بخش تبدیل می‌شود.",
+    attrs: [
+      ["type", "single | multiple", "multiple", "single: باز شدن هر بخش بقیه را می‌بندد"],
+      ["flush", "بولی", "", "بدون پس‌زمینه، با خط جداکننده"],
+    ],
+    api: [["kashi-toggle", "detail: { index, open }"]],
+  },
+  "/docs/components/checkbox/": {
+    tags: ["kashi-checkbox"],
+    module: "choice",
+    html: `<kashi-checkbox label="قوانین را می‌پذیرم" name="terms" required></kashi-checkbox>
+<kashi-checkbox label="خبرنامه" description="هفته‌ای یک ایمیل، بدون تبلیغ" checked></kashi-checkbox>
+<kashi-checkbox label="انتخاب همه" indeterminate></kashi-checkbox>`,
+    note: "یک checkbox بومی داخل عنصر است و با `name` در فرم ارسال می‌شود.",
+    attrs: [
+      ["label / description", "متن", "", "برچسب و توضیح"],
+      ["checked / indeterminate", "بولی", "", "تیک و نیمه‌انتخاب"],
+      ["name / value / required", "", "", "مثل checkbox معمولی"],
+      ["size", "md | lg", "md", "اندازه"],
+      ["invalid / disabled / readonly", "بولی", "", "حالت‌ها؛ readonly دیده و ارسال می‌شود ولی عوض نمی‌شود"],
+      ["label-position", "start | end", "end", "برچسب پیش از کنترل"],
+    ],
+    api: [["kashi-change", "detail: { checked, value }"], ["element.checked", "خواندن و نوشتن"]],
+  },
+  "/docs/components/switch/": {
+    tags: ["kashi-switch"],
+    module: "choice",
+    html: `<kashi-switch label="اعلان پیامکی" description="برای ورود و پرداخت" checked></kashi-switch>
+<kashi-switch label="حالت تیره" label-position="start" style="max-width: 20rem"></kashi-switch>`,
+    attrs: [
+      ["label / description", "متن", "", "برچسب و توضیح"],
+      ["checked / name / value", "", "", "مثل checkbox معمولی"],
+      ["size", "sm | md | lg", "md", "اندازه"],
+      ["disabled / readonly / invalid", "بولی", "", "حالت‌ها"],
+      ["label-position", "start | end", "end", "start: برچسب پیش از کنترل، مثل صفحهٔ تنظیمات"],
+    ],
+    api: [["kashi-change", "detail: { checked, value }"], ["element.checked", "خواندن و نوشتن"]],
+  },
+  "/docs/components/radio/": {
+    tags: ["kashi-radio-group"],
+    module: "choice",
+    html: `<kashi-radio-group label="روش ارسال" name="shipping" value="post" required>
+  <option value="post" data-description="۳ تا ۵ روز کاری">پست پیشتاز</option>
+  <option value="courier" data-description="امروز، فقط تهران" data-badge="سریع">پیک</option>
+  <option value="pickup" disabled>تحویل حضوری</option>
+</kashi-radio-group>`,
+    note: "گزینه‌ها از فرزندان `<option>`؛ `data-description` توضیح، `data-badge` نشان و `data-meta` قیمت یا اطلاعات انتهای کارت.",
+    attrs: [
+      ["label", "متن", "", "عنوان گروه (legend)"],
+      ["name / value", "متن", "", "نام فرم و گزینهٔ انتخاب‌شده"],
+      ["variant", "list | inline | cards", "list", "چیدمان"],
+      ["hint / error", "متن", "", "راهنما و خطا"],
+      ["required / disabled / readonly", "بولی", "", "حالت‌ها"],
+    ],
+    api: [["kashi-change", "detail: { value }"]],
+  },
+  "/docs/components/select/": {
+    tags: ["kashi-select"],
+    module: "choice",
+    html: `<kashi-select label="شهر" name="city" placeholder="انتخاب کنید" style="max-width: 20rem">
+  <option value="thr">تهران</option>
+  <option value="isf">اصفهان</option>
+  <option value="kashan">کاشان</option>
+  <optgroup label="شمال"><option value="rasht">رشت</option><option value="sari">ساری</option></optgroup>
+</kashi-select>`,
+    note: "فلش‌ها، Home و End، Enter، Escape و تایپ حرف اول؛ یک `<select>` بومی پنهان زیرش با `name` و `required` در فرم کار می‌کند. با `native` انتخاب‌گر خود سیستم.",
+    attrs: [
+      ...FIELD,
+      ["placeholder", "متن", "", "متن پیش از انتخاب"],
+      ["size", "sm | md | lg", "md", "اندازه"],
+      ["native", "بولی", "", "فهرست بومی مرورگر"],
+      ["readonly / loading", "بولی", "", "فقط‌خواندنی و ردیف‌های اسکلتی هنگام بارگذاری"],
+      ["empty-message", "متن", "گزینه‌ای برای انتخاب نیست.", "پیام فهرست خالی"],
+    ],
+    api: [["kashi-change", "detail: { value }"], ["element.options", "[{ value, label, disabled?, group? }]"]],
+  },
+  "/docs/components/drawer/": {
+    tags: ["kashi-drawer"],
+    module: "sheets",
+    html: `<button class="k-btn k-btn--secondary" data-kashi-open="page-drawer">فیلترها</button>
+<kashi-drawer id="page-drawer" heading="فیلترها" description="نتیجه‌ها را محدود کنید">
+  <p>محتوای کشو…</p>
+  <div slot="footer">
+    <button class="k-btn k-btn--secondary" data-kashi-close>انصراف</button>
+    <button class="k-btn k-btn--primary" data-kashi-close="apply">اعمال</button>
+  </div>
+</kashi-drawer>`,
+    note: "دکمه با `data-kashi-open` کشو را باز می‌کند و `data-kashi-close` داخل آن می‌بندد. فوکوس داخل کشو می‌ماند و پس از بستن به دکمه برمی‌گردد.",
+    attrs: [
+      ["heading / description", "متن", "", "عنوان و توضیح"],
+      ["side", "start | end", "end", "سمت باز شدن؛ در RTL start سمت راست است"],
+      ["size", "sm | md | lg | full", "md", "پهنا"],
+      ["open / dismissible", "بولی / false", "", "باز بودن؛ dismissible=\"false\" با کلیک روی پس‌زمینه بسته نمی‌شود"],
+    ],
+    api: [["element.show() / close()", "باز و بستن"], ["kashi-open / kashi-close", "detail.returnValue: مقدار data-kashi-close"]],
+  },
+  "/docs/components/bottom-sheet/": {
+    tags: ["kashi-bottom-sheet"],
+    module: "sheets",
+    html: `<button class="k-btn k-btn--secondary" data-kashi-open="page-sheet">انتخاب روش پرداخت</button>
+<kashi-bottom-sheet id="page-sheet" heading="روش پرداخت" snap-points="0.5, 0.9">
+  <p>درگاه بانکی، کیف پول یا پرداخت در محل.</p>
+</kashi-bottom-sheet>`,
+    note: "دستگیره را بکشید؛ روی ارتفاع‌های `snap-points` می‌ایستد و کشیدن به پایین می‌بندد. با کیبورد: Enter روی دستگیره ایست بعدی، ↑↓ تغییر ارتفاع.",
+    attrs: [
+      ["heading / description", "متن", "", "عنوان و توضیح"],
+      ["snap-points", "اعداد ۰ تا ۱", "", "ارتفاع‌های ایست به نسبت صفحه؛ بدون آن به اندازهٔ محتوا"],
+      ["snap", "عدد", "0", "ایست اولیه"],
+      ["hide-title / show-close", "بولی", "", "عنوان فقط برای صفحه‌خوان و دکمهٔ بستن"],
+      ["open / dismissible", "بولی / false", "", "باز بودن و بسته نشدن با کشیدن یا کلیک بیرون"],
+    ],
+    api: [["element.show() / close()", "باز و بستن"], ["kashi-snap", "detail: { index }"], ["kashi-open / kashi-close", "باز و بسته شدن"]],
+  },
+  "/docs/components/navbar/": {
+    tags: ["kashi-navbar"],
+    module: "sheets",
+    html: `<kashi-navbar sticky="false">
+  <strong slot="brand">کاشی</strong>
+  <a href="#" aria-current="page">خانه</a>
+  <a href="#">محصولات</a>
+  <a href="#" data-badge="جدید">قیمت‌ها</a>
+  <a slot="actions" class="k-btn k-btn--primary k-btn--sm" href="#">ورود</a>
+</kashi-navbar>`,
+    note: "پیوندها فرزندان `<a>` عنصرند؛ زیر `collapse-below` به کشوی منو می‌روند. `slot=\"brand\"` لوگو، `slot=\"actions\"` دکمه‌ها و `slot=\"menu-footer\"` پایین منوی گوشی.",
+    attrs: [
+      ["brand-href", "نشانی", "/", "پیوند لوگو"],
+      ["sticky", "false", "", "نچسبیدن به بالای صفحه"],
+      ["variant", "line | pill", "line", "نشان صفحهٔ فعلی"],
+      ["centered / floating / transparent", "بولی", "", "چیدمان و ظاهر"],
+      ["collapse-below", "sm | md | lg", "md", "عرضی که پیوندها زیرش به منو می‌روند"],
+      ["label", "متن", "ناوبری اصلی", "نام ناوبری برای صفحه‌خوان"],
+    ],
+  },
+  "/docs/components/notifications/": {
+    tags: ["kashi-notification-center", "kashi-notification-list"],
+    module: "sheets",
+    html: `<kashi-notification-center placement="bottom-start" items='[{"id":"1","title":"سفارش ۱۰۲۴ ارسال شد","body":"کد رهگیری پست برایتان پیامک شد.","time":"2026-11-30T08:00:00","tone":"success"},{"id":"2","title":"پرداخت موفق","time":"2026-11-29T18:30:00","read":true}]'></kashi-notification-center>`,
+    note: "کلیک یا دکمهٔ نقطه اعلان را خوانده می‌کند و `kashi-read` می‌فرستد؛ اعلان با `href` پیوند است و بدون آن `kashi-select` می‌فرستد.",
+    items: [
+      ["kashi-notification-center", "دکمهٔ زنگ با شمار خوانده‌نشده‌ها و فهرست در پاپ‌اور"],
+      ["kashi-notification-list", "خود فهرست، مثلاً در صفحهٔ اعلان‌ها"],
+    ],
+    attrs: [
+      ["items", "JSON", "", "[{ id, title, body?, time, read?, tone?, href?, image? }]"],
+      ["heading", "متن", "اعلان‌ها", "عنوان فهرست"],
+      ["view-all-href", "نشانی", "", "پیوند «دیدن همه»"],
+      ["settings", "بولی", "", "دکمهٔ تنظیمات (kashi-settings)"],
+      ["now", "تاریخ ISO", "اکنون", "مرجع زمان نسبی و گروه امروز و دیروز"],
+      ["placement", "bottom-start | bottom-end", "bottom-end", "kashi-notification-center: جای پاپ‌اور"],
+    ],
+    api: [
+      ["kashi-read / kashi-read-all", "detail: { id }"],
+      ["kashi-select", "detail: { item }"],
+      ["element.items / markRead(id) / markAllRead()", "داده و خوانده کردن"],
+    ],
+  },
+  "/docs/components/chat/": {
+    tags: ["kashi-chat", "kashi-chat-message", "kashi-typing-indicator"],
+    module: "chat",
+    html: `<kashi-chat style="--k-chat-height: 20rem">
+  <kashi-chat-message from="user" status="read" time="۱۰:۲۱">کد تخفیف من کار نمی‌کند.</kashi-chat-message>
+  <kashi-chat-message copyable feedback>کد را بدون فاصله وارد کنید؛ اگر باز هم خطا داد، تاریخ انقضایش را بفرستید.</kashi-chat-message>
+  <kashi-typing-indicator name="پشتیبانی"></kashi-typing-indicator>
+</kashi-chat>`,
+    note: "پیام تازه را با `append` به `<kashi-chat>` اضافه کنید؛ اگر کاربر پایین گفتگو باشد خودکار پایین می‌رود.",
+    items: [
+      ["kashi-chat", "ظرف گفتگو (role=\"log\") با دکمهٔ «رفتن به آخرین پیام»"],
+      ["kashi-chat-message", "حباب پیام کاربر، دستیار یا سیستم"],
+      ["kashi-typing-indicator", "«در حال نوشتن…»"],
+    ],
+    attrs: [
+      ["from", "user | assistant | system", "assistant", "kashi-chat-message: فرستنده"],
+      ["name / time / status / edited", "متن / ISO یا متن / sending … read | failed / بولی", "", "kashi-chat-message: اطلاعات پیام"],
+      ["copyable / copy-text", "بولی / متن", "", "دکمهٔ کپی"],
+      ["retry / feedback / rated", "بولی / up | down", "", "دکمهٔ تلاش دوباره و پسند"],
+      ["label / auto-scroll", "متن / false", "گفتگو", "kashi-chat: نام و پایین ماندن خودکار"],
+      ["name / show-label", "متن / بولی", "", "kashi-typing-indicator"],
+    ],
+    api: [["kashi-retry / kashi-feedback / kashi-copy", "از kashi-chat-message؛ kashi-feedback با detail.value"], ["chat.scrollToEnd()", "رفتن به آخرین پیام"]],
+  },
+  "/docs/components/chat-composer/": {
+    tags: ["kashi-chat-composer"],
+    module: "chat",
+    html: `<kashi-chat-composer attach="image/*,.pdf" max-length="500" show-hint></kashi-chat-composer>`,
+    note: "Enter ارسال و Shift+Enter خط تازه (هنگام تایپ با IME ارسال نمی‌کند)؛ تصویر را می‌شود چسباند. با `streaming` دکمه «توقف» می‌شود.",
+    attrs: [
+      ["placeholder / label", "متن", "پیام…", "متن خالی و نام برای صفحه‌خوان"],
+      ["attach", "بولی یا accept", "", "دکمهٔ پیوست؛ مثلاً image/*,.pdf"],
+      ["max-files / max-size", "عدد / بایت", "5 / —", "سقف پیوست‌ها"],
+      ["max-length / max-rows", "عدد", "— / 8", "سقف نویسه (شمارنده نزدیک سقف) و ارتفاع"],
+      ["streaming / show-hint / disabled", "بولی", "", "حالت‌ها"],
+    ],
+    api: [["kashi-send", "detail: { text, files }"], ["kashi-stop / kashi-change", "توقف پاسخ و تغییر متن"], ["element.value / send()", "متن و ارسال"]],
+  },
+  "/docs/components/streaming-text/": {
+    tags: ["kashi-streaming-text"],
+    module: "chat",
+    html: `<kashi-streaming-text speed="12" text="کاشی دیزاین‌سیستم فارسی است؛ همهٔ کامپوننت‌ها راست‌به‌چپ، با تقویم شمسی و ارقام فارسی."></kashi-streaming-text>`,
+    note: "برای پاسخ زنده، `streaming` بگذارید و هر تکهٔ تازه را با `element.appendText(chunk)` اضافه کنید؛ صفحه‌خوان پایان پاسخ را یک بار اعلام می‌کند.",
+    attrs: [
+      ["text", "متن", "متن داخل عنصر", "متن تا این لحظه"],
+      ["streaming", "بولی", "", "هنوز در حال نوشتن: نشانگر و aria-busy"],
+      ["speed", "کلمه در ثانیه", "", "متن کامل را خودش کلمه‌به‌کلمه نشان می‌دهد"],
+      ["cursor", "false", "", "بدون نشانگر"],
+    ],
+    api: [["element.appendText(chunk)", "افزودن تکهٔ تازه"], ["kashi-done", "پایان نوشتن"]],
+  },
+  "/docs/components/code-block/": {
+    tags: ["kashi-code-block"],
+    module: "chat",
+    html: `<kashi-code-block language="js" line-numbers highlight-lines="2">
+  <template>import { toFaDigits } from "@kashi-ui/persian";
+toFaDigits("1405"); // ۱۴۰۵</template>
+</kashi-code-block>`,
+    note: "کد را داخل `<template>` (یا `<pre>`) بگذارید تا مرورگر آن را اجرا یا تفسیر نکند؛ یا با ویژگی `code`.",
+    attrs: [
+      ["code", "متن", "محتوای عنصر", "کد"],
+      ["language / filename", "متن", "", "برچسب بالا و رنگ‌آمیزی"],
+      ["line-numbers / highlight-lines", "بولی / «2,4-6»", "", "شمارهٔ خط و خط‌های برجسته"],
+      ["wrap / highlight / max-height", "بولی / false / اندازهٔ CSS", "", "شکستن خط، بدون رنگ و بیشترین ارتفاع"],
+    ],
+    api: [["kashi-copy", "پس از کپی؛ detail: { value }"], ["element.code", "خواندن و نوشتن کد"]],
+  },
+  "/docs/components/sortable/": {
+    tags: ["kashi-sortable"],
+    module: "work",
+    html: `<kashi-sortable label="اولویت کارها" style="max-width: 22rem">
+  <li data-id="design">طراحی صفحهٔ پرداخت</li>
+  <li data-id="api">اتصال به درگاه</li>
+  <li data-id="test">تست روی گوشی</li>
+</kashi-sortable>`,
+    note: "از دستگیره بکشید، یا با کیبورد: فاصله برداشتن، کلیدهای جهت و Home/End حرکت، فاصله رها کردن و Escape لغو.",
+    attrs: [
+      ["label", "متن", "", "نام فهرست برای صفحه‌خوان"],
+      ["disabled", "بولی", "", "غیرفعال"],
+    ],
+    api: [["kashi-change", "detail: { value } (شناسه‌ها به ترتیب تازه)"], ["element.value", "شناسه‌ها؛ با نوشتن مرتب می‌شود"]],
+  },
+  "/docs/components/kanban/": {
+    tags: ["kashi-kanban"],
+    module: "work",
+    html: `<kashi-kanban addable>
+  <section data-column="todo" data-title="انجام نشده" data-color="var(--k-chart-1)">
+    <div data-id="t1">طراحی صفحهٔ ورود</div>
+    <div data-id="t2">متن‌های خطا</div>
+  </section>
+  <section data-column="doing" data-title="در حال انجام" data-limit="2" data-color="var(--k-chart-3)">
+    <div data-id="t3">اتصال پیامک</div>
+  </section>
+  <section data-column="done" data-title="انجام شد" data-color="var(--k-chart-2)"></section>
+</kashi-kanban>`,
+    note: "کارت‌ها را بین ستون‌ها بکشید، یا با کیبورد: فاصله برداشتن، بالا و پایین در ستون، چپ و راست بین ستون‌ها، فاصله رها کردن و Escape لغو.",
+    attrs: [
+      ["label", "متن", "تابلو", "نام تابلو برای صفحه‌خوان"],
+      ["addable / add-label", "بولی / متن", "افزودن کارت", "دکمهٔ افزودن پایین هر ستون"],
+      ["data-column / data-title / data-limit / data-color", "روی section", "", "شناسه، عنوان، سقف کارت و رنگ ستون"],
+    ],
+    api: [["kashi-change", "detail: { value: { ستون: [شناسه‌ها] }, id, column }"], ["kashi-add", "detail: { column }"]],
+  },
+  "/docs/components/scheduler/": {
+    tags: ["kashi-scheduler"],
+    module: "work",
+    html: `<kashi-scheduler date="2026-11-30" now="2026-11-30T11:20:00" start-hour="9" end-hour="17" events='[{"id":"1","title":"جلسهٔ تیم","start":"2026-11-30T10:00:00","end":"2026-11-30T11:00:00","description":"اتاق ۲"},{"id":"2","title":"دمو برای مشتری","start":"2026-12-01T13:00:00","end":"2026-12-01T14:30:00","color":"var(--k-chart-3)"}]'></kashi-scheduler>`,
+    note: "خانهٔ خالی با کلیک یا Enter رویداد `kashi-slot` می‌فرستد و کلیدهای جهت بین خانه‌ها می‌روند؛ کلیک روی رویداد `kashi-event`.",
+    attrs: [
+      ["events", "JSON", "", "[{ id, title, start, end, color?, description? }]"],
+      ["date / view", "YYYY-MM-DD / week | day", "امروز / week", "روز و نما"],
+      ["start-hour / end-hour / step", "عدد / دقیقه", "8 / 20 / 30", "ساعت‌های جدول و طول خانه"],
+      ["holidays", "false", "", "بدون رنگ تعطیل"],
+      ["now / hour-height", "ISO / اندازهٔ CSS", "اکنون / 3.5rem", "خط «اکنون» و ارتفاع هر ساعت"],
+    ],
+    api: [["kashi-slot", "detail: { start }"], ["kashi-event", "detail: { event }"], ["kashi-date-change / kashi-view-change", "detail: { date } / { view }"]],
+  },
+  "/docs/components/gallery/": {
+    tags: ["kashi-gallery"],
+    module: "media",
+    html: `<kashi-gallery columns="3" aspect="4 / 3">
+  <img src="/og.png" alt="کاشی" data-caption="کاشی، دیزاین‌سیستم فارسی">
+  <img src="/og.png" alt="کاشی ۲">
+  <img src="/og.png" alt="کاشی ۳">
+</kashi-gallery>`,
+    note: "فرزندان `<img>` تصویرهای کوچک‌اند؛ `data-full` تصویر بزرگ و `data-caption` زیرنویس. در نمایش تمام‌صفحه کلیدهای جهت، Home و End، کشیدن انگشت و بزرگ‌نمایی کار می‌کنند.",
+    attrs: [
+      ["columns / aspect", "عدد / نسبت", "خودکار / 1 / 1", "ستون‌ها و نسبت تصویرهای کوچک"],
+      ["max", "عدد", "", "بقیه با «+n» روی آخری"],
+      ["loop / thumbnails", "بولی / false", "", "از آخر به اول و بدون نوار تصویرهای کوچک"],
+      ["images", "JSON", "", "به‌جای فرزندان: [{ src, alt, caption?, thumb? }]"],
+    ],
+    api: [["element.openAt(index)", "باز کردن نمایش تمام‌صفحه"], ["kashi-open / kashi-change / kashi-close", "detail: { index }"]],
+  },
+  "/docs/components/qr-code/": {
+    tags: ["kashi-qr-code"],
+    module: "media",
+    html: `<kashi-qr-code value="https://kashi.sepantapouya.com" size="160"></kashi-qr-code>`,
+    note: "بدون کتابخانه و به شکل SVG؛ فارسی هم با UTF-8. عنصر `slot=\"logo\"` وسط کد می‌نشیند.",
+    attrs: [
+      ["value", "متن", "", "متن یا نشانی"],
+      ["size / margin", "پیکسل / خانه", "160 / 4", "اندازه و حاشیهٔ خالی"],
+      ["level", "L | M | Q | H", "M", "سطح تصحیح خطا؛ با لوگو H"],
+      ["rounded / label", "false / متن", "", "گوشهٔ تیز و نام دسترس‌پذیر"],
+    ],
+  },
+  "/docs/components/rich-text/": {
+    tags: ["kashi-rich-text"],
+    module: "rich-text",
+    html: `<kashi-rich-text label="توضیح محصول" name="description" style="max-width: 36rem"><p>این کتاب <strong>چاپ دوم</strong> است.</p></kashi-rich-text>`,
+    note: "HTML داخل عنصر مقدار اولیه است و پیش از نمایش پاک‌سازی می‌شود. Shift+Space نیم‌فاصله، Ctrl+K پیوند؛ جهت هر بند جدا عوض می‌شود.",
+    attrs: [
+      ["label / placeholder", "متن", "بنویسید…", "برچسب و متن خالی"],
+      ["value / name", "HTML / متن", "", "مقدار و نام فرم (HTML پاک‌شده ارسال می‌شود)"],
+      ["tools", "فهرست با فاصله", "همه", "مثلاً «bold italic | link»"],
+      ["min-height / show-count", "اندازهٔ CSS / false", "8rem", "ارتفاع و شمارش کلمه"],
+      ["hint / error / disabled", "", "", "راهنما، خطا و غیرفعال"],
+    ],
+    api: [["kashi-change", "detail: { value, text }"], ["element.value / element.text", "HTML پاک‌شده و متن ساده"]],
+  },
+  "/docs/components/form/": {
+    tags: ["kashi-form"],
+    module: "validate",
+    html: `<kashi-form>
+  <form style="display: grid; gap: 1rem; max-width: 24rem">
+    <kashi-input label="نام و نام خانوادگی" name="name" data-rules="required minLength:3"></kashi-input>
+    <kashi-national-id label="کد ملی" name="nationalId" data-rules="required nationalId"></kashi-national-id>
+    <kashi-checkbox label="قوانین را می‌پذیرم" name="agree" data-rules="required"></kashi-checkbox>
+    <button class="k-btn k-btn--primary">ثبت‌نام</button>
+  </form>
+</kashi-form>`,
+    note: "روی هر فیلد `data-rules` بنویسید (`data-message` پیام دلخواه). هنگام ارسال خلاصهٔ خطاها بالای فرم می‌آید، اولین فیلد نادرست فوکوس می‌گیرد و هر خطا با اصلاح همان فیلد می‌رود.",
+    attrs: [
+      ["data-rules", "required، email، minLength:n، maxLength:n، min:n، max:n، pattern:…، nationalId، legalId، mobile، landline، card، iban، postalCode، match:نام", "", "روی هر فیلد؛ اولین خطا نمایش داده می‌شود"],
+      ["validate-on", "blur | change | submit", "blur", "زمان بررسی"],
+      ["summary", "false", "", "بدون خلاصهٔ خطاها"],
+    ],
+    api: [
+      ["kashi-submit", "فرم درست است؛ detail: { values }. با preventDefault ارسال معمولی انجام نمی‌شود"],
+      ["validate() / values / setError(name, msg) / clear()", "بررسی، مقدارها، خطای سرور و پاک کردن"],
+      ["addRule(name, fn)", "قاعدهٔ دلخواه: (value, values) => پیام یا null"],
+    ],
+  },
+  "/docs/persian/bank-card/": {
+    tags: ["kashi-bank-card"],
+    module: "cards",
+    html: `<kashi-bank-card number="6037991234567893" holder="سارا محمدی" expiry="08/05" style="max-width: 22rem"></kashi-bank-card>`,
+    attrs: [
+      ["number", "شمارهٔ کارت", "", "بانک از شش رقم اول تشخیص داده می‌شود"],
+      ["holder / expiry", "متن", "", "نام دارنده و تاریخ انقضا"],
+      ["masked", "بولی", "", "پنهان کردن ارقام میانی"],
+      ["logo / digits", "false / fa | latin", "", "بدون لوگو و خط ارقام"],
+    ],
+  },
+  "/docs/persian/receipt/": {
+    tags: ["kashi-receipt"],
+    module: "cards",
+    html: `<kashi-receipt status="success" amount="1250000" merchant="فروشگاه کاشی" tracking-code="583920174" card-number="6037991234567893" date="2026-11-30T10:24:00" style="max-width: 24rem">
+  <a class="k-btn k-btn--primary k-btn--block" href="#">بازگشت به فروشگاه</a>
+</kashi-receipt>`,
+    note: "محتوای خود عنصر دکمه‌های پایین رسید است.",
+    attrs: [
+      ["status", "success | failed | pending", "success", "وضعیت"],
+      ["amount / unit", "عدد / toman | rial", "— / toman", "مبلغ، با مبلغ به حروف"],
+      ["heading / description", "متن", "بر اساس وضعیت", "عنوان و توضیح"],
+      ["merchant / tracking-code / reference-id", "متن", "", "پذیرنده، کد پیگیری (با دکمهٔ کپی) و شمارهٔ مرجع"],
+      ["card-number / date", "شماره / ISO", "", "کارت پوشانده با لوگوی بانک و تاریخ شمسی"],
+      ["rows", "JSON", "", "ردیف‌های دیگر: [[\"عنوان\", \"مقدار\"]]"],
+    ],
+  },
+  "/docs/persian/date-tile/": {
+    tags: ["kashi-date-tile"],
+    module: "cards",
+    html: `<kashi-date-tile date="2026-03-21"></kashi-date-tile>
+<kashi-date-tile date="2026-11-30" size="sm"></kashi-date-tile>`,
+    attrs: [
+      ["date", "YYYY-MM-DD", "امروز", "تاریخ"],
+      ["holidays / gregorian", "false", "", "بدون مناسبت تعطیل و بدون معادل میلادی"],
+      ["size", "sm | md | lg", "md", "اندازه"],
+    ],
+  },
+  "/docs/persian/business-hours/": {
+    tags: ["kashi-business-hours"],
+    module: "hours",
+    html: `<kashi-business-hours name="hours" style="max-width: 40rem"></kashi-business-hours>`,
+    note: "پیش‌فرض شنبه تا چهارشنبه ۹ تا ۱۷ و پنجشنبه ۹ تا ۱۳؛ با `name` هفت روز به شکل JSON در فرم ارسال می‌شود (اگر بازه‌ها درست باشند).",
+    attrs: [
+      ["value", "JSON", "پیش‌فرض", "[{ open, ranges: [{ from, to }] }] برای شنبه تا جمعه"],
+      ["label", "متن", "ساعت کاری", "عنوان"],
+      ["step / max-ranges", "دقیقه / عدد", "30 / 3", "گام ↑↓ و بیشترین بازه در روز"],
+      ["summary / now", "false / ISO", "", "بدون خلاصه و مرجع «الان باز است»"],
+      ["name / digits / disabled", "", "", "نام فرم، ارقام و غیرفعال"],
+    ],
+    api: [["kashi-change", "detail: { value, valid }"], ["element.value / element.valid", "هفت روز و درستی بازه‌ها"]],
+  },
 };
 
 /** همهٔ تگ‌های مستندشده، برای بررسی اینکه هیچ عنصری از قلم نیفتد */
