@@ -2,6 +2,12 @@
  "generated": "node packages/icons/scripts/releases.mjs",
  "releases": [
   {
+   "version": "2.21.0",
+   "date": "2026-11-30",
+   "total": 15000,
+   "added": []
+  },
+  {
    "version": "2.20.0",
    "date": "2026-11-28",
    "total": 15000,
@@ -1031,12 +1037,6 @@
     "access-voice-navigation-history",
     "web-page-share"
    ]
-  },
-  {
-   "version": "2.14.0",
-   "date": "2026-11-23",
-   "total": 14012,
-   "added": []
   }
  ]
 }
