@@ -1,0 +1,165 @@
+---
+title: "اپ فارسی و راست‌به‌چپ در Flutter؛ از Locale تا تقویم شمسی"
+seoTitle: "اپ فارسی و راست‌به‌چپ در Flutter: فونت، RTL و تاریخ شمسی"
+description: "راهنمای ساخت اپ فارسی در Flutter: فعال کردن راست‌به‌چپ با Locale، EdgeInsetsDirectional، فونت فارسی، ارقام فارسی، فیلدهای شماره و تقویم شمسی، با نمونه کد Dart."
+date: 2026-11-30
+category: "راهنما"
+tags: ["Flutter", "راست‌به‌چپ", "اپ موبایل", "تقویم شمسی"]
+coverAlt: "کاشی‌های سبزآبی با آیکون گوشی و کد، نماد ساخت اپ فارسی در Flutter"
+coverIcons: ["smartphone", "code", "calendar"]
+related: ["rtl-css-guide", "jalali-date-picker-react", "persian-web-font"]
+---
+
+Flutter از روز اول راست‌به‌چپ را می‌شناسد، ولی اپی که فقط متن فارسی دارد هنوز اپ فارسی نیست. فاصله‌ها از سمت اشتباه می‌آیند، فلش «بازگشت» به سمت غلط اشاره می‌کند، فونت پیش‌فرض برای فارسی ساخته نشده، ارقام انگلیسی‌اند و انتخاب‌گر تاریخ میلادی است.
+
+در این راهنما قدم‌به‌قدم یک اپ Flutter را فارسی می‌کنیم: جهت صفحه، چیدمان، فونت، ارقام، فیلدهای شماره و تاریخ شمسی. هر جا لازم شد، معادل آماده‌اش را در پکیج Flutter کاشی هم نشان می‌دهیم.
+
+## قدم اول: Locale فارسی
+
+جهت صفحه در Flutter از زبان اپ می‌آید. کافی است `flutter_localizations` را اضافه کنید و فارسی را زبان اپ بگذارید:
+
+```yaml
+# pubspec.yaml
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+```
+
+```dart
+import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+
+void main() => runApp(const MaterialApp(
+      locale: Locale('fa'),
+      supportedLocales: [Locale('fa'), Locale('en')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      home: HomePage(),
+    ));
+```
+
+با همین چند خط، `MaterialApp` یک `Directionality` راست‌به‌چپ دور کل اپ می‌گذارد: `Row` از راست چیده می‌شود، `AppBar` دکمهٔ بازگشت را سمت راست می‌آورد و متن‌های داخلی Material (مثل «لغو» و «تأیید» در دیالوگ‌ها) فارسی می‌شوند.
+
+<Figure n={1} alt="مقایسهٔ یک صفحهٔ Flutter پیش و پس از Locale فارسی: در حالت نادرست فلش بازگشت و فاصله‌ها سمت چپ‌اند، در حالت درست همه‌چیز آینه شده است" caption="با Locale فارسی، جهت کل اپ برعکس می‌شود؛ ولی فقط ویجت‌هایی که جهت‌دار نوشته شده‌اند درست آینه می‌شوند." />
+
+## چیدمان: start و end به‌جای left و right
+
+بیشتر مشکلات راست‌به‌چپ در Flutter از یک جا می‌آیند: کدی که چپ و راست را مستقیم نوشته است. `EdgeInsets.only(left: 16)` در هر زبانی سمت چپ است. معادل جهت‌دار هر کدام را به کار ببرید:
+
+| به‌جای | بنویسید |
+|---|---|
+| `EdgeInsets.only(left: 16)` | `EdgeInsetsDirectional.only(start: 16)` |
+| `Alignment.centerLeft` | `AlignmentDirectional.centerStart` |
+| `Positioned(left: 0)` | `PositionedDirectional(start: 0)` |
+| `BorderRadius.only(topLeft: …)` | `BorderRadiusDirectional.only(topStart: …)` |
+| `TextAlign.left` | `TextAlign.start` |
+
+قاعده همان قاعدهٔ CSS است: «شروع» و «پایان» به‌جای «چپ» و «راست». اگر با وب هم کار می‌کنید، [راهنمای CSS راست‌به‌چپ](/articles/rtl-css-guide/) همین را برای CSS توضیح می‌دهد.
+
+### آیکون‌ها و تصویرهای جهت‌دار
+
+آیکون‌هایی که جهت دارند (فلش، «بعدی»، «ارسال») باید در راست‌به‌چپ آینه شوند، ولی آیکون‌هایی مثل ساعت، تیک یا لوگو نه. آیکون‌های جهت‌دار Material مثل `Icons.arrow_back` خودشان این کار را می‌کنند. برای تصویر جهت‌دار `Image.asset(…, matchTextDirection: true)` بگذارید. فهرست کامل اینکه چه چیزی باید آینه شود را در [مقالهٔ آیکون‌ها و جهت](/articles/rtl-icons-direction/) ببینید.
+
+### جایی که باید چپ‌به‌راست بماند
+
+شمارهٔ موبایل، شمارهٔ کارت، شبا و کد ملی، حتی در صفحهٔ فارسی، چپ‌به‌راست خوانده می‌شوند. اگر این فیلدها راست‌به‌چپ باشند، گروه‌های «۰۹۱۲ ۳۴۵ ۶۷۸۹» جابه‌جا نمایش داده می‌شوند:
+
+```dart
+TextField(
+  keyboardType: TextInputType.phone,
+  textDirection: TextDirection.ltr,
+  decoration: const InputDecoration(labelText: 'شماره موبایل'),
+)
+```
+
+برچسب فیلد همچنان فارسی و راست‌چین است؛ فقط خود مقدار چپ‌به‌راست می‌شود.
+
+## فونت فارسی
+
+فونت پیش‌فرض اندروید و iOS فارسی را نشان می‌دهد، ولی ظاهرش در هر گوشی فرق می‌کند و برای رابط کاربری فارسی تنظیم نشده است. یک فونت فارسی را در `pubspec.yaml` تعریف کنید و در `ThemeData(fontFamily: …)` بگذارید تا اپ در همهٔ گوشی‌ها یکسان دیده شود. برای انتخاب فونت مناسب، [مقالهٔ فونت فارسی](/articles/persian-web-font/) را ببینید؛ معیارهایش برای اپ هم صدق می‌کند.
+
+## ارقام فارسی
+
+`Locale('fa')` متن‌های Material را فارسی می‌کند، ولی `Text('$count')` همچنان ارقام انگلیسی نشان می‌دهد. ارقام را خودتان تبدیل کنید:
+
+```dart
+const _fa = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+String toFaDigits(Object value) =>
+    value.toString().replaceAllMapped(RegExp(r'\d'), (m) => _fa[int.parse(m[0]!)]);
+
+// «۳ کالا در سبد»
+Text('${toFaDigits(3)} کالا در سبد');
+```
+
+برعکسش هم لازم است: کاربری که با صفحه‌کلید فارسی «۰۹۱۲…» تایپ می‌کند، باید پیش از اعتبارسنجی ارقامش انگلیسی شود. همین موضوع در وب را در [مقالهٔ ارقام فارسی](/articles/persian-digits-javascript/) گفته‌ایم.
+
+## تاریخ شمسی
+
+`showDatePicker` در Flutter فقط تقویم میلادی دارد و با Locale فارسی هم میلادی می‌ماند. برای اپ فارسی به سه چیز نیاز دارید: تبدیل تاریخ میلادی به شمسی و برعکس، نمایش تاریخ مثل «جمعه ۱ فروردین ۱۴۰۴»، و انتخاب‌گری که هفته‌اش از شنبه شروع شود و جمعه‌ها و تعطیلات را مشخص کند.
+
+<Figure n={2} alt="انتخاب‌گر تاریخ شمسی در یک گوشی با ماه آذر، هفته از شنبه تا جمعه و جمعه‌ها به رنگ قرمز" caption="انتخاب‌گر تاریخ شمسی: هفته از شنبه، جمعه‌ها و تعطیلات قرمز، مقدار خروجی یک DateTime معمولی." />
+
+یک اصل مهم: **در کد و پایگاه داده همیشه `DateTime` میلادی نگه دارید** و فقط هنگام نمایش به شمسی تبدیل کنید. این‌طور محاسبهٔ فاصلهٔ دو تاریخ، مرتب‌سازی و ارتباط با سرور همان کدی است که برای هر اپ دیگری می‌نویسید.
+
+## راه کوتاه: پکیج Flutter کاشی
+
+همهٔ کارهای بالا در پکیج `kashi` آماده است: تم Material از توکن‌های کاشی، فونت کاشی در ۹ وزن، ابزارهای فارسی، فیلدهای شماره و انتخاب‌گر تاریخ شمسی. کد پکیج در [مخزن کاشی](https://github.com/Sepantapouya/Kashi/tree/main/packages/flutter) است و می‌توانید آن را مستقیم از گیت‌هاب اضافه کنید:
+
+```yaml
+dependencies:
+  kashi:
+    git:
+      url: https://github.com/Sepantapouya/Kashi.git
+      path: packages/flutter
+```
+
+بعد فقط تم را عوض کنید:
+
+```dart
+import 'package:kashi/kashi.dart';
+
+MaterialApp(
+  theme: KashiTheme.light(),
+  darkTheme: KashiTheme.dark(),
+  locale: const Locale('fa'),
+  supportedLocales: const [Locale('fa'), Locale('en')],
+  localizationsDelegates: GlobalMaterialLocalizations.delegates,
+  home: const HomePage(),
+);
+```
+
+فونت کاشی داخل پکیج است و تم خودش آن را تنظیم می‌کند. رنگ برند خودتان را هم می‌شود داد: `KashiTheme.light(brand: Color(0xFF7C3AED))`.
+
+### فیلدهای فارسی
+
+هر رقمی که کاربر تایپ کند (فارسی، عربی یا انگلیسی) پذیرفته و با ارقام فارسی نمایش داده می‌شود و مقدار چپ‌به‌راست است:
+
+<Figure n={3} alt="سه فیلد Flutter کاشی: کد ملی با تیک تأیید، شماره موبایل با نام اپراتور و مبلغ با متن به حروف زیر آن" caption="فیلدهای فارسی کاشی در Flutter: کد ملی با رقم کنترل، موبایل با نام اپراتور و مبلغ به حروف." />
+
+```dart
+Column(children: [
+  NationalIdField(onChanged: (id) => print(id)),   // رقم کنترل بررسی می‌شود
+  MobileField(onChanged: (mobile) {}),             // یکدست‌سازی شماره و نام اپراتور
+  CardNumberField(onChanged: (card) {}),           // Luhn و نام بانک
+  PriceField(onChanged: (int? toman) {}),          // جداکننده و مبلغ به حروف
+]);
+```
+
+### تاریخ شمسی و ابزارها
+
+```dart
+JalaliDateField(label: 'تاریخ تولد', onChanged: (DateTime? d) {});
+
+final d = await showJalaliDatePicker(context, initialDate: DateTime.now());
+
+formatJalali(DateTime(2025, 3, 21), style: JalaliStyle.full); // «جمعه ۱ فروردین ۱۴۰۴»
+toFaDigits(1404);                                              // «۱۴۰۴»
+numberToWords(1250000);            // «یک میلیون و دویست و پنجاه هزار»
+```
+
+همهٔ ویجت‌ها و ابزارها در [صفحهٔ Flutter مستندات کاشی](/docs/flutter/) آمده‌اند. چون رنگ‌ها، اندازه‌ها و فاصله‌ها از همان فایل توکن‌هایی ساخته می‌شوند که نسخهٔ وب کاشی از آن ساخته شده، اپ موبایل و سایت شما یک‌جور دیده می‌شوند.
+
+## جمع‌بندی
+
+برای فارسی کردن اپ Flutter، اول `Locale('fa')` و `flutter_localizations` را اضافه کنید تا جهت کل اپ عوض شود. بعد در چیدمان «شروع» و «پایان» بنویسید، نه «چپ» و «راست»، فیلدهای شماره را چپ‌به‌راست نگه دارید، یک فونت فارسی بگذارید، ارقام را تبدیل کنید و برای تاریخ یک انتخاب‌گر شمسی به کار ببرید. پکیج Flutter کاشی همهٔ این‌ها را یک‌جا دارد.
