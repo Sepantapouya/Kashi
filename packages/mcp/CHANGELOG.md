@@ -1,5 +1,14 @@
 # @kashi-ui/mcp
 
+## 2.22.0
+
+### Patch Changes
+
+- Updated dependencies [952f222]
+  - @kashi-ui/tokens@2.22.0
+  - @kashi-ui/icons@2.22.0
+  - @kashi-ui/persian@2.22.0
+
 ## 2.21.0
 
 ### Patch Changes
