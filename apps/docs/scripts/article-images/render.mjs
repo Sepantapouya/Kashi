@@ -11,7 +11,7 @@ const here = fileURLToPath(new URL(".", import.meta.url));
 const docs = here + "../../";
 const repo = docs + "../../";
 const kashiCss = readFileSync(repo + "packages/css/dist/kashi.nofont.css", "utf8");
-const font = "data:font/woff2;base64," + readFileSync(repo + "packages/css/dist/fonts/Vazirmatn.woff2").toString("base64");
+const font = "data:font/woff2;base64," + readFileSync(repo + "packages/css/dist/fonts/Kashi.woff2").toString("base64");
 const only = process.argv.slice(2);
 
 const CATEGORY = {
@@ -78,9 +78,9 @@ for (const slug of slugs) {
     <h1 class="cv-title">${meta.title}</h1>
     <div class="cv-art"><i class="cv-card cv-card--main">${icon(icons[0], 96)}</i><i class="cv-card cv-card--a">${icon(icons[1] ?? "sparkle", 46)}</i><i class="cv-card cv-card--b">${icon(icons[2] ?? "grid", 40)}</i></div>
     <div class="cv-foot"><span>kashi.sepantapouya.com<b>/articles</b></span></div></div>`;
-  const html = `<!doctype html><html lang="fa" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><style>@font-face{font-family:"Vazirmatn";src:url("${font}") format("woff2");font-weight:100 900}${kashiCss}${CSS}${coverCss}</style></head><body style="--accent:${cat.accent}">${cover}${figures.map((f, i) => `<div class="fig" id="f${i + 1}">${f}</div>`).join("")}</body></html>`;
+  const html = `<!doctype html><html lang="fa" dir="rtl" data-theme="dark"><head><meta charset="utf-8"><style>@font-face{font-family:"Kashi";src:url("${font}") format("woff2");font-weight:100 900}${kashiCss}${CSS}${coverCss}</style></head><body style="--accent:${cat.accent}">${cover}${figures.map((f, i) => `<div class="fig" id="f${i + 1}">${f}</div>`).join("")}</body></html>`;
   await page.setContent(html, { waitUntil: "load" });
-  await page.evaluate(async () => { await Promise.all(["400", "600", "700", "800"].map((w) => document.fonts.load(`${w} 20px Vazirmatn`))); await document.fonts.ready; });
+  await page.evaluate(async () => { await Promise.all(["400", "600", "700", "800"].map((w) => document.fonts.load(`${w} 20px Kashi`))); await document.fonts.ready; });
   const out = docs + `public/articles/${slug}/`;
   if (existsSync(out)) rmSync(out, { recursive: true });
   mkdirSync(out, { recursive: true });
