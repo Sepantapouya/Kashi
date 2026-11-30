@@ -4,10 +4,8 @@ import Logo from "./Logo.astro";
 import { author } from "../data/author";
 import Sidebar from "./Sidebar.astro";
 import SiteSearch from "./SiteSearch";
-import pkg from "@kashi-ui/react/package.json";
 import { featured } from "../data/featured";
 import { toFaDigits } from "@kashi-ui/persian";
-const ver = pkg.version.split(".").slice(0, 2).join(".");
 const path = Astro.url.pathname;
 
 // منوی «منابع»: سه ستون هم‌قد و یک کارت معرفی تازه‌ترین چیز؛ متن کد لاتین داخل `بک‌تیک`
@@ -66,7 +64,6 @@ const github = `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
         <Logo size={26} />
         <span aria-hidden="true">کاشی</span>
       </a>
-      <a class="hd__ver" href="/docs/changelog/" aria-label={`نسخهٔ ${pkg.version}، تغییرات نسخه‌ها`} dir="ltr">v{ver}</a>
     </div>
 
     <nav class="hd__nav" aria-label="اصلی" data-hd-nav>
@@ -86,9 +83,6 @@ const github = `<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
           <span class="hd__stars" data-gh-wait aria-hidden="true"><span data-gh="stars"></span></span>
         </a>
         <a class="hd__icon hd__lang" href="/en/docs/" hreflang="en" lang="en" title="English docs">EN</a>
-        <a class="hd__icon" href={author.channel.href} target="_blank" rel="noopener" aria-label="کانال تلگرام کاشی (در پنجرهٔ جدید)" title="کانال تلگرام کاشی">
-          <Fragment set:html={iconSvg("send", { size: 18 })} />
-        </a>
         <button class="hd__icon" type="button" data-theme-toggle aria-label="تم روشن">
           <Fragment set:html={iconSvg("sun", { size: 18, className: "icon-sun" })} />
           <Fragment set:html={iconSvg("moon", { size: 18, className: "icon-moon" })} />

@@ -36,15 +36,6 @@
 .hd__brand svg { transition: rotate 600ms var(--k-ease-spring); }
 .hd__brand:hover svg { rotate: 45deg; }
 .hd__brand:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
-.hd__ver {
-  display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.125rem 0.5rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-full);
-  color: var(--k-text-tertiary); font: var(--k-weight-semibold) 0.6875rem var(--k-font-mono); text-decoration: none;
-  transition: color var(--k-duration-fast), border-color var(--k-duration-fast);
-}
-.hd__ver::before { content: ""; inline-size: 0.35rem; block-size: 0.35rem; border-radius: 50%; background: var(--k-text-success); box-shadow: 0 0 6px var(--k-text-success); }
-.hd__ver:hover { color: var(--k-text-primary); border-color: var(--k-border-primary); }
-.hd__ver:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
 .hd__burger { display: none; }
 
 /* پیوندها با قرص لغزان و نشانگر صفحهٔ فعلی */
@@ -85,7 +76,6 @@
 .hd__icon:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
 .hd__icon svg { inline-size: 1.125rem; block-size: 1.125rem; transition: rotate var(--k-duration-slow) var(--k-ease-spring), translate var(--k-duration-normal) var(--k-ease-spring); }
 .hd__icon[data-theme-toggle]:hover svg { rotate: 30deg; }
-.hd__icon[href*="t.me"]:hover svg { translate: -2px -2px; }
 .hd__stars { display: inline-flex; align-items: center; gap: 2px; white-space: nowrap; color: var(--k-text-secondary); }
 .hd__stars::before { content: "★"; color: #e3b341; }
 .hd__stars[data-gh-wait] { display: none; }
@@ -205,7 +195,6 @@
   .hd__nav, .hd__mega { display: none; }
   .hd__burger { display: inline-flex; }
 }
-@media (max-width: 30rem) { .hd__ver, .hd__icon[href*="t.me"] { display: none; } }
 
 /* پیوندهای اصلی بالای منوی موبایل */
 .menu-dialog__links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-space-2); margin-block-end: var(--k-space-6); }
