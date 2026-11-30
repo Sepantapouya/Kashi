@@ -26,6 +26,17 @@ import { KashiCountdown, KashiDate, KashiMoney, KashiRelativeTime } from "./disp
 import { KashiCopyButton, KashiDialog, KashiTabs, KashiTooltip } from "./overlay.js";
 import { KashiToaster, toast } from "./toast.js";
 import { KashiPriceRange, KashiSearchSuggest, KashiSwatchGroup } from "./commerce.js";
+import { KashiBadge, KashiAvatar, KashiAvatarGroup, KashiDivider, KashiSkeleton, KashiCard, KashiEmptyState, KashiStatCard, KashiAlert, KashiMeter, KashiProgress, KashiTimeline, KashiStepper } from "./content.js";
+import { KashiButton, KashiButtonGroup, KashiSegmentedControl, KashiBreadcrumb, KashiAccordion } from "./buttons.js";
+import { KashiCheckbox, KashiSwitch, KashiRadioGroup, KashiSelect } from "./choice.js";
+import { KashiDrawer, KashiBottomSheet, KashiNavbar, KashiNotificationList, KashiNotificationCenter } from "./sheets.js";
+import { KashiChat, KashiChatMessage, KashiTypingIndicator, KashiChatComposer, KashiStreamingText, KashiCodeBlock } from "./chat.js";
+import { KashiSortable, KashiKanban, KashiScheduler } from "./work.js";
+import { KashiGallery, KashiQrCode } from "./media.js";
+import { KashiRichText } from "./rich-text.js";
+import { KashiForm } from "./validate.js";
+import { KashiBankCard, KashiReceipt, KashiDateTile } from "./cards.js";
+import { KashiBusinessHours } from "./hours.js";
 
 export {
   KashiCardNumber, KashiIban, KashiLandline, KashiLegalId, KashiMobile, KashiNationalId, KashiPostalCode, KashiPrice, KashiSayad, KashiEconomicCode, KashiTaxId,
@@ -40,6 +51,16 @@ export {
   KashiCommandPalette, KashiContextMenu, KashiCarousel, KashiTreeView, KashiTour, KashiSplitter, KashiSideNav,
   KashiInput, KashiTextarea, KashiBanner, KashiAppointmentPicker,
   KashiPriceRange, KashiSwatchGroup, KashiSearchSuggest,
+  KashiBadge, KashiAvatar, KashiAvatarGroup, KashiDivider, KashiSkeleton, KashiCard, KashiEmptyState, KashiStatCard, KashiAlert, KashiMeter, KashiProgress, KashiTimeline, KashiStepper,
+  KashiButton, KashiButtonGroup, KashiSegmentedControl, KashiBreadcrumb, KashiAccordion,
+  KashiCheckbox, KashiSwitch, KashiRadioGroup, KashiSelect,
+  KashiDrawer, KashiBottomSheet, KashiNavbar, KashiNotificationList, KashiNotificationCenter,
+  KashiChat, KashiChatMessage, KashiTypingIndicator, KashiChatComposer, KashiStreamingText, KashiCodeBlock,
+  KashiSortable, KashiKanban, KashiScheduler,
+  KashiGallery, KashiQrCode,
+  KashiRichText,
+  KashiForm,
+  KashiBankCard, KashiReceipt, KashiDateTile, KashiBusinessHours,
 };
 export { KashiDigitsInput } from "./inputs.js";
 /** زبان متن‌های داخلی همهٔ عنصرها: setLocale("en") */
@@ -50,6 +71,13 @@ export type { ToastOptions, ToastTone } from "./toast.js";
 export type { ComboboxOption } from "./combobox.js";
 export type { TableColumn } from "./table.js";
 export type { CommandItem, TourStep, TreeNode } from "./nav.js";
+export type { TimelineItem, Step } from "./content.js";
+export type { SelectOption } from "./choice.js";
+export type { NotificationItem } from "./sheets.js";
+export type { SchedulerEvent } from "./work.js";
+export type { GalleryImage } from "./media.js";
+export type { RichTextTool } from "./rich-text.js";
+export type { FormRule } from "./validate.js";
 
 /** نام همهٔ عنصرها؛ مثلاً برای isCustomElement در Vue */
 export const KASHI_ELEMENTS = [
@@ -66,6 +94,16 @@ export const KASHI_ELEMENTS = [
   "kashi-input", "kashi-textarea", "kashi-banner", "kashi-appointment-picker",
   "kashi-price-range", "kashi-swatch-group", "kashi-search-suggest",
   "kashi-sayad", "kashi-economic-code", "kashi-tax-id",
+  "kashi-badge", "kashi-avatar", "kashi-avatar-group", "kashi-divider", "kashi-skeleton", "kashi-card", "kashi-empty-state", "kashi-stat-card", "kashi-alert", "kashi-meter", "kashi-progress", "kashi-timeline", "kashi-stepper",
+  "kashi-button", "kashi-button-group", "kashi-segmented-control", "kashi-breadcrumb", "kashi-accordion",
+  "kashi-checkbox", "kashi-switch", "kashi-radio-group", "kashi-select",
+  "kashi-drawer", "kashi-bottom-sheet", "kashi-navbar", "kashi-notification-list", "kashi-notification-center",
+  "kashi-chat", "kashi-chat-message", "kashi-typing-indicator", "kashi-chat-composer", "kashi-streaming-text", "kashi-code-block",
+  "kashi-sortable", "kashi-kanban", "kashi-scheduler",
+  "kashi-gallery", "kashi-qr-code",
+  "kashi-rich-text",
+  "kashi-form",
+  "kashi-bank-card", "kashi-receipt", "kashi-date-tile", "kashi-business-hours",
 ] as const;
 
 declare global {
@@ -141,5 +179,49 @@ declare global {
     "kashi-price-range": KashiPriceRange;
     "kashi-swatch-group": KashiSwatchGroup;
     "kashi-search-suggest": KashiSearchSuggest;
+    "kashi-badge": KashiBadge;
+    "kashi-avatar": KashiAvatar;
+    "kashi-avatar-group": KashiAvatarGroup;
+    "kashi-divider": KashiDivider;
+    "kashi-skeleton": KashiSkeleton;
+    "kashi-card": KashiCard;
+    "kashi-empty-state": KashiEmptyState;
+    "kashi-stat-card": KashiStatCard;
+    "kashi-alert": KashiAlert;
+    "kashi-meter": KashiMeter;
+    "kashi-progress": KashiProgress;
+    "kashi-timeline": KashiTimeline;
+    "kashi-stepper": KashiStepper;
+    "kashi-button": KashiButton;
+    "kashi-button-group": KashiButtonGroup;
+    "kashi-segmented-control": KashiSegmentedControl;
+    "kashi-breadcrumb": KashiBreadcrumb;
+    "kashi-accordion": KashiAccordion;
+    "kashi-checkbox": KashiCheckbox;
+    "kashi-switch": KashiSwitch;
+    "kashi-radio-group": KashiRadioGroup;
+    "kashi-select": KashiSelect;
+    "kashi-drawer": KashiDrawer;
+    "kashi-bottom-sheet": KashiBottomSheet;
+    "kashi-navbar": KashiNavbar;
+    "kashi-notification-list": KashiNotificationList;
+    "kashi-notification-center": KashiNotificationCenter;
+    "kashi-chat": KashiChat;
+    "kashi-chat-message": KashiChatMessage;
+    "kashi-typing-indicator": KashiTypingIndicator;
+    "kashi-chat-composer": KashiChatComposer;
+    "kashi-streaming-text": KashiStreamingText;
+    "kashi-code-block": KashiCodeBlock;
+    "kashi-sortable": KashiSortable;
+    "kashi-kanban": KashiKanban;
+    "kashi-scheduler": KashiScheduler;
+    "kashi-gallery": KashiGallery;
+    "kashi-qr-code": KashiQrCode;
+    "kashi-rich-text": KashiRichText;
+    "kashi-form": KashiForm;
+    "kashi-bank-card": KashiBankCard;
+    "kashi-receipt": KashiReceipt;
+    "kashi-date-tile": KashiDateTile;
+    "kashi-business-hours": KashiBusinessHours;
   }
 }

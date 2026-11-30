@@ -45,7 +45,12 @@ setLocale("en"); // پیش از ساخته شدن عنصرها
 - **داده و نمودار:** `kashi-data-table`، `kashi-pagination`، `kashi-bar-chart`، `kashi-line-chart`، `kashi-pie-chart`، `kashi-bar-list`، `kashi-proportion-bar`، `kashi-sparkline`، `kashi-activity-heatmap`
 - **نمایش:** `kashi-money`، `kashi-date`، `kashi-relative-time`، `kashi-countdown`
 - **تعاملی:** `kashi-dialog`، `kashi-tabs`، `kashi-tooltip`، `kashi-dropdown-menu`، `kashi-popover`، `kashi-context-menu`، `kashi-command-palette`، `kashi-toaster` (و تابع `toast()`)، `kashi-copy-button`
-- **چیدمان:** `kashi-carousel`، `kashi-tree-view`، `kashi-tour`، `kashi-splitter`، `kashi-side-nav`
+- **چیدمان:** `kashi-carousel`، `kashi-tree-view`، `kashi-tour`، `kashi-splitter`، `kashi-side-nav`، `kashi-navbar`، `kashi-breadcrumb`، `kashi-accordion`، `kashi-card`، `kashi-divider`، `kashi-drawer`، `kashi-bottom-sheet`
+- **دکمه و انتخاب:** `kashi-button`، `kashi-button-group`، `kashi-segmented-control`، `kashi-checkbox`، `kashi-switch`، `kashi-radio-group`، `kashi-select`
+- **وضعیت و بازخورد:** `kashi-alert`، `kashi-badge`، `kashi-avatar`، `kashi-avatar-group`، `kashi-skeleton`، `kashi-empty-state`، `kashi-progress`، `kashi-meter`، `kashi-stepper`، `kashi-timeline`، `kashi-stat-card`، `kashi-notification-center`، `kashi-notification-list`
+- **گفتگو و هوش مصنوعی:** `kashi-chat`، `kashi-chat-message`، `kashi-typing-indicator`، `kashi-chat-composer`، `kashi-streaming-text`، `kashi-code-block`
+- **کار و محتوا:** `kashi-sortable`، `kashi-kanban`، `kashi-scheduler`، `kashi-gallery`، `kashi-qr-code`، `kashi-rich-text`، `kashi-form` (اعتبارسنجی با `data-rules`)
+- **نمایش‌های فارسی:** `kashi-bank-card`، `kashi-receipt`، `kashi-date-tile`، `kashi-business-hours`
 
 فایل CDN فقط بخش‌هایی را دانلود می‌کند که تگشان در صفحه هست.
 

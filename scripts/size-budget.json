@@ -128,7 +128,18 @@
     "appointment": 13100,
     "commerce": 12300,
     "time": 13200,
-    "cdn-loader": 2800
+    "content": 16500,
+    "buttons": 11700,
+    "choice": 14000,
+    "sheets": 15500,
+    "chat": 16600,
+    "work": 18200,
+    "media": 15000,
+    "rich-text": 12900,
+    "validate": 11900,
+    "cards": 16300,
+    "hours": 31900,
+    "cdn-loader": 3300
   },
   "icons": {
     "react-one": 4900,

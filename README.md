@@ -38,7 +38,7 @@ RTL از روز اول، تم تیره و روشن، دسترس‌پذیر (WCAG
 <td align="center"><b>۱۰۲</b><br>کامپوننت در کیت فیگما</td>
 <td align="center"><b>۵۰</b><br>لوگوی بانک و درگاه</td>
 <td align="center"><b>۱۵٬۰۰۰</b><br>آیکون در شش سبک</td>
-<td align="center"><b>۷۱</b><br>وب کامپوننت با نسخهٔ Vue و Svelte</td>
+<td align="center"><b>۱۱۵</b><br>وب کامپوننت با نسخهٔ Vue و Svelte</td>
 <td align="center"><b>+۱۰۰</b><br>کامپوننت React</td>
 </tr>
 </table>
@@ -254,7 +254,7 @@ npm run test:visual      # تست تصویری (پس از npm run docs:build)
 
 Kashi (کاشی) is an open-source design system built for Persian products from the start, not an English interface flipped to right-to-left. Its Persian-first components cover the details that ordinary UI kits leave to each product team: Jalali dates and times with official holidays, national IDs, bank cards with bank logos, IBANs, licence plates, postal codes, cheque (Sayad) IDs, tax IDs, Iranian addresses and an Iran map.
 
-It ships React components, 71 framework-free Web Components with Vue 3 and Svelte 5 bindings, a shadcn registry (`@kashi`), pure-CSS styles, design tokens with a contrast-checking theme builder, a Tailwind preset, the Kashi typeface, 15,000 icons, a code-generated Figma kit and an MCP server for AI assistants. Kashi targets WCAG 2.2 AA and includes an English locale for all built-in strings.
+It ships React components, 115 framework-free Web Components with Vue 3 and Svelte 5 bindings, a shadcn registry (`@kashi`), pure-CSS styles, design tokens with a contrast-checking theme builder, a Tailwind preset, the Kashi typeface, 15,000 icons, a code-generated Figma kit and an MCP server for AI assistants. Kashi targets WCAG 2.2 AA and includes an English locale for all built-in strings.
 
 ```bash
 npm i @kashi-ui/react @kashi-ui/css

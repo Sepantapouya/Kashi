@@ -23,6 +23,17 @@ const MODULES: [string[], () => Promise<unknown>][] = [
   [["kashi-appointment-picker"], () => import("./appointment.js")],
   [["kashi-price-range", "kashi-swatch-group", "kashi-search-suggest"], () => import("./commerce.js")],
   [["kashi-command-palette", "kashi-context-menu", "kashi-carousel", "kashi-tree-view", "kashi-tour", "kashi-splitter", "kashi-side-nav"], () => import("./nav.js")],
+  [["kashi-badge", "kashi-avatar", "kashi-avatar-group", "kashi-divider", "kashi-skeleton", "kashi-card", "kashi-empty-state", "kashi-stat-card", "kashi-alert", "kashi-meter", "kashi-progress", "kashi-timeline", "kashi-stepper"], () => import("./content.js")],
+  [["kashi-button", "kashi-button-group", "kashi-segmented-control", "kashi-breadcrumb", "kashi-accordion"], () => import("./buttons.js")],
+  [["kashi-checkbox", "kashi-switch", "kashi-radio-group", "kashi-select"], () => import("./choice.js")],
+  [["kashi-drawer", "kashi-bottom-sheet", "kashi-navbar", "kashi-notification-list", "kashi-notification-center"], () => import("./sheets.js")],
+  [["kashi-chat", "kashi-chat-message", "kashi-typing-indicator", "kashi-chat-composer", "kashi-streaming-text", "kashi-code-block"], () => import("./chat.js")],
+  [["kashi-sortable", "kashi-kanban", "kashi-scheduler"], () => import("./work.js")],
+  [["kashi-gallery", "kashi-qr-code"], () => import("./media.js")],
+  [["kashi-rich-text"], () => import("./rich-text.js")],
+  [["kashi-form"], () => import("./validate.js")],
+  [["kashi-bank-card", "kashi-receipt", "kashi-date-tile"], () => import("./cards.js")],
+  [["kashi-business-hours"], () => import("./hours.js")],
 ];
 
 const pending = new Set(MODULES);
