@@ -44,6 +44,32 @@ jobs:
             (cd packages/$p && npm pack --dry-run --json > /dev/null)
           done
 
+  flutter:
+    name: Flutter package (kashi)
+    # توکن‌های Dart از همان tokens.js ساخته می‌شوند و باید با آن هم‌خوان باشند
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: packages/flutter
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - name: Generated tokens are up to date
+        run: |
+          node tool/generate_tokens.mjs
+          git diff --exit-code lib/src/tokens.g.dart || (echo "tokens.g.dart is stale: run node tool/generate_tokens.mjs in packages/flutter" && exit 1)
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos
+      - run: flutter test
+      - run: dart pub publish --dry-run
+
   browser:
     name: Accessibility (axe) and keyboard tests
     # سایت مستندات ساخته می‌شود و axe روی همهٔ نمونه‌ها (روشن، تیره، کنتراست بالا) و تست‌های صفحه‌کلید در Chromium اجرا می‌شوند

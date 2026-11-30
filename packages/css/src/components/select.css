@@ -3,19 +3,19 @@
  * اندازه‌ها: k-select--sm | k-select--lg — خطا: aria-invalid="true"
  */
 .k-select {
-  --_h: var(--k-input-height-md, calc(2.5rem * var(--k-density)));
+  --_h: var(--k-input-height-md, var(--k-control-height-md));
   position: relative;
   display: flex;
 }
-.k-select--sm { --_h: var(--k-input-height-sm, calc(2.25rem * var(--k-density))); }
-.k-select--lg { --_h: var(--k-input-height-lg, calc(2.75rem * var(--k-density))); }
+.k-select--sm { --_h: var(--k-input-height-sm, var(--k-control-height-sm)); }
+.k-select--lg { --_h: var(--k-input-height-lg, var(--k-control-height-lg)); }
 
 .k-select__control {
   appearance: none;
   flex: 1;
   min-inline-size: 0;
   block-size: var(--_h);
-  padding-inline: calc(0.875rem * var(--k-density)) 2.5rem;
+  padding-inline: var(--k-control-padding-x-md) 2.5rem;
   border: 1px solid var(--k-input-border, var(--k-border-control));
   border-radius: var(--k-input-radius, var(--k-radius-control));
   background: var(--k-input-bg, var(--k-bg-primary));
@@ -53,7 +53,7 @@
   display: flex;
   align-items: center;
   gap: var(--k-space-2);
-  padding-inline: calc(0.875rem * var(--k-density)) 0.75rem;
+  padding-inline: var(--k-control-padding-x-md) 0.75rem;
   text-align: start;
 }
 .k-select__value { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

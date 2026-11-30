@@ -1,0 +1,358 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+
+import '../persian/persian.dart';
+import '../theme.dart';
+import '../tokens.g.dart';
+
+/// Built-in texts in Persian or English, picked from the app's locale (`Locale('en')` → English).
+class KashiStrings {
+  const KashiStrings._(this.en);
+  final bool en;
+  static KashiStrings of(BuildContext context) => KashiStrings._(Localizations.maybeLocaleOf(context)?.languageCode == 'en');
+  String get nationalId => en ? 'National ID' : 'کد ملی';
+  String get card => en ? 'Card number' : 'شمارهٔ کارت';
+  String get iban => en ? 'IBAN' : 'شمارهٔ شبا';
+  String get mobile => en ? 'Mobile' : 'شمارهٔ موبایل';
+  String get price => en ? 'Amount' : 'مبلغ';
+  String get postal => en ? 'Postal code' : 'کد پستی';
+  String get date => en ? 'Date' : 'تاریخ';
+  String get badNationalId => en ? 'Invalid national ID.' : 'کد ملی معتبر نیست.';
+  String get badCard => en ? 'Invalid card number.' : 'شماره کارت معتبر نیست.';
+  String get badIban => en ? 'Invalid IBAN.' : 'شماره شبا معتبر نیست.';
+  String get badMobile => en ? 'Invalid mobile number.' : 'شماره موبایل معتبر نیست.';
+  String get badPostal => en ? 'Invalid postal code.' : 'کد پستی معتبر نیست.';
+  String get required => en ? 'Required.' : 'این بخش را پر کنید.';
+  String get toman => en ? 'Toman' : 'تومان';
+  String get today => en ? 'Today' : 'امروز';
+  String get cancel => en ? 'Cancel' : 'انصراف';
+  String get confirm => en ? 'OK' : 'تأیید';
+  String get prevMonth => en ? 'Previous month' : 'ماه قبل';
+  String get nextMonth => en ? 'Next month' : 'ماه بعد';
+  String get pickDate => en ? 'Choose a date' : 'انتخاب تاریخ';
+  String get month => en ? 'Month' : 'ماه';
+  String get year => en ? 'Year' : 'سال';
+  String get calendar => en ? 'Calendar' : 'تقویم';
+}
+
+/// Turns whatever the user types (Persian, Arabic or Latin digits, spaces, dashes) into the
+/// field's display format, and keeps the caret at the end of the digits it has typed.
+class _DigitsFormatter extends TextInputFormatter {
+  _DigitsFormatter(this.maxDigits, this.format, this.persian);
+  final int maxDigits;
+  final String Function(String digits) format;
+  final bool persian;
+  @override
+  TextEditingValue formatEditUpdate(TextEditingValue oldValue, TextEditingValue newValue) {
+    var d = onlyDigits(newValue.text);
+    if (d.length > maxDigits) d = d.substring(0, maxDigits);
+    var out = format(d);
+    if (persian) out = toFaDigits(out);
+    // caret: after the same number of digits as before it in the raw input
+    final before = onlyDigits(newValue.text.substring(0, newValue.selection.end.clamp(0, newValue.text.length))).length.clamp(0, d.length);
+    var pos = 0, seen = 0;
+    while (pos < out.length && seen < before) {
+      if (RegExp(r'[0-9۰-۹]').hasMatch(out[pos])) seen++;
+      pos++;
+    }
+    return TextEditingValue(text: out, selection: TextSelection.collapsed(offset: pos));
+  }
+}
+
+/// Shared base: an LTR digits field inside an RTL form, with a Kashi label, validation and a live trailing hint
+/// (the bank, the operator, the amount in words).
+class _PersianDigitsField extends StatefulWidget {
+  const _PersianDigitsField({
+    required this.label, required this.maxDigits, required this.format, required this.valid, required this.invalidText,
+    this.trailing, this.helper, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false,
+    this.hint, this.validateWhen,
+  });
+  final String label, invalidText;
+  final int maxDigits;
+  final String Function(String) format;
+  final bool Function(String) valid;
+  final String? Function(String digits)? trailing, helper;
+  final String? hint, initialValue;
+  final ValueChanged<String>? onChanged;
+  final bool persianDigits, required;
+  /// when to show the error: by default once the field has its full length
+  final bool Function(String digits)? validateWhen;
+  @override
+  State<_PersianDigitsField> createState() => _PersianDigitsFieldState();
+}
+
+class _PersianDigitsFieldState extends State<_PersianDigitsField> {
+  late final TextEditingController _c;
+  String _digits = '';
+  bool _touched = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _digits = onlyDigits(widget.initialValue ?? '');
+    final shown = widget.format(_digits);
+    _c = TextEditingController(text: widget.persianDigits ? toFaDigits(shown) : shown);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  String? _error(String d) {
+    if (d.isEmpty) return widget.required && _touched ? KashiStrings.of(context).required : null;
+    final ready = widget.validateWhen?.call(d) ?? d.length >= widget.maxDigits;
+    return ready && !widget.valid(d) ? widget.invalidText : null;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.kashi, t = Theme.of(context).textTheme;
+    final trailing = widget.trailing?.call(_digits);
+    final error = _error(_digits);
+    return KashiField(
+      label: widget.label,
+      required: widget.required,
+      hint: widget.helper?.call(_digits),
+      error: error,
+      onFocusChange: (f) => f ? null : setState(() => _touched = true),
+      builder: (context, decoration) => TextFormField(
+        controller: _c,
+        keyboardType: TextInputType.number,
+        textDirection: TextDirection.ltr,
+        textAlign: TextAlign.end,
+        style: t.bodyMedium,
+        inputFormatters: [_DigitsFormatter(widget.maxDigits, widget.format, widget.persianDigits)],
+        validator: (_) {
+          final e = _error(_digits) ?? (widget.required && _digits.isEmpty ? KashiStrings.of(context).required : null);
+          if (e != null && !_touched) WidgetsBinding.instance.addPostFrameCallback((_) => mounted ? setState(() => _touched = true) : null);
+          return e;
+        },
+        onChanged: (v) {
+          setState(() => _digits = onlyDigits(v));
+          widget.onChanged?.call(_digits);
+        },
+        decoration: decoration.copyWith(
+          hintText: widget.hint,
+          hintTextDirection: TextDirection.ltr,
+          suffixIcon: trailing == null
+              ? null
+              : Padding(
+                  padding: const EdgeInsetsDirectional.only(start: KashiSpace.s2, end: _padX),
+                  // .k-input__meta
+                  child: Text(trailing, style: t.bodySmall!.copyWith(color: k.textTertiary)),
+                ),
+          suffixIconConstraints: const BoxConstraints(),
+        ),
+      ),
+    );
+  }
+}
+
+/// An outline border that also paints Kashi's focus ring outside itself (`box-shadow: 0 0 0 4px var(--k-ring-brand)`),
+/// so the ring hugs the field exactly and animates with the border.
+class KashiInputBorder extends OutlineInputBorder {
+  const KashiInputBorder({super.borderSide, super.borderRadius = const BorderRadius.all(Radius.circular(KashiRadius.control)), this.ring = const Color(0x00000000)});
+  final Color ring;
+
+  @override
+  KashiInputBorder copyWith({BorderSide? borderSide, BorderRadius? borderRadius, double? gapPadding, Color? ring}) =>
+      KashiInputBorder(borderSide: borderSide ?? this.borderSide, borderRadius: borderRadius ?? this.borderRadius, ring: ring ?? this.ring);
+
+  @override
+  ShapeBorder? lerpFrom(ShapeBorder? a, double t) => a is KashiInputBorder
+      ? KashiInputBorder(borderSide: BorderSide.lerp(a.borderSide, borderSide, t), borderRadius: BorderRadius.lerp(a.borderRadius, borderRadius, t)!, ring: Color.lerp(a.ring, ring, t)!)
+      : super.lerpFrom(a, t);
+
+  @override
+  ShapeBorder? lerpTo(ShapeBorder? b, double t) => b is KashiInputBorder
+      ? KashiInputBorder(borderSide: BorderSide.lerp(borderSide, b.borderSide, t), borderRadius: BorderRadius.lerp(borderRadius, b.borderRadius, t)!, ring: Color.lerp(ring, b.ring, t)!)
+      : super.lerpTo(b, t);
+
+  @override
+  void paint(Canvas canvas, Rect rect, {double? gapStart, double gapExtent = 0.0, double gapPercentage = 0.0, TextDirection? textDirection}) {
+    if (ring.a > 0) {
+      const w = KashiControl.ringWidth;
+      final outer = borderRadius.toRRect(rect).inflate(w / 2);
+      canvas.drawRRect(outer, Paint()..style = PaintingStyle.stroke..strokeWidth = w..color = ring);
+    }
+    super.paint(canvas, rect, gapStart: gapStart, gapExtent: gapExtent, gapPercentage: gapPercentage, textDirection: textDirection);
+  }
+
+  @override
+  bool operator ==(Object other) => other is KashiInputBorder && other.ring == ring && super == other;
+  @override
+  int get hashCode => Object.hash(super.hashCode, ring);
+}
+
+/// `--k-control-padding-x-md`
+const _padX = KashiControl.paddingXMd;
+
+/// Kashi's field frame, the same as `.k-field` on the web: the label above, a 40px control with a 4px focus ring,
+/// a hover border, and the hint or error below. Wrap any input in it:
+///
+/// ```dart
+/// KashiField(label: 'ایمیل', builder: (context, d) => TextField(decoration: d.copyWith(hintText: 'you@example.com')))
+/// ```
+class KashiField extends StatefulWidget {
+  const KashiField({super.key, this.label, this.required = false, this.hint, this.error, this.onFocusChange, required this.builder});
+  final String? label, hint, error;
+  final bool required;
+  final ValueChanged<bool>? onFocusChange;
+  /// gets an [InputDecoration] with Kashi's borders for the current hover/error state
+  final Widget Function(BuildContext context, InputDecoration decoration) builder;
+  @override
+  State<KashiField> createState() => _KashiFieldState();
+}
+
+class _KashiFieldState extends State<KashiField> {
+  bool _focus = false, _hover = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.kashi, t = Theme.of(context).textTheme;
+    final bad = widget.error != null;
+    final ring = bad ? k.ringError : k.ringBrand;
+    KashiInputBorder b(Color c, [Color ring = const Color(0x00000000)]) => KashiInputBorder(borderSide: BorderSide(color: c), ring: ring);
+    final edge = bad ? k.borderError : _focus ? k.borderBrand : _hover ? k.textQuaternary : k.borderControl;
+    final decoration = InputDecoration(
+      isDense: true,
+      filled: true,
+      fillColor: k.bgPrimary,
+      // 40px: one line of md text (15 × 1.75 = 26.25) plus the padding, like --k-control-height-md
+      contentPadding: EdgeInsets.symmetric(horizontal: _padX, vertical: (KashiControl.heightMd - KashiFontSize.md * KashiLeading.normal - 2) / 2),
+      border: b(edge),
+      enabledBorder: b(edge),
+      focusedBorder: b(edge, ring),
+      errorBorder: b(k.borderError),
+      focusedErrorBorder: b(k.borderError, ring),
+      // the message is drawn under the frame, like .k-hint--error
+      errorStyle: const TextStyle(height: 0, fontSize: 0),
+      constraints: const BoxConstraints(minHeight: KashiControl.heightMd),
+    );
+    final message = widget.error ?? widget.hint;
+    return Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      if (widget.label != null)
+        Padding(
+          padding: const EdgeInsets.only(bottom: KashiControl.fieldGap),
+          child: Text.rich(TextSpan(text: widget.label, children: [if (widget.required) TextSpan(text: ' *', style: TextStyle(color: k.textError))]),
+              style: t.labelMedium!.copyWith(fontWeight: KashiWeight.medium, color: k.textSecondary)),
+        ),
+      MouseRegion(
+        onEnter: (_) => setState(() => _hover = true),
+        onExit: (_) => setState(() => _hover = false),
+        child: Focus(
+          canRequestFocus: false,
+          skipTraversal: true,
+          onFocusChange: (f) {
+            setState(() => _focus = f);
+            widget.onFocusChange?.call(f);
+          },
+          child: widget.builder(context, decoration),
+        ),
+      ),
+      AnimatedSize(
+        duration: KashiMotion.normal,
+        curve: KashiMotion.standard,
+        alignment: AlignmentDirectional.topStart,
+        child: message == null
+            ? const SizedBox(width: double.infinity)
+            : Padding(
+                padding: const EdgeInsets.only(top: KashiControl.fieldGap),
+                child: Text(message, key: ValueKey(message), style: t.bodySmall!.copyWith(height: KashiLeading.tight, color: bad ? k.textError : k.textTertiary)),
+              ),
+      ),
+    ]);
+  }
+}
+
+/// کد ملی: 10 digits with the check digit validated.
+class NationalIdField extends StatelessWidget {
+  const NationalIdField({super.key, this.label, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false});
+  final String? label, initialValue;
+  final ValueChanged<String>? onChanged;
+  final bool persianDigits, required;
+  @override
+  Widget build(BuildContext context) {
+    final s = KashiStrings.of(context);
+    return _PersianDigitsField(label: label ?? s.nationalId, maxDigits: 10, format: (d) => d, valid: isValidNationalId, invalidText: s.badNationalId,
+        onChanged: onChanged, initialValue: initialValue, persianDigits: persianDigits, required: required, hint: persianDigits ? '۰۰۰۰۰۰۰۰۰۰' : '0000000000');
+  }
+}
+
+/// شماره کارت: grouped in fours, Luhn-checked, with the bank's name as soon as the first six digits are in.
+class CardNumberField extends StatelessWidget {
+  const CardNumberField({super.key, this.label, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false});
+  final String? label, initialValue;
+  final ValueChanged<String>? onChanged;
+  final bool persianDigits, required;
+  @override
+  Widget build(BuildContext context) {
+    final s = KashiStrings.of(context);
+    return _PersianDigitsField(label: label ?? s.card, maxDigits: 16, format: formatCardNumber, valid: isValidCardNumber, invalidText: s.badCard,
+        trailing: (d) => bankByCard(d)?.name, onChanged: onChanged, initialValue: initialValue, persianDigits: persianDigits, required: required, hint: persianDigits ? '۰۰۰۰ ۰۰۰۰ ۰۰۰۰ ۰۰۰۰' : '0000 0000 0000 0000');
+  }
+}
+
+/// شماره شبا: IR + 24 digits, ISO 13616 check, with the bank's name.
+class IbanField extends StatelessWidget {
+  const IbanField({super.key, this.label, this.onChanged, this.initialValue, this.persianDigits = false, this.required = false});
+  final String? label, initialValue;
+  final ValueChanged<String>? onChanged;
+  final bool persianDigits, required;
+  @override
+  Widget build(BuildContext context) {
+    final s = KashiStrings.of(context);
+    String fmt(String d) => d.isEmpty ? '' : formatIban(d);
+    return _PersianDigitsField(label: label ?? s.iban, maxDigits: 24, format: fmt, valid: isValidIban, invalidText: s.badIban,
+        trailing: (d) => bankByIban(d)?.name, onChanged: onChanged, initialValue: initialValue, persianDigits: persianDigits, required: required, hint: 'IR00 0000 0000 0000 0000 0000 00');
+  }
+}
+
+/// موبایل: accepts +98, 0098 and 9…; shows the operator.
+class MobileField extends StatelessWidget {
+  const MobileField({super.key, this.label, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false});
+  final String? label, initialValue;
+  final ValueChanged<String>? onChanged;
+  final bool persianDigits, required;
+  @override
+  Widget build(BuildContext context) {
+    final s = KashiStrings.of(context);
+    return _PersianDigitsField(label: label ?? s.mobile, maxDigits: 11, format: (d) => formatMobile(d), valid: isValidMobile, invalidText: s.badMobile,
+        trailing: (d) => mobileOperator(d)?.name, onChanged: (d) => onChanged?.call(normalizeMobile(d)), initialValue: initialValue,
+        persianDigits: persianDigits, required: required, hint: persianDigits ? '۰۹۱۲ ۳۴۵ ۶۷۸۹' : '0912 345 6789');
+  }
+}
+
+/// کد پستی: 10 digits as 12345-67890.
+class PostalCodeField extends StatelessWidget {
+  const PostalCodeField({super.key, this.label, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false});
+  final String? label, initialValue;
+  final ValueChanged<String>? onChanged;
+  final bool persianDigits, required;
+  @override
+  Widget build(BuildContext context) {
+    final s = KashiStrings.of(context);
+    return _PersianDigitsField(label: label ?? s.postal, maxDigits: 10, format: formatPostalCode, valid: isValidPostalCode, invalidText: s.badPostal,
+        onChanged: onChanged, initialValue: initialValue, persianDigits: persianDigits, required: required, hint: persianDigits ? '۱۲۳۴۵-۶۷۸۹۰' : '12345-67890');
+  }
+}
+
+/// مبلغ: thousands separators while typing and the amount in words underneath («یک میلیون و … تومان»).
+class PriceField extends StatelessWidget {
+  const PriceField({super.key, this.label, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false, this.rial = false});
+  final String? label;
+  final int? initialValue;
+  final ValueChanged<int?>? onChanged;
+  final bool persianDigits, required, rial;
+  @override
+  Widget build(BuildContext context) {
+    final s = KashiStrings.of(context);
+    final unit = rial ? 'ریال' : s.toman;
+    return _PersianDigitsField(label: label ?? s.price, maxDigits: 15, format: (d) => d.isEmpty ? '' : formatNumber(int.parse(d), persianDigits: persianDigits),
+        valid: (d) => true, invalidText: '', validateWhen: (_) => false, trailing: (_) => unit,
+        helper: (d) => d.isEmpty || s.en ? null : '${numberToWords(int.parse(d))} $unit',
+        onChanged: (d) => onChanged?.call(d.isEmpty ? null : int.parse(d)), initialValue: initialValue?.toString(), persianDigits: persianDigits, required: required, hint: persianDigits ? '۰' : '0');
+  }
+}

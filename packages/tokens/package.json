@@ -23,7 +23,7 @@
     "*.css"
   ],
   "scripts": {
-    "build": "node contrast.mjs && node build.mjs",
+    "build": "node contrast.mjs && node build.mjs && node ../flutter/tool/generate_tokens.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "license": "MIT",

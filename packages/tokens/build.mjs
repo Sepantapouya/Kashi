@@ -25,6 +25,7 @@ const primitives = [
   ...decls("ease-", t.motion.easing),
   ...decls("z-", t.zIndex),
   ...decls("breakpoint-", t.breakpoint),
+  ...Object.entries(t.control).flatMap(([k, v]) => (typeof v === "object" ? decls(`control-${k}-`, v) : decls("control-", { [k]: v }))),
 ];
 
 const hc = (name, indent) => decls("", t.contrastThemes[name]).map((d) => indent + d.trim()).join("\n");

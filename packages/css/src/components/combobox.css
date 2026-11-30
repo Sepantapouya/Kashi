@@ -27,7 +27,7 @@
   display: flex;
   align-items: center;
   gap: var(--k-space-2);
-  min-block-size: var(--k-option-height, calc(2.5rem * var(--k-density)));
+  min-block-size: var(--k-option-height, var(--k-control-height-md));
   padding-inline: var(--k-space-2_5, 0.625rem);
   border-radius: var(--k-radius-md);
   color: var(--k-text-secondary);

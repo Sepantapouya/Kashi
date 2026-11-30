@@ -61,7 +61,7 @@
 .k-appt__period { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
 .k-appt__times { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--k-appt-time-width, 5.25rem), 1fr)); gap: var(--k-space-2); }
 .k-appt__time {
-  block-size: calc(2.5rem * var(--k-density));
+  block-size: var(--k-control-height-md);
   border: 1px solid var(--k-border-primary);
   border-radius: var(--k-radius-md);
   background: var(--k-bg-elevated);

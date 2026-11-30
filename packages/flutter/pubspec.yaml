@@ -1,0 +1,45 @@
+name: kashi
+description: "Kashi for Flutter: the Persian, RTL-first design system. Material themes from Kashi's tokens, the Kashi typeface, a Jalali date picker and Persian fields (national ID, card, IBAN, mobile, price)."
+version: 0.1.0
+homepage: https://kashi.sepantapouya.com/docs/flutter
+repository: https://github.com/Sepantapouya/Kashi/tree/main/packages/flutter
+issue_tracker: https://github.com/Sepantapouya/Kashi/issues
+topics: [persian, rtl, design-system, jalali, farsi]
+
+environment:
+  sdk: ^3.5.0
+  flutter: ">=3.24.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_localizations:
+    sdk: flutter
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  fonts:
+    - family: Kashi
+      fonts:
+        - asset: fonts/Kashi-Thin.ttf
+          weight: 100
+        - asset: fonts/Kashi-ExtraLight.ttf
+          weight: 200
+        - asset: fonts/Kashi-Light.ttf
+          weight: 300
+        - asset: fonts/Kashi-Regular.ttf
+          weight: 400
+        - asset: fonts/Kashi-Medium.ttf
+          weight: 500
+        - asset: fonts/Kashi-SemiBold.ttf
+          weight: 600
+        - asset: fonts/Kashi-Bold.ttf
+          weight: 700
+        - asset: fonts/Kashi-ExtraBold.ttf
+          weight: 800
+        - asset: fonts/Kashi-Black.ttf
+          weight: 900

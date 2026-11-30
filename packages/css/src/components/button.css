@@ -8,8 +8,8 @@
  *   --k-btn-radius  --k-btn-font-weight  --k-btn-gap
  */
 .k-btn {
-  --_h: var(--k-btn-height-md, calc(2.5rem * var(--k-density)));
-  --_px: var(--k-btn-padding-md, calc(0.875rem * var(--k-density)));
+  --_h: var(--k-btn-height-md, var(--k-control-height-md));
+  --_px: var(--k-btn-padding-md, var(--k-control-padding-x-md));
   --_fs: var(--k-text-sm);
   --_bg: var(--k-btn-secondary-bg, var(--k-bg-elevated));
   --_bg-hover: color-mix(in srgb, var(--_bg), var(--k-text-primary) 5%);
@@ -135,28 +135,28 @@
 
 /* اندازه‌ها */
 .k-btn--xs {
-  --_h: var(--k-btn-height-xs, calc(1.75rem * var(--k-density)));
-  --_px: var(--k-btn-padding-xs, calc(0.5rem * var(--k-density)));
+  --_h: var(--k-btn-height-xs, var(--k-control-height-xs));
+  --_px: var(--k-btn-padding-xs, var(--k-control-padding-x-xs));
   --_fs: var(--k-text-xs);
   gap: var(--k-space-1);
 }
 .k-btn--sm {
-  --_h: var(--k-btn-height-sm, calc(2.25rem * var(--k-density)));
-  --_px: var(--k-btn-padding-sm, calc(0.75rem * var(--k-density)));
+  --_h: var(--k-btn-height-sm, var(--k-control-height-sm));
+  --_px: var(--k-btn-padding-sm, var(--k-control-padding-x-sm));
 }
 .k-btn--lg {
-  --_h: var(--k-btn-height-lg, calc(2.75rem * var(--k-density)));
-  --_px: var(--k-btn-padding-lg, calc(1.125rem * var(--k-density)));
+  --_h: var(--k-btn-height-lg, var(--k-control-height-lg));
+  --_px: var(--k-btn-padding-lg, var(--k-control-padding-x-lg));
   --_fs: var(--k-text-md);
 }
 .k-btn--xl {
-  --_h: var(--k-btn-height-xl, calc(3rem * var(--k-density)));
-  --_px: var(--k-btn-padding-xl, calc(1.25rem * var(--k-density)));
+  --_h: var(--k-btn-height-xl, var(--k-control-height-xl));
+  --_px: var(--k-btn-padding-xl, var(--k-control-padding-x-xl));
   --_fs: var(--k-text-md);
 }
 .k-btn--icon { padding-inline: 0; inline-size: var(--_h); }
 .k-btn--pill { border-radius: var(--k-radius-full); }
-.k-btn--pill:not(.k-btn--icon) { --_px: calc(var(--k-btn-padding-md, 0.875rem) + 0.25rem); }
+.k-btn--pill:not(.k-btn--icon) { --_px: calc(var(--k-btn-padding-md, var(--k-control-padding-x-md)) + 0.25rem); }
 .k-btn--square { border-radius: var(--k-radius-sm); }
 /* لینک غیرفعال (بدون href) */
 a.k-btn[aria-disabled="true"]:not([aria-busy="true"]) {

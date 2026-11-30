@@ -12,7 +12,7 @@
  * متغیرها: --k-card-padding  --k-card-radius  --k-card-bg  --k-card-border  --k-card-shadow
  */
 .k-card {
-  --_p: var(--k-card-padding, calc(1.5rem * var(--k-density)));
+  --_p: var(--k-card-padding, var(--k-control-surface-padding-md));
 
   display: flex;
   flex-direction: column;
@@ -61,8 +61,8 @@
 .k-card--elevated { border-color: transparent; box-shadow: var(--k-card-shadow, var(--k-shadow-lg)), 0 0 0 1px var(--k-border-secondary), var(--k-highlight); }
 .k-card--filled { border-color: transparent; background: var(--k-card-bg, var(--k-bg-secondary)); box-shadow: none; }
 .k-card--pad-none { --_p: 0; }
-.k-card--pad-sm { --_p: var(--k-card-padding, calc(1rem * var(--k-density))); }
-.k-card--pad-lg { --_p: var(--k-card-padding, calc(2rem * var(--k-density))); }
+.k-card--pad-sm { --_p: var(--k-card-padding, var(--k-control-surface-padding-sm)); }
+.k-card--pad-lg { --_p: var(--k-card-padding, var(--k-control-surface-padding-lg)); }
 .k-card__header--actions { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--k-space-4); }
 .k-card__heading { display: grid; gap: var(--k-space-1); min-inline-size: 0; }
 .k-card__actions { display: flex; flex-shrink: 0; gap: var(--k-space-2); margin-block: calc(var(--k-space-1) * -1); }

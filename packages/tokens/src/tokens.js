@@ -108,6 +108,27 @@ export const zIndex = { base: "0", raised: "1", dropdown: "1000", sticky: "1100"
  *  matchMedia(`(min-width: ${breakpoint.md})`) */
 export const breakpoint = { xs: "30rem", sm: "40rem", md: "48rem", lg: "64rem", xl: "80rem", "2xl": "96rem" };
 
+// همهٔ اندازه‌های کنترل در --k-density ضرب می‌شوند: 0.875 = فشرده، 1 = عادی، 1.125 = جادار
+const d = (rem) => `calc(${rem}rem * var(--k-density))`;
+/** اندازهٔ کنترل‌ها: یک منبع برای دکمه، فیلد، انتخاب، گزینهٔ منو، زبانه و روز تقویم در همهٔ پلتفرم‌ها
+ *  (CSS، React، وب کامپوننت‌ها، Flutter و فیگما). کامپوننت‌ها متغیر خودشان را هم دارند
+ *  (مثلاً --k-btn-height-md) که پیش‌فرضش همین‌هاست: var(--k-btn-height-md, var(--k-control-height-md)) */
+export const control = {
+  height: { xs: d(1.75), sm: d(2.25), md: d(2.5), lg: d(2.75), xl: d(3) },
+  "padding-x": { xs: d(0.5), sm: d(0.75), md: d(0.875), lg: d(1.125), xl: d(1.25) },
+  // فاصلهٔ برچسب، کادر و راهنما در .k-field
+  "field-gap": "var(--k-space-1_5)",
+  // آیکون داخل فیلد (k-input__addon) و دکمهٔ داخل فیلد (k-input__action)
+  "icon-size": "1.25rem",
+  "action-icon-size": "1.125rem",
+  // روز تقویم و ساعت
+  "calendar-day": d(2.5),
+  // پهنای حلقهٔ فوکوس؛ رنگش ring-brand و ring-error در تم‌هاست
+  "ring-width": "4px",
+  // فاصلهٔ داخلی سطح‌ها (کارت، بخش‌های دیالوگ)؛ پانویس کارت ۰٫۶۶ همین است
+  "surface-padding": { sm: d(1), md: d(1.5), lg: d(2) },
+};
+
 const p = (scale, step) => `var(--k-${scale}-${String(step).replace(".", "_")})`;
 
 /** توکن‌های معنایی — کامپوننت‌ها فقط از این‌ها استفاده می‌کنند، نه از palette.
@@ -115,16 +136,18 @@ const p = (scale, step) => `var(--k-${scale}-${String(step).replace(".", "_")})`
  *  رویکرد neutral-first: خاکستری‌ها صفحه را می‌سازند، رنگ برند فقط برای تأکید. */
 export const themes = {
   dark: {
+    // تیرهٔ عمیق نسخهٔ ۲ (همان که سایت کاشی نشان می‌دهد): سطح‌ها خنثی‌تر و تیره‌تر از shab،
+    // و حاشیه‌ها و hover نیمه‌شفاف تا روی هر سطحی یک‌جور دیده شوند
     // پس‌زمینه
-    "bg-primary": p("shab", 1000),
-    "bg-secondary": p("shab", 950),
-    "bg-tertiary": p("shab", 900),
-    "bg-elevated": p("shab", 925),
+    "bg-primary": "#07080a",
+    "bg-secondary": "#0b0c0f",
+    "bg-tertiary": "#121419",
+    "bg-elevated": "#101216",
     // نسخهٔ ۲: ریل و دستگیرهٔ کنترل‌های پُرزمینه (سگمنت، زبانه‌ها)؛ بدون حاشیه، فقط با تفاوت زمینه
-    "bg-muted": p("shab", 900),
-    "bg-raised": p("shab", 800),
-    "bg-hover": "rgb(255 255 255 / 0.05)",
-    "bg-active": "rgb(255 255 255 / 0.08)",
+    "bg-muted": "#14161b",
+    "bg-raised": "#22252c",
+    "bg-hover": "rgb(255 255 255 / 0.045)",
+    "bg-active": "rgb(255 255 255 / 0.075)",
     // رنگ برند پررنگ با متن سفید، مثل Untitled UI و Linear؛ فیروزه‌ای روشن روی تیره اسباب‌بازی‌گونه دیده می‌شد
     "bg-brand": p("brand", 600),
     "bg-brand-hover": p("brand", 700),
@@ -148,8 +171,8 @@ export const themes = {
     "text-success": p("pesteh", 400),
     "text-info": p("lajvard", 300),
     // حاشیه
-    "border-primary": p("shab", 700),
-    "border-secondary": p("shab", 800),
+    "border-primary": "rgb(255 255 255 / 0.13)",
+    "border-secondary": "rgb(255 255 255 / 0.075)",
     "border-brand": p("brand", 400),
     // حاشیهٔ فیلدها، چک‌باکس و سوییچ خاموش — حداقل ۳:۱ (WCAG 1.4.11)
     "border-input": p("shab", 550),
