@@ -40,3 +40,9 @@ test("Accordion: value کنترل‌شده، آیتم غیرفعال، آیکو�
   assert.match(render(h(K.Accordion, null, h(K.AccordionItem, { title: "x", defaultOpen: true }, "y"))), /open=""/);
   assert.match(render(h(K.Accordion, { defaultValue: ["k"] }, h(K.AccordionItem, { title: "x", value: "k" }, "y"))), /open=""/);
 });
+
+test("RadioGroup: خطای گروه روی هر رادیو aria-invalid می‌گذارد (مثل kashi-radio-group)", () => {
+  const html = render(h(K.RadioGroup, { label: "ارسال", error: "یکی را انتخاب کنید." }, h(K.Radio, { value: "a", label: "الف" }), h(K.Radio, { value: "b", label: "ب" })));
+  assert.equal((html.match(/class="k-radio"[^>]*aria-invalid="true"/g) ?? []).length, 2);
+  assert.doesNotMatch(render(h(K.RadioGroup, { label: "ارسال" }, h(K.Radio, { value: "a", label: "الف" }))), /class="k-radio"[^>]*aria-invalid/);
+});

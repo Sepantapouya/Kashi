@@ -102,6 +102,8 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio({ v
         onChange={() => ctx?.setValue(value)}
         disabled={disabled}
         aria-readonly={ctx?.readOnly || undefined}
+        // خطای گروه روی هر دایره هم دیده شود (حلقهٔ قرمز در CSS با aria-invalid)
+        aria-invalid={ctx?.invalid || undefined}
         aria-describedby={description ? `${inputId}-desc` : undefined}
         {...rest}
       />
