@@ -345,7 +345,7 @@
  "motion": [
   {
    "key": "expand",
-   "dur": 4.5,
+   "dur": 4.3,
    "src": {
     "light": {
      "webm": "/spec/accordion/motion-expand-light.webm",
@@ -366,5 +366,5 @@
    "h": 87.1
   }
  },
- "bytes": 218656
+ "bytes": 219008
 }

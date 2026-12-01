@@ -110,15 +110,17 @@ const hex = ([r, g, b]) => `#${[r, g, b].map((v) => v.toString(16).padStart(2, "
 // ———————————————— مرورگر ————————————————
 
 /** اندازه‌گیری در صفحه: جعبهٔ هر جزء نسبت به قاب و ویژگی‌های محاسبه‌شده؛ رنگ‌ها با بوم به RGB تبدیل می‌شوند */
-async function measure(page, parts) {
-  return page.evaluate((parts) => {
+async function measure(page, parts, whole) {
+  return page.evaluate(([parts, whole]) => {
     const stage = document.querySelector("[data-lab=anatomy] [data-stage]");
-    const s = stage.getBoundingClientRect();
+    const s = whole ? { left: 0, top: 0, width: innerWidth, height: innerHeight } : stage.getBoundingClientRect();
+    // در حالت کل صفحه، اجزا در لایهٔ بالا هم هستند؛ از کل سند جستجو می‌شود
+    const root = whole ? document : stage;
     const ctx = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
     const rgb = (c) => { ctx.clearRect(0, 0, 1, 1); ctx.fillStyle = "#000"; ctx.fillStyle = c; ctx.fillRect(0, 0, 1, 1); const d = ctx.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3]]; };
     const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if (c[3] > 250) return c; } return [255, 255, 255, 255]; };
     return parts.map((p) => {
-      const el = stage.querySelector(p.sel);
+      const el = root.querySelector(p.sel);
       if (!el) return { missing: true };
       const r = el.getBoundingClientRect();
       const cs = getComputedStyle(el);
@@ -130,7 +132,7 @@ async function measure(page, parts) {
       };
       return { box: { x: (r.left - s.left) / s.width, y: (r.top - s.top) / s.height, w: r.width / s.width, h: r.height / s.height }, v };
     });
-  }, parts);
+  }, [parts, whole]);
 }
 
 /** PNG → WebP با رمزگذار خود Chromium (بدون وابستگی اضافه) */
@@ -166,6 +168,7 @@ async function run(page, steps, scope) {
     if (op === "wait") await page.waitForTimeout(arg);
     else if (op === "move" || op === "click" || op === "press") {
       const b = await page.locator(`${scope} ${arg}`).first().boundingBox();
+      if (!b) throw new Error(`سناریوی ویدیو: «${arg}» در ${scope} دیده نمی‌شود`);
       const x = b.x + b.width / 2, y = b.y + b.height / 2;
       await page.mouse.move(x, y, { steps: 18 });
       if (op === "click") { await page.mouse.down(); await page.waitForTimeout(140); await page.mouse.up(); }
@@ -197,17 +200,18 @@ try {
     const data = { generated: "scripts/spec-media.mjs", anatomy: {}, parts: [], states: [], motion: [], a11y: {} };
 
     for (const theme of THEMES) {
-      const ctx = await browser.newContext({ deviceScaleFactor: 2, viewport: { width: 900, height: 700 }, locale: "fa-IR" });
+      const whole = !!spec.viewport;
+      const ctx = await browser.newContext({ deviceScaleFactor: 2, viewport: spec.viewport ?? { width: 900, height: 700 }, locale: "fa-IR" });
       const page = await ctx.newPage();
       await page.goto(`${BASE}/test/spec/${slug}/?show=anatomy&theme=${theme}`);
       await ready(page);
       const stage = page.locator("[data-lab=anatomy] [data-stage]");
-      const png = await stage.screenshot();
-      const box = await stage.boundingBox();
+      const png = whole ? await page.screenshot() : await stage.screenshot();
+      const box = whole ? spec.viewport : await stage.boundingBox();
       data.anatomy[theme] = save(join(out, `anatomy-${theme}.webp`), await webp(page, png), "image");
       data.anatomy.ratio = `${Math.round(box.width)} / ${Math.round(box.height)}`;
 
-      const m = await measure(page, spec.parts);
+      const m = await measure(page, spec.parts, whole);
       spec.parts.forEach((p, i) => {
         if (m[i].missing) throw new Error(`${slug}: جزء «${p.name}» با ${p.sel} پیدا نشد`);
         const part = data.parts[i] ??= { name: p.name, box: m[i].box, metrics: [], contrast: {} };
@@ -219,7 +223,7 @@ try {
         if (p.contrast) part.contrast[theme] = { fg: hex(m[i].v.color), bg: hex(m[i].v.bg), ratio: Math.round(ratio(m[i].v.color, m[i].v.bg) * 100) / 100 };
       });
       if (theme === "light") {
-        const t = await page.locator(`[data-lab=anatomy] [data-stage] ${spec.a11y.target}`).first().boundingBox();
+        const t = await page.locator(whole ? spec.a11y.target : `[data-lab=anatomy] [data-stage] ${spec.a11y.target}`).first().boundingBox();
         data.a11y.target = { w: Math.round(t.width * 10) / 10, h: Math.round(t.height * 10) / 10 };
       }
 
@@ -227,18 +231,27 @@ try {
       await page.goto(`${BASE}/test/spec/${slug}/?show=states&theme=${theme}`);
       await ready(page);
       for (const [i, st] of spec.states.entries()) {
-        const cell = page.locator(`[data-state="${st.key}"]`);
+        if (whole) {
+          await page.goto(`${BASE}/test/spec/${slug}/?show=${encodeURIComponent(`state:${st.key}`)}&theme=${theme}`);
+          await ready(page);
+        }
+        const cell = page.locator(`[data-lab-state="${st.key}"]`);
         const target = cell.locator("[data-target]").first();
         const t = (await target.count()) ? target : cell.locator("button, input, summary, a, [tabindex]").first();
+        // hover و فشردن روی عنصر دیدنی (رادیوی پنهان گزینه‌ها برچسبش را می‌خواهد)
+        const tv = (await target.count()) ? target : cell.locator("button, label, summary, a, input, [tabindex]").filter({ visible: true }).first();
         await page.mouse.move(0, 0);
-        if (st.act === "hover") await t.hover();
-        if (st.act === "press") { await t.hover(); await page.mouse.down(); }
+        if (st.act === "hover") await tv.hover();
+        if (st.act === "press") { await tv.hover(); await page.mouse.down(); }
         if (st.act === "focus") {
           // فوکوس با کیبورد تا :focus-visible فعال شود: آخرین تعامل باید کلید باشد، نه ماوس
-          for (let n = 0; n < 60 && !(await t.evaluate((el) => el === document.activeElement)); n++) await page.keyboard.press("Tab");
+          // با Tab واقعی تا فوکوس به این خانه برسد (data-target اگر هست؛ وگرنه هر عنصری داخل خانه، مثل رادیوی انتخاب‌شده)
+          const hasTarget = (await target.count()) > 0;
+          const inside = () => (hasTarget ? target : cell).evaluate((el) => el === document.activeElement || el.contains(document.activeElement));
+          for (let n = 0; n < 60 && !(await inside()); n++) await page.keyboard.press("Tab");
         }
         await page.waitForTimeout(80);
-        const img = await webp(page, await cell.screenshot({ animations: "disabled" }));
+        const img = await webp(page, whole ? await page.screenshot({ animations: "disabled" }) : await cell.screenshot({ animations: "disabled" }));
         const s = (data.states[i] ??= { key: st.key, img: {} });
         s.img[theme] = save(join(out, `state-${st.key}-${theme}.webp`), img, "image");
         if (st.act === "press") await page.mouse.up();
@@ -250,7 +263,7 @@ try {
       // هر کدام زمان خودش را دارد؛ ffmpeg با concat و مدت هر فریم، ویدیوی ۳۰ فریمی یکنواخت می‌سازد
       for (const [i, mo] of spec.motion.entries()) {
         const tmp = mkdtempSync(join(tmpdir(), "kashi-media-"));
-        const vctx = await browser.newContext({ viewport: VIDEO, deviceScaleFactor: 2, locale: "fa-IR" });
+        const vctx = await browser.newContext({ viewport: spec.viewport ?? VIDEO, deviceScaleFactor: 2, locale: "fa-IR" });
         const vp = await vctx.newPage();
         await vp.goto(`${BASE}/test/spec/${slug}/?show=${encodeURIComponent(`motion:${mo.key}`)}&theme=${theme}`);
         await ready(vp);
@@ -267,10 +280,14 @@ try {
             frames.push({ file, t });
           }
         })();
-        await run(vp, mo.steps, `[data-lab="motion:${mo.key}"]`);
+        try {
+          await run(vp, mo.steps, `[data-lab="motion:${mo.key}"]`);
+        } finally {
+          // خطای سناریو گزارش شود، نه خطای عکس نیمه‌کارهٔ حلقه
+          recording = false;
+          await loop.catch(() => {});
+        }
         const s1 = Date.now() / 1000;
-        recording = false;
-        await loop;
         await vctx.close();
         if (!frames.length) throw new Error(`${slug}/${mo.key}: هیچ فریمی ضبط نشد`);
         // فهرست concat: هر فریم تا فریم بعد (یا پایان سناریو) روی صفحه می‌ماند

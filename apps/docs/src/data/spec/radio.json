@@ -1,0 +1,371 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/radio/anatomy-light.webp",
+  "ratio": "305 / 255",
+  "dark": "/spec/radio/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "عنوان گروه",
+   "box": {
+    "x": 0.5231234618539786,
+    "y": 0.25108808925396925,
+    "w": 0.21436628383921247,
+    "h": 0.07411267087598848
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-type-label-size"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-type-label-size)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-type-label-weight"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-type-label-weight)"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3e4350",
+     "bg": "#ffffff",
+     "ratio": 9.89
+    },
+    "dark": {
+     "fg": "#d5d9e2",
+     "bg": "#07080a",
+     "ratio": 14.17
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "دایره",
+   "box": {
+    "x": 0.6784249384741592,
+    "y": 0.3762030282596702,
+    "w": 0.05906480721903199,
+    "h": 0.07061852510267884
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 18,
+     "tokens": [
+      "--k-radio-size-default"
+     ],
+     "hooks": [
+      "--k-radio-size"
+     ],
+     "source": "inline-size: var(--k-radio-size, var(--k-radio-size-default))"
+    },
+    {
+     "k": "height",
+     "value": 18,
+     "tokens": [
+      "--k-radio-size-default"
+     ],
+     "hooks": [
+      "--k-radio-size"
+     ],
+     "source": "block-size: var(--k-radio-size, var(--k-radio-size-default))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-input"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-input)"
+    },
+    {
+     "k": "border-color",
+     "value": [
+      132,
+      143,
+      167,
+      255
+     ],
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "border-color: var(--k-border-secondary)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-muted"
+     ],
+     "hooks": [],
+     "source": "background-color: var(--k-bg-muted)"
+    },
+    {
+     "k": "motion",
+     "value": "0.12s",
+     "tokens": [
+      "--k-duration-fast",
+      "--k-ease-spring"
+     ],
+     "hooks": [],
+     "source": "transition: border-color var(--k-duration-fast), background-color var(--k-duration-fast), box-shadow var(--k-duration-fast), scale var(--k-duration-fast) var(--k-ease-spring)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#000000",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#101216",
+     "border": "#5a637a"
+    }
+   }
+  },
+  {
+   "name": "برچسب",
+   "box": {
+    "x": 0.37356439704675964,
+    "y": 0.3722797768650769,
+    "w": 0.2786095159967186,
+    "h": 0.07846502789186538
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-weight-medium"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-medium)"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3e4350",
+     "bg": "#ffffff",
+     "ratio": 9.89
+    },
+    "dark": {
+     "fg": "#d5d9e2",
+     "bg": "#07080a",
+     "ratio": 14.17
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "توضیح",
+   "box": {
+    "x": 0.37356439704675964,
+    "y": 0.45859130754612887,
+    "w": 0.2786095159967186,
+    "h": 0.07846502789186538
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#07080a",
+     "ratio": 6.42
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/radio/state-default-light.webp",
+    "dark": "/spec/radio/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "selected",
+   "img": {
+    "light": "/spec/radio/state-selected-light.webp",
+    "dark": "/spec/radio/state-selected-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/radio/state-hover-light.webp",
+    "dark": "/spec/radio/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/radio/state-focus-light.webp",
+    "dark": "/spec/radio/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "error",
+   "img": {
+    "light": "/spec/radio/state-error-light.webp",
+    "dark": "/spec/radio/state-error-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/radio/state-disabled-light.webp",
+    "dark": "/spec/radio/state-disabled-dark.webp"
+   }
+  },
+  {
+   "key": "cards",
+   "img": {
+    "light": "/spec/radio/state-cards-light.webp",
+    "dark": "/spec/radio/state-cards-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "keyboard",
+   "dur": 2.5,
+   "src": {
+    "light": {
+     "webm": "/spec/radio/motion-keyboard-light.webm",
+     "mp4": "/spec/radio/motion-keyboard-light.mp4",
+     "poster": "/spec/radio/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/radio/motion-keyboard-dark.webm",
+     "mp4": "/spec/radio/motion-keyboard-dark.mp4",
+     "poster": "/spec/radio/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 144.8,
+   "h": 42
+  }
+ },
+ "bytes": 195381
+}

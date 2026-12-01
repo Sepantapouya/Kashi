@@ -26,7 +26,7 @@ const { slug } = Astro.params;
   <style is:global>
     body { margin: 0; background: var(--k-bg-primary); color: var(--k-text-primary); font-family: var(--k-font-sans); }
     :where([data-show]:not([data-show=""])) [data-lab] { display: none; }
-    [data-show="anatomy"] [data-lab="anatomy"], [data-show="states"] [data-lab="states"] { display: flex; }
+    [data-show="anatomy"] [data-lab="anatomy"], [data-show="states"] [data-lab="states"], [data-show^="state:"] [data-lab="states"] { display: flex; }
     [data-lab] { flex-wrap: wrap; gap: var(--k-space-4); padding: var(--k-space-4); }
     /* فضای خالی دور نمونه جای شماره‌های آناتومی است */
     .lab-stage { display: inline-flex; align-items: center; justify-content: center; padding: var(--k-space-16) var(--k-space-20); background: var(--k-bg-primary); }
@@ -42,12 +42,10 @@ const { slug } = Astro.params;
 </head>
 <body>
   <main>
-    <SpecLab slug={slug} client:load />
+    <SpecLab slug={slug} client:only="react" />
   </main>
   <script is:inline>
     if (document.documentElement.dataset.show.startsWith("motion:")) {
-      const sec = document.querySelector(`[data-lab="${CSS.escape(document.documentElement.dataset.show)}"]`);
-      if (sec) sec.style.display = "block";
       const c = Object.assign(document.createElement("div"), { className: "lab-cursor", hidden: true });
       const k = Object.assign(document.createElement("div"), { className: "lab-key" });
       document.body.append(c, k);
