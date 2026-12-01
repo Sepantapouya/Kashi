@@ -271,22 +271,36 @@ function buildData() {
     });
   }));
 
-  safe("Accordion", () => section(root, "Accordion · آکاردئون", "نسخهٔ ۲: هر پرسش یک کارت نرم و جدا، بدون حاشیه؛ یک یا چند بخش باز.", (h) => {
-    const item = (q, a, open) => F({ name: "Item", dir: "V", gap: 0, w: "fill", radius: "radius/xl", fill: "bg-secondary", clip: true, css: "k-accordion__item", cssCheck: ["radius", "bg"] }, [
-      // k-accordion__trigger: فاصلهٔ ۲۰/۲۴، متن ۱۵ Semibold
-      F({ name: "Trigger", dir: "H", gap: "space/4", py: "space/5", px: "space/6", w: "fill", align: "between", cross: "center", css: "k-accordion__trigger", cssCheck: ["pad", "gap"] }, [
-        T(q, { style: "Text md/Semibold", color: "text-primary", name: "Question", css: "k-accordion__trigger" }),
-        I(open ? "chevron-up" : "chevron-down", 20, "text-primary"),
-      ]),
-      open && F({ name: "Content", dir: "V", pt: 0, px: "space/6", pb: "space/5", w: "fill", css: "k-accordion__content", cssCheck: ["pad"] }, [T(a, { style: "Text md/Regular", color: "text-secondary", w: "fill", name: "Answer" })]),
-    ]);
+  safe("Accordion", () => section(root, "Accordion · آکاردئون", "نسخهٔ ۲: هر پرسش یک کارت نرم و جدا، بدون حاشیه؛ یک یا چند بخش باز. اندازهٔ sm، آیکون و توضیح، بخش غیرفعال.", (h) => {
+    const item = (q, a, open, o = {}) => {
+      const sm = o.size === "SM";
+      const titles = o.desc
+        ? F({ name: "Titles", dir: "V", gap: "space/0.5", w: "fill" }, [
+            T(q, { style: sm ? "Text sm/Semibold" : "Text md/Semibold", color: o.disabled ? "text-quaternary" : "text-primary", name: "Question" }),
+            T(o.desc, { style: "Text sm/Regular", color: "text-tertiary", name: "Description" }),
+          ])
+        : T(q, { style: sm ? "Text sm/Semibold" : "Text md/Semibold", color: o.disabled ? "text-quaternary" : "text-primary", name: "Question", ...(sm ? {} : { css: "k-accordion__trigger" }) });
+      return F({ name: o.disabled ? "Item · disabled" : "Item", dir: "V", gap: 0, w: "fill", radius: "radius/xl", fill: "bg-secondary", clip: true, css: "k-accordion__item", cssCheck: ["radius", "bg"] }, [
+        // k-accordion__trigger: فاصلهٔ ۲۰/۲۴ (sm: ۱۲/۱۶)، متن ۱۵ Semibold (sm: ۱۴)
+        F({ name: "Trigger", dir: "H", gap: sm ? "space/3" : "space/4", py: sm ? "space/3" : "space/5", px: sm ? "space/4" : "space/6", w: "fill", align: "between", cross: "center", ...(sm ? {} : { css: "k-accordion__trigger", cssCheck: ["pad", "gap"] }) }, [
+          o.icon && I(o.icon, 20, "text-tertiary"),
+          titles,
+          I(open ? "chevron-up" : "chevron-down", 20, o.disabled ? "text-quaternary" : "text-primary"),
+        ]),
+        open && F({ name: "Content", dir: "V", pt: 0, px: sm ? "space/4" : "space/6", pb: sm ? "space/3" : "space/5", w: "fill", ...(sm ? {} : { css: "k-accordion__content", cssCheck: ["pad"] }) }, [T(a, { style: sm ? "Text sm/Regular" : "Text md/Regular", color: "text-secondary", w: "fill", name: "Answer" })]),
+      ]);
+    };
     componentSet(h, "Accordion", {
-      axes: { State: ["Collapsed", "Expanded"] },
-      build: (p) => F({ name: "Accordion", dir: "V", gap: "space/3", w: 480, css: "k-accordion", cssCheck: ["gap"] }, [
-        item("کاشی رایگان است؟", "بله. کاشی متن‌باز و با مجوز MIT است و در پروژه‌های تجاری هم می‌توانید از آن استفاده کنید.", p.State === "Expanded"),
-        item("با Vue هم کار می‌کند؟", "", false),
-        item("تقویم شمسی دارد؟", "", false),
-      ]),
+      axes: { State: ["Collapsed", "Expanded"], Size: ["MD", "SM"], Header: ["Title", "Icon + description"] },
+      build: (p) => {
+        const rich = p.Header !== "Title";
+        const o = (icon, desc, disabled) => ({ size: p.Size, icon: rich ? icon : undefined, desc: rich ? desc : undefined, disabled });
+        return F({ name: "Accordion", dir: "V", gap: p.Size === "SM" ? "space/2" : "space/3", w: p.Size === "SM" ? 360 : 480, ...(p.Size === "SM" ? {} : { css: "k-accordion", cssCheck: ["gap"] }) }, [
+          item("کاشی رایگان است؟", "بله. کاشی متن‌باز و با مجوز MIT است و در پروژه‌های تجاری هم می‌توانید از آن استفاده کنید.", p.State === "Expanded", o("info", "مجوز و هزینه")),
+          item("با Vue هم کار می‌کند؟", "", false, o("code", "Vue، Svelte و وب کامپوننت")),
+          item("تقویم شمسی دارد؟", "", false, o("calendar", "به‌زودی", rich)),
+        ]);
+      },
       docs: "accordion",
     });
   }));

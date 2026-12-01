@@ -257,7 +257,7 @@ export class KashiTabs extends HTMLBase {
  * در لایهٔ بالایی مرورگر نمایش داده می‌شود (overflow: hidden والدها آن را نمی‌برد) و اگر جا نباشد به سمت مقابل می‌رود.
  */
 export class KashiTooltip extends HTMLBase {
-  static observedAttributes = ["content", "placement"];
+  static observedAttributes = ["content", "placement", "heading", "shortcut", "disabled", "open"];
   private tip: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private key = uid("kashi-tip");
@@ -276,27 +276,35 @@ export class KashiTooltip extends HTMLBase {
       this.append(tip);
       this.tip = tip;
       const trigger = this.firstElementChild !== tip ? this.firstElementChild : null;
-      if (trigger) trigger.setAttribute("aria-describedby", [trigger.getAttribute("aria-describedby"), this.key].filter(Boolean).join(" "));
       this.addEventListener("mouseenter", () => this.show(Number(this.getAttribute("delay") ?? 300)));
+      this.trigger = trigger;
       this.addEventListener("mouseleave", () => this.hide());
       this.addEventListener("focusin", () => this.show(0));
       this.addEventListener("focusout", () => this.hide());
     }
     this.decorate();
+    if (this.hasAttribute("open")) this.open();
   }
   disconnectedCallback() {
     clearTimeout(this.timer);
     this.close();
   }
-  attributeChangedCallback() {
-    if (this.tip) this.decorate();
-    if (this.tip && !this.tip.hidden) this.place();
+  attributeChangedCallback(name: string) {
+    if (!this.tip) return;
+    this.decorate();
+    if (name === "open" || name === "disabled") {
+      if (this.hasAttribute("open") && !this.hasAttribute("disabled")) this.open();
+      else this.close();
+    }
+    if (!this.tip.hidden) this.place();
   }
+  private trigger: Element | null = null;
   private place = () => placeTip(this, this.tip!, (this.getAttribute("placement") as TipPlacement) || "top");
   private open() {
     const tip = this.tip!;
-    if (!tip.hidden) return;
+    if (!tip.hidden || this.hasAttribute("disabled")) return;
     tip.hidden = false;
+    emit(this, "kashi-toggle", { open: true });
     this.place();
     document.addEventListener("keydown", this.onKey);
     addEventListener("scroll", this.place, { capture: true, passive: true });
@@ -304,6 +312,9 @@ export class KashiTooltip extends HTMLBase {
   }
   private close() {
     if (!this.tip) return;
+    // با ویژگی open، راهنما کنترل‌شده است و hover یا فوکوس آن را نمی‌بندد
+    if (this.hasAttribute("open") && !this.hasAttribute("disabled") && this.isConnected) return;
+    if (!this.tip.hidden) emit(this, "kashi-toggle", { open: false });
     this.tip.hidden = true;
     unplaceTip(this.tip);
     document.removeEventListener("keydown", this.onKey);
@@ -312,9 +323,22 @@ export class KashiTooltip extends HTMLBase {
   }
 
   private decorate() {
+    const tip = this.tip!;
     const placement = this.getAttribute("placement");
-    this.tip!.className = `k-tooltip${placement && placement !== "top" ? ` k-tooltip--${placement}` : ""}`;
-    this.tip!.textContent = this.getAttribute("content") ?? "";
+    const heading = this.getAttribute("heading");
+    const shortcut = this.getAttribute("shortcut");
+    tip.className = `k-tooltip${placement && placement !== "top" ? ` k-tooltip--${placement}` : ""}${heading ? " k-tooltip--rich" : ""}`;
+    const content = esc(this.getAttribute("content") ?? "");
+    tip.innerHTML = (heading ? `<span class="k-tooltip__title">${esc(heading)}</span><span class="k-tooltip__body">${content}</span>` : content)
+      + (shortcut ? `<kbd class="k-tooltip__kbd" dir="ltr">${esc(shortcut)}</kbd>` : "");
+    // غیرفعال: راهنما به عنصر وصل نمی‌ماند تا صفحه‌خوان متن پنهان را نخواند
+    const t = this.trigger;
+    if (t) {
+      const ids = (t.getAttribute("aria-describedby") ?? "").split(" ").filter((x) => x && x !== this.key);
+      if (!this.hasAttribute("disabled")) ids.push(this.key);
+      if (ids.length) t.setAttribute("aria-describedby", ids.join(" "));
+      else t.removeAttribute("aria-describedby");
+    }
   }
   private show(wait: number) {
     clearTimeout(this.timer);
@@ -322,7 +346,7 @@ export class KashiTooltip extends HTMLBase {
   }
   private hide() {
     clearTimeout(this.timer);
-    this.timer = setTimeout(() => this.close(), 100);
+    this.timer = setTimeout(() => this.close(), Number(this.getAttribute("close-delay") ?? 100));
   }
   private onKey = (e: KeyboardEvent) => {
     if (e.key === "Escape") {

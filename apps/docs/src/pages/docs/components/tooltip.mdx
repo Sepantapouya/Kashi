@@ -5,7 +5,7 @@ description: توضیح کوتاه یک کنترل هنگام hover یا فوک�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { TooltipClipDemo, TooltipDemo, TooltipSidesDemo } from "../../../components/demos";
+import { TooltipClipDemo, TooltipDemo, TooltipMoreDemo, TooltipSidesDemo } from "../../../components/demos";
 
 ```tsx
 import { Tooltip } from "@kashi-ui/react";
@@ -48,6 +48,19 @@ import { Tooltip } from "@kashi-ui/react";
   <TooltipClipDemo client:load />
 </Demo>
 
+## میان‌بر، راهنمای غنی و کنترل
+
+`shortcut` میان‌بر کیبورد را با `<kbd>` کنار متن نشان می‌دهد. با `title` راهنما «غنی» می‌شود: یک عنوان و یکی دو جمله توضیح، تراز ابتدای خط (مثل rich tooltip در Material). با `open` و `onOpenChange` باز بودن را خودتان کنترل می‌کنید (مثلاً در یک تور آموزشی) و `disabled` راهنما را کامل خاموش می‌کند، حتی `aria-describedby` را.
+
+<Demo html={false} code={`<Tooltip content="ذخیرهٔ پیش‌نویس" shortcut="Ctrl+S">
+  <Button>ذخیره</Button>
+</Tooltip>
+<Tooltip title="سطل زباله" content="فایل‌های حذف‌شده تا ۳۰ روز…" open={pinned} onOpenChange={setPinned}>
+  <Button variant="tertiary" iconOnly aria-label="سطل زباله"><TrashIcon /></Button>
+</Tooltip>`}>
+  <TooltipMoreDemo client:load />
+</Demo>
+
 ## ویژگی‌ها
 
 <Props rows={[
@@ -55,6 +68,12 @@ import { Tooltip } from "@kashi-ui/react";
   ["children", "ReactElement", "", "یک عنصر فوکوس‌پذیر، معمولاً دکمه"],
   ["placement", '"top" | "bottom" | "start" | "end"', '"top"', "جایگاه خواسته‌شده؛ اگر جا نباشد سمت مقابل"],
   ["delay", "number", "300", "تأخیر نمایش با hover (میلی‌ثانیه)؛ با فوکوس فوری است"],
+  ["closeDelay", "number", "100", "تأخیر بستن پس از خروج ماوس یا فوکوس؛ فرصت رفتن نشانگر روی خود راهنما"],
+  ["open / defaultOpen", "boolean", "false", "حالت کنترل‌شده و کنترل‌نشده"],
+  ["onOpenChange", "(open: boolean) => void", "", "با هر باز و بسته شدن"],
+  ["disabled", "boolean", "false", "بدون راهنما و بدون aria-describedby"],
+  ["shortcut", "string", "", "میان‌بر کیبورد کنار متن، مثل \"Ctrl+S\""],
+  ["title", "ReactNode", "", "عنوان راهنمای غنی؛ content زیر آن"],
 ]} />
 
 ## دسترس‌پذیری

@@ -262,6 +262,11 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["content", "متن", "", "متن راهنما"],
       ["placement", "top | bottom | start | end", "top", "جای راهنما"],
       ["delay", "میلی‌ثانیه", "300", "تأخیر نمایش با hover"],
+      ["close-delay", "میلی‌ثانیه", "100", "تأخیر بستن پس از خروج"],
+      ["heading", "متن", "", "عنوان راهنمای غنی"],
+      ["shortcut", "متن", "", "میان‌بر کیبورد، مثل Ctrl+S"],
+      ["open", "boolean", "", "همیشه باز (کنترل‌شده)؛ رویداد kashi-toggle با { open }"],
+      ["disabled", "boolean", "", "خاموش، بدون aria-describedby"],
     ],
     note: "راهنما در لایهٔ بالایی مرورگر نمایش داده می‌شود؛ `overflow: hidden` والدها آن را نمی‌برد و اگر جا نباشد به سمت مقابل می‌رود.",
   },
@@ -1123,8 +1128,10 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     attrs: [
       ["type", "single | multiple", "multiple", "single: باز شدن هر بخش بقیه را می‌بندد"],
       ["flush", "بولی", "", "بدون پس‌زمینه، با خط جداکننده"],
+      ["size", "sm | md", "md", "فشرده برای فیلترها"],
+      ["data-description / data-disabled / data-value", "روی هر فرزند", "", "یک خط توضیح زیر عنوان، قفل کردن بخش، شناسهٔ بخش"],
     ],
-    api: [["kashi-toggle", "detail: { index, open }"]],
+    api: [["kashi-toggle", "detail: { index, value, open }"]],
   },
   "/docs/components/checkbox/": {
     tags: ["kashi-checkbox"],

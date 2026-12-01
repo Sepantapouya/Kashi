@@ -194,15 +194,18 @@ function buildFeedback() {
     });
   }));
 
-  safe("Tooltip", () => section(root, "Tooltip · تولتیپ", "چهار جهت؛ با فوکوس کیبورد هم باز می‌شود و با Esc بسته.", (h) => {
+  safe("Tooltip", () => section(root, "Tooltip · تولتیپ", "چهار جهت؛ با فوکوس کیبورد هم باز می‌شود و با Esc بسته. میان‌بر (shortcut) و راهنمای غنی (title).", (h) => {
     componentSet(h, "Tooltip", {
-      axes: { Placement: ["Top", "Bottom", "Start", "End"], Style: ["Short", "Rich"] },
+      axes: { Placement: ["Top", "Bottom", "Start", "End"], Style: ["Short", "Shortcut", "Rich"] },
       build: (p) => {
         const rich = p.Style === "Rich";
+        // k-tooltip__kbd: زمینهٔ ۱۶٪ رنگ متن، گوشهٔ sm، فونت mono
+        const kbd = p.Style === "Shortcut" && F({ name: "Shortcut", dir: "H", px: "space/1", radius: "radius/sm", fill: "bg-primary", fillOpacity: 0.16, cross: "center" }, [T("Ctrl+S", { style: "Text xs/Medium", color: "bg-primary", ltr: true, name: "Key" })]);
         // ارتفاع راهنمای کوتاه در CSS دقیقاً ۳۱ است (خط ۱٫۶)
-        const bubble = F({ name: "Bubble", dir: "V", gap: 2, px: "space/3", py: rich ? "space/3" : undefined, h: rich ? undefined : 31, align: "center", radius: "radius/md", fill: "text-primary", shadow: "Shadow/lg", w: rich ? 240 : undefined }, [
-          T(rich ? "میانبرهای کیبورد" : "کپی لینک", { style: rich ? "Text xs/Semibold" : "Text xs/Medium", color: "bg-primary", name: "Text" }),
+        const bubble = F({ name: "Bubble", dir: kbd ? "H" : "V", gap: kbd ? "space/2" : 2, px: "space/3", py: rich ? "space/2" : undefined, h: rich ? undefined : 31, align: "center", cross: "center", radius: "radius/md", fill: "text-primary", shadow: "Shadow/lg", w: rich ? 240 : undefined }, [
+          T(rich ? "میانبرهای کیبورد" : kbd ? "ذخیره" : "کپی لینک", { style: rich ? "Text xs/Semibold" : "Text xs/Medium", color: "bg-primary", name: "Text" }),
           rich && T("برای دیدن همهٔ میانبرها کلید ? را بزنید.", { style: "Text xs/Regular", color: "bg-tertiary", w: "fill", name: "Description" }),
+          kbd,
         ]);
         const arrow = R({ w: 10, h: 10, fill: "text-primary", rotation: 45, name: "Arrow" });
         const vertical = p.Placement === "Top" || p.Placement === "Bottom";
