@@ -41,3 +41,8 @@ test("kashi-accordion: data-description، data-disabled، data-value و size", (
   s2.dispatchEvent(ev);
   assert.equal(ev.defaultPrevented, true, "کلیک روی بخش غیرفعال بازش نمی‌کند");
 });
+
+test("kashi-meter: «از» محلی به‌جای «/»", () => {
+  const m = mount('<kashi-meter label="فضا" value="70"></kashi-meter>');
+  assert.match(m.querySelector(".k-meter__value").textContent, /۷۰ از ۱۰۰/);
+});

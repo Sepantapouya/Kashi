@@ -46,3 +46,9 @@ test("RadioGroup: خطای گروه روی هر رادیو aria-invalid می‌�
   assert.equal((html.match(/class="k-radio"[^>]*aria-invalid="true"/g) ?? []).length, 2);
   assert.doesNotMatch(render(h(K.RadioGroup, { label: "ارسال" }, h(K.Radio, { value: "a", label: "الف" }))), /class="k-radio"[^>]*aria-invalid/);
 });
+
+test("Meter: مقدار «۷۰ از ۱۰۰» نوشته می‌شود، نه «۷۰ ۱۰۰»", () => {
+  const html = render(h(K.Meter, { label: "فضا", value: 70 }));
+  assert.match(html, /class="k-meter__value">۷۰ <span>از ۱۰۰<\/span>/);
+  assert.match(render(h(K.Meter, { label: "x", value: 1, labels: { of: "/" } })), /<span>\/ ۱۰۰<\/span>/);
+});

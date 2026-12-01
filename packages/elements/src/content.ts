@@ -456,7 +456,8 @@ export class KashiMeter extends HTMLBase {
     const box = this.box!;
     box.dataset.status = status;
     box.querySelector(".k-meter__label")!.textContent = label;
-    box.querySelector(".k-meter__value")!.innerHTML = `${esc(fmt(v))} <span>${esc(of ?? "/")} ${esc(fmt(max))}</span>`;
+    // «۷۰ از ۱۰۰» مثل نسخهٔ React؛ بدون ویژگی of، «از» از پیام‌های محلی
+    box.querySelector(".k-meter__value")!.innerHTML = `${esc(fmt(v))} <span>${esc(of != null ? `${of} ${fmt(max)}` : msg().common.of("", fmt(max)).trim())}</span>`;
     const track = box.querySelector<HTMLElement>(".k-meter__track")!;
     track.setAttribute("aria-valuenow", String(v));
     track.setAttribute("aria-valuemax", String(max));
