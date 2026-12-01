@@ -14,9 +14,9 @@ export const featured: {
   /** پیش‌نمایش کوچک داخل کارت */
   art: FeaturedArt;
 } = {
-  since: "2.22",
-  href: "/tokens/",
-  title: "توکن‌ها از یک منبع",
-  text: "هر رنگ، اندازه و نقش متن فقط یک بار نوشته می‌شود و CSS، فیگما، Flutter و DTCG همه از همان ساخته می‌شوند.",
-  art: "bars",
+  since: "2.23",
+  href: "/docs/web-components/",
+  title: "وب کامپوننت برای همه",
+  text: "هر ۸۸ کامپوننت کاشی حالا به شکل وب کامپوننت هم هست: ۱۱۵ عنصر بدون Shadow DOM، با نسخهٔ Vue و Svelte.",
+  art: "sheet",
 };
