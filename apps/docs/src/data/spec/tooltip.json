@@ -1,0 +1,261 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/tooltip/anatomy-light.webp",
+  "ratio": "480 / 248",
+  "dark": "/spec/tooltip/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "عنصر محرک",
+   "box": {
+    "x": 0.4583333333333333,
+    "y": 0.5806451612903226,
+    "w": 0.08333333333333333,
+    "h": 0.16129032258064516
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#5a637a"
+    }
+   }
+  },
+  {
+   "name": "حباب",
+   "box": {
+    "x": 0.24375,
+    "y": 0.42338709677419356,
+    "w": 0.5114583333333333,
+    "h": 0.12575604838709678
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 12,
+     "tokens": [
+      "--k-space-1_5",
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-1_5) var(--k-space-3)"
+    },
+    {
+     "k": "padding-block",
+     "value": 6,
+     "tokens": [
+      "--k-space-1_5",
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-1_5) var(--k-space-3)"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [
+      "--k-tooltip-radius"
+     ],
+     "source": "border-radius: var(--k-tooltip-radius, var(--k-radius-md))"
+    },
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-weight-medium"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-medium)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [
+      "--k-tooltip-bg"
+     ],
+     "source": "background: var(--k-tooltip-bg, var(--k-text-primary))"
+    },
+    {
+     "k": "color",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-primary"
+     ],
+     "hooks": [
+      "--k-tooltip-fg"
+     ],
+     "source": "color: var(--k-tooltip-fg, var(--k-bg-primary))"
+    },
+    {
+     "k": "motion",
+     "value": "0s",
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#ffffff",
+     "bg": "#0d0e11",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#07080a",
+     "bg": "#f6f7f9",
+     "ratio": 18.69
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0d0e11",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#07080a",
+     "bg": "#f6f7f9",
+     "border": "#07080a"
+    }
+   }
+  },
+  {
+   "name": "میان‌بر",
+   "box": {
+    "x": 0.26875,
+    "y": 0.4475806451612903,
+    "w": 0.061848958333333336,
+    "h": 0.07736895161290322
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 4,
+     "tokens": [
+      "--k-space-1"
+     ],
+     "hooks": [],
+     "source": "padding: 0 var(--k-space-1)"
+    },
+    {
+     "k": "radius",
+     "value": 6,
+     "tokens": [
+      "--k-radius-sm"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-sm)"
+    },
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0d0e11",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#07080a",
+     "bg": "#f6f7f9",
+     "border": "#07080a"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "short",
+   "img": {
+    "light": "/spec/tooltip/state-short-light.webp",
+    "dark": "/spec/tooltip/state-short-dark.webp"
+   }
+  },
+  {
+   "key": "shortcut",
+   "img": {
+    "light": "/spec/tooltip/state-shortcut-light.webp",
+    "dark": "/spec/tooltip/state-shortcut-dark.webp"
+   }
+  },
+  {
+   "key": "rich",
+   "img": {
+    "light": "/spec/tooltip/state-rich-light.webp",
+    "dark": "/spec/tooltip/state-rich-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "hover",
+   "dur": 3.9,
+   "src": {
+    "light": {
+     "webm": "/spec/tooltip/motion-hover-light.webm",
+     "mp4": "/spec/tooltip/motion-hover-light.mp4",
+     "poster": "/spec/tooltip/motion-hover-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/tooltip/motion-hover-dark.webm",
+     "mp4": "/spec/tooltip/motion-hover-dark.mp4",
+     "poster": "/spec/tooltip/motion-hover-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 40,
+   "h": 40
+  }
+ },
+ "bytes": 120415
+}

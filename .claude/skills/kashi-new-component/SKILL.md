@@ -42,6 +42,15 @@ Kashi is a monorepo (`packages/*`, `apps/docs`, `apps/figma-plugin`) where every
 | "New in" card | `src/data/featured.ts` must match the **current minor version** after each release (the `@kashi-ui/mcp` featured test breaks `npm run release` otherwise). Update it in the release PR or right after, not in the feature PR. |
 | Automatic | shadcn registry (`/r/<file>.json`), llms.txt and the MCP server are generated from the files above. Persian input pages need a `PAGE` entry in `src/data/registry.ts` only if they live on `persian/input`. |
 
+## 2b. Spec tabs (Material-level docs)
+
+A page listed in `apps/docs/src/data/specs.ts` gets three tabs (نمای کلی / مشخصات / دسترس‌پذیری) with anatomy, measured spec, states, motion videos and an accessibility spec. Nothing in them is typed by hand:
+
+1. Add the page to `SPECS` in `src/data/specs.ts`: parts (selector, the classes whose CSS rules define it, what to measure), states, motion steps, keyboard and screen-reader notes.
+2. Add a fixture to `src/components/SpecLab.tsx` (`anatomy`, one node per state, one per motion scene; `data-target` marks what the script hovers, focuses or clicks).
+3. Start the docs dev server and run `SPEC_BASE=http://127.0.0.1:<port> npm run media -w @kashi-ui/docs -- <slug>` (or build the site and run without `SPEC_BASE`). It writes `src/data/spec/<slug>.json` and `public/spec/<slug>/*` (WebP 2x, WebM + MP4 2x, posters) and fails if a file is over its size budget.
+4. Look at every image and video it made (light and dark) before committing; it is how the button focus-ring bug and the tooltip `<kbd>` gap bug were found.
+
 ## 3. Web component (`packages/elements`)
 
 Every interactive component gets a web component. Mirror the React behavior and reuse the same `k-*` classes so `@kashi-ui/css` styles both.

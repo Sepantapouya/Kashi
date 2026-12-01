@@ -1,0 +1,311 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/button/anatomy-light.webp",
+  "ratio": "276 / 168",
+  "dark": "/spec/button/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ظرف",
+   "box": {
+    "x": 0.28980585271976,
+    "y": 0.38095238095238093,
+    "w": 0.42038829456048,
+    "h": 0.23809523809523808
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [
+      "--k-control-height-md"
+     ],
+     "hooks": [
+      "--k-btn-height-md"
+     ],
+     "source": "block-size: var(--k-btn-height-md, var(--k-control-height-md))"
+    },
+    {
+     "k": "padding-inline",
+     "value": 14,
+     "tokens": [
+      "--k-control-padding-x-md"
+     ],
+     "hooks": [
+      "--k-btn-padding-md"
+     ],
+     "source": "padding-inline: var(--k-btn-padding-md, var(--k-control-padding-x-md))"
+    },
+    {
+     "k": "gap",
+     "value": 6,
+     "tokens": [
+      "--k-space-1_5"
+     ],
+     "hooks": [
+      "--k-btn-gap"
+     ],
+     "source": "gap: var(--k-btn-gap, var(--k-space-1_5))"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [
+      "--k-btn-radius"
+     ],
+     "source": "border-radius: var(--k-btn-radius, var(--k-radius-control))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [],
+     "hooks": [],
+     "source": "border: 1px solid transparent"
+    },
+    {
+     "k": "bg",
+     "value": [
+      11,
+      128,
+      119,
+      255
+     ],
+     "tokens": [
+      "--k-bg-brand"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-brand)"
+    },
+    {
+     "k": "motion",
+     "value": "0.12s",
+     "tokens": [
+      "--k-duration-fast",
+      "--k-ease-standard",
+      "--k-ease-spring"
+     ],
+     "hooks": [],
+     "source": "transition: background-color var(--k-duration-fast) var(--k-ease-standard),\n    color var(--k-duration-fast) var(--k-ease-standard),\n    border-color var(--k-duration-fast) var(--k-ease-standard),\n    box-shadow var(--k-duration-fast) var(--k-ease-standard),\n    scale var(--k-duration-fast) var(--k-ease-spring)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    }
+   }
+  },
+  {
+   "name": "آیکون ابتدا",
+   "box": {
+    "x": 0.5924605196128375,
+    "y": 0.4479166666666667,
+    "w": 0.0633950302824475,
+    "h": 0.10416666666666667
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 17.5,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 1.25em"
+    },
+    {
+     "k": "height",
+     "value": 17.5,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 1.25em"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "برچسب",
+   "box": {
+    "x": 0.344144450104715,
+    "y": 0.4583333333333333,
+    "w": 0.2265806305541405,
+    "h": 0.08333333333333333
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-type-button-size"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-type-button-size)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-type-button-weight"
+     ],
+     "hooks": [
+      "--k-btn-font-weight"
+     ],
+     "source": "font-weight: var(--k-btn-font-weight, var(--k-type-button-weight))"
+    },
+    {
+     "k": "line-height",
+     "value": 14,
+     "tokens": [
+      "--k-type-button-leading"
+     ],
+     "hooks": [],
+     "source": "line-height: var(--k-type-button-leading)"
+    },
+    {
+     "k": "color",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-text-on-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-on-brand)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    },
+    "dark": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/button/state-default-light.webp",
+    "dark": "/spec/button/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/button/state-hover-light.webp",
+    "dark": "/spec/button/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/button/state-focus-light.webp",
+    "dark": "/spec/button/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "pressed",
+   "img": {
+    "light": "/spec/button/state-pressed-light.webp",
+    "dark": "/spec/button/state-pressed-dark.webp"
+   }
+  },
+  {
+   "key": "loading",
+   "img": {
+    "light": "/spec/button/state-loading-light.webp",
+    "dark": "/spec/button/state-loading-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/button/state-disabled-light.webp",
+    "dark": "/spec/button/state-disabled-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "press",
+   "dur": 3.2,
+   "src": {
+    "light": {
+     "webm": "/spec/button/motion-press-light.webm",
+     "mp4": "/spec/button/motion-press-light.mp4",
+     "poster": "/spec/button/motion-press-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/button/motion-press-dark.webm",
+     "mp4": "/spec/button/motion-press-dark.mp4",
+     "poster": "/spec/button/motion-press-dark.webp"
+    }
+   }
+  },
+  {
+   "key": "keyboard",
+   "dur": 3.8,
+   "src": {
+    "light": {
+     "webm": "/spec/button/motion-keyboard-light.webm",
+     "mp4": "/spec/button/motion-keyboard-light.mp4",
+     "poster": "/spec/button/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/button/motion-keyboard-dark.webm",
+     "mp4": "/spec/button/motion-keyboard-dark.mp4",
+     "poster": "/spec/button/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 116,
+   "h": 40
+  }
+ },
+ "bytes": 185573
+}

@@ -6,7 +6,8 @@
     "dev": "node scripts/releases.mjs && astro dev --port 4400",
     "build": "node scripts/releases.mjs && astro build",
     "preview": "astro preview --port 4400",
-    "docs:build": "npm run build --prefix ../.. && node scripts/releases.mjs && astro build"
+    "docs:build": "npm run build --prefix ../.. && node scripts/releases.mjs && astro build",
+    "media": "node scripts/spec-media.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.1",
