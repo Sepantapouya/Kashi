@@ -2,7 +2,7 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type ReactNode } from "react";
-import { Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
+import { Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { InboxIcon, MailIcon, PlusIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "@kashi-ui/icons/react";
 
@@ -405,6 +405,83 @@ FIXTURES["copy-button"] = {
   states: { idle: <CopyButton value="KASHI-2026" />, copied: <CopiedOnce />, icon: <CopyButton value="KASHI-2026" iconOnly /> },
   motion: { copy: <CopyButton value="KASHI-2026" /> },
 };
+
+/** تصویر ثابت برای رسانهٔ کارت: گرادیان SVG، بدون درخواست شبکه */
+const IMG = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b8077"/><stop offset="1" stop-color="#f4b740"/></linearGradient></defs><rect width="16" height="9" fill="url(#g)"/></svg>');
+const card = (extra: Record<string, unknown> = {}) => W("18rem",
+  <Card {...extra}>
+    <CardMedia src={IMG} alt="" />
+    <CardHeader><CardTitle>کارگاه تایپوگرافی فارسی</CardTitle><CardDescription>۵ جلسه · آنلاین</CardDescription></CardHeader>
+    <CardBody>ثبت‌نام تا پایان آذر باز است.</CardBody>
+  </Card>);
+FIXTURES.card = {
+  anatomy: card(),
+  states: { outlined: card(), elevated: card({ variant: "elevated" }), filled: card({ variant: "filled" }), hover: card({ interactive: true, "data-target": "" }) },
+  motion: {},
+};
+
+FIXTURES.divider = {
+  anatomy: W("20rem", <Divider label="یا" />),
+  states: {
+    plain: W("20rem", <Divider />),
+    vertical: <div style={{ display: "flex", alignItems: "center", gap: "var(--k-space-3)", blockSize: "2rem" }}><Button size="sm">برش</Button><Divider vertical /><Button size="sm">کپی</Button></div>,
+  },
+  motion: {},
+};
+
+const bg = () => <ButtonGroup aria-label="قالب متن"><Button>پررنگ</Button><Button>کج</Button><Button>زیرخط</Button></ButtonGroup>;
+FIXTURES["button-group"] = { anatomy: bg(), states: { default: bg(), hover: bg(), focus: bg() }, motion: {} };
+
+const meter = (v: number) => W("20rem", <Meter label="فضای ذخیره" value={v} warning={70} critical={90} />);
+FIXTURES.meter = { anatomy: meter(76), states: { ok: meter(40), warning: meter(76), critical: meter(95) }, motion: {} };
+
+const stat = (extra: Record<string, unknown> = {}) => W("18rem", <StatCard label="فروش این ماه" value="۱۸۴٬۵۰۰٬۰۰۰" unit="تومان" icon={<WalletIcon />} change={12} caption="نسبت به ماه قبل" {...extra} />);
+FIXTURES["stat-card"] = { anatomy: stat(), states: { up: stat(), down: stat({ change: -4 }), loading: stat({ loading: true }) }, motion: {} };
+
+const tl = () => W("20rem", <Timeline items={[
+  { title: "سفارش ثبت شد", time: "۱۰:۱۲", content: "پرداخت با کارت ملت.", tone: "success" },
+  { title: "بسته‌بندی", time: "۱۴:۳۰", tone: "brand" },
+  { title: "تحویل به پست", time: "فردا" },
+]} />);
+FIXTURES.timeline = { anatomy: tl(), states: { order: tl() }, motion: {} };
+
+const drawerBody = <div style={{ display: "grid", gap: "var(--k-space-3)" }}><Checkbox label="فقط موجود" defaultChecked /><Checkbox label="ارسال رایگان" /><Checkbox label="تخفیف‌دار" /></div>;
+const drw = (side?: "start" | "end") => (
+  <Drawer open onOpenChange={() => {}} side={side} title="فیلترها" description="نتیجه‌ها با هر تغییر به‌روز می‌شوند."
+    footer={<><Button variant="secondary">پاک کردن</Button><Button variant="primary">نمایش ۲۴ نتیجه</Button></>}>{drawerBody}</Drawer>
+);
+function DrawerFlow() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button data-target="" onClick={() => setOpen(true)}>فیلترها</Button>
+      <Drawer open={open} onOpenChange={setOpen} title="فیلترها" description="نتیجه‌ها با هر تغییر به‌روز می‌شوند."
+        footer={<><Button variant="secondary" onClick={() => setOpen(false)}>پاک کردن</Button><Button variant="primary" onClick={() => setOpen(false)}>نمایش ۲۴ نتیجه</Button></>}>{drawerBody}</Drawer>
+    </>
+  );
+}
+FIXTURES.drawer = { anatomy: drw(), states: { end: drw(), start: drw("start") }, motion: { open: <DrawerFlow /> } };
+
+/** اعلان‌های ثابت برای عکس: بی‌نهایت می‌مانند */
+function ToastShots({ many = false }: { many?: boolean }) {
+  useEffect(() => {
+    if (many) {
+      toast.info("نسخهٔ تازه آماده است", { duration: Infinity });
+      toast.error("پرداخت ناموفق بود", { description: "مبلغ تا ۷۲ ساعت برمی‌گردد.", duration: Infinity });
+    }
+    toast.success("فایل حذف شد", { description: "گزارش-آذر.pdf", action: { label: "بازگرداندن", onClick: () => {} }, duration: Infinity });
+  }, [many]);
+  return <Toaster />;
+}
+function ToastFlow() {
+  return (
+    <>
+      <Button data-target="" onClick={() => toast.success("ذخیره شد", { description: "تغییرات اعمال شد.", duration: 4000 })}>ذخیره</Button>
+      <Toaster />
+    </>
+  );
+}
+FIXTURES.toast = { anatomy: <ToastShots />, states: { tones: <ToastShots many /> }, motion: { show: <ToastFlow /> } };
 
 export default function SpecLab({ slug }: { slug: string }) {
   const f = FIXTURES[slug];

@@ -739,6 +739,165 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-btn",
     },
   },
+  "/docs/components/card/": {
+    parts: [
+      { name: "ظرف", sel: ".k-card", pin: { side: "bottom", at: 0.05 }, desc: "outlined (پیش‌فرض)، elevated یا filled؛ article معنایی.", css: [".k-card"], measure: ["radius", "border", "bg", "motion"] },
+      { name: "رسانه", sel: ".k-card__media", pin: { side: "top", at: 0.2 }, desc: "اختیاری؛ نسبت ثابت (ratio) تا بارگذاری عکس صفحه را نلرزاند.", css: [".k-card__media"], measure: ["height"] },
+      { name: "عنوان", sel: ".k-card__title", pin: { side: "top", at: 0.8 }, desc: "h3 به‌طور پیش‌فرض؛ با as سطحش را با صفحه هماهنگ کنید.", css: [".k-card__title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "توضیح", sel: ".k-card__description", pin: { side: "bottom", at: 0.8 }, desc: "یک یا دو خط.", css: [".k-card__description"], measure: ["font-size", "color"], contrast: true },
+      { name: "بدنه", sel: ".k-card__body", pin: { side: "bottom", at: 0.4 }, desc: "فاصلهٔ داخلی از padding (sm، md، lg).", css: [".k-card__body"], measure: ["padding-inline", "padding-block"] },
+    ],
+    states: [
+      { key: "outlined", label: "حاشیه‌دار", desc: "پیش‌فرض." },
+      { key: "elevated", label: "سایه‌دار", desc: "variant=\"elevated\"." },
+      { key: "filled", label: "پر", desc: "variant=\"filled\"." },
+      { key: "hover", label: "hover کارت تعاملی", desc: "interactive: کمی بالا می‌آید و سایه می‌گیرد.", act: "hover" },
+    ],
+    motion: [],
+    a11y: {
+      role: "article (عنصر بومی؛ با as قابل تغییر)",
+      keyboard: [["Tab", "به پیوند یا دکمهٔ داخل کارت"]],
+      sr: ["کارت تعاملی را با یک پیوند اصلی بسازید (عنوان)، نه با onClick روی کل کارت؛ پیوند می‌تواند با شبه‌عنصر کل کارت را بپوشاند.", "عکس تزئینی alt=\"\" می‌گیرد."],
+      target: ".k-card",
+    },
+  },
+  "/docs/components/divider/": {
+    parts: [
+      { name: "خط", sel: ".k-divider", pin: { side: "top", at: 0.1 }, desc: "role=separator.", css: [".k-divider"], measure: ["gap", "color"] },
+      { name: "برچسب", sel: ".k-divider > span", pin: { side: "bottom" }, desc: "اختیاری، مثل «یا».", css: [".k-divider > span"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "plain", label: "ساده", desc: "بدون برچسب." },
+      { key: "vertical", label: "عمودی", desc: "vertical بین دکمه‌ها یا ستون‌ها." },
+    ],
+    motion: [],
+    a11y: {
+      role: "separator (با aria-orientation در حالت عمودی)",
+      keyboard: [],
+      sr: ["فقط وقتی جداکننده معنا دارد از آن استفاده کنید؛ برای فاصلهٔ صرفاً دیداری از CSS (border یا gap)."],
+      target: ".k-divider",
+    },
+  },
+  "/docs/components/button-group/": {
+    parts: [
+      { name: "گروه", sel: ".k-btn-group", pin: { side: "bottom", at: 0.05 }, desc: "role=group؛ دکمه‌ها به هم چسبیده و گوشه‌ها فقط در دو سر.", css: [".k-btn-group"], measure: ["height", "radius"] },
+      { name: "دکمه", sel: ".k-btn-group > .k-btn:nth-child(2)", pin: { side: "top" }, desc: "همان Button؛ حاشیه‌های میانی یکی می‌شوند.", css: [".k-btn"], measure: ["padding-inline", "border"] },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "سه دکمهٔ هم‌وزن." },
+      HOVER,
+      FOCUS,
+    ],
+    motion: [],
+    a11y: {
+      role: "group با aria-label",
+      keyboard: [["Tab", "بین دکمه‌ها (هر کدام یک توقف)"]],
+      sr: ["aria-label گروه را بگذارید («قالب متن»).", "برای انتخاب یکی از چند گزینه SegmentedControl درست‌تر است."],
+      target: ".k-btn-group > .k-btn",
+    },
+  },
+  "/docs/components/meter/": {
+    parts: [
+      { name: "برچسب", sel: ".k-meter__label", pin: { side: "top", at: 0.7 }, desc: "aria-label سنجه.", css: [".k-meter__label"], measure: ["font-size", "color"], contrast: true },
+      { name: "مقدار", sel: ".k-meter__value", pin: { side: "top" }, desc: "«۷۰ از ۱۰۰» با ارقام فارسی.", css: [".k-meter__value"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "مسیر", sel: ".k-meter__track", pin: { side: "bottom", at: 0.1 }, desc: "role=meter.", css: [".k-meter__track"], measure: ["height", "radius", "bg"] },
+      { name: "آستانه", sel: ".k-meter__mark", pin: { side: "top" }, desc: "خط آستانهٔ هشدار.", css: [".k-meter__mark"], measure: ["width"] },
+      { name: "وضعیت", sel: ".k-meter__status", pin: { side: "bottom", at: 0.6 }, desc: "متن و آیکون، تا وضعیت فقط با رنگ گفته نشود.", css: [".k-meter__status"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "ok", label: "مجاز", desc: "زیر آستانهٔ هشدار." },
+      { key: "warning", label: "نزدیک سقف", desc: "از warning به بالا." },
+      { key: "critical", label: "تقریباً پر", desc: "از critical به بالا." },
+    ],
+    motion: [],
+    a11y: {
+      role: "meter با aria-valuenow، aria-valuemin، aria-valuemax و aria-valuetext",
+      keyboard: [],
+      sr: ["aria-valuetext کامل است: «۷۰ از ۱۰۰، ۷۰٪، نزدیک به سقف».", "برای پیشرفت یک کار از Progress استفاده کنید، نه Meter."],
+      target: ".k-meter__track",
+    },
+  },
+  "/docs/components/stat-card/": {
+    parts: [
+      { name: "برچسب", sel: ".k-stat__label", pin: { side: "top", at: 0.7 }, desc: "چه چیزی اندازه گرفته شده.", css: [".k-stat__label"], measure: ["font-size", "color"], contrast: true },
+      { name: "مقدار", sel: ".k-stat__value", pin: { side: "top", at: 0.3 }, desc: "عدد اصلی، درشت؛ مقدار را قالب‌بندی‌شده بدهید (formatNumber).", css: [".k-stat__value"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "روند", sel: ".k-trend", pin: { side: "bottom" }, desc: "فلش و درصد؛ «۱۲٪ افزایش» برای صفحه‌خوان. با invertTrend کاهش سبز می‌شود.", css: [".k-trend", ".k-trend--up"], measure: ["font-size", "color"], contrast: true },
+      { name: "توضیح", sel: ".k-stat__foot > span:last-child", pin: { side: "bottom", at: 0.7 }, desc: "مقایسه با چه بازه‌ای.", css: [".k-stat__foot"], measure: ["color"], contrast: true },
+    ],
+    states: [
+      { key: "up", label: "افزایش", desc: "change مثبت." },
+      { key: "down", label: "کاهش", desc: "change منفی." },
+      { key: "loading", label: "بارگذاری", desc: "loading: اسکلت به‌جای عدد." },
+    ],
+    motion: [],
+    a11y: {
+      role: "محتوای ساده",
+      keyboard: [],
+      sr: ["جهت روند به‌صورت متن خوانده می‌شود («۱۲٪ افزایش»)، نه فقط فلش و رنگ."],
+      target: ".k-stat",
+    },
+  },
+  "/docs/components/timeline/": {
+    parts: [
+      { name: "نشانگر", sel: ".k-timeline__item:first-child .k-timeline__marker", pin: { side: "top" }, desc: "دایره با آیکون؛ tone رنگ آن است.", css: [".k-timeline__marker"], measure: ["width", "radius", "bg", "color"] },
+      { name: "عنوان", sel: ".k-timeline__item:first-child .k-timeline__title", pin: { side: "top", at: 0.7 }, desc: "رویداد.", css: [".k-timeline__title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "زمان", sel: ".k-timeline__item:first-child .k-timeline__time", pin: { side: "bottom" }, desc: "زمان یا تاریخ شمسی.", css: [".k-timeline__time"], measure: ["font-size", "color"], contrast: true },
+      { name: "محتوا", sel: ".k-timeline__item:first-child .k-timeline__content", pin: { side: "bottom", at: 0.7 }, desc: "اختیاری.", css: [".k-timeline__content"], measure: ["color"], contrast: true },
+    ],
+    states: [{ key: "order", label: "پیگیری سفارش", desc: "رنگ هر رویداد با tone." }],
+    motion: [],
+    a11y: {
+      role: "فهرست مرتب <ol>",
+      keyboard: [],
+      sr: ["ترتیب رویدادها همان ترتیب فهرست است؛ آیکون‌ها تزئینی‌اند و معنای tone باید در متن هم باشد."],
+      target: ".k-timeline__marker",
+    },
+  },
+  "/docs/components/drawer/": {
+    viewport: { width: 760, height: 460 },
+    parts: [
+      { name: "کشو", sel: ".k-drawer", pin: { side: "bottom", at: 0.1 }, desc: "<dialog> مودال چسبیده به لبهٔ انتها (چپ در RTL) یا ابتدا با side.", css: [".k-dialog", ".k-drawer"], measure: ["width", "bg", "motion"] },
+      { name: "سربرگ", sel: ".k-drawer__header", pin: { side: "top", at: 0.5 }, desc: "عنوان، توضیح و دکمهٔ بستن.", css: [".k-dialog__header"], measure: ["padding-inline", "gap"] },
+      { name: "بدنه", sel: ".k-drawer__body", pin: { side: "bottom", at: 0.5 }, desc: "اسکرول جدا از صفحه.", css: [".k-dialog__body"], measure: ["padding-inline"] },
+      { name: "پانویس", sel: ".k-drawer__footer", pin: { side: "bottom", at: 0.2 }, desc: "دکمه‌ها؛ چسبیده به پایین.", css: [".k-dialog__footer"], measure: ["gap"] },
+    ],
+    states: [
+      { key: "end", label: "انتها", desc: "پیش‌فرض." },
+      { key: "start", label: "ابتدا", desc: "side=\"start\" برای ناوبری." },
+    ],
+    motion: [
+      { key: "open", label: "باز و بسته شدن", desc: "از لبه می‌لغزد؛ Esc یا کلیک بیرون می‌بندد و فوکوس برمی‌گردد.", steps: [["wait", 300], ["move", "[data-target]"], ["click", "[data-target]"], ["wait", 1200], ["key", "Escape"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "dialog مودال (<dialog> با showModal)",
+      keyboard: [["Tab", "چرخش فوکوس داخل کشو"], ["Esc", "بستن و برگشت فوکوس"]],
+      sr: ["عنوان و توضیح با aria-labelledby و aria-describedby اعلام می‌شوند.", "بقیهٔ صفحه بی‌اثر (inert) است."],
+      target: ".k-dialog__close",
+    },
+  },
+  "/docs/components/toast/": {
+    viewport: { width: 720, height: 360 },
+    parts: [
+      { name: "اعلان", sel: ".k-toast", pin: { side: "top", at: 0.1 }, desc: "role=status (و alert برای خطا) در یک فهرست aria-live.", css: [".k-toast"], measure: ["width", "padding-inline", "gap", "radius", "border", "bg", "motion"] },
+      { name: "آیکون", sel: ".k-toast__icon", pin: { side: "top" }, desc: "نوع اعلان.", css: [".k-toast__icon"], measure: ["color"] },
+      { name: "عنوان", sel: ".k-toast__title", pin: { side: "top", at: 0.6 }, desc: "نتیجه در چند کلمه.", css: [".k-toast__title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "توضیح", sel: ".k-toast__description", pin: { side: "bottom", at: 0.6 }, desc: "اختیاری.", css: [".k-toast__description"], measure: ["font-size", "color"], contrast: true },
+      { name: "اقدام", sel: ".k-toast__action", pin: { side: "bottom" }, desc: "اختیاری، مثل «بازگرداندن»؛ اعلان با اقدام خودکار بسته نمی‌شود.", css: [".k-toast__action"], measure: ["font-size"] },
+      { name: "بستن", sel: ".k-toast__close", pin: { side: "top" }, desc: "برچسب «بستن».", css: [".k-toast__close"], measure: ["width"] },
+    ],
+    states: [
+      { key: "tones", label: "رنگ‌ها", desc: "موفق، خطا و اطلاع روی هم." },
+    ],
+    motion: [
+      { key: "show", label: "آمدن و رفتن", desc: "اعلان از پایین می‌لغزد؛ hover زمان‌سنج را نگه می‌دارد و Esc آن را می‌بندد.", steps: [["wait", 300], ["move", "[data-target]"], ["click", "[data-target]"], ["wait", 900], ["move", ".k-toast"], ["wait", 900], ["move", ".k-toast__close"], ["click", ".k-toast__close"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "status (یا alert برای خطا) داخل فهرست aria-live=polite",
+      keyboard: [["Tab", "به اقدام و دکمهٔ بستن"], ["Esc", "بستن اعلان فوکوس‌شده"]],
+      sr: ["اعلان بدون جابه‌جایی فوکوس خوانده می‌شود.", "زمان‌سنج با hover یا فوکوس متوقف می‌شود (WCAG 2.2.1)؛ اعلان دارای اقدام تا بستن دستی می‌ماند."],
+      target: ".k-toast__close",
+    },
+  },
 };
 
 /** نام کوتاه صفحه، کلید نمونه‌ها و پوشهٔ رسانه */

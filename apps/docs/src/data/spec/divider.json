@@ -1,0 +1,133 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/divider/anatomy-light.webp",
+  "ratio": "480 / 185",
+  "dark": "/spec/divider/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "خط",
+   "box": {
+    "x": 0.16666666666666666,
+    "y": 0.43360433604336046,
+    "w": 0.6666666666666666,
+    "h": 0.13279132791327913
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 12,
+     "tokens": [
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-3)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "برچسب",
+   "box": {
+    "x": 0.49130859375,
+    "y": 0.43360433604336046,
+    "w": 0.017415364583333332,
+    "h": 0.13279132791327913
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#07080a",
+     "ratio": 6.42
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "plain",
+   "img": {
+    "light": "/spec/divider/state-plain-light.webp",
+    "dark": "/spec/divider/state-plain-dark.webp"
+   }
+  },
+  {
+   "key": "vertical",
+   "img": {
+    "light": "/spec/divider/state-vertical-light.webp",
+    "dark": "/spec/divider/state-vertical-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 320,
+   "h": 24.5
+  }
+ },
+ "bytes": 10342
+}
