@@ -3,6 +3,7 @@ title: "اپ فارسی و راست‌به‌چپ در Flutter؛ از Locale ت�
 seoTitle: "اپ فارسی و راست‌به‌چپ در Flutter: فونت، RTL و تاریخ شمسی"
 description: "راهنمای ساخت اپ فارسی در Flutter: فعال کردن راست‌به‌چپ با Locale، EdgeInsetsDirectional، فونت فارسی، ارقام فارسی، فیلدهای شماره و تقویم شمسی، با نمونه کد Dart."
 date: 2026-11-30
+updated: 2026-12-01
 category: "راهنما"
 tags: ["Flutter", "راست‌به‌چپ", "اپ موبایل", "تقویم شمسی"]
 coverAlt: "کاشی‌های سبزآبی با آیکون گوشی و کد، نماد ساخت اپ فارسی در Flutter"
@@ -104,14 +105,10 @@ Text('${toFaDigits(3)} کالا در سبد');
 
 ## راه کوتاه: پکیج Flutter کاشی
 
-همهٔ کارهای بالا در پکیج `kashi` آماده است: تم Material از توکن‌های کاشی، فونت کاشی در ۹ وزن، ابزارهای فارسی، فیلدهای شماره و انتخاب‌گر تاریخ شمسی. کد پکیج در [مخزن کاشی](https://github.com/Sepantapouya/Kashi/tree/main/packages/flutter) است و می‌توانید آن را مستقیم از گیت‌هاب اضافه کنید:
+همهٔ کارهای بالا در پکیج `kashi` آماده است: تم Material از توکن‌های کاشی، فونت کاشی در ۹ وزن، ابزارهای فارسی، فیلدهای شماره و انتخاب‌گر تاریخ شمسی. پکیج روی [pub.dev](https://pub.dev/packages/kashi) منتشر شده و با یک دستور اضافه می‌شود:
 
-```yaml
-dependencies:
-  kashi:
-    git:
-      url: https://github.com/Sepantapouya/Kashi.git
-      path: packages/flutter
+```bash
+flutter pub add kashi
 ```
 
 بعد فقط تم را عوض کنید:
