@@ -6,6 +6,8 @@
 .k-rating__star svg { inline-size: 100%; block-size: 100%; }
 .k-rating__star[data-filled] { color: var(--k-rating-color, var(--k-zafaran-400)); }
 .k-rating__star[data-half] svg .k-rating__half { fill: var(--k-rating-color, var(--k-zafaran-400)); }
+/* نیم‌ستاره از سمت ستاره‌های پر پر می‌شود: در RTL نیمهٔ راست (ستاره متقارن است، پس کل svg آینه می‌شود) */
+.k-rating__star[data-half]:dir(rtl) svg { scale: -1 1; }
 .k-rating__star:hover { scale: 1.12; }
 .k-rating__star:has(:focus-visible) { box-shadow: var(--k-ring-brand); }
 .k-rating[data-readonly] .k-rating__star { cursor: default; }
