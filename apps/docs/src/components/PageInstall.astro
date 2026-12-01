@@ -101,7 +101,9 @@ const inline = (t: string) => t.split("`").map((part, i) => (i % 2 ? `<code dir=
   for (const card of document.querySelectorAll<HTMLElement>("[data-pi]")) {
     // اولین بلوک کد صفحه همان import کامپوننت است؛ به زبانهٔ React منتقل می‌شود تا دو بار دیده نشود
     const head = card.closest(".page-head");
-    const first = head?.nextElementSibling;
+    // نوار تب‌های صفحه (نمای کلی/مشخصات/…) بین سربرگ و اولین بلوک کد است
+    let first = head?.nextElementSibling;
+    if (first?.matches(".doc-tabs")) first = first.nextElementSibling;
     const reactLine = card.querySelector<HTMLElement>("[data-pi-react]");
     const text = first?.matches("pre") ? first.textContent?.trim() ?? "" : "";
     if (reactLine && /^import[\s\S]*from "@kashi-ui\/react";?$/.test(text)) {
@@ -109,6 +111,13 @@ const inline = (t: string) => t.split("`").map((part, i) => (i % 2 ? `<code dir=
       reactLine.querySelector("[data-copy]")!.setAttribute("data-copy", text);
       (first as HTMLElement).hidden = true;
     }
+    // خط بلند (import چند کامپوننت) افقی اسکرول می‌شود؛ با کیبورد هم باید به آن رسید (WCAG 2.1.1)
+    const reach = () => {
+      for (const code of card.querySelectorAll<HTMLElement>(".pi__line code")) {
+        if (code.scrollWidth > code.clientWidth + 1) code.tabIndex = 0;
+        else code.removeAttribute("tabindex");
+      }
+    };
 
     const tabs = [...card.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
     const select = (key: string, focus = false) => {
@@ -119,6 +128,7 @@ const inline = (t: string) => t.split("`").map((part, i) => (i % 2 ? `<code dir=
         t.tabIndex = on ? 0 : -1;
         card.querySelector<HTMLElement>(`[data-panel="${t.dataset.tab}"]`)!.hidden = !on;
       }
+      reach();
       if (focus) tab.focus();
     };
     select(read("kashi-install-tab") ?? "react");
