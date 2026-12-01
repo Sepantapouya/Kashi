@@ -2,8 +2,9 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type ReactNode } from "react";
-import { Accordion, AccordionItem, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
-import { InboxIcon, MailIcon, PlusIcon, TrashIcon, UserIcon, WalletIcon } from "./icons";
+import { Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
+import { InboxIcon, MailIcon, PlusIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
+import { Icon } from "@kashi-ui/icons/react";
 
 interface Fixture {
   anatomy: ReactNode;
@@ -223,6 +224,186 @@ FIXTURES.dialog = {
     danger: dlg({ tone: "danger", size: "sm", title: "پروژه حذف شود؟", description: "همهٔ فایل‌ها برای همیشه حذف می‌شوند.", icon: <TrashIcon />, footer: <><Button variant="secondary">انصراف</Button><Button variant="danger">حذف</Button></> }, null),
   },
   motion: { open: <DialogFlow /> },
+};
+
+
+const alertX = (tone: string, title: string, body: string, extra: Record<string, unknown> = {}) => W("24rem",
+  <Alert tone={tone as "info"} title={title} onClose={() => {}} {...extra}>{body}</Alert>);
+FIXTURES.alert = {
+  anatomy: alertX("success", "پرداخت انجام شد", "رسید به ایمیل شما ارسال شد.", { actions: <Button size="sm">دیدن رسید</Button> }),
+  states: {
+    info: alertX("info", "نسخهٔ تازه آماده است", "صفحه را دوباره بارگذاری کنید."),
+    success: alertX("success", "ذخیره شد", "تغییرات اعمال شد."),
+    warning: alertX("warning", "فضای ذخیره رو به پایان است", "۹۰٪ فضا پر شده."),
+    error: alertX("error", "پرداخت ناموفق بود", "مبلغ تا ۷۲ ساعت برمی‌گردد."),
+    neutral: alertX("neutral", "یادداشت", "این پروژه بایگانی شده است."),
+  },
+  motion: { close: <ClosableAlert /> },
+};
+function ClosableAlert() {
+  const [open, setOpen] = useState(true);
+  return W("24rem", open ? <Alert tone="info" title="نسخهٔ تازه آماده است" onClose={() => setOpen(false)}>صفحه را دوباره بارگذاری کنید.</Alert> : <span style={{ color: "var(--k-text-tertiary)" }}>بسته شد.</span>);
+}
+
+const row = (node: ReactNode) => <div style={{ display: "flex", gap: "var(--k-space-2)", flexWrap: "wrap", alignItems: "center", justifyContent: "center", maxInlineSize: "26rem" }}>{node}</div>;
+const TONES = ["neutral", "brand", "success", "warning", "error", "info"] as const;
+FIXTURES.badge = {
+  anatomy: <Badge tone="brand" dot>جدید</Badge>,
+  states: {
+    tones: row(TONES.map((t) => <Badge key={t} tone={t}>{t}</Badge>)),
+    variants: row((["soft", "solid", "outline"] as const).map((v) => <Badge key={v} tone="brand" variant={v}>{v}</Badge>)),
+    sizes: row((["sm", "md", "lg"] as const).map((z) => <Badge key={z} tone="brand" size={z}>{z}</Badge>)),
+    remove: row(<Badge tone="neutral" onRemove={() => {}}>طراحی</Badge>),
+  },
+  motion: {},
+};
+
+FIXTURES.avatar = {
+  anatomy: <Avatar name="سارا احمدی" size="xl" status="online" />,
+  states: {
+    sizes: row((["xs", "sm", "md", "lg", "xl", "2xl"] as const).map((z) => <Avatar key={z} name="سارا احمدی" size={z} />)),
+    status: row((["online", "busy", "away", "offline"] as const).map((st) => <Avatar key={st} name="سارا احمدی" size="lg" status={st} />)),
+    square: row(<Avatar name="کاشی" size="lg" square brand />),
+    group: <AvatarGroup max={3}><Avatar name="سارا" /><Avatar name="علی" /><Avatar name="مریم" /><Avatar name="رضا" /><Avatar name="نگار" /></AvatarGroup>,
+  },
+  motion: {},
+};
+
+function ProgressFlow() {
+  const [v, setV] = useState(20);
+  return (
+    <div style={{ display: "grid", gap: "var(--k-space-4)", inlineSize: "20rem" }}>
+      <Progress label="آپلود فایل" value={v} showValue />
+      <Button size="sm" data-target="" onClick={() => setV((x) => (x >= 100 ? 20 : x + 40))}>ادامه</Button>
+    </div>
+  );
+}
+FIXTURES.progress = {
+  anatomy: W("20rem", <Progress label="آپلود فایل" value={40} showValue />),
+  states: {
+    value: W("20rem", <Progress label="آپلود فایل" value={40} showValue />),
+    indeterminate: W("20rem", <Progress label="در حال آماده‌سازی" />),
+    tones: <div style={{ display: "grid", gap: "var(--k-space-3)", inlineSize: "20rem" }}>{(["brand", "success", "warning", "error"] as const).map((t) => <Progress key={t} label={t} value={60} tone={t} />)}</div>,
+    circular: row(<><Progress variant="circular" label="آپلود" value={65} showValue /><Progress variant="circular" label="در حال بارگذاری" /></>),
+  },
+  motion: { fill: <ProgressFlow /> },
+};
+
+function PagerFlow({ start = 5 }: { start?: number }) {
+  const [p, setP] = useState(start);
+  return <Pagination page={p} total={20} onChange={setP} />;
+}
+FIXTURES.pagination = {
+  anatomy: <Pagination page={5} total={20} onChange={() => {}} />,
+  states: { middle: <Pagination page={5} total={20} onChange={() => {}} />, first: <Pagination page={1} total={20} onChange={() => {}} />, focus: <PagerFlow /> },
+  motion: { go: <PagerFlow start={1} /> },
+};
+
+/** پنل‌هایی که از ابتدای دکمه به سمت انتها (چپ در RTL) باز می‌شوند جا لازم دارند */
+const ROOM = { display: "flex", justifyContent: "flex-start", inlineSize: "24rem" } as const;
+const pop = (open?: boolean) => (
+  <div style={{ ...ROOM, paddingBlockEnd: open ? "12rem" : 0 }}>
+    <Popover open={open} onOpenChange={() => {}} title="اشتراک‌گذاری" trigger={<Button data-target="" iconStart={<UsersIcon />}>اشتراک‌گذاری</Button>}>
+      <Input label="ایمیل" type="email" placeholder="name@company.com" />
+    </Popover>
+  </div>
+);
+function PopFlow() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ ...ROOM, alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>
+      <Popover open={open} onOpenChange={setOpen} title="اشتراک‌گذاری" trigger={<Button data-target="" iconStart={<UsersIcon />}>اشتراک‌گذاری</Button>}>
+        <Input label="ایمیل" type="email" placeholder="name@company.com" />
+      </Popover>
+    </div>
+  );
+}
+FIXTURES.popover = { anatomy: pop(true), states: { open: pop(true) }, motion: { open: <PopFlow /> } };
+
+const menuItems = (
+  <>
+    <MenuItem icon={<Icon name="edit" />} shortcut="Ctrl+E">ویرایش</MenuItem>
+    <MenuItem icon={<Icon name="copy" />} shortcut="Ctrl+D">تکثیر</MenuItem>
+    <MenuItem icon={<Icon name="share" />}>اشتراک‌گذاری</MenuItem>
+    <MenuSeparator />
+    <MenuItem icon={<TrashIcon />} tone="danger">حذف</MenuItem>
+  </>
+);
+function OpenMenu() {
+  useEffect(() => { document.querySelector<HTMLButtonElement>("[data-lab] [aria-haspopup=menu]")?.click(); }, []);
+  return <div style={{ ...ROOM, paddingBlockEnd: "14rem" }}><DropdownMenu trigger={<Button>گزینه‌ها</Button>}>{menuItems}</DropdownMenu></div>;
+}
+FIXTURES["dropdown-menu"] = {
+  anatomy: <OpenMenu />,
+  states: { open: <OpenMenu /> },
+  motion: { keyboard: <div style={{ ...ROOM, alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}><DropdownMenu trigger={<Button>گزینه‌ها</Button>}>{menuItems}</DropdownMenu></div> },
+};
+
+const CRUMBS = [{ label: "خانه", href: "#" }, { label: "سفارش‌ها", href: "#" }, { label: "سفارش ۱۲۴۵" }];
+FIXTURES.breadcrumb = {
+  anatomy: <Breadcrumb items={CRUMBS} />,
+  states: {
+    default: <Breadcrumb items={CRUMBS} />,
+    collapsed: <Breadcrumb maxItems={3} items={[{ label: "خانه", href: "#" }, { label: "فروشگاه", href: "#" }, { label: "پوشاک", href: "#" }, { label: "مردانه", href: "#" }, { label: "پیراهن" }]} />,
+    focus: <Breadcrumb items={CRUMBS} />,
+  },
+  motion: {},
+};
+
+const STEPS = [{ title: "سبد خرید", description: "۳ کالا" }, { title: "ارسال" }, { title: "پرداخت" }];
+function StepFlow() {
+  const [c, setC] = useState(0);
+  return (
+    <div style={{ display: "grid", gap: "var(--k-space-6)", inlineSize: "26rem", justifyItems: "center" }}>
+      <Stepper current={c} steps={STEPS} />
+      <Button size="sm" variant="primary" data-target="" onClick={() => setC((x) => (x + 1) % 3)}>مرحلهٔ بعد</Button>
+    </div>
+  );
+}
+FIXTURES.stepper = {
+  anatomy: W("26rem", <Stepper current={1} steps={STEPS} />),
+  states: { horizontal: W("26rem", <Stepper current={1} steps={STEPS} />), vertical: W("16rem", <Stepper current={1} orientation="vertical" steps={STEPS} />) },
+  motion: { advance: <StepFlow /> },
+};
+
+const skel = () => (
+  <div style={{ display: "flex", gap: "var(--k-space-3)", alignItems: "center", inlineSize: "18rem" }}>
+    <Skeleton circle width={40} height={40} />
+    <div style={{ flex: 1 }}><Skeleton lines={2} /></div>
+  </div>
+);
+FIXTURES.skeleton = { anatomy: skel(), states: { card: skel() }, motion: {} };
+
+const empty = (preset?: "noData" | "noResults" | "error") => W("22rem",
+  <EmptyState icon={preset ? undefined : <InboxIcon />} preset={preset} title={preset ? undefined : "هنوز سفارشی ندارید"} description={preset ? undefined : "اولین سفارش که ثبت شود، این‌جا می‌آید."} actions={<Button size="sm" variant="primary">رفتن به فروشگاه</Button>} />);
+FIXTURES["empty-state"] = { anatomy: empty(), states: { noData: empty("noData"), noResults: empty("noResults"), error: empty("error") }, motion: {} };
+
+const banner = (tone: string) => W("30rem", <Banner tone={tone as "brand"} onClose={() => {}} actions={<Button size="sm" variant="secondary">جزئیات</Button>}>نسخهٔ ۳ کاشی منتشر شد.</Banner>);
+FIXTURES.banner = { anatomy: banner("brand"), states: { brand: banner("brand"), neutral: banner("neutral"), warning: banner("warning") }, motion: {} };
+
+const CHIPS = [{ value: "all", label: "همه", count: 24 }, { value: "new", label: "جدید", count: 6 }, { value: "sale", label: "حراج", count: 3 }, { value: "used", label: "دست دوم" }];
+const chips = (extra: Record<string, unknown> = {}, opts = CHIPS) => <ChipGroup aria-label="فیلتر" options={opts} defaultValue={["all"]} {...extra} />;
+FIXTURES.chips = {
+  anatomy: chips(),
+  states: { default: chips(), hover: chips(), focus: chips(), disabled: chips({}, CHIPS.map((o) => (o.value === "used" ? { ...o, disabled: true } : o))) },
+  motion: { toggle: chips({ defaultValue: [] }) },
+};
+
+FIXTURES.rating = {
+  anatomy: <Rating label="امتیاز شما" defaultValue={3} size="lg" />,
+  states: { default: <Rating label="امتیاز شما" defaultValue={3} size="lg" />, hover: <Rating label="امتیاز شما" defaultValue={3} size="lg" />, focus: <Rating label="امتیاز شما" defaultValue={3} size="lg" />, readonly: <Rating label="امتیاز" value={4.5} readOnly showValue /> },
+  motion: { rate: <Rating label="امتیاز شما" size="lg" /> },
+};
+
+/** «کپی شد» برای عکس: پس از hydrate دکمه را کلیک می‌کند (کلیپ‌بورد در آزمایشگاه شاید اجازه نداشته باشد) */
+function CopiedOnce() {
+  useEffect(() => { document.querySelector<HTMLButtonElement>("[data-lab-state=copied] .k-btn")?.click(); }, []);
+  return <CopyButton value="KASHI-2026" timeout={60_000} />;
+}
+FIXTURES["copy-button"] = {
+  anatomy: <CopyButton value="KASHI-2026" />,
+  states: { idle: <CopyButton value="KASHI-2026" />, copied: <CopiedOnce />, icon: <CopyButton value="KASHI-2026" iconOnly /> },
+  motion: { copy: <CopyButton value="KASHI-2026" /> },
 };
 
 export default function SpecLab({ slug }: { slug: string }) {

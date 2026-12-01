@@ -1,0 +1,165 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/rating/anatomy-light.webp",
+  "ratio": "328 / 160",
+  "dark": "/spec/rating/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ستاره",
+   "box": {
+    "x": 0.6585365853658537,
+    "y": 0.4,
+    "w": 0.0975609756097561,
+    "h": 0.2
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 32,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: var(--_s)"
+    },
+    {
+     "k": "height",
+     "value": 32,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: var(--_s)"
+    },
+    {
+     "k": "color",
+     "value": [
+      255,
+      165,
+      32,
+      255
+     ],
+     "tokens": [
+      "--k-border-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-border-primary)"
+    },
+    {
+     "k": "motion",
+     "value": "0.12s",
+     "tokens": [
+      "--k-duration-fast",
+      "--k-ease-emphasized"
+     ],
+     "hooks": [],
+     "source": "transition: color var(--k-duration-fast), scale var(--k-duration-fast) var(--k-ease-emphasized)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffa520",
+     "bg": "#ffffff",
+     "border": "#ffa520"
+    },
+    "dark": {
+     "color": "#ffa520",
+     "bg": "#07080a",
+     "border": "#ffa520"
+    }
+   }
+  },
+  {
+   "name": "ستارهٔ خالی",
+   "box": {
+    "x": 0.3475609756097561,
+    "y": 0.4,
+    "w": 0.0975609756097561,
+    "h": 0.2
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      177,
+      185,
+      201,
+      255
+     ],
+     "tokens": [
+      "--k-border-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-border-primary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#b1b9c9",
+     "bg": "#ffffff",
+     "border": "#b1b9c9"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#07080a",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/rating/state-default-light.webp",
+    "dark": "/spec/rating/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/rating/state-hover-light.webp",
+    "dark": "/spec/rating/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/rating/state-focus-light.webp",
+    "dark": "/spec/rating/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "readonly",
+   "img": {
+    "light": "/spec/rating/state-readonly-light.webp",
+    "dark": "/spec/rating/state-readonly-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "rate",
+   "dur": 3,
+   "src": {
+    "light": {
+     "webm": "/spec/rating/motion-rate-light.webm",
+     "mp4": "/spec/rating/motion-rate-light.mp4",
+     "poster": "/spec/rating/motion-rate-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/rating/motion-rate-dark.webm",
+     "mp4": "/spec/rating/motion-rate-dark.mp4",
+     "poster": "/spec/rating/motion-rate-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 32,
+   "h": 32
+  }
+ },
+ "bytes": 100728
+}

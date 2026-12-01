@@ -1,0 +1,208 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/badge/anatomy-light.webp",
+  "ratio": "222 / 155",
+  "dark": "/spec/badge/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ظرف",
+   "box": {
+    "x": 0.3601829053816391,
+    "y": 0.4129032258064516,
+    "w": 0.2796341892367218,
+    "h": 0.17419354838709677
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 27,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "padding-inline",
+     "value": 10,
+     "tokens": [
+      "--k-badge-padding-default"
+     ],
+     "hooks": [
+      "--k-badge-padding"
+     ],
+     "source": "padding-inline: var(--k-badge-padding, var(--k-badge-padding-default))"
+    },
+    {
+     "k": "gap",
+     "value": 4,
+     "tokens": [
+      "--k-space-1"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1)"
+    },
+    {
+     "k": "radius",
+     "value": 9999,
+     "tokens": [
+      "--k-radius-full"
+     ],
+     "hooks": [
+      "--k-badge-radius"
+     ],
+     "source": "border-radius: var(--k-badge-radius, var(--k-radius-full))"
+    },
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-weight-medium"
+     ],
+     "hooks": [
+      "--k-badge-font-weight"
+     ],
+     "source": "font-weight: var(--k-badge-font-weight, var(--k-weight-medium))"
+    },
+    {
+     "k": "bg",
+     "value": [
+      230,
+      251,
+      248,
+      255
+     ],
+     "tokens": [
+      "--k-bg-brand-subtle"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-brand-subtle)"
+    },
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-brand)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0a6b65",
+     "bg": "#e6fbf8",
+     "ratio": 5.91
+    },
+    "dark": {
+     "fg": "#4fd8cb",
+     "bg": "#07080a",
+     "ratio": 11.47
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#e6fbf8",
+     "border": "#0a6964"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#50d7cd"
+    }
+   }
+  },
+  {
+   "name": "نقطه",
+   "box": {
+    "x": 0.5632782272247626,
+    "y": 0.4806451612903226,
+    "w": 0.027013717903622933,
+    "h": 0.03870967741935484
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 6,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 0.375rem"
+    },
+    {
+     "k": "radius",
+     "value": 9999,
+     "tokens": [
+      "--k-radius-full"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-full)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#0a6b65",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#4fd8cb",
+     "border": "#4fd8cb"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "tones",
+   "img": {
+    "light": "/spec/badge/state-tones-light.webp",
+    "dark": "/spec/badge/state-tones-dark.webp"
+   }
+  },
+  {
+   "key": "variants",
+   "img": {
+    "light": "/spec/badge/state-variants-light.webp",
+    "dark": "/spec/badge/state-variants-dark.webp"
+   }
+  },
+  {
+   "key": "sizes",
+   "img": {
+    "light": "/spec/badge/state-sizes-light.webp",
+    "dark": "/spec/badge/state-sizes-dark.webp"
+   }
+  },
+  {
+   "key": "remove",
+   "img": {
+    "light": "/spec/badge/state-remove-light.webp",
+    "dark": "/spec/badge/state-remove-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 62.1,
+   "h": 27
+  }
+ },
+ "bytes": 38578
+}

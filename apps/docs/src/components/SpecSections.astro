@@ -174,13 +174,13 @@ const marker = (b: SpecData["parts"][number]["box"], i: number) => {
           {" "}<span class:list={["spec-pass", { "spec-warn": Math.min(data.a11y.target.w, data.a11y.target.h) < 44 }]}>هدف پیشنهادی ۴۴ (2.5.5 AAA): {Math.min(data.a11y.target.w, data.a11y.target.h) >= 44 ? "قبول" : "کوچک‌تر؛ در موبایل اندازهٔ lg"}</span>
         </dd></>}
       </dl>
-      <div class="table-wrap" role="region" aria-label="کلیدها" tabindex="0">
+      {spec.a11y.keyboard.length > 0 && <div class="table-wrap" role="region" aria-label="کلیدها" tabindex="0">
         <table class="ref-table">
           <caption class="k-sr-only">کیبورد</caption>
           <thead><tr><th scope="col">کلید</th><th scope="col">کار</th></tr></thead>
           <tbody>{spec.a11y.keyboard.map(([k, v]) => <tr><td><kbd dir="ltr">{k}</kbd></td><td>{v}</td></tr>)}</tbody>
         </table>
-      </div>
+      </div>}
       <h3>صفحه‌خوان</h3>
       <ul>{spec.a11y.sr.map((s) => <li>{s}</li>)}</ul>
       {data && data.parts.some((p) => p.contrast.light) && (

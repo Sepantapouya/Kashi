@@ -1,0 +1,203 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/breadcrumb/anatomy-light.webp",
+  "ratio": "419 / 156",
+  "dark": "/spec/breadcrumb/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "پیوند",
+   "box": {
+    "x": 0.7092285884810504,
+    "y": 0.41025641025641024,
+    "w": 0.09978364667263503,
+    "h": 0.1794871794871795
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    },
+    {
+     "k": "padding-inline",
+     "value": 8,
+     "tokens": [
+      "--k-space-1",
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-1) var(--k-space-2)"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-md)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#07080a",
+     "ratio": 6.42
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "جداکننده",
+   "box": {
+    "x": 0.47407490301402566,
+    "y": 0.41025641025641024,
+    "w": 0.22560429722470904,
+    "h": 0.1794871794871795
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 4,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "صفحهٔ فعلی",
+   "box": {
+    "x": 0.19098776484631452,
+    "y": 0.41025641025641024,
+    "w": 0.22579080871381677,
+    "h": 0.1794871794871795
+   },
+   "metrics": [
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#eceef2",
+     "ratio": 16.62
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#07080a",
+     "ratio": 18.69
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#eceef2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/breadcrumb/state-default-light.webp",
+    "dark": "/spec/breadcrumb/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "collapsed",
+   "img": {
+    "light": "/spec/breadcrumb/state-collapsed-light.webp",
+    "dark": "/spec/breadcrumb/state-collapsed-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/breadcrumb/state-focus-light.webp",
+    "dark": "/spec/breadcrumb/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 41.8,
+   "h": 28
+  }
+ },
+ "bytes": 30476
+}

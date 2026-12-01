@@ -201,7 +201,7 @@ try {
 
     for (const theme of THEMES) {
       const whole = !!spec.viewport;
-      const ctx = await browser.newContext({ deviceScaleFactor: 2, viewport: spec.viewport ?? { width: 900, height: 700 }, locale: "fa-IR" });
+      const ctx = await browser.newContext({ deviceScaleFactor: 2, viewport: spec.viewport ?? { width: 900, height: 700 }, locale: "fa-IR", permissions: ["clipboard-read", "clipboard-write"] });
       const page = await ctx.newPage();
       await page.goto(`${BASE}/test/spec/${slug}/?show=anatomy&theme=${theme}`);
       await ready(page);
@@ -263,7 +263,7 @@ try {
       // هر کدام زمان خودش را دارد؛ ffmpeg با concat و مدت هر فریم، ویدیوی ۳۰ فریمی یکنواخت می‌سازد
       for (const [i, mo] of spec.motion.entries()) {
         const tmp = mkdtempSync(join(tmpdir(), "kashi-media-"));
-        const vctx = await browser.newContext({ viewport: spec.viewport ?? VIDEO, deviceScaleFactor: 2, locale: "fa-IR" });
+        const vctx = await browser.newContext({ viewport: spec.viewport ?? VIDEO, deviceScaleFactor: 2, locale: "fa-IR", permissions: ["clipboard-read", "clipboard-write"] });
         const vp = await vctx.newPage();
         await vp.goto(`${BASE}/test/spec/${slug}/?show=${encodeURIComponent(`motion:${mo.key}`)}&theme=${theme}`);
         await ready(vp);
