@@ -44,7 +44,8 @@
 }
 .k-tabs__tab:hover { color: var(--k-text-primary); }
 .k-tabs__tab[aria-selected="true"] { color: var(--k-text-primary); }
-.k-tabs__tab:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+/* حلقهٔ داخلی: فهرست تب‌ها overflow-x: auto دارد و حلقهٔ بیرونی را از لبه‌ها می‌برید */
+.k-tabs__tab:focus-visible { outline: 2px solid transparent; box-shadow: inset var(--k-ring-brand); }
 .k-tabs__tab:disabled { color: var(--k-text-quaternary); cursor: not-allowed; }
 .k-tabs__tab .k-badge { font-size: var(--k-text-xs); padding-block: 0; }
 
