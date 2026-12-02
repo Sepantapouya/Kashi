@@ -1,0 +1,204 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/kanban/anatomy-light.webp",
+  "ratio": "896 / 431",
+  "dark": "/spec/kanban/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ستون",
+   "box": {
+    "x": 0.6458391462053571,
+    "y": 0.14849187935034802,
+    "w": 0.26487513950892855,
+    "h": 0.6844547563805105
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 237.328125,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "padding-inline",
+     "value": 12,
+     "tokens": [
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-3)"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-xl)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      246,
+      247,
+      249,
+      255
+     ],
+     "tokens": [
+      "--k-bg-secondary"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#f6f7f9",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#0b0c0f",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "کارت",
+   "box": {
+    "x": 0.6592320033482143,
+    "y": 0.2505800464037123,
+    "w": 0.23808942522321427,
+    "h": 0.21693735498839908
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 4,
+     "tokens": [
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-3)"
+    },
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [
+      "--k-radius-lg"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-lg)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "شمارنده",
+   "box": {
+    "x": 0.6636962890625,
+    "y": 0.17633410672853828,
+    "w": 0.026384626116071428,
+    "h": 0.05568445475638051
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#eceef2",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#121419",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "board",
+   "img": {
+    "light": "/spec/kanban/state-board-light.webp",
+    "dark": "/spec/kanban/state-board-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "keyboard",
+   "dur": 3.4,
+   "src": {
+    "light": {
+     "webm": "/spec/kanban/motion-keyboard-light.webm",
+     "mp4": "/spec/kanban/motion-keyboard-light.mp4",
+     "poster": "/spec/kanban/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/kanban/motion-keyboard-dark.webm",
+     "mp4": "/spec/kanban/motion-keyboard-dark.mp4",
+     "poster": "/spec/kanban/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 213.3,
+   "h": 93.5
+  }
+ },
+ "bytes": 310756
+}

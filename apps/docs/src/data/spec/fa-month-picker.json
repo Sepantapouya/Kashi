@@ -1,0 +1,186 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-month-picker/anatomy-light.webp",
+  "ratio": "448 / 348",
+  "dark": "/spec/fa-month-picker/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "سال",
+   "box": {
+    "x": 0.46536690848214285,
+    "y": 0.19791666666666666,
+    "w": 0.06926618303571429,
+    "h": 0.07543103448275862
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "ماه",
+   "box": {
+    "x": 0.6131068638392857,
+    "y": 0.3218390804597701,
+    "w": 0.20832170758928573,
+    "h": 0.11494252873563218
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 2.5rem"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-md)"
+    },
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "ماه انتخاب‌شده",
+   "box": {
+    "x": 0.39585658482142855,
+    "y": 0.5747126436781609,
+    "w": 0.20832170758928573,
+    "h": 0.11494252873563218
+   },
+   "metrics": [
+    {
+     "k": "bg",
+     "value": [
+      11,
+      128,
+      119,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "background: transparent"
+    },
+    {
+     "k": "color",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    },
+    "dark": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/fa-month-picker/state-default-light.webp",
+    "dark": "/spec/fa-month-picker/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/fa-month-picker/state-focus-light.webp",
+    "dark": "/spec/fa-month-picker/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 93.3,
+   "h": 40
+  }
+ },
+ "bytes": 59330
+}

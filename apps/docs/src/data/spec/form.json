@@ -1,0 +1,120 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/form/anatomy-light.webp",
+  "ratio": "544 / 789",
+  "dark": "/spec/form/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "فیلد",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.1648700063411541,
+    "w": 0.7058823529411765,
+    "h": 0.11386334812935954
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 6,
+     "tokens": [
+      "--k-control-field-gap"
+     ],
+     "hooks": [
+      "--k-field-gap"
+     ],
+     "source": "gap: var(--k-field-gap, var(--k-control-field-gap))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "پیام خطا",
+   "box": {
+    "x": 0.6451344209558824,
+    "y": 0.25477568167406467,
+    "w": 0.20780675551470587,
+    "h": 0.023957672796448955
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-type-hint-size"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-type-hint-size)"
+    },
+    {
+     "k": "color",
+     "value": [
+      193,
+      20,
+      32,
+      255
+     ],
+     "tokens": [
+      "--k-text-error"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-error)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#c11420",
+     "bg": "#ffffff",
+     "ratio": 6.2
+    },
+    "dark": {
+     "fg": "#ff6972",
+     "bg": "#07080a",
+     "ratio": 7.17
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#c11420",
+     "bg": "#ffffff",
+     "border": "#c11420"
+    },
+    "dark": {
+     "color": "#ff6972",
+     "bg": "#07080a",
+     "border": "#ff6972"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "errors",
+   "img": {
+    "light": "/spec/form/state-errors-light.webp",
+    "dark": "/spec/form/state-errors-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 384,
+   "h": 40
+  }
+ },
+ "bytes": 174288
+}

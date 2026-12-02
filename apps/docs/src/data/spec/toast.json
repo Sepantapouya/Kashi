@@ -1,0 +1,346 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/toast/anatomy-light.webp",
+  "ratio": "720 / 360",
+  "dark": "/spec/toast/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "اعلان",
+   "box": {
+    "x": 0.03333333333333333,
+    "y": 0.6027777777777777,
+    "w": 0.5333333333333333,
+    "h": 0.33055555555555555
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 384,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "padding-inline",
+     "value": 16,
+     "tokens": [
+      "--k-space-4"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-4)"
+    },
+    {
+     "k": "gap",
+     "value": 12,
+     "tokens": [
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-3)"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [
+      "--k-toast-radius"
+     ],
+     "source": "border-radius: var(--k-toast-radius, var(--k-radius-xl))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-secondary)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [
+      "--k-toast-bg"
+     ],
+     "source": "background: var(--k-toast-bg, var(--k-bg-elevated))"
+    },
+    {
+     "k": "motion",
+     "value": "0s",
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "آیکون",
+   "box": {
+    "x": 0.5152777777777777,
+    "y": 0.6555555555555556,
+    "w": 0.027777777777777776,
+    "h": 0.05555555555555555
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      63,
+      106,
+      33,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "color: var(--_accent)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3f6a21",
+     "bg": "#ffffff",
+     "border": "#3f6a21"
+    },
+    "dark": {
+     "color": "#89c951",
+     "bg": "#101216",
+     "border": "#89c951"
+    }
+   }
+  },
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.11527777777777778,
+    "y": 0.65,
+    "w": 0.38333333333333336,
+    "h": 0.06805555555555555
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "توضیح",
+   "box": {
+    "x": 0.11527777777777778,
+    "y": 0.7236111111111111,
+    "w": 0.38333333333333336,
+    "h": 0.06805555555555555
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#101216",
+     "ratio": 6.01
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "اقدام",
+   "box": {
+    "x": 0.4174045138888889,
+    "y": 0.8194444444444444,
+    "w": 0.08120659722222222,
+    "h": 0.06666666666666667
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#ffffff",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#101216",
+     "border": "#000000"
+    }
+   }
+  },
+  {
+   "name": "بستن",
+   "box": {
+    "x": 0.04861111111111111,
+    "y": 0.6333333333333333,
+    "w": 0.05,
+    "h": 0.1
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 36,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#000000"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "tones",
+   "img": {
+    "light": "/spec/toast/state-tones-light.webp",
+    "dark": "/spec/toast/state-tones-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "show",
+   "dur": 4.7,
+   "src": {
+    "light": {
+     "webm": "/spec/toast/motion-show-light.webm",
+     "mp4": "/spec/toast/motion-show-light.mp4",
+     "poster": "/spec/toast/motion-show-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/toast/motion-show-dark.webm",
+     "mp4": "/spec/toast/motion-show-dark.mp4",
+     "poster": "/spec/toast/motion-show-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 36,
+   "h": 36
+  }
+ },
+ "bytes": 171258
+}

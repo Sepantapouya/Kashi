@@ -1,0 +1,244 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/empty-state/anatomy-light.webp",
+  "ratio": "512 / 411",
+  "dark": "/spec/empty-state/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "تصویر",
+   "box": {
+    "x": 0.453125,
+    "y": 0.2726719415702982,
+    "w": 0.09375,
+    "h": 0.11685940353012782
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 48,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 3rem"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#b1b9c9"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.378631591796875,
+    "y": 0.4382227632379793,
+    "w": 0.242767333984375,
+    "h": 0.06390748630553865
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#07080a",
+     "ratio": 18.69
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "توضیح",
+   "box": {
+    "x": 0.272613525390625,
+    "y": 0.5216068167985393,
+    "w": 0.454803466796875,
+    "h": 0.05964698721850274
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-type-body-sm-size"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-type-body-sm-size)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#07080a",
+     "ratio": 6.42
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "اقدام",
+   "box": {
+    "x": 0.381378173828125,
+    "y": 0.6396835057821059,
+    "w": 0.23724365234375,
+    "h": 0.08764455264759587
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 12,
+     "tokens": [
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-3)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "noData",
+   "img": {
+    "light": "/spec/empty-state/state-noData-light.webp",
+    "dark": "/spec/empty-state/state-noData-dark.webp"
+   }
+  },
+  {
+   "key": "noResults",
+   "img": {
+    "light": "/spec/empty-state/state-noResults-light.webp",
+    "dark": "/spec/empty-state/state-noResults-dark.webp"
+   }
+  },
+  {
+   "key": "error",
+   "img": {
+    "light": "/spec/empty-state/state-error-light.webp",
+    "dark": "/spec/empty-state/state-error-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 121.5,
+   "h": 36
+  }
+ },
+ "bytes": 104944
+}

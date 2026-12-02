@@ -1,0 +1,125 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-address/anatomy-light.webp",
+  "ratio": "576 / 619",
+  "dark": "/spec/fa-address/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.7972276475694444,
+    "y": 0.10331693782318073,
+    "w": 0.06388346354166667,
+    "h": 0.04237608777903897
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "استان و شهر",
+   "box": {
+    "x": 0.1388888888888889,
+    "y": 0.17152226005801488,
+    "w": 0.7222222222222222,
+    "h": 0.10475469794425527
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "فیلدها",
+   "box": {
+    "x": 0.1388888888888889,
+    "y": 0.17152226005801488,
+    "w": 0.7222222222222222,
+    "h": 0.7251608021188044
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 16,
+     "tokens": [
+      "--k-space-4"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-4)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/fa-address/state-empty-light.webp",
+    "dark": "/spec/fa-address/state-empty-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 416,
+   "h": 40
+  }
+ },
+ "bytes": 80178
+}

@@ -1,0 +1,127 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/skeleton/anatomy-light.webp",
+  "ratio": "448 / 177",
+  "dark": "/spec/skeleton/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "خط متن",
+   "box": {
+    "x": 0.17857142857142858,
+    "y": 0.3912429378531073,
+    "w": 0.5267857142857143,
+    "h": 0.06779661016949153
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 12,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 0.8em"
+    },
+    {
+     "k": "radius",
+     "value": 6,
+     "tokens": [
+      "--k-radius-sm"
+     ],
+     "hooks": [
+      "--k-skeleton-radius"
+     ],
+     "source": "border-radius: var(--k-skeleton-radius, var(--k-radius-sm))"
+    },
+    {
+     "k": "bg",
+     "value": [
+      236,
+      238,
+      242,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary",
+      "--k-bg-tertiary"
+     ],
+     "hooks": [],
+     "source": "background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--k-text-primary) 6%, transparent), transparent) 0 0 / 200% 100% no-repeat,\n    var(--k-bg-tertiary)"
+    },
+    {
+     "k": "motion",
+     "value": "0s",
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#eceef2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#121419",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "دایره",
+   "box": {
+    "x": 0.7321428571428571,
+    "y": 0.3870056497175141,
+    "w": 0.08928571428571429,
+    "h": 0.22598870056497175
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 40,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 50,
+     "tokens": [],
+     "hooks": [],
+     "source": "border-radius: 50%"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#eceef2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#121419",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "card",
+   "img": {
+    "light": "/spec/skeleton/state-card-light.webp",
+    "dark": "/spec/skeleton/state-card-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 40,
+   "h": 40
+  }
+ },
+ "bytes": 6100
+}

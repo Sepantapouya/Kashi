@@ -1,0 +1,230 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-receipt/anatomy-light.webp",
+  "ratio": "512 / 552",
+  "dark": "/spec/fa-receipt/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "آیکون وضعیت",
+   "box": {
+    "x": 0.4453125,
+    "y": 0.1611771363893605,
+    "w": 0.109375,
+    "h": 0.1014148273910583
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 56,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 3.5rem"
+    },
+    {
+     "k": "color",
+     "value": [
+      63,
+      106,
+      33,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "color: var(--_tone)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3f6a21",
+     "bg": "#f3faeb",
+     "border": "#3f6a21"
+    },
+    "dark": {
+     "color": "#89c951",
+     "bg": "#101216",
+     "border": "#89c951"
+    }
+   }
+  },
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.406036376953125,
+    "y": 0.2843237125070741,
+    "w": 0.18792724609375,
+    "h": 0.04153933220147142
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 17,
+     "tokens": [
+      "--k-text-lg"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-lg)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      63,
+      106,
+      33,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "color: var(--_tone)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3f6a21",
+     "bg": "#ffffff",
+     "ratio": 6.37
+    },
+    "dark": {
+     "fg": "#89c951",
+     "bg": "#101216",
+     "ratio": 9.41
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3f6a21",
+     "bg": "#ffffff",
+     "border": "#3f6a21"
+    },
+    "dark": {
+     "color": "#89c951",
+     "bg": "#101216",
+     "border": "#89c951"
+    }
+   }
+  },
+  {
+   "name": "مبلغ",
+   "box": {
+    "x": 0.34478759765625,
+    "y": 0.3548387096774194,
+    "w": 0.3104248046875,
+    "h": 0.09507640067911714
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "مبلغ به حروف",
+   "box": {
+    "x": 0.30560302734375,
+    "y": 0.45715902659875496,
+    "w": 0.388824462890625,
+    "h": 0.038030560271646856
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#101216",
+     "ratio": 6.01
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "success",
+   "img": {
+    "light": "/spec/fa-receipt/state-success-light.webp",
+    "dark": "/spec/fa-receipt/state-success-dark.webp"
+   }
+  },
+  {
+   "key": "failed",
+   "img": {
+    "light": "/spec/fa-receipt/state-failed-light.webp",
+    "dark": "/spec/fa-receipt/state-failed-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 352,
+   "h": 424.2
+  }
+ },
+ "bytes": 143074
+}

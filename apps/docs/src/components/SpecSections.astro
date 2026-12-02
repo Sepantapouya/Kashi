@@ -174,13 +174,13 @@ const marker = (b: SpecData["parts"][number]["box"], i: number) => {
           {" "}<span class:list={["spec-pass", { "spec-warn": Math.min(data.a11y.target.w, data.a11y.target.h) < 44 }]}>هدف پیشنهادی ۴۴ (2.5.5 AAA): {Math.min(data.a11y.target.w, data.a11y.target.h) >= 44 ? "قبول" : "کوچک‌تر؛ در موبایل اندازهٔ lg"}</span>
         </dd></>}
       </dl>
-      <div class="table-wrap" role="region" aria-label="کلیدها" tabindex="0">
+      {spec.a11y.keyboard.length > 0 && <div class="table-wrap" role="region" aria-label="کلیدها" tabindex="0">
         <table class="ref-table">
           <caption class="k-sr-only">کیبورد</caption>
           <thead><tr><th scope="col">کلید</th><th scope="col">کار</th></tr></thead>
           <tbody>{spec.a11y.keyboard.map(([k, v]) => <tr><td><kbd dir="ltr">{k}</kbd></td><td>{v}</td></tr>)}</tbody>
         </table>
-      </div>
+      </div>}
       <h3>صفحه‌خوان</h3>
       <ul>{spec.a11y.sr.map((s) => <li>{s}</li>)}</ul>
       {data && data.parts.some((p) => p.contrast.light) && (
@@ -265,7 +265,7 @@ const marker = (b: SpecData["parts"][number]["box"], i: number) => {
   .spec-card p { margin: var(--k-space-2) 0 0; font-size: var(--k-type-body-sm-size); line-height: var(--k-type-body-sm-leading); }
   .spec-shot, .spec-video { position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); }
   .spec-shot img { display: block; max-inline-size: 100%; block-size: auto; }
-  .spec-video video { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 2 / 1; }
+  .spec-video video { display: block; inline-size: 100%; block-size: auto; }
   .spec-video__btn { position: absolute; inset-block-end: var(--k-space-2); inset-inline-start: var(--k-space-2); }
 
   .spec-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--k-space-2) var(--k-space-4); }

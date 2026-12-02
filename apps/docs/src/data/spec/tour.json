@@ -1,0 +1,186 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/tour/anatomy-light.webp",
+  "ratio": "760 / 460",
+  "dark": "/spec/tour/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "کارت",
+   "box": {
+    "x": 0.5427631578947368,
+    "y": 0.2847826086956522,
+    "w": 0.42105263157894735,
+    "h": 0.4339673913043478
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 320,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: min(20rem, calc(100vw - 2rem))"
+    },
+    {
+     "k": "padding-inline",
+     "value": 20,
+     "tokens": [
+      "--k-space-4",
+      "--k-space-5"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-4) var(--k-space-5)"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-xl)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "شمارهٔ مرحله",
+   "box": {
+    "x": 0.5703947368421053,
+    "y": 0.3217391304347826,
+    "w": 0.36578947368421055,
+    "h": 0.04565217391304348
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-brand)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#ffffff",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#101216",
+     "border": "#4fd8cb"
+    }
+   }
+  },
+  {
+   "name": "پیشرفت",
+   "box": {
+    "x": 0.6560032894736842,
+    "y": 0.6394021739130434,
+    "w": 0.07368421052631578,
+    "h": 0.006521739130434782
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 4,
+     "tokens": [],
+     "hooks": [],
+     "source": "gap: 4px"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#d5d9e2"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "step",
+   "img": {
+    "light": "/spec/tour/state-step-light.webp",
+    "dark": "/spec/tour/state-step-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "steps",
+   "dur": 3.9,
+   "src": {
+    "light": {
+     "webm": "/spec/tour/motion-steps-light.webm",
+     "mp4": "/spec/tour/motion-steps-light.mp4",
+     "poster": "/spec/tour/motion-steps-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/tour/motion-steps-dark.webm",
+     "mp4": "/spec/tour/motion-steps-dark.mp4",
+     "poster": "/spec/tour/motion-steps-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 320,
+   "h": 199.6
+  }
+ },
+ "bytes": 396576
+}

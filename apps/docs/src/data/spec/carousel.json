@@ -1,0 +1,146 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/carousel/anatomy-light.webp",
+  "ratio": "576 / 409",
+  "dark": "/spec/carousel/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "اسلاید",
+   "box": {
+    "x": 0.5138888888888888,
+    "y": 0.1565749235474006,
+    "w": 0.3472222222222222,
+    "h": 0.5694189602446483
+   },
+   "metrics": [
+    {
+     "k": "radius",
+     "value": 0,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "دکمه‌های قبلی و بعدی",
+   "box": {
+    "x": 0.1388888888888889,
+    "y": 0.7553516819571865,
+    "w": 0.13541666666666666,
+    "h": 0.08807339449541285
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 78,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "height",
+     "value": 36,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 0,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "نقطه‌ها",
+   "box": {
+    "x": 0.6944444444444444,
+    "y": 0.7700305810397553,
+    "w": 0.16666666666666666,
+    "h": 0.05871559633027523
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 0,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/carousel/state-default-light.webp",
+    "dark": "/spec/carousel/state-default-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "keyboard",
+   "dur": 3.5,
+   "src": {
+    "light": {
+     "webm": "/spec/carousel/motion-keyboard-light.webm",
+     "mp4": "/spec/carousel/motion-keyboard-light.mp4",
+     "poster": "/spec/carousel/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/carousel/motion-keyboard-dark.webm",
+     "mp4": "/spec/carousel/motion-keyboard-dark.mp4",
+     "poster": "/spec/carousel/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 78,
+   "h": 36
+  }
+ },
+ "bytes": 316316
+}

@@ -1,0 +1,76 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/qr-code/anatomy-light.webp",
+  "ratio": "320 / 288",
+  "dark": "/spec/qr-code/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "کد",
+   "box": {
+    "x": 0.25,
+    "y": 0.2222222222222222,
+    "w": 0.5,
+    "h": 0.5555555555555556
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 160,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "height",
+     "value": 160,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 0,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/qr-code/state-default-light.webp",
+    "dark": "/spec/qr-code/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "logo",
+   "img": {
+    "light": "/spec/qr-code/state-logo-light.webp",
+    "dark": "/spec/qr-code/state-logo-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 160,
+   "h": 160
+  }
+ },
+ "bytes": 54352
+}

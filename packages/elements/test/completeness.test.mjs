@@ -41,3 +41,15 @@ test("kashi-accordion: data-description، data-disabled، data-value و size", (
   s2.dispatchEvent(ev);
   assert.equal(ev.defaultPrevented, true, "کلیک روی بخش غیرفعال بازش نمی‌کند");
 });
+
+test("kashi-meter: «از» محلی به‌جای «/»", () => {
+  const m = mount('<kashi-meter label="فضا" value="70"></kashi-meter>');
+  assert.match(m.querySelector(".k-meter__value").textContent, /۷۰ از ۱۰۰/);
+});
+
+test("kashi-notification-list: خوانده‌نشده برای صفحه‌خوان", () => {
+  const el = mount('<kashi-notification-list></kashi-notification-list>');
+  el.items = [{ id: "a", title: "ارسال شد", time: new Date() }, { id: "b", title: "پرداخت", time: new Date(), read: true }];
+  const srs = [...el.querySelectorAll(".k-notif__main .k-sr-only")].map((x) => x.textContent);
+  assert.deepEqual(srs, [" خوانده‌نشده"]);
+});

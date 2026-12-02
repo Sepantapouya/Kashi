@@ -1,0 +1,67 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-date-tile/anatomy-light.webp",
+  "ratio": "333 / 314",
+  "dark": "/spec/fa-date-tile/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "کاشی تاریخ",
+   "box": {
+    "x": 0.24038687262312786,
+    "y": 0.2037506839775158,
+    "w": 0.5192262547537443,
+    "h": 0.5924986320449684
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 172.796875,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: calc(8rem * 1)"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-xl)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "sizes",
+   "img": {
+    "light": "/spec/fa-date-tile/state-sizes-light.webp",
+    "dark": "/spec/fa-date-tile/state-sizes-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 172.8,
+   "h": 186.1
+  }
+ },
+ "bytes": 45204
+}

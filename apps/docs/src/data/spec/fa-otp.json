@@ -1,0 +1,144 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-otp/anatomy-light.webp",
+  "ratio": "452 / 213",
+  "dark": "/spec/fa-otp/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "خانه",
+   "box": {
+    "x": 0.17699115044247787,
+    "y": 0.41794005289450487,
+    "w": 0.11504424778761062,
+    "h": 0.2811489861886571
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 52,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: var(--_s)"
+    },
+    {
+     "k": "height",
+     "value": 59.796875,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: calc(var(--_s) * 1.15)"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-control)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-control"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-control)"
+    },
+    {
+     "k": "font-size",
+     "value": 26,
+     "tokens": [],
+     "hooks": [],
+     "source": "font-size: calc(var(--_s) * 0.5)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#b1b9c9"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "خانهٔ فعال",
+   "box": {
+    "x": 0.4424778761061947,
+    "y": 0.41794005289450487,
+    "w": 0.11504424778761062,
+    "h": 0.2811489861886571
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#5a637a"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/fa-otp/state-empty-light.webp",
+    "dark": "/spec/fa-otp/state-empty-dark.webp"
+   }
+  },
+  {
+   "key": "filled",
+   "img": {
+    "light": "/spec/fa-otp/state-filled-light.webp",
+    "dark": "/spec/fa-otp/state-filled-dark.webp"
+   }
+  },
+  {
+   "key": "error",
+   "img": {
+    "light": "/spec/fa-otp/state-error-light.webp",
+    "dark": "/spec/fa-otp/state-error-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "type",
+   "dur": 2.5,
+   "src": {
+    "light": {
+     "webm": "/spec/fa-otp/motion-type-light.webm",
+     "mp4": "/spec/fa-otp/motion-type-light.mp4",
+     "poster": "/spec/fa-otp/motion-type-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/fa-otp/motion-type-dark.webm",
+     "mp4": "/spec/fa-otp/motion-type-dark.mp4",
+     "poster": "/spec/fa-otp/motion-type-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 292,
+   "h": 59.8
+  }
+ },
+ "bytes": 116863
+}

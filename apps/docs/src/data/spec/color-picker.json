@@ -1,0 +1,107 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/color-picker/anatomy-light.webp",
+  "ratio": "480 / 274",
+  "dark": "/spec/color-picker/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "رنگ‌های پیشنهادی",
+   "box": {
+    "x": 0.16666666666666666,
+    "y": 0.3245478920645787,
+    "w": 0.6666666666666666,
+    "h": 0.11683495921045126
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 8,
+     "tokens": [
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-2)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "نمونهٔ رنگ",
+   "box": {
+    "x": 0.7666666666666667,
+    "y": 0.3245478920645787,
+    "w": 0.06666666666666667,
+    "h": 0.11683495921045126
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 32,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 2rem"
+    },
+    {
+     "k": "radius",
+     "value": 9999,
+     "tokens": [
+      "--k-radius-full"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-full)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#0b8077",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#0b8077",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/color-picker/state-default-light.webp",
+    "dark": "/spec/color-picker/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/color-picker/state-focus-light.webp",
+    "dark": "/spec/color-picker/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 32,
+   "h": 32
+  }
+ },
+ "bytes": 83494
+}

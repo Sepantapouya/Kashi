@@ -1,0 +1,248 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/multi-select/anatomy-light.webp",
+  "ratio": "480 / 458",
+  "dark": "/spec/multi-select/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ظرف",
+   "box": {
+    "x": 0.16666666666666666,
+    "y": 0.1940247604106272,
+    "w": 0.6666666666666666,
+    "h": 0.17734729374850788
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 81.25,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "padding-inline",
+     "value": 10,
+     "tokens": [
+      "--k-space-1_5",
+      "--k-density"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-1_5) calc(0.625rem * var(--k-density))"
+    },
+    {
+     "k": "gap",
+     "value": 6,
+     "tokens": [
+      "--k-space-1_5"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1_5)"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [
+      "--k-input-radius"
+     ],
+     "source": "border-radius: var(--k-input-radius, var(--k-radius-control))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-control"
+     ],
+     "hooks": [
+      "--k-input-border"
+     ],
+     "source": "border: 1px solid var(--k-input-border, var(--k-border-control))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0b8077"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#22c2b4"
+    }
+   }
+  },
+  {
+   "name": "برچسب انتخاب",
+   "box": {
+    "x": 0.5961263020833333,
+    "y": 0.20930391187203712,
+    "w": 0.21429036458333334,
+    "h": 0.05893386992258109
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 27,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#e6fbf8",
+     "border": "#0a6964"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#50d7cd"
+    }
+   }
+  },
+  {
+   "name": "ورودی جستجو",
+   "box": {
+    "x": 0.2520833333333333,
+    "y": 0.28133419733296955,
+    "w": 0.5583333333333333,
+    "h": 0.07475870536475564
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "فهرست",
+   "box": {
+    "x": 0.16666666666666666,
+    "y": 0.38446846969748644,
+    "w": 0.6666666666666666,
+    "h": 0.37979605061218924
+   },
+   "metrics": [
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [
+      "--k-radius-lg"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-lg)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "value",
+   "img": {
+    "light": "/spec/multi-select/state-value-light.webp",
+    "dark": "/spec/multi-select/state-value-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/multi-select/state-focus-light.webp",
+    "dark": "/spec/multi-select/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "error",
+   "img": {
+    "light": "/spec/multi-select/state-error-light.webp",
+    "dark": "/spec/multi-select/state-error-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "pick",
+   "dur": 3.7,
+   "src": {
+    "light": {
+     "webm": "/spec/multi-select/motion-pick-light.webm",
+     "mp4": "/spec/multi-select/motion-pick-light.mp4",
+     "poster": "/spec/multi-select/motion-pick-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/multi-select/motion-pick-dark.webm",
+     "mp4": "/spec/multi-select/motion-pick-dark.mp4",
+     "poster": "/spec/multi-select/motion-pick-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 320,
+   "h": 81.3
+  }
+ },
+ "bytes": 184862
+}

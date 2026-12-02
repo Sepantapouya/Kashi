@@ -1,0 +1,198 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/chat/anatomy-light.webp",
+  "ratio": "576 / 424",
+  "dark": "/spec/chat/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "پیام کاربر",
+   "box": {
+    "x": 0.16666666666666666,
+    "y": 0.18860279220540022,
+    "w": 0.3119845920138889,
+    "h": 0.10984639186650459
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 16,
+     "tokens": [
+      "--k-space-2_5",
+      "--k-space-4"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-2_5) var(--k-space-4)"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-xl)"
+    },
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      11,
+      128,
+      119,
+      255
+     ],
+     "tokens": [
+      "--k-bg-secondary"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-secondary)"
+    },
+    {
+     "k": "color",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    },
+    "dark": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "پیام دستیار",
+   "box": {
+    "x": 0.2666829427083333,
+    "y": 0.45404648764136,
+    "w": 0.566650390625,
+    "h": 0.1725420856816591
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#f6f7f9",
+     "ratio": 18.01
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#0b0c0f",
+     "ratio": 18.25
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#f6f7f9",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#0b0c0f",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "اقدام‌ها",
+   "box": {
+    "x": 0.2666829427083333,
+    "y": 0.6360187129332892,
+    "w": 0.566650390625,
+    "h": 0.06601097727189008
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 2,
+     "tokens": [],
+     "hooks": [],
+     "source": "gap: 2px"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "thread",
+   "img": {
+    "light": "/spec/chat/state-thread-light.webp",
+    "dark": "/spec/chat/state-thread-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 28,
+   "h": 28
+  }
+ },
+ "bytes": 49044
+}

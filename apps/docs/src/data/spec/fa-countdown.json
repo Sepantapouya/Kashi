@@ -1,0 +1,98 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-countdown/anatomy-light.webp",
+  "ratio": "217 / 154",
+  "dark": "/spec/fa-countdown/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "زمان",
+   "box": {
+    "x": 0.36903560616981407,
+    "y": 0.41491085899513774,
+    "w": 0.2619287876603719,
+    "h": 0.17017828200972449
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3e4350",
+     "bg": "#ffffff",
+     "ratio": 9.89
+    },
+    "dark": {
+     "fg": "#d5d9e2",
+     "bg": "#07080a",
+     "ratio": 14.17
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#d5d9e2"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "clock",
+   "img": {
+    "light": "/spec/fa-countdown/state-clock-light.webp",
+    "dark": "/spec/fa-countdown/state-clock-dark.webp"
+   }
+  },
+  {
+   "key": "blocks",
+   "img": {
+    "light": "/spec/fa-countdown/state-blocks-light.webp",
+    "dark": "/spec/fa-countdown/state-blocks-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 56.8,
+   "h": 26.3
+  }
+ },
+ "bytes": 17234
+}

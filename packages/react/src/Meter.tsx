@@ -35,7 +35,8 @@ export function Meter({ label, value, max = 100, warning = max * 0.8, critical =
     <div className={cx("k-meter", className)} data-status={status}>
       <div className="k-meter__head">
         <span className="k-meter__label">{label}</span>
-        <span className="k-meter__value">{format(v)} <span>{of} {format(max)}</span></span>
+        {/* «۷۰ از ۱۰۰»: بدون labels.of، «از» از پیام‌های محلی می‌آید (قبلاً خالی می‌ماند و «۷۰ ۱۰۰» دیده می‌شد) */}
+        <span className="k-meter__value">{format(v)} <span>{of !== undefined ? `${of} ${format(max)}` : M.common.of("", format(max)).trim()}</span></span>
       </div>
       <div
         className="k-meter__track"

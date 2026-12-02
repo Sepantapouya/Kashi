@@ -1,0 +1,93 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/gallery/anatomy-light.webp",
+  "ratio": "576 / 261",
+  "dark": "/spec/gallery/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "شبکه",
+   "box": {
+    "x": 0.1388888888888889,
+    "y": 0.24490284005979074,
+    "w": 0.7222222222222222,
+    "h": 0.5101943198804185
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 8,
+     "tokens": [
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-2)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "عکس",
+   "box": {
+    "x": 0.629638671875,
+    "y": 0.24490284005979074,
+    "w": 0.2314724392361111,
+    "h": 0.5101943198804185
+   },
+   "metrics": [
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [
+      "--k-radius-lg"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-lg)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#000000",
+     "bg": "#eceef2",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#121419",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "grid",
+   "img": {
+    "light": "/spec/gallery/state-grid-light.webp",
+    "dark": "/spec/gallery/state-grid-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 133.3,
+   "h": 133.3
+  }
+ },
+ "bytes": 103798
+}

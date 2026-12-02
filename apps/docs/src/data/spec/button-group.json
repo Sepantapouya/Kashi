@@ -1,0 +1,126 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/button-group/anatomy-light.webp",
+  "ratio": "334 / 168",
+  "dark": "/spec/button-group/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "گروه",
+   "box": {
+    "x": 0.2397003745318352,
+    "y": 0.38095238095238093,
+    "w": 0.5205992509363296,
+    "h": 0.23809523809523808
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [
+      "--k-btn-radius"
+     ],
+     "source": "border-radius: var(--k-btn-radius, var(--k-radius-control))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "دکمه",
+   "box": {
+    "x": 0.4346441947565543,
+    "y": 0.38095238095238093,
+    "w": 0.1399812734082397,
+    "h": 0.23809523809523808
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 14,
+     "tokens": [
+      "--k-control-padding-x-md"
+     ],
+     "hooks": [
+      "--k-btn-padding-md"
+     ],
+     "source": "padding-inline: var(--k-btn-padding-md, var(--k-control-padding-x-md))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-control"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-control)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#5a637a"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/button-group/state-default-light.webp",
+    "dark": "/spec/button-group/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/button-group/state-hover-light.webp",
+    "dark": "/spec/button-group/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/button-group/state-focus-light.webp",
+    "dark": "/spec/button-group/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 63,
+   "h": 40
+  }
+ },
+ "bytes": 27490
+}

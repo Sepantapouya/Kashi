@@ -1,0 +1,131 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/notifications/anatomy-light.webp",
+  "ratio": "544 / 528",
+  "dark": "/spec/notifications/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "سربرگ",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.12117626175965919,
+    "w": 0.7058823529411765,
+    "h": 0.0984557126797231
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 16,
+     "tokens": [
+      "--k-space-3",
+      "--k-space-4",
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-3) var(--k-space-4) var(--k-space-2)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "فیلتر",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.2196319744393823,
+    "w": 0.7058823529411765,
+    "h": 0.07762854268978167
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "اعلان خوانده‌نشده",
+   "box": {
+    "x": 0.16176470588235295,
+    "y": 0.35063014022838884,
+    "w": 0.6764705882352942,
+    "h": 0.17643926394887877
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 0,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "gap",
+     "value": 0,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "list",
+   "img": {
+    "light": "/spec/notifications/state-list-light.webp",
+    "dark": "/spec/notifications/state-list-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 50.2,
+   "h": 32
+  }
+ },
+ "bytes": 82128
+}

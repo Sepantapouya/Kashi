@@ -1,0 +1,276 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/chips/anatomy-light.webp",
+  "ratio": "538 / 160",
+  "dark": "/spec/chips/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "چیپ انتخاب‌شده",
+   "box": {
+    "x": 0.6532585966542751,
+    "y": 0.4,
+    "w": 0.1980425185873606,
+    "h": 0.2
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 32,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 2rem"
+    },
+    {
+     "k": "padding-inline",
+     "value": 12,
+     "tokens": [
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "padding-inline: var(--k-space-3)"
+    },
+    {
+     "k": "gap",
+     "value": 6,
+     "tokens": [
+      "--k-space-1_5"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1_5)"
+    },
+    {
+     "k": "radius",
+     "value": 9999,
+     "tokens": [
+      "--k-radius-full"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-full)"
+    },
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      230,
+      251,
+      248,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    },
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0a6b65",
+     "bg": "#e6fbf8",
+     "ratio": 5.91
+    },
+    "dark": {
+     "fg": "#4fd8cb",
+     "bg": "#07080a",
+     "ratio": 11.47
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#e6fbf8",
+     "border": "#0b8077"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#22c2b4"
+    }
+   }
+  },
+  {
+   "name": "چیپ",
+   "box": {
+    "x": 0.4857690520446097,
+    "y": 0.4,
+    "w": 0.152619656133829,
+    "h": 0.2
+   },
+   "metrics": [
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-primary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-primary)"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3e4350",
+     "bg": "#ffffff",
+     "ratio": 9.89
+    },
+    "dark": {
+     "fg": "#d5d9e2",
+     "bg": "#101216",
+     "ratio": 13.26
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#b1b9c9"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "شمارنده",
+   "box": {
+    "x": 0.6774221654275093,
+    "y": 0.4375,
+    "w": 0.0489660780669145,
+    "h": 0.125
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#e6fbf8",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#4fd8cb"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/chips/state-default-light.webp",
+    "dark": "/spec/chips/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/chips/state-hover-light.webp",
+    "dark": "/spec/chips/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/chips/state-focus-light.webp",
+    "dark": "/spec/chips/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/chips/state-disabled-light.webp",
+    "dark": "/spec/chips/state-disabled-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "toggle",
+   "dur": 4,
+   "src": {
+    "light": {
+     "webm": "/spec/chips/motion-toggle-light.webm",
+     "mp4": "/spec/chips/motion-toggle-light.mp4",
+     "poster": "/spec/chips/motion-toggle-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/chips/motion-toggle-dark.webm",
+     "mp4": "/spec/chips/motion-toggle-dark.mp4",
+     "poster": "/spec/chips/motion-toggle-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 106.5,
+   "h": 32
+  }
+ },
+ "bytes": 179293
+}

@@ -1,0 +1,149 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-business-hours/anatomy-light.webp",
+  "ratio": "576 / 917",
+  "dark": "/spec/fa-business-hours/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "روز",
+   "box": {
+    "x": 0.140625,
+    "y": 0.10193165945559228,
+    "w": 0.71875,
+    "h": 0.10901781759956393
+   },
+   "metrics": [
+    {
+     "k": "padding-block",
+     "value": 12,
+     "tokens": [
+      "--k-space-3",
+      "--k-space-4"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-3) var(--k-space-4)"
+    },
+    {
+     "k": "gap",
+     "value": 12,
+     "tokens": [
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-3)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "سوییچ",
+   "box": {
+    "x": 0.7829861111111112,
+    "y": 0.12373522297550506,
+    "w": 0.04861111111111111,
+    "h": 0.01744285081593023
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 28,
+     "tokens": [
+      "--k-switch-width-md"
+     ],
+     "hooks": [
+      "--k-switch-width"
+     ],
+     "source": "inline-size: var(--k-switch-width, var(--k-switch-width-md))"
+    },
+    {
+     "k": "height",
+     "value": 16,
+     "tokens": [
+      "--k-switch-height-md"
+     ],
+     "hooks": [
+      "--k-switch-height"
+     ],
+     "source": "block-size: var(--k-switch-height, var(--k-switch-height-md))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#000000",
+     "bg": "#0b8077",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "بازهٔ ساعت",
+   "box": {
+    "x": 0.2284613715277778,
+    "y": 0.11501379756753995,
+    "w": 0.34619140625,
+    "h": 0.03924641433584301
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 8,
+     "tokens": [
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-2)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "week",
+   "img": {
+    "light": "/spec/fa-business-hours/state-week-light.webp",
+    "dark": "/spec/fa-business-hours/state-week-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 136,
+   "h": 32
+  }
+ },
+ "bytes": 216360
+}

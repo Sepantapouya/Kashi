@@ -1,0 +1,129 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/scheduler/anatomy-light.webp",
+  "ratio": "896 / 785",
+  "dark": "/spec/scheduler/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "سرستون روز",
+   "box": {
+    "x": 0.739013671875,
+    "y": 0.14394904458598726,
+    "w": 0.10808454241071429,
+    "h": 0.09171974522292993
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "رویداد",
+   "box": {
+    "x": 0.7423618861607143,
+    "y": 0.30828025477707005,
+    "w": 0.10027204241071429,
+    "h": 0.10445859872611465
+   },
+   "metrics": [
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-md)"
+    },
+    {
+     "k": "padding-inline",
+     "value": 8,
+     "tokens": [
+      "--k-space-1",
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-1) var(--k-space-2)"
+    },
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#d9e7f8",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#17273b",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "اکنون",
+   "box": {
+    "x": 0.739013671875,
+    "y": 0.378343949044586,
+    "w": 0.10696847098214286,
+    "h": 0.0025477707006369425
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#c11420",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#ff6972",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "week",
+   "img": {
+    "light": "/spec/scheduler/state-week-light.webp",
+    "dark": "/spec/scheduler/state-week-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 89.8,
+   "h": 82
+  }
+ },
+ "bytes": 145162
+}

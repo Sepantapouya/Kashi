@@ -91,6 +91,8 @@ export function NotificationList({ items, onRead, onReadAll, onSelect, onSetting
                       {it.icon && <span className="k-notif__media" data-tone={it.tone}>{it.icon}</span>}
                       <span className="k-notif__text">
                         <span className="k-notif__item-title">{it.title}</span>
+                        {/* خوانده‌نشده بودن فقط با نقطهٔ رنگی دیده می‌شد؛ صفحه‌خوان آن را در نام خود اعلان می‌شنود */}
+                        {!it.read && <span className="k-sr-only"> {N.unreadDot}</span>}
                         {it.body && <span className="k-notif__body">{it.body}</span>}
                         <time className="k-notif__time" dateTime={it.time.toISOString()}>{formatRelative(it.time, { now: ref, locale, digits })}</time>
                       </span>

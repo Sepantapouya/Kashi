@@ -1,0 +1,148 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/splitter/anatomy-light.webp",
+  "ratio": "576 / 274",
+  "dark": "/spec/splitter/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "پنل اول",
+   "box": {
+    "x": 0.571533203125,
+    "y": 0.24087591240875914,
+    "w": 0.2861056857638889,
+    "h": 0.5182481751824818
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "دستگیره",
+   "box": {
+    "x": 0.5697970920138888,
+    "y": 0.24087591240875914,
+    "w": 0.001736111111111111,
+    "h": 0.5182481751824818
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 1,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 1px"
+    },
+    {
+     "k": "bg",
+     "value": [
+      213,
+      217,
+      226,
+      255
+     ],
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-border-secondary)"
+    },
+    {
+     "k": "motion",
+     "value": "0s",
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#d5d9e2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "پنل دوم",
+   "box": {
+    "x": 0.1423611111111111,
+    "y": 0.24087591240875914,
+    "w": 0.4274359809027778,
+    "h": 0.5182481751824818
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/splitter/state-default-light.webp",
+    "dark": "/spec/splitter/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/splitter/state-focus-light.webp",
+    "dark": "/spec/splitter/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "keyboard",
+   "dur": 3.2,
+   "src": {
+    "light": {
+     "webm": "/spec/splitter/motion-keyboard-light.webm",
+     "mp4": "/spec/splitter/motion-keyboard-light.mp4",
+     "poster": "/spec/splitter/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/splitter/motion-keyboard-dark.webm",
+     "mp4": "/spec/splitter/motion-keyboard-dark.mp4",
+     "poster": "/spec/splitter/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 1,
+   "h": 142
+  }
+ },
+ "bytes": 105851
+}

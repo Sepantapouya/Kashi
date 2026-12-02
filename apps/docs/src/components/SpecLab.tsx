@@ -2,8 +2,12 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type ReactNode } from "react";
-import { Accordion, AccordionItem, Button, Checkbox, Switch, Tooltip } from "@kashi-ui/react";
-import { InboxIcon, PlusIcon, TrashIcon, WalletIcon } from "./icons";
+import { ActivityHeatmap, AddressForm, AppointmentPicker, BusinessHours, DateRangePicker, IranMap, KeyboardFixInput, MobileInput, NationalIdInput, PaymentReceipt, ProvinceSelect, BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
+import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
+import { Icon } from "@kashi-ui/icons/react";
+import { formatNumber } from "@kashi-ui/persian";
+import { BarChartDemo, BarListDemo, BottomSheetDemo, CarouselDemo, CommandDemo, FormDemo, LineChartDemo, PieDemo, TourDemo } from "./demos";
+import { GalleryDemo, GalleryMaxDemo, KanbanDemo, RichTextDemo, SchedulerDemo, SortableDemo } from "./demos-extra";
 
 interface Fixture {
   anatomy: ReactNode;
@@ -121,6 +125,666 @@ FIXTURES.accordion = {
   },
 };
 
+const W = (w: string, node: ReactNode) => <div style={{ inlineSize: w }}>{node}</div>;
+
+const inp = (props: Record<string, unknown> = {}) => W("20rem",
+  <Input label="ایمیل" type="email" placeholder="name@company.com" hint="رسید پرداخت به این نشانی می‌رود." addonStart={<MailIcon />} clearable data-target="" {...props} />);
+FIXTURES.input = {
+  anatomy: inp({ defaultValue: "sara@kashi.ir" }),
+  states: {
+    empty: inp(), filled: inp({ defaultValue: "sara@kashi.ir" }), hover: inp({ defaultValue: "sara@kashi.ir" }), focus: inp({ defaultValue: "sara@kashi.ir" }),
+    error: inp({ defaultValue: "sara@", error: "نشانی ایمیل کامل نیست." }), disabled: inp({ defaultValue: "sara@kashi.ir", disabled: true }), readonly: inp({ defaultValue: "sara@kashi.ir", readOnly: true }),
+  },
+  motion: { type: W("20rem", <Input label="ایمیل" type="email" placeholder="name@company.com" addonStart={<MailIcon />} clearable />) },
+};
+
+const SHIP = (props: Record<string, unknown> = {}, opts: { error?: boolean; disabled?: boolean } = {}) => (
+  <RadioGroup label="روش ارسال" error={opts.error ? "یک روش ارسال انتخاب کنید." : undefined} {...props}>
+    <Radio value="post" label="پست پیشتاز" description="۳ تا ۵ روز کاری" data-target="" disabled={opts.disabled} />
+    <Radio value="courier" label="پیک" description="همان روز، فقط تهران" disabled={opts.disabled} />
+  </RadioGroup>
+);
+FIXTURES.radio = {
+  anatomy: SHIP({ defaultValue: "courier" }),
+  states: {
+    default: SHIP(), selected: SHIP({ defaultValue: "post" }), hover: SHIP(), focus: SHIP({ defaultValue: "post" }),
+    error: SHIP({}, { error: true }), disabled: SHIP({ defaultValue: "post" }, { disabled: true }),
+    cards: W("22rem", <RadioGroup label="پلن" variant="cards" defaultValue="pro"><Radio value="basic" label="پایه" description="۱ کاربر" /><Radio value="pro" label="حرفه‌ای" description="تا ۲۰ کاربر" /></RadioGroup>),
+  },
+  motion: { keyboard: <RadioGroup label="روش ارسال" defaultValue="post"><Radio value="post" label="پست پیشتاز" /><Radio value="courier" label="پیک" /><Radio value="pickup" label="تحویل حضوری" /></RadioGroup> },
+};
+
+const PROV = [{ value: "thr", label: "تهران" }, { value: "isf", label: "اصفهان" }, { value: "frs", label: "فارس" }, { value: "krm", label: "کرمان" }];
+const sel = (props: Record<string, unknown> = {}) => W("18rem", <Select label="استان" placeholder="انتخاب کنید" options={PROV} data-target="" {...props} />);
+/** فهرست باز برای آناتومی: بعد از hydrate دکمه را کلیک می‌کند */
+function OpenSelect() {
+  useEffect(() => { document.querySelector<HTMLButtonElement>("[data-lab=anatomy] .k-select__control")?.click(); }, []);
+  return <div style={{ paddingBlockEnd: "12rem" }}>{sel({ defaultValue: "isf" })}</div>;
+}
+FIXTURES.select = {
+  anatomy: <OpenSelect />,
+  states: { placeholder: sel(), value: sel({ defaultValue: "isf" }), focus: sel({ defaultValue: "isf" }), error: sel({ error: "یک استان انتخاب کنید.", required: true }), disabled: sel({ defaultValue: "isf", disabled: true }) },
+  motion: { pick: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{sel()}</div> },
+};
+
+const sld = (props: Record<string, unknown> = {}) => W("20rem", <Slider label="روشنایی" defaultValue={60} marks={[0, 50, 100]} format={(n: number) => `${n.toLocaleString("fa")}٪`} {...props} />);
+FIXTURES.slider = {
+  anatomy: sld(),
+  states: { default: sld(), hover: sld(), focus: sld(), disabled: sld({ disabled: true }) },
+  motion: { keyboard: sld({ defaultValue: 50 }) },
+};
+
+const RANGE = [{ value: "1", label: "امروز" }, { value: "7", label: "۷ روز" }, { value: "30", label: "۳۰ روز" }, { value: "365", label: "یک سال" }];
+const seg = (props: Record<string, unknown> = {}) => <SegmentedControl aria-label="بازهٔ زمانی" defaultValue="7" options={RANGE} {...props} />;
+FIXTURES["segmented-control"] = {
+  anatomy: seg(),
+  states: { default: seg(), hover: seg(), focus: seg(), sm: seg({ size: "sm" }) },
+  motion: { switch: seg() },
+};
+
+const num = (props: Record<string, unknown> = {}) => W("14rem", <NumberInput label="تعداد مسافر" min={1} max={9} defaultValue={2} unit="نفر" {...props} />);
+FIXTURES["number-input"] = {
+  anatomy: num(),
+  states: { default: num(), focus: num(), min: num({ defaultValue: 1 }), error: num({ defaultValue: 0, min: 0, error: "حداقل یک نفر." }), disabled: num({ disabled: true }) },
+  motion: { step: num({ max: 99 }) },
+};
+
+const tabs = (props: Record<string, unknown> = {}, dis = false) => W("24rem",
+  <Tabs defaultValue="account" {...props}>
+    <TabList aria-label="تنظیمات"><Tab value="account">حساب</Tab><Tab value="security">امنیت</Tab><Tab value="billing" disabled={dis}>پرداخت</Tab></TabList>
+    <TabPanel value="account"><p style={{ margin: 0, paddingBlock: "var(--k-space-4)", color: "var(--k-text-secondary)" }}>نام، ایمیل و عکس پروفایل.</p></TabPanel>
+    <TabPanel value="security"><p style={{ margin: 0, paddingBlock: "var(--k-space-4)", color: "var(--k-text-secondary)" }}>رمز عبور و ورود دو مرحله‌ای.</p></TabPanel>
+    <TabPanel value="billing"><p style={{ margin: 0, paddingBlock: "var(--k-space-4)", color: "var(--k-text-secondary)" }}>فاکتورها.</p></TabPanel>
+  </Tabs>);
+FIXTURES.tabs = {
+  anatomy: tabs(),
+  states: { line: tabs(), pill: tabs({ variant: "pill" }), segmented: tabs({ variant: "segmented" }), focus: tabs(), disabled: tabs({}, true) },
+  motion: { switch: tabs() },
+};
+
+const dlg = (props: Record<string, unknown> = {}, body: ReactNode = <Input label="ایمیل" type="email" placeholder="name@company.com" />) => (
+  <Dialog open onOpenChange={() => {}} title="دعوت به تیم" description="ایمیل هم‌تیمی را وارد کنید تا دعوت‌نامه برایش ارسال شود." icon={<UserIcon />}
+    footer={<><Button variant="secondary">انصراف</Button><Button variant="primary">ارسال دعوت</Button></>} {...props}>
+    {body}
+  </Dialog>
+);
+function DialogFlow() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button variant="primary" data-target="" onClick={() => setOpen(true)} iconStart={<PlusIcon />}>دعوت هم‌تیمی</Button>
+      <Dialog open={open} onOpenChange={setOpen} title="دعوت به تیم" description="ایمیل هم‌تیمی را وارد کنید." icon={<UserIcon />}
+        footer={<><Button variant="secondary" onClick={() => setOpen(false)}>انصراف</Button><Button variant="primary" onClick={() => setOpen(false)}>ارسال دعوت</Button></>}>
+        <Input label="ایمیل" placeholder="name@company.com" />
+      </Dialog>
+    </>
+  );
+}
+FIXTURES.dialog = {
+  anatomy: dlg(),
+  states: {
+    default: dlg(),
+    danger: dlg({ tone: "danger", size: "sm", title: "پروژه حذف شود؟", description: "همهٔ فایل‌ها برای همیشه حذف می‌شوند.", icon: <TrashIcon />, footer: <><Button variant="secondary">انصراف</Button><Button variant="danger">حذف</Button></> }, null),
+  },
+  motion: { open: <DialogFlow /> },
+};
+
+
+const alertX = (tone: string, title: string, body: string, extra: Record<string, unknown> = {}) => W("24rem",
+  <Alert tone={tone as "info"} title={title} onClose={() => {}} {...extra}>{body}</Alert>);
+FIXTURES.alert = {
+  anatomy: alertX("success", "پرداخت انجام شد", "رسید به ایمیل شما ارسال شد.", { actions: <Button size="sm">دیدن رسید</Button> }),
+  states: {
+    info: alertX("info", "نسخهٔ تازه آماده است", "صفحه را دوباره بارگذاری کنید."),
+    success: alertX("success", "ذخیره شد", "تغییرات اعمال شد."),
+    warning: alertX("warning", "فضای ذخیره رو به پایان است", "۹۰٪ فضا پر شده."),
+    error: alertX("error", "پرداخت ناموفق بود", "مبلغ تا ۷۲ ساعت برمی‌گردد."),
+    neutral: alertX("neutral", "یادداشت", "این پروژه بایگانی شده است."),
+  },
+  motion: { close: <ClosableAlert /> },
+};
+function ClosableAlert() {
+  const [open, setOpen] = useState(true);
+  return W("24rem", open ? <Alert tone="info" title="نسخهٔ تازه آماده است" onClose={() => setOpen(false)}>صفحه را دوباره بارگذاری کنید.</Alert> : <span style={{ color: "var(--k-text-tertiary)" }}>بسته شد.</span>);
+}
+
+const row = (node: ReactNode) => <div style={{ display: "flex", gap: "var(--k-space-2)", flexWrap: "wrap", alignItems: "center", justifyContent: "center", maxInlineSize: "26rem" }}>{node}</div>;
+const TONES = ["neutral", "brand", "success", "warning", "error", "info"] as const;
+FIXTURES.badge = {
+  anatomy: <Badge tone="brand" dot>جدید</Badge>,
+  states: {
+    tones: row(TONES.map((t) => <Badge key={t} tone={t}>{t}</Badge>)),
+    variants: row((["soft", "solid", "outline"] as const).map((v) => <Badge key={v} tone="brand" variant={v}>{v}</Badge>)),
+    sizes: row((["sm", "md", "lg"] as const).map((z) => <Badge key={z} tone="brand" size={z}>{z}</Badge>)),
+    remove: row(<Badge tone="neutral" onRemove={() => {}}>طراحی</Badge>),
+  },
+  motion: {},
+};
+
+FIXTURES.avatar = {
+  anatomy: <Avatar name="سارا احمدی" size="xl" status="online" />,
+  states: {
+    sizes: row((["xs", "sm", "md", "lg", "xl", "2xl"] as const).map((z) => <Avatar key={z} name="سارا احمدی" size={z} />)),
+    status: row((["online", "busy", "away", "offline"] as const).map((st) => <Avatar key={st} name="سارا احمدی" size="lg" status={st} />)),
+    square: row(<Avatar name="کاشی" size="lg" square brand />),
+    group: <AvatarGroup max={3}><Avatar name="سارا" /><Avatar name="علی" /><Avatar name="مریم" /><Avatar name="رضا" /><Avatar name="نگار" /></AvatarGroup>,
+  },
+  motion: {},
+};
+
+function ProgressFlow() {
+  const [v, setV] = useState(20);
+  return (
+    <div style={{ display: "grid", gap: "var(--k-space-4)", inlineSize: "20rem" }}>
+      <Progress label="آپلود فایل" value={v} showValue />
+      <Button size="sm" data-target="" onClick={() => setV((x) => (x >= 100 ? 20 : x + 40))}>ادامه</Button>
+    </div>
+  );
+}
+FIXTURES.progress = {
+  anatomy: W("20rem", <Progress label="آپلود فایل" value={40} showValue />),
+  states: {
+    value: W("20rem", <Progress label="آپلود فایل" value={40} showValue />),
+    indeterminate: W("20rem", <Progress label="در حال آماده‌سازی" />),
+    tones: <div style={{ display: "grid", gap: "var(--k-space-3)", inlineSize: "20rem" }}>{(["brand", "success", "warning", "error"] as const).map((t) => <Progress key={t} label={t} value={60} tone={t} />)}</div>,
+    circular: row(<><Progress variant="circular" label="آپلود" value={65} showValue /><Progress variant="circular" label="در حال بارگذاری" /></>),
+  },
+  motion: { fill: <ProgressFlow /> },
+};
+
+function PagerFlow({ start = 5 }: { start?: number }) {
+  const [p, setP] = useState(start);
+  return <Pagination page={p} total={20} onChange={setP} />;
+}
+FIXTURES.pagination = {
+  anatomy: <Pagination page={5} total={20} onChange={() => {}} />,
+  states: { middle: <Pagination page={5} total={20} onChange={() => {}} />, first: <Pagination page={1} total={20} onChange={() => {}} />, focus: <PagerFlow /> },
+  motion: { go: <PagerFlow start={1} /> },
+};
+
+/** پنل‌هایی که از ابتدای دکمه به سمت انتها (چپ در RTL) باز می‌شوند جا لازم دارند */
+const ROOM = { display: "flex", justifyContent: "flex-start", inlineSize: "24rem" } as const;
+const pop = (open?: boolean) => (
+  <div style={{ ...ROOM, paddingBlockEnd: open ? "12rem" : 0 }}>
+    <Popover open={open} onOpenChange={() => {}} title="اشتراک‌گذاری" trigger={<Button data-target="" iconStart={<UsersIcon />}>اشتراک‌گذاری</Button>}>
+      <Input label="ایمیل" type="email" placeholder="name@company.com" />
+    </Popover>
+  </div>
+);
+function PopFlow() {
+  const [open, setOpen] = useState(false);
+  return (
+    <div style={{ ...ROOM, alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>
+      <Popover open={open} onOpenChange={setOpen} title="اشتراک‌گذاری" trigger={<Button data-target="" iconStart={<UsersIcon />}>اشتراک‌گذاری</Button>}>
+        <Input label="ایمیل" type="email" placeholder="name@company.com" />
+      </Popover>
+    </div>
+  );
+}
+FIXTURES.popover = { anatomy: pop(true), states: { open: pop(true) }, motion: { open: <PopFlow /> } };
+
+const menuItems = (
+  <>
+    <MenuItem icon={<Icon name="edit" />} shortcut="Ctrl+E">ویرایش</MenuItem>
+    <MenuItem icon={<Icon name="copy" />} shortcut="Ctrl+D">تکثیر</MenuItem>
+    <MenuItem icon={<Icon name="share" />}>اشتراک‌گذاری</MenuItem>
+    <MenuSeparator />
+    <MenuItem icon={<TrashIcon />} tone="danger">حذف</MenuItem>
+  </>
+);
+function OpenMenu() {
+  useEffect(() => { document.querySelector<HTMLButtonElement>("[data-lab] [aria-haspopup=menu]")?.click(); }, []);
+  return <div style={{ ...ROOM, paddingBlockEnd: "14rem" }}><DropdownMenu trigger={<Button>گزینه‌ها</Button>}>{menuItems}</DropdownMenu></div>;
+}
+FIXTURES["dropdown-menu"] = {
+  anatomy: <OpenMenu />,
+  states: { open: <OpenMenu /> },
+  motion: { keyboard: <div style={{ ...ROOM, alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}><DropdownMenu trigger={<Button>گزینه‌ها</Button>}>{menuItems}</DropdownMenu></div> },
+};
+
+const CRUMBS = [{ label: "خانه", href: "#" }, { label: "سفارش‌ها", href: "#" }, { label: "سفارش ۱۲۴۵" }];
+FIXTURES.breadcrumb = {
+  anatomy: <Breadcrumb items={CRUMBS} />,
+  states: {
+    default: <Breadcrumb items={CRUMBS} />,
+    collapsed: <Breadcrumb maxItems={3} items={[{ label: "خانه", href: "#" }, { label: "فروشگاه", href: "#" }, { label: "پوشاک", href: "#" }, { label: "مردانه", href: "#" }, { label: "پیراهن" }]} />,
+    focus: <Breadcrumb items={CRUMBS} />,
+  },
+  motion: {},
+};
+
+const STEPS = [{ title: "سبد خرید", description: "۳ کالا" }, { title: "ارسال" }, { title: "پرداخت" }];
+function StepFlow() {
+  const [c, setC] = useState(0);
+  return (
+    <div style={{ display: "grid", gap: "var(--k-space-6)", inlineSize: "26rem", justifyItems: "center" }}>
+      <Stepper current={c} steps={STEPS} />
+      <Button size="sm" variant="primary" data-target="" onClick={() => setC((x) => (x + 1) % 3)}>مرحلهٔ بعد</Button>
+    </div>
+  );
+}
+FIXTURES.stepper = {
+  anatomy: W("26rem", <Stepper current={1} steps={STEPS} />),
+  states: { horizontal: W("26rem", <Stepper current={1} steps={STEPS} />), vertical: W("16rem", <Stepper current={1} orientation="vertical" steps={STEPS} />) },
+  motion: { advance: <StepFlow /> },
+};
+
+const skel = () => (
+  <div style={{ display: "flex", gap: "var(--k-space-3)", alignItems: "center", inlineSize: "18rem" }}>
+    <Skeleton circle width={40} height={40} />
+    <div style={{ flex: 1 }}><Skeleton lines={2} /></div>
+  </div>
+);
+FIXTURES.skeleton = { anatomy: skel(), states: { card: skel() }, motion: {} };
+
+const empty = (preset?: "noData" | "noResults" | "error") => W("22rem",
+  <EmptyState icon={preset ? undefined : <InboxIcon />} preset={preset} title={preset ? undefined : "هنوز سفارشی ندارید"} description={preset ? undefined : "اولین سفارش که ثبت شود، این‌جا می‌آید."} actions={<Button size="sm" variant="primary">رفتن به فروشگاه</Button>} />);
+FIXTURES["empty-state"] = { anatomy: empty(), states: { noData: empty("noData"), noResults: empty("noResults"), error: empty("error") }, motion: {} };
+
+const banner = (tone: string) => W("30rem", <Banner tone={tone as "brand"} onClose={() => {}} actions={<Button size="sm" variant="secondary">جزئیات</Button>}>نسخهٔ ۳ کاشی منتشر شد.</Banner>);
+FIXTURES.banner = { anatomy: banner("brand"), states: { brand: banner("brand"), neutral: banner("neutral"), warning: banner("warning") }, motion: {} };
+
+const CHIPS = [{ value: "all", label: "همه", count: 24 }, { value: "new", label: "جدید", count: 6 }, { value: "sale", label: "حراج", count: 3 }, { value: "used", label: "دست دوم" }];
+const chips = (extra: Record<string, unknown> = {}, opts = CHIPS) => <ChipGroup aria-label="فیلتر" options={opts} defaultValue={["all"]} {...extra} />;
+FIXTURES.chips = {
+  anatomy: chips(),
+  states: { default: chips(), hover: chips(), focus: chips(), disabled: chips({}, CHIPS.map((o) => (o.value === "used" ? { ...o, disabled: true } : o))) },
+  motion: { toggle: chips({ defaultValue: [] }) },
+};
+
+FIXTURES.rating = {
+  anatomy: <Rating label="امتیاز شما" defaultValue={3} size="lg" />,
+  states: { default: <Rating label="امتیاز شما" defaultValue={3} size="lg" />, hover: <Rating label="امتیاز شما" defaultValue={3} size="lg" />, focus: <Rating label="امتیاز شما" defaultValue={3} size="lg" />, readonly: <Rating label="امتیاز" value={4.5} readOnly showValue /> },
+  motion: { rate: <Rating label="امتیاز شما" size="lg" /> },
+};
+
+/** «کپی شد» برای عکس: پس از hydrate دکمه را کلیک می‌کند (کلیپ‌بورد در آزمایشگاه شاید اجازه نداشته باشد) */
+function CopiedOnce() {
+  useEffect(() => { document.querySelector<HTMLButtonElement>("[data-lab-state=copied] .k-btn")?.click(); }, []);
+  return <CopyButton value="KASHI-2026" timeout={60_000} />;
+}
+FIXTURES["copy-button"] = {
+  anatomy: <CopyButton value="KASHI-2026" />,
+  states: { idle: <CopyButton value="KASHI-2026" />, copied: <CopiedOnce />, icon: <CopyButton value="KASHI-2026" iconOnly /> },
+  motion: { copy: <CopyButton value="KASHI-2026" /> },
+};
+
+/** تصویر ثابت برای رسانهٔ کارت: گرادیان SVG، بدون درخواست شبکه */
+const IMG = "data:image/svg+xml," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 9"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b8077"/><stop offset="1" stop-color="#f4b740"/></linearGradient></defs><rect width="16" height="9" fill="url(#g)"/></svg>');
+const card = (extra: Record<string, unknown> = {}) => W("18rem",
+  <Card {...extra}>
+    <CardMedia src={IMG} alt="" />
+    <CardHeader><CardTitle>کارگاه تایپوگرافی فارسی</CardTitle><CardDescription>۵ جلسه · آنلاین</CardDescription></CardHeader>
+    <CardBody>ثبت‌نام تا پایان آذر باز است.</CardBody>
+  </Card>);
+FIXTURES.card = {
+  anatomy: card(),
+  states: { outlined: card(), elevated: card({ variant: "elevated" }), filled: card({ variant: "filled" }), hover: card({ interactive: true, "data-target": "" }) },
+  motion: {},
+};
+
+FIXTURES.divider = {
+  anatomy: W("20rem", <Divider label="یا" />),
+  states: {
+    plain: W("20rem", <Divider />),
+    vertical: <div style={{ display: "flex", alignItems: "center", gap: "var(--k-space-3)", blockSize: "2rem" }}><Button size="sm">برش</Button><Divider vertical /><Button size="sm">کپی</Button></div>,
+  },
+  motion: {},
+};
+
+const bg = () => <ButtonGroup aria-label="قالب متن"><Button>پررنگ</Button><Button>کج</Button><Button>زیرخط</Button></ButtonGroup>;
+FIXTURES["button-group"] = { anatomy: bg(), states: { default: bg(), hover: bg(), focus: bg() }, motion: {} };
+
+const meter = (v: number) => W("20rem", <Meter label="فضای ذخیره" value={v} warning={70} critical={90} />);
+FIXTURES.meter = { anatomy: meter(76), states: { ok: meter(40), warning: meter(76), critical: meter(95) }, motion: {} };
+
+const stat = (extra: Record<string, unknown> = {}) => W("18rem", <StatCard label="فروش این ماه" value="۱۸۴٬۵۰۰٬۰۰۰" unit="تومان" icon={<WalletIcon />} change={12} caption="نسبت به ماه قبل" {...extra} />);
+FIXTURES["stat-card"] = { anatomy: stat(), states: { up: stat(), down: stat({ change: -4 }), loading: stat({ loading: true }) }, motion: {} };
+
+const tl = () => W("20rem", <Timeline items={[
+  { title: "سفارش ثبت شد", time: "۱۰:۱۲", content: "پرداخت با کارت ملت.", tone: "success" },
+  { title: "بسته‌بندی", time: "۱۴:۳۰", tone: "brand" },
+  { title: "تحویل به پست", time: "فردا" },
+]} />);
+FIXTURES.timeline = { anatomy: tl(), states: { order: tl() }, motion: {} };
+
+const drawerBody = <div style={{ display: "grid", gap: "var(--k-space-3)" }}><Checkbox label="فقط موجود" defaultChecked /><Checkbox label="ارسال رایگان" /><Checkbox label="تخفیف‌دار" /></div>;
+const drw = (side?: "start" | "end") => (
+  <Drawer open onOpenChange={() => {}} side={side} title="فیلترها" description="نتیجه‌ها با هر تغییر به‌روز می‌شوند."
+    footer={<><Button variant="secondary">پاک کردن</Button><Button variant="primary">نمایش ۲۴ نتیجه</Button></>}>{drawerBody}</Drawer>
+);
+function DrawerFlow() {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <Button data-target="" onClick={() => setOpen(true)}>فیلترها</Button>
+      <Drawer open={open} onOpenChange={setOpen} title="فیلترها" description="نتیجه‌ها با هر تغییر به‌روز می‌شوند."
+        footer={<><Button variant="secondary" onClick={() => setOpen(false)}>پاک کردن</Button><Button variant="primary" onClick={() => setOpen(false)}>نمایش ۲۴ نتیجه</Button></>}>{drawerBody}</Drawer>
+    </>
+  );
+}
+FIXTURES.drawer = { anatomy: drw(), states: { end: drw(), start: drw("start") }, motion: { open: <DrawerFlow /> } };
+
+/** اعلان‌های ثابت برای عکس: بی‌نهایت می‌مانند */
+function ToastShots({ many = false }: { many?: boolean }) {
+  useEffect(() => {
+    if (many) {
+      toast.info("نسخهٔ تازه آماده است", { duration: Infinity });
+      toast.error("پرداخت ناموفق بود", { description: "مبلغ تا ۷۲ ساعت برمی‌گردد.", duration: Infinity });
+    }
+    toast.success("فایل حذف شد", { description: "گزارش-آذر.pdf", action: { label: "بازگرداندن", onClick: () => {} }, duration: Infinity });
+  }, [many]);
+  return <Toaster />;
+}
+function ToastFlow() {
+  return (
+    <>
+      <Button data-target="" onClick={() => toast.success("ذخیره شد", { description: "تغییرات اعمال شد.", duration: 4000 })}>ذخیره</Button>
+      <Toaster />
+    </>
+  );
+}
+FIXTURES.toast = { anatomy: <ToastShots />, states: { tones: <ToastShots many /> }, motion: { show: <ToastFlow /> } };
+
+const CITIES = [{ value: "thr", label: "تهران" }, { value: "isf", label: "اصفهان" }, { value: "shz", label: "شیراز" }, { value: "tbz", label: "تبریز" }, { value: "msh", label: "مشهد" }];
+/** فهرست باز برای آناتومی: پس از hydrate فیلد را فوکوس و ↓ می‌زند */
+function OpenList({ sel, children }: { sel: string; children: ReactNode }) {
+  useEffect(() => {
+    const el = document.querySelector<HTMLInputElement>(`[data-lab=anatomy] ${sel}`);
+    el?.focus();
+    el?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+  }, [sel]);
+  return <div style={{ paddingBlockEnd: "14rem" }}>{children}</div>;
+}
+const combo = (extra: Record<string, unknown> = {}) => W("18rem", <Combobox label="شهر" placeholder="جستجو…" options={CITIES} {...extra} />);
+FIXTURES.combobox = {
+  anatomy: <OpenList sel="input">{combo()}</OpenList>,
+  states: { empty: combo(), value: combo({ defaultValue: "isf" }), focus: combo({ defaultValue: "isf" }), error: combo({ error: "یک شهر انتخاب کنید." }) },
+  motion: { filter: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{combo()}</div> },
+};
+
+const TAGS = [{ value: "ui", label: "رابط کاربری" }, { value: "type", label: "تایپوگرافی" }, { value: "color", label: "رنگ" }, { value: "motion", label: "حرکت" }];
+const multi = (extra: Record<string, unknown> = {}) => W("20rem", <MultiSelect label="مهارت‌ها" options={TAGS} defaultValue={["ui", "type"]} {...extra} />);
+FIXTURES["multi-select"] = {
+  anatomy: <OpenList sel="input">{multi()}</OpenList>,
+  states: { value: multi(), focus: multi(), error: multi({ defaultValue: [], error: "دست‌کم یک مهارت." }) },
+  motion: { pick: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{multi({ defaultValue: ["ui"] })}</div> },
+};
+
+const tags = (extra: Record<string, unknown> = {}) => W("20rem", <TagInput label="برچسب‌ها" placeholder="بنویسید و Enter بزنید" defaultValue={["طراحی", "فارسی", "RTL"]} {...extra} />);
+FIXTURES["tag-input"] = {
+  anatomy: tags(),
+  states: { value: tags(), focus: tags(), error: tags({ error: "«طراحی» تکراری است." }) },
+  motion: { type: tags({ defaultValue: ["طراحی"] }) },
+};
+
+const TREE = [
+  { id: "src", label: "src", children: [{ id: "cmp", label: "components", children: [{ id: "btn", label: "Button.tsx" }, { id: "inp", label: "Input.tsx" }] }, { id: "idx", label: "index.ts" }] },
+  { id: "pkg", label: "package.json" },
+];
+const tree = () => W("16rem", <TreeView label="فایل‌ها" items={TREE} defaultExpanded={["src"]} defaultSelected="idx" />);
+FIXTURES["tree-view"] = { anatomy: tree(), states: { default: tree(), focus: tree() }, motion: { keyboard: tree() } };
+
+const pane = (t: string) => <div style={{ display: "grid", placeItems: "center", blockSize: "100%", color: "var(--k-text-secondary)" }}>{t}</div>;
+const split = () => <div style={{ inlineSize: "26rem", border: "1px solid var(--k-border-secondary)", borderRadius: "var(--k-radius-lg)", overflow: "hidden" }}><Splitter label="تقسیم فهرست و پیش‌نمایش" height="9rem">{pane("فهرست")}{pane("پیش‌نمایش")}</Splitter></div>;
+FIXTURES.splitter = { anatomy: split(), states: { default: split(), focus: split() }, motion: { keyboard: split() } };
+
+const sideItems = (current = "dash") => [
+  { label: "داشبورد", href: "#", icon: <HomeIcon />, current: current === "dash" },
+  { label: "صندوق ورودی", href: "#", icon: <InboxIcon />, badge: <Badge size="sm" tone="brand">۱۲</Badge> },
+  { label: "مشتری‌ها", href: "#", icon: <UsersIcon /> },
+  { label: "تنظیمات", href: "#", icon: <SettingsIcon /> },
+];
+const side = (collapsed = false) => W(collapsed ? "4rem" : "15rem", <SideNav collapsed={collapsed} sections={[{ label: "کار روزانه", items: sideItems() }]} />);
+FIXTURES["side-nav"] = { anatomy: side(), states: { default: side(), collapsed: side(true), hover: side(), focus: side() }, motion: {} };
+
+const NAV_LINKS = [{ label: "محصول", href: "#", current: true }, { label: "قیمت‌ها", href: "#" }, { label: "مستندات", href: "#" }];
+const nav = (extra: Record<string, unknown> = {}) => W("46rem", <Navbar brand="کاشی" sticky={false} collapseBelow="sm" links={NAV_LINKS} actions={<Button size="sm" variant="primary">شروع</Button>} {...extra} />);
+FIXTURES.navbar = { anatomy: nav(), states: { line: nav(), pill: nav({ variant: "pill" }) }, motion: { hover: nav() } };
+
+function PasswordField({ initial = "" }: { initial?: string }) {
+  const [v, setV] = useState(initial);
+  return (
+    <div style={{ display: "grid", gap: "var(--k-space-3)", inlineSize: "20rem" }}>
+      <Input label="رمز عبور" type="password" value={v} onChange={(e) => setV(e.currentTarget.value)} />
+      <PasswordStrength password={v} />
+    </div>
+  );
+}
+FIXTURES["password-strength"] = {
+  anatomy: W("20rem", <PasswordStrength password="kashi2026" />),
+  states: { weak: W("20rem", <PasswordStrength password="kashi" />), medium: W("20rem", <PasswordStrength password="kashi2026" />), strong: W("20rem", <PasswordStrength password="KashiUI2026!" />), persian: W("20rem", <PasswordStrength password="لشساه۲۰۲۶" />) },
+  motion: { type: <PasswordField /> },
+};
+
+const ctxMenu = (
+  <>
+    <MenuItem icon={<Icon name="copy" />}>کپی</MenuItem>
+    <MenuItem icon={<Icon name="edit" />}>تغییر نام</MenuItem>
+    <MenuSeparator />
+    <MenuItem icon={<TrashIcon />} tone="danger">حذف</MenuItem>
+  </>
+);
+const area = <div style={{ display: "grid", placeItems: "center", inlineSize: "16rem", blockSize: "6rem", border: "1px dashed var(--k-border-primary)", borderRadius: "var(--k-radius-lg)", color: "var(--k-text-tertiary)" }} tabIndex={0}>گزارش-آذر.pdf</div>;
+function OpenContext() {
+  useEffect(() => {
+    const a = document.querySelector<HTMLElement>("[data-lab=anatomy] .k-context-area");
+    const r = a?.getBoundingClientRect();
+    if (a && r) a.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.left + r.width * 0.7, clientY: r.top + r.height * 0.5 }));
+  }, []);
+  return <div style={{ ...ROOM, paddingBlockEnd: "10rem" }}><ContextMenu label="کارهای فایل" menu={ctxMenu}>{area}</ContextMenu></div>;
+}
+FIXTURES["context-menu"] = { anatomy: <OpenContext />, states: { open: <OpenContext /> }, motion: { keyboard: <div style={{ ...ROOM, alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}><ContextMenu label="کارهای فایل" menu={ctxMenu}>{area}</ContextMenu></div> } };
+
+FIXTURES["file-upload"] = { anatomy: W("24rem", <FileUpload label="مدارک" />), states: { empty: W("24rem", <FileUpload label="مدارک" />) }, motion: {} };
+
+const ie = () => <span style={{ fontSize: "var(--k-text-md)" }}>نام نمایشی: <InlineEdit label="نام نمایشی" defaultValue="سارا" /></span>;
+FIXTURES["inline-edit"] = { anatomy: ie(), states: { view: ie(), hover: ie(), focus: ie() }, motion: { edit: ie() } };
+
+const SUGG = ["کفش ورزشی", "کفش مجلسی", "کفش کوهنوردی", "کفی طبی"];
+function Suggest() {
+  const [q, setQ] = useState("");
+  return W("22rem", <SearchSuggest label="جستجو در فروشگاه" placeholder="جستجو…" value={q} onChange={setQ} suggestions={q ? SUGG.filter((x) => x.startsWith(q)) : []} />);
+}
+FIXTURES["search-suggest"] = { anatomy: <Suggest />, states: { empty: <Suggest />, focus: <Suggest /> }, motion: { type: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}><Suggest /></div> } };
+
+const SW = [{ value: "teal", label: "سبز کاشی", color: "#0b8077" }, { value: "saffron", label: "زعفرانی", color: "#f4b740" }, { value: "pom", label: "اناری", color: "#c0392b" }, { value: "ink", label: "مشکی", color: "#1f2430" }];
+const sw2 = () => <SwatchGroup label="رنگ" options={SW} defaultValue={["teal"]} single />;
+FIXTURES["swatch-group"] = { anatomy: sw2(), states: { default: sw2(), focus: sw2() }, motion: {} };
+
+const ORDERS = [
+  { id: "۱۲۴۵", customer: "سارا احمدی", total: 1_850_000, status: "ارسال شد" },
+  { id: "۱۲۴۴", customer: "علی رضایی", total: 420_000, status: "در انتظار" },
+  { id: "۱۲۴۳", customer: "مریم کریمی", total: 3_100_000, status: "تحویل شد" },
+];
+const ORDER_COLS = [
+  { key: "id", header: "سفارش", sortable: true },
+  { key: "customer", header: "مشتری", sortable: true },
+  { key: "total", header: "مبلغ (تومان)", numeric: true, sortable: true, render: (r: (typeof ORDERS)[number]) => formatNumber(r.total) },
+  { key: "status", header: "وضعیت" },
+];
+const table = (extra: Record<string, unknown> = {}) => W("34rem", <DataTable caption="سفارش‌های اخیر" columns={ORDER_COLS as never} rows={ORDERS} getRowId={(r: { id: string }) => r.id} {...extra} />);
+FIXTURES.table = {
+  anatomy: table(),
+  states: { default: table(), selectable: table({ selectable: true, selected: ["۱۲۴۴"], onSelectedChange: () => {} }), empty: table({ rows: [], empty: "سفارشی پیدا نشد." }) },
+  motion: { sort: table() },
+};
+
+const CODE = `npm i @kashi-ui/react @kashi-ui/css\nnpx kashi init --rtl`;
+FIXTURES["code-block"] = { anatomy: W("26rem", <CodeBlock code={CODE} language="bash" />), states: { default: W("26rem", <CodeBlock code={CODE} language="bash" />) }, motion: {} };
+
+FIXTURES["qr-code"] = {
+  anatomy: <QRCode value="https://kashi.sepantapouya.com/pay/1245" aria-label="پرداخت سفارش ۱۲۴۵" />,
+  states: { default: <QRCode value="https://kashi.sepantapouya.com/pay/1245" aria-label="پرداخت سفارش ۱۲۴۵" />, logo: <QRCode value="https://kashi.sepantapouya.com/pay/1245" aria-label="پرداخت سفارش ۱۲۴۵" logo={<WalletIcon />} /> },
+  motion: {},
+};
+
+const thread = () => W("26rem",
+  <ChatThread label="گفتگو با پشتیبانی">
+    <ChatMessage from="user" time="۱۰:۱۲" status="read">سفارش ۱۲۴۵ کی می‌رسد؟</ChatMessage>
+    <ChatMessage from="assistant" name="دستیار کاشی" copyText="فردا تحویل پست می‌شود." onFeedback={() => {}}>فردا تحویل پست می‌شود و کد رهگیری پیامک می‌شود.</ChatMessage>
+    <TypingIndicator />
+  </ChatThread>);
+FIXTURES.chat = { anatomy: thread(), states: { thread: thread() }, motion: {} };
+
+const composer = () => W("26rem", <ChatComposer onSend={() => {}} />);
+FIXTURES["chat-composer"] = { anatomy: composer(), states: { empty: composer(), focus: composer() }, motion: { send: composer() } };
+
+const NOW = new Date("2026-11-07T10:00:00+03:30");
+const NOTES = [
+  { id: "a", title: "سفارش ۱۲۴۵ ارسال شد", body: "کد رهگیری: ۷۷۱۲۰۴", time: new Date("2026-11-07T09:40:00+03:30"), tone: "success" as const, icon: <InboxIcon /> },
+  { id: "b", title: "پرداخت تأیید شد", time: new Date("2026-11-07T08:10:00+03:30"), read: true, tone: "brand" as const, icon: <WalletIcon /> },
+  { id: "c", title: "دعوت به پروژهٔ «فروشگاه»", time: new Date("2026-11-05T18:00:00+03:30"), read: true, icon: <UsersIcon /> },
+];
+const notes = () => W("24rem", <NotificationList items={NOTES} now={NOW} onReadAll={() => {}} />);
+FIXTURES.notifications = { anatomy: notes(), states: { list: notes() }, motion: {} };
+
+const LONG = "کاشی دیزاین‌سیستمی فارسی و راست‌به‌چپ است؛ هر کامپوننت در React، HTML و فیگما یکسان کار می‌کند.";
+function StreamFlow() {
+  const [go, setGo] = useState(false);
+  return (
+    <div style={{ display: "grid", gap: "var(--k-space-4)", inlineSize: "26rem" }}>
+      <Button size="sm" data-target="" onClick={() => setGo(true)}>بنویس</Button>
+      {go && <StreamingText text={LONG} speed={40} />}
+    </div>
+  );
+}
+FIXTURES["streaming-text"] = { anatomy: W("26rem", <StreamingText text={LONG} />), states: { done: W("26rem", <StreamingText text={LONG} />) }, motion: { stream: <StreamFlow /> } };
+
+const color = () => W("20rem", <ColorPicker label="رنگ برند" defaultValue="#0b8077" />);
+FIXTURES["color-picker"] = { anatomy: color(), states: { default: color(), focus: color() }, motion: {} };
+
+/** تاریخ‌ها ثابت‌اند و ساعت آزمایشگاه روی ۱۶ آبان ۱۴۰۵ (۷ نوامبر ۲۰۲۶) قفل است */
+const DAY = new Date("2026-11-07T12:00:00+03:30");
+/** تقویم باز برای آناتومی */
+function OpenPicker({ children }: { children: ReactNode }) {
+  useEffect(() => { document.querySelector<HTMLButtonElement>("[data-lab=anatomy] .k-datepicker__toggle")?.click(); }, []);
+  return <div style={{ paddingBlockEnd: "22rem" }}>{children}</div>;
+}
+const dp = (extra: Record<string, unknown> = {}) => W("18rem", <DatePicker label="تاریخ تحویل" defaultValue={DAY} holidays {...extra} />);
+FIXTURES["fa-date-picker"] = {
+  anatomy: <OpenPicker>{dp()}</OpenPicker>,
+  states: { closed: dp(), focus: dp(), error: dp({ error: "تاریخ تحویل باید بعد از امروز باشد." }) },
+  motion: { keyboard: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-4)" }}>{dp()}</div> },
+};
+
+const tp = () => W("14rem", <TimePicker label="ساعت جلسه" defaultValue="14:30" />);
+FIXTURES["fa-time-picker"] = { anatomy: tp(), states: { value: tp(), focus: tp() }, motion: { clock: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-4)" }}>{tp()}</div> } };
+
+const mp = () => W("18rem", <MonthPicker aria-label="ماه گزارش" defaultValue={{ year: 1405, month: 8 }} />);
+FIXTURES["fa-month-picker"] = { anatomy: mp(), states: { default: mp(), focus: mp() }, motion: {} };
+
+const otp = (extra: Record<string, unknown> = {}) => <OtpInput label="کد تأیید" length={5} {...extra} />;
+FIXTURES["fa-otp"] = { anatomy: otp({ defaultValue: "48" }), states: { empty: otp(), filled: otp({ defaultValue: "48217" }), error: otp({ defaultValue: "48210", error: "کد درست نیست." }) }, motion: { type: otp() } };
+
+FIXTURES["fa-money"] = {
+  anatomy: <Money value={1_850_000} size="lg" />,
+  states: { sizes: <div style={{ display: "grid", gap: "var(--k-space-3)", justifyItems: "start" }}><Money value={1_850_000} size="sm" /><Money value={1_850_000} /><Money value={1_850_000} size="lg" /></div> },
+  motion: {},
+};
+
+FIXTURES["fa-bank-card"] = {
+  anatomy: <BankCard number="6037991234567890" holder="سارا احمدی" />,
+  states: { banks: <div style={{ display: "grid", gap: "var(--k-space-3)" }}><BankCard number="6104337912345678" holder="علی رضایی" /><BankCard number="6219861012345678" holder="مریم کریمی" /></div> },
+  motion: {},
+};
+
+const pr = () => W("24rem", <PriceRange label="بازهٔ قیمت" min={0} max={10_000_000} step={100_000} defaultValue={[1_000_000, 5_000_000]} />);
+FIXTURES["fa-price-range"] = { anatomy: pr(), states: { default: pr(), focus: pr() }, motion: {} };
+
+FIXTURES["fa-countdown"] = {
+  anatomy: <Countdown seconds={2 * 3600 + 15 * 60 + 42} />,
+  states: { clock: <Countdown seconds={15 * 60 + 42} />, blocks: <Countdown seconds={2 * 86400 + 5 * 3600 + 30 * 60} variant="blocks" /> },
+  motion: {},
+};
+
+FIXTURES["fa-date-tile"] = {
+  anatomy: <DateTile date={DAY} holidays size="lg" />,
+  states: { sizes: <div style={{ display: "flex", gap: "var(--k-space-3)", alignItems: "end" }}><DateTile date={DAY} size="sm" /><DateTile date={DAY} /><DateTile date={DAY} size="lg" /></div> },
+  motion: {},
+};
+
+const receipt = (status: "success" | "failed") => W("22rem",
+  <PaymentReceipt status={status} amount={1_850_000} merchant="فروشگاه نارون" trackingCode="771204551" cardNumber="6037991234567890" date={DAY} />);
+FIXTURES["fa-receipt"] = { anatomy: receipt("success"), states: { success: receipt("success"), failed: receipt("failed") }, motion: {} };
+
+const hours = () => W("26rem", <BusinessHours label="ساعت کاری" />);
+FIXTURES["fa-business-hours"] = { anatomy: hours(), states: { week: hours() }, motion: {} };
+
+const appt = () => W("26rem", <AppointmentPicker label="نوبت مشاوره" start={DAY} />);
+FIXTURES["fa-appointment"] = { anatomy: appt(), states: { default: appt(), focus: appt() }, motion: { keyboard: appt() } };
+
+FIXTURES["fa-address"] = { anatomy: W("26rem", <AddressForm />), states: { empty: W("26rem", <AddressForm />) }, motion: {} };
+
+/** داده‌ی ثابت: الگوی تکرارشونده، بدون تصادف */
+const HEAT = Object.fromEntries(Array.from({ length: 365 }, (_, i) => {
+  const d = new Date(Date.UTC(2026, 2, 21 + i));
+  return [d.toISOString().slice(0, 10), (i * 7 + (i % 5) * 3) % 9];
+}));
+FIXTURES["fa-activity-heatmap"] = { anatomy: W("40rem", <ActivityHeatmap year={1405} data={HEAT} />), states: { year: W("40rem", <ActivityHeatmap year={1405} data={HEAT} />) }, motion: {} };
+
+const range = (extra: Record<string, unknown> = {}) => W("20rem", <DateRangePicker label="بازهٔ گزارش" {...extra} />);
+FIXTURES["fa-date-range"] = {
+  anatomy: range({ defaultValue: { start: DAY, end: new Date("2026-11-14T12:00:00+03:30") } }),
+  states: { empty: range(), value: range({ defaultValue: { start: DAY, end: new Date("2026-11-14T12:00:00+03:30") } }), focus: range() },
+  motion: {},
+};
+
+const prov = () => W("18rem", <ProvinceSelect label="استان یا شهر" />);
+FIXTURES["fa-province"] = { anatomy: prov(), states: { empty: prov(), focus: prov() }, motion: { search: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-4)" }}>{prov()}</div> } };
+
+FIXTURES["fa-input"] = {
+  anatomy: W("18rem", <NationalIdInput label="کد ملی" defaultValue="0084575948" />),
+  states: {
+    national: W("18rem", <NationalIdInput label="کد ملی" defaultValue="0084575948" />),
+    error: W("18rem", <NationalIdInput label="کد ملی" defaultValue="0084575949" error="کد ملی درست نیست." />),
+    mobile: W("18rem", <MobileInput label="شمارهٔ موبایل" defaultValue="09121234567" />),
+  },
+  motion: {},
+};
+
+FIXTURES["fa-text-fix"] = { anatomy: W("20rem", <KeyboardFixInput label="جستجو" defaultValue="sghl" />), states: { suggest: W("20rem", <KeyboardFixInput label="جستجو" defaultValue="sghl" />) }, motion: {} };
+
+const MAP = { "تهران": 92, "اصفهان": 71, "فارس": 64, "خراسان رضوی": 80, "آذربایجان شرقی": 55, "خوزستان": 47, "گیلان": 38, "مازندران": 44, "کرمان": 33 };
+FIXTURES["fa-iran-map"] = { anatomy: W("24rem", <IranMap label="فروش به تفکیک استان" data={MAP} />), states: { data: W("24rem", <IranMap label="فروش به تفکیک استان" data={MAP} />) }, motion: {} };
+
+/** پس از hydrate روی اولین «sel» داخل بخش نمایش‌داده‌شده کلیک می‌کند (برای باز بودن پنجره در عکس) */
+function Clicked({ sel, children }: { sel: string; children: ReactNode }) {
+  useEffect(() => {
+    const t = setTimeout(() => document.querySelector<HTMLElement>(`[data-lab] ${sel}`)?.click(), 50);
+    return () => clearTimeout(t);
+  }, [sel]);
+  return <>{children}</>;
+}
+
+FIXTURES["bottom-sheet"] = {
+  anatomy: <Clicked sel="button"><BottomSheetDemo /></Clicked>,
+  states: { open: <Clicked sel="button"><BottomSheetDemo /></Clicked> },
+  motion: { open: <BottomSheetDemo /> },
+};
+FIXTURES.carousel = { anatomy: W("26rem", <CarouselDemo />), states: { default: W("26rem", <CarouselDemo />) }, motion: { keyboard: W("26rem", <CarouselDemo />) } };
+FIXTURES.charts = {
+  anatomy: W("28rem", <BarChartDemo />),
+  states: { bars: W("28rem", <BarChartDemo />), line: W("28rem", <LineChartDemo />), pie: W("28rem", <PieDemo />), list: W("28rem", <BarListDemo />) },
+  motion: {},
+};
+FIXTURES["command-palette"] = {
+  anatomy: <Clicked sel="button"><CommandDemo /></Clicked>,
+  states: { open: <Clicked sel="button"><CommandDemo /></Clicked> },
+  motion: { search: <CommandDemo /> },
+};
+FIXTURES.form = { anatomy: W("24rem", <Clicked sel="button[type=submit]"><FormDemo /></Clicked>), states: { errors: W("24rem", <Clicked sel="button[type=submit]"><FormDemo /></Clicked>) }, motion: {} };
+FIXTURES.gallery = { anatomy: W("26rem", <GalleryMaxDemo />), states: { grid: W("26rem", <GalleryDemo />) }, motion: {} };
+FIXTURES.kanban = { anatomy: W("46rem", <KanbanDemo />), states: { board: W("46rem", <KanbanDemo />) }, motion: { keyboard: W("46rem", <KanbanDemo />) } };
+FIXTURES["rich-text"] = { anatomy: W("30rem", <RichTextDemo />), states: { default: W("30rem", <RichTextDemo />) }, motion: {} };
+FIXTURES.scheduler = { anatomy: W("46rem", <SchedulerDemo />), states: { week: W("46rem", <SchedulerDemo />) }, motion: {} };
+FIXTURES.sortable = { anatomy: W("22rem", <SortableDemo />), states: { list: W("22rem", <SortableDemo />), focus: W("22rem", <SortableDemo />) }, motion: { keyboard: W("22rem", <SortableDemo />) } };
+FIXTURES.tour = {
+  anatomy: <Clicked sel=".k-btn--primary"><TourDemo /></Clicked>,
+  states: { step: <Clicked sel=".k-btn--primary"><TourDemo /></Clicked> },
+  motion: { steps: <TourDemo /> },
+};
+
 export default function SpecLab({ slug }: { slug: string }) {
   const f = FIXTURES[slug];
   // اسکریپت رسانه پیش از عکس و ویدیو منتظر این علامت می‌ماند (رابط باید hydrate شده باشد)
@@ -128,16 +792,22 @@ export default function SpecLab({ slug }: { slug: string }) {
     requestAnimationFrame(() => requestAnimationFrame(() => { document.documentElement.dataset.ready = "1"; }));
   }, []);
   if (!f) return <p>نمونه‌ای برای {slug} نیست.</p>;
+  // فقط بخش خواسته‌شده رندر می‌شود؛ پنجره‌های باز بخش‌های پنهان در لایهٔ بالا نمی‌مانند
+  const show = document.documentElement.dataset.show ?? "";
+  const one = show.match(/^state:(.+)$/)?.[1];
+  const want = (part: string) => !show || show === part;
   return (
     <>
-      <section data-lab="anatomy"><div className="lab-stage" data-stage>{f.anatomy}</div></section>
-      <section data-lab="states">
-        {Object.entries(f.states).map(([k, node]) => (
-          <div key={k} className="lab-stage lab-stage--cell" data-state={k}>{node}</div>
-        ))}
-      </section>
-      {Object.entries(f.motion).map(([k, node]) => (
-        <section key={k} data-lab={`motion:${k}`}><div className="lab-stage lab-stage--motion" data-stage>{node}</div></section>
+      {want("anatomy") && <section data-lab="anatomy"><div className="lab-stage" data-stage>{f.anatomy}</div></section>}
+      {(want("states") || one) && (
+        <section data-lab="states">
+          {Object.entries(f.states).filter(([k]) => !one || k === one).map(([k, node]) => (
+            <div key={k} className="lab-stage lab-stage--cell" data-lab-state={k}>{node}</div>
+          ))}
+        </section>
+      )}
+      {Object.entries(f.motion).filter(([k]) => want(`motion:${k}`)).map(([k, node]) => (
+        <section key={k} data-lab={`motion:${k}`} style={show ? { display: "block" } : undefined}><div className="lab-stage lab-stage--motion" data-stage>{node}</div></section>
       ))}
     </>
   );

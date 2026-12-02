@@ -1,0 +1,115 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-input/anatomy-light.webp",
+  "ratio": "448 / 193",
+  "dark": "/spec/fa-input/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "فیلد",
+   "box": {
+    "x": 0.17857142857142858,
+    "y": 0.4608343458890239,
+    "w": 0.6428571428571429,
+    "h": 0.2073714054272985
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [
+      "--k-input-radius"
+     ],
+     "source": "border-radius: var(--k-input-radius, var(--k-radius-control))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#5a637a"
+    }
+   }
+  },
+  {
+   "name": "مقدار",
+   "box": {
+    "x": 0.21205357142857142,
+    "y": 0.46601863102470636,
+    "w": 0.5758928571428571,
+    "h": 0.1970028351559336
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "national",
+   "img": {
+    "light": "/spec/fa-input/state-national-light.webp",
+    "dark": "/spec/fa-input/state-national-dark.webp"
+   }
+  },
+  {
+   "key": "error",
+   "img": {
+    "light": "/spec/fa-input/state-error-light.webp",
+    "dark": "/spec/fa-input/state-error-dark.webp"
+   }
+  },
+  {
+   "key": "mobile",
+   "img": {
+    "light": "/spec/fa-input/state-mobile-light.webp",
+    "dark": "/spec/fa-input/state-mobile-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 288,
+   "h": 40
+  }
+ },
+ "bytes": 38446
+}
