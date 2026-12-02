@@ -1,0 +1,256 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/table/anatomy-light.webp",
+  "ratio": "704 / 393",
+  "dark": "/spec/table/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.11505681818181818,
+    "y": 0.1654996817313813,
+    "w": 0.7698863636363636,
+    "h": 0.16740929344366645
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-lg"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-lg)"
+    },
+    {
+     "k": "font-weight",
+     "value": 400,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "سرستون مرتب‌شدنی",
+   "box": {
+    "x": 0.7569691051136364,
+    "y": 0.3532781667727562,
+    "w": 0.09956498579545454,
+    "h": 0.08274984086569065
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "color: inherit"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#eceef2",
+     "ratio": 16.62
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#14161b",
+     "ratio": 16.88
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#eceef2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#14161b",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "ستون عددی",
+   "box": {
+    "x": 0.290283203125,
+    "y": 0.4576702737110121,
+    "w": 0.22702858664772727,
+    "h": 0.12603437301082113
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "سطر",
+   "box": {
+    "x": 0.11505681818181818,
+    "y": 0.4576702737110121,
+    "w": 0.7698863636363636,
+    "h": 0.12603437301082113
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 49.5,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "padding-inline",
+     "value": 0,
+     "tokens": [
+      "--k-space-3",
+      "--k-space-6"
+     ],
+     "hooks": [
+      "--k-table-cell-py",
+      "--k-table-cell-px"
+     ],
+     "source": "padding: var(--k-table-cell-py, var(--k-space-3)) var(--k-table-cell-px, var(--k-space-6))"
+    },
+    {
+     "k": "border",
+     "value": 0,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/table/state-default-light.webp",
+    "dark": "/spec/table/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "selectable",
+   "img": {
+    "light": "/spec/table/state-selectable-light.webp",
+    "dark": "/spec/table/state-selectable-dark.webp"
+   }
+  },
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/table/state-empty-light.webp",
+    "dark": "/spec/table/state-empty-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "sort",
+   "dur": 3.1,
+   "src": {
+    "light": {
+     "webm": "/spec/table/motion-sort-light.webm",
+     "mp4": "/spec/table/motion-sort-light.mp4",
+     "poster": "/spec/table/motion-sort-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/table/motion-sort-dark.webm",
+     "mp4": "/spec/table/motion-sort-dark.mp4",
+     "poster": "/spec/table/motion-sort-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 70.1,
+   "h": 32.5
+  }
+ },
+ "bytes": 270130
+}

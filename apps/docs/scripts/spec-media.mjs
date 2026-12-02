@@ -29,6 +29,8 @@ const THEMES = ["light", "dark"];
 const BUDGET = { image: 60_000, video: 350_000, poster: 40_000 };
 /** اندازهٔ قاب ویدیو (پیکسل CSS) */
 const VIDEO = { width: 560, height: 280 };
+/** زمان ثابت (مثل tests/visual) تا «امروز» تقویم و زمان نسبی در هر اجرا یکی باشد؛ زمان‌سنج‌ها کار می‌کنند */
+const NOW = new Date("2026-11-07T10:00:00+03:30");
 
 if (!process.env.SPEC_BASE && !existsSync(join(DOCS, "dist/test/spec"))) {
   console.error("اول سایت را بسازید: npm run build -w @kashi-ui/docs");
@@ -203,6 +205,7 @@ try {
     for (const theme of THEMES) {
       const whole = !!spec.viewport;
       const ctx = await browser.newContext({ deviceScaleFactor: 2, viewport: spec.viewport ?? { width: 900, height: 700 }, locale: "fa-IR", permissions: ["clipboard-read", "clipboard-write"] });
+      await ctx.clock.setFixedTime(NOW);
       const page = await ctx.newPage();
       await page.goto(`${BASE}/test/spec/${slug}/?show=anatomy&theme=${theme}`);
       await ready(page);
@@ -265,6 +268,7 @@ try {
       for (const [i, mo] of spec.motion.entries()) {
         const tmp = mkdtempSync(join(tmpdir(), "kashi-media-"));
         const vctx = await browser.newContext({ viewport: spec.video ?? spec.viewport ?? VIDEO, deviceScaleFactor: 2, locale: "fa-IR", permissions: ["clipboard-read", "clipboard-write"] });
+        await vctx.clock.setFixedTime(NOW);
         const vp = await vctx.newPage();
         await vp.goto(`${BASE}/test/spec/${slug}/?show=${encodeURIComponent(`motion:${mo.key}`)}&theme=${theme}`);
         await ready(vp);

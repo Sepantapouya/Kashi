@@ -1,0 +1,102 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/streaming-text/anatomy-light.webp",
+  "ratio": "576 / 181",
+  "dark": "/spec/streaming-text/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "متن",
+   "box": {
+    "x": 0.1388888888888889,
+    "y": 0.3545706371191136,
+    "w": 0.7222222222222222,
+    "h": 0.29085872576177285
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "line-height",
+     "value": 26.25,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#07080a",
+     "ratio": 18.69
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "done",
+   "img": {
+    "light": "/spec/streaming-text/state-done-light.webp",
+    "dark": "/spec/streaming-text/state-done-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "stream",
+   "dur": 4.1,
+   "src": {
+    "light": {
+     "webm": "/spec/streaming-text/motion-stream-light.webm",
+     "mp4": "/spec/streaming-text/motion-stream-light.mp4",
+     "poster": "/spec/streaming-text/motion-stream-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/streaming-text/motion-stream-dark.webm",
+     "mp4": "/spec/streaming-text/motion-stream-dark.mp4",
+     "poster": "/spec/streaming-text/motion-stream-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 416,
+   "h": 52.5
+  }
+ },
+ "bytes": 143313
+}

@@ -2,9 +2,10 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type ReactNode } from "react";
-import { ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
+import { ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "@kashi-ui/icons/react";
+import { formatNumber } from "@kashi-ui/persian";
 
 interface Fixture {
   anatomy: ReactNode;
@@ -588,6 +589,68 @@ FIXTURES["search-suggest"] = { anatomy: <Suggest />, states: { empty: <Suggest /
 const SW = [{ value: "teal", label: "سبز کاشی", color: "#0b8077" }, { value: "saffron", label: "زعفرانی", color: "#f4b740" }, { value: "pom", label: "اناری", color: "#c0392b" }, { value: "ink", label: "مشکی", color: "#1f2430" }];
 const sw2 = () => <SwatchGroup label="رنگ" options={SW} defaultValue={["teal"]} single />;
 FIXTURES["swatch-group"] = { anatomy: sw2(), states: { default: sw2(), focus: sw2() }, motion: {} };
+
+const ORDERS = [
+  { id: "۱۲۴۵", customer: "سارا احمدی", total: 1_850_000, status: "ارسال شد" },
+  { id: "۱۲۴۴", customer: "علی رضایی", total: 420_000, status: "در انتظار" },
+  { id: "۱۲۴۳", customer: "مریم کریمی", total: 3_100_000, status: "تحویل شد" },
+];
+const ORDER_COLS = [
+  { key: "id", header: "سفارش", sortable: true },
+  { key: "customer", header: "مشتری", sortable: true },
+  { key: "total", header: "مبلغ (تومان)", numeric: true, sortable: true, render: (r: (typeof ORDERS)[number]) => formatNumber(r.total) },
+  { key: "status", header: "وضعیت" },
+];
+const table = (extra: Record<string, unknown> = {}) => W("34rem", <DataTable caption="سفارش‌های اخیر" columns={ORDER_COLS as never} rows={ORDERS} getRowId={(r: { id: string }) => r.id} {...extra} />);
+FIXTURES.table = {
+  anatomy: table(),
+  states: { default: table(), selectable: table({ selectable: true, selected: ["۱۲۴۴"], onSelectedChange: () => {} }), empty: table({ rows: [], empty: "سفارشی پیدا نشد." }) },
+  motion: { sort: table() },
+};
+
+const CODE = `npm i @kashi-ui/react @kashi-ui/css\nnpx kashi init --rtl`;
+FIXTURES["code-block"] = { anatomy: W("26rem", <CodeBlock code={CODE} language="bash" />), states: { default: W("26rem", <CodeBlock code={CODE} language="bash" />) }, motion: {} };
+
+FIXTURES["qr-code"] = {
+  anatomy: <QRCode value="https://kashi.sepantapouya.com/pay/1245" aria-label="پرداخت سفارش ۱۲۴۵" />,
+  states: { default: <QRCode value="https://kashi.sepantapouya.com/pay/1245" aria-label="پرداخت سفارش ۱۲۴۵" />, logo: <QRCode value="https://kashi.sepantapouya.com/pay/1245" aria-label="پرداخت سفارش ۱۲۴۵" logo={<WalletIcon />} /> },
+  motion: {},
+};
+
+const thread = () => W("26rem",
+  <ChatThread label="گفتگو با پشتیبانی">
+    <ChatMessage from="user" time="۱۰:۱۲" status="read">سفارش ۱۲۴۵ کی می‌رسد؟</ChatMessage>
+    <ChatMessage from="assistant" name="دستیار کاشی" copyText="فردا تحویل پست می‌شود." onFeedback={() => {}}>فردا تحویل پست می‌شود و کد رهگیری پیامک می‌شود.</ChatMessage>
+    <TypingIndicator />
+  </ChatThread>);
+FIXTURES.chat = { anatomy: thread(), states: { thread: thread() }, motion: {} };
+
+const composer = () => W("26rem", <ChatComposer onSend={() => {}} />);
+FIXTURES["chat-composer"] = { anatomy: composer(), states: { empty: composer(), focus: composer() }, motion: { send: composer() } };
+
+const NOW = new Date("2026-11-07T10:00:00+03:30");
+const NOTES = [
+  { id: "a", title: "سفارش ۱۲۴۵ ارسال شد", body: "کد رهگیری: ۷۷۱۲۰۴", time: new Date("2026-11-07T09:40:00+03:30"), tone: "success" as const, icon: <InboxIcon /> },
+  { id: "b", title: "پرداخت تأیید شد", time: new Date("2026-11-07T08:10:00+03:30"), read: true, tone: "brand" as const, icon: <WalletIcon /> },
+  { id: "c", title: "دعوت به پروژهٔ «فروشگاه»", time: new Date("2026-11-05T18:00:00+03:30"), read: true, icon: <UsersIcon /> },
+];
+const notes = () => W("24rem", <NotificationList items={NOTES} now={NOW} onReadAll={() => {}} />);
+FIXTURES.notifications = { anatomy: notes(), states: { list: notes() }, motion: {} };
+
+const LONG = "کاشی دیزاین‌سیستمی فارسی و راست‌به‌چپ است؛ هر کامپوننت در React، HTML و فیگما یکسان کار می‌کند.";
+function StreamFlow() {
+  const [go, setGo] = useState(false);
+  return (
+    <div style={{ display: "grid", gap: "var(--k-space-4)", inlineSize: "26rem" }}>
+      <Button size="sm" data-target="" onClick={() => setGo(true)}>بنویس</Button>
+      {go && <StreamingText text={LONG} speed={40} />}
+    </div>
+  );
+}
+FIXTURES["streaming-text"] = { anatomy: W("26rem", <StreamingText text={LONG} />), states: { done: W("26rem", <StreamingText text={LONG} />) }, motion: { stream: <StreamFlow /> } };
+
+const color = () => W("20rem", <ColorPicker label="رنگ برند" defaultValue="#0b8077" />);
+FIXTURES["color-picker"] = { anatomy: color(), states: { default: color(), focus: color() }, motion: {} };
 
 export default function SpecLab({ slug }: { slug: string }) {
   const f = FIXTURES[slug];

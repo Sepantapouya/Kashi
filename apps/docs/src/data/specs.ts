@@ -1162,7 +1162,138 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-swatch",
     },
   },
+  "/docs/components/table/": {
+    parts: [
+      { name: "عنوان", sel: "caption", pin: { side: "top", at: 0.8 }, desc: "<caption>؛ نام ناحیه هم هست (aria-labelledby).", css: [".k-table__caption-title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "سرستون مرتب‌شدنی", sel: ".k-table__sort", pin: { side: "top" }, desc: "دکمه داخل th؛ aria-sort روی th.", css: [".k-table__sort"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "ستون عددی", sel: "td.k-table__num", pin: { side: "bottom" }, desc: "numeric: ارقام فارسی هم‌عرض و تراز انتها.", css: [".k-table__num"], measure: [] },
+      { name: "سطر", sel: "tbody tr", pin: { side: "bottom", at: 0.8 }, desc: "hover برجسته؛ با selectable چک‌باکس در ابتدا.", css: [".k-table tbody tr", ".k-table td"], measure: ["height", "padding-inline", "border"] },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "با مرتب‌سازی و ستون عددی." },
+      { key: "selectable", label: "انتخابی", desc: "selectable با «انتخاب همه» سه‌حالته." },
+      { key: "empty", label: "خالی", desc: "empty به‌جای بدنه." },
+    ],
+    motion: [
+      { key: "sort", label: "مرتب‌سازی", desc: "کلیک روی سرستون صعودی، بار دوم نزولی؛ aria-sort عوض می‌شود.", steps: [["wait", 300], ["move", ".k-table__sort"], ["click", ".k-table__sort"], ["wait", 700], ["click", ".k-table__sort"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "table بومی داخل region فوکوس‌پذیر (برای اسکرول افقی با کیبورد)",
+      keyboard: [["Tab", "به ناحیهٔ جدول (اسکرول با فلش‌ها)، دکمه‌های مرتب‌سازی و چک‌باکس‌ها"], ["Enter / Space", "مرتب‌سازی ستون"]],
+      sr: ["سرستون‌ها scope=col دارند؛ جهت مرتب‌سازی با aria-sort خوانده می‌شود.", "ناحیه با عنوان جدول نام‌گذاری شده است."],
+      target: ".k-table__sort",
+    },
+  },
+  "/docs/components/code-block/": {
+    parts: [
+      { name: "سربرگ", sel: ".k-code__head", pin: { side: "top", at: 0.5 }, desc: "زبان و ابزارها.", css: [".k-code__head"], measure: ["height", "padding-inline", "bg"] },
+      { name: "زبان", sel: ".k-code__lang", pin: { side: "top" }, desc: "چپ‌به‌راست.", css: [".k-code__lang"], measure: ["font-size", "color"], contrast: true },
+      { name: "دکمه‌ها", sel: ".k-code__tools", pin: { side: "bottom" }, desc: "شکستن خط‌های بلند (aria-pressed) و کپی با اعلام «کپی شد».", css: [".k-code__btn"], measure: ["height"] },
+      { name: "کد", sel: ".k-code__pre", pin: { side: "bottom", at: 0.7 }, desc: "<pre dir=\"ltr\"> فوکوس‌پذیر برای اسکرول با کیبورد.", css: [".k-code__pre"], measure: ["padding-inline", "font-size", "line-height", "bg"] },
+    ],
+    states: [{ key: "default", label: "پیش‌فرض", desc: "با شمارهٔ خط." }],
+    motion: [],
+    a11y: {
+      role: "figure با figcaption؛ pre فوکوس‌پذیر با aria-label «کد bash»",
+      keyboard: [["Tab", "به ابزارها و ناحیهٔ کد"], ["← →", "اسکرول افقی کد"]],
+      sr: ["نتیجهٔ کپی مؤدبانه اعلام می‌شود.", "کد همیشه چپ‌به‌راست است، حتی در صفحهٔ RTL."],
+      target: ".k-code__btn",
+    },
+  },
+  "/docs/components/qr-code/": {
+    parts: [
+      { name: "کد", sel: ".k-qr", pin: { side: "bottom", at: 0.2 }, desc: "SVG تولیدشده در مرورگر، بدون درخواست شبکه.", css: [".k-qr"], measure: ["width", "height", "radius"] },
+    ],
+    states: [{ key: "default", label: "پیش‌فرض", desc: "گوشه‌های گرد." }, { key: "logo", label: "با نشان", desc: "logo وسط کد؛ سطح تصحیح خطا بالا می‌رود." }],
+    motion: [],
+    a11y: {
+      role: "img با aria-label",
+      keyboard: [],
+      sr: ["برچسب پیش‌فرض نشانی را می‌خواند؛ بهتر است کار آن را بگویید («پرداخت سفارش ۱۲۴۵»).", "پیوند متنی همان نشانی را هم کنار کد بگذارید."],
+      target: ".k-qr",
+    },
+  },
+  "/docs/components/chat/": {
+    parts: [
+      { name: "پیام کاربر", sel: ".k-msg[data-from=user] .k-msg__bubble", pin: { side: "top", at: 0.5 }, desc: "سمت ابتدا (راست در RTL)، زمینهٔ برند.", css: [".k-msg__bubble"], measure: ["padding-inline", "radius", "font-size", "bg", "color"], contrast: true },
+      { name: "پیام دستیار", sel: ".k-msg[data-from=assistant] .k-msg__bubble", pin: { side: "bottom", at: 0.5 }, desc: "dir=auto تا متن انگلیسی هم درست بنشیند.", css: [".k-msg__bubble"], measure: ["color"], contrast: true },
+      { name: "اقدام‌ها", sel: ".k-msg__actions", pin: { side: "bottom" }, desc: "کپی، بازخورد و تلاش دوباره.", css: [".k-msg__actions"], measure: ["gap"] },
+    ],
+    states: [{ key: "thread", label: "گفتگو", desc: "پیام کاربر، دستیار و در حال نوشتن." }],
+    motion: [],
+    a11y: {
+      role: "log با aria-live=polite؛ هر پیام نام فرستنده را برای صفحه‌خوان دارد",
+      keyboard: [["Tab", "به اقدام‌های هر پیام"]],
+      sr: ["پیام تازه مؤدبانه خوانده می‌شود («دستیار: …»).", "وضعیت ارسال (ارسال شد، خوانده شد) با role=img و برچسب خوانده می‌شود."],
+      target: ".k-msg__actions button",
+    },
+  },
+  "/docs/components/chat-composer/": {
+    parts: [
+      { name: "ظرف", sel: ".k-composer", pin: { side: "bottom", at: 0.05 }, desc: "کادر گرد با دکمهٔ ارسال.", css: [".k-composer"], measure: ["padding-inline", "radius", "border", "bg"] },
+      { name: "متن", sel: ".k-composer__input", pin: { side: "top", at: 0.7 }, desc: "textarea با dir=auto که خودکار بلند می‌شود.", css: [".k-composer__input"], measure: ["font-size", "line-height"] },
+      { name: "ارسال", sel: ".k-composer__send", pin: { side: "top" }, desc: "تا متن خالی است غیرفعال.", css: [".k-composer__send"], measure: ["width", "height", "radius", "bg"] },
+    ],
+    states: [{ key: "empty", label: "خالی", desc: "ارسال غیرفعال." }, FOCUS],
+    motion: [
+      { key: "send", label: "نوشتن و ارسال", desc: "Shift+Enter خط تازه و Enter ارسال؛ هنگام نوشتن فارسی با IME ارسال نمی‌شود.", steps: [["wait", 300], ["move", "textarea"], ["click", "textarea"], ["type", "سلام!"], ["key", "Shift+Enter"], ["type", "یک سؤال دارم."], ["wait", 500], ["key", "Enter"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "textbox چندخطی با برچسب «پیام» و دکمهٔ «ارسال»",
+      keyboard: [["Enter", "ارسال"], ["Shift+Enter", "خط تازه"]],
+      sr: ["دکمهٔ ارسال تا متن خالی است disabled است."],
+      target: ".k-composer__send",
+    },
+  },
+  "/docs/components/notifications/": {
+    parts: [
+      { name: "سربرگ", sel: ".k-notif__head", pin: { side: "top", at: 0.5 }, desc: "عنوان و «همه خوانده شد».", css: [".k-notif__head"], measure: ["padding-inline"] },
+      { name: "فیلتر", sel: ".k-notif__tabs", pin: { side: "top" }, desc: "همه یا خوانده‌نشده؛ دکمه‌های دوحالته.", css: [".k-notif__tab"], measure: ["font-size"] },
+      { name: "اعلان خوانده‌نشده", sel: ".k-notif__item[data-unread]", pin: { side: "bottom", at: 0.3 }, desc: "data-unread با نقطهٔ برند.", css: [".k-notif__item"], measure: ["padding-inline", "gap"] },
+    ],
+    states: [{ key: "list", label: "فهرست", desc: "گروه‌بندی بر اساس روز." }],
+    motion: [],
+    a11y: {
+      role: "فهرست اعلان‌ها با دکمه‌های فیلتر دوحالته (aria-pressed)",
+      keyboard: [["Tab", "بین اعلان‌ها و دکمه‌ها"], ["Enter", "باز کردن اعلان"]],
+      sr: ["وضعیت خوانده‌نشده در متن هم آمده، نه فقط نقطهٔ رنگی.", "زمان نسبی با <time datetime> است."],
+      target: ".k-notif__tab",
+    },
+  },
+  "/docs/components/streaming-text/": {
+    parts: [
+      { name: "متن", sel: ".k-stream", pin: { side: "bottom", at: 0.5 }, desc: "dir=auto؛ کلمه‌به‌کلمه با محوشدن نرم.", css: [".k-stream"], measure: ["font-size", "line-height", "color"], contrast: true },
+    ],
+    states: [{ key: "done", label: "پایان", desc: "متن کامل." }],
+    motion: [
+      { key: "stream", label: "نوشتن", desc: "کلمه‌ها با سرعت ثابت می‌آیند و نشانگر چشمک می‌زند؛ با «کاهش حرکت» متن یک‌جا نشان داده می‌شود.", steps: [["wait", 300], ["move", "[data-target]"], ["click", "[data-target]"], ["wait", 3000]] },
+    ],
+    a11y: {
+      role: "پاراگراف با یک اعلام aria-live در پایان",
+      keyboard: [],
+      sr: ["صفحه‌خوان کلمه‌به‌کلمه نمی‌خواند؛ پایان نوشتن یک بار اعلام می‌شود و متن کامل قابل خواندن است."],
+      target: ".k-stream",
+    },
+  },
+  "/docs/components/color-picker/": {
+    parts: [
+      { name: "رنگ‌های پیشنهادی", sel: ".k-color__swatches", pin: { side: "top", at: 0.5 }, desc: "radiogroup با نام فارسی هر رنگ.", css: [".k-color__swatches"], measure: ["gap"] },
+      { name: "نمونهٔ رنگ", sel: ".k-color__swatch", pin: { side: "top" }, desc: "رنگ تیک (سفید یا مشکی) خودکار برای کنتراست.", css: [".k-color__swatch"], measure: ["width", "radius"] },
+    ],
+    states: [{ key: "default", label: "پیش‌فرض", desc: "فیروزه‌ای انتخاب‌شده." }, FOCUS],
+    motion: [],
+    a11y: {
+      role: "radiogroup رنگ‌های پیشنهادی و فیلد متنی کد رنگ",
+      keyboard: [["فلش‌ها", "بین رنگ‌های پیشنهادی"], ["Tab", "به فیلد کد رنگ"]],
+      sr: ["هر رنگ نام فارسی دارد («فیروزه‌ای»)، نه کد هگز."],
+      target: ".k-color__swatch",
+    },
+  },
 };
 
 /** نام کوتاه صفحه، کلید نمونه‌ها و پوشهٔ رسانه */
-export const specSlug = (path: string) => path.split("/").filter(Boolean).pop() ?? "";
+export const specSlug = (path: string) => {
+  const last = path.split("/").filter(Boolean).pop() ?? "";
+  // صفحه‌های فارسی هم‌نام کامپوننت‌ها دارند (persian/input و components/input)
+  return path.startsWith("/docs/persian/") ? `fa-${last}` : last;
+};

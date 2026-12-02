@@ -1,0 +1,217 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/chat-composer/anatomy-light.webp",
+  "ratio": "576 / 234",
+  "dark": "/spec/chat-composer/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ظرف",
+   "box": {
+    "x": 0.1388888888888889,
+    "y": 0.27350427350427353,
+    "w": 0.7222222222222222,
+    "h": 0.452991452991453
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 8,
+     "tokens": [
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-2)"
+    },
+    {
+     "k": "radius",
+     "value": 28,
+     "tokens": [
+      "--k-radius-2xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-2xl)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-primary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-primary)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#b1b9c9"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "متن",
+   "box": {
+    "x": 0.1545138888888889,
+    "y": 0.31196581196581197,
+    "w": 0.6909722222222222,
+    "h": 0.18803418803418803
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "line-height",
+     "value": 24.5,
+     "tokens": [],
+     "hooks": [],
+     "source": "line-height: 1.75"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "ارسال",
+   "box": {
+    "x": 0.1545138888888889,
+    "y": 0.5341880341880342,
+    "w": 0.0625,
+    "h": 0.15384615384615385
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 36,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 2.25rem"
+    },
+    {
+     "k": "height",
+     "value": 36,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 2.25rem"
+    },
+    {
+     "k": "radius",
+     "value": 9999,
+     "tokens": [
+      "--k-radius-full"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-full)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      236,
+      238,
+      242,
+      255
+     ],
+     "tokens": [
+      "--k-bg-brand"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-brand)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#687491",
+     "bg": "#eceef2",
+     "border": "#687491"
+    },
+    "dark": {
+     "color": "#687491",
+     "bg": "#121419",
+     "border": "#687491"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/chat-composer/state-empty-light.webp",
+    "dark": "/spec/chat-composer/state-empty-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/chat-composer/state-focus-light.webp",
+    "dark": "/spec/chat-composer/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "send",
+   "dur": 4.1,
+   "src": {
+    "light": {
+     "webm": "/spec/chat-composer/motion-send-light.webm",
+     "mp4": "/spec/chat-composer/motion-send-light.mp4",
+     "poster": "/spec/chat-composer/motion-send-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/chat-composer/motion-send-dark.webm",
+     "mp4": "/spec/chat-composer/motion-send-dark.mp4",
+     "poster": "/spec/chat-composer/motion-send-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 36,
+   "h": 36
+  }
+ },
+ "bytes": 140644
+}
