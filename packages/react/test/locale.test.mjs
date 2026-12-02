@@ -10,6 +10,19 @@ const day = new Date(2026, 10, 7); // ۱۶ آبان ۱۴۰۵، شنبه
 
 // همهٔ متن‌های داخلی باید با locale="en" انگلیسی شوند؛ هر حرف فارسی یعنی متنی جا مانده است
 const CASES = {
+  BillId: h(K.BillIdInput, { defaultValue: "7748317800142" }),
+  PaymentId: h(K.PaymentIdInput, { billId: "7748317800142", defaultValue: "1770160" }),
+  PaymentIdNoBill: h(K.PaymentIdInput, { billId: "" }),
+  SignaturePad: h(K.SignaturePad, { label: "Signature" }),
+  ImageCropper: h(K.ImageCropper, { src: "/x.jpg", alt: "Photo" }),
+  Gantt: h(K.Gantt, { tasks: [{ id: "a", name: "Design", start: new Date(2026, 10, 1), end: new Date(2026, 10, 5), progress: 40 }, { id: "b", name: "Build", start: new Date(2026, 10, 6), end: new Date(2026, 10, 12), dependsOn: ["a"] }], today: new Date(2026, 10, 3), onTaskChange() {} }),
+  Invoice: h(K.Invoice, { number: "1001", date: new Date(2026, 10, 7), seller: { name: "Kashi Co.", economicCode: "10380284790" }, buyer: { name: "Sara" }, items: [{ description: "Design work", quantity: 2, unitPrice: 5000000, discount: 100000 }] }),
+  InfiniteScroll: h(K.InfiniteScroll, { hasMore: true, loading: true, onLoadMore() {}, mode: "button" }, h("div", null, "Item")),
+  InfiniteScrollEnd: h(K.InfiniteScroll, { hasMore: false, onLoadMore() {} }, h("div", null, "Item")),
+  InfiniteScrollError: h(K.InfiniteScroll, { hasMore: true, error: true, onLoadMore() {} }, h("div", null, "Item")),
+  VirtualList: h(K.VirtualList, { items: ["a", "b", "c"], renderItem: (x) => x }),
+  DataTablePro: h(K.DataTable, { caption: "Orders", getRowId: (r) => r.id, exportable: true, onCellEdit() {}, rows: [{ id: "1", name: "A", total: 10 }], columns: [{ key: "name", header: "Name", pin: "start" }, { key: "total", header: "Total", numeric: true, editable: true }] }),
+  FiscalRange: h(K.DateRangePicker, { label: "Range", fiscalPresets: true, today: new Date(2026, 10, 7) }),
   Alert: h(K.Alert, { title: "Saved", onClose() {} }, "Done"),
   Drawer: h(K.Drawer, { open: false, onOpenChange() {}, title: "Filters" }, "x"),
   BottomSheet: h(K.BottomSheet, { open: false, onOpenChange() {}, title: "Sort", snapPoints: [0.5, 0.9] }, "x"),

@@ -81,3 +81,24 @@
 .k-table-wrap--virtual .k-table--striped tbody tr.k-table__row--odd { background: var(--k-table-stripe, var(--k-bg-secondary)); }
 .k-table__spacer, .k-table__spacer:hover { background: none !important; }
 .k-table__spacer td { border: 0; }
+
+/* ستون ثابت، ویرایش داخل خانه و خروجی اکسل */
+.k-table caption:has(.k-table__export) { display: table-caption; }
+.k-table__export { float: inline-end; gap: var(--k-space-1_5); margin-block-start: calc(var(--k-space-1) * -1); margin-inline-start: var(--k-space-3); }
+.k-table--pinned { border-collapse: separate; border-spacing: 0; }
+.k-table .k-table__pin { position: sticky; z-index: 1; background: var(--k-bg-elevated); }
+.k-table thead .k-table__pin { z-index: calc(var(--k-z-raised) + 1); background: var(--k-table-header-bg, var(--k-bg-muted)); }
+.k-table tbody tr:hover .k-table__pin { background: color-mix(in srgb, var(--k-bg-elevated), var(--k-text-primary) 4%); }
+.k-table tbody tr[aria-selected="true"] .k-table__pin { background: var(--k-bg-brand-subtle); }
+.k-table .k-table__pin--edge-start { box-shadow: inset -1px 0 0 var(--k-border-secondary); }
+.k-table .k-table__pin--edge-start:dir(rtl) { box-shadow: inset 1px 0 0 var(--k-border-secondary); }
+.k-table .k-table__pin--edge-end { box-shadow: inset 1px 0 0 var(--k-border-secondary); }
+.k-table .k-table__pin--edge-end:dir(rtl) { box-shadow: inset -1px 0 0 var(--k-border-secondary); }
+.k-table td.k-table__cell--editable { padding-block: var(--k-space-1); }
+.k-table__editable { margin-inline: calc(var(--k-space-2) * -1); padding: var(--k-space-2); border-radius: var(--k-radius-md); cursor: text; transition: background-color var(--k-duration-fast), box-shadow var(--k-duration-fast); }
+.k-table__editable:hover { background: var(--k-bg-hover); box-shadow: inset 0 0 0 1px var(--k-border-secondary); }
+.k-table__editable:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-table__editor { block-size: 2.25rem; margin-inline: calc(var(--k-space-2) * -1); inline-size: calc(100% + var(--k-space-2) * 2); min-inline-size: 6rem; animation: k-table-edit var(--k-duration-fast) var(--k-ease-emphasized); }
+@keyframes k-table-edit { from { opacity: 0.4; scale: 0.98; } }
+@media (prefers-reduced-motion: reduce) { .k-table__editor { animation: none; } }
+@media print { .k-table__export { display: none; } }

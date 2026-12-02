@@ -11,6 +11,7 @@ import { NationalIdInput, type NationalIdInputProps } from "./NationalIdInput.js
 import { PostalCodeInput, type PostalCodeInputProps } from "./PostalCodeInput.js";
 import { PlateInput, type PlateInputProps } from "./PlateInput.js";
 import { SayadInput, type SayadInputProps } from "./SayadInput.js";
+import { BillIdInput, PaymentIdInput, type BillIdInputProps, type PaymentIdInputProps } from "./BillInput.js";
 import { EconomicCodeInput, type EconomicCodeInputProps } from "./EconomicCodeInput.js";
 import { TaxIdInput, type TaxIdInputProps } from "./TaxIdInput.js";
 import { PriceInput, type PriceInputProps } from "./PriceInput.js";
@@ -31,6 +32,8 @@ export interface PersianInputKinds {
   time: TimeInputProps;
   plate: PlateInputProps;
   sayad: SayadInputProps;
+  "bill-id": BillIdInputProps;
+  "payment-id": PaymentIdInputProps;
   "economic-code": EconomicCodeInputProps;
   "tax-id": TaxIdInputProps;
 }
@@ -53,6 +56,8 @@ export const PERSIAN_INPUT_LABELS: Record<PersianInputKind, string> = {
   sayad: "شناسهٔ صیادی چک",
   "economic-code": "کد اقتصادی",
   "tax-id": "شمارهٔ مالیاتی فاکتور",
+  "bill-id": "شناسهٔ قبض",
+  "payment-id": "شناسهٔ پرداخت",
 };
 
 const COMPONENTS = {
@@ -70,6 +75,8 @@ const COMPONENTS = {
   sayad: SayadInput,
   "economic-code": EconomicCodeInput,
   "tax-id": TaxIdInput,
+  "bill-id": BillIdInput,
+  "payment-id": PaymentIdInput,
 } as const;
 
 /**

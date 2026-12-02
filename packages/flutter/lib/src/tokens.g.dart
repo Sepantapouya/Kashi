@@ -458,9 +458,13 @@ abstract final class KashiComponent {
   static const checkboxSizeLg = 20.0;
   static const checkboxRadius = 5.0;
   static const clockSize = 256.0;
+  static const cropperHeight = 320.0;
   static const dialogWidthMd = 480.0;
   static const dialogWidthLg = 640.0;
   static const drawerWidth = 416.0;
+  static const ganttDay = 40.0;
+  static const ganttRow = 44.0;
+  static const ganttLabelWidth = 176.0;
   static const heatmapCell = 12.0;
   static const listboxMaxHeight = 288.0;
   static const menuMinWidth = 192.0;
@@ -485,6 +489,7 @@ abstract final class KashiComponent {
   static const ratingSizeLg = 32.0;
   static const rteMaxHeight = 448.0;
   static const schedHeight = 576.0;
+  static const signatureHeight = 176.0;
   static const sidenavWidth = 272.0;
   static const sidenavItemHeight = 40.0;
   static const stepSize = 32.0;
@@ -502,6 +507,7 @@ abstract final class KashiComponent {
   static const tooltipMaxWidth = 256.0;
   static const treeIndent = 20.0;
   static const treeRowHeight = 36.0;
+  static const vlistHeight = 384.0;
 }
 
 /// Sizes after Kashi's global knobs, the same as `--k-density`, `--k-radius-factor` and `--k-text-scale` on the web.

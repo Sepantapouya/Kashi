@@ -2,6 +2,7 @@
 // با import کردن این فایل همهٔ عنصرها ثبت می‌شوند؛ استایل از @kashi-ui/css می‌آید.
 import {
   KashiCardNumber, KashiIban, KashiLandline, KashiLegalId, KashiMobile, KashiNationalId, KashiPostalCode, KashiPrice, KashiSayad, KashiEconomicCode, KashiTaxId,
+  KashiBillId, KashiPaymentId,
 } from "./inputs.js";
 import { KashiOtp } from "./fields.js";
 import { KashiCitySelect, KashiCombobox, KashiProvinceSelect } from "./combobox.js";
@@ -37,9 +38,14 @@ import { KashiRichText } from "./rich-text.js";
 import { KashiForm } from "./validate.js";
 import { KashiBankCard, KashiReceipt, KashiDateTile } from "./cards.js";
 import { KashiBusinessHours } from "./hours.js";
+import { KashiSignaturePad, KashiImageCropper } from "./capture.js";
+import { KashiGantt } from "./gantt.js";
+import { KashiInvoice } from "./invoice.js";
+import { KashiVirtualList, KashiInfiniteScroll } from "./lists.js";
 
 export {
   KashiCardNumber, KashiIban, KashiLandline, KashiLegalId, KashiMobile, KashiNationalId, KashiPostalCode, KashiPrice, KashiSayad, KashiEconomicCode, KashiTaxId,
+  KashiBillId, KashiPaymentId,
   KashiOtp, KashiProvinceSelect, KashiCombobox, KashiCitySelect, KashiIranMap, KashiAddressForm, KashiCalendar, KashiDatePicker,
   KashiTimePicker, KashiTimeClock,
   KashiCountdown, KashiDate, KashiMoney, KashiRelativeTime,
@@ -61,6 +67,7 @@ export {
   KashiRichText,
   KashiForm,
   KashiBankCard, KashiReceipt, KashiDateTile, KashiBusinessHours,
+  KashiSignaturePad, KashiImageCropper, KashiGantt, KashiInvoice, KashiVirtualList, KashiInfiniteScroll,
 };
 export { KashiDigitsInput } from "./inputs.js";
 /** زبان متن‌های داخلی همهٔ عنصرها: setLocale("en") */
@@ -76,6 +83,9 @@ export type { SelectOption } from "./choice.js";
 export type { NotificationItem } from "./sheets.js";
 export type { SchedulerEvent } from "./work.js";
 export type { GalleryImage } from "./media.js";
+export type { GanttTaskInput } from "./gantt.js";
+export type { InvoiceData, InvoicePartyData, InvoiceItemData } from "./invoice.js";
+export type { CropAreaDetail } from "./capture.js";
 export type { RichTextTool } from "./rich-text.js";
 export type { FormRule } from "./validate.js";
 
@@ -93,7 +103,7 @@ export const KASHI_ELEMENTS = [
   "kashi-command-palette", "kashi-context-menu", "kashi-carousel", "kashi-tree-view", "kashi-tour", "kashi-splitter", "kashi-side-nav",
   "kashi-input", "kashi-textarea", "kashi-banner", "kashi-appointment-picker",
   "kashi-price-range", "kashi-swatch-group", "kashi-search-suggest",
-  "kashi-sayad", "kashi-economic-code", "kashi-tax-id",
+  "kashi-sayad", "kashi-economic-code", "kashi-tax-id", "kashi-bill-id", "kashi-payment-id",
   "kashi-badge", "kashi-avatar", "kashi-avatar-group", "kashi-divider", "kashi-skeleton", "kashi-card", "kashi-empty-state", "kashi-stat-card", "kashi-alert", "kashi-meter", "kashi-progress", "kashi-timeline", "kashi-stepper",
   "kashi-button", "kashi-button-group", "kashi-segmented-control", "kashi-breadcrumb", "kashi-accordion",
   "kashi-checkbox", "kashi-switch", "kashi-radio-group", "kashi-select",
@@ -104,6 +114,7 @@ export const KASHI_ELEMENTS = [
   "kashi-rich-text",
   "kashi-form",
   "kashi-bank-card", "kashi-receipt", "kashi-date-tile", "kashi-business-hours",
+  "kashi-signature-pad", "kashi-image-cropper", "kashi-gantt", "kashi-invoice", "kashi-virtual-list", "kashi-infinite-scroll",
 ] as const;
 
 declare global {
@@ -113,6 +124,14 @@ declare global {
     "kashi-sayad": KashiSayad;
     "kashi-economic-code": KashiEconomicCode;
     "kashi-tax-id": KashiTaxId;
+    "kashi-bill-id": KashiBillId;
+    "kashi-payment-id": KashiPaymentId;
+    "kashi-signature-pad": KashiSignaturePad;
+    "kashi-image-cropper": KashiImageCropper;
+    "kashi-gantt": KashiGantt;
+    "kashi-invoice": KashiInvoice;
+    "kashi-virtual-list": KashiVirtualList;
+    "kashi-infinite-scroll": KashiInfiniteScroll;
     "kashi-mobile": KashiMobile;
     "kashi-landline": KashiLandline;
     "kashi-card-number": KashiCardNumber;

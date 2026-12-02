@@ -1,0 +1,69 @@
+/* صورتحساب رسمی و پیش‌فاکتور؛ آمادهٔ چاپ و PDF
+ * <article class="k-invoice" data-variant="official|proforma"><header class="k-invoice__head">…</header><div class="k-invoice__parties">…</div><table class="k-invoice__table">…</table>…</article> */
+.k-invoice {
+  position: relative;
+  display: grid;
+  gap: var(--k-space-5);
+  padding: var(--k-space-8);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-surface);
+  background: var(--k-bg-elevated);
+  box-shadow: var(--k-shadow-xs), var(--k-highlight);
+  color: var(--k-text-primary);
+  font-size: var(--k-text-sm);
+}
+.k-invoice__head { display: flex; flex-wrap: wrap; align-items: start; gap: var(--k-space-4) var(--k-space-6); padding-block-end: var(--k-space-5); border-block-end: 2px solid var(--k-text-primary); }
+.k-invoice__logo { flex-shrink: 0; }
+.k-invoice__title { flex: 1; min-inline-size: 12rem; margin: 0; font-size: var(--k-type-title-size); font-weight: var(--k-weight-bold); line-height: var(--k-type-title-leading); }
+.k-invoice[data-variant="proforma"] .k-invoice__title::after { content: ""; display: inline-block; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-start: var(--k-space-2); border-radius: 50%; background: var(--k-zafaran-500); vertical-align: middle; }
+.k-invoice__meta { display: grid; grid-template-columns: auto auto; gap: var(--k-space-1) var(--k-space-4); margin: 0; }
+.k-invoice__meta div, .k-invoice__totals div { display: contents; }
+.k-invoice__meta dt { color: var(--k-text-tertiary); }
+.k-invoice__meta dd { margin: 0; font-weight: var(--k-weight-semibold); font-variant-numeric: tabular-nums; }
+.k-invoice__mono { font-family: var(--k-font-mono); font-size: var(--k-text-xs); letter-spacing: 0.02em; }
+.k-invoice__parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--k-space-4); }
+.k-invoice__party { padding: var(--k-space-4); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-secondary); }
+.k-invoice__party-title { margin: 0 0 var(--k-space-3); color: var(--k-text-secondary); font-size: var(--k-type-label-size); font-weight: var(--k-weight-semibold); line-height: var(--k-type-label-leading); }
+.k-invoice__dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-space-2) var(--k-space-4); margin: 0; }
+.k-invoice__dl div { display: grid; gap: 2px; min-inline-size: 0; }
+.k-invoice__dl dt { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-invoice__dl dd { margin: 0; overflow-wrap: anywhere; font-weight: var(--k-weight-medium); }
+.k-invoice__dl dd[dir="ltr"] { text-align: end; font-variant-numeric: tabular-nums; }
+.k-invoice__dl dd[dir="ltr"]:dir(rtl) { text-align: right; }
+.k-invoice__wide { grid-column: 1 / -1; }
+.k-invoice__table-wrap { overflow-x: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); }
+.k-invoice__table { inline-size: 100%; border-collapse: collapse; }
+.k-invoice__table th, .k-invoice__table td { padding: var(--k-space-2_5) var(--k-space-3); border-block-end: 1px solid var(--k-border-secondary); text-align: start; vertical-align: top; }
+.k-invoice__table thead th { background: var(--k-bg-muted); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); white-space: nowrap; }
+.k-invoice__table tbody tr:last-child td { border-block-end: 0; }
+.k-invoice__table tbody tr { transition: background-color var(--k-duration-fast); }
+.k-invoice__table tbody tr:hover { background: var(--k-bg-hover); }
+.k-invoice__table .k-invoice__n { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.k-invoice__table .k-invoice__num-col { inline-size: 3rem; color: var(--k-text-tertiary); text-align: center; }
+.k-invoice__code { display: block; margin-block-start: 2px; color: var(--k-text-tertiary); font-size: var(--k-text-xs); text-align: start; }
+.k-invoice__unit { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-invoice__summary { display: grid; justify-items: end; gap: var(--k-space-3); }
+.k-invoice__totals { display: grid; grid-template-columns: auto minmax(9rem, auto); gap: var(--k-space-2) var(--k-space-6); margin: 0; }
+.k-invoice__totals dt { color: var(--k-text-tertiary); }
+.k-invoice__totals dd { margin: 0; text-align: end; font-weight: var(--k-weight-medium); font-variant-numeric: tabular-nums; }
+.k-invoice__payable dt, .k-invoice__payable dd { padding-block-start: var(--k-space-3); border-block-start: 1px solid var(--k-border-primary); color: var(--k-text-primary); font-size: var(--k-text-md); font-weight: var(--k-weight-bold); }
+.k-invoice__cur { color: var(--k-text-tertiary); font-size: var(--k-text-sm); font-weight: var(--k-weight-regular); }
+.k-invoice__words { max-inline-size: 36rem; margin: 0; padding: var(--k-space-2) var(--k-space-3); border-radius: var(--k-radius-md); background: var(--k-bg-brand-subtle); color: var(--k-text-brand); font-weight: var(--k-weight-medium); text-align: end; }
+.k-invoice__notes { color: var(--k-text-secondary); }
+.k-invoice__signs { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--k-space-6); padding-block-start: var(--k-space-6); }
+.k-invoice__sign { display: grid; align-items: end; min-block-size: 5.5rem; padding-block-start: var(--k-space-2); border-block-start: 1px dashed var(--k-border-primary); color: var(--k-text-tertiary); font-size: var(--k-text-xs); text-align: center; align-content: start; }
+.k-invoice__print { justify-self: end; gap: var(--k-space-1_5); }
+@media (max-width: 40rem) {
+  .k-invoice { padding: var(--k-space-5); }
+  .k-invoice__print { justify-self: stretch; }
+  .k-invoice__dl { grid-template-columns: 1fr; }
+}
+@media print {
+  .k-invoice { padding: 0; border: 0; box-shadow: none; background: #fff; color: #000; }
+  .k-invoice__print { display: none; }
+  .k-invoice__party, .k-invoice__table thead th { background: none; }
+  .k-invoice__words { background: none; color: #000; border: 1px solid #999; }
+  .k-invoice__table tr, .k-invoice__signs, .k-invoice__summary { break-inside: avoid; }
+  .k-invoice__table tbody tr:hover { background: none; }
+}
+@media (forced-colors: active) { .k-invoice, .k-invoice__party, .k-invoice__table-wrap { border-color: CanvasText; } }

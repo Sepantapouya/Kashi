@@ -4,6 +4,7 @@ import {
   isValidCardNumber, isValidIban, isValidLandline, isValidLegalId, isValidMobile, isValidNationalId, isValidPostalCode,
   normalizeLandline, normalizeMobile, numberToWords, onlyDigits, toFaDigits, type Bank,
   economicCodeType, formatSayad, isValidEconomicCode, isValidSayad, isValidTaxId, normalizeTaxId,
+  billService, formatMoney, isValidBillId, parseBill,
 } from "@kashi-ui/persian";
 import { bool, define, emit, esc, fieldHTML, HTMLBase, lang, msg, num, setMessages, syncHidden, uid } from "./base.js";
 
@@ -18,7 +19,7 @@ function caretAfter(text: string, n: number): number {
 }
 
 /** آنچه در انتهای فیلد نمایش داده می‌شود: نام اپراتور، استان، بانک یا واحد پول */
-type Meta = { text: string; bank?: Bank } | null;
+type Meta = { text: string; bank?: Bank; className?: string; service?: string } | null;
 
 interface Kind {
   label: () => string;
@@ -176,7 +177,7 @@ export abstract class KashiDigitsInput extends HTMLBase {
       addon.className = "k-input__addon";
       addon.innerHTML = meta.bank
         ? `<span class="k-bank" id="${metaId}">${esc(meta.text)}</span>`
-        : `<span class="k-input__meta" id="${metaId}">${esc(meta.text)}</span>`;
+        : `<span class="k-input__meta${meta.className ? ` ${meta.className}` : ""}"${meta.service ? ` data-service="${meta.service}"` : ""} id="${metaId}">${esc(meta.text)}</span>`;
       box.append(addon);
       if (meta.bank && bool(this, "bank-logo", true)) this.loadLogo(meta.bank, addon.firstElementChild as HTMLElement);
     }
@@ -425,8 +426,62 @@ export class KashiTaxId extends KashiDigitsInput {
   };
 }
 
+/** شناسهٔ قبض: ۶ تا ۱۳ رقم با رقم کنترل استاندارد؛ نوع قبض (آب، برق، گاز…) کنار فیلد */
+export class KashiBillId extends KashiDigitsInput {
+  protected kind: Kind = {
+    label: () => msg().persianInput["bill-id"],
+    maxDigits: 13,
+    format: (d) => d,
+    normalize: (d) => d.replace(/^0+/, ""),
+    valid: (d) => isValidBillId(d),
+    invalidMessage: () => msg().invalid.billId,
+    placeholder: { fa: "۰۰۰۰۰۰۰۰۰۰۰۰۰", latin: "0000000000000" },
+    digits: "fa",
+    meta: (d) => {
+      const s = isValidBillId(d) ? billService(d) : null;
+      return s ? { text: msg().bill.service[s], className: "k-bill__service", service: s } : null;
+    },
+    detail: (d) => ({ service: isValidBillId(d) ? billService(d) : null }),
+  };
+}
+
+/**
+ * شناسهٔ پرداخت قبض: هر دو رقم کنترل بررسی می‌شوند (دومی با ویژگی bill-id) و مبلغ کنار فیلد می‌آید.
+ * unit="rial" یا "toman" (پیش‌فرض) واحد نمایش مبلغ است.
+ */
+export class KashiPaymentId extends KashiDigitsInput {
+  static observedAttributes = [...KashiDigitsInput.observedAttributes, "bill-id", "unit"];
+  protected kind: Kind = {
+    label: () => msg().persianInput["payment-id"],
+    maxDigits: 13,
+    format: (d) => d,
+    normalize: (d) => d.replace(/^0+/, ""),
+    valid: (d) => parseBill(this.getAttribute("bill-id") ?? "", d) !== null,
+    invalidMessage: () => msg().invalid.paymentId,
+    placeholder: { fa: "۰۰۰۰۰۰۰۰", latin: "00000000" },
+    digits: "fa",
+    meta: (d, host) => {
+      const info = parseBill(host.getAttribute("bill-id") ?? "", d);
+      if (!info) return null;
+      const unit = host.getAttribute("unit") === "rial" ? "rial" : "toman";
+      return { text: formatMoney(info.amount, { from: "rial", unit, locale: lang(), digits: this.digits }), className: "k-bill__amount" };
+    },
+    detail: (d) => ({ info: parseBill(this.getAttribute("bill-id") ?? "", d) }),
+  };
+  protected invalidText(touched: boolean): string | null {
+    // تا شناسهٔ قبض معتبر نیامده، خطای شناسهٔ پرداخت نشان نده
+    if (!isValidBillId(this.getAttribute("bill-id") ?? "")) return null;
+    return super.invalidText(touched);
+  }
+  protected hintText(): string | null {
+    return this.getAttribute("hint") ?? (isValidBillId(this.getAttribute("bill-id") ?? "") ? null : msg().bill.needBill);
+  }
+}
+
 define("kashi-national-id", KashiNationalId, "block");
 define("kashi-sayad", KashiSayad, "block");
+define("kashi-bill-id", KashiBillId, "block");
+define("kashi-payment-id", KashiPaymentId, "block");
 define("kashi-economic-code", KashiEconomicCode, "block");
 define("kashi-tax-id", KashiTaxId, "block");
 define("kashi-legal-id", KashiLegalId, "block");

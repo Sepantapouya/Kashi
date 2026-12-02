@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { faMessages, formatJalali, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
+import { faMessages, fiscalYearOf, fiscalYearRange, formatJalali, jalaliSeason, seasonRange, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
 import { Calendar, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
@@ -41,6 +41,30 @@ const presetsFor = (m: KashiMessages["dateRange"], n: (v: number) => string): Da
   },
 ];
 
+const span = (r: { from: Date; to: Date }) => ({ start: r.from, end: r.to });
+
+/**
+ * میان‌برهای گزارش‌گیری: امروز، ۷ و ۳۰ روز، این ماه و ماه قبل، فصل جاری و قبلی، سال مالی جاری و قبلی.
+ * startMonth ماه شروع سال مالی است (۱ = فروردین؛ برای سال مالی تیرماهی ۴).
+ */
+export function fiscalRangePresets(
+  { messages = faMessages.dateRange, n = (v: number) => toFaDigits(v), startMonth = 1, today = new Date() }:
+  { messages?: KashiMessages["dateRange"]; n?: (v: number) => string; startMonth?: number; today?: Date } = {},
+): DateRangePreset[] {
+  const fy = fiscalYearOf(today, startMonth);
+  return [
+    { label: messages.today, range: (t) => ({ start: day(t), end: day(t) }) },
+    ...presetsFor(messages, n),
+    { label: messages.thisSeason, range: (t) => { const { jy, season } = jalaliSeason(t); return span(seasonRange(jy, season)); } },
+    {
+      label: messages.lastSeason,
+      range: (t) => { const { jy, season } = jalaliSeason(t); return span(season === 1 ? seasonRange(jy - 1, 4) : seasonRange(jy, season - 1)); },
+    },
+    { label: messages.fiscalYear(n(fy)), range: (t) => span(fiscalYearRange(fiscalYearOf(t, startMonth), startMonth)) },
+    { label: messages.fiscalYear(n(fy - 1)), range: (t) => span(fiscalYearRange(fiscalYearOf(t, startMonth) - 1, startMonth)) },
+  ];
+}
+
 /** میان‌برهای پیش‌فرض به فارسی؛ بدون presets، کامپوننت همین‌ها را به زبان KashiProvider نشان می‌دهد */
 export const defaultRangePresets: DateRangePreset[] = presetsFor(faMessages.dateRange, (v) => toFaDigits(v));
 
@@ -56,6 +80,13 @@ export interface DateRangePickerProps {
   isDateDisabled?: (date: Date) => boolean;
   /** میان‌برهای کنار تقویم؛ [] برای حذف */
   presets?: DateRangePreset[];
+  /**
+   * میان‌برهای گزارش‌گیری: فصل جاری و قبلی و سال مالی جاری و قبلی هم اضافه می‌شوند.
+   * عدد = ماه شروع سال مالی (پیش‌فرض ۱، فروردین). وقتی presets داده شود اثری ندارد.
+   */
+  fiscalPresets?: boolean | number;
+  /** «امروز» برای میان‌برها (پیش‌فرض تاریخ دستگاه)؛ برای آزمون و نمایش ثابت */
+  today?: Date;
   /** @default "fa" */
   digits?: "fa" | "latin";
   /** با name، دو فیلد پنهان name_start و name_end به شکل YYYY-MM-DD ساخته می‌شود */
@@ -77,11 +108,13 @@ export interface DateRangePickerProps {
  */
 export function DateRangePicker({
   label, hint, error, value, defaultValue = { start: null, end: null }, onChange, min, max, isDateDisabled, holidays,
-  presets, digits, name, disabled, readOnly, id, className, calendarLabels, labels = {},
+  presets, fiscalPresets, today: todayProp, digits, name, disabled, readOnly, id, className, calendarLabels, labels = {},
 }: DateRangePickerProps) {
   const { messages: M, digits: D, locale, n: N } = useKashi();
   digits ??= D;
-  presets ??= presetsFor(M.dateRange, N);
+  presets ??= fiscalPresets
+    ? fiscalRangePresets({ messages: M.dateRange, n: N, startMonth: typeof fiscalPresets === "number" ? fiscalPresets : 1, today: todayProp ?? new Date() })
+    : presetsFor(M.dateRange, N);
   const autoId = useId();
   const triggerId = id ?? autoId;
   const popoverId = `${triggerId}-popover`;
@@ -128,7 +161,7 @@ export function DateRangePicker({
     close();
   };
 
-  const today = day(new Date());
+  const today = day(todayProp ?? new Date());
   const activePreset = presets.findIndex((p) => {
     const r = p.range(today);
     return draft.start?.getTime() === r.start.getTime() && draft.end?.getTime() === r.end.getTime();

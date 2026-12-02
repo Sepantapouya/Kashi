@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { toEnDigits } from "@kashi-ui/persian";
+import type { XlsxCell } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashi } from "./KashiProvider.js";
 
@@ -21,6 +23,16 @@ export interface Column<T> {
   hideBelow?: "sm" | "md";
   /** کلاس خانه‌های این ستون */
   className?: string;
+  /** ستون ثابت هنگام اسکرول افقی: «start» (کنار شروع جدول) یا «end» */
+  pin?: "start" | "end";
+  /** ویرایش داخل خانه (با onCellEdit در جدول)؛ تابع برای ردیف‌به‌ردیف */
+  editable?: boolean | ((row: T) => boolean);
+  /** نوع ویرایشگر @default "text" (برای ستون numeric «number») */
+  editType?: "text" | "number";
+  /** مقدار این ستون در خروجی اکسل؛ پیش‌فرض row[key] (تاریخ شمسی می‌شود) */
+  exportValue?: (row: T) => XlsxCell;
+  /** سرستون در اکسل وقتی header متن ساده نیست */
+  exportHeader?: string;
 }
 
 export type SortState = { key: string; direction: "ascending" | "descending" } | null;
@@ -60,6 +72,10 @@ export interface DataTableProps<T> {
    * ارتفاع از maxHeight (پیش‌فرض 28rem)؛ ردیف‌ها باید هم‌قد باشند. rowHeight تخمین اولیه است و بعد اندازه‌گیری می‌شود.
    */
   virtual?: boolean | { rowHeight?: number; overscan?: number };
+  /** ویرایش یک خانه ثبت شد (Enter یا خروج از خانه) */
+  onCellEdit?: (row: T, key: string, value: string | number) => void;
+  /** دکمهٔ «خروجی اکسل» کنار عنوان: xlsx راست‌به‌چپ با تاریخ شمسی، به ترتیب مرتب‌سازی فعلی */
+  exportable?: boolean | { fileName?: string; sheetName?: string };
   labels?: { selectAll?: string; selectRow?: (row: T) => string; loading?: string };
   classNames?: { root?: string; table?: string; row?: string; cell?: string; header?: string; footer?: string };
   className?: string;
@@ -69,7 +85,7 @@ export interface DataTableProps<T> {
 export function DataTable<T extends Record<string, unknown>>({
   columns, rows, getRowId, caption, description, hideCaption, selectable, selected, onSelectedChange,
   sort, defaultSort = null, onSortChange, empty, compact, striped, stickyHeader, maxHeight, loading, onRowClick, footer, virtual,
-  labels = {}, classNames = {}, className,
+  onCellEdit, exportable, labels = {}, classNames = {}, className,
 }: DataTableProps<T>) {
   const id = useId();
   const [innerSort, setInnerSort] = useState<SortState>(defaultSort);
@@ -115,6 +131,65 @@ export function DataTable<T extends Record<string, unknown>>({
     cx(c.numeric && "k-table__num", c.align && !c.numeric && `k-table__align-${c.align}`, c.hideBelow && `k-table__hide-${c.hideBelow}`, c.className, classNames.cell) || undefined;
   const colCount = columns.length + (selectable ? 1 : 0);
 
+  // ---- ستون‌های ثابت: جای هر ستون از پهنای واقعی ستون‌های پیش از آن
+  const heads = useRef(new Map<string, HTMLTableCellElement | null>());
+  const checkHead = useRef<HTMLTableCellElement>(null);
+  const hasPin = columns.some((c) => c.pin);
+  const pinStart = columns.some((c) => c.pin === "start");
+  const [pinOff, setPinOff] = useState<Record<string, number>>({});
+  const measurePins = useCallback(() => {
+    if (!hasPin) return;
+    const next: Record<string, number> = {};
+    let acc = selectable && pinStart ? (checkHead.current?.offsetWidth ?? 0) : 0;
+    for (const c of columns) if (c.pin === "start") { next[c.key] = acc; acc += heads.current.get(c.key)?.offsetWidth ?? 0; }
+    acc = 0;
+    for (const c of [...columns].reverse()) if (c.pin === "end") { next[c.key] = acc; acc += heads.current.get(c.key)?.offsetWidth ?? 0; }
+    setPinOff((old) => (Object.keys(next).every((k) => old[k] === next[k]) && Object.keys(old).length === Object.keys(next).length ? old : next));
+  }, [hasPin, pinStart, selectable, columns]);
+  const lastStart = [...columns].reverse().find((c) => c.pin === "start")?.key;
+  const firstEnd = columns.find((c) => c.pin === "end")?.key;
+  const pinStyle = (c: Column<T>) => (c.pin ? { [c.pin === "start" ? "insetInlineStart" : "insetInlineEnd"]: pinOff[c.key] ?? 0 } : undefined);
+  const pinCls = (c: Column<T>) => c.pin && cx("k-table__pin", (c.key === lastStart || c.key === firstEnd) && `k-table__pin--edge-${c.pin}`);
+
+  // ---- ویرایش داخل خانه
+  const [editing, setEditing] = useState<{ row: string; key: string } | null>(null);
+  const [draft, setDraft] = useState("");
+  const [live, setLive] = useState("");
+  const refocus = useRef<string | null>(null);
+  const cellRefs = useRef(new Map<string, HTMLDivElement | null>());
+  const canEdit = (c: Column<T>, r: T) => !!onCellEdit && (typeof c.editable === "function" ? c.editable(r) : !!c.editable);
+  const startEdit = (rid: string, c: Column<T>, r: T) => {
+    const v = c.sortValue ? c.sortValue(r) : r[c.key];
+    setDraft(v == null ? "" : String(v));
+    setEditing({ row: rid, key: c.key });
+  };
+  const finishEdit = (r: T, c: Column<T>, save: boolean) => {
+    if (!editing) return;
+    refocus.current = `${editing.row}:${editing.key}`;
+    setEditing(null);
+    if (!save) return;
+    const type = c.editType ?? (c.numeric ? "number" : "text");
+    const raw = type === "number" ? toEnDigits(draft).replace(/[٬,\s]/g, "") : draft;
+    const value = type === "number" && raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : raw;
+    onCellEdit?.(r, c.key, value);
+    setLive(M.table.saved);
+  };
+  useEffect(() => {
+    if (!editing && refocus.current) { cellRefs.current.get(refocus.current)?.focus(); refocus.current = null; }
+  }, [editing]);
+  const hintId = `${id}-edit-hint`;
+
+  const exportExcel = async () => {
+    const { downloadXlsx } = await import("./xlsx.js");
+    const opts = typeof exportable === "object" ? exportable : {};
+    const header = columns.map((c) => c.exportHeader ?? (typeof c.header === "string" || typeof c.header === "number" ? String(c.header) : c.key));
+    const data = sorted.map((r) => columns.map((c) => {
+      const v = c.exportValue ? c.exportValue(r) : r[c.key];
+      return v == null || typeof v === "string" || typeof v === "number" || typeof v === "boolean" || v instanceof Date ? (v as XlsxCell) : String(v);
+    }));
+    downloadXlsx(opts.fileName ?? "kashi-table", header, data, { sheetName: opts.sheetName });
+  };
+
   // ---- اسکرول مجازی
   const vOpts = virtual ? (typeof virtual === "object" ? virtual : {}) : null;
   const wrap = useRef<HTMLDivElement>(null);
@@ -137,6 +212,14 @@ export function DataTable<T extends Record<string, unknown>>({
     return () => { w.removeEventListener("scroll", on); ro?.disconnect(); cancelAnimationFrame(frame); };
   }, [!!vOpts]);
   const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
+  useIso(() => { measurePins(); });
+  useEffect(() => {
+    const t = wrap.current?.querySelector("table");
+    if (!hasPin || !t || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => measurePins());
+    ro.observe(t);
+    return () => ro.disconnect();
+  }, [hasPin, measurePins]);
   useIso(() => {
     // ارتفاع واقعی ردیف را از اولین ردیف ساخته‌شده بخوان
     if (!vOpts || vOpts.rowHeight) return;
@@ -165,24 +248,30 @@ export function DataTable<T extends Record<string, unknown>>({
       style={maxHeight || vOpts ? { maxBlockSize: maxHeight ?? "28rem" } : undefined}
     >
       <table
-        className={cx("k-table", compact && "k-table--compact", striped && "k-table--striped", onRowClick && "k-table--clickable", classNames.table)}
+        className={cx("k-table", hasPin && "k-table--pinned", compact && "k-table--compact", striped && "k-table--striped", onRowClick && "k-table--clickable", classNames.table)}
         aria-rowcount={vOpts ? sorted.length + 1 : undefined}
       >
         <caption id={`${id}-caption`} className={hideCaption ? "k-sr-only" : undefined}>
           <span className="k-table__caption-title">{caption}</span>
+          {exportable && (
+            <button type="button" className="k-btn k-btn--secondary k-btn--sm k-table__export" onClick={exportExcel}>
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 3v9m0 0-3.5-3.5M10 12l3.5-3.5M4 13.5V16h12v-2.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
+              {M.table.exportExcel}
+            </button>
+          )}
           {description && <span className="k-table__caption-desc">{description}</span>}
         </caption>
         <thead>
           <tr aria-rowindex={vOpts ? 1 : undefined}>
             {selectable && (
-              <th scope="col" className="k-table__check">
+              <th scope="col" ref={checkHead} className={cx("k-table__check", pinStart && "k-table__pin")} style={pinStart ? { insetInlineStart: 0 } : undefined}>
                 <input ref={allRef} type="checkbox" className="k-checkbox" aria-label={selectAll} checked={all} onChange={() => setSel(all ? [] : ids)} />
               </th>
             )}
             {columns.map((c) => {
               const s = activeSort?.key === c.key ? activeSort.direction : undefined;
               return (
-                <th key={c.key} scope="col" aria-sort={c.sortable ? (s ?? "none") : undefined} className={cx(cellCls(c), classNames.header) || undefined} style={c.width ? { inlineSize: c.width } : undefined}>
+                <th key={c.key} ref={(el) => { heads.current.set(c.key, el); }} scope="col" aria-sort={c.sortable ? (s ?? "none") : undefined} className={cx(cellCls(c), pinCls(c), classNames.header) || undefined} style={c.width || c.pin ? { inlineSize: c.width, ...pinStyle(c) } : undefined}>
                   {c.sortable ? <button type="button" className="k-table__sort" onClick={() => setSort(c.key)}>{c.header}</button> : c.header}
                 </th>
               );
@@ -222,18 +311,54 @@ export function DataTable<T extends Record<string, unknown>>({
                   aria-selected={selectable ? on : undefined}
                   onClick={onRowClick ? (e) => {
                     // کلیک روی چک‌باکس، دکمه یا لینک داخل ردیف را ردیف نگیرد
-                    if ((e.target as HTMLElement).closest("a, button, input, label, select, textarea")) return;
+                    if ((e.target as HTMLElement).closest("a, button, input, label, select, textarea, [role=button]")) return;
                     onRowClick(r);
                   } : undefined}
                 >
                   {selectable && (
-                    <td className="k-table__check">
+                    <td className={cx("k-table__check", pinStart && "k-table__pin")} style={pinStart ? { insetInlineStart: 0 } : undefined}>
                       <input type="checkbox" className="k-checkbox" aria-label={selectRow(r)} checked={on} onChange={() => setSel(on ? sel.filter((x) => x !== rid) : [...sel, rid])} />
                     </td>
                   )}
-                  {columns.map((c) => (
-                    <td key={c.key} className={cellCls(c)}>{c.render ? c.render(r) : (r[c.key] as ReactNode)}</td>
-                  ))}
+                  {columns.map((c) => {
+                    const content = c.render ? c.render(r) : (r[c.key] as ReactNode);
+                    const editHere = canEdit(c, r);
+                    const isEditing = editing?.row === rid && editing.key === c.key;
+                    const ck = `${rid}:${c.key}`;
+                    return (
+                      <td key={c.key} className={cx(cellCls(c), pinCls(c), editHere && "k-table__cell--editable") || undefined} style={pinStyle(c)}>
+                        {isEditing ? (
+                          <input
+                            className="k-input k-table__editor"
+                            autoFocus
+                            dir={c.numeric ? "ltr" : undefined}
+                            inputMode={(c.editType ?? (c.numeric ? "number" : "text")) === "number" ? "decimal" : undefined}
+                            aria-label={M.table.edit(typeof c.header === "string" ? c.header : c.key, String(r[columns[0].key] ?? rid))}
+                            value={draft}
+                            onChange={(e) => setDraft(e.target.value)}
+                            onFocus={(e) => e.currentTarget.select()}
+                            onKeyDown={(e) => {
+                              if (e.key === "Enter") { e.preventDefault(); finishEdit(r, c, true); }
+                              else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); finishEdit(r, c, false); }
+                            }}
+                            onBlur={() => finishEdit(r, c, true)}
+                          />
+                        ) : editHere ? (
+                          <div
+                            ref={(el) => { cellRefs.current.set(ck, el); }}
+                            className="k-table__editable"
+                            role="button"
+                            tabIndex={0}
+                            aria-describedby={hintId}
+                            onDoubleClick={() => startEdit(rid, c, r)}
+                            onKeyDown={(e) => { if (e.key === "Enter" || e.key === "F2") { e.preventDefault(); startEdit(rid, c, r); } }}
+                          >
+                            {content}
+                          </div>
+                        ) : content}
+                      </td>
+                    );
+                  })}
                 </tr>
               );
             })}
@@ -243,6 +368,8 @@ export function DataTable<T extends Record<string, unknown>>({
         </tbody>
       </table>
       {loadingRows > 0 && <span className="k-sr-only" role="status">{loadingLabel}</span>}
+      {onCellEdit && <span className="k-sr-only" id={hintId}>{M.table.editHint}</span>}
+      {onCellEdit && <span className="k-sr-only" aria-live="polite">{live}</span>}
       {footer && <div className={cx("k-table__footer", classNames.footer)}>{footer}</div>}
     </div>
   );

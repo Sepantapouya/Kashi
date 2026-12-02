@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { normalizePersian, toFaDigits } from "@kashi-ui/persian";
+import { normalizePersian, persianMatch, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { mergeRefs } from "./utils.js";
@@ -22,10 +22,13 @@ export interface ComboboxOption {
 /** متن یکدست برای جستجو: ي/ی، ك/ک، ارقام، حروف کوچک */
 export const searchText = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCase();
 
+/**
+ * فیلتر پیش‌فرض با جستجوی فارسی کاشی (persianMatch): ي/ی و ك/ک یکی‌اند، نیم‌فاصله نادیده گرفته می‌شود،
+ * «mamad» «ممد» را پیدا می‌کند و متنی که با چیدمان انگلیسی صفحه‌کلید تایپ شده («hdvhk») هم «ایران» را.
+ */
 export function defaultFilter(option: ComboboxOption, query: string): boolean {
-  const q = searchText(query.trim());
-  if (!q) return true;
-  return [option.label, option.description ?? "", ...(option.keywords ?? [])].some((t) => searchText(t).includes(q));
+  if (!query.trim()) return true;
+  return [option.label, option.description ?? "", ...(option.keywords ?? [])].some((t) => persianMatch(query, t) > 0);
 }
 
 /** بخش منطبق با جستجو را با <mark> برجسته می‌کند */

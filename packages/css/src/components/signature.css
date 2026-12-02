@@ -1,0 +1,51 @@
+/* کادر امضا
+ * <div class="k-field k-signature"><div class="k-signature__pad"><canvas class="k-signature__canvas"></canvas><span class="k-signature__line">×</span><div class="k-signature__tools">…</div></div></div>
+ * متغیرها: --k-signature-height ارتفاع کادر  --k-signature-ink رنگ جوهر روی صفحه */
+.k-signature__modes { display: inline-flex; justify-self: start; gap: 2px; padding: 2px; border-radius: var(--k-radius-md); background: var(--k-bg-muted); }
+.k-signature__mode { padding: var(--k-space-1) var(--k-space-3); border: 0; border-radius: calc(var(--k-radius-md) - 2px); background: none; color: var(--k-text-tertiary); font: inherit; font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); cursor: pointer; transition: background-color var(--k-duration-fast), color var(--k-duration-fast); }
+.k-signature__mode:hover { color: var(--k-text-primary); }
+.k-signature__mode[aria-checked="true"] { background: var(--k-bg-elevated); color: var(--k-text-primary); box-shadow: var(--k-shadow-xs); }
+.k-signature__mode:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-signature__pad {
+  position: relative;
+  block-size: var(--k-signature-height, var(--k-signature-height-default));
+  border: 1px dashed var(--k-border-primary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-elevated);
+  transition: border-color var(--k-duration-fast), box-shadow var(--k-duration-fast);
+}
+.k-signature__pad:hover { border-color: var(--k-text-quaternary); }
+.k-signature__pad:has(:focus-visible) { border-style: solid; border-color: var(--k-border-brand); box-shadow: var(--k-ring-brand); }
+.k-signature[data-invalid] .k-signature__pad { border-color: var(--k-border-error); }
+.k-signature[data-disabled] .k-signature__pad { opacity: 0.6; }
+.k-signature__canvas { display: block; inline-size: 100%; block-size: 100%; color: var(--k-signature-ink, var(--k-text-primary)); touch-action: none; cursor: crosshair; border-radius: inherit; }
+.k-signature__canvas:focus-visible { outline: none; }
+/* خط امضا با «×» در گوشه */
+.k-signature__line { position: absolute; inset-inline: var(--k-space-6); inset-block-end: 28%; padding-block-end: 2px; border-block-end: 1px solid var(--k-border-secondary); color: var(--k-text-quaternary); font-size: var(--k-text-sm); line-height: 1; pointer-events: none; transition: opacity var(--k-duration-normal) var(--k-ease-standard); }
+.k-signature:not([data-empty]) .k-signature__line { opacity: 0.45; }
+.k-signature__typed { position: absolute; inset: 0; display: grid; place-items: center; padding-inline: var(--k-space-6); }
+.k-signature__typed-input {
+  inline-size: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--k-text-primary);
+  font-family: var(--k-font-display);
+  font-size: 2.25rem;
+  font-weight: var(--k-weight-bold);
+  text-align: center;
+  outline: none;
+}
+.k-signature__typed-input::placeholder { color: var(--k-text-quaternary); font-family: var(--k-font-sans); font-size: var(--k-text-md); font-weight: var(--k-weight-regular); }
+.k-signature__tools { position: absolute; inset-block-start: var(--k-space-2); inset-inline-end: var(--k-space-2); display: flex; gap: var(--k-space-1); opacity: 0; transition: opacity var(--k-duration-fast); }
+.k-signature:not([data-empty]) .k-signature__tools, .k-signature__pad:hover .k-signature__tools, .k-signature__pad:focus-within .k-signature__tools { opacity: 1; }
+.k-signature__tool { display: inline-flex; align-items: center; justify-content: center; gap: var(--k-space-1); min-inline-size: 2rem; block-size: 2rem; padding-inline: var(--k-space-2); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-md); background: var(--k-bg-elevated); color: var(--k-text-secondary); font: inherit; font-size: var(--k-text-sm); cursor: pointer; transition: background-color var(--k-duration-fast), scale var(--k-duration-fast) var(--k-ease-spring); }
+.k-signature__tool svg { inline-size: 1.125rem; block-size: 1.125rem; }
+.k-signature__tool:dir(rtl) svg { scale: -1 1; }
+.k-signature__tool:hover:not(:disabled) { background: var(--k-bg-hover); color: var(--k-text-primary); }
+.k-signature__tool:active:not(:disabled) { scale: 0.92; }
+.k-signature__tool:disabled { opacity: 0.4; cursor: default; }
+.k-signature__tool:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+@media (prefers-reduced-motion: reduce) { .k-signature__tools, .k-signature__line, .k-signature__tool { transition: none; } }
+@media (forced-colors: active) { .k-signature__pad { border-color: CanvasText; } .k-signature__canvas { color: CanvasText; } .k-signature__tools { opacity: 1; } }
+@media print { .k-signature__tools, .k-signature__modes { display: none; } .k-signature__pad { border-style: solid; } }

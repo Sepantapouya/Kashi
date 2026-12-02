@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
+import { persianFilter } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashi } from "./KashiProvider.js";
 import { useIsomorphicLayoutEffect } from "./utils.js";
@@ -71,8 +72,8 @@ export function SearchSuggest({
   const list = useMemo(() => {
     if (!q.trim() || !suggestions) return [];
     if (typeof suggestions === "function") return suggestions(q).slice(0, 8);
-    const n = norm(q);
-    return suggestions.filter((s) => norm(s).includes(n)).slice(0, 8);
+    // جستجوی فارسی: فینگلیش، چیدمان اشتباه صفحه‌کلید، ي/ی؛ بهترین تطبیق‌ها اول
+    return persianFilter(suggestions, q).slice(0, 8);
   }, [q, suggestions]);
 
   const [open, setOpen] = useState(false);

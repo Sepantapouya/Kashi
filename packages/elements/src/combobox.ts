@@ -1,4 +1,4 @@
-import { CITIES, PROVINCES, getCities, normalizePersian, toFaDigits } from "@kashi-ui/persian";
+import { CITIES, PROVINCES, getCities, normalizePersian, persianMatch, toFaDigits } from "@kashi-ui/persian";
 import { afterParse, define, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, syncHidden, uid } from "./base.js";
 
 export interface ComboboxOption {
@@ -125,9 +125,9 @@ export class KashiCombobox extends HTMLBase {
     return this.options;
   }
   protected accepts(o: ComboboxOption, query: string): boolean {
-    const q = searchText(query.trim());
-    if (!q) return true;
-    return [o.label, o.description ?? "", ...(o.keywords ?? [])].some((t) => searchText(t).includes(q));
+    // جستجوی فارسی کاشی: ي/ی و ك/ک، نیم‌فاصله، فینگلیش («mamad» ← «ممد») و چیدمان اشتباه صفحه‌کلید
+    if (!query.trim()) return true;
+    return [o.label, o.description ?? "", ...(o.keywords ?? [])].some((t) => persianMatch(query, t) > 0);
   }
   protected find(value: string): ComboboxOption | null {
     return this.source("").find((o) => o.value === value) ?? null;

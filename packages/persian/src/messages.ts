@@ -39,6 +39,8 @@ export const faMessages = {
     list: "، ",
     range: " تا ",
     percent: (n: string) => `${n}٪`,
+    /** جداکنندهٔ فهرست در متن صفحه‌خوان */
+    comma: "، ",
     decimal: "٫",
   },
   money: { toman: "تومان", rial: "ریال", positive: "مثبت " },
@@ -71,11 +73,12 @@ export const faMessages = {
   contextMenu: { label: "گزینه‌ها", hint: "برای دیدن گزینه‌ها، دکمهٔ راست ماوس را بزنید، انگشت را روی آن نگه دارید یا ‎Shift+F10‎ را بزنید." },
   copy: { copy: "کپی", copied: "کپی شد", failed: "کپی نشد" },
   countdown: { days: "روز", hours: "ساعت", minutes: "دقیقه", seconds: "ثانیه", left: "مانده" },
-  table: { selectAll: "انتخاب همهٔ ردیف‌ها", selectRow: "انتخاب ردیف", selectNamed: (row: string) => `انتخاب ${row}`, empty: "داده‌ای وجود ندارد.", sort: (col: string) => `مرتب‌سازی بر اساس ${col}`, search: "جستجو در جدول", rows: (n: string) => `${n} ردیف` },
+  table: { pinned: "ستون ثابت", edit: (col: string, row: string) => `ویرایش ${col} در ${row}`, editHint: "برای ویرایش Enter یا دوبار کلیک کنید؛ Esc برای انصراف.", saved: "ذخیره شد.", exportExcel: "خروجی اکسل", selectAll: "انتخاب همهٔ ردیف‌ها", selectRow: "انتخاب ردیف", selectNamed: (row: string) => `انتخاب ${row}`, empty: "داده‌ای وجود ندارد.", sort: (col: string) => `مرتب‌سازی بر اساس ${col}`, search: "جستجو در جدول", rows: (n: string) => `${n} ردیف` },
   datePicker: { label: "تاریخ", invalid: "این تاریخ معتبر نیست؛ آن را به شکل ۱۴۰۳/۰۵/۱۲ وارد کنید.", open: "انتخاب تاریخ از تقویم" },
   dateRange: {
     label: "بازهٔ تاریخ", placeholder: "انتخاب بازهٔ تاریخ", presets: "میان‌برها", pickEnd: "حالا تاریخ پایان را انتخاب کنید.",
     last7: (n: string) => `${n} روز اخیر`, last30: (n: string) => `${n} روز اخیر`, thisMonth: "این ماه", lastMonth: "ماه قبل",
+    today: "امروز", thisSeason: "فصل جاری", lastSeason: "فصل قبل", fiscalYear: (y: string) => `سال مالی ${y}`,
   },
   monthPicker: { label: "انتخاب ماه", prevYear: "سال قبل", nextYear: "سال بعد" },
   timePicker: { clock: "انتخاب ساعت", open: "انتخاب ساعت از روی ساعت", hour: "ساعت", minute: "دقیقه", now: "اکنون" },
@@ -91,6 +94,7 @@ export const faMessages = {
     card: "شماره کارت معتبر نیست.", iban: "شماره شبا معتبر نیست.", nationalId: "کد ملی معتبر نیست.", legalId: "شناسهٔ ملی معتبر نیست.",
     sayad: "شناسهٔ صیادی باید ۱۶ رقم باشد.", economicCode: "کد اقتصادی معتبر نیست؛ کد ملی، شناسهٔ ملی یا کد ۱۲ رقمی قدیمی را وارد کنید.",
     taxId: "شمارهٔ مالیاتی فاکتور باید ۲۲ نویسه از ارقام و حروف لاتین باشد.",
+    billId: "شناسهٔ قبض معتبر نیست؛ آن را از روی قبض دوباره بخوانید.", paymentId: "شناسهٔ پرداخت با این شناسهٔ قبض جور نیست.",
     mobile: "شماره موبایل معتبر نیست.", landline: "شمارهٔ تلفن ثابت معتبر نیست.", postal: "کد پستی معتبر نیست.", plate: "پلاک خودرو معتبر نیست.",
     time: "ساعت معتبر نیست؛ آن را به شکل ۰۹:۳۰ وارد کنید.", timeRange: (a: string, b: string) => `ساعت باید بین ${a} و ${b} باشد.`,
     priceMin: (n: string) => `مبلغ باید حداقل ${n} باشد.`, priceMax: (n: string) => `مبلغ باید حداکثر ${n} باشد.`,
@@ -132,7 +136,7 @@ export const faMessages = {
   persianInput: {
     text: "متن", "national-id": "کد ملی", "legal-id": "شناسهٔ ملی شرکت", mobile: "شمارهٔ موبایل", landline: "تلفن ثابت",
     card: "شمارهٔ کارت", iban: "شمارهٔ شبا", price: "مبلغ", postal: "کد پستی", time: "ساعت", plate: "پلاک خودرو",
-    sayad: "شناسهٔ صیادی چک", "economic-code": "کد اقتصادی", "tax-id": "شمارهٔ مالیاتی فاکتور",
+    sayad: "شناسهٔ صیادی چک", "economic-code": "کد اقتصادی", "tax-id": "شمارهٔ مالیاتی فاکتور", "bill-id": "شناسهٔ قبض", "payment-id": "شناسهٔ پرداخت",
   },
   taxCode: { person: "شخص حقیقی", company: "شخص حقوقی", legacy: "کد قدیمی" },
   textFix: {
@@ -220,6 +224,40 @@ export const faMessages = {
     label: "برنامهٔ زمانی", week: "هفته", day: "روز", prevWeek: "هفتهٔ قبل", nextWeek: "هفتهٔ بعد", prevDay: "روز قبل", nextDay: "روز بعد",
     now: "اکنون", view: "نما", events: (n: string) => `${n} رویداد`, noEvents: "بدون رویداد", slot: (day: string, time: string) => `${day} ساعت ${time}، افزودن رویداد`,
   },
+  bill: {
+    service: { water: "آب", electricity: "برق", gas: "گاز", landline: "تلفن ثابت", mobile: "تلفن همراه", municipality: "عوارض شهرداری", tax: "مالیات", fine: "جریمهٔ رانندگی" },
+    amount: "مبلغ", period: (year: string, period: string) => `دورهٔ ${period}، سال …${year}`, needBill: "اول شناسهٔ قبض را وارد کنید.",
+  },
+  invoice: {
+    official: "صورتحساب فروش کالا و خدمات", proforma: "پیش‌فاکتور", number: "شماره", date: "تاریخ", validUntil: "اعتبار تا",
+    seller: "مشخصات فروشنده", buyer: "مشخصات خریدار", name: "نام", economicCode: "کد اقتصادی", nationalId: "شناسهٔ ملی / کد ملی",
+    postal: "کد پستی", phone: "تلفن", address: "نشانی", taxId: "شمارهٔ مالیاتی",
+    row: "ردیف", description: "شرح کالا یا خدمت", quantity: "تعداد", unit: "واحد", unitPrice: "مبلغ واحد", discount: "تخفیف",
+    lineTotal: "مبلغ کل", subtotal: "جمع کل", totalDiscount: "جمع تخفیف", vat: (rate: string) => `مالیات و عوارض ارزش افزوده (${rate}٪)`,
+    payable: "مبلغ قابل پرداخت", inWords: (words: string, unit: string) => `${words} ${unit}`, rial: "ریال", toman: "تومان",
+    notes: "توضیحات", sellerSign: "مهر و امضای فروشنده", buyerSign: "امضای خریدار", print: "چاپ یا ذخیرهٔ PDF",
+  },
+  signature: {
+    label: "امضا", clear: "پاک کردن", undo: "برگرداندن آخرین خط", draw: "رسم امضا", type: "تایپ امضا",
+    hint: "با ماوس، قلم یا انگشت داخل کادر امضا کنید.", typedLabel: "نام خود را برای امضا تایپ کنید", empty: "امضا خالی است.",
+    signed: "امضا ثبت شد.", cleared: "امضا پاک شد.", area: "کادر امضا",
+  },
+  cropper: {
+    label: "برش تصویر", zoom: "بزرگ‌نمایی", rotate: "چرخش ۹۰ درجه", reset: "بازنشانی", apply: "برش",
+    area: "کادر برش؛ با کلیدهای جهت جابه‌جا کنید و با + و − بزرگ و کوچک کنید.", moved: (x: string, y: string) => `کادر در ${x}٪ و ${y}٪`,
+    zoomed: (z: string) => `بزرگ‌نمایی ${z}٪`,
+  },
+  gantt: {
+    label: "نمودار گانت", task: "کار", start: "شروع", end: "پایان", today: "امروز", days: (n: string) => `${n} روز`,
+    progress: (p: string) => `${p}٪ انجام‌شده`, bar: (name: string, from: string, to: string, p: string) => `${name}، از ${from} تا ${to}، ${p}٪ انجام‌شده`,
+    moved: (name: string, from: string, to: string) => `${name} به ${from} تا ${to} منتقل شد.`, dependsOn: (name: string) => `وابسته به ${name}`,
+    hint: "با کلیدهای جهت جابه‌جا کنید و با Shift طول را تغییر دهید.",
+  },
+  infinite: {
+    loading: "در حال بارگذاری موارد بیشتر", end: "همهٔ موارد نمایش داده شد.", error: "موارد بیشتر بارگذاری نشد.", retry: "تلاش دوباره",
+    loadMore: "نمایش موارد بیشتر", loaded: (n: string) => `${n} مورد دیگر بارگذاری شد.`,
+  },
+  virtualList: { label: (n: string) => `فهرست ${n} موردی` },
 };
 
 export type KashiMessages = typeof faMessages;
@@ -257,6 +295,7 @@ export const enMessages: KashiMessages = {
     list: ", ",
     range: " – ",
     percent: (n) => `${n}%`,
+    comma: ", ",
     decimal: ".",
   },
   money: { toman: "Toman", rial: "Rial", positive: "plus " },
@@ -289,11 +328,12 @@ export const enMessages: KashiMessages = {
   contextMenu: { label: "Options", hint: "Right-click, long-press or press Shift+F10 for options." },
   copy: { copy: "Copy", copied: "Copied", failed: "Copy failed" },
   countdown: { days: "days", hours: "hours", minutes: "minutes", seconds: "seconds", left: "left" },
-  table: { selectAll: "Select all rows", selectRow: "Select row", selectNamed: (row) => `Select ${row}`, empty: "No data.", sort: (col) => `Sort by ${col}`, search: "Search the table", rows: (n) => `${n} ${n === "1" ? "row" : "rows"}` },
+  table: { pinned: "Pinned column", edit: (col, row) => `Edit ${col} in ${row}`, editHint: "Press Enter or double-click to edit; Esc to cancel.", saved: "Saved.", exportExcel: "Export to Excel", selectAll: "Select all rows", selectRow: "Select row", selectNamed: (row) => `Select ${row}`, empty: "No data.", sort: (col) => `Sort by ${col}`, search: "Search the table", rows: (n) => `${n} ${n === "1" ? "row" : "rows"}` },
   datePicker: { label: "Date", invalid: "Invalid date; enter it like 1403/05/12.", open: "Choose a date from the calendar" },
   dateRange: {
     label: "Date range", placeholder: "Select a date range", presets: "Shortcuts", pickEnd: "Now choose the end date.",
     last7: (n) => `Last ${n} days`, last30: (n) => `Last ${n} days`, thisMonth: "This month", lastMonth: "Last month",
+    today: "Today", thisSeason: "This season", lastSeason: "Last season", fiscalYear: (y) => `Fiscal year ${y}`,
   },
   monthPicker: { label: "Choose a month", prevYear: "Previous year", nextYear: "Next year" },
   timePicker: { clock: "Choose a time", open: "Choose a time from the clock", hour: "Hour", minute: "Minute", now: "Now" },
@@ -309,6 +349,7 @@ export const enMessages: KashiMessages = {
     card: "Invalid card number.", iban: "Invalid IBAN.", nationalId: "Invalid national ID.", legalId: "Invalid company ID.",
     sayad: "A Sayad ID has 16 digits.", economicCode: "Invalid economic code; enter a national ID, company ID or the old 12-digit code.",
     taxId: "An invoice tax ID has 22 Latin letters and digits.",
+    billId: "Invalid bill ID; read it from the bill again.", paymentId: "This payment ID doesn't match the bill ID.",
     mobile: "Invalid mobile number.", landline: "Invalid phone number.", postal: "Invalid postal code.", plate: "Invalid license plate.",
     time: "Invalid time; enter it like 09:30.", timeRange: (a, b) => `Time must be between ${a} and ${b}.`,
     priceMin: (n) => `Amount must be at least ${n}.`, priceMax: (n) => `Amount must be at most ${n}.`,
@@ -350,7 +391,7 @@ export const enMessages: KashiMessages = {
   persianInput: {
     text: "Text", "national-id": "National ID", "legal-id": "Company ID", mobile: "Mobile number", landline: "Phone number",
     card: "Card number", iban: "IBAN", price: "Amount", postal: "Postal code", time: "Time", plate: "License plate",
-    sayad: "Cheque Sayad ID", "economic-code": "Economic code", "tax-id": "Invoice tax ID",
+    sayad: "Cheque Sayad ID", "economic-code": "Economic code", "tax-id": "Invoice tax ID", "bill-id": "Bill ID", "payment-id": "Payment ID",
   },
   taxCode: { person: "Individual", company: "Company", legacy: "Old code" },
   textFix: {
@@ -438,6 +479,40 @@ export const enMessages: KashiMessages = {
     label: "Schedule", week: "Week", day: "Day", prevWeek: "Previous week", nextWeek: "Next week", prevDay: "Previous day", nextDay: "Next day",
     now: "Now", view: "View", events: (n) => `${n} events`, noEvents: "No events", slot: (day, time) => `${day} at ${time}, add event`,
   },
+  bill: {
+    service: { water: "Water", electricity: "Electricity", gas: "Gas", landline: "Landline", mobile: "Mobile", municipality: "Municipality", tax: "Tax", fine: "Traffic fine" },
+    amount: "Amount", period: (year, period) => `Period ${period}, year …${year}`, needBill: "Enter the bill ID first.",
+  },
+  invoice: {
+    official: "Sales invoice", proforma: "Proforma invoice", number: "No.", date: "Date", validUntil: "Valid until",
+    seller: "Seller", buyer: "Buyer", name: "Name", economicCode: "Economic code", nationalId: "Company or national ID",
+    postal: "Postal code", phone: "Phone", address: "Address", taxId: "Tax ID",
+    row: "#", description: "Item or service", quantity: "Qty", unit: "Unit", unitPrice: "Unit price", discount: "Discount",
+    lineTotal: "Total", subtotal: "Subtotal", totalDiscount: "Total discount", vat: (rate) => `VAT (${rate}%)`,
+    payable: "Amount due", inWords: (words, unit) => `${words} ${unit}`, rial: "rials", toman: "tomans",
+    notes: "Notes", sellerSign: "Seller's stamp and signature", buyerSign: "Buyer's signature", print: "Print or save as PDF",
+  },
+  signature: {
+    label: "Signature", clear: "Clear", undo: "Undo last stroke", draw: "Draw", type: "Type",
+    hint: "Sign inside the box with a mouse, pen or finger.", typedLabel: "Type your name to sign", empty: "The signature is empty.",
+    signed: "Signature added.", cleared: "Signature cleared.", area: "Signature area",
+  },
+  cropper: {
+    label: "Crop image", zoom: "Zoom", rotate: "Rotate 90°", reset: "Reset", apply: "Crop",
+    area: "Crop area; move it with the arrow keys and zoom with + and −.", moved: (x, y) => `Crop at ${x}% and ${y}%`,
+    zoomed: (z) => `Zoom ${z}%`,
+  },
+  gantt: {
+    label: "Gantt chart", task: "Task", start: "Start", end: "End", today: "Today", days: (n) => `${n} ${n === "1" ? "day" : "days"}`,
+    progress: (p) => `${p}% done`, bar: (name, from, to, p) => `${name}, ${from} to ${to}, ${p}% done`,
+    moved: (name, from, to) => `${name} moved to ${from} – ${to}.`, dependsOn: (name) => `Depends on ${name}`,
+    hint: "Move with the arrow keys; hold Shift to change the length.",
+  },
+  infinite: {
+    loading: "Loading more items", end: "You've reached the end.", error: "Couldn't load more items.", retry: "Try again",
+    loadMore: "Show more", loaded: (n) => `${n} more ${n === "1" ? "item" : "items"} loaded.`,
+  },
+  virtualList: { label: (n) => `List of ${n} items` },
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends (...a: never[]) => unknown ? T[K] : T[K] extends readonly unknown[] ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K] };

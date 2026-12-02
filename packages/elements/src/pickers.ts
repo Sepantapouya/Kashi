@@ -1,4 +1,4 @@
-import { JALALI_MONTHS, formatJalali, fromISODate, parseJalali, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
+import { JALALI_MONTHS, fiscalYearOf, fiscalYearRange, formatJalali, fromISODate, jalaliSeason, parseJalali, seasonRange, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
 import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, localeDigits, msg, num, setMessages, uid } from "./base.js";
 import type { KashiCalendar } from "./calendar.js";
 import "./calendar.js";
@@ -25,12 +25,27 @@ const PRESETS: [(m: KashiMessages["dateRange"], n: (v: number) => string) => str
   }],
 ];
 
+type Preset = (typeof PRESETS)[number];
+const span = (r: { from: Date; to: Date }) => ({ start: r.from, end: r.to });
+/** میان‌برهای گزارش‌گیری: امروز، فصل جاری و قبلی، سال مالی جاری و قبلی (startMonth ماه شروع سال مالی) */
+function fiscalPresets(startMonth: number, today: Date): Preset[] {
+  const fy = fiscalYearOf(today, startMonth);
+  return [
+    [(m) => m.today, (t) => ({ start: t, end: t })],
+    ...PRESETS,
+    [(m) => m.thisSeason, (t) => { const { jy, season } = jalaliSeason(t); return span(seasonRange(jy, season)); }],
+    [(m) => m.lastSeason, (t) => { const { jy, season } = jalaliSeason(t); return span(season === 1 ? seasonRange(jy - 1, 4) : seasonRange(jy, season - 1)); }],
+    [(m, n) => m.fiscalYear(n(fy)), (t) => span(fiscalYearRange(fiscalYearOf(t, startMonth), startMonth))],
+    [(m, n) => m.fiscalYear(n(fy - 1)), (t) => span(fiscalYearRange(fiscalYearOf(t, startMonth) - 1, startMonth))],
+  ];
+}
+
 /**
  * انتخاب بازهٔ تاریخ شمسی با تقویم و میان‌برها (۷ روز اخیر، این ماه، …).
  * با name دو فیلد name_start و name_end با تاریخ میلادی YYYY-MM-DD ارسال می‌شوند.
  */
 export class KashiDateRangePicker extends HTMLBase {
-  static observedAttributes = ["label", "hint", "error", "start", "end", "min", "max", "holidays", "digits", "name", "disabled", "presets", "placeholder"];
+  static observedAttributes = ["label", "hint", "error", "start", "end", "min", "max", "holidays", "digits", "name", "disabled", "presets", "placeholder", "fiscal-presets", "today"];
   private current: Range = { start: null, end: null };
   private draft: Range = { start: null, end: null };
   private valueSet = false;
@@ -39,6 +54,18 @@ export class KashiDateRangePicker extends HTMLBase {
   private trigger!: HTMLButtonElement;
   private pop: HTMLElement | null = null;
 
+  /** «امروز» برای میان‌برها؛ ویژگی today (تاریخ شمسی یا YYYY-MM-DD) برای نمایش ثابت */
+  private today(): Date {
+    return day(parseDate(this.getAttribute("today")) ?? new Date());
+  }
+  /** میان‌برها: presets="false" بدون میان‌بر؛ fiscal-presets (یا عدد ماه شروع سال مالی) میان‌برهای فصل و سال مالی را هم می‌آورد */
+  private presetList(): Preset[] {
+    if (this.getAttribute("presets") === "false") return [];
+    const f = this.getAttribute("fiscal-presets");
+    if (f === null || f === "false") return PRESETS;
+    const start = Number(f) >= 1 && Number(f) <= 12 ? Number(f) : 1;
+    return fiscalPresets(start, this.today());
+  }
   connectedCallback() {
     if (!this.rendered && !this.valueSet) this.current = { start: parseDate(this.getAttribute("start")), end: parseDate(this.getAttribute("end")) };
     this.render();
@@ -97,7 +124,7 @@ export class KashiDateRangePicker extends HTMLBase {
     pop.className = "k-datepicker__popover k-daterange__popover";
     pop.setAttribute("role", "dialog");
     pop.setAttribute("aria-label", this.getAttribute("label") ?? msg().dateRange.placeholder);
-    const presets = this.getAttribute("presets") === "false" ? [] : PRESETS;
+    const presets = this.presetList();
     pop.innerHTML = `${presets.length ? `<ul class="k-daterange__presets" role="list" aria-label="${esc(msg().dateRange.presets)}">${presets.map(([l], i) => `<li><button type="button" class="k-daterange__preset" data-preset="${i}" aria-pressed="false">${esc(l(msg().dateRange, (v) => num(this, v)))}</button></li>`).join("")}</ul>` : ""}<div class="k-daterange__main"><div class="k-daterange__footer"><span class="k-daterange__summary" aria-live="polite"></span><button type="button" class="k-btn k-btn--secondary k-btn--sm" data-cancel>${esc(msg().common.cancel)}</button><button type="button" class="k-btn k-btn--primary k-btn--sm" data-apply>${esc(msg().common.confirm)}</button></div></div>`;
     const cal = document.createElement("kashi-calendar") as KashiCalendar;
     for (const a of ["min", "max", "digits", "holidays"]) {
@@ -118,7 +145,7 @@ export class KashiDateRangePicker extends HTMLBase {
       const t = e.target as Element;
       const preset = t.closest<HTMLElement>("[data-preset]");
       if (preset) {
-        this.draft = presets[Number(preset.dataset.preset)][1](day(new Date()));
+        this.draft = presets[Number(preset.dataset.preset)][1](this.today());
         cal.range = this.draft;
         this.paintDraft();
       } else if (t.closest("[data-cancel]")) this.close();
@@ -151,9 +178,10 @@ export class KashiDateRangePicker extends HTMLBase {
     const r = this.draft;
     pop.querySelector(".k-daterange__summary")!.textContent = this.text(r) ?? (r.start ? msg().dateRange.pickEnd : "");
     pop.querySelector<HTMLButtonElement>("[data-apply]")!.disabled = !r.start || !r.end;
-    const today = day(new Date());
+    const today = this.today();
+    const list = this.presetList();
     pop.querySelectorAll<HTMLElement>("[data-preset]").forEach((b, i) => {
-      const p = PRESETS[i][1](today);
+      const p = list[i][1](today);
       b.setAttribute("aria-pressed", String(same(r.start, p.start) && same(r.end, p.end)));
     });
   }

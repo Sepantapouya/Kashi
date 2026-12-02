@@ -39,5 +39,12 @@ export type { TimeRange, DayHours, WeekHours, SummarizeHoursOptions } from "./ho
 export { fixKeyboardLayout, looksLikeWrongLayout } from "./keyboard.js";
 export { formatMoney, rialToToman, tomanToRial } from "./money.js";
 export type { FormatMoneyOptions } from "./money.js";
+export { isValidBillId, isValidPaymentId, billService, parseBill, BILL_SERVICE_NAMES, BILL_SERVICE_NAMES_EN } from "./bill.js";
+export type { BillService, BillInfo } from "./bill.js";
+export { jalaliSeason, seasonRange, jalaliMonthRange, fiscalYearRange, fiscalYearOf, jalaliRangePresets } from "./fiscal.js";
+export type { DateRange, JalaliRangePreset, JalaliRangePresetId } from "./fiscal.js";
+export { normalizeForSearch, searchSkeleton, persianMatch, persianFilter } from "./search.js";
+export { toXlsx } from "./xlsx.js";
+export type { XlsxCell, XlsxOptions } from "./xlsx.js";
 export { faMessages, enMessages, getMessages } from "./messages.js";
 export type { KashiMessages, KashiMessagesInput, KashiLocale } from "./messages.js";
