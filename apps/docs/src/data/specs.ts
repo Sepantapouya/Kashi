@@ -52,6 +52,8 @@ export interface SpecMotion {
 export interface Spec {
   /** برای کامپوننت‌های لایهٔ بالا (پنجره، کشو): عکس از کل صفحه با این اندازه، نه از قاب نمونه */
   viewport?: { width: number; height: number };
+  /** اندازهٔ قاب ویدیو اگر پیش‌فرض (۵۶۰×۲۸۰) کم است، مثل نوار ناوبری که زیر عرض مشخصی جمع می‌شود */
+  video?: { width: number; height: number };
   parts: SpecPart[];
   states: SpecState[];
   motion: SpecMotion[];
@@ -1004,6 +1006,160 @@ export const SPECS: Record<string, Spec> = {
       keyboard: [["← →", "۵٪ (در جهت صفحه)"], ["↑ ↓", "۵٪ در حالت عمودی"], ["Home / End", "کمینه و بیشینه"]],
       sr: ["aria-valuetext اندازهٔ پنل اول را با ارقام فارسی می‌خواند («۴۰٪»).", "label برای دستگیره لازم است («تقسیم فهرست و پیش‌نمایش»)."],
       target: ".k-splitter__handle",
+    },
+  },
+  "/docs/components/side-nav/": {
+    parts: [
+      { name: "عنوان بخش", sel: ".k-sidenav__label", pin: { side: "top", at: 0.8 }, desc: "اختیاری؛ گروه‌بندی موردها.", css: [".k-sidenav__label"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "مورد فعال", sel: ".k-sidenav__item[aria-current]", pin: { side: "top", at: 0.3 }, desc: "aria-current=page و زمینهٔ برجسته.", css: [".k-sidenav__item"], measure: ["height", "padding-inline", "gap", "radius", "font-size", "bg", "color"], contrast: true },
+      { name: "مورد", sel: ".k-sidenav__item:not([aria-current])", pin: { side: "bottom", at: 0.3 }, desc: "پیوند با آیکون اختیاری.", css: [".k-sidenav__item"], measure: ["color"], contrast: true },
+      { name: "نشان", sel: ".k-badge", pin: { side: "bottom" }, desc: "اختیاری؛ badge (مثلاً Badge با تعداد).", css: [".k-badge"], measure: ["height"] },
+    ],
+    states: [
+      { key: "default", label: "باز", desc: "آیکون و متن." },
+      { key: "collapsed", label: "جمع‌شده", desc: "collapsed: فقط آیکون؛ نام هر مورد در aria-label و title." },
+      HOVER,
+      FOCUS,
+    ],
+    motion: [],
+    a11y: {
+      role: "navigation (aria-label پیش‌فرض «اصلی») با فهرست پیوندها",
+      keyboard: [["Tab", "بین پیوندها"], ["Enter", "رفتن به صفحه"]],
+      sr: ["صفحهٔ فعلی aria-current=page دارد.", "در حالت جمع‌شده نام هر مورد با aria-label خوانده می‌شود."],
+      target: ".k-sidenav__item",
+    },
+  },
+  "/docs/components/navbar/": {
+    video: { width: 840, height: 220 },
+    parts: [
+      { name: "سربرگ", sel: ".k-navbar", pin: { side: "bottom", at: 0.05 }, desc: "<header>؛ sticky به‌طور پیش‌فرض.", css: [".k-navbar"], measure: ["height", "bg", "border"] },
+      { name: "نشان تجاری", sel: ".k-navbar__brand", pin: { side: "top" }, desc: "پیوند به خانه.", css: [".k-navbar__brand"], measure: ["font-size", "font-weight"] },
+      { name: "پیوند فعال", sel: ".k-navbar__nav .k-navbar__link[aria-current]", pin: { side: "top" }, desc: "aria-current=page؛ نشانگر زیرین (یا قرص در variant=\"pill\") با hover جابه‌جا می‌شود.", css: [".k-navbar__link"], measure: ["padding-inline", "font-size", "color"], contrast: true },
+      { name: "پیوند", sel: ".k-navbar__nav .k-navbar__link:not([aria-current])", pin: { side: "bottom" }, desc: "زیر collapseBelow پنهان و در منوی کشویی.", css: [".k-navbar__link"], measure: ["color"], contrast: true },
+      { name: "اقدام‌ها", sel: ".k-navbar__actions", pin: { side: "bottom", at: 0.5 }, desc: "دکمه‌ها؛ منوی موبایل این‌جاست.", css: [".k-navbar__actions"], measure: ["gap"] },
+    ],
+    states: [
+      { key: "line", label: "خطی", desc: "پیش‌فرض." },
+      { key: "pill", label: "قرصی", desc: "variant=\"pill\"." },
+    ],
+    motion: [
+      { key: "hover", label: "جابه‌جایی نشانگر", desc: "نشانگر با منحنی فنری زیر پیوند زیر نشانگر می‌لغزد و بعد به پیوند فعال برمی‌گردد.", steps: [["wait", 300], ["move", ".k-navbar__nav .k-navbar__link:nth-of-type(2)"], ["wait", 500], ["move", ".k-navbar__nav .k-navbar__link:nth-of-type(3)"], ["wait", 500], ["move", ".k-navbar__brand"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "banner (<header>) با navigation به نام «ناوبری اصلی»",
+      keyboard: [["Tab", "بین پیوندها و اقدام‌ها"], ["Esc", "بستن منوی موبایل"]],
+      sr: ["صفحهٔ فعلی aria-current=page دارد.", "دکمهٔ منوی موبایل aria-haspopup=dialog و aria-expanded دارد و منو یک کشوی مودال است."],
+      target: ".k-navbar__nav .k-navbar__link",
+    },
+  },
+  "/docs/components/password-strength/": {
+    parts: [
+      { name: "میله‌ها", sel: ".k-strength__bars", pin: { side: "top", at: 0.3 }, desc: "چهار سطح؛ رنگ با سطح. تزئینی (aria-hidden).", css: [".k-strength__bars"], measure: ["gap"] },
+      { name: "برچسب", sel: ".k-strength__label", pin: { side: "top", at: 0.8 }, desc: "«قدرت رمز: متوسط»؛ aria-live مؤدبانه.", css: [".k-strength__label"], measure: ["font-size", "color"], contrast: true },
+      { name: "قانون", sel: ".k-strength__rule", pin: { side: "bottom", at: 0.8 }, desc: "تیک یا ضربدر و متن؛ وضعیت برای صفحه‌خوان در متن پنهان.", css: [".k-strength__rule"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "weak", label: "ضعیف", desc: "یک قانون." },
+      { key: "medium", label: "متوسط", desc: "دو قانون." },
+      { key: "strong", label: "قوی", desc: "همهٔ قانون‌ها." },
+      { key: "persian", label: "کیبورد فارسی", desc: "اگر رمز حروف فارسی دارد هشدار می‌دهد (احتمالاً زبان کیبورد اشتباه است)." },
+    ],
+    motion: [
+      { key: "type", label: "نوشتن", desc: "میله‌ها و قانون‌ها با هر حرف به‌روز می‌شوند.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["type", "kashiUI2026!"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "برچسب با aria-live=polite و فهرست قانون‌ها",
+      keyboard: [],
+      sr: ["سطح قدرت با هر تغییر مؤدبانه اعلام می‌شود.", "هر قانون «رعایت شده» یا «رعایت نشده» را هم می‌گوید؛ تیک و رنگ تنها نشانه نیستند."],
+      target: ".k-strength__label",
+    },
+  },
+  "/docs/components/context-menu/": {
+    parts: [
+      { name: "ناحیه", sel: ".k-context-area", pin: { side: "bottom", at: 0.1 }, desc: "aria-haspopup=menu و راهنمای پنهان برای صفحه‌خوان.", css: [".k-context-area"], measure: [] },
+      { name: "منو", sel: ".k-menu--context", pin: { side: "top", at: 0.7 }, desc: "همان منوی DropdownMenu، کنار نشانگر.", css: [".k-menu"], measure: ["padding-block", "radius", "bg"] },
+      { name: "گزینه", sel: ".k-menu__item", pin: { side: "bottom", at: 0.7 }, desc: "menuitem.", css: [".k-menu__item"], measure: ["height", "font-size"] },
+    ],
+    states: [{ key: "open", label: "باز", desc: "پس از راست‌کلیک." }],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "Shift+F10 یا کلید منو، منو را کنار ناحیهٔ فوکوس‌شده باز می‌کند.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "Shift+F10"], ["wait", 700], ["key", "ArrowDown"], ["wait", 500], ["key", "Escape"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "menu روی ناحیه‌ای با aria-haspopup=menu",
+      keyboard: [["Shift+F10 / کلید منو", "باز کردن"], ["↑ ↓", "حرکت"], ["Esc", "بستن"]],
+      sr: ["ناحیه راهنمای پنهان دارد: «برای دیدن گزینه‌ها، دکمهٔ راست ماوس را بزنید، انگشت را روی آن نگه دارید یا Shift+F10 را بزنید».", "منوی راست‌کلیک را تنها راه یک کار نکنید؛ همان کار را جای دیگری هم بگذارید."],
+      target: ".k-context-area",
+    },
+  },
+  "/docs/components/file-upload/": {
+    parts: [
+      { name: "ناحیهٔ رها کردن", sel: ".k-dropzone", pin: { side: "bottom", at: 0.05 }, desc: "کشیدن و رها کردن؛ با کشیدن فایل رویش برجسته می‌شود.", css: [".k-dropzone"], measure: ["padding-block", "radius", "border", "bg"] },
+      { name: "آیکون", sel: ".k-dropzone__icon", pin: { side: "top" }, desc: "تزئینی.", css: [".k-dropzone__icon"], measure: ["width", "color"] },
+      { name: "انتخاب فایل", sel: ".k-dropzone__browse", pin: { side: "top", at: 0.3 }, desc: "دکمهٔ واقعی برای کیبورد و صفحه‌خوان.", css: [".k-dropzone__browse"], measure: ["font-weight", "color"], contrast: true },
+    ],
+    states: [{ key: "empty", label: "خالی", desc: "پیش از انتخاب." }],
+    motion: [],
+    a11y: {
+      role: "دکمهٔ «انتخاب فایل» و <input type=\"file\"> پنهان",
+      keyboard: [["Tab", "به «انتخاب فایل»"], ["Enter / Space", "باز کردن پنجرهٔ انتخاب"]],
+      sr: ["افزودن، حذف و خطای هر فایل با aria-live مؤدبانه اعلام می‌شود.", "کشیدن و رها کردن تنها راه نیست."],
+      target: ".k-dropzone__browse",
+    },
+  },
+  "/docs/components/inline-edit/": {
+    parts: [
+      { name: "متن", sel: ".k-inline-edit__view", pin: { side: "bottom", at: 0.5 }, desc: "دکمه‌ای با برچسب «نام: سارا، ویرایش»؛ آیکون مداد با hover.", css: [".k-inline-edit__view"], measure: ["padding-inline", "radius", "font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "view", label: "نمایش", desc: "متن." },
+      HOVER,
+      FOCUS,
+    ],
+    motion: [
+      { key: "edit", label: "ویرایش", desc: "کلیک فیلد را باز می‌کند؛ Enter ذخیره و Esc لغو.", steps: [["wait", 300], ["move", ".k-inline-edit__view"], ["click", ".k-inline-edit__view"], ["wait", 400], ["key", "ControlOrMeta+a"], ["type", "سارا احمدی"], ["wait", 300], ["key", "Enter"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "button در حالت نمایش، textbox در حالت ویرایش",
+      keyboard: [["Enter / Space", "شروع ویرایش"], ["Enter", "ذخیره"], ["Esc", "لغو و برگشت فوکوس"]],
+      sr: ["برچسب دکمه نام و مقدار را با هم می‌گوید («نام: سارا، ویرایش»).", "خطای ذخیره با aria-invalid و aria-describedby به فیلد وصل است."],
+      target: ".k-inline-edit__view",
+    },
+  },
+  "/docs/components/search-suggest/": {
+    parts: [
+      { name: "جعبه", sel: ".k-search-suggest__box", pin: { side: "bottom", at: 0.05 }, desc: "form با role=search؛ آیکون ذره‌بین تزئینی.", css: [".k-search-suggest__box"], measure: ["height", "padding-inline", "radius", "border", "bg"] },
+      { name: "ورودی", sel: ".k-search-suggest__input", pin: { side: "top", at: 0.5 }, desc: "type=search و role=combobox.", css: [".k-search-suggest__input"], measure: ["font-size"] },
+    ],
+    states: [
+      { key: "empty", label: "خالی", desc: "placeholder." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "type", label: "پیشنهاد", desc: "با نوشتن پیشنهادها می‌آیند؛ فلش‌ها حرکت و Esc بستن.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["type", "کف"], ["wait", 700], ["key", "ArrowDown"], ["wait", 400], ["key", "ArrowDown"], ["wait", 500], ["key", "Escape"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "search (form) با combobox",
+      keyboard: [["↓ ↑", "حرکت بین پیشنهادها"], ["Enter", "جستجو یا انتخاب"], ["Esc", "بستن پیشنهادها، و بار دوم پاک کردن"]],
+      sr: ["پیشنهاد فعال با aria-activedescendant خوانده می‌شود."],
+      target: ".k-search-suggest__box",
+    },
+  },
+  "/docs/components/swatch-group/": {
+    parts: [
+      { name: "عنوان", sel: ".k-swatches__legend", pin: { side: "top", at: 0.8 }, desc: "<legend> در <fieldset>.", css: [".k-label"], measure: ["font-size", "color"], contrast: true },
+      { name: "نمونهٔ رنگ", sel: ".k-swatch__color", pin: { side: "top" }, desc: "دایرهٔ رنگ؛ تیک برای انتخاب‌شده.", css: [".k-swatch__color"], measure: ["width", "radius", "border"] },
+      { name: "نام رنگ", sel: ".k-swatch__label", pin: { side: "bottom" }, desc: "نام رنگ همیشه نوشته می‌شود، نه فقط رنگ.", css: [".k-swatch__label"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "یک رنگ انتخاب‌شده." },
+      FOCUS,
+    ],
+    motion: [],
+    a11y: {
+      role: "fieldset با چک‌باکس‌های بومی پنهان (در single، گروه role=radiogroup دارد)",
+      keyboard: [["Tab", "بین رنگ‌ها"], ["Space", "انتخاب و برداشتن"]],
+      sr: ["نام رنگ خوانده می‌شود («سبز کاشی»)، نه کد رنگ."],
+      target: ".k-swatch",
     },
   },
 };

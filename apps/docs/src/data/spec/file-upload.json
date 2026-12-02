@@ -1,0 +1,198 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/file-upload/anatomy-light.webp",
+  "ratio": "544 / 267",
+  "dark": "/spec/file-upload/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ناحیهٔ رها کردن",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.2401500938086304,
+    "w": 0.7058823529411765,
+    "h": 0.5196998123827392
+   },
+   "metrics": [
+    {
+     "k": "padding-block",
+     "value": 32,
+     "tokens": [
+      "--k-space-8",
+      "--k-space-6"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-8) var(--k-space-6)"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [
+      "--k-dropzone-radius"
+     ],
+     "source": "border-radius: var(--k-dropzone-radius, var(--k-radius-xl))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-input"
+     ],
+     "hooks": [],
+     "source": "border: 1px dashed var(--k-border-input)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-primary"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-primary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#5a637a"
+    }
+   }
+  },
+  {
+   "name": "آیکون",
+   "box": {
+    "x": 0.4632352941176471,
+    "y": 0.36397748592870544,
+    "w": 0.07352941176470588,
+    "h": 0.150093808630394
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 40,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 2.5rem"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#b1b9c9"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "انتخاب فایل",
+   "box": {
+    "x": 0.5587086397058824,
+    "y": 0.5440900562851783,
+    "w": 0.12781479779411764,
+    "h": 0.09193245778611632
+   },
+   "metrics": [
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-brand)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0a6b65",
+     "bg": "#ffffff",
+     "ratio": 6.36
+    },
+    "dark": {
+     "fg": "#4fd8cb",
+     "bg": "#07080a",
+     "ratio": 11.47
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#ffffff",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#4fd8cb"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/file-upload/state-empty-light.webp",
+    "dark": "/spec/file-upload/state-empty-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 69.5,
+   "h": 24.5
+  }
+ },
+ "bytes": 39602
+}

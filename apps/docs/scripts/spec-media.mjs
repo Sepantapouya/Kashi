@@ -174,7 +174,8 @@ async function run(page, steps, scope) {
       if (op === "click") { await page.mouse.down(); await page.waitForTimeout(140); await page.mouse.up(); }
       if (op === "press") await page.mouse.down();
     } else if (op === "key") {
-      await page.evaluate((k) => window.__key?.(k === " " ? "Space" : k.replace("Shift+", "Shift + ")), arg);
+      // کلید روی صفحه نشان داده می‌شود؛ ControlOrMeta روی هر سیستم «Ctrl» نوشته می‌شود
+      await page.evaluate((k) => window.__key?.(k === " " ? "Space" : k.replace("ControlOrMeta+", "Ctrl + ").replace("Shift+", "Shift + ")), arg);
       await page.keyboard.press(arg);
     } else if (op === "type") {
       await page.keyboard.type(arg, { delay: 90 });
@@ -263,7 +264,7 @@ try {
       // هر کدام زمان خودش را دارد؛ ffmpeg با concat و مدت هر فریم، ویدیوی ۳۰ فریمی یکنواخت می‌سازد
       for (const [i, mo] of spec.motion.entries()) {
         const tmp = mkdtempSync(join(tmpdir(), "kashi-media-"));
-        const vctx = await browser.newContext({ viewport: spec.viewport ?? VIDEO, deviceScaleFactor: 2, locale: "fa-IR", permissions: ["clipboard-read", "clipboard-write"] });
+        const vctx = await browser.newContext({ viewport: spec.video ?? spec.viewport ?? VIDEO, deviceScaleFactor: 2, locale: "fa-IR", permissions: ["clipboard-read", "clipboard-write"] });
         const vp = await vctx.newPage();
         await vp.goto(`${BASE}/test/spec/${slug}/?show=${encodeURIComponent(`motion:${mo.key}`)}&theme=${theme}`);
         await ready(vp);

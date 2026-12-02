@@ -1,0 +1,162 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/search-suggest/anatomy-light.webp",
+  "ratio": "512 / 176",
+  "dark": "/spec/search-suggest/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "جعبه",
+   "box": {
+    "x": 0.15625,
+    "y": 0.36363636363636365,
+    "w": 0.6875,
+    "h": 0.2727272727272727
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 48,
+     "tokens": [
+      "--k-control-height-xl"
+     ],
+     "hooks": [
+      "--k-search-height"
+     ],
+     "source": "block-size: var(--k-search-height, var(--k-control-height-xl))"
+    },
+    {
+     "k": "padding-inline",
+     "value": 16,
+     "tokens": [
+      "--k-space-4"
+     ],
+     "hooks": [],
+     "source": "padding-inline: var(--k-space-4)"
+    },
+    {
+     "k": "radius",
+     "value": 9999,
+     "tokens": [
+      "--k-radius-full"
+     ],
+     "hooks": [
+      "--k-search-radius"
+     ],
+     "source": "border-radius: var(--k-search-radius, var(--k-radius-full))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [],
+     "hooks": [],
+     "source": "border: 1px solid transparent"
+    },
+    {
+     "k": "bg",
+     "value": [
+      246,
+      247,
+      249,
+      255
+     ],
+     "tokens": [
+      "--k-bg-secondary"
+     ],
+     "hooks": [
+      "--k-search-bg"
+     ],
+     "source": "background: var(--k-search-bg, var(--k-bg-secondary))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#f6f7f9",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#0b0c0f",
+     "border": "#000000"
+    }
+   }
+  },
+  {
+   "name": "ورودی",
+   "box": {
+    "x": 0.189453125,
+    "y": 0.3693181818181818,
+    "w": 0.5625,
+    "h": 0.26136363636363635
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#f6f7f9",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#0b0c0f",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/search-suggest/state-empty-light.webp",
+    "dark": "/spec/search-suggest/state-empty-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/search-suggest/state-focus-light.webp",
+    "dark": "/spec/search-suggest/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "type",
+   "dur": 3.6,
+   "src": {
+    "light": {
+     "webm": "/spec/search-suggest/motion-type-light.webm",
+     "mp4": "/spec/search-suggest/motion-type-light.mp4",
+     "poster": "/spec/search-suggest/motion-type-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/search-suggest/motion-type-dark.webm",
+     "mp4": "/spec/search-suggest/motion-type-dark.mp4",
+     "poster": "/spec/search-suggest/motion-type-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 352,
+   "h": 48
+  }
+ },
+ "bytes": 129570
+}

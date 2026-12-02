@@ -2,8 +2,8 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type ReactNode } from "react";
-import { Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
-import { InboxIcon, MailIcon, PlusIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
+import { ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
+import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "@kashi-ui/icons/react";
 
 interface Fixture {
@@ -525,6 +525,69 @@ FIXTURES["tree-view"] = { anatomy: tree(), states: { default: tree(), focus: tre
 const pane = (t: string) => <div style={{ display: "grid", placeItems: "center", blockSize: "100%", color: "var(--k-text-secondary)" }}>{t}</div>;
 const split = () => <div style={{ inlineSize: "26rem", border: "1px solid var(--k-border-secondary)", borderRadius: "var(--k-radius-lg)", overflow: "hidden" }}><Splitter label="تقسیم فهرست و پیش‌نمایش" height="9rem">{pane("فهرست")}{pane("پیش‌نمایش")}</Splitter></div>;
 FIXTURES.splitter = { anatomy: split(), states: { default: split(), focus: split() }, motion: { keyboard: split() } };
+
+const sideItems = (current = "dash") => [
+  { label: "داشبورد", href: "#", icon: <HomeIcon />, current: current === "dash" },
+  { label: "صندوق ورودی", href: "#", icon: <InboxIcon />, badge: <Badge size="sm" tone="brand">۱۲</Badge> },
+  { label: "مشتری‌ها", href: "#", icon: <UsersIcon /> },
+  { label: "تنظیمات", href: "#", icon: <SettingsIcon /> },
+];
+const side = (collapsed = false) => W(collapsed ? "4rem" : "15rem", <SideNav collapsed={collapsed} sections={[{ label: "کار روزانه", items: sideItems() }]} />);
+FIXTURES["side-nav"] = { anatomy: side(), states: { default: side(), collapsed: side(true), hover: side(), focus: side() }, motion: {} };
+
+const NAV_LINKS = [{ label: "محصول", href: "#", current: true }, { label: "قیمت‌ها", href: "#" }, { label: "مستندات", href: "#" }];
+const nav = (extra: Record<string, unknown> = {}) => W("46rem", <Navbar brand="کاشی" sticky={false} collapseBelow="sm" links={NAV_LINKS} actions={<Button size="sm" variant="primary">شروع</Button>} {...extra} />);
+FIXTURES.navbar = { anatomy: nav(), states: { line: nav(), pill: nav({ variant: "pill" }) }, motion: { hover: nav() } };
+
+function PasswordField({ initial = "" }: { initial?: string }) {
+  const [v, setV] = useState(initial);
+  return (
+    <div style={{ display: "grid", gap: "var(--k-space-3)", inlineSize: "20rem" }}>
+      <Input label="رمز عبور" type="password" value={v} onChange={(e) => setV(e.currentTarget.value)} />
+      <PasswordStrength password={v} />
+    </div>
+  );
+}
+FIXTURES["password-strength"] = {
+  anatomy: W("20rem", <PasswordStrength password="kashi2026" />),
+  states: { weak: W("20rem", <PasswordStrength password="kashi" />), medium: W("20rem", <PasswordStrength password="kashi2026" />), strong: W("20rem", <PasswordStrength password="KashiUI2026!" />), persian: W("20rem", <PasswordStrength password="لشساه۲۰۲۶" />) },
+  motion: { type: <PasswordField /> },
+};
+
+const ctxMenu = (
+  <>
+    <MenuItem icon={<Icon name="copy" />}>کپی</MenuItem>
+    <MenuItem icon={<Icon name="edit" />}>تغییر نام</MenuItem>
+    <MenuSeparator />
+    <MenuItem icon={<TrashIcon />} tone="danger">حذف</MenuItem>
+  </>
+);
+const area = <div style={{ display: "grid", placeItems: "center", inlineSize: "16rem", blockSize: "6rem", border: "1px dashed var(--k-border-primary)", borderRadius: "var(--k-radius-lg)", color: "var(--k-text-tertiary)" }} tabIndex={0}>گزارش-آذر.pdf</div>;
+function OpenContext() {
+  useEffect(() => {
+    const a = document.querySelector<HTMLElement>("[data-lab=anatomy] .k-context-area");
+    const r = a?.getBoundingClientRect();
+    if (a && r) a.dispatchEvent(new MouseEvent("contextmenu", { bubbles: true, cancelable: true, clientX: r.left + r.width * 0.7, clientY: r.top + r.height * 0.5 }));
+  }, []);
+  return <div style={{ ...ROOM, paddingBlockEnd: "10rem" }}><ContextMenu label="کارهای فایل" menu={ctxMenu}>{area}</ContextMenu></div>;
+}
+FIXTURES["context-menu"] = { anatomy: <OpenContext />, states: { open: <OpenContext /> }, motion: { keyboard: <div style={{ ...ROOM, alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}><ContextMenu label="کارهای فایل" menu={ctxMenu}>{area}</ContextMenu></div> } };
+
+FIXTURES["file-upload"] = { anatomy: W("24rem", <FileUpload label="مدارک" />), states: { empty: W("24rem", <FileUpload label="مدارک" />) }, motion: {} };
+
+const ie = () => <span style={{ fontSize: "var(--k-text-md)" }}>نام نمایشی: <InlineEdit label="نام نمایشی" defaultValue="سارا" /></span>;
+FIXTURES["inline-edit"] = { anatomy: ie(), states: { view: ie(), hover: ie(), focus: ie() }, motion: { edit: ie() } };
+
+const SUGG = ["کفش ورزشی", "کفش مجلسی", "کفش کوهنوردی", "کفی طبی"];
+function Suggest() {
+  const [q, setQ] = useState("");
+  return W("22rem", <SearchSuggest label="جستجو در فروشگاه" placeholder="جستجو…" value={q} onChange={setQ} suggestions={q ? SUGG.filter((x) => x.startsWith(q)) : []} />);
+}
+FIXTURES["search-suggest"] = { anatomy: <Suggest />, states: { empty: <Suggest />, focus: <Suggest /> }, motion: { type: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}><Suggest /></div> } };
+
+const SW = [{ value: "teal", label: "سبز کاشی", color: "#0b8077" }, { value: "saffron", label: "زعفرانی", color: "#f4b740" }, { value: "pom", label: "اناری", color: "#c0392b" }, { value: "ink", label: "مشکی", color: "#1f2430" }];
+const sw2 = () => <SwatchGroup label="رنگ" options={SW} defaultValue={["teal"]} single />;
+FIXTURES["swatch-group"] = { anatomy: sw2(), states: { default: sw2(), focus: sw2() }, motion: {} };
 
 export default function SpecLab({ slug }: { slug: string }) {
   const f = FIXTURES[slug];
