@@ -6,8 +6,8 @@
 - `KashiButton`, `KashiCard` and `KashiField`: the same sizes as `.k-btn`, `.k-card` and `.k-field` (measured against the web in `test/metrics_test.dart`)
 - The **Kashi** typeface, 9 weights, bundled (SIL OFL 1.1)
 - A **Jalali date picker**: `showJalaliDatePicker`, `JalaliCalendar`, `JalaliDateField` (weeks start on Saturday, Fridays and holidays in red)
-- **Persian fields**: `NationalIdField`, `CardNumberField` (bank name), `IbanField`, `MobileField` (operator), `PostalCodeField`, `PriceField` (amount in words)
-- **Persian utilities**: Jalali conversion and formatting, Persian digits, national ID, card (Luhn), IBAN (mod 97), mobile, postal code, number to words
+- **Persian fields**: `NationalIdField`, `CardNumberField` (bank name), `IbanField`, `MobileField` (operator), `PostalCodeField`, `PriceField` (amount in words), `BillIdField` (bill type), `PaymentIdField` (bill amount)
+- **Persian utilities**: Jalali conversion and formatting, Persian digits, national ID, card (Luhn), IBAN (mod 97), mobile, postal code, number to words, bill and payment IDs, seasons and fiscal years, Persian search with finglish (`persianFilter`)
 
 ```bash
 flutter pub add kashi

@@ -376,3 +376,188 @@ String numberToWords(int value) {
 /// `1250000` → `۱٬۲۵۰٬۰۰۰ تومان`.
 String formatMoney(num amount, {bool rial = false, bool showUnit = true, bool persianDigits = true}) =>
     '${amount < 0 ? '−' : ''}${formatNumber(amount.abs(), persianDigits: persianDigits)}${showUnit ? (rial ? ' ریال' : ' تومان') : ''}';
+
+// ---------- قبض: شناسهٔ قبض و شناسهٔ پرداخت (همان الگوی @kashi-ui/persian) ----------
+
+/// نوع خدمت قبض، از رقم یکی‌مانده‌به‌آخر شناسهٔ قبض.
+enum BillService { water, electricity, gas, landline, mobile, municipality, tax, fine }
+
+const _billServices = {'1': BillService.water, '2': BillService.electricity, '3': BillService.gas, '4': BillService.landline, '5': BillService.mobile, '6': BillService.municipality, '8': BillService.tax, '9': BillService.fine};
+
+/// نام فارسی و انگلیسی نوع قبض.
+String billServiceName(BillService s, {bool english = false}) => english
+    ? const {BillService.water: 'Water', BillService.electricity: 'Electricity', BillService.gas: 'Gas', BillService.landline: 'Landline', BillService.mobile: 'Mobile', BillService.municipality: 'Municipality', BillService.tax: 'Tax', BillService.fine: 'Traffic fine'}[s]!
+    : const {BillService.water: 'آب', BillService.electricity: 'برق', BillService.gas: 'گاز', BillService.landline: 'تلفن ثابت', BillService.mobile: 'تلفن همراه', BillService.municipality: 'عوارض شهرداری', BillService.tax: 'مالیات', BillService.fine: 'جریمهٔ رانندگی'}[s]!;
+
+int _billCheck(String digits) {
+  var sum = 0, w = 2;
+  for (var i = digits.length - 1; i >= 0; i--) {
+    sum += int.parse(digits[i]) * w;
+    w = w == 7 ? 2 : w + 1;
+  }
+  final r = sum % 11;
+  return r < 2 ? 0 : 11 - r;
+}
+
+String _billClean(String v) => onlyDigits(v).replaceFirst(RegExp(r'^0+'), '');
+
+/// نوع قبض؛ null اگر طول یا رقم نوع نامعتبر باشد.
+BillService? billService(String billId) {
+  final d = _billClean(billId);
+  if (d.length < 6 || d.length > 13) return null;
+  return _billServices[d[d.length - 2]];
+}
+
+/// شناسهٔ قبض: ۶ تا ۱۳ رقم با رقم کنترل استاندارد بانک مرکزی.
+bool isValidBillId(String billId) {
+  final d = _billClean(billId);
+  if (!RegExp(r'^\d{6,13}$').hasMatch(d) || billService(d) == null) return false;
+  return _billCheck(d.substring(0, d.length - 1)) == int.parse(d[d.length - 1]);
+}
+
+/// اطلاعات قبض از شناسهٔ قبض و شناسهٔ پرداخت.
+class BillInfo {
+  const BillInfo(this.service, this.amount, this.year, this.period);
+  final BillService service;
+  /// مبلغ به ریال
+  final int amount;
+  final int year, period;
+}
+
+/// شناسهٔ پرداخت را با شناسهٔ قبض بررسی می‌کند (هر دو رقم کنترل) و مبلغ و دوره را برمی‌گرداند.
+BillInfo? parseBill(String billId, String paymentId) {
+  final b = _billClean(billId), p = _billClean(paymentId);
+  if (!isValidBillId(b) || !RegExp(r'^\d{6,13}$').hasMatch(p)) return null;
+  if (_billCheck(p.substring(0, p.length - 2)) != int.parse(p[p.length - 2])) return null;
+  if (_billCheck(b + p.substring(0, p.length - 1)) != int.parse(p[p.length - 1])) return null;
+  final head = p.substring(0, p.length - 5);
+  return BillInfo(billService(b)!, (head.isEmpty ? 0 : int.parse(head)) * 1000, int.parse(p[p.length - 5]), int.parse(p.substring(p.length - 4, p.length - 2)));
+}
+
+bool isValidPaymentId(String billId, String paymentId) => parseBill(billId, paymentId) != null;
+
+// ---------- فصل و سال مالی ----------
+
+/// بازهٔ تاریخ، هر دو سر شامل.
+typedef JalaliRange = ({DateTime from, DateTime to});
+
+/// فصل شمسی: ۱ بهار تا ۴ زمستان.
+({int jy, int season}) jalaliSeason(DateTime date) {
+  final j = toJalali(date);
+  return (jy: j.year, season: ((j.month - 1) ~/ 3) + 1);
+}
+
+/// بازهٔ یک فصل شمسی.
+JalaliRange seasonRange(int jy, int season) {
+  final last = season * 3;
+  return (from: toGregorian(jy, last - 2, 1), to: toGregorian(jy, last, jalaliMonthLength(jy, last)));
+}
+
+/// سال مالی از اول ماه startMonth تا روز پیش از همان تاریخ در سال بعد.
+JalaliRange fiscalYearRange(int jy, {int startMonth = 1}) {
+  final next = toGregorian(jy + 1, startMonth, 1);
+  return (from: toGregorian(jy, startMonth, 1), to: DateTime(next.year, next.month, next.day - 1));
+}
+
+/// سال مالی‌ای که تاریخ در آن است.
+int fiscalYearOf(DateTime date, {int startMonth = 1}) {
+  final j = toJalali(date);
+  return j.month >= startMonth ? j.year : j.year - 1;
+}
+
+// ---------- جستجوی فارسی ----------
+
+/// یکدست‌سازی برای مقایسه: حروف کوچک، ارقام لاتین، «ي/ى» ← «ی»، «ك» ← «ک»، «ة/ۀ» ← «ه»، بدون اعراب، کشیده و نیم‌فاصله.
+String normalizeForSearch(String text) => toEnDigits(text)
+    .toLowerCase()
+    .replaceAll(RegExp('[يى]'), 'ی')
+    .replaceAll('ك', 'ک')
+    .replaceAll(RegExp('[ةۀ]'), 'ه')
+    .replaceAll(RegExp('[أإٱ]'), 'ا')
+    .replaceAll('ؤ', 'و')
+    .replaceAll(RegExp('[ً-ٰٟـ]'), '')
+    .replaceAll(RegExp('[‌‍‎‏]'), '')
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .trim();
+
+const _faSkeleton = {
+  'ب': 'b', 'پ': 'p', 'ت': 't', 'ث': 's', 'ج': 'j', 'چ': 'C', 'ح': 'h', 'خ': 'x', 'د': 'd', 'ذ': 'z', 'ر': 'r', 'ز': 'z', 'ژ': 'J',
+  'س': 's', 'ش': 'S', 'ص': 's', 'ض': 'z', 'ط': 't', 'ظ': 'z', 'غ': 'q', 'ف': 'f', 'ق': 'q', 'ک': 'k', 'گ': 'g', 'ل': 'l', 'م': 'm',
+  'ن': 'n', 'ه': 'h', 'و': 'v', 'ی': 'y', 'ا': '', 'آ': '', 'ع': '', 'ء': '', 'ئ': 'y',
+};
+
+String _faWord(String w) {
+  final out = StringBuffer();
+  for (var i = 0; i < w.length; i++) {
+    final c = w[i];
+    if (RegExp(r'\d').hasMatch(c)) { out.write(c); continue; }
+    var m = _faSkeleton[c];
+    if (m == null) continue;
+    if ((c == 'و' || c == 'ی') && i > 0) m = '';
+    if (c == 'ه' && i == w.length - 1 && i > 0) m = '';
+    out.write(m);
+  }
+  return out.toString();
+}
+
+String _latinWord(String w) {
+  final s = w.replaceAll('kh', 'x').replaceAll('gh', 'q').replaceAll('sh', 'S').replaceAll('ch', 'C').replaceAll('zh', 'J')
+      .replaceAll('ph', 'f').replaceAll('c', 'k').replaceAll('w', 'v').replaceAll("'", '').replaceFirst(RegExp(r'(?<=[aeiou])h$'), '');
+  final out = StringBuffer();
+  for (var i = 0; i < s.length; i++) {
+    final c = s[i];
+    if ('aeiou'.contains(c)) continue;
+    if ((c == 'v' || c == 'y') && i > 0) continue;
+    if (RegExp(r'[a-zA-Z0-9]').hasMatch(c)) out.write(c);
+  }
+  return out.toString();
+}
+
+String _collapse(String s) => s.replaceAllMapped(RegExp(r'(.)\1+'), (m) => m[1]!);
+
+/// اسکلت صامت متن، واژه‌به‌واژه: «ممد» و «mamad» هر دو [md].
+List<String> searchSkeleton(String text) => normalizeForSearch(text)
+    .split(RegExp(r'[\s\-_.,،]+'))
+    .where((w) => w.isNotEmpty)
+    .map((w) => _collapse(RegExp('[a-z]').hasMatch(w) ? _latinWord(w) : _faWord(w)))
+    .toList();
+
+double _textScore(String q, String t) => t.startsWith(q) ? 4 : t.contains(' $q') ? 3 : t.contains(q) ? 2 : 0;
+
+double _skeletonScore(List<String> q, List<String> t, int typed) {
+  final qs = q.join();
+  if (qs.isEmpty) return 0;
+  if (qs.length == 1 && typed < 3) return t.isNotEmpty && t.first.startsWith(qs) ? 1.2 : 0;
+  var ti = 0, first = -1;
+  for (final w in q) {
+    while (ti < t.length && !t[ti].startsWith(w)) {
+      ti++;
+    }
+    if (ti == t.length) return t.join().contains(qs) ? 0.8 : 0;
+    if (first < 0) first = ti;
+    ti++;
+  }
+  return first == 0 ? 1.6 : 1.3;
+}
+
+/// امتیاز تطبیق (۰ یعنی نه): ي/ی، نیم‌فاصله و فینگلیش («mamad» ← «ممد»).
+double persianMatch(String query, String text) {
+  final q = normalizeForSearch(query);
+  if (q.isEmpty) return 1;
+  final t = normalizeForSearch(text);
+  final direct = _textScore(q, t);
+  if (direct > 0) return direct;
+  return _skeletonScore(searchSkeleton(q), searchSkeleton(t), q.replaceAll(' ', '').length);
+}
+
+/// فیلتر و مرتب‌سازی با persianMatch؛ بهترین‌ها اول.
+List<T> persianFilter<T>(List<T> items, String query, [String Function(T)? toText]) {
+  if (normalizeForSearch(query).isEmpty) return List.of(items);
+  final scored = <(T, int, double)>[];
+  for (var i = 0; i < items.length; i++) {
+    final s = persianMatch(query, toText != null ? toText(items[i]) : items[i].toString());
+    if (s > 0) scored.add((items[i], i, s));
+  }
+  scored.sort((a, b) => b.$3 != a.$3 ? b.$3.compareTo(a.$3) : a.$2.compareTo(b.$2));
+  return scored.map((e) => e.$1).toList();
+}

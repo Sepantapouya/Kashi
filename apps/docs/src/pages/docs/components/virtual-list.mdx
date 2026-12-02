@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/Docs.astro
+title: فهرست مجازی
+description: فهرست مجازی برای ده‌ها هزار مورد؛ فقط موردهای دیده‌شده ساخته می‌شوند، ارتفاع هر مورد خودکار اندازه گرفته می‌شود، با scrollToIndex و onEndReached.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { VirtualListDemo } from "../../../components/demos-pro";
+
+```tsx
+import { VirtualList } from "@kashi-ui/react";
+```
+
+## نمونه
+
+ده هزار مخاطب، ولی فقط چند ده تا در صفحه ساخته شده‌اند. هر مورد هر ارتفاعی می‌تواند داشته باشد (اینجا بعضی دو خطی‌اند): ارتفاع واقعی بعد از نمایش اندازه گرفته می‌شود و جای بقیه درست می‌ماند.
+
+<Demo html={false} code={`<VirtualList
+  items={contacts}
+  getKey={(c) => c.id}
+  estimateSize={56}
+  height="22rem"
+  renderItem={(c) => <ContactRow contact={c} />}
+/>`}>
+  <VirtualListDemo client:load />
+</Demo>
+
+- اگر همهٔ موردها هم‌قدند، `fixedSize` اندازه‌گیری را خاموش می‌کند و سریع‌تر است.
+- `ref.current.scrollToIndex(i, "center")` تا یک مورد اسکرول می‌کند، مثلاً بعد از جستجو.
+- `onEndReached` پنج مورد مانده به آخر صدا زده می‌شود؛ برای بارگذاری صفحهٔ بعد از سرور.
+- جستجوی مرورگر (Ctrl+F) موردهای ساخته‌نشده را پیدا نمی‌کند؛ اگر کاربر باید در همه بگردد، فیلد جستجو بگذارید.
+- برای جدول، `virtual` در [جدول داده](/docs/components/table/) همین کار را می‌کند.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["items", "T[]", "", ""],
+  ["renderItem", "(item, index) => ReactNode", "", ""],
+  ["getKey", "(item, index) => string | number", "index", "کلید پایدار"],
+  ["estimateSize", "number", "48", "ارتفاع تخمینی پیش از اندازه‌گیری"],
+  ["fixedSize", "boolean", "false", "همه هم‌قد"],
+  ["overscan", "number", "6", "موردهای اضافهٔ بالا و پایین"],
+  ["height", "string", "--k-vlist-height", "ارتفاع فهرست"],
+  ["gap", "number", "0", "فاصلهٔ موردها به پیکسل"],
+  ["onEndReached", "() => void", "", "نزدیک آخر فهرست"],
+  ["label", "string", '"فهرست n موردی"', "نام فهرست"],
+]} />
+
+<Vars rows={[["--k-vlist-height", "24rem", "ارتفاع پیش‌فرض"]]} />
+
+## دسترس‌پذیری
+
+- ظرف `role="list"` با نام است و با Tab فوکوس می‌گیرد تا با کلیدهای جهت و Page Up/Down اسکرول شود.
+- هر مورد `aria-posinset` و `aria-setsize` دارد، پس صفحه‌خوان «مورد ۳۴ از ۱۰٬۰۰۰» می‌خواند، هرچند فقط چند ده مورد ساخته شده‌اند.
+- اگر موردها دکمه یا لینک دارند، کاربر کیبورد با Tab بین ساخته‌شده‌ها می‌رود و فهرست همراه فوکوس اسکرول می‌کند.

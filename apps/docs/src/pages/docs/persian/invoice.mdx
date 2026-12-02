@@ -1,0 +1,76 @@
+---
+layout: ../../../layouts/Docs.astro
+title: فاکتور رسمی و پیش‌فاکتور
+description: صورتحساب فروش مطابق سامانهٔ مؤدیان و پیش‌فاکتور؛ کد اقتصادی، شمارهٔ مالیاتی، ردیف‌ها با تخفیف، مالیات بر ارزش افزوده، مبلغ به حروف، مهر و امضا، آمادهٔ چاپ و PDF.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { InvoiceDemo, ProformaDemo } from "../../../components/demos-pro";
+
+```tsx
+import { Invoice } from "@kashi-ui/react";
+```
+
+## نمونه
+
+صورتحساب فروش با همان بخش‌هایی که سامانهٔ مؤدیان و حسابداری انتظار دارند: شماره، تاریخ شمسی، شمارهٔ مالیاتی ۲۲ نویسه‌ای، مشخصات فروشنده و خریدار با کد اقتصادی و شناسهٔ ملی، ردیف‌ها با تعداد، واحد، مبلغ واحد و تخفیف، جمع، مالیات و عوارض ارزش افزوده، مبلغ قابل پرداخت به عدد و به حروف، و جای مهر و امضا.
+
+<Demo html={false} code={`<Invoice
+  number="۱۴۰۵-۰۴۷"
+  date={new Date()}
+  taxId="A11B22C33D44E55F66G777"
+  seller={{ name: "شرکت نرم‌افزاری کاشی", economicCode: "10380284790", postalCode: "1591634311", address: "…" }}
+  buyer={{ name: "فروشگاه آفتاب", economicCode: "10103265743", address: "…" }}
+  items={[
+    { description: "طراحی رابط کاربری", quantity: 40, unit: "ساعت", unitPrice: 4_500_000 },
+    { description: "پیاده‌سازی", quantity: 60, unit: "ساعت", unitPrice: 5_000_000, discount: 15_000_000 },
+  ]}
+  notes="پرداخت تا ۱۰ روز پس از صدور."
+/>`}>
+  <InvoiceDemo client:load />
+</Demo>
+
+## پیش‌فاکتور
+
+`variant="proforma"` عنوان را «پیش‌فاکتور» می‌کند و تاریخ پایان اعتبار (`validUntil`) را نشان می‌دهد. شمارهٔ مالیاتی برای پیش‌فاکتور معنا ندارد و جای امضا را هم می‌توانید بردارید.
+
+<Demo html={false} code={`<Invoice variant="proforma" number="P-۱۲" date={today} validUntil={nextWeek} currency="toman" signatures={false} … />`}>
+  <ProformaDemo client:load />
+</Demo>
+
+## چاپ و PDF
+
+دکمهٔ «چاپ یا ذخیرهٔ PDF» پنجرهٔ چاپ مرورگر را باز می‌کند؛ گزینهٔ «ذخیره به PDF» فایل PDF با متن واقعی (قابل جستجو و کپی) می‌سازد. در چاپ، دکمه پنهان، پس‌زمینه‌ها سفید و متن سیاه می‌شوند و ردیف‌ها، جمع‌ها و جای امضا بین دو صفحه نصف نمی‌شوند. برای ساخت PDF در سرور، همین کامپوننت را با یک مرورگر بی‌سر (مثل Playwright) رندر و چاپ کنید.
+
+## محاسبه‌ها
+
+`invoiceTotals(items, vatRate)` همان جمع‌ها را بدون کامپوننت می‌دهد. مالیات روی «جمع پس از تخفیف» حساب و به نزدیک‌ترین واحد گرد می‌شود.
+
+```ts
+invoiceTotals(items, 10); // { subtotal, discount, taxable, vat, payable }
+```
+
+نرخ مالیات بر ارزش افزوده هر سال در قانون بودجه تعیین می‌شود. پیش‌فرض ۱۰ درصد است؛ نرخ سال جاری را خودتان با `vatRate` بدهید.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["variant", '"official" | "proforma"', '"official"', "صورتحساب فروش یا پیش‌فاکتور"],
+  ["number / date", "string / Date", "", "شماره و تاریخ صدور"],
+  ["validUntil", "Date", "", "فقط پیش‌فاکتور"],
+  ["taxId", "string", "", "شمارهٔ مالیاتی سامانهٔ مؤدیان"],
+  ["seller / buyer", "InvoiceParty", "", "{ name, economicCode?, nationalId?, postalCode?, phone?, address? }"],
+  ["items", "InvoiceItem[]", "", "{ description, quantity, unitPrice, unit?, discount?, code? }"],
+  ["vatRate", "number", "10", "نرخ مالیات و عوارض ارزش افزوده (درصد)"],
+  ["currency", '"rial" | "toman"', '"rial"', "واحد همهٔ مبلغ‌ها"],
+  ["notes / logo / footer", "ReactNode", "", "توضیحات، لوگو و محتوای پایین (مثل QR پرداخت)"],
+  ["signatures / printButton", "boolean", "true", "جای مهر و امضا و دکمهٔ چاپ"],
+]} />
+
+برای ورود کد اقتصادی و شمارهٔ مالیاتی در فرم، [EconomicCodeInput و TaxIdInput](/docs/persian/input/#economic-code) را ببینید.
+
+## دسترس‌پذیری
+
+- فاکتور یک `<article>` با عنوان واقعی است و مشخصات هر طرف یک بخش با عنوان و فهرست تعریف (`<dl>`).
+- ردیف‌ها یک جدول HTML واقعی با سرستون‌اند؛ عددها با ارقام هم‌عرض و چپ‌چین در راست‌به‌چپ هستند تا ستون‌ها مرتب بمانند.
+- مبلغ به حروف کنار عدد است، همان‌طور که در فاکتور کاغذی؛ صفحه‌خوان هر دو را می‌خواند.

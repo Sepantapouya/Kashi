@@ -1,11 +1,12 @@
 ---
 layout: ../../../layouts/Docs.astro
 title: جدول داده
-description: جدول با مرتب‌سازی، انتخاب ردیف‌ها، ستون‌های عددی و حالت خالی.
+description: جدول با مرتب‌سازی، انتخاب ردیف‌ها، ستون ثابت، ویرایش داخل خانه، خروجی اکسل با تاریخ شمسی و اسکرول مجازی.
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import { TableDemo, TableExtrasDemo, VirtualTableDemo } from "../../../components/demos";
+import { DataTableProDemo } from "../../../components/demos-pro";
 
 ```tsx
 import { DataTable } from "@kashi-ui/react";
@@ -68,6 +69,33 @@ import { DataTable } from "@kashi-ui/react";
 
 متغیرهای CSS: `--k-table-radius`، `--k-table-cell-px`، `--k-table-cell-py`، `--k-table-header-bg`، `--k-table-stripe`، `--k-table-row-hover`.
 
+<span id="export"></span>
+
+## ستون ثابت، ویرایش داخل خانه و خروجی اکسل
+
+برای جدول‌های پهن پنل مدیریت، سه کار رایج آماده است:
+
+- **ستون ثابت**: با `pin: "start"` (یا `"end"`) ستون هنگام اسکرول افقی سر جایش می‌ماند. چند ستون ثابت پشت‌سرهم می‌چسبند و ستون انتخاب هم با آن‌ها ثابت می‌شود.
+- **ویرایش داخل خانه**: با `editable: true` روی ستون و `onCellEdit` روی جدول، خانه با دوبار کلیک یا <kbd>Enter</kbd> (یا <kbd>F2</kbd>) ویرایش می‌شود. <kbd>Enter</kbd> ثبت می‌کند و <kbd>Esc</kbd> لغو. برای ستون عددی ارقام فارسی و جداکنندهٔ هزارگان هم پذیرفته می‌شوند و عدد برمی‌گردد.
+- **خروجی اکسل**: `exportable` دکمهٔ «خروجی اکسل» را کنار عنوان می‌گذارد. فایل `xlsx` واقعی بدون هیچ کتابخانه‌ای ساخته می‌شود: برگهٔ راست‌به‌چپ، سرستون پررنگ و ثابت، ردیف‌ها به ترتیب مرتب‌سازی فعلی، عددها عدد و `Date` به تاریخ شمسی (`exportValue` مقدار هر ستون را عوض می‌کند).
+
+<Demo html={false} code={`<DataTable
+  caption="سفارش‌های آذر"
+  rows={rows}
+  getRowId={(r) => r.id}
+  exportable={{ fileName: "سفارش‌های-آذر" }}
+  onCellEdit={(row, key, value) => save(row.id, key, value)}
+  columns={[
+    { key: "id", header: "شماره", pin: "start", width: "6rem" },
+    { key: "customer", header: "مشتری", pin: "start", editable: true },
+    { key: "date", header: "تاریخ", render: (r) => formatJalali(r.date), exportValue: (r) => r.date },
+    { key: "total", header: "مبلغ (تومان)", numeric: true, editable: true },
+    …
+  ]}
+/>`}>
+  <DataTableProDemo client:load />
+</Demo>
+
 ## ده‌ها هزار ردیف با اسکرول مجازی
 
 با `virtual` فقط ردیف‌هایی ساخته می‌شوند که دیده می‌شوند، به‌اضافهٔ چند ردیف بالا و پایین؛ ده هزار یا صد هزار ردیف همان‌قدر روان است که بیست ردیف. مرتب‌سازی، انتخاب و سرستون ثابت مثل قبل کار می‌کنند و صفحه‌خوان با `aria-rowcount` و `aria-rowindex` تعداد کل و جای هر ردیف را می‌خواند.
@@ -102,6 +130,17 @@ import { DataTable } from "@kashi-ui/react";
   ["sort / defaultSort / onSortChange", "{ key, direction } | null", "", "مرتب‌سازی؛ کنترل‌شده برای مرتب‌سازی سمت سرور"],
   ["empty", "ReactNode", "", "محتوای جدول خالی، مثلاً یک EmptyState"],
   ["compact", "boolean", "false", "ردیف‌های فشرده"],
+  ["onCellEdit", "(row, key, value: string | number) => void", "", "ثبت ویرایش یک خانه؛ ستون با editable"],
+  ["exportable", "boolean | { fileName?, sheetName? }", "false", "دکمهٔ خروجی اکسل (xlsx)"],
+]} />
+
+ویژگی‌های تازهٔ ستون:
+
+<Props rows={[
+  ["pin", '"start" | "end"', "", "ستون ثابت هنگام اسکرول افقی"],
+  ["editable", "boolean | (row) => boolean", "false", "ویرایش داخل خانه"],
+  ["editType", '"text" | "number"', 'numeric ← "number"', "نوع ویرایشگر"],
+  ["exportValue / exportHeader", "(row) => XlsxCell / string", "row[key] / header", "مقدار و سرستون در اکسل"],
 ]} />
 
 ## دسترس‌پذیری
@@ -110,3 +149,4 @@ import { DataTable } from "@kashi-ui/react";
 - سرستون مرتب‌شده `aria-sort` دارد و مرتب‌سازی با یک دکمهٔ واقعی انجام می‌شود.
 - چک‌باکس هر ردیف نام اختصاصی می‌گیرد (`labels.selectRow`)، مثل «انتخاب تراکنش سارا احمدی».
 - ظرف جدول در صفحه‌های باریک اسکرول افقی دارد و با کیبورد (Tab) قابل‌اسکرول است.
+- خانهٔ قابل ویرایش یک `role="button"` در ترتیب Tab است و راهنمای «برای ویرایش Enter یا دوبار کلیک کنید» را با `aria-describedby` دارد. ویرایشگر نام «ویرایش ستون در ردیف» می‌گیرد، بعد از ثبت فوکوس به همان خانه برمی‌گردد و «ذخیره شد» اعلام می‌شود.

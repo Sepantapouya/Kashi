@@ -122,14 +122,14 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 
 | دسته | کامپوننت‌ها |
 |---|---|
-| **فرم و ورودی** | Button · ButtonGroup · Input · Textarea · Select · Combobox · MultiSelect · TagInput · Checkbox · RadioGroup · Switch · Slider · NumberInput · SegmentedControl · ChipGroup · Rating · ColorPicker · SwatchGroup · PriceRange · SearchSuggest · FileUpload · InlineEdit · PasswordStrength · CopyButton · useForm |
-| **فیلدهای فارسی** | PersianInput · NationalIdInput · LegalIdInput · MobileInput · LandlineInput · CardNumberInput · IbanInput · PriceInput (مبلغ به حروف) · PostalCodeInput · PlateInput · OtpInput · SayadInput · EconomicCodeInput · TaxIdInput · KeyboardFixInput · PersianTextarea |
-| **تاریخ و زمان شمسی** | Calendar · DatePicker · DateRangePicker · MonthPicker · TimeInput · TimePicker · TimeClock · AppointmentPicker · BusinessHours · WeekdayPicker · Scheduler · DateTile · Countdown · RelativeTime · ActivityHeatmap |
-| **بانکی و مالی** | Money · BankCard · PaymentReceipt |
+| **فرم و ورودی** | Button · ButtonGroup · Input · Textarea · Select · Combobox · MultiSelect · TagInput · Checkbox · RadioGroup · Switch · Slider · NumberInput · SegmentedControl · ChipGroup · Rating · ColorPicker · SwatchGroup · PriceRange · SearchSuggest · FileUpload · InlineEdit · PasswordStrength · CopyButton · SignaturePad · ImageCropper · useForm |
+| **فیلدهای فارسی** | PersianInput · NationalIdInput · LegalIdInput · MobileInput · LandlineInput · CardNumberInput · IbanInput · PriceInput (مبلغ به حروف) · PostalCodeInput · PlateInput · OtpInput · SayadInput · EconomicCodeInput · TaxIdInput · BillIdInput · PaymentIdInput · KeyboardFixInput · PersianTextarea |
+| **تاریخ و زمان شمسی** | Calendar · DatePicker · DateRangePicker (سال مالی و فصل) · MonthPicker · TimeInput · TimePicker · TimeClock · AppointmentPicker · BusinessHours · WeekdayPicker · Scheduler · DateTile · Countdown · RelativeTime · ActivityHeatmap |
+| **بانکی و مالی** | Money · BankCard · Invoice (فاکتور رسمی و پیش‌فاکتور) · PaymentReceipt |
 | **نقشه و نشانی** | IranMap · AddressForm · ProvinceSelect · CitySelect |
-| **نمایش داده** | DataTable · StatCard · StatGrid · Timeline · TreeView · Meter · Progress · BarChart · LineChart · PieChart · BarList · ProportionBar · Sparkline · Carousel · Gallery · Lightbox · QRCode · Badge · Avatar · Card · Accordion · Kbd · Divider · Skeleton |
+| **نمایش داده** | DataTable (ستون ثابت، ویرایش داخل خانه، خروجی اکسل) · VirtualList · InfiniteScroll · StatCard · StatGrid · Timeline · TreeView · Meter · Progress · BarChart · LineChart · PieChart · BarList · ProportionBar · Sparkline · Carousel · Gallery · Lightbox · QRCode · Badge · Avatar · Card · Accordion · Kbd · Divider · Skeleton |
 | **گفتگو و هوش مصنوعی** | ChatThread · ChatMessage · TypingIndicator · ChatComposer · StreamingText · CodeBlock |
-| **کار و همکاری** | Kanban · SortableList · RichTextEditor · NotificationCenter · Splitter |
+| **کار و همکاری** | Kanban · Gantt (گانت شمسی) · SortableList · RichTextEditor · NotificationCenter · Splitter |
 | **ناوبری** | Navbar · SideNav · Tabs · Breadcrumb · Pagination · Stepper · DropdownMenu · ContextMenu · CommandPalette · Tour |
 | **بازخورد و پنجره** | Dialog · Drawer · BottomSheet · Popover · Tooltip · Toaster (`toast()`) · Alert · Banner · EmptyState · Spinner |
 
@@ -139,7 +139,7 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 پکیج `@kashi-ui/persian` همهٔ منطق فارسی کامپوننت‌ها را بدون وابستگی و جدا از رابط کاربری در اختیارتان می‌گذارد؛ برای سرور، اعتبارسنجی فرم یا هر فریم‌ورکی:
 
 ```js
-import { formatJalali, isValidNationalId, getBankByCard, numberToWords, fixKeyboardLayout } from "@kashi-ui/persian";
+import { formatJalali, isValidNationalId, getBankByCard, numberToWords, fixKeyboardLayout, persianFilter, parseBill, fiscalYearRange } from "@kashi-ui/persian";
 
 formatJalali(new Date(2026, 10, 28));                    // "۱۴۰۵/۰۹/۰۷"
 formatJalali(new Date(2026, 10, 28), { style: "full" }); // "شنبه ۷ آذر ۱۴۰۵"
@@ -147,9 +147,12 @@ isValidNationalId("0013542419");                         // true
 getBankByCard("6037991234567890").name;                  // "بانک ملی"
 numberToWords(2500000);                                  // "دو میلیون و پانصد هزار"
 fixKeyboardLayout("sghl");                               // "سلام"
+persianFilter(["شیراز", "تهران"], "shiraz");             // ["شیراز"] (فینگلیش)
+parseBill("7748317800142", "1770160");                   // { service: "landline", amount: 17000, … }
+fiscalYearRange(1405, 4);                                // سال مالی تیرماهی
 ```
 
-آخری متنی را درست می‌کند که با کیبورد انگلیسی تایپ شده است. بیش از ۵۰ تابع دیگر (اپراتور موبایل، شبا، پلاک، کد پستی، ساعت کاری و…) به‌همراه دادهٔ استان‌ها، شهرها و تعطیلات رسمی. [فهرست کامل](https://kashi.sepantapouya.com/docs/persian/utilities/)
+`fixKeyboardLayout` متنی را درست می‌کند که با کیبورد انگلیسی تایپ شده است. `persianFilter` همان جستجوی فارسی Combobox است (فینگلیش، «ي/ی» و نیم‌فاصله) و `toXlsx` بدون کتابخانه فایل اکسل راست‌به‌چپ با تاریخ شمسی می‌سازد. بیش از ۵۰ تابع دیگر (اپراتور موبایل، شبا، پلاک، کد پستی، ساعت کاری و…) به‌همراه دادهٔ استان‌ها، شهرها و تعطیلات رسمی. [فهرست کامل](https://kashi.sepantapouya.com/docs/persian/utilities/)
 
 <a id="theming"></a>
 ## تم و سفارشی‌سازی

@@ -1,0 +1,67 @@
+---
+layout: ../../../layouts/Docs.astro
+title: برش تصویر
+description: برش عکس پروفایل و کاور؛ کشیدن، چرخ ماوس، دو انگشت و کیبورد، کادر گرد یا مستطیل با هر نسبت، چرخش ۹۰ درجه و خروجی WebP یا PNG.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { CropperDemo } from "../../../components/demos-pro";
+
+```tsx
+import { ImageCropper, cropImage } from "@kashi-ui/react";
+```
+
+## نمونه
+
+کادر ثابت است و تصویر زیرش جابه‌جا و بزرگ می‌شود؛ تصویر همیشه کادر را پر نگه می‌دارد تا هیچ‌وقت گوشهٔ خالی بیرون نیاید. بکشید، با چرخ ماوس یا دو انگشت بزرگ کنید یا اسلایدر را حرکت دهید. هنگام کشیدن، خطوط یک‌سوم برای ترکیب‌بندی دیده می‌شوند.
+
+<Demo html={false} code={`const ref = useRef<ImageCropperHandle>(null);
+<ImageCropper ref={ref} src={file} shape="circle" label="عکس پروفایل" />
+<Button onClick={async () => upload(await ref.current.crop({ width: 256 }))}>برش و ذخیره</Button>`}>
+  <CropperDemo client:load />
+</Demo>
+
+## نسبت و شکل
+
+- `aspect` نسبت پهنا به ارتفاع کادر است: `1` برای عکس پروفایل، `16 / 9` برای کاور ویدیو و `3 / 1` برای سربرگ.
+- `shape="circle"` کادر را گرد می‌کند و `crop()` گوشه‌های بیرون دایره را شفاف می‌گذارد.
+- چرخش در گام‌های ۹۰ درجه است؛ برای عکس‌هایی که دوربین کج ذخیره کرده.
+
+## خروجی
+
+`ref.current.crop()` یک `Blob` می‌دهد (پیش‌فرض WebP با کیفیت ۰٫۹۲). با `width` اندازهٔ خروجی را ثابت کنید تا عکس ۴۰۰۰ پیکسلی دوربین را بی‌جهت آپلود نکنید. بدون کامپوننت هم `cropImage(src, area, rotation, options)` همین کار را می‌کند. `onCropComplete` ناحیه را به پیکسل تصویر اصلی می‌دهد، برای وقتی که برش را سرور انجام می‌دهد.
+
+```tsx
+<ImageCropper src={src} aspect={16 / 9} onCropComplete={(area) => setArea(area)} />
+const blob = await cropImage(src, area, 0, { width: 1280, type: "image/jpeg", quality: 0.85 });
+```
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["src / alt", "string", "", "تصویر؛ برای تصویر دامنهٔ دیگر CORS لازم است"],
+  ["aspect", "number", "1", "نسبت کادر"],
+  ["shape", '"rect" | "circle"', '"rect"', ""],
+  ["maxZoom", "number", "4", "بیشترین بزرگ‌نمایی"],
+  ["value / defaultValue / onChange", "CropState", "", "{ x, y, zoom, rotation }"],
+  ["onCropComplete", "(area: CropArea, state) => void", "", "ناحیه به پیکسل تصویر"],
+  ["rotatable", "boolean", "true", "دکمهٔ چرخش"],
+  ["label", "ReactNode", "", ""],
+]} />
+
+<Vars rows={[["--k-cropper-height", "20rem", "ارتفاع صحنه"]]} />
+
+## کیبورد
+
+| کلید | کار |
+|---|---|
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | جابه‌جایی تصویر (با <kbd>Shift</kbd> بیشتر) |
+| <kbd>+</kbd> / <kbd>−</kbd> | بزرگ و کوچک کردن |
+| <kbd>0</kbd> | بازنشانی |
+
+## دسترس‌پذیری
+
+- صحنه با Tab فوکوس می‌گیرد و نقش «برش تصویر» را با راهنمای کلیدها دارد. جای کادر و درصد بزرگ‌نمایی با `aria-live` اعلام می‌شوند.
+- اسلایدر بزرگ‌نمایی یک `input type="range"` واقعی با `aria-valuetext` درصدی است و دکمه‌های + و − نام دارند.
+- دکمه‌ها در بزرگ‌نمایی کمینه و بیشینه غیرفعال می‌شوند. با `prefers-reduced-motion` حرکت‌های نرم خاموش‌اند.

@@ -151,6 +151,70 @@ function buildPersian() {
     });
   }));
 
+  safe("BillId", () => section(root, "Bill ID input · شناسهٔ قبض و پرداخت", "رقم کنترل استاندارد قبض‌ها؛ نوع قبض و مبلغ کنار فیلد با نقطهٔ رنگی.", (h) => {
+    const types = { Water: ["۹۱۲۳۴۵۶۷۸۹۰۱۰", "آب", "lajvard/500"], Electricity: ["۱۲۳۴۵۶۷۸۹۰۱۲۵", "برق", "zafaran/500"], Landline: ["۷۷۴۸۳۱۷۸۰۰۱۴۲", "تلفن ثابت", "firoozeh/500"] };
+    componentSet(h, "Bill ID input", {
+      axes: { State: ["Empty", "Water", "Electricity", "Landline", "Invalid"] },
+      build: (p) => {
+        const t = types[p.State];
+        return field({
+          label: "شناسهٔ قبض",
+          error: p.State === "Invalid" ? "شناسهٔ قبض معتبر نیست؛ آن را از روی قبض دوباره بخوانید." : undefined,
+          control: inputBox({
+            state: p.State === "Invalid" ? "Error" : "Default", text: t ? t[0] : p.State === "Invalid" ? "۷۷۴۸۳۱۷۸۰۰۱۴۳" : "", placeholder: "۰۰۰۰۰۰۰۰۰۰۰۰۰", ltr: true,
+            end: t ? [F({ name: "Service", dir: "H", gap: 6, cross: "center" }, [R({ ellipse: true, w: 8, h: 8, fill: t[2], name: "Dot" }), T(t[1], { style: "Text sm/Regular", color: "text-tertiary" })])] : [],
+          }),
+        });
+      },
+      cols: 5,
+      docs: "bill-id-input",
+    });
+    componentSet(h, "Payment ID input", {
+      axes: { State: ["Need bill", "Valid", "Invalid"] },
+      build: (p) => field({
+        label: "شناسهٔ پرداخت",
+        hint: p.State === "Need bill" ? "اول شناسهٔ قبض را وارد کنید." : undefined,
+        error: p.State === "Invalid" ? "شناسهٔ پرداخت با این شناسهٔ قبض جور نیست." : undefined,
+        control: inputBox({ state: p.State === "Invalid" ? "Error" : "Default", text: p.State === "Need bill" ? "" : p.State === "Valid" ? "۱۷۷۰۱۶۰" : "۱۷۷۰۱۶۱", placeholder: "۰۰۰۰۰۰۰۰", ltr: true, end: p.State === "Valid" ? [T("۱٬۷۰۰ تومان", { style: "Text sm/Semibold", color: "text-primary" })] : [] }),
+      }),
+      docs: "payment-id-input",
+    });
+  }));
+
+  safe("Invoice", () => section(root, "Invoice · فاکتور رسمی و پیش‌فاکتور", "صورتحساب فروش مطابق سامانهٔ مؤدیان: کد اقتصادی، ردیف‌ها با تخفیف، مالیات بر ارزش افزوده، مبلغ به حروف و جای امضا.", (h) => {
+    const W = 560;
+    const kv = (k, v) => F({ name: k, dir: "V", gap: 2, w: "fill" }, [T(k, { style: "Text xs/Regular", color: "text-tertiary" }), T(v, { style: "Text sm/Medium", color: "text-primary", w: "fill" })]);
+    const party = (title, rows) => F({ name: title, dir: "V", gap: "space/2", p: "space/4", w: "fill", radius: "radius/lg", fill: "bg-secondary", stroke: "border-secondary" }, [
+      T(title, { style: "Text sm/Semibold", color: "text-secondary" }),
+      F({ name: "Rows", dir: "H", gap: "space/4", w: "fill", wrap: true }, rows.map(([k, v]) => kv(k, v))),
+    ]);
+    const row = (cells, head) => F({ name: head ? "Head" : "Row", dir: "H", gap: 0, w: "fill", px: "space/3", py: head ? 8 : 10, fill: head ? "bg-muted" : undefined, sides: [0, 0, 1, 0], stroke: "border-secondary", cross: "center" },
+      cells.map(([t, w, end], i) => T(t, { style: head ? "Text xs/Semibold" : "Text sm/Regular", color: head || i === 0 ? "text-tertiary" : "text-primary", w: w === "fill" ? "fill" : w, align: end ? "end" : "start" })));
+    componentSet(h, "Invoice", {
+      axes: { Variant: ["Official", "Proforma"] },
+      build: (p) => F({ name: "Invoice", dir: "V", gap: "space/5", p: "space/8", w: W, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary" }, [
+        F({ name: "Head", dir: "H", gap: "space/4", w: "fill", pb: "space/5", sides: [0, 0, 2, 0], stroke: "text-primary", cross: "start" }, [
+          T(p.Variant === "Official" ? "صورتحساب فروش کالا و خدمات" : "پیش‌فاکتور", { style: "Text lg/Bold", color: "text-primary", w: "fill" }),
+          F({ name: "Meta", dir: "V", gap: 4 }, [T("شماره  ۱۴۰۵-۰۴۷", { style: "Text sm/Semibold", color: "text-primary" }), T("تاریخ  ۱۴۰۵/۰۹/۰۹", { style: "Text sm/Semibold", color: "text-primary" }), T(p.Variant === "Official" ? "A11B22C33D44E55F66G777" : "اعتبار تا ۱۴۰۵/۰۹/۲۴", { style: "Text xs/Regular", color: "text-tertiary", ltr: p.Variant === "Official" })]),
+        ]),
+        F({ name: "Parties", dir: "H", gap: "space/4", w: "fill" }, [party("مشخصات فروشنده", [["نام", "شرکت نرم‌افزاری کاشی"], ["کد اقتصادی", "۱۰۳۸۰۲۸۴۷۹۰"]]), party("مشخصات خریدار", [["نام", "فروشگاه آفتاب"], ["کد اقتصادی", "۱۰۱۰۳۲۶۵۷۴۳"]])]),
+        F({ name: "Table", dir: "V", gap: 0, w: "fill", radius: "radius/lg", stroke: "border-secondary", clip: true }, [
+          row([["ردیف", 40], ["شرح کالا یا خدمت", "fill"], ["تعداد", 56, true], ["مبلغ واحد", 96, true], ["مبلغ کل", 110, true]], true),
+          row([["۱", 40], ["طراحی رابط کاربری", "fill"], ["۴۰", 56, true], ["۴٬۵۰۰٬۰۰۰", 96, true], ["۱۸۰٬۰۰۰٬۰۰۰", 110, true]]),
+          row([["۲", 40], ["پیاده‌سازی با کاشی", "fill"], ["۶۰", 56, true], ["۵٬۰۰۰٬۰۰۰", 96, true], ["۲۸۵٬۰۰۰٬۰۰۰", 110, true]]),
+        ]),
+        F({ name: "Summary", dir: "V", gap: "space/2", w: "fill", cross: "end" }, [
+          T("مالیات و عوارض ارزش افزوده (۱۰٪)   ۴۶٬۵۰۰٬۰۰۰", { style: "Text sm/Regular", color: "text-tertiary" }),
+          T("مبلغ قابل پرداخت   ۵۱۱٬۵۰۰٬۰۰۰ ریال", { style: "Text md/Bold", color: "text-primary" }),
+          F({ name: "Words", dir: "H", px: "space/3", py: "space/2", radius: "radius/md", fill: "bg-brand-subtle" }, [T("پانصد و یازده میلیون و پانصد هزار ریال", { style: "Text sm/Medium", color: "text-brand" })]),
+        ]),
+        p.Variant === "Official" && F({ name: "Signs", dir: "H", gap: "space/6", w: "fill", pt: "space/6" }, ["مهر و امضای فروشنده", "امضای خریدار"].map((t) => F({ name: t, dir: "V", w: "fill", h: 72, pt: "space/2", sides: [1, 0, 0, 0], stroke: "border-primary", cross: "center" }, [T(t, { style: "Text xs/Regular", color: "text-tertiary" })]))),
+      ].filter(Boolean)),
+      cols: 2,
+      docs: "invoice",
+    });
+  }));
+
   safe("EconomicCode", () => section(root, "Economic code input · کد اقتصادی", "کد ملی، شناسهٔ ملی یا کد ۱۲ رقمی قدیمی؛ نوع کنار فیلد می‌آید.", (h) => {
     const types = { Company: ["۱۰۳۸۰۲۸۴۷۹۰", "شخص حقوقی"], Person: ["۰۴۹۹۳۷۰۸۹۹", "شخص حقیقی"], Legacy: ["۴۱۱۱۱۱۱۱۱۱۱۱", "کد قدیمی"] };
     componentSet(h, "Economic code input", {

@@ -1,11 +1,12 @@
 ---
 layout: ../../../layouts/Docs.astro
 title: فیلد فارسی
-description: یک کامپوننت برای همهٔ داده‌های فارسی؛ کد ملی، شناسهٔ شرکت، موبایل، تلفن، کارت، شبا، مبلغ، کد پستی، ساعت، پلاک، شناسهٔ صیادی چک، کد اقتصادی، شمارهٔ مالیاتی فاکتور و متن با اصلاح زبان صفحه‌کلید.
+description: یک کامپوننت برای همهٔ داده‌های فارسی؛ کد ملی، شناسهٔ شرکت، موبایل، تلفن، کارت، شبا، مبلغ، کد پستی، ساعت، پلاک، شناسهٔ صیادی چک، کد اقتصادی، شمارهٔ مالیاتی فاکتور، شناسهٔ قبض و پرداخت و متن با اصلاح زبان صفحه‌کلید.
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import { SayadDemo, EconomicCodeDemo, TaxIdDemo } from "../../../components/demos-extra";
+import { BillDemo } from "../../../components/demos-pro";
 import { PersianInputDemo, CardNumberDemo, IbanDemo, KeyboardFixDemo, LandlineDemo, LegalIdDemo, MobileDemo, NationalIdDemo, PlateDemo, PostalDemo, PriceDemo, TimeDemo } from "../../../components/demos";
 
 ```tsx
@@ -39,15 +40,17 @@ import { PersianInput } from "@kashi-ui/react";
 | `sayad` | شناسهٔ صیادی چک | [SayadInput](#sayad) |
 | `economic-code` | کد اقتصادی فاکتور | [EconomicCodeInput](#economic-code) |
 | `tax-id` | شمارهٔ مالیاتی فاکتور (مودیان) | [TaxIdInput](#tax-id) |
+| `bill-id` | شناسهٔ قبض با نوع قبض | [BillIdInput](#bill-id) |
+| `payment-id` | شناسهٔ پرداخت با مبلغ | [PaymentIdInput](#bill-id) |
 
 اگر برچسب ندهید، برچسب پیش‌فرض همان نوع («شمارهٔ شبا»، «کد پستی» و…) گذاشته می‌شود. با `aria-label` برچسب دیده نمی‌شود. فهرست برچسب‌ها در `PERSIAN_INPUT_LABELS` است.
 
 ## حجم بارگذاری
 
-`PersianInput` همهٔ چهارده فیلد را import می‌کند. اگر در صفحه فقط یکی را لازم دارید، کامپوننت تخصصی را مستقیم import کنید تا حجم کمتری بارگذاری شود.
+`PersianInput` همهٔ شانزده فیلد را import می‌کند. اگر در صفحه فقط یکی را لازم دارید، کامپوننت تخصصی را مستقیم import کنید تا حجم کمتری بارگذاری شود.
 
 <Props rows={[
-  ["kind", '"text" | "national-id" | "legal-id" | "mobile" | "landline" | "card" | "iban" | "price" | "postal" | "time" | "plate" | "sayad" | "economic-code" | "tax-id"', "", "نوع داده"],
+  ["kind", '"text" | "national-id" | "legal-id" | "mobile" | "landline" | "card" | "iban" | "price" | "postal" | "time" | "plate" | "sayad" | "economic-code" | "tax-id" | "bill-id" | "payment-id"', "", "نوع داده"],
   ["…", "", "", "ویژگی‌های کامپوننت تخصصی همان نوع"],
 ]} />
 
@@ -512,6 +515,48 @@ formatSayad("1234567890123456");      // "1234 5678 9012 3456"
   ["invalidMessage", "ReactNode", "«شناسهٔ صیادی باید ۱۶ رقم باشد.»", ""],
   ["name", "string", "", "فیلد پنهان با ۱۶ رقم لاتین بدون فاصله"],
 ]} />
+
+<span id="bill-id" class="kind-anchor"></span>
+
+## شناسهٔ قبض و شناسهٔ پرداخت
+
+دو شمارهٔ روی هر قبض آب، برق، گاز، تلفن، عوارض شهرداری، مالیات و جریمهٔ رانندگی. هر دو رقم کنترل دارند و کاشی هر دو را با الگوی استاندارد بانک مرکزی بررسی می‌کند.
+
+```tsx
+<PersianInput kind="bill-id" />                     // یا مستقیم: <BillIdInput />
+<PersianInput kind="payment-id" billId={billId} />  // یا مستقیم: <PaymentIdInput billId={billId} />
+```
+
+<Demo html={false} code={`const [bill, setBill] = useState("");
+<BillIdInput label="شناسهٔ قبض" onValueChange={(v) => setBill(v)} name="bill_id" />
+<PaymentIdInput label="شناسهٔ پرداخت" billId={bill} name="payment_id" />`}>
+  <BillDemo client:load />
+</Demo>
+
+- **شناسهٔ قبض** ۶ تا ۱۳ رقم است. رقم آخر کنترل است و رقم یکی‌مانده‌به‌آخر نوع قبض را می‌گوید: ۱ آب، ۲ برق، ۳ گاز، ۴ تلفن ثابت، ۵ تلفن همراه، ۶ عوارض شهرداری، ۸ مالیات و ۹ جریمهٔ رانندگی. نوع کنار فیلد با یک نقطهٔ رنگی می‌آید.
+- **شناسهٔ پرداخت** مبلغ قبض (به هزار ریال)، رقم آخر سال، دورهٔ قبض و دو رقم کنترل است. کنترل دوم با شناسهٔ قبض حساب می‌شود، پس شناسهٔ پرداخت فقط کنار شناسهٔ قبض خودش معتبر است. مبلغ کنار فیلد نشان داده می‌شود (`unit="rial"` یا `"toman"`).
+- تا شناسهٔ قبض معتبر نیامده، فیلد پرداخت خطا نمی‌دهد و راهنمای «اول شناسهٔ قبض را وارد کنید» را نشان می‌دهد.
+
+```ts
+isValidBillId("7748317800142");                 // true
+billService("7748317800142");                   // "landline"
+parseBill("7748317800142", "1770160");          // { service: "landline", amount: 17000, year: 7, period: 1 }
+isValidPaymentId("7748317800142", "1770161");   // false
+```
+
+<Props rows={[
+  ["value / defaultValue", "string", "", "ارقام لاتین"],
+  ["onValueChange", "(value, valid, service | info) => void", "", "BillIdInput نوع قبض و PaymentIdInput اطلاعات کامل قبض را می‌دهد"],
+  ["billId", "string", "", "فقط PaymentIdInput: شناسهٔ قبضِ همین پرداخت"],
+  ["showService / showAmount", "boolean", "true", "نوع قبض یا مبلغ کنار فیلد"],
+  ["unit", '"rial" | "toman"', '"toman"', "واحد نمایش مبلغ"],
+  ["digits", '"fa" | "latin"', '"fa"', ""],
+  ["name", "string", "", "فیلد پنهان با ارقام لاتین"],
+]} />
+
+#### دسترس‌پذیری
+
+نوع قبض و مبلغ با `aria-describedby` به فیلد وصل‌اند و بعد از نام فیلد خوانده می‌شوند. صفحه‌کلید عددی (`inputmode="numeric"`) باز می‌شود و ارقام فارسی و عربی هم پذیرفته می‌شوند.
 
 <span id="economic-code" class="kind-anchor"></span>
 

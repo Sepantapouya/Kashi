@@ -86,6 +86,60 @@ export const previews: Record<string, ReactNode> = {
       ))}
     </Box>
   ),
+  "signature-pad": (
+    <Box cls="pv--field">
+      <div className="k-signature" style={{ inlineSize: "100%" }}>
+        <div className="k-signature__pad" style={{ blockSize: "6.5rem" }}>
+          <svg viewBox="0 0 200 70" style={{ position: "absolute", inset: "0.75rem 1.5rem", color: "var(--k-text-primary)" }} aria-hidden="true"><path d="M10 48c12-30 22-34 24-20s-6 22 4 10 14-30 20-16-4 26 8 14 10-12 18-8 6 10 18 2 16-8 30-6 20 2 40-4" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" /></svg>
+          <span className="k-signature__line" aria-hidden="true">×</span>
+        </div>
+      </div>
+    </Box>
+  ),
+  "image-cropper": (
+    <Box>
+      <div className="k-cropper" data-shape="circle" style={{ inlineSize: "11rem" }}>
+        <div className="k-cropper__stage" style={{ blockSize: "7.5rem", background: "linear-gradient(135deg, var(--k-firoozeh-400), var(--k-lajvard-600))" }}>
+          <div className="k-cropper__frame" style={{ inlineSize: "5.5rem", blockSize: "5.5rem" }}><span className="k-cropper__grid" style={{ opacity: 1 }} /></div>
+        </div>
+      </div>
+    </Box>
+  ),
+  gantt: (
+    <Box cls="pv--field pv-gantt">
+      {[["پژوهش", 0, 3, 100, 1], ["طراحی", 2, 4, 60, 2], ["ساخت", 5, 5, 10, 3]].map(([n, s, l, p, c]) => (
+        <div key={n as string} className="pv-gantt__row">
+          <span className="pv-gantt__name">{n}</span>
+          <span className="pv-gantt__track"><span className="k-gantt__bar" style={{ position: "absolute", insetBlock: "0.3rem", insetInlineStart: `${(s as number) * 10}%`, inlineSize: `${(l as number) * 10}%`, animation: "none", "--progress": `${p}%`, "--k-gantt-color": `var(--k-nemoodar-${c})` } as CSSProperties}><span className="k-gantt__fill" /></span></span>
+        </div>
+      ))}
+    </Box>
+  ),
+  "virtual-list": (
+    <Box cls="pv--field">
+      <div className="k-vlist" style={{ blockSize: "7.5rem", contain: "none" }}>
+        {["سارا ۱", "علی ۲", "مریم ۳", "رضا ۴"].map((n, i) => <div key={n} style={{ padding: "0.45rem 0.75rem", borderBlockEnd: "1px solid var(--k-border-secondary)", fontSize: "var(--k-text-sm)" }}>{n}<span className="pv-muted"> · {["تهران", "شیراز", "تبریز", "رشت"][i]}</span></div>)}
+      </div>
+      <span className="pv-muted">۱۰٬۰۰۰ مورد، ۱۲ مورد ساخته‌شده</span>
+    </Box>
+  ),
+  "infinite-scroll": (
+    <Box cls="pv--field">
+      <div className="k-infinite" style={{ gap: "0.4rem" }}>
+        {["خبر ۱", "خبر ۲"].map((n) => <div key={n} className="k-card" style={{ padding: "0.5rem 0.75rem", fontSize: "var(--k-text-sm)" }}>{n}</div>)}
+        <span className="k-skeleton k-infinite__sk" style={{ blockSize: "1.9rem" }} />
+      </div>
+    </Box>
+  ),
+  invoice: (
+    <Box cls="pv--field">
+      <div className="k-invoice" style={{ padding: "0.75rem", gap: "0.5rem", fontSize: "0.6875rem" }}>
+        <div className="k-invoice__head" style={{ paddingBlockEnd: "0.4rem" }}><b>صورتحساب فروش</b><span className="pv-muted" style={{ marginInlineStart: "auto" }}>۱۴۰۵/۰۹/۰۹</span></div>
+        {[["طراحی رابط", "۱۸۰٬۰۰۰٬۰۰۰"], ["پیاده‌سازی", "۲۸۵٬۰۰۰٬۰۰۰"]].map(([a, b]) => <div key={a} style={{ display: "flex", justifyContent: "space-between" }}><span>{a}</span><span>{b}</span></div>)}
+        <div className="k-invoice__words" style={{ padding: "0.25rem 0.5rem" }}>جمع: ۵۶۴٬۳۰۰٬۰۰۰ ریال</div>
+      </div>
+    </Box>
+  ),
   "qr-code": <Box><QRCode value="https://kashi.sepantapouya.com" size={104} /></Box>,
   scheduler: (
     <Box cls="pv-sched">

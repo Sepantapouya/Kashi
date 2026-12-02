@@ -145,4 +145,35 @@ void main() {
     expect(() => numberToWords(1000000000000000), throwsRangeError);
     expect(formatMoney(1250000), '۱٬۲۵۰٬۰۰۰ تومان');
   });
+
+  group('bill, fiscal year and search', () {
+    test('bill and payment IDs match @kashi-ui/persian', () {
+      expect(isValidBillId('7748317800142'), true);
+      expect(isValidBillId('7748317800143'), false);
+      expect(billService('7748317800142'), BillService.landline);
+      final info = parseBill('7748317800142', '1770160')!;
+      expect([info.amount, info.year, info.period], [17000, 7, 1]);
+      expect(isValidPaymentId('7748317800142', '1770161'), false);
+      expect(billServiceName(BillService.water), 'آب');
+    });
+    test('seasons and fiscal years', () {
+      final s = seasonRange(1405, 3);
+      expect(formatJalali(s.from, persianDigits: false), '1405/07/01');
+      expect(formatJalali(s.to, persianDigits: false), '1405/09/30');
+      final fy = fiscalYearRange(1404, startMonth: 4);
+      expect(formatJalali(fy.from, persianDigits: false), '1404/04/01');
+      expect(formatJalali(fy.to, persianDigits: false), '1405/03/31');
+      expect(fiscalYearOf(toGregorian(1405, 2, 1), startMonth: 4), 1404);
+      expect(jalaliSeason(toGregorian(1405, 9, 9)).season, 3);
+    });
+    test('Persian search: finglish, Arabic letters, half-space', () {
+      expect(persianMatch('mamad', 'ممد') > 0, true);
+      expect(persianMatch('mohammad', 'محمد حسینی') > 0, true);
+      expect(persianMatch('ali', 'علی') > 0, true);
+      expect(persianMatch('علي', 'علی') > 0, true);
+      expect(persianMatch('میخواهم', 'می‌خواهم') > 0, true);
+      expect(persianMatch('shiraz', 'تبریز'), 0);
+      expect(persianFilter(['شیراز', 'تهران', 'شهرکرد'], 'sh'), ['شیراز', 'شهرکرد']);
+    });
+  });
 }

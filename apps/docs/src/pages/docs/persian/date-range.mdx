@@ -6,6 +6,7 @@ description: انتخاب بازهٔ تاریخ با تقویم جلالی و م
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import { DateRangeDemo } from "../../../components/demos";
+import { FiscalRangeDemo, FiscalTirDemo } from "../../../components/demos-pro";
 
 ```tsx
 import { DateRangePicker } from "@kashi-ui/react";
@@ -34,12 +35,40 @@ import { DateRangePicker } from "@kashi-ui/react";
 ]} />
 ```
 
+## سال مالی و فصل
+
+برای گزارش‌ها `fiscalPresets` میان‌برهای «امروز»، «فصل جاری»، «فصل قبل»، «سال مالی ۱۴۰۵» و «سال مالی ۱۴۰۴» را هم اضافه می‌کند. فصل‌ها شمسی‌اند (بهار از ۱ فروردین تا ۳۱ خرداد) و آخرین روز اسفند در سال کبیسه درست حساب می‌شود.
+
+<Demo html={false} code={`<DateRangePicker label="بازهٔ گزارش" fiscalPresets />`}>
+  <FiscalRangeDemo client:load />
+</Demo>
+
+اگر سال مالی شرکت شما از ماه دیگری شروع می‌شود (مثلاً تیر)، شمارهٔ ماه را بدهید. «سال مالی ۱۴۰۵» آن‌وقت از ۱ تیر ۱۴۰۵ تا ۳۱ خرداد ۱۴۰۶ است:
+
+<Demo html={false} code={`<DateRangePicker label="بازهٔ گزارش" fiscalPresets={4} />`}>
+  <FiscalTirDemo client:load />
+</Demo>
+
+همین حساب‌ها بدون کامپوننت هم در `@kashi-ui/persian` هستند:
+
+```ts
+import { fiscalYearRange, fiscalYearOf, seasonRange, jalaliSeason, jalaliRangePresets } from "@kashi-ui/persian";
+
+fiscalYearRange(1405);        // { from: ۱ فروردین ۱۴۰۵، to: ۲۹ اسفند ۱۴۰۵ }
+fiscalYearRange(1404, 4);     // ۱ تیر ۱۴۰۴ تا ۳۱ خرداد ۱۴۰۵
+seasonRange(1405, 3);         // ۱ مهر تا ۳۰ آذر ۱۴۰۵
+jalaliSeason(new Date());     // { jy: 1405, season: 3 }
+jalaliRangePresets(new Date(), { fiscalStartMonth: 4 }); // [{ id: "this-season", from, to }, …]
+```
+
 <Props rows={[
   ["value / defaultValue", "{ start: Date | null; end: Date | null }", "", ""],
   ["onChange", "(range) => void", "", "پس از «تأیید»"],
   ["min / max", "Date", "", "محدودهٔ مجاز"],
   ["isDateDisabled", "(date) => boolean", "", "روزهای غیرقابل‌انتخاب"],
   ["presets", "{ label, range: (today) => { start, end } }[]", "defaultRangePresets", "میان‌برها"],
+  ["fiscalPresets", "boolean | number", "false", "میان‌برهای فصل و سال مالی؛ عدد = ماه شروع سال مالی"],
+  ["today", "Date", "امروز", "«امروز» میان‌برها، برای نمایش ثابت"],
   ["name", "string", "", "name_start و name_end"],
   ["digits", '"fa" | "latin"', '"fa"', ""],
   ["labels", "{ placeholder?, separator?, apply?, cancel?, presets?, pickEnd? }", "", "متن‌ها"],

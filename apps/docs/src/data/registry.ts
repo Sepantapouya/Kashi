@@ -18,13 +18,14 @@ const HELPERS: Record<string, string> = {
   "iran-map-data": "مرز استان‌های ایران",
   dnd: "حرکت نرم و ابزار کشیدن و رها کردن",
   qr: "سازندهٔ ماتریس کد QR",
+  xlsx: "ساخت و دانلود فایل اکسل با تاریخ شمسی",
 };
 // فیلدهای فارسی همه در یک صفحه‌اند
 const PAGE: Record<string, string> = Object.fromEntries(
   Object.entries({
     "national-id": "national-id", "legal-id": "legal-id", mobile: "mobile", landline: "landline", "card-number": "card", iban: "iban",
     price: "price", "postal-code": "postal", time: "time", plate: "plate", "keyboard-fix": "text",
-    sayad: "sayad", "economic-code": "economic-code", "tax-id": "tax-id",
+    sayad: "sayad", "economic-code": "economic-code", "tax-id": "tax-id", bill: "bill-id",
   }).map(([file, hash]) => [`${file}-input`, `/docs/persian/input/#${hash}`]),
 );
 

@@ -6,6 +6,7 @@ import {
   TaxIdInput, TypingIndicator, WeekdayPicker,
 } from "@kashi-ui/react";
 import { DataTable, EmptyState, Navbar } from "@kashi-ui/react";
+import { BillIdInput, PaymentIdInput, Gantt, Invoice, SignaturePad, InfiniteScroll } from "@kashi-ui/react";
 import {
   AddressForm, Alert, Badge, Button, CardNumberInput, Checkbox, DatePicker, Input, KashiProvider, NationalIdInput,
   Pagination, PriceInput, RadioGroup, Radio, Select, Switch, Tab, TabList, TabPanel, Tabs, Textarea, TimeInput,
@@ -213,6 +214,32 @@ export default function VisualStates() {
           </div>
         </div>
         <KashiProvider locale="en"><div dir="ltr"><Scheduler events={[{ id: "1", title: "Overlap A", start: new Date(2026, 10, 7, 9), end: new Date(2026, 10, 7, 11) }, { id: "2", title: "Overlap B", start: new Date(2026, 10, 7, 10), end: new Date(2026, 10, 7, 12) }]} date={day} now={new Date(2026, 10, 7, 10, 30)} startHour={8} endHour={13} hourHeight="2.5rem" /></div></KashiProvider>
+      </section>
+      {/* ۲.۲۵: قبض با خطا کنار قبض معتبر، گانت با نام بلند و انگلیسی، فاکتور باریک، امضای خطادار، جدول با ستون ثابت */}
+      <section data-visual="v225-bill" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16, alignItems: "start" }}>
+        <BillIdInput label="شناسهٔ قبض" defaultValue="7748317800142" />
+        <BillIdInput label="شناسهٔ قبض" defaultValue="7748317800143" error="شناسهٔ قبض معتبر نیست؛ آن را از روی قبض دوباره بخوانید." />
+        <PaymentIdInput label="شناسهٔ پرداخت" billId="7748317800142" defaultValue="1770160" />
+      </section>
+      <section data-visual="v225-gantt" style={{ display: "grid", gap: 16 }}>
+        <Gantt today={day} from={new Date(2026, 9, 28)} to={new Date(2026, 10, 18)} onTaskChange={noop} tasks={[
+          { id: "a", name: "کاری با نام خیلی بلند که در ستون بریده می‌شود", start: new Date(2026, 10, 1), end: new Date(2026, 10, 6), progress: 100 },
+          { id: "b", name: "پیاده‌سازی", start: new Date(2026, 10, 7), end: new Date(2026, 10, 12), progress: 35, dependsOn: ["a"], color: "var(--k-nemoodar-3)" },
+          { id: "c", name: "تحویل", start: new Date(2026, 10, 14), end: new Date(2026, 10, 14), milestone: true, dependsOn: ["b"] },
+        ]} />
+        <KashiProvider locale="en"><div dir="ltr"><Gantt today={day} from={new Date(2026, 10, 1)} to={new Date(2026, 10, 14)} tasks={[{ id: "a", name: "Design", start: new Date(2026, 10, 2), end: new Date(2026, 10, 6), progress: 50 }, { id: "b", name: "Build", start: new Date(2026, 10, 7), end: new Date(2026, 10, 11), dependsOn: ["a"] }]} /></div></KashiProvider>
+      </section>
+      <section data-visual="v225-forms" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, alignItems: "start" }}>
+        <SignaturePad label="امضای قرارداد" required error="برای ثبت قرارداد امضا لازم است." />
+        <InfiniteScroll hasMore error onLoadMore={noop}><div className="k-card" style={{ padding: 12 }}>مورد اول</div></InfiniteScroll>
+      </section>
+      <section data-visual="v225-invoice" style={{ inlineSize: 420 }}>
+        <Invoice number="۱۲" date={day} printButton={false} seller={{ name: "فروشنده‌ای با نام خیلی بلند برای آزمایش شکستن خط", economicCode: "10380284790", address: "تهران، خیابانی با نام طولانی، کوچهٔ شمارهٔ ۱۲، پلاک ۴۵، واحد ۷" }} buyer={{ name: "Sara" }} items={[{ description: "ردیفی با شرح بلند که باید در ستون شرح بشکند و عددها را جابه‌جا نکند", quantity: 1200, unitPrice: 125000000, discount: 5000000 }]} />
+      </section>
+      <section data-visual="v225-table-pinned" style={{ inlineSize: 420 }}>
+        <DataTable caption="ستون ثابت" getRowId={(r: { id: string }) => r.id} exportable onCellEdit={noop}
+          rows={[{ id: "1", name: "سارا", a: "تهران", b: 1200000, c: "ارسال شد" }, { id: "2", name: "علی", a: "شیراز", b: 980000, c: "در انتظار" }]}
+          columns={[{ key: "name", header: "نام", pin: "start" }, { key: "a", header: "شهر" }, { key: "b", header: "مبلغ", numeric: true, editable: true }, { key: "c", header: "وضعیت" }]} />
       </section>
       <section data-visual="tabs-narrow" style={{ display: "grid", gap: 24, inlineSize: 343 }}>
         <WideTabs />

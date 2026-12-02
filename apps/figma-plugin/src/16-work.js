@@ -275,4 +275,61 @@ function buildWork() {
       docs: "scheduler",
     });
   }));
+
+  safe("Gantt", () => section(root, "Gantt · نمودار گانت", "ماه و روز شمسی، جمعه و تعطیلات هاشورخورده، خط امروز، پیشرفت، وابستگی و نقطهٔ عطف.", (h) => {
+    const DAY = 26, ROW = 40, LABEL = 132, N = 16;
+    const tasks = [["پژوهش کاربر", 0, 4, 100, "chart-1"], ["طراحی رابط", 4, 6, 60, "chart-2"], ["پیاده‌سازی", 9, 6, 10, "chart-3"], ["انتشار", 15, 1, 0, "chart-5"]];
+    componentSet(h, "Gantt", {
+      axes: { State: ["Default"] },
+      build: () => F({ name: "Gantt", dir: "V", gap: 0, w: LABEL + DAY * N, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", clip: true }, [
+        F({ name: "Head", dir: "H", gap: 0, w: "fill", sides: [0, 0, 1, 0], stroke: "border-secondary" }, [
+          F({ name: "Corner", dir: "H", w: LABEL, h: 52, px: "space/4", cross: "end", pb: 8, sides: [0, 1, 0, 0], stroke: "border-secondary" }, [T("کار", { style: "Text sm/Medium", color: "text-tertiary" })]),
+          F({ name: "Time", dir: "V", gap: 0, w: DAY * N }, [
+            F({ name: "Months", dir: "H", w: "fill", h: 24, px: 8, cross: "center" }, [T("آذر ۱۴۰۵", { style: "Text sm/Semibold", color: "text-primary" })]),
+            F({ name: "Days", dir: "H", gap: 0, w: "fill", h: 28 }, Array.from({ length: N }, (_, i) => F({ name: "Day", dir: "H", w: DAY, h: 28, align: "center", cross: "center", radius: i === 8 ? "radius/full" : undefined, fill: i === 8 ? "bg-brand" : undefined }, [T(fa(i + 1), { style: "Text xs/Regular", color: i === 8 ? "text-on-brand" : (i + 2) % 7 === 0 ? "text-error" : "text-tertiary", size: 11 })]))),
+          ]),
+        ]),
+        ...tasks.map(([name, s, len, p, c]) => F({ name: "Row", dir: "H", gap: 0, w: "fill", sides: [0, 0, 1, 0], stroke: "border-secondary" }, [
+          F({ name: "Name", dir: "H", gap: 8, w: LABEL, h: ROW, px: "space/4", cross: "center", sides: [0, 1, 0, 0], stroke: "border-secondary" }, [R({ ellipse: true, w: 8, h: 8, fill: c, name: "Dot" }), T(name, { style: "Text sm/Medium", color: "text-primary", w: "fill", maxLines: 1 })]),
+          F({ name: "Track", dir: "none", w: DAY * N, h: ROW }, [
+            ...Array.from({ length: N }, (_, i) => (i + 2) % 7 === 0 && R({ w: DAY, h: ROW, fill: "text-error", opacity: 0.05, name: "Off", x: i * DAY, y: 0 })).filter(Boolean),
+            len === 1
+              ? R({ w: 14, h: 14, radius: 3, fill: c, name: "Milestone", x: s * DAY + 6, y: ROW / 2 - 7 })
+              : F({ name: "Bar", dir: "none", w: len * DAY - 4, h: ROW - 16, radius: "radius/sm", fill: c, fillOpacity: 0.22, stroke: c, strokeOpacity: 0.45, clip: true, x: s * DAY + 2, y: 8 }, [
+                R({ w: Math.max(0, ((len * DAY - 4) * p) / 100), h: ROW - 16, fill: c, name: "Progress", x: 0, y: 0 }),
+                T(name, { style: "Text xs/Semibold", color: p >= 100 ? "text-on-brand" : "text-primary", size: 11, name: "Label", x: 8, y: 5 }),
+              ]),
+          ]),
+        ])),
+      ]),
+      cols: 1,
+      docs: "gantt",
+    });
+  }));
+
+  safe("VirtualList", () => section(root, "Virtual list & infinite scroll · فهرست مجازی و بارگذاری پیوسته", "فقط موردهای دیده‌شده ساخته می‌شوند؛ اسکلت هنگام بارگذاری، خطا با «تلاش دوباره» و پیام پایان.", (h) => {
+    const item = (t, sub) => F({ name: "Item", dir: "H", gap: "space/3", w: "fill", px: "space/4", py: 10, sides: [0, 0, 1, 0], stroke: "border-secondary", cross: "center" }, [
+      R({ ellipse: true, w: 32, h: 32, fill: "bg-muted", name: "Avatar" }),
+      F({ name: "Text", dir: "V", gap: 2, w: "fill" }, [T(t, { style: "Text sm/Medium", color: "text-primary" }), T(sub, { style: "Text xs/Regular", color: "text-tertiary" })]),
+    ]);
+    componentSet(h, "Virtual list", {
+      axes: { State: ["Default"] },
+      build: () => F({ name: "Virtual list", dir: "V", gap: 0, w: 320, h: 260, radius: "radius/lg", fill: "bg-elevated", stroke: "border-secondary", clip: true }, [
+        item("سارا ۱", "تهران"), item("علی ۲", "شیراز"), item("مریم ۳", "تبریز"), item("رضا ۴", "اصفهان"), item("زهرا ۵", "مشهد"),
+      ]),
+      docs: "virtual-list",
+    });
+    componentSet(h, "Infinite scroll", {
+      axes: { State: ["Loading", "Error", "End", "Button"] },
+      build: (p) => F({ name: "Infinite scroll", dir: "V", gap: "space/3", w: 320 }, [
+        ...["خبر ۱", "خبر ۲"].map((t) => F({ name: "Card", dir: "H", w: "fill", px: "space/4", py: "space/3", radius: "radius/lg", fill: "bg-elevated", stroke: "border-secondary" }, [T(t, { style: "Text sm/Medium", color: "text-primary" })])),
+        p.State === "Loading" && F({ name: "Loader", dir: "V", gap: "space/3", w: "fill" }, [1, 0.7, 0.4].map((o) => R({ w: 320, h: 48, radius: 10, fill: "bg-muted", opacity: o, name: "Skeleton" }))),
+        p.State === "Error" && F({ name: "Error", dir: "H", gap: "space/3", w: "fill", p: "space/4", radius: "radius/lg", fill: "bg-error-subtle", align: "center", cross: "center" }, [T("موارد بیشتر بارگذاری نشد.", { style: "Text sm/Regular", color: "text-error" }), button({ label: "تلاش دوباره", size: "sm" })]),
+        p.State === "End" && F({ name: "End", dir: "H", gap: "space/3", w: "fill", cross: "center" }, [R({ h: 1, w: 60, fill: "border-secondary", grow: true }), T("همهٔ موارد نمایش داده شد.", { style: "Text sm/Regular", color: "text-tertiary" }), R({ h: 1, w: 60, fill: "border-secondary", grow: true })]),
+        p.State === "Button" && F({ name: "More", dir: "H", w: "fill", align: "center" }, [button({ label: "نمایش موارد بیشتر" })]),
+      ].filter(Boolean)),
+      cols: 4,
+      docs: "infinite-scroll",
+    });
+  }));
 }

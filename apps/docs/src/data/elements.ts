@@ -32,7 +32,7 @@ const FIELD: [string, string, string, string][] = [
 
 export const ELEMENT_DOCS: Record<string, ElementDoc> = {
   "/docs/persian/input/": {
-    tags: ["kashi-national-id", "kashi-mobile", "kashi-card-number", "kashi-iban", "kashi-price", "kashi-postal-code", "kashi-landline", "kashi-legal-id", "kashi-time-input", "kashi-plate-input", "kashi-sayad", "kashi-economic-code", "kashi-tax-id"],
+    tags: ["kashi-national-id", "kashi-mobile", "kashi-card-number", "kashi-iban", "kashi-price", "kashi-postal-code", "kashi-landline", "kashi-legal-id", "kashi-time-input", "kashi-plate-input", "kashi-sayad", "kashi-economic-code", "kashi-tax-id", "kashi-bill-id", "kashi-payment-id"],
     module: "inputs",
     html: `<kashi-national-id name="national_id" required></kashi-national-id>
 <kashi-mobile name="mobile"></kashi-mobile>
@@ -53,6 +53,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["kashi-sayad", "شناسهٔ صیادی چک، ۱۶ رقم در گروه‌های چهارتایی"],
       ["kashi-economic-code", "کد اقتصادی؛ کد ملی، شناسهٔ ملی یا کد ۱۲ رقمی قدیمی، با نوع کنار فیلد"],
       ["kashi-tax-id", "شمارهٔ مالیاتی فاکتور در سامانهٔ مودیان، ۲۲ نویسهٔ لاتین با حروف بزرگ خودکار"],
+      ["kashi-bill-id", "شناسهٔ قبض با رقم کنترل و نوع قبض (آب، برق، گاز…) کنار فیلد"],
+      ["kashi-payment-id", "شناسهٔ پرداخت با هر دو رقم کنترل و مبلغ کنار فیلد؛ ویژگی `bill-id` و `unit`"],
     ],
     attrs: [
       ...FIELD,
@@ -61,9 +63,10 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["show-meta", "false", "", "پنهان کردن نام بانک، اپراتور یا استان"],
       ["bank-logo", "false", "", "کارت و شبا: بدون لوگوی بانک"],
       ["unit / min / max / show-words", "", "تومان", "فقط مبلغ: واحد، محدوده و نمایش به حروف"],
+      ["bill-id / unit", "شناسهٔ قبض / rial | toman", "/ toman", "فقط شناسهٔ پرداخت: شناسهٔ قبض همان پرداخت و واحد مبلغ"],
     ],
     api: [
-      ["kashi-change", "با هر تغییر؛ detail: { value, valid } و برای موبایل operator، کارت و شبا bank، تلفن ثابت province، کد اقتصادی type"],
+      ["kashi-change", "با هر تغییر؛ detail: { value, valid } و برای موبایل operator، کارت و شبا bank، تلفن ثابت province، کد اقتصادی type، شناسهٔ قبض service و شناسهٔ پرداخت info"],
       ["element.value / element.valid", "مقدار خام و معتبر بودن؛ مبلغ element.valueAsNumber هم دارد"],
     ],
   },
@@ -424,11 +427,15 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["searchable", "بولی", "", "جستجو بالای جدول"],
       ["name", "متن", "", "شناسهٔ ردیف‌های انتخاب‌شده در فرم"],
       ["compact / striped / sticky-header", "بولی", "", "ظاهر جدول"],
+      ["exportable / export-name", "بولی / متن", " / kashi-table", "دکمهٔ خروجی اکسل (xlsx راست‌به‌چپ با تاریخ شمسی)"],
+      ["th[data-pin] / th[data-editable]", "start | end / بولی", "", "ستون ثابت و ویرایش داخل خانه"],
     ],
     api: [
+      ["kashi-cell-edit", "ویرایش یک خانه؛ detail: { id, column, value }"],
+      ["element.download(fileName)", "ساخت و دانلود فایل اکسل از ردیف‌های دیده‌شده"],
       ["kashi-change", "انتخاب ردیف؛ detail: { selected }"],
       ["kashi-sort", "detail: { column, direction }"],
-      ["element.columns / element.rows", "ساخت جدول از داده: [{ key, header, sortable, numeric, format }]"],
+      ["element.columns / element.rows", "ساخت جدول از داده: [{ key, header, sortable, numeric, format, pin, editable }]"],
       ["element.selected", "شناسهٔ ردیف‌های انتخاب‌شده"],
     ],
   },
@@ -587,6 +594,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["start / end", "2026-03-21", "", "بازهٔ اولیه"],
       ["min / max / holidays / digits", "", "", "مثل انتخاب تاریخ"],
       ["presets", "false", "", "بدون میان‌برهای «۷ روز اخیر» و…"],
+      ["fiscal-presets", "بولی یا ۱ تا ۱۲", "", "میان‌برهای فصل و سال مالی؛ عدد = ماه شروع سال مالی"],
+      ["today", "YYYY-MM-DD", "امروز", "«امروز» میان‌برها"],
     ],
     api: [["kashi-change", "detail: { start, end, value: { start: \"YYYY-MM-DD\", end } }"], ["element.value", "{ start, end } با Date"]],
   },
@@ -1384,6 +1393,89 @@ toFaDigits("1405"); // ۱۴۰۵</template>
       ["data-column / data-title / data-limit / data-color", "روی section", "", "شناسه، عنوان، سقف کارت و رنگ ستون"],
     ],
     api: [["kashi-change", "detail: { value: { ستون: [شناسه‌ها] }, id, column }"], ["kashi-add", "detail: { column }"]],
+  },
+  "/docs/persian/invoice/": {
+    tags: ["kashi-invoice"],
+    module: "invoice",
+    html: `<kashi-invoice data='{"number":"۱۴۰۵-۰۴۷","date":"2026-11-30","seller":{"name":"شرکت نرم‌افزاری کاشی","economicCode":"10380284790"},"buyer":{"name":"فروشگاه آفتاب","economicCode":"10103265743"},"items":[{"description":"طراحی رابط کاربری","quantity":40,"unit":"ساعت","unitPrice":4500000},{"description":"پیاده‌سازی","quantity":60,"unit":"ساعت","unitPrice":5000000,"discount":15000000}]}'></kashi-invoice>`,
+    note: "داده با ویژگی `data` (JSON) یا `element.data`؛ تاریخ‌ها `YYYY-MM-DD`. دکمهٔ چاپ پنجرهٔ چاپ و «ذخیره به PDF» مرورگر را باز می‌کند.",
+    attrs: [
+      ["data", "JSON", "", "{ variant?, number, date, validUntil?, taxId?, seller, buyer, items, vatRate?, currency?, notes? }"],
+      ["signatures / print-button", "false", "", "بدون جای امضا و دکمهٔ چاپ"],
+    ],
+    api: [["element.data", "خواندن و گذاشتن داده"], ["element.totals", "{ subtotal, discount, taxable, vat, payable }"]],
+  },
+  "/docs/components/gantt/": {
+    tags: ["kashi-gantt"],
+    module: "gantt",
+    html: `<kashi-gantt editable today="2026-11-30" tasks='[{"id":"research","name":"پژوهش کاربر","start":"2026-11-22","end":"2026-11-26","progress":100},{"id":"design","name":"طراحی رابط","start":"2026-11-27","end":"2026-12-04","progress":60,"dependsOn":["research"]},{"id":"build","name":"پیاده‌سازی","start":"2026-12-05","end":"2026-12-16","progress":10,"dependsOn":["design"]},{"id":"launch","name":"انتشار","start":"2026-12-18","end":"2026-12-18","milestone":true,"dependsOn":["build"]}]'></kashi-gantt>`,
+    note: "با `editable` نوارها با ماوس و کیبورد جابه‌جا می‌شوند و `kashi-change` می‌آید؛ تاریخ کار در خود عنصر هم به‌روز می‌شود.",
+    attrs: [
+      ["tasks", "JSON", "", "[{ id, name, start, end, progress?, color?, dependsOn?, milestone? }]؛ یا element.tasks"],
+      ["from / to / today", "YYYY-MM-DD", "خودکار / امروز", "بازهٔ نمودار و خط امروز"],
+      ["editable", "بولی", "", "جابه‌جایی و تغییر طول"],
+      ["holidays", "false", "", "بدون رنگ تعطیلات رسمی"],
+      ["label / task-header", "متن", "نمودار گانت / کار", ""],
+    ],
+    api: [["kashi-change", "detail: { id, start, end }"], ["element.tasks", "خواندن و گذاشتن کارها"]],
+  },
+  "/docs/components/signature-pad/": {
+    tags: ["kashi-signature-pad"],
+    module: "capture",
+    html: `<kashi-signature-pad label="امضای قرارداد" name="signature" required></kashi-signature-pad>`,
+    note: "با `name` تصویر PNG امضا (data URL) همراه فرم می‌رود؛ جوهر خروجی همیشه تیره است.",
+    attrs: [
+      ["label / hint / error", "متن", "", ""],
+      ["name / required / disabled / readonly", "", "", "مثل بقیهٔ فیلدها"],
+      ["allow-typed", "false", "", "بدون حالت «تایپ امضا»"],
+      ["pen-width / export-color", "عدد / رنگ", "2.5 / #0b0c0f", "قلم و جوهر خروجی"],
+    ],
+    api: [["kashi-change", "detail: { value } (data URL یا null)"], ["element.toDataURL() / isEmpty() / undo() / clear()", ""]],
+  },
+  "/docs/components/image-cropper/": {
+    tags: ["kashi-image-cropper"],
+    module: "capture",
+    html: `<kashi-image-cropper src="/og.png" alt="تصویر نمونه" shape="circle" label="عکس پروفایل"></kashi-image-cropper>`,
+    note: "`element.crop({ width: 256 })` یک Blob می‌دهد؛ برای تصویر دامنهٔ دیگر CORS لازم است.",
+    attrs: [
+      ["src / alt / label", "متن", "", ""],
+      ["aspect", "1 یا 16/9", "1", "نسبت کادر"],
+      ["shape", "rect | circle", "rect", ""],
+      ["max-zoom / rotatable", "عدد / false", "4 / ", "بیشترین بزرگ‌نمایی و دکمهٔ چرخش"],
+    ],
+    api: [["kashi-change", "detail: { area, zoom, rotation } (ناحیه به پیکسل تصویر)"], ["element.crop(options)", "Promise<Blob>"], ["element.area", "ناحیهٔ فعلی"]],
+  },
+  "/docs/components/virtual-list/": {
+    tags: ["kashi-virtual-list"],
+    module: "lists",
+    html: `<kashi-virtual-list id="contacts" estimate-size="48" height="16rem"></kashi-virtual-list>
+<script type="module">
+  const list = document.getElementById("contacts");
+  list.items = Array.from({ length: 10000 }, (_, i) => "مخاطب " + (i + 1));
+  list.renderItem = (name) => \`<div style="padding: .75rem 1rem; border-block-end: 1px solid var(--k-border-secondary)">\${name}</div>\`;
+</script>`,
+    note: "موردها با `element.items` و شکل هر مورد با `element.renderItem` (HTML یا Node).",
+    attrs: [
+      ["estimate-size / overscan", "عدد", "48 / 6", ""],
+      ["height / label", "اندازهٔ CSS / متن", "--k-vlist-height / فهرست n موردی", ""],
+    ],
+    api: [["element.items / element.renderItem", ""], ["element.scrollToIndex(i, align)", ""], ["kashi-end-reached", "نزدیک آخر فهرست؛ detail: { count }"]],
+  },
+  "/docs/components/infinite-scroll/": {
+    tags: ["kashi-infinite-scroll"],
+    module: "lists",
+    html: `<kashi-infinite-scroll has-more max-height="16rem" label="خبرها">
+  <article class="k-card" style="padding: 1rem">خبر ۱</article>
+  <article class="k-card" style="padding: 1rem">خبر ۲</article>
+</kashi-infinite-scroll>`,
+    note: "با رسیدن به پایین `kashi-load-more` می‌آید: `loading` بگذارید، موردهای تازه را به `element.list` اضافه کنید و `loading` را بردارید؛ آخر کار `has-more` را بردارید.",
+    attrs: [
+      ["has-more / loading", "بولی", "", ""],
+      ["error", "متن", "", "خطا با «تلاش دوباره»؛ خالی برای پیام پیش‌فرض"],
+      ["mode", "auto | button", "auto", ""],
+      ["root-margin / max-height / end-message / label", "", "320px /  / همهٔ موارد نمایش داده شد.", ""],
+    ],
+    api: [["kashi-load-more", "detail: { count }"], ["element.list", "فهرستی که موردهای تازه به آن اضافه می‌شوند"]],
   },
   "/docs/components/scheduler/": {
     tags: ["kashi-scheduler"],

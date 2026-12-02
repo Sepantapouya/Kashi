@@ -1,0 +1,53 @@
+---
+layout: ../../../layouts/Docs.astro
+title: بارگذاری پیوسته
+description: بارگذاری صفحهٔ بعد با رسیدن به پایین فهرست یا دکمهٔ «نمایش بیشتر»؛ اسکلت هنگام بارگذاری، خطا با «تلاش دوباره»، پیام پایان و اعلام برای صفحه‌خوان.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { InfiniteDemo, InfiniteButtonDemo } from "../../../components/demos-pro";
+
+```tsx
+import { InfiniteScroll } from "@kashi-ui/react";
+```
+
+## نمونه
+
+با رسیدن به نزدیکی پایین (۳۲۰ پیکسل مانده) `onLoadMore` صدا زده می‌شود. موردهای تازه با یک حرکت کوتاه وارد می‌شوند. در این نمونه بار سوم یک بار خطا می‌دهد تا «تلاش دوباره» را ببینید.
+
+<Demo html={false} code={`<InfiniteScroll hasMore={hasMore} loading={loading} error={error} onLoadMore={loadNextPage} itemCount={posts.length} maxHeight="22rem" label="خبرها">
+  {posts.map((p) => <PostCard key={p.id} post={p} />)}
+</InfiniteScroll>`}>
+  <InfiniteDemo client:load />
+</Demo>
+
+## دکمهٔ «نمایش بیشتر»
+
+بارگذاری خودکار برای خبرخوان و گالری خوب است، ولی پاورقی صفحه را دست‌نیافتنی می‌کند و کاربر کیبورد را در فهرست بی‌پایان گیر می‌اندازد. وقتی زیر فهرست چیز مهمی هست، `mode="button"` بدهید.
+
+<Demo html={false} code={`<InfiniteScroll mode="button" hasMore={hasMore} loading={loading} onLoadMore={loadNextPage}>…</InfiniteScroll>`}>
+  <InfiniteButtonDemo client:load />
+</Demo>
+
+برای ده‌ها هزار مورد که همه در حافظه‌اند، [فهرست مجازی](/docs/components/virtual-list/) بهتر است؛ هر دو را می‌شود با هم به کار برد (`onEndReached` فهرست مجازی).
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["hasMore", "boolean", "", "هنوز موردی مانده است"],
+  ["loading", "boolean", "false", "در حال بارگذاری؛ اسکلت و aria-busy"],
+  ["error", "ReactNode | boolean", "", "خطای آخرین بارگذاری با «تلاش دوباره»"],
+  ["onLoadMore", "() => void", "", ""],
+  ["itemCount", "number", "", "برای اعلام «n مورد دیگر بارگذاری شد»"],
+  ["mode", '"auto" | "button"', '"auto"', ""],
+  ["rootMargin", "string", '"320px"', "فاصلهٔ پیش‌بارگذاری"],
+  ["maxHeight", "string", "", "با آن خودش اسکرول می‌خورد؛ بدون آن صفحه"],
+  ["endMessage / loader", "ReactNode", "«همهٔ موارد نمایش داده شد.» / سه اسکلت", "null برای پنهان کردن پیام پایان"],
+  ["role / label", '"feed" | "list" | "none" / string', '"feed"', "نقش و نام فهرست"],
+]} />
+
+## دسترس‌پذیری
+
+- فهرست `role="feed"` (یا `list`) با نام است و هنگام بارگذاری `aria-busy` می‌گیرد؛ صفحه‌خوان تا پایان بارگذاری محتوای نیمه‌کاره نمی‌خواند.
+- «در حال بارگذاری موارد بیشتر» و «۵ مورد دیگر بارگذاری شد» با `role="status"` و `aria-live` اعلام می‌شوند. فوکوس جابه‌جا نمی‌شود.
+- خطا `role="alert"` دارد و «تلاش دوباره» یک دکمهٔ واقعی است. حالت دکمه‌ای راه رسیدن به پاورقی را باز نگه می‌دارد.

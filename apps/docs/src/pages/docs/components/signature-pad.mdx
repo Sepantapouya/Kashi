@@ -1,0 +1,64 @@
+---
+layout: ../../../layouts/Docs.astro
+title: امضا
+description: کادر امضا با ماوس، قلم و لمس؛ خط‌های نرم با پهنای وابسته به فشار، برگرداندن، پاک کردن، حالت «تایپ امضا» و خروجی PNG شفاف برای فرم و قرارداد.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { SignatureDemo } from "../../../components/demos-pro";
+
+```tsx
+import { SignaturePad } from "@kashi-ui/react";
+```
+
+## نمونه
+
+داخل کادر با ماوس، قلم یا انگشت امضا کنید. خط‌ها با منحنی نرم کشیده می‌شوند و پهنایشان با فشار قلم (یا سرعت دست، وقتی قلم فشار ندارد) عوض می‌شود، مثل جوهر واقعی. بعد از هر خط تصویر PNG با پس‌زمینهٔ شفاف ساخته می‌شود و با `name` همراه فرم می‌رود.
+
+<Demo html={false} code={`<SignaturePad label="امضای قرارداد" name="signature" required onChange={setDataUrl} />`}>
+  <SignatureDemo client:load />
+</Demo>
+
+## تایپ امضا
+
+کسی که نمی‌تواند با ماوس یا لمس رسم کند (کیبورد، صفحه‌خوان، لرزش دست)، با «تایپ امضا» نامش را می‌نویسد و همان در تصویر خروجی با فونت نمایشی کاشی کشیده می‌شود. با `allowTyped={false}` این گزینه برداشته می‌شود؛ فقط وقتی که قانون یا قرارداد امضای دست‌نویس را لازم دارد.
+
+## خروجی و ref
+
+رنگ جوهر روی صفحه از تم می‌آید (در تم تیره روشن است)، ولی تصویر خروجی همیشه جوهر تیره (`exportColor`) دارد تا روی کاغذ و PDF درست دیده شود.
+
+```tsx
+const ref = useRef<SignaturePadHandle>(null);
+<SignaturePad ref={ref} />
+ref.current?.toDataURL();   // "data:image/png;base64,…" یا null
+ref.current?.isEmpty();
+ref.current?.undo();
+ref.current?.clear();
+ref.current?.strokes();      // خط‌ها برای ذخیره و بازگرداندن با defaultStrokes
+```
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["label / hint / error", "ReactNode", "", "مثل بقیهٔ فیلدها"],
+  ["onChange", "(dataUrl: string | null) => void", "", "بعد از هر خط، پاک کردن یا تایپ"],
+  ["name / required", "string / boolean", "", "data URL در فیلد پنهان فرم"],
+  ["defaultStrokes", "SignatureStroke[]", "[]", "بازگرداندن امضای ذخیره‌شده"],
+  ["allowTyped", "boolean", "true", "گزینهٔ «تایپ امضا»"],
+  ["penWidth", "number", "2.5", "پهنای پایهٔ قلم"],
+  ["exportColor", "string", '"#0b0c0f"', "رنگ جوهر در تصویر خروجی"],
+  ["disabled / readOnly", "boolean", "false", ""],
+]} />
+
+<Vars rows={[
+  ["--k-signature-height", "11rem", "ارتفاع کادر"],
+  ["--k-signature-ink", "var(--k-text-primary)", "رنگ جوهر روی صفحه"],
+]} />
+
+## دسترس‌پذیری
+
+- کادر رسم `role="img"` با نام «کادر امضا» است و تا وقتی خالی است «امضا خالی است» هم خوانده می‌شود.
+- دو حالت «رسم امضا» و «تایپ امضا» یک `radiogroup` واقعی‌اند؛ حالت تایپ یک فیلد متنی معمولی با برچسب است.
+- «امضا ثبت شد» و «امضا پاک شد» با `aria-live` اعلام می‌شوند. دکمه‌های برگرداندن و پاک کردن وقتی کاری ندارند غیرفعال‌اند.
+- در حالت رنگ اجباری ویندوز کادر و جوهر رنگ متن سیستم را می‌گیرند.

@@ -15,18 +15,18 @@ const slugOf = (href: string) => href.split("/").filter(Boolean).pop()!;
 // دسته‌بندی بر اساس کاربرد
 const CATEGORIES: Record<"components" | "persian", { key: string; label: string; text?: string; slugs: string[] }[]> = {
   components: [
-    { key: "form", label: "فرم و ورودی", text: "هر چیزی که کاربر با آن داده وارد می‌کند؛ با برچسب، راهنما و پیام خطای فارسی.", slugs: ["form", "button", "input", "select", "checkbox", "radio", "switch", "combobox", "tag-input", "file-upload", "slider", "number-input", "segmented-control", "button-group", "chips", "copy-button", "password-strength", "rating", "inline-edit", "color-picker", "multi-select", "search-suggest", "swatch-group", "rich-text"] },
+    { key: "form", label: "فرم و ورودی", text: "هر چیزی که کاربر با آن داده وارد می‌کند؛ با برچسب، راهنما و پیام خطای فارسی.", slugs: ["form", "button", "input", "select", "checkbox", "radio", "switch", "combobox", "tag-input", "file-upload", "slider", "number-input", "segmented-control", "button-group", "chips", "copy-button", "password-strength", "rating", "inline-edit", "color-picker", "multi-select", "search-suggest", "swatch-group", "rich-text", "signature-pad", "image-cropper"] },
     { key: "ai", label: "گفتگو و هوش مصنوعی", text: "حباب پیام، کادر پیام با پیوست، متن کلمه‌به‌کلمه و بلوک کد؛ راست‌به‌چپ برای چت‌بات و دستیار فارسی.", slugs: ["chat", "chat-composer", "streaming-text", "code-block"] },
-    { key: "work", label: "کار و همکاری", text: "کانبان، فهرست کشیدنی، برنامهٔ زمانی شمسی و مرکز اعلان‌ها؛ همه با کیبورد هم کار می‌کنند.", slugs: ["kanban", "sortable", "scheduler", "notifications"] },
-    { key: "data", label: "نمایش داده", text: "جدول، کارت آمار و خط زمانی برای داشبوردها و پنل‌های مدیریت.", slugs: ["charts", "table", "stat-card", "timeline", "card", "badge", "avatar", "tree-view", "progress", "meter", "carousel", "gallery", "qr-code", "skeleton", "empty-state", "divider"] },
+    { key: "work", label: "کار و همکاری", text: "کانبان، فهرست کشیدنی، برنامهٔ زمانی و گانت شمسی و مرکز اعلان‌ها؛ همه با کیبورد هم کار می‌کنند.", slugs: ["kanban", "sortable", "scheduler", "gantt", "notifications"] },
+    { key: "data", label: "نمایش داده", text: "جدول، کارت آمار و خط زمانی برای داشبوردها و پنل‌های مدیریت.", slugs: ["charts", "table", "virtual-list", "infinite-scroll", "stat-card", "timeline", "card", "badge", "avatar", "tree-view", "progress", "meter", "carousel", "gallery", "qr-code", "skeleton", "empty-state", "divider"] },
     { key: "nav", label: "ناوبری", text: "تب، منو، صفحه‌بندی و کامند پالت، همه با پیمایش کامل کیبورد.", slugs: ["navbar", "tabs", "side-nav", "breadcrumb", "pagination", "stepper", "command-palette", "dropdown-menu", "context-menu", "accordion", "splitter"] },
     { key: "feedback", label: "بازخورد و پنجره", text: "پیام‌ها و پنجره‌هایی که فوکوس و صفحه‌خوان را درست مدیریت می‌کنند.", slugs: ["alert", "toast", "banner", "dialog", "drawer", "bottom-sheet", "popover", "tooltip", "tour"] },
   ],
   persian: [
-    { key: "input", label: "فیلدهای فارسی", text: "کد ملی، شناسهٔ شرکت، موبایل، تلفن، کارت، شبا، مبلغ، کد پستی، ساعت، پلاک، چک صیادی، کد اقتصادی، شمارهٔ مالیاتی و متن؛ همه در یک کامپوننت با kind.", slugs: ["input", "province", "otp"] },
+    { key: "input", label: "فیلدهای فارسی", text: "کد ملی، شناسهٔ شرکت، موبایل، تلفن، کارت، شبا، مبلغ، کد پستی، ساعت، پلاک، چک صیادی، کد اقتصادی، شمارهٔ مالیاتی، شناسهٔ قبض و پرداخت و متن؛ همه در یک کامپوننت با kind.", slugs: ["input", "province", "otp"] },
     { key: "map", label: "نقشه و نشانی", text: "نقشهٔ ۳۱ استان ایران و فرم نشانی با فهرست بیش از ۱۲۰۰ شهر.", slugs: ["iran-map", "address"] },
     { key: "date", label: "تاریخ و زمان", text: "تقویم جلالی دقیق برای سال‌های ۱۳۰۰ تا ۱۵۰۰، بدون کتابخانهٔ جانبی.", slugs: ["date-picker", "time-picker", "date-range", "month-picker", "appointment", "business-hours", "date-tile", "countdown", "activity-heatmap"] },
-    { key: "bank", label: "بانکی و مالی", text: "نمایش مبلغ، فیلتر بازهٔ قیمت، کارت بانکی با رنگ و لوگوی بانک، رسید پرداخت و لوگوی ۴۰ بانک.", slugs: ["money", "price-range", "bank-card", "receipt", "bank-logos"] },
+    { key: "bank", label: "بانکی و مالی", text: "نمایش مبلغ، فیلتر بازهٔ قیمت، کارت بانکی با رنگ و لوگوی بانک، فاکتور رسمی و پیش‌فاکتور، رسید پرداخت و لوگوی ۴۰ بانک.", slugs: ["money", "price-range", "bank-card", "invoice", "receipt", "bank-logos"] },
     { key: "text", label: "متن فارسی", text: "نیم‌فاصله، «ي» و «ك» عربی و صفحه‌کلید اشتباه؛ مشکلاتی که فقط متن فارسی دارد.", slugs: ["text-fix"] },
   ],
 };
@@ -182,6 +182,10 @@ numberToWords(<span class="t-n">2500000</span>);                     <span class
   .gcard__preview .pv--grow { display: grid; flex: 1; gap: var(--k-space-2); }
   .gcard__preview .pv--field { flex-direction: column; align-items: stretch; inline-size: 100%; }
   .gcard__preview .pv-pag { scale: 0.78; }
+  .gcard__preview .pv-gantt { gap: var(--k-space-1_5); }
+  .gcard__preview .pv-gantt__row { display: grid; grid-template-columns: 3.5rem 1fr; align-items: center; gap: var(--k-space-2); }
+  .gcard__preview .pv-gantt__name { color: var(--k-text-secondary); font-size: var(--k-text-xs); }
+  .gcard__preview .pv-gantt__track { position: relative; block-size: 1.75rem; border-radius: var(--k-radius-sm); background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), var(--k-border-secondary) 0 10%); }
   .gcard__preview .pv-muted { color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
   .gcard__preview .pv-cal { scale: 0.62; margin: -4.5rem; }
   .gcard__preview .pv-clock { --k-clock-size: 10rem; }

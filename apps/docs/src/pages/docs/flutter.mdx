@@ -55,7 +55,17 @@ Column(children: [
   MobileField(onChanged: (m) {}),                          // +98 و 0098 را یکدست می‌کند، نام اپراتور
   PostalCodeField(onChanged: (p) {}),                      // 12345-67890
   PriceField(onChanged: (int? toman) {}),                  // جداکنندهٔ هزارگان و مبلغ به حروف
+  BillIdField(onChanged: (b) => setState(() => bill = b)), // رقم کنترل و نوع قبض (آب، برق، گاز…)
+  PaymentIdField(billId: bill),                            // هر دو رقم کنترل و مبلغ قبض
 ])
+```
+
+همان منطق بدون ویجت هم هست: `parseBill`، `fiscalYearRange` و `seasonRange` برای گزارش‌ها، و `persianFilter` برای جستجوی فارسی با فینگلیش («mamad» ← «ممد»)، درست مثل `@kashi-ui/persian`:
+
+```dart
+parseBill('7748317800142', '1770160');        // BillInfo(service: landline, amount: 17000…)
+fiscalYearRange(1404, startMonth: 4);         // ۱ تیر ۱۴۰۴ تا ۳۱ خرداد ۱۴۰۵
+persianFilter(contacts, 'mamad', (c) => c.name);
 ```
 
 ## تقویم و دیت‌پیکر شمسی
