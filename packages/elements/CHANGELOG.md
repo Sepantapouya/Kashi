@@ -1,5 +1,24 @@
 # @kashi-ui/elements
 
+## 2.24.0
+
+### Minor Changes
+
+- ba6a483: کامل‌تر شدن Tooltip و Accordion.
+  
+  - **Tooltip:** `open` / `defaultOpen` / `onOpenChange` (کنترل‌شده و کنترل‌نشده، مثل Radix)، `disabled` (بدون `aria-describedby`)، `closeDelay`، `shortcut` (میان‌بر کیبورد با `<kbd>`) و `title` برای راهنمای غنی (مثل rich tooltip در Material). در `kashi-tooltip`: ویژگی‌های `heading`، `shortcut`، `open`، `disabled`، `close-delay` و رویداد `kashi-toggle`.
+  - **Accordion:** `value` / `defaultValue` / `onValueChange` روی آکاردئون و `value` روی هر بخش، `disabled`، `icon` و `description` در سرتیتر و `size="sm"`. در `kashi-accordion`: `size`، و روی هر فرزند `data-description`، `data-disabled` و `data-value`؛ `kashi-toggle` حالا `value` هم دارد.
+  
+  همهٔ ویژگی‌های قبلی بدون تغییر کار می‌کنند.
+
+### Patch Changes
+
+- Updated dependencies [21865e0]
+- Updated dependencies [ba6a483]
+  - @kashi-ui/css@2.24.0
+  - @kashi-ui/bank-logos@2.24.0
+  - @kashi-ui/persian@2.24.0
+
 ## 2.23.0
 
 ### Minor Changes
