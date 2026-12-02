@@ -200,7 +200,12 @@ export function DataTable<T extends Record<string, unknown>>({
               </tr>
             ))
           ) : sorted.length === 0 ? (
-            <tr className="k-table__empty"><td colSpan={colCount}>{empty ?? <p style={{ padding: "2rem", margin: 0, textAlign: "center" }}>{M.table.empty}</p>}</td></tr>
+            <tr className="k-table__empty"><td colSpan={colCount}>{
+              // متن ساده همان فاصله و ترازِ پیام پیش‌فرض را می‌گیرد؛ EmptyState یا عنصر دیگر خودش فاصله دارد
+              empty == null || typeof empty === "string" || typeof empty === "number"
+                ? <p style={{ padding: "2rem", margin: 0, textAlign: "center" }}>{empty ?? M.table.empty}</p>
+                : empty
+            }</td></tr>
           ) : (
             <>
             {win && spacer(win.before, "sp-top")}

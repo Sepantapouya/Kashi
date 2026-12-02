@@ -52,3 +52,14 @@ test("Meter: مقدار «۷۰ از ۱۰۰» نوشته می‌شود، نه «�
   assert.match(html, /class="k-meter__value">۷۰ <span>از ۱۰۰<\/span>/);
   assert.match(render(h(K.Meter, { label: "x", value: 1, labels: { of: "/" } })), /<span>\/ ۱۰۰<\/span>/);
 });
+
+test("NotificationList: خوانده‌نشده برای صفحه‌خوان در نام اعلان", () => {
+  const now = new Date("2026-11-07T10:00:00Z");
+  const html = render(h(K.NotificationList, { now, items: [{ id: "a", title: "ارسال شد", time: now }, { id: "b", title: "پرداخت", time: now, read: true }] }));
+  assert.equal((html.match(/<span class="k-sr-only"> خوانده‌نشده<\/span>/g) ?? []).length, 1);
+});
+
+test("DataTable: متن ساده در empty فاصله و تراز پیام پیش‌فرض را می‌گیرد", () => {
+  const html = render(h(K.DataTable, { columns: [{ key: "a", header: "الف" }], rows: [], getRowId: (r) => r.a, empty: "سفارشی پیدا نشد." }));
+  assert.match(html, /<p style="padding:2rem;margin:0;text-align:center">سفارشی پیدا نشد.<\/p>/);
+});
