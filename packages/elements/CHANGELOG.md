@@ -1,5 +1,17 @@
 # @kashi-ui/elements
 
+## 2.24.1
+
+### Patch Changes
+
+- e9be3bd: `Meter` مقدار را «۷۰ از ۱۰۰» می‌نویسد. بدون `labels.of` کلمهٔ «از» خالی می‌ماند و «۷۰ ۱۰۰» دیده می‌شد؛ `kashi-meter` هم به‌جای «/» حالا «از» (یا «of» در انگلیسی) می‌نویسد. ویژگی `of` مثل قبل کار می‌کند.
+- 5318cfe: `NotificationList` و `kashi-notification-list`: اعلان خوانده‌نشده حالا برای صفحه‌خوان هم «خوانده‌نشده» است (در نام خود اعلان). قبلاً فقط با نقطه و زمینهٔ رنگی دیده می‌شد و پیام `unreadDot` که برایش ترجمه شده بود استفاده نمی‌شد (WCAG 1.3.1 و 1.4.1).
+- Updated dependencies [1cca8f3]
+- Updated dependencies [78e8806]
+  - @kashi-ui/css@2.24.1
+  - @kashi-ui/bank-logos@2.24.1
+  - @kashi-ui/persian@2.24.1
+
 ## 2.24.0
 
 ### Minor Changes
