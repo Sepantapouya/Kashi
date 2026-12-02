@@ -1,0 +1,163 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-bank-card/anatomy-light.webp",
+  "ratio": "496 / 340",
+  "dark": "/spec/fa-bank-card/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "کارت",
+   "box": {
+    "x": 0.16129032258064516,
+    "y": 0.18826124925311394,
+    "w": 0.6774193548387096,
+    "h": 0.6234775014937721
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 336,
+     "tokens": [
+      "--k-bankcard-width-default"
+     ],
+     "hooks": [
+      "--k-bankcard-width"
+     ],
+     "source": "inline-size: var(--k-bankcard-width, var(--k-bankcard-width-default))"
+    },
+    {
+     "k": "radius",
+     "value": 22,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: calc(var(--k-radius-xl) * 1.1)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#ffffff",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#07080a",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "بانک",
+   "box": {
+    "x": 0.628874747983871,
+    "y": 0.24709288964471204,
+    "w": 0.16469254032258066,
+    "h": 0.08236429654823735
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12.2312,
+     "tokens": [],
+     "hooks": [],
+     "source": "font-size: max(0.75rem, 4.2cqi)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#ffffff",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#07080a",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "شماره",
+   "box": {
+    "x": 0.20643271169354838,
+    "y": 0.4541526864917038,
+    "w": 0.5871345766129032,
+    "h": 0.10341499287585605
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 20.0941,
+     "tokens": [],
+     "hooks": [],
+     "source": "font-size: 6.9cqi"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#ffffff",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#07080a",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "دارنده",
+   "box": {
+    "x": 0.6754977318548387,
+    "y": 0.6899388702486556,
+    "w": 0.1180695564516129,
+    "h": 0.06296824010663235
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12.2312,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#ffffff",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#07080a",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "banks",
+   "img": {
+    "light": "/spec/fa-bank-card/state-banks-light.webp",
+    "dark": "/spec/fa-bank-card/state-banks-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 336,
+   "h": 212
+  }
+ },
+ "bytes": 88726
+}

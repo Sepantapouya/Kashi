@@ -1,0 +1,122 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-time-picker/anatomy-light.webp",
+  "ratio": "384 / 193",
+  "dark": "/spec/fa-time-picker/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "فیلد",
+   "box": {
+    "x": 0.20833333333333334,
+    "y": 0.4608343458890239,
+    "w": 0.5833333333333334,
+    "h": 0.2073714054272985
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [
+      "--k-input-radius"
+     ],
+     "source": "border-radius: var(--k-input-radius, var(--k-radius-control))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#5a637a"
+    }
+   }
+  },
+  {
+   "name": "دکمهٔ ساعت",
+   "box": {
+    "x": 0.22135416666666666,
+    "y": 0.47120291616038884,
+    "w": 0.09375,
+    "h": 0.18663426488456866
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 36,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#000000"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "value",
+   "img": {
+    "light": "/spec/fa-time-picker/state-value-light.webp",
+    "dark": "/spec/fa-time-picker/state-value-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/fa-time-picker/state-focus-light.webp",
+    "dark": "/spec/fa-time-picker/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "clock",
+   "dur": 3.4,
+   "src": {
+    "light": {
+     "webm": "/spec/fa-time-picker/motion-clock-light.webm",
+     "mp4": "/spec/fa-time-picker/motion-clock-light.mp4",
+     "poster": "/spec/fa-time-picker/motion-clock-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/fa-time-picker/motion-clock-dark.webm",
+     "mp4": "/spec/fa-time-picker/motion-clock-dark.mp4",
+     "poster": "/spec/fa-time-picker/motion-clock-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 36,
+   "h": 36
+  }
+ },
+ "bytes": 209896
+}

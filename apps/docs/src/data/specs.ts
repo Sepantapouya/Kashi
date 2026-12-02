@@ -1289,6 +1289,144 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-color__swatch",
     },
   },
+  "/docs/persian/date-picker/": {
+    video: { width: 560, height: 520 },
+    parts: [
+      { name: "فیلد", sel: ".k-input", pin: { side: "top", at: 0.1 }, desc: "تاریخ شمسی را تایپی هم می‌پذیرد (۱۴۰۵/۸/۱۶ یا 1405-08-16).", css: [".k-input"], measure: ["height", "radius", "border"] },
+      { name: "دکمهٔ تقویم", sel: ".k-datepicker__toggle", pin: { side: "top" }, desc: "برچسبش تاریخ فعلی را هم می‌گوید.", css: [".k-datepicker__toggle"], measure: ["width", "height"] },
+      { name: "سرماه", sel: ".k-calendar__header", pin: { side: "bottom", at: 0.5 }, desc: "ماه و سال شمسی و دکمه‌های ماه قبل و بعد.", css: [".k-calendar__header"], measure: ["font-size", "font-weight"] },
+      { name: "روز", sel: "[aria-selected=false] .k-calendar__day:not([aria-disabled]):not([aria-current])", pin: { side: "bottom", at: 0.5 }, desc: "هفته از شنبه؛ جمعه و تعطیلات رسمی رنگ دیگر دارند.", css: [".k-calendar__day"], measure: ["width", "height", "radius", "font-size"] },
+      { name: "روز انتخاب‌شده", sel: "[aria-selected=true] .k-calendar__day", pin: { side: "bottom" }, desc: "aria-selected روی خانهٔ جدول (gridcell) و زمینهٔ برند.", css: [".k-calendar__day"], measure: ["bg", "color"], contrast: true },
+    ],
+    states: [{ key: "closed", label: "بسته", desc: "مقدار شمسی با ارقام فارسی." }, FOCUS, { key: "error", label: "خطا", desc: "تاریخ نامعتبر یا بیرون از بازه." }],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "در تقویم، در RTL ← روز بعد و → روز قبل، ↑↓ هفته، PageUp/PageDown ماه و با Shift سال.", steps: [["wait", 300], ["move", ".k-datepicker__toggle"], ["click", ".k-datepicker__toggle"], ["wait", 700], ["key", "ArrowLeft"], ["wait", 300], ["key", "ArrowDown"], ["wait", 400], ["key", "PageDown"], ["wait", 600], ["key", "Enter"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "فیلد متنی با دکمهٔ باز کردن تقویم (dialog) و grid روزها",
+      keyboard: [["← → (در RTL جهت برعکس)", "روز قبل و بعد"], ["↑ ↓", "هفتهٔ قبل و بعد"], ["Home / End", "اول و آخر هفته"], ["PageUp / PageDown", "ماه قبل و بعد"], ["Shift + PageUp / PageDown", "سال قبل و بعد"], ["Enter", "انتخاب"], ["Esc", "بستن"]],
+      sr: ["هر روز برچسب کامل شمسی دارد و برای تعطیلات «تعطیل» و نام مناسبت را هم می‌گوید؛ امروز aria-current=date دارد.", "تاریخ تایپی هم پذیرفته می‌شود؛ تقویم تنها راه نیست."],
+      target: ".k-datepicker__toggle",
+    },
+  },
+  "/docs/persian/time-picker/": {
+    video: { width: 560, height: 520 },
+    parts: [
+      { name: "فیلد", sel: ".k-input", pin: { side: "bottom", at: 0.1 }, desc: "ساعت تایپی با ارقام فارسی یا لاتین؛ چپ‌به‌راست.", css: [".k-input"], measure: ["height", "radius"] },
+      { name: "دکمهٔ ساعت", sel: ".k-datepicker__toggle", pin: { side: "top" }, desc: "صفحهٔ ساعت را باز می‌کند.", css: [".k-datepicker__toggle"], measure: ["width"] },
+    ],
+    states: [{ key: "value", label: "با مقدار", desc: "۱۴:۳۰." }, FOCUS],
+    motion: [
+      { key: "clock", label: "صفحهٔ ساعت", desc: "انتخاب ساعت و دقیقه روی صفحه؛ با فلش‌ها هم کار می‌کند.", steps: [["wait", 300], ["move", ".k-datepicker__toggle"], ["click", ".k-datepicker__toggle"], ["wait", 800], ["key", "ArrowUp"], ["wait", 300], ["key", "ArrowUp"], ["wait", 400], ["key", "Enter"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "فیلد متنی با دکمهٔ باز کردن صفحهٔ ساعت",
+      keyboard: [["↑ → / ↓ ←", "ساعت یا دقیقهٔ بعد و قبل"], ["Home / End", "کمترین و بیشترین"], ["Enter", "تأیید و رفتن به دقیقه"], ["Esc", "بستن"]],
+      sr: ["دکمهٔ ساعت مقدار فعلی را در برچسب دارد («انتخاب ساعت از روی ساعت، ۱۴:۳۰»)."],
+      target: ".k-datepicker__toggle",
+    },
+  },
+  "/docs/persian/month-picker/": {
+    parts: [
+      { name: "سال", sel: ".k-monthpicker__year", pin: { side: "top" }, desc: "سال شمسی با aria-live.", css: [".k-monthpicker__year"], measure: ["font-size", "font-weight"] },
+      { name: "ماه", sel: ".k-monthpicker__month:not([aria-pressed=true])", pin: { side: "bottom", at: 0.5 }, desc: "نام ماه‌های شمسی.", css: [".k-monthpicker__month"], measure: ["height", "radius", "font-size"] },
+      { name: "ماه انتخاب‌شده", sel: ".k-monthpicker__month[aria-pressed=true]", pin: { side: "top" }, desc: "aria-pressed و زمینهٔ برند.", css: [".k-monthpicker__month"], measure: ["bg", "color"], contrast: true },
+    ],
+    states: [{ key: "default", label: "پیش‌فرض", desc: "آبان ۱۴۰۵." }, FOCUS],
+    motion: [],
+    a11y: {
+      role: "group با دکمه‌های دوحالتهٔ ماه",
+      keyboard: [["فلش‌ها", "ماه قبل و بعد"], ["PageUp / PageDown", "سال قبل و بعد"], ["Home / End", "فروردین و اسفند"], ["Enter / Space", "انتخاب"]],
+      sr: ["سال تازه با aria-live خوانده می‌شود."],
+      target: ".k-monthpicker__month",
+    },
+  },
+  "/docs/persian/otp/": {
+    parts: [
+      { name: "خانه", sel: ".k-otp__slot", pin: { side: "top" }, desc: "نمایشی (aria-hidden)؛ ورودی واقعی یکی است.", css: [".k-otp__slot"], measure: ["width", "height", "radius", "border", "font-size"] },
+      { name: "خانهٔ فعال", sel: ".k-otp__slot[data-active]", pin: { side: "bottom" }, desc: "حلقهٔ برند و نشانگر چشمک‌زن.", css: [".k-otp__slot"], measure: [] },
+    ],
+    states: [{ key: "empty", label: "خالی", desc: "پنج خانه." }, { key: "filled", label: "پر", desc: "ارقام فارسی." }, { key: "error", label: "خطا", desc: "کد اشتباه." }],
+    motion: [
+      { key: "type", label: "وارد کردن", desc: "یک ورودی واقعی؛ تایپ، چسباندن و پیشنهاد پیامک (autocomplete=one-time-code) همه کار می‌کنند.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["type", "48217"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "یک textbox واقعی با autocomplete=\"one-time-code\"",
+      keyboard: [["ارقام", "پر کردن خانه‌ها"], ["Backspace", "پاک کردن آخرین رقم"]],
+      sr: ["صفحه‌خوان یک فیلد با برچسب می‌شنود، نه پنج فیلد جدا.", "ارقام فارسی و عربی خودکار به لاتین تبدیل می‌شوند."],
+      target: ".k-otp",
+    },
+  },
+  "/docs/persian/money/": {
+    parts: [
+      { name: "مبلغ", sel: ".k-money__amount", pin: { side: "top" }, desc: "ارقام فارسی با جداکنندهٔ هزارگان «٬».", css: [".k-money__amount"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "واحد", sel: ".k-money__unit", pin: { side: "bottom" }, desc: "تومان یا ریال.", css: [".k-money__unit"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [{ key: "sizes", label: "اندازه‌ها", desc: "sm، md و lg." }],
+    motion: [],
+    a11y: {
+      role: "<data value> با مقدار ماشینی",
+      keyboard: [],
+      sr: ["صفحه‌خوان مبلغ را به حروف می‌خواند («یک میلیون و هشتصد و پنجاه هزار تومان»)، نه رقم‌به‌رقم.", "همان متن در title هم هست."],
+      target: ".k-money",
+    },
+  },
+  "/docs/persian/bank-card/": {
+    parts: [
+      { name: "کارت", sel: ".k-bankcard", pin: { side: "bottom", at: 0.1 }, desc: "رنگ و نام بانک خودکار از شش رقم اول.", css: [".k-bankcard"], measure: ["width", "radius"] },
+      { name: "بانک", sel: ".k-bankcard__bank", pin: { side: "top", at: 0.7 }, desc: "نام و نشان بانک.", css: [".k-bankcard__bank"], measure: ["font-size"] },
+      { name: "شماره", sel: ".k-bankcard__number", pin: { side: "top", at: 0.4 }, desc: "چهار گروه، چپ‌به‌راست.", css: [".k-bankcard__number"], measure: ["font-size"] },
+      { name: "دارنده", sel: ".k-bankcard__holder", pin: { side: "bottom", at: 0.7 }, desc: "نام صاحب کارت.", css: [".k-bankcard__holder"], measure: ["font-size"] },
+    ],
+    states: [{ key: "banks", label: "بانک‌ها", desc: "رنگ هر بانک." }],
+    motion: [],
+    a11y: {
+      role: "figure با aria-label کامل («کارت بانک ملی، ۶۰۳۷ …»)",
+      keyboard: [],
+      sr: ["شماره یک بار و یک‌جا خوانده می‌شود."],
+      target: ".k-bankcard",
+    },
+  },
+  "/docs/persian/price-range/": {
+    parts: [
+      { name: "عنوان", sel: ".k-price-range__label", pin: { side: "top", at: 0.8 }, desc: "نام گروه.", css: [".k-label"], measure: ["font-size", "color"], contrast: true },
+      { name: "فیلد «از»", sel: ".k-price-range__field", pin: { side: "bottom", at: 0.5 }, desc: "عدد با جداکننده و ارقام فارسی؛ «از» و «تومان» کنارش.", css: [".k-price-range__field"], measure: ["height", "radius", "border"] },
+    ],
+    states: [{ key: "default", label: "پیش‌فرض", desc: "۱ تا ۵ میلیون." }, FOCUS],
+    motion: [],
+    a11y: {
+      role: "group با دو فیلد و یک اسلایدر دوتایی",
+      keyboard: [["Tab", "از فیلد «از» به «تا» و دستگیره‌ها"], ["فلش‌ها", "روی دستگیره‌ها، یک گام"]],
+      sr: ["هر فیلد برچسب کامل دارد («از قیمت»، «تا قیمت»)."],
+      target: ".k-price-range__field",
+    },
+  },
+  "/docs/persian/countdown/": {
+    parts: [
+      { name: "زمان", sel: ".k-countdown", pin: { side: "bottom", at: 0.5 }, desc: "role=timer؛ ارقام فارسی هم‌عرض تا متن نلرزد.", css: [".k-countdown"], measure: ["font-size", "font-weight", "color"], contrast: true },
+    ],
+    states: [{ key: "clock", label: "ساعتی", desc: "variant=\"clock\"." }, { key: "blocks", label: "خانه‌ای", desc: "variant=\"blocks\" با برچسب روز، ساعت، دقیقه." }],
+    motion: [],
+    a11y: {
+      role: "timer با aria-label کامل",
+      keyboard: [],
+      sr: ["timer هر ثانیه اعلام نمی‌شود (aria-live خاموش)؛ برچسب زمان باقی‌مانده را با کلمه می‌گوید."],
+      target: ".k-countdown",
+    },
+  },
+  "/docs/persian/date-tile/": {
+    parts: [
+      { name: "کاشی تاریخ", sel: ".k-datetile", pin: { side: "bottom", at: 0.5 }, desc: "<time datetime>؛ روز، ماه و روز هفتهٔ شمسی.", css: [".k-datetile"], measure: ["width", "radius"] },
+    ],
+    states: [{ key: "sizes", label: "اندازه‌ها", desc: "sm، md و lg." }],
+    motion: [],
+    a11y: {
+      role: "<time datetime> با تاریخ میلادی ماشینی",
+      keyboard: [],
+      sr: ["تاریخ کامل شمسی خوانده می‌شود."],
+      target: "time",
+    },
+  },
 };
 
 /** نام کوتاه صفحه، کلید نمونه‌ها و پوشهٔ رسانه */

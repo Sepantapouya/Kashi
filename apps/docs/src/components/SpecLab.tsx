@@ -2,7 +2,7 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type ReactNode } from "react";
-import { ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
+import { BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "@kashi-ui/icons/react";
 import { formatNumber } from "@kashi-ui/persian";
@@ -651,6 +651,56 @@ FIXTURES["streaming-text"] = { anatomy: W("26rem", <StreamingText text={LONG} />
 
 const color = () => W("20rem", <ColorPicker label="رنگ برند" defaultValue="#0b8077" />);
 FIXTURES["color-picker"] = { anatomy: color(), states: { default: color(), focus: color() }, motion: {} };
+
+/** تاریخ‌ها ثابت‌اند و ساعت آزمایشگاه روی ۱۶ آبان ۱۴۰۵ (۷ نوامبر ۲۰۲۶) قفل است */
+const DAY = new Date("2026-11-07T12:00:00+03:30");
+/** تقویم باز برای آناتومی */
+function OpenPicker({ children }: { children: ReactNode }) {
+  useEffect(() => { document.querySelector<HTMLButtonElement>("[data-lab=anatomy] .k-datepicker__toggle")?.click(); }, []);
+  return <div style={{ paddingBlockEnd: "22rem" }}>{children}</div>;
+}
+const dp = (extra: Record<string, unknown> = {}) => W("18rem", <DatePicker label="تاریخ تحویل" defaultValue={DAY} holidays {...extra} />);
+FIXTURES["fa-date-picker"] = {
+  anatomy: <OpenPicker>{dp()}</OpenPicker>,
+  states: { closed: dp(), focus: dp(), error: dp({ error: "تاریخ تحویل باید بعد از امروز باشد." }) },
+  motion: { keyboard: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-4)" }}>{dp()}</div> },
+};
+
+const tp = () => W("14rem", <TimePicker label="ساعت جلسه" defaultValue="14:30" />);
+FIXTURES["fa-time-picker"] = { anatomy: tp(), states: { value: tp(), focus: tp() }, motion: { clock: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-4)" }}>{tp()}</div> } };
+
+const mp = () => W("18rem", <MonthPicker aria-label="ماه گزارش" defaultValue={{ year: 1405, month: 8 }} />);
+FIXTURES["fa-month-picker"] = { anatomy: mp(), states: { default: mp(), focus: mp() }, motion: {} };
+
+const otp = (extra: Record<string, unknown> = {}) => <OtpInput label="کد تأیید" length={5} {...extra} />;
+FIXTURES["fa-otp"] = { anatomy: otp({ defaultValue: "48" }), states: { empty: otp(), filled: otp({ defaultValue: "48217" }), error: otp({ defaultValue: "48210", error: "کد درست نیست." }) }, motion: { type: otp() } };
+
+FIXTURES["fa-money"] = {
+  anatomy: <Money value={1_850_000} size="lg" />,
+  states: { sizes: <div style={{ display: "grid", gap: "var(--k-space-3)", justifyItems: "start" }}><Money value={1_850_000} size="sm" /><Money value={1_850_000} /><Money value={1_850_000} size="lg" /></div> },
+  motion: {},
+};
+
+FIXTURES["fa-bank-card"] = {
+  anatomy: <BankCard number="6037991234567890" holder="سارا احمدی" />,
+  states: { banks: <div style={{ display: "grid", gap: "var(--k-space-3)" }}><BankCard number="6104337912345678" holder="علی رضایی" /><BankCard number="6219861012345678" holder="مریم کریمی" /></div> },
+  motion: {},
+};
+
+const pr = () => W("24rem", <PriceRange label="بازهٔ قیمت" min={0} max={10_000_000} step={100_000} defaultValue={[1_000_000, 5_000_000]} />);
+FIXTURES["fa-price-range"] = { anatomy: pr(), states: { default: pr(), focus: pr() }, motion: {} };
+
+FIXTURES["fa-countdown"] = {
+  anatomy: <Countdown seconds={2 * 3600 + 15 * 60 + 42} />,
+  states: { clock: <Countdown seconds={15 * 60 + 42} />, blocks: <Countdown seconds={2 * 86400 + 5 * 3600 + 30 * 60} variant="blocks" /> },
+  motion: {},
+};
+
+FIXTURES["fa-date-tile"] = {
+  anatomy: <DateTile date={DAY} holidays size="lg" />,
+  states: { sizes: <div style={{ display: "flex", gap: "var(--k-space-3)", alignItems: "end" }}><DateTile date={DAY} size="sm" /><DateTile date={DAY} /><DateTile date={DAY} size="lg" /></div> },
+  motion: {},
+};
 
 export default function SpecLab({ slug }: { slug: string }) {
   const f = FIXTURES[slug];

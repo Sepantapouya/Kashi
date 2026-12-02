@@ -1,0 +1,145 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-price-range/anatomy-light.webp",
+  "ratio": "544 / 328",
+  "dark": "/spec/fa-price-range/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.19518703836073387,
+    "w": 0.7058823529411765,
+    "h": 0.057612580414581845
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-type-label-size"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-type-label-size)"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3e4350",
+     "bg": "#ffffff",
+     "ratio": 9.89
+    },
+    "dark": {
+     "fg": "#d5d9e2",
+     "bg": "#07080a",
+     "ratio": 14.17
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "فیلد «از»",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.3015963783654992,
+    "w": 0.7058823529411765,
+    "h": 0.13419108887300452
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 44,
+     "tokens": [
+      "--k-control-height-lg"
+     ],
+     "hooks": [
+      "--k-input-height-md"
+     ],
+     "source": "block-size: var(--k-input-height-md, var(--k-control-height-lg))"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-control)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-control"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-control)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#5a637a"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/fa-price-range/state-default-light.webp",
+    "dark": "/spec/fa-price-range/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/fa-price-range/state-focus-light.webp",
+    "dark": "/spec/fa-price-range/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 384,
+   "h": 44
+  }
+ },
+ "bytes": 62756
+}
