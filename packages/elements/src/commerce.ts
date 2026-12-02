@@ -1,5 +1,5 @@
 // نسخهٔ ۲: کامپوننت‌های فروشگاهی — جستجو با پیشنهاد، بازهٔ قیمت و نمونهٔ رنگ؛ همان کلاس‌ها و رفتار نسخهٔ React
-import { formatNumber, toEnDigits } from "@kashi-ui/persian";
+import { formatNumber, persianFilter, toEnDigits } from "@kashi-ui/persian";
 import { define, digitsOf, emit, esc, HTMLBase, lang, msg, uid } from "./base.js";
 
 const norm = (s: string) => s.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[‌\s]+/g, " ").trim().toLowerCase();
@@ -176,7 +176,7 @@ export class KashiSearchSuggest extends HTMLBase {
   }
   private get hits() {
     const n = norm(this.q);
-    return n ? list(this.getAttribute("suggestions")).filter((s) => norm(s).includes(n)).slice(0, 8) : [];
+    return n ? persianFilter(list(this.getAttribute("suggestions")), this.q).slice(0, 8) : [];
   }
 
   private render() {

@@ -33,6 +33,11 @@ class KashiStrings {
   String get month => en ? 'Month' : 'ماه';
   String get year => en ? 'Year' : 'سال';
   String get calendar => en ? 'Calendar' : 'تقویم';
+  String get billId => en ? 'Bill ID' : 'شناسهٔ قبض';
+  String get paymentId => en ? 'Payment ID' : 'شناسهٔ پرداخت';
+  String get badBillId => en ? 'Invalid bill ID; read it from the bill again.' : 'شناسهٔ قبض معتبر نیست؛ آن را از روی قبض دوباره بخوانید.';
+  String get badPaymentId => en ? "This payment ID doesn't match the bill ID." : 'شناسهٔ پرداخت با این شناسهٔ قبض جور نیست.';
+  String get needBill => en ? 'Enter the bill ID first.' : 'اول شناسهٔ قبض را وارد کنید.';
 }
 
 /// Turns whatever the user types (Persian, Arabic or Latin digits, spaces, dashes) into the
@@ -63,7 +68,7 @@ class _DigitsFormatter extends TextInputFormatter {
 /// (the bank, the operator, the amount in words).
 class _PersianDigitsField extends StatefulWidget {
   const _PersianDigitsField({
-    required this.label, required this.maxDigits, required this.format, required this.valid, required this.invalidText,
+    super.key, required this.label, required this.maxDigits, required this.format, required this.valid, required this.invalidText,
     this.trailing, this.helper, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false,
     this.hint, this.validateWhen,
   });
@@ -352,5 +357,47 @@ class PriceField extends StatelessWidget {
         valid: (d) => true, invalidText: '', validateWhen: (_) => false, trailing: (_) => unit,
         helper: (d) => d.isEmpty || s.en ? null : '${numberToWords(int.parse(d))} $unit',
         onChanged: (d) => onChanged?.call(d.isEmpty ? null : int.parse(d)), initialValue: initialValue?.toString(), persianDigits: persianDigits, required: required, hint: persianDigits ? '۰' : '0');
+  }
+}
+
+/// شناسهٔ قبض: ۶ تا ۱۳ رقم با رقم کنترل؛ نوع قبض (آب، برق، گاز…) کنار فیلد.
+class BillIdField extends StatelessWidget {
+  const BillIdField({super.key, this.label, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false});
+  final String? label, initialValue;
+  final ValueChanged<String>? onChanged;
+  final bool persianDigits, required;
+  @override
+  Widget build(BuildContext context) {
+    final s = KashiStrings.of(context);
+    return _PersianDigitsField(label: label ?? s.billId, maxDigits: 13, format: (d) => d, valid: isValidBillId, invalidText: s.badBillId,
+        trailing: (d) { final t = isValidBillId(d) ? billService(d) : null; return t == null ? null : billServiceName(t, english: s.en); },
+        onChanged: onChanged, initialValue: initialValue, persianDigits: persianDigits, required: required, hint: persianDigits ? '۰۰۰۰۰۰۰۰۰۰۰۰۰' : '0000000000000');
+  }
+}
+
+/// شناسهٔ پرداخت: هر دو رقم کنترل با شناسهٔ قبض بررسی می‌شوند و مبلغ کنار فیلد می‌آید.
+class PaymentIdField extends StatelessWidget {
+  const PaymentIdField({super.key, required this.billId, this.label, this.onChanged, this.initialValue, this.persianDigits = true, this.required = false, this.rial = false});
+  final String billId;
+  final String? label, initialValue;
+  final ValueChanged<String>? onChanged;
+  final bool persianDigits, required, rial;
+  @override
+  Widget build(BuildContext context) {
+    final s = KashiStrings.of(context);
+    final billOk = isValidBillId(billId);
+    return _PersianDigitsField(
+      key: ValueKey(billId),
+      label: label ?? s.paymentId, maxDigits: 13, format: (d) => d, valid: (d) => isValidPaymentId(billId, d), invalidText: s.badPaymentId,
+      validateWhen: (d) => billOk && d.length >= 6,
+      trailing: (d) {
+        final info = parseBill(billId, d);
+        if (info == null) return null;
+        final amount = rial ? info.amount : info.amount ~/ 10;
+        return '${formatNumber(amount, persianDigits: persianDigits)} ${rial ? (s.en ? 'Rial' : 'ریال') : s.toman}';
+      },
+      helper: (d) => billOk ? null : s.needBill,
+      onChanged: onChanged, initialValue: initialValue, persianDigits: persianDigits, required: required, hint: persianDigits ? '۰۰۰۰۰۰۰۰' : '00000000',
+    );
   }
 }

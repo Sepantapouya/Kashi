@@ -199,9 +199,13 @@ export const component = {
   check: { "line-height": "1.25rem" },
   checkbox: { size: { md: "1.125rem", lg: "1.25rem" }, radius: r(0.3125) },
   clock: { size: "16rem" },
+  // ارتفاع صحنهٔ برش تصویر
+  cropper: { height: "20rem" },
   // md: دیالوگ وسط صفحه؛ lg: دیالوگ پایین و شیت
   dialog: { width: { md: "30rem", lg: "40rem" } },
   drawer: { width: "26rem" },
+  // پهنای هر روز، ارتفاع هر ردیف و پهنای ستون نام کارها در گانت
+  gantt: { day: "2.5rem", row: "2.75rem", "label-width": "11rem" },
   heatmap: { cell: "0.75rem" },
   listbox: { "max-height": "18rem" },
   menu: { "min-width": "12rem" },
@@ -219,6 +223,8 @@ export const component = {
   rte: { "max-height": "28rem" },
   sched: { height: "36rem" },
   sheet: { height: "50dvh" },
+  // ارتفاع کادر امضا
+  signature: { height: "11rem" },
   sidenav: { width: "17rem", "item-height": "2.5rem" },
   step: { size: "2rem" },
   swatch: { size: { sm: "2.5rem", md: "3.5rem", lg: "4.5rem" } },
@@ -229,6 +235,8 @@ export const component = {
   toast: { width: "24rem" },
   tooltip: { "max-width": "16rem" },
   tree: { indent: "1.25rem", "row-height": "2.25rem" },
+  // ارتفاع پیش‌فرض فهرست مجازی
+  vlist: { height: "24rem" },
 };
 
 

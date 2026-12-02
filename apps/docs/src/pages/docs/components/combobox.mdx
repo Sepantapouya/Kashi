@@ -6,6 +6,7 @@ description: فیلد جستجو با فهرست پیشنهادها (Combobox)؛
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import { ComboboxDemo, ComboboxRichDemo } from "../../../components/demos";
+import { PersianSearchDemo } from "../../../components/demos-pro";
 
 ```tsx
 import { Combobox } from "@kashi-ui/react";
@@ -48,6 +49,14 @@ import { Combobox } from "@kashi-ui/react";
 ]} />
 
 ابزارهای `defaultFilter`، `searchText` و `highlight` هم صادر شده‌اند تا در جستجوهای خودتان استفاده کنید.
+
+## جستجوی فارسی
+
+فیلتر پیش‌فرض با [جستجوی فارسی کاشی](/docs/persian/utilities/#جستجوی-فارسی) کار می‌کند: «ي» و «ك» عربی با «ی» و «ک» یکی‌اند، نیم‌فاصله نادیده گرفته می‌شود، فینگلیش پیدا می‌شود («mamad» ← «ممد»، «ali» ← «علی») و متنی که با صفحه‌کلید انگلیسی تایپ شده («hdvhk» ← «ایران») هم جواب می‌دهد. `MultiSelect` و `CommandPalette` هم همین را دارند. برای جستجوی دیگری `filter` بدهید.
+
+<Demo html={false} code={`<Combobox label="جستجوی همکار" options={people} placeholder="mamad، ali یا hdvhk را امتحان کنید" />`}>
+  <PersianSearchDemo client:load />
+</Demo>
 
 ## کیبورد
 

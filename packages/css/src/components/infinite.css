@@ -1,0 +1,25 @@
+/* بارگذاری پیوسته و فهرست مجازی
+ * <div class="k-infinite"><div class="k-infinite__items">…</div><div class="k-infinite__loader">…</div><p class="k-infinite__end">…</p></div>
+ * <div class="k-vlist" role="list"><div class="k-vlist__space"><div class="k-vlist__item" role="listitem">…</div></div></div>
+ * متغیر: --k-vlist-height ارتفاع فهرست مجازی */
+.k-infinite { display: grid; gap: var(--k-space-3); min-inline-size: 0; }
+.k-infinite--scroll { overflow-y: auto; overscroll-behavior: contain; }
+.k-infinite--scroll:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; }
+.k-infinite__items { display: grid; gap: inherit; }
+.k-infinite__items > * { animation: k-infinite-in var(--k-duration-normal) var(--k-ease-emphasized) both; }
+.k-infinite__loader { display: grid; gap: var(--k-space-3); }
+.k-infinite__sk { display: block; block-size: 3.5rem; border-radius: var(--k-radius-lg); }
+.k-infinite__sk:nth-child(2) { opacity: 0.7; }
+.k-infinite__sk:nth-child(3) { opacity: 0.4; }
+.k-infinite__error { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--k-space-3); padding: var(--k-space-4); border-radius: var(--k-radius-lg); background: var(--k-bg-error-subtle); color: var(--k-text-error); font-size: var(--k-text-sm); }
+.k-infinite__more { display: flex; justify-content: center; }
+.k-infinite__end { display: flex; align-items: center; gap: var(--k-space-3); margin: 0; padding-block: var(--k-space-2); color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; }
+.k-infinite__end::before, .k-infinite__end::after { content: ""; flex: 1; border-block-start: 1px solid var(--k-border-secondary); }
+.k-infinite__sentinel { block-size: 1px; margin-block-start: -1px; }
+.k-vlist { position: relative; block-size: var(--k-vlist-height, var(--k-vlist-height-default)); overflow-y: auto; overscroll-behavior: contain; contain: strict; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-elevated); }
+.k-vlist:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; }
+.k-vlist__space { position: relative; inline-size: 100%; }
+.k-vlist__item { position: absolute; inset-block-start: 0; inset-inline: 0; }
+@keyframes k-infinite-in { from { opacity: 0; translate: 0 6px; } }
+@media (prefers-reduced-motion: reduce) { .k-infinite__items > * { animation: none; } }
+@media (forced-colors: active) { .k-vlist { border-color: CanvasText; } }

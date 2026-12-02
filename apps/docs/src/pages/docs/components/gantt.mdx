@@ -1,0 +1,60 @@
+---
+layout: ../../../layouts/Docs.astro
+title: نمودار گانت
+description: نمودار گانت با تقویم شمسی؛ ماه و روز شمسی، جمعه و تعطیلات رسمی، خط امروز، وابستگی کارها، پیشرفت، نقطهٔ عطف و جابه‌جایی با ماوس و کیبورد.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { GanttDemo } from "../../../components/demos-pro";
+
+```tsx
+import { Gantt } from "@kashi-ui/react";
+```
+
+## نمونه
+
+برنامهٔ پروژه با ماه‌های شمسی. جمعه‌ها و تعطیلات رسمی ایران هاشور خورده‌اند و خط «امروز» روی روز جاری است. نوارها پیشرفت هر کار را پر می‌کنند، فلش‌ها وابستگی را نشان می‌دهند و لوزی نقطهٔ عطف است (مثل «انتشار نسخهٔ ۱»). ستون نام کارها هنگام اسکرول افقی ثابت می‌ماند.
+
+<Demo html={false} code={`<Gantt
+  label="برنامهٔ پروژهٔ اپ فروشگاه"
+  tasks={[
+    { id: "research", name: "پژوهش کاربر", start, end, progress: 100 },
+    { id: "design", name: "طراحی رابط", start, end, progress: 60, dependsOn: ["research"] },
+    { id: "launch", name: "انتشار نسخهٔ ۱", start: day, end: day, milestone: true, dependsOn: ["qa"] },
+  ]}
+  onTaskChange={(task, { start, end }) => save(task.id, start, end)}
+/>`}>
+  <GanttDemo client:load />
+</Demo>
+
+## جابه‌جایی و تغییر طول
+
+با `onTaskChange` نمودار ویرایش‌پذیر می‌شود: نوار را بکشید تا جابه‌جا شود، لبهٔ پایانی‌اش را بکشید تا طولش عوض شود. همه‌چیز روی روزها می‌چسبد. با کیبورد هم: روی نوار Tab بزنید، <kbd>←</kbd> و <kbd>→</kbd> یک روز جابه‌جا می‌کنند (در راست‌به‌چپ، چپ یعنی جلوتر در زمان) و <kbd>Shift</kbd> + جهت طول را تغییر می‌دهد. بدون `onTaskChange` نمودار فقط‌خواندنی است و کلیک روی نوار `onTaskClick` را صدا می‌زند.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["tasks", "GanttTask[]", "", "{ id, name, start, end, progress?, color?, dependsOn?, milestone? }"],
+  ["onTaskChange", "(task, { start, end }) => void", "", "جابه‌جایی یا تغییر طول؛ بدون آن فقط‌خواندنی"],
+  ["onTaskClick", "(task) => void", "", ""],
+  ["from / to", "Date", "۳ روز پیش و ۵ روز پس از کارها", "بازهٔ نمودار"],
+  ["today", "Date", "امروز", "خط امروز"],
+  ["holidays", "boolean", "true", "رنگ تعطیلات رسمی (جمعه همیشه)"],
+  ["label / taskHeader", "string / ReactNode", '"نمودار گانت" / "کار"', ""],
+]} />
+
+<Vars rows={[
+  ["--k-gantt-day", "2.5rem", "پهنای هر روز"],
+  ["--k-gantt-row", "2.75rem", "ارتفاع هر ردیف"],
+  ["--k-gantt-label-width", "11rem", "ستون نام کارها"],
+  ["--k-gantt-color", "var(--k-brand-500)", "رنگ نوار (هر کار با color)"],
+  ["--k-gantt-height", "none", "ارتفاع بیشینه؛ بیشتر از آن اسکرول عمودی"],
+]} />
+
+## دسترس‌پذیری
+
+- نمودار یک `role="table"` است: هر کار یک ردیف با `rowheader` (نام و طول کار) و یک خانه با نوار.
+- هر نوار یک دکمه است با متن کامل «طراحی رابط، از ۶ آذر تا ۱۳ آذر ۱۴۰۵، ۶۰٪ انجام‌شده، وابسته به پژوهش کاربر». رنگ و جای نوار تنها راه فهمیدن نیست.
+- بعد از هر جابه‌جایی تاریخ تازه با `aria-live` اعلام می‌شود و فوکوس روی همان نوار می‌ماند.
+- نمودار پهن در ظرفی با اسکرول افقی است که با Tab فوکوس می‌گیرد. با `prefers-reduced-motion` پویانمایی رشد نوارها خاموش است.

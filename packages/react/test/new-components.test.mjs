@@ -101,3 +101,92 @@ test("TimePicker: فیلد ساعت، دکمهٔ باز کردن و مقدار �
   assert.match(html, /<input type="hidden" name="at" value="09:30"\/>/);
   assert.doesNotMatch(render(h(K.TimePicker, { label: "x", readOnly: true })), /aria-haspopup/);
 });
+
+test("BillIdInput و PaymentIdInput: نوع قبض، مبلغ و خطا", () => {
+  assert.match(render(h(K.BillIdInput, { defaultValue: "7748317800142" })), /k-bill__service" data-service="landline"[^>]*>تلفن ثابت/);
+  assert.doesNotMatch(render(h(K.BillIdInput, { defaultValue: "7748317800143" })), /k-bill__service/);
+  assert.match(render(h(K.PaymentIdInput, { billId: "7748317800142", defaultValue: "1770160" })), /۱٬۷۰۰ تومان/);
+  assert.match(render(h(K.PaymentIdInput, { billId: "" })), /اول شناسهٔ قبض را وارد کنید/);
+  assert.match(render(h(K.BillIdInput, { name: "bill", defaultValue: "۷۷۴۸۳۱۷۸۰۰۱۴۲" })), /name="bill" value="7748317800142"/);
+});
+
+test("DateRangePicker: میان‌برهای فصل و سال مالی", () => {
+  const html = render(h(K.DateRangePicker, { fiscalPresets: true, today: day }));
+  void html;
+  const labels = K.fiscalRangePresets({ today: day }).map((p) => p.label);
+  assert.deepEqual(labels, ["امروز", "۷ روز اخیر", "۳۰ روز اخیر", "این ماه", "ماه قبل", "فصل جاری", "فصل قبل", "سال مالی ۱۴۰۵", "سال مالی ۱۴۰۴"]);
+  const fy = K.fiscalRangePresets({ today: day, startMonth: 4 }).at(-2);
+  assert.equal(fy.label, "سال مالی ۱۴۰۵");
+  const r = fy.range(day);
+  assert.deepEqual([r.start.getFullYear(), r.start.getMonth() + 1, r.start.getDate()], [2026, 6, 22]);
+});
+
+test("Combobox: جستجوی فینگلیش و چیدمان اشتباه صفحه‌کلید", () => {
+  const opt = (label) => ({ value: label, label });
+  assert.equal(K.defaultFilter(opt("محمد"), "mohammad"), true);
+  assert.equal(K.defaultFilter(opt("ایران"), "hdvhk"), true);
+  assert.equal(K.defaultFilter(opt("كرمان"), "کرمان"), true);
+  assert.equal(K.defaultFilter(opt("تبریز"), "shiraz"), false);
+});
+
+test("Invoice: جمع، تخفیف، مالیات و مبلغ به حروف", () => {
+  const items = [{ description: "طراحی", quantity: 2, unitPrice: 5000000, discount: 100000 }, { description: "میزبانی", quantity: 1, unitPrice: 1000000 }];
+  assert.deepEqual(K.invoiceTotals(items, 10), { subtotal: 11000000, discount: 100000, taxable: 10900000, vat: 1090000, payable: 11990000 });
+  const html = render(h(K.Invoice, { number: "1001", date: day, seller: { name: "کاشی", economicCode: "10380284790" }, buyer: { name: "سارا" }, items, taxId: "A111222333444555666777" }));
+  assert.match(html, /صورتحساب فروش کالا و خدمات/);
+  assert.match(html, /۱۱٬۹۹۰٬۰۰۰/);
+  assert.match(html, /یازده میلیون و نهصد و نود هزار ریال/);
+  assert.match(html, /مالیات و عوارض ارزش افزوده \(۱۰٪\)/);
+  assert.match(html, /۱۶\/۰۸\/۱۴۰۵|۱۴۰۵\/۰۸\/۱۶/);
+  assert.match(render(h(K.Invoice, { variant: "proforma", number: "1", date: day, validUntil: day, seller: { name: "a" }, buyer: { name: "b" }, items: [] })), /پیش‌فاکتور/);
+});
+
+test("Gantt: سرستون شمسی، تعطیلی، وابستگی و نوار قابل کیبورد", () => {
+  const html = render(h(K.Gantt, {
+    tasks: [
+      { id: "a", name: "طراحی", start: new Date(2026, 10, 1), end: new Date(2026, 10, 5), progress: 40 },
+      { id: "b", name: "پیاده‌سازی", start: new Date(2026, 10, 6), end: new Date(2026, 10, 12), dependsOn: ["a"] },
+      { id: "m", name: "تحویل", start: new Date(2026, 10, 13), end: new Date(2026, 10, 13), milestone: true },
+    ],
+    today: day, onTaskChange() {},
+  }));
+  assert.match(html, /آبان ۱۴۰۵/);
+  assert.match(html, /role="table"/);
+  assert.match(html, /aria-label="طراحی، از [^"]+، ۴۰٪ انجام‌شده"/);
+  assert.match(html, /وابسته به طراحی/);
+  assert.match(html, /class="k-gantt__dep"/);
+  assert.match(html, /data-milestone/);
+  assert.match(html, /data-off/);
+  assert.match(html, /k-gantt__now/);
+});
+
+test("SignaturePad، ImageCropper، InfiniteScroll، VirtualList و DataTable حرفه‌ای", () => {
+  const sig = render(h(K.SignaturePad, { label: "امضای قرارداد", name: "sig", required: true }));
+  assert.match(sig, /role="radiogroup"/);
+  assert.match(sig, /aria-label="کادر امضا، امضا خالی است\."/);
+  assert.match(sig, /name="sig"/);
+  assert.match(render(h(K.ImageCropper, { src: "/a.jpg", shape: "circle" })), /data-shape="circle"[\s\S]*role="application"[\s\S]*type="range"/);
+  const inf = render(h(K.InfiniteScroll, { hasMore: true, loading: true, onLoadMore() {}, label: "اخبار" }, h("article", null, "x")));
+  assert.match(inf, /role="feed" aria-label="اخبار" aria-busy="true"/);
+  assert.match(inf, /در حال بارگذاری موارد بیشتر/);
+  assert.match(render(h(K.InfiniteScroll, { hasMore: false, onLoadMore() {} }, "x")), /همهٔ موارد نمایش داده شد/);
+  const vl = render(h(K.VirtualList, { items: Array.from({ length: 10000 }, (_, i) => `مورد ${i}`), renderItem: (x) => x, estimateSize: 40 }));
+  assert.match(vl, /role="list" aria-label="فهرست ۱۰۰۰۰ موردی"/);
+  assert.match(vl, /aria-setsize="10000"/);
+  assert.ok((vl.match(/role="listitem"/g) ?? []).length < 40, "فقط موردهای دیده‌شده ساخته می‌شوند");
+  assert.match(vl, /block-size:400000px/);
+  const dt = render(h(K.DataTable, {
+    caption: "سفارش‌ها", getRowId: (r) => r.id, exportable: true, onCellEdit() {},
+    rows: [{ id: "1", name: "الف", total: 10 }],
+    columns: [{ key: "name", header: "نام", pin: "start" }, { key: "total", header: "مبلغ", numeric: true, editable: true }],
+  }));
+  assert.match(dt, /k-table--pinned/);
+  assert.match(dt, /k-table__pin/);
+  assert.match(dt, /خروجی اکسل/);
+  assert.match(dt, /class="k-table__editable" role="button" tabindex="0"/);
+});
+
+test("xlsx: React همان نویسندهٔ persian را صادر می‌کند", () => {
+  const b = K.toXlsx(["a"], [[1]]);
+  assert.equal(b[0], 0x50);
+});

@@ -69,7 +69,9 @@ test("PersianInput: یک فیلد برای همهٔ نوع‌ها با برچس�
   assert.match(render(h(K.PersianInput, { kind: "postal", label: "کد پستی محل کار" })), />کد پستی محل کار</);
   assert.match(render(h(K.PersianInput, { kind: "text", defaultValue: "sghl" })), /«سلام»/);
   assert.doesNotMatch(render(h(K.PersianInput, { kind: "mobile", "aria-label": "موبایل" })), /<label/);
-  assert.equal(Object.keys(K.PERSIAN_INPUT_LABELS).length, 14);
+  assert.equal(Object.keys(K.PERSIAN_INPUT_LABELS).length, 16);
+  assert.match(render(h(K.PersianInput, { kind: "bill-id", defaultValue: "7748317800142" })), /تلفن ثابت/);
+  assert.match(render(h(K.PersianInput, { kind: "payment-id", billId: "7748317800142", defaultValue: "1770160", unit: "rial" })), /۱۷٬۰۰۰ ریال/);
   assert.match(render(h(K.PersianInput, { kind: "sayad", defaultValue: "1234567890123456" })), /value="۱۲۳۴ ۵۶۷۸ ۹۰۱۲ ۳۴۵۶"/);
   assert.match(render(h(K.PersianInput, { kind: "economic-code", defaultValue: "10380284790" })), /شخص حقوقی/);
   assert.match(render(h(K.PersianInput, { kind: "tax-id", defaultValue: "a11-23" })), /value="A1123"/);

@@ -1,7 +1,8 @@
 // نمونه‌های صفحهٔ آزمایشگاه /test/spec/<slug>/ که scripts/spec-media.mjs از آن‌ها عکس، ویدیو و اندازه می‌گیرد.
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { Gantt, ImageCropper, InfiniteScroll, Invoice, SignaturePad, VirtualList, type GanttTask } from "@kashi-ui/react";
 import { ActivityHeatmap, AddressForm, AppointmentPicker, BusinessHours, DateRangePicker, IranMap, KeyboardFixInput, MobileInput, NationalIdInput, PaymentReceipt, ProvinceSelect, BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "@kashi-ui/icons/react";
@@ -783,6 +784,104 @@ FIXTURES.tour = {
   anatomy: <Clicked sel=".k-btn--primary"><TourDemo /></Clicked>,
   states: { step: <Clicked sel=".k-btn--primary"><TourDemo /></Clicked> },
   motion: { steps: <TourDemo /> },
+};
+
+// ———————————————— ابزارهای ایرانی و کامپوننت‌های حرفه‌ای (۲.۲۵)
+/** data-target را بعد از رندر روی یک بخش داخلی می‌گذارد (کامپوننت خودش این ویژگی را به آن بخش نمی‌دهد) */
+let markN = 0;
+function Mark({ sel, children }: { sel: string; children: ReactNode }) {
+  const [id] = useState(() => `mark-${++markN}`);
+  useEffect(() => {
+    const set = () => document.querySelector(`[data-mark="${id}"] ${sel}`)?.setAttribute("data-target", "");
+    set();
+    const t = setTimeout(set, 30);
+    return () => clearTimeout(t);
+  }, [id, sel]);
+  return <div data-mark={id}>{children}</div>;
+}
+const gd = (m: number, d: number) => new Date(2026, m - 1, d);
+const GANTT: GanttTask[] = [
+  { id: "a", name: "پژوهش کاربر", start: gd(11, 2), end: gd(11, 5), progress: 100, color: "var(--k-nemoodar-1)" },
+  { id: "b", name: "طراحی رابط", start: gd(11, 6), end: gd(11, 11), progress: 60, color: "var(--k-nemoodar-2)", dependsOn: ["a"] },
+  { id: "c", name: "پیاده‌سازی", start: gd(11, 12), end: gd(11, 18), progress: 10, color: "var(--k-nemoodar-3)", dependsOn: ["b"] },
+  { id: "d", name: "انتشار", start: gd(11, 20), end: gd(11, 20), milestone: true, color: "var(--k-nemoodar-5)", dependsOn: ["c"] },
+];
+function GanttLab({ editable = true }: { editable?: boolean }) {
+  const [tasks, setTasks] = useState(GANTT);
+  // پهنای روز کوچک‌تر تا همهٔ کارها در قاب ۴۴rem جا شوند
+  return (
+    <div style={{ "--k-gantt-day": "1.55rem", "--k-gantt-label-width": "9rem" } as CSSProperties}>
+      <Gantt tasks={tasks} today={gd(11, 7)} from={gd(11, 1)} to={gd(11, 21)} label="برنامهٔ پروژه"
+        onTaskChange={editable ? (t, c) => setTasks((l) => l.map((x) => (x.id === t.id ? { ...x, ...c } : x))) : undefined} />
+    </div>
+  );
+}
+FIXTURES.gantt = {
+  anatomy: W("44rem", <GanttLab />),
+  states: { default: W("44rem", <GanttLab />), readonly: W("44rem", <GanttLab editable={false} />), focus: W("44rem", <Mark sel=".k-gantt__bar"><GanttLab /></Mark>) },
+  motion: { keyboard: W("44rem", <GanttLab />) },
+};
+
+const sig = (props: Record<string, unknown> = {}) => W("26rem", <SignaturePad label="امضای قرارداد" required {...props} />);
+function TypedSignature() {
+  useEffect(() => {
+    const t = setTimeout(() => {
+      document.querySelector<HTMLElement>("[data-lab-state=typed] [role=radio]:last-child")?.click();
+      setTimeout(() => {
+        const input = document.querySelector<HTMLInputElement>("[data-lab-state=typed] .k-signature__typed-input");
+        if (!input) return;
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "سارا محمدی");
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }, 60);
+    }, 50);
+    return () => clearTimeout(t);
+  }, []);
+  return sig();
+}
+FIXTURES["signature-pad"] = {
+  anatomy: sig({ defaultStrokes: [[[0.12, 0.6, 0.5], [0.2, 0.35, 0.5], [0.28, 0.62, 0.4], [0.36, 0.3, 0.5], [0.46, 0.6, 0.45], [0.56, 0.4, 0.5], [0.68, 0.58, 0.4], [0.82, 0.45, 0.5]]] }),
+  states: { empty: sig(), typed: <TypedSignature />, error: sig({ error: "برای ثبت قرارداد امضا لازم است." }), disabled: sig({ disabled: true }) },
+  motion: { type: W("26rem", <Mark sel=".k-signature__mode:last-child"><SignaturePad label="امضای قرارداد" /></Mark>) },
+};
+const CROP_SRC = "/og.png";
+FIXTURES["image-cropper"] = {
+  anatomy: W("24rem", <ImageCropper src={CROP_SRC} alt="تصویر نمونه" shape="circle" defaultValue={{ zoom: 1.3 }} />),
+  states: {
+    circle: W("24rem", <ImageCropper src={CROP_SRC} alt="تصویر نمونه" shape="circle" />),
+    wide: W("24rem", <ImageCropper src={CROP_SRC} alt="تصویر نمونه" aspect={16 / 9} />),
+    focus: W("24rem", <div><ImageCropper src={CROP_SRC} alt="تصویر نمونه" shape="circle" /></div>),
+  },
+  motion: { keyboard: W("24rem", <ImageCropper src={CROP_SRC} alt="تصویر نمونه" shape="circle" />) },
+};
+
+const VL_ITEMS = Array.from({ length: 10000 }, (_, i) => `مخاطب ${formatNumber(i + 1)}`);
+const vlist = () => W("22rem", (
+  <VirtualList items={VL_ITEMS} estimateSize={44} fixedSize height="15rem" label="۱۰٬۰۰۰ مخاطب"
+    renderItem={(t) => <div style={{ padding: "0.625rem 1rem", borderBlockEnd: "1px solid var(--k-border-secondary)" }}>{t}</div>} />
+));
+FIXTURES["virtual-list"] = { anatomy: vlist(), states: { default: vlist() }, motion: { scroll: vlist() } };
+
+const post = (n: number) => <div key={n} className="k-card" style={{ padding: "0.75rem 1rem" }}>خبر شمارهٔ {formatNumber(n)}</div>;
+const inf = (props: Record<string, unknown>) => W("22rem", <InfiniteScroll hasMore onLoadMore={() => {}} label="خبرها" {...props}>{[1, 2].map(post)}</InfiniteScroll>);
+FIXTURES["infinite-scroll"] = {
+  anatomy: W("22rem", <div style={{ display: "grid", gap: "0.75rem" }}>{inf({ loading: true })}{inf({ error: true })}</div>),
+  states: { loading: inf({ loading: true }), error: inf({ error: true }), end: inf({ hasMore: false }), button: inf({ mode: "button" }) },
+  motion: {},
+};
+
+const INV = {
+  number: "۱۴۰۵-۰۴۷", date: gd(11, 30),
+  seller: { name: "شرکت کاشی", economicCode: "10380284790" },
+  buyer: { name: "فروشگاه آفتاب", economicCode: "10103265743" },
+  items: [{ description: "طراحی رابط کاربری", quantity: 40, unitPrice: 4_500_000, discount: 5_000_000 }],
+};
+FIXTURES["fa-invoice"] = {
+  anatomy: W("34rem", <Invoice {...INV} buyer={{ name: "فروشگاه آفتاب" }} />),
+  states: {
+    official: W("34rem", <Invoice {...INV} taxId="A11B22C33D44E55F66G777" printButton={false} />),
+    proforma: W("34rem", <Invoice {...INV} variant="proforma" validUntil={gd(12, 15)} signatures={false} printButton={false} />),
+  },
+  motion: {},
 };
 
 export default function SpecLab({ slug }: { slug: string }) {

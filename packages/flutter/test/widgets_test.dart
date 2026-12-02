@@ -72,6 +72,20 @@ void main() {
     expect(out, 1250000);
   });
 
+  testWidgets('bill ID field names the service; payment ID shows the amount', (tester) async {
+    await tester.pumpWidget(app(const BillIdField()));
+    await tester.enterText(find.byType(TextFormField), '7748317800142');
+    await tester.pump();
+    expect(find.text('تلفن ثابت'), findsOneWidget);
+    await tester.pumpWidget(app(const PaymentIdField(billId: '')));
+    await tester.pump();
+    expect(find.text('اول شناسهٔ قبض را وارد کنید.'), findsOneWidget);
+    await tester.pumpWidget(app(const PaymentIdField(billId: '7748317800142')));
+    await tester.enterText(find.byType(TextFormField), '1770160');
+    await tester.pump();
+    expect(find.text('۱٬۷۰۰ تومان'), findsOneWidget);
+  });
+
   testWidgets('Jalali calendar starts on Saturday and selects a day', (tester) async {
     DateTime? picked;
     final selected = toGregorian(1404, 1, 1); // a Friday

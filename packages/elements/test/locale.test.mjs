@@ -6,6 +6,13 @@ K.setLocale("en");
 
 // ویژگی‌های کمینه برای هر عنصر تا متن‌های داخلی‌اش ساخته شوند
 const ATTRS = {
+  "kashi-bill-id": 'value="7748317800142"',
+  "kashi-payment-id": 'bill-id="7748317800142" value="1770160"',
+  "kashi-signature-pad": 'label="Signature"',
+  "kashi-image-cropper": 'src="a.jpg" alt="Photo"',
+  "kashi-gantt": 'today="2026-11-03" editable tasks=\'[{"id":"a","name":"Design","start":"2026-11-01","end":"2026-11-05","progress":40},{"id":"b","name":"Build","start":"2026-11-06","end":"2026-11-12","dependsOn":["a"]}]\'',
+  "kashi-invoice": 'data=\'{"number":"1001","date":"2026-11-07","seller":{"name":"Kashi Co.","economicCode":"10380284790"},"buyer":{"name":"Sara"},"items":[{"description":"Design","quantity":2,"unitPrice":5000000,"discount":1000}]}\'',
+  "kashi-infinite-scroll": "has-more loading",
   "kashi-input": 'label="Name" optional clearable type="password" value="x" show-count maxlength="10"',
   "kashi-banner": "dismissible",
   "kashi-price": 'value="1250000" min="2000000"',

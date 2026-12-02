@@ -98,6 +98,35 @@ fixPersianText("كتاب ها را مي خوانم ?").text; // "کتاب‌ها
 fixKeyboardLayout("sghl");                     // "سلام" (صفحه‌کلید انگلیسی به فارسی)
 ```
 
+## جستجوی فارسی
+
+`persianMatch` و `persianFilter` همان جستجویی‌اند که `Combobox`، `MultiSelect`، `CommandPalette` و `SearchSuggest` کاشی با آن کار می‌کنند. «ي/ی» و «ك/ک» را یکی می‌داند و نیم‌فاصله و اعراب را نادیده می‌گیرد. فینگلیش را با اسکلت صامت‌ها پیدا می‌کند، پس با «mamad» به «ممد» و با «mohammad» به «محمد» می‌رسید. متنی را هم که با صفحه‌کلید انگلیسی تایپ شده («hdvhk») به «ایران» برمی‌گرداند.
+
+```ts
+import { persianMatch, persianFilter, normalizeForSearch } from "@kashi-ui/persian";
+
+persianFilter(["شیراز", "تهران", "شهرکرد"], "sh");  // ["شیراز", "شهرکرد"]
+persianFilter(contacts, "mamad", (c) => c.name);     // ممد، محمد…
+persianMatch("hdvhk", "ایران");                      // > 0
+normalizeForSearch("كتاب‌ها");                       // "کتابها"
+```
+
+امتیاز: شروع متن ۴، شروع یک واژه ۳، هر جای متن ۲ و تطبیق آوایی ۰٫۸ تا ۱٫۶؛ `persianFilter` بهترین‌ها را اول می‌آورد.
+
+## قبض، سال مالی و اکسل
+
+```ts
+import { isValidBillId, parseBill, fiscalYearRange, seasonRange, toXlsx } from "@kashi-ui/persian";
+
+isValidBillId("7748317800142");             // true، نوع: تلفن ثابت
+parseBill("7748317800142", "1770160");      // { service: "landline", amount: 17000, year: 7, period: 1 }
+fiscalYearRange(1405, 4);                   // سال مالی تیرماهی
+seasonRange(1405, 1);                       // بهار ۱۴۰۵
+toXlsx(["نام", "تاریخ"], [["سارا", new Date()]]); // Uint8Array فایل xlsx راست‌به‌چپ با تاریخ شمسی
+```
+
+`toXlsx` بدون هیچ کتابخانه‌ای یک فایل اکسل واقعی می‌سازد: سطر اول پررنگ و ثابت، برگهٔ راست‌به‌چپ، عددها عدد (تا در اکسل جمع شوند) و `Date` به تاریخ شمسی. در مرورگر `downloadXlsx` از `@kashi-ui/react` همان را دانلود می‌کند. [جدول داده](/docs/components/table/#export) دکمهٔ آن را دارد.
+
 ## مبلغ
 
 ```ts

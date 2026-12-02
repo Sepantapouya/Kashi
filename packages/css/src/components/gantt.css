@@ -1,0 +1,101 @@
+/* نمودار گانت با تقویم شمسی
+ * <div class="k-gantt"><div class="k-gantt__scroll"><div class="k-gantt__grid">…<div class="k-gantt__row"><div class="k-gantt__name">…</div><div class="k-gantt__track"><button class="k-gantt__bar">…</button></div></div></div></div></div>
+ * متغیرها: --k-gantt-day پهنای هر روز  --k-gantt-row ارتفاع ردیف  --k-gantt-label-width ستون نام کارها  --k-gantt-color رنگ نوار  --k-gantt-height ارتفاع بیشینه */
+.k-gantt {
+  --_day: var(--k-gantt-day, var(--k-gantt-day-default));
+  --_row: var(--k-gantt-row, var(--k-gantt-row-default));
+  --_label: var(--k-gantt-label-width, var(--k-gantt-label-width-default));
+  min-inline-size: 0;
+}
+.k-gantt__scroll { max-block-size: var(--k-gantt-height, none); overflow: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-surface); background: var(--k-bg-elevated); box-shadow: var(--k-shadow-xs), var(--k-highlight); overscroll-behavior-inline: contain; }
+.k-gantt__scroll:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; }
+.k-gantt__grid { position: relative; display: grid; grid-template-columns: var(--_label) calc(var(--_day) * var(--k-gantt-days)); inline-size: max-content; min-inline-size: 100%; }
+.k-gantt__head, .k-gantt__row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; }
+.k-gantt__head { position: sticky; inset-block-start: 0; z-index: calc(var(--k-z-sticky) + 1); background: var(--k-bg-elevated); box-shadow: 0 1px 0 var(--k-border-secondary); }
+.k-gantt__corner, .k-gantt__name { position: sticky; inset-inline-start: 0; z-index: var(--k-z-sticky); background: var(--k-bg-elevated); border-inline-end: 1px solid var(--k-border-secondary); }
+.k-gantt__corner { display: flex; align-items: end; padding: var(--k-space-2) var(--k-space-4); color: var(--k-text-tertiary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
+.k-gantt__months, .k-gantt__days { display: grid; grid-template-columns: repeat(var(--k-gantt-days), var(--_day)); }
+.k-gantt__month { overflow: hidden; padding: var(--k-space-2) var(--k-space-2) var(--k-space-1); border-inline-start: 1px solid var(--k-border-secondary); color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); white-space: nowrap; text-overflow: ellipsis; }
+.k-gantt__day { display: grid; place-items: center; block-size: 1.75rem; color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-variant-numeric: tabular-nums; }
+.k-gantt__day[data-first] { box-shadow: inset 1px 0 0 var(--k-border-secondary); }
+.k-gantt__day[data-off] { color: var(--k-text-error); }
+.k-gantt__day[data-today] { margin: 2px; border-radius: var(--k-radius-full); background: var(--k-bg-brand); color: var(--k-text-on-brand); font-weight: var(--k-weight-semibold); }
+.k-gantt__row { transition: background-color var(--k-duration-fast); }
+.k-gantt__row:hover, .k-gantt__row:hover .k-gantt__name { background: var(--k-bg-hover); }
+.k-gantt__row:hover .k-gantt__name { background: color-mix(in srgb, var(--k-bg-elevated), var(--k-text-primary) 3%); }
+.k-gantt__name { display: flex; align-items: center; gap: var(--k-space-2); min-inline-size: 0; block-size: var(--_row); padding-inline: var(--k-space-4); border-block-start: 1px solid var(--k-border-secondary); }
+.k-gantt__dot { flex-shrink: 0; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--k-bg-brand); }
+.k-gantt__label { flex: 1; min-inline-size: 0; overflow: hidden; color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); white-space: nowrap; text-overflow: ellipsis; }
+.k-gantt__len { flex-shrink: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-gantt__track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--k-gantt-days), var(--_day));
+  block-size: var(--_row);
+  border-block-start: 1px solid var(--k-border-secondary);
+  background-image: linear-gradient(to right, color-mix(in srgb, var(--k-border-secondary) 60%, transparent) 1px, transparent 1px);
+  background-size: var(--_day) 100%;
+}
+.k-gantt__off { grid-row: 1; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--k-text-error) 6%, transparent) 6px 7px); }
+.k-gantt__bar {
+  --_c: var(--k-gantt-color, var(--k-brand-500));
+  position: absolute;
+  inset-block: 0.5rem;
+  inset-inline-start: calc(var(--start) * var(--_day) + 2px);
+  z-index: var(--k-z-raised);
+  display: flex;
+  align-items: center;
+  inline-size: calc(var(--len) * var(--_day) - 4px);
+  min-inline-size: 0.75rem;
+  overflow: hidden;
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  background: color-mix(in srgb, var(--_c) 22%, var(--k-bg-elevated));
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--_c) 45%, transparent);
+  color: var(--k-text-primary);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  transition: inset-inline-start var(--k-duration-normal) var(--k-ease-emphasized), inline-size var(--k-duration-normal) var(--k-ease-emphasized), translate var(--k-duration-fast), box-shadow var(--k-duration-fast);
+  animation: k-gantt-grow var(--k-duration-slow) var(--k-ease-emphasized) both;
+  transform-origin: 100% 50%;
+}
+.k-gantt__bar:dir(ltr) { transform-origin: 0 50%; }
+.k-gantt__bar:hover { translate: 0 -1px; box-shadow: inset 0 0 0 1px var(--_c), var(--k-shadow-sm); }
+.k-gantt__bar:focus-visible { outline: 2px solid transparent; box-shadow: inset 0 0 0 1px var(--_c), var(--k-ring-brand); }
+.k-gantt__bar[data-dragging] { z-index: calc(var(--k-z-raised) + 1); box-shadow: inset 0 0 0 1px var(--_c), var(--k-shadow-lg); cursor: grabbing; transition: none; }
+.k-gantt__fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--progress); background: var(--_c); transition: inline-size var(--k-duration-slow) var(--k-ease-emphasized); }
+.k-gantt__bar[data-done] .k-gantt__fill { inline-size: 100%; }
+.k-gantt__text { position: relative; overflow: hidden; padding-inline: var(--k-space-2); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); white-space: nowrap; text-overflow: ellipsis; mix-blend-mode: normal; }
+.k-gantt__bar[data-done] .k-gantt__text { color: var(--k-text-on-brand); }
+.k-gantt__grip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 8px; cursor: ew-resize; }
+.k-gantt__grip::after { content: ""; position: absolute; inset-block: 30%; inset-inline-end: 3px; inline-size: 2px; border-radius: 1px; background: currentColor; opacity: 0; transition: opacity var(--k-duration-fast); }
+.k-gantt__bar:hover .k-gantt__grip::after { opacity: 0.45; }
+.k-gantt__bar[data-milestone] { inset-block: auto; inset-block-start: 50%; inline-size: calc(var(--_day) * 0.55); min-inline-size: 0; aspect-ratio: 1; translate: calc(var(--_day) * 0.2) -50%; rotate: 45deg; border-radius: 3px; background: var(--_c); animation: k-gantt-pop var(--k-duration-slow) var(--k-ease-spring) both; }
+.k-gantt__bar[data-milestone]:hover { translate: calc(var(--_day) * 0.2) calc(-50% - 1px); }
+.k-gantt__bar[data-milestone]:dir(rtl) { translate: calc(var(--_day) * -0.2) -50%; }
+/* وابستگی: از پایان کار قبلی تا شروع این کار */
+.k-gantt__dep {
+  position: absolute;
+  inset-inline-start: calc(var(--from) * var(--_day) - 2px);
+  inline-size: max(0.5rem, calc((var(--to) - var(--from)) * var(--_day) - 0.25rem));
+  inset-block-end: 50%;
+  block-size: calc(var(--rows) * var(--_row));
+  border-block-start: 1.5px solid var(--k-text-quaternary);
+  border-inline-end: 1.5px solid var(--k-text-quaternary);
+  border-start-end-radius: 6px;
+  pointer-events: none;
+}
+.k-gantt__dep::after { content: ""; position: absolute; inset-block-end: -3px; inset-inline-end: -4.5px; inline-size: 6px; block-size: 6px; border-radius: 50%; background: var(--k-text-quaternary); }
+.k-gantt__dep[data-below] { inset-block-end: auto; inset-block-start: 50%; border-block-start: 0; border-block-end: 1.5px solid var(--k-text-quaternary); border-start-end-radius: 0; border-end-end-radius: 6px; }
+.k-gantt__dep[data-below]::after { inset-block-end: auto; inset-block-start: -3px; }
+.k-gantt__dep[data-backward] { display: none; }
+/* خط امروز */
+.k-gantt__now { position: absolute; inset-block: 0; inset-inline-start: calc(var(--_label) + (var(--today) + 0.5) * var(--_day) - 1px); z-index: var(--k-z-raised); inline-size: 2px; background: var(--k-bg-brand); pointer-events: none; }
+/* متن «امروز» فقط برای خواندن کد است؛ روز امروز در سرستون با دایرهٔ برند مشخص است */
+.k-gantt__now span { display: none; }
+@keyframes k-gantt-grow { from { scale: 0.2 1; opacity: 0; } }
+@keyframes k-gantt-pop { from { scale: 0; } }
+@media (prefers-reduced-motion: reduce) { .k-gantt__bar, .k-gantt__fill { animation: none; transition: none; } }
+@media (forced-colors: active) { .k-gantt__bar { border: 1px solid CanvasText; } .k-gantt__fill, .k-gantt__now, .k-gantt__bar[data-milestone] { background: Highlight; forced-color-adjust: none; } }

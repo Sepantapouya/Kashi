@@ -713,6 +713,55 @@ function buildForms() {
     });
   }));
 
+  safe("SignaturePad", () => section(root, "Signature pad · امضا", "کادر امضا با ماوس، قلم و لمس؛ «تایپ امضا» برای کیبورد و صفحه‌خوان.", (h) => {
+    componentSet(h, "Signature pad", {
+      axes: { State: ["Empty", "Signed", "Typed", "Error"] },
+      build: (p) => {
+        const pad = F({ name: "Pad", dir: "none", w: FIELD_W + 60, h: 176, radius: "radius/lg", fill: "bg-elevated", stroke: p.State === "Error" ? "border-error" : "border-primary", dash: p.State === "Empty" || p.State === "Error" ? [4, 4] : undefined }, [
+          R({ w: FIELD_W + 12, h: 1, fill: "border-secondary", name: "Line", x: 24, y: 126 }),
+          T("×", { style: "Text sm/Regular", color: "text-quaternary", name: "Mark", x: FIELD_W + 22, y: 106 }),
+          p.State === "Signed" && T("سارا محمدی", { style: "Text xl/Semibold", color: "text-primary", size: 34, name: "Ink", x: 70, y: 62 }),
+          p.State === "Typed" && T("سارا محمدی", { style: "Text xl/Semibold", color: "text-primary", size: 36, name: "Typed", x: 80, y: 60 }),
+          p.State === "Empty" && T("با ماوس، قلم یا انگشت داخل کادر امضا کنید.", { style: "Text sm/Regular", color: "text-quaternary", name: "Placeholder", x: 70, y: 76 }),
+          (p.State === "Signed" || p.State === "Typed") && F({ name: "Tools", dir: "H", gap: 4, x: 12, y: 12 }, [F({ name: "Clear", dir: "H", px: "space/2", h: 32, cross: "center", radius: "radius/md", fill: "bg-elevated", stroke: "border-secondary" }, [T("پاک کردن", { style: "Text sm/Regular", color: "text-secondary" })])]),
+        ].filter(Boolean));
+        return F({ name: "Signature pad", dir: "V", gap: "space/1.5", w: FIELD_W + 60 }, [
+          T("امضای قرارداد", { style: "Text sm/Medium", color: "text-secondary" }),
+          F({ name: "Modes", dir: "H", gap: 2, p: 2, radius: "radius/md", fill: "bg-muted" }, [["رسم امضا", p.State !== "Typed"], ["تایپ امضا", p.State === "Typed"]].map(([t, on]) => F({ name: t, dir: "H", px: "space/3", h: 28, cross: "center", radius: "radius/sm", fill: on ? "bg-elevated" : undefined }, [T(t, { style: "Text sm/Medium", color: on ? "text-primary" : "text-tertiary" })]))),
+          pad,
+          T(p.State === "Error" ? "برای ثبت قرارداد امضا لازم است." : "با ماوس، قلم یا انگشت داخل کادر امضا کنید.", { style: "Text sm/Regular", color: p.State === "Error" ? "text-error" : "text-tertiary" }),
+        ]);
+      },
+      cols: 4,
+      docs: "signature-pad",
+    });
+  }));
+
+  safe("ImageCropper", () => section(root, "Image cropper · برش تصویر", "کادر ثابت با تاریکی بیرون، خطوط یک‌سوم هنگام کشیدن و اسلایدر بزرگ‌نمایی.", (h) => {
+    componentSet(h, "Image cropper", {
+      axes: { Shape: ["Circle", "Rect 16:9"] },
+      build: (p) => {
+        const circle = p.Shape === "Circle";
+        const W = 360, H = 240, fw = circle ? 180 : 312, fh = circle ? 180 : 176;
+        return F({ name: "Image cropper", dir: "V", gap: "space/3", w: W }, [
+          F({ name: "Stage", dir: "none", w: W, h: H, radius: "radius/lg", fill: "lajvard/600", clip: true }, [
+            R({ w: W, h: H, fill: "firoozeh/400", name: "Image", x: 0, y: 0, opacity: 0.85 }),
+            R({ w: W, h: H, fill: [0, 0, 0, 1], name: "Dim", x: 0, y: 0, opacity: 0.55 }),
+            R({ w: fw, h: fh, ellipse: circle, radius: circle ? undefined : 6, fill: "firoozeh/400", stroke: [1, 1, 1, 1], sw: 2, name: "Frame", x: (W - fw) / 2, y: (H - fh) / 2 }),
+          ]),
+          F({ name: "Controls", dir: "H", gap: "space/2", w: "fill", cross: "center" }, [
+            F({ name: "Zoom out", dir: "H", w: 36, h: 36, align: "center", cross: "center", radius: "radius/md", stroke: "border-secondary" }, [I("minus", 18, "text-secondary")]),
+            F({ name: "Slider", dir: "H", h: 4, w: "fill", grow: true, radius: "radius/full", fill: "bg-muted" }, [R({ w: 90, h: 4, radius: 2, fill: "bg-brand", name: "Value" })]),
+            F({ name: "Zoom in", dir: "H", w: 36, h: 36, align: "center", cross: "center", radius: "radius/md", stroke: "border-secondary" }, [I("plus", 18, "text-secondary")]),
+            F({ name: "Rotate", dir: "H", w: 36, h: 36, align: "center", cross: "center", radius: "radius/md", stroke: "border-secondary" }, [I("rotate-cw", 18, "text-secondary")]),
+          ]),
+        ]);
+      },
+      cols: 2,
+      docs: "image-cropper",
+    });
+  }));
+
   safe("Form", () => section(root, "Form validation · اعتبارسنجی فرم", "useForm: خطای فارسی کنار هر فیلد و خلاصه بالای فرم پس از ارسال ناموفق.", (h) => {
     componentSet(h, "Form", {
       axes: { State: ["Default", "Errors"] },

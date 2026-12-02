@@ -308,3 +308,67 @@ test("ساعت کاری: باز بودن، بازهٔ شبانه، خطا و خ�
   assert.equal(P.summarizeHours(week), "شنبه تا چهارشنبه ۰۹:۰۰ تا ۱۷:۰۰؛ پنجشنبه ۰۹:۰۰ تا ۱۳:۰۰؛ جمعه تعطیل");
   assert.equal(P.summarizeHours(week, { locale: "en" }), "Saturday–Wednesday: 09:00–17:00; Thursday: 09:00–13:00; Friday: closed");
 });
+
+test("شناسهٔ قبض و پرداخت: رقم کنترل، نوع خدمت و مبلغ", () => {
+  assert.equal(P.isValidBillId("7748317800142"), true);
+  assert.equal(P.isValidBillId("7748317800143"), false);
+  assert.equal(P.isValidBillId("۷۷۴۸۳۱۷۸۰۰۱۴۲"), true);
+  assert.equal(P.billService("7748317800142"), "landline");
+  assert.equal(P.isValidPaymentId("7748317800142", "1770160"), true);
+  assert.equal(P.isValidPaymentId("7748317800142", "1770161"), false);
+  assert.deepEqual(P.parseBill("7748317800142", "1770160"), { service: "landline", amount: 17000, year: 7, period: 1 });
+  assert.equal(P.parseBill("1", "1770160"), null);
+});
+
+test("سال مالی و فصل شمسی", () => {
+  const ymd = (d) => P.formatJalali(d, { digits: "latin" });
+  const s = P.seasonRange(1405, 3);
+  assert.equal(ymd(s.from), "1405/07/01");
+  assert.equal(ymd(s.to), "1405/09/30");
+  const fy = P.fiscalYearRange(1403);
+  assert.equal(ymd(fy.from), "1403/01/01");
+  assert.equal(ymd(fy.to), "1403/12/30");
+  const fy4 = P.fiscalYearRange(1404, 4);
+  assert.equal(ymd(fy4.from), "1404/04/01");
+  assert.equal(ymd(fy4.to), "1405/03/31");
+  assert.equal(P.fiscalYearOf(P.toGregorian(1405, 2, 1), 4), 1404);
+  const presets = P.jalaliRangePresets(P.toGregorian(1405, 1, 10));
+  const by = Object.fromEntries(presets.map((p) => [p.id, `${ymd(p.from)}-${ymd(p.to)}`]));
+  assert.equal(by["last-month"], "1404/12/01-1404/12/29");
+  assert.equal(by["last-season"], "1404/10/01-1404/12/29");
+  assert.equal(by["this-fiscal-year"], "1405/01/01-1405/12/29");
+  assert.equal(by["last-7"], "1405/01/04-1405/01/10");
+});
+
+test("جستجوی فارسی: یکدست‌سازی، فینگلیش و چیدمان اشتباه", () => {
+  assert.ok(P.persianMatch("علي", "علی رضایی") > 0);
+  assert.ok(P.persianMatch("كتاب", "کتاب‌ها") > 0);
+  assert.ok(P.persianMatch("میخواهم", "می‌خواهم") > 0);
+  assert.ok(P.persianMatch("mamad", "ممد") > 0);
+  assert.ok(P.persianMatch("mohammad", "محمد حسینی") > 0);
+  assert.ok(P.persianMatch("ali", "علی") > 0);
+  assert.ok(P.persianMatch("khosro", "خسرو") > 0);
+  assert.ok(P.persianMatch("fatemeh", "فاطمه") > 0);
+  assert.ok(P.persianMatch("tehran", "تهران") > 0);
+  assert.ok(P.persianMatch("hdvhk", "ایران") > 0);
+  assert.equal(P.persianMatch("shiraz", "تبریز"), 0);
+  assert.equal(P.persianMatch("zz", "تهران"), 0);
+  assert.deepEqual(P.persianFilter(["کرج", "اصفهان", "تهران"], "تهر"), ["تهران"]);
+  assert.deepEqual(P.persianFilter(["شیراز", "تهران", "شهرکرد"], "sh"), ["شیراز", "شهرکرد"]);
+});
+
+test("xlsx: فایل zip معتبر با برگهٔ راست‌به‌چپ و تاریخ شمسی", () => {
+  const bytes = P.toXlsx(["نام", "مبلغ", "تاریخ"], [["علی", 1200, P.toGregorian(1405, 9, 11)], ["<x&y>", null, true]]);
+  assert.equal(bytes[0], 0x50); assert.equal(bytes[1], 0x4b);
+  const text = new TextDecoder().decode(bytes);
+  assert.ok(text.includes('rightToLeft="1"'));
+  assert.ok(text.includes("1405/09/11"));
+  assert.ok(text.includes("<v>1200</v>"));
+  assert.ok(text.includes("&lt;x&amp;y&gt;"));
+  assert.ok(text.includes("xl/worksheets/sheet1.xml"));
+});
+
+test("جستجوی فارسی: تطبیق داخل واژه فقط با صامت اول یکسان", () => {
+  assert.ok(P.persianMatch("mamad", "محمد") > 0);
+  assert.equal(P.persianMatch("mamad", "خسرو احمدی"), 0);
+});

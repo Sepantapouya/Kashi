@@ -1,0 +1,13 @@
+/* شناسهٔ قبض و پرداخت: نوع قبض و مبلغ کنار فیلد با نقطهٔ رنگی نوع خدمت */
+.k-bill__service { display: inline-flex; align-items: center; gap: var(--k-space-1_5); animation: k-bill-in var(--k-duration-normal) var(--k-ease-emphasized) both; }
+.k-bill__service::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--k-bill-color, var(--k-text-tertiary)); }
+.k-bill__service[data-service="water"] { --k-bill-color: var(--k-lajvard-500); }
+.k-bill__service[data-service="electricity"] { --k-bill-color: var(--k-zafaran-500); }
+.k-bill__service[data-service="gas"] { --k-bill-color: var(--k-anar-500); }
+.k-bill__service[data-service="landline"], .k-bill__service[data-service="mobile"] { --k-bill-color: var(--k-firoozeh-500); }
+.k-bill__service[data-service="municipality"], .k-bill__service[data-service="tax"] { --k-bill-color: var(--k-pesteh-500); }
+.k-bill__service[data-service="fine"] { --k-bill-color: var(--k-anar-600); }
+.k-bill__amount { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); font-variant-numeric: tabular-nums; animation: k-bill-in var(--k-duration-normal) var(--k-ease-emphasized) both; }
+@keyframes k-bill-in { from { opacity: 0; translate: 0 3px; } }
+@media (prefers-reduced-motion: reduce) { .k-bill__service, .k-bill__amount { animation: none; } }
+@media (forced-colors: active) { .k-bill__service::before { background: CanvasText; } }

@@ -5,7 +5,7 @@ export { toast } from "./toast.js";
 export { setLocale } from "./base.js";
 
 const MODULES: [string[], () => Promise<unknown>][] = [
-  [["kashi-national-id", "kashi-legal-id", "kashi-mobile", "kashi-landline", "kashi-card-number", "kashi-iban", "kashi-postal-code", "kashi-price", "kashi-sayad", "kashi-economic-code", "kashi-tax-id"], () => import("./inputs.js")],
+  [["kashi-national-id", "kashi-legal-id", "kashi-mobile", "kashi-landline", "kashi-card-number", "kashi-iban", "kashi-postal-code", "kashi-price", "kashi-sayad", "kashi-economic-code", "kashi-tax-id", "kashi-bill-id", "kashi-payment-id"], () => import("./inputs.js")],
   [["kashi-otp"], () => import("./fields.js")],
   [["kashi-combobox", "kashi-province-select", "kashi-city-select"], () => import("./combobox.js")],
   [["kashi-iran-map", "kashi-address-form"], () => import("./map.js")],
@@ -34,6 +34,10 @@ const MODULES: [string[], () => Promise<unknown>][] = [
   [["kashi-form"], () => import("./validate.js")],
   [["kashi-bank-card", "kashi-receipt", "kashi-date-tile"], () => import("./cards.js")],
   [["kashi-business-hours"], () => import("./hours.js")],
+  [["kashi-signature-pad", "kashi-image-cropper"], () => import("./capture.js")],
+  [["kashi-gantt"], () => import("./gantt.js")],
+  [["kashi-invoice"], () => import("./invoice.js")],
+  [["kashi-virtual-list", "kashi-infinite-scroll"], () => import("./lists.js")],
 ];
 
 const pending = new Set(MODULES);

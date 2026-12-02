@@ -37,7 +37,7 @@ setLocale("en"); // پیش از ساخته شدن عنصرها
 
 ## عنصرها
 
-- **فیلدهای فارسی:** `kashi-national-id`، `kashi-legal-id`، `kashi-mobile`، `kashi-landline`، `kashi-card-number`، `kashi-iban`، `kashi-postal-code`، `kashi-price`، `kashi-sayad`، `kashi-economic-code`، `kashi-tax-id`
+- **فیلدهای فارسی:** `kashi-national-id`، `kashi-legal-id`، `kashi-mobile`، `kashi-landline`، `kashi-card-number`، `kashi-iban`، `kashi-postal-code`، `kashi-price`، `kashi-sayad`، `kashi-economic-code`، `kashi-tax-id`، `kashi-bill-id`، `kashi-payment-id`
 - **فیلد متنی و اطلاعیه:** `kashi-input` (پاک کردن، نمایش رمز، شمارنده)، `kashi-textarea`، `kashi-banner` (با دکمهٔ بستن)
 - **فیلدهای دیگر:** `kashi-time-input`، `kashi-plate-input`، `kashi-persian-textarea`، `kashi-keyboard-fix`، `kashi-password-strength`، `kashi-inline-edit`
 - **انتخاب:** `kashi-date-picker`، `kashi-calendar`، `kashi-time-picker`، `kashi-time-clock`، `kashi-date-range-picker`، `kashi-month-picker`، `kashi-appointment-picker`، `kashi-otp`، `kashi-combobox`، `kashi-multi-select`، `kashi-province-select`، `kashi-city-select`، `kashi-tag-input`، `kashi-chip-group`، `kashi-number-input`، `kashi-slider`، `kashi-rating`، `kashi-color-picker`، `kashi-file-upload`، `kashi-price-range`، `kashi-swatch-group`، `kashi-search-suggest`
@@ -49,8 +49,8 @@ setLocale("en"); // پیش از ساخته شدن عنصرها
 - **دکمه و انتخاب:** `kashi-button`، `kashi-button-group`، `kashi-segmented-control`، `kashi-checkbox`، `kashi-switch`، `kashi-radio-group`، `kashi-select`
 - **وضعیت و بازخورد:** `kashi-alert`، `kashi-badge`، `kashi-avatar`، `kashi-avatar-group`، `kashi-skeleton`، `kashi-empty-state`، `kashi-progress`، `kashi-meter`، `kashi-stepper`، `kashi-timeline`، `kashi-stat-card`، `kashi-notification-center`، `kashi-notification-list`
 - **گفتگو و هوش مصنوعی:** `kashi-chat`، `kashi-chat-message`، `kashi-typing-indicator`، `kashi-chat-composer`، `kashi-streaming-text`، `kashi-code-block`
-- **کار و محتوا:** `kashi-sortable`، `kashi-kanban`، `kashi-scheduler`، `kashi-gallery`، `kashi-qr-code`، `kashi-rich-text`، `kashi-form` (اعتبارسنجی با `data-rules`)
-- **نمایش‌های فارسی:** `kashi-bank-card`، `kashi-receipt`، `kashi-date-tile`، `kashi-business-hours`
+- **کار و محتوا:** `kashi-sortable`، `kashi-kanban`، `kashi-scheduler`، `kashi-gantt`، `kashi-signature-pad`، `kashi-image-cropper`، `kashi-virtual-list`، `kashi-infinite-scroll`، `kashi-gallery`، `kashi-qr-code`، `kashi-rich-text`، `kashi-form` (اعتبارسنجی با `data-rules`)
+- **نمایش‌های فارسی:** `kashi-bank-card`، `kashi-receipt`، `kashi-date-tile`، `kashi-business-hours`، `kashi-invoice`
 
 فایل CDN فقط بخش‌هایی را دانلود می‌کند که تگشان در صفحه هست.
 
