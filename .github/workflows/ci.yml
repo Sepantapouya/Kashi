@@ -29,6 +29,10 @@ jobs:
       # بیلد توکن‌ها شامل بررسی کنتراست WCAG است و در صورت رد شدن شکست می‌خورد
       - run: npm run build
       - run: node --test scripts/status/model.test.mjs
+      # اسکریپت Release گیت‌هاب فقط بعد از ادغام در main اجرا می‌شود؛ اجرای آزمایشی‌اش اینجا
+      # خطاهایی مثل پکیج تازه‌ای که package.json ندارد را پیش از ادغام نشان می‌دهد
+      - name: GitHub release notes (dry run)
+        run: node scripts/github-release.mjs --dry-run > /dev/null
       - run: npm test
       # پلاگین فیگما در شبیه‌ساز اجرا می‌شود؛ plugin/ باید با src/ و توکن‌ها هم‌خوان باشد
       - name: Figma plugin
