@@ -62,7 +62,8 @@ function bullets(section) {
     .filter(({ text }) => !/^Updated dependencies/.test(text) && !/^@kashi-ui\/[\w-]+@\d/.test(text));
 }
 
-const pkgs = readdirSync(PKG_DIR).filter((p) => existsSync(`${PKG_DIR}/${p}/CHANGELOG.md`));
+// only npm packages: packages/flutter has its own pub.dev version line and no package.json
+const pkgs = readdirSync(PKG_DIR).filter((p) => existsSync(`${PKG_DIR}/${p}/CHANGELOG.md`) && existsSync(`${PKG_DIR}/${p}/package.json`));
 const byVersion = new Map(); // version -> Map(text -> {kind, pkgs:Set})
 for (const p of pkgs) {
   const name = JSON.parse(readFileSync(`${PKG_DIR}/${p}/package.json`, "utf8")).name;
