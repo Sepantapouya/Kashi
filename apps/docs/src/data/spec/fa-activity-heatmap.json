@@ -1,0 +1,138 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-activity-heatmap/anatomy-light.webp",
+  "ratio": "800 / 284",
+  "dark": "/spec/fa-activity-heatmap/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ماه‌ها",
+   "box": {
+    "x": 0.1,
+    "y": 0.22535211267605634,
+    "w": 0.765,
+    "h": 0.07394366197183098
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "خانهٔ روز",
+   "box": {
+    "x": 0.8590625,
+    "y": 0.2992957746478873,
+    "w": 0.015,
+    "h": 0.04225352112676056
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 12,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 2,
+     "tokens": [],
+     "hooks": [],
+     "source": "border-radius: 2px"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#eceef2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#121419",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "راهنما",
+   "box": {
+    "x": 0.1,
+    "y": 0.7007042253521126,
+    "w": 0.1600390625,
+    "h": 0.07394366197183098
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "year",
+   "img": {
+    "light": "/spec/fa-activity-heatmap/state-year-light.webp",
+    "dark": "/spec/fa-activity-heatmap/state-year-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 640,
+   "h": 127
+  }
+ },
+ "bytes": 181612
+}

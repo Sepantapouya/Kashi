@@ -2,7 +2,7 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type ReactNode } from "react";
-import { BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
+import { ActivityHeatmap, AddressForm, AppointmentPicker, BusinessHours, DateRangePicker, IranMap, KeyboardFixInput, MobileInput, NationalIdInput, PaymentReceipt, ProvinceSelect, BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "@kashi-ui/icons/react";
 import { formatNumber } from "@kashi-ui/persian";
@@ -701,6 +701,50 @@ FIXTURES["fa-date-tile"] = {
   states: { sizes: <div style={{ display: "flex", gap: "var(--k-space-3)", alignItems: "end" }}><DateTile date={DAY} size="sm" /><DateTile date={DAY} /><DateTile date={DAY} size="lg" /></div> },
   motion: {},
 };
+
+const receipt = (status: "success" | "failed") => W("22rem",
+  <PaymentReceipt status={status} amount={1_850_000} merchant="فروشگاه نارون" trackingCode="771204551" cardNumber="6037991234567890" date={DAY} />);
+FIXTURES["fa-receipt"] = { anatomy: receipt("success"), states: { success: receipt("success"), failed: receipt("failed") }, motion: {} };
+
+const hours = () => W("26rem", <BusinessHours label="ساعت کاری" />);
+FIXTURES["fa-business-hours"] = { anatomy: hours(), states: { week: hours() }, motion: {} };
+
+const appt = () => W("26rem", <AppointmentPicker label="نوبت مشاوره" start={DAY} />);
+FIXTURES["fa-appointment"] = { anatomy: appt(), states: { default: appt(), focus: appt() }, motion: { keyboard: appt() } };
+
+FIXTURES["fa-address"] = { anatomy: W("26rem", <AddressForm />), states: { empty: W("26rem", <AddressForm />) }, motion: {} };
+
+/** داده‌ی ثابت: الگوی تکرارشونده، بدون تصادف */
+const HEAT = Object.fromEntries(Array.from({ length: 365 }, (_, i) => {
+  const d = new Date(Date.UTC(2026, 2, 21 + i));
+  return [d.toISOString().slice(0, 10), (i * 7 + (i % 5) * 3) % 9];
+}));
+FIXTURES["fa-activity-heatmap"] = { anatomy: W("40rem", <ActivityHeatmap year={1405} data={HEAT} />), states: { year: W("40rem", <ActivityHeatmap year={1405} data={HEAT} />) }, motion: {} };
+
+const range = (extra: Record<string, unknown> = {}) => W("20rem", <DateRangePicker label="بازهٔ گزارش" {...extra} />);
+FIXTURES["fa-date-range"] = {
+  anatomy: range({ defaultValue: { start: DAY, end: new Date("2026-11-14T12:00:00+03:30") } }),
+  states: { empty: range(), value: range({ defaultValue: { start: DAY, end: new Date("2026-11-14T12:00:00+03:30") } }), focus: range() },
+  motion: {},
+};
+
+const prov = () => W("18rem", <ProvinceSelect label="استان یا شهر" />);
+FIXTURES["fa-province"] = { anatomy: prov(), states: { empty: prov(), focus: prov() }, motion: { search: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-4)" }}>{prov()}</div> } };
+
+FIXTURES["fa-input"] = {
+  anatomy: W("18rem", <NationalIdInput label="کد ملی" defaultValue="0084575948" />),
+  states: {
+    national: W("18rem", <NationalIdInput label="کد ملی" defaultValue="0084575948" />),
+    error: W("18rem", <NationalIdInput label="کد ملی" defaultValue="0084575949" error="کد ملی درست نیست." />),
+    mobile: W("18rem", <MobileInput label="شمارهٔ موبایل" defaultValue="09121234567" />),
+  },
+  motion: {},
+};
+
+FIXTURES["fa-text-fix"] = { anatomy: W("20rem", <KeyboardFixInput label="جستجو" defaultValue="sghl" />), states: { suggest: W("20rem", <KeyboardFixInput label="جستجو" defaultValue="sghl" />) }, motion: {} };
+
+const MAP = { "تهران": 92, "اصفهان": 71, "فارس": 64, "خراسان رضوی": 80, "آذربایجان شرقی": 55, "خوزستان": 47, "گیلان": 38, "مازندران": 44, "کرمان": 33 };
+FIXTURES["fa-iran-map"] = { anatomy: W("24rem", <IranMap label="فروش به تفکیک استان" data={MAP} />), states: { data: W("24rem", <IranMap label="فروش به تفکیک استان" data={MAP} />) }, motion: {} };
 
 export default function SpecLab({ slug }: { slug: string }) {
   const f = FIXTURES[slug];

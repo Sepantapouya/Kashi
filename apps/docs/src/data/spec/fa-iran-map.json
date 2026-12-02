@@ -1,0 +1,80 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fa-iran-map/anatomy-light.webp",
+  "ratio": "544 / 509",
+  "dark": "/spec/fa-iran-map/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "استان",
+   "box": {
+    "x": 0.1851825714111328,
+    "y": 0.1550728757593422,
+    "w": 0.12352702196906595,
+    "h": 0.12139228558170215
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "راهنما",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.8330981162177088,
+    "w": 0.7058823529411765,
+    "h": 0.04123458305209548
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "data",
+   "img": {
+    "light": "/spec/fa-iran-map/state-data-light.webp",
+    "dark": "/spec/fa-iran-map/state-data-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 384,
+   "h": 381.3
+  }
+ },
+ "bytes": 90304
+}

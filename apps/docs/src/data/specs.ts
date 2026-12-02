@@ -1427,6 +1427,155 @@ export const SPECS: Record<string, Spec> = {
       target: "time",
     },
   },
+  "/docs/persian/receipt/": {
+    parts: [
+      { name: "آیکون وضعیت", sel: ".k-receipt__icon", pin: { side: "top" }, desc: "موفق، ناموفق یا در انتظار.", css: [".k-receipt__icon"], measure: ["width", "color"] },
+      { name: "عنوان", sel: ".k-receipt__title", pin: { side: "top", at: 0.8 }, desc: "h2؛ نام بخش رسید (aria-labelledby).", css: [".k-receipt__title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "مبلغ", sel: ".k-receipt__amount", pin: { side: "bottom", at: 0.8 }, desc: "Money بزرگ با ارقام فارسی.", css: [".k-money", ".k-money--xl"], measure: ["font-size"] },
+      { name: "مبلغ به حروف", sel: ".k-receipt__words", pin: { side: "bottom", at: 0.3 }, desc: "همان مبلغ با حروف، مثل رسید بانکی.", css: [".k-receipt__words"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [{ key: "success", label: "موفق", desc: "status=\"success\"." }, { key: "failed", label: "ناموفق", desc: "status=\"failed\"." }],
+    motion: [],
+    a11y: {
+      role: "section با عنوان h2 (aria-labelledby)",
+      keyboard: [["Tab", "به دکمه‌های کپی و اقدام‌ها"]],
+      sr: ["مبلغ به حروف هم در متن هست.", "کد رهگیری چپ‌به‌راست و قابل کپی است."],
+      target: ".k-receipt",
+    },
+  },
+  "/docs/persian/business-hours/": {
+    parts: [
+      { name: "روز", sel: ".k-hours__day", pin: { side: "top", at: 0.9 }, desc: "سوییچ باز/بسته با نام روز شمسی، از شنبه.", css: [".k-hours__day"], measure: ["padding-block", "gap"] },
+      { name: "سوییچ", sel: ".k-hours__toggle .k-switch", pin: { side: "top" }, desc: "Switch کوچک؛ role=switch.", css: [".k-switch"], measure: ["width", "height"] },
+      { name: "بازهٔ ساعت", sel: ".k-hours__range", pin: { side: "bottom", at: 0.5 }, desc: "دو TimeInput؛ با «+» بازهٔ دوم (مثلاً شیفت عصر).", css: [".k-hours__range"], measure: ["gap"] },
+    ],
+    states: [{ key: "week", label: "هفته", desc: "شنبه تا جمعه، جمعه بسته." }],
+    motion: [],
+    a11y: {
+      role: "fieldset با legend؛ هر بازه group با برچسب «بازهٔ ۱ شنبه»",
+      keyboard: [["Tab", "روز به روز و بازه به بازه"], ["Space", "باز و بسته کردن روز"]],
+      sr: ["هر فیلد ساعت برچسب کامل دارد (روز و شروع یا پایان)."],
+      target: ".k-hours__toggle",
+    },
+  },
+  "/docs/persian/appointment/": {
+    parts: [
+      { name: "روز", sel: ".k-appt__day[aria-checked=true]", pin: { side: "top" }, desc: "radio با برچسب کامل («چهارشنبه ۱۱ آذر ۱۴۰۵، ۸ نوبت خالی»).", css: [".k-appt__day"], measure: ["width", "height", "radius", "bg", "color"], contrast: true },
+      { name: "روزها", sel: ".k-appt__days", pin: { side: "top", at: 0.1 }, desc: "radiogroup افقی، از امروز.", css: [".k-appt__days"], measure: ["gap"] },
+      { name: "ساعت", sel: ".k-appt__time", pin: { side: "bottom", at: 0.5 }, desc: "radio؛ نوبت پر غیرفعال است.", css: [".k-appt__time"], measure: ["height", "radius", "font-size"] },
+    ],
+    states: [{ key: "default", label: "پیش‌فرض", desc: "روز و ساعت انتخاب‌شده." }, FOCUS],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "در RTL ← روز بعد؛ Home و End اول و آخر.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 400], ["key", "End"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "group با دو radiogroup (روز و ساعت)",
+      keyboard: [["← → ↑ ↓", "گزینهٔ قبلی و بعدی (در RTL ← بعدی)"], ["Home / End", "اولین و آخرین"], ["Tab", "از روزها به ساعت‌ها"]],
+      sr: ["هر روز تعداد نوبت خالی را هم می‌گوید.", "فقط گزینهٔ انتخاب‌شده در ترتیب Tab است."],
+      target: ".k-appt__day",
+    },
+  },
+  "/docs/persian/address/": {
+    parts: [
+      { name: "عنوان", sel: ".k-address__legend", pin: { side: "top", at: 0.9 }, desc: "legend «نشانی».", css: [".k-address__legend"], measure: ["font-size", "font-weight"] },
+      { name: "استان و شهر", sel: ".k-address__province", pin: { side: "top", at: 0.3 }, desc: "Combobox با جستجوی استان و شهر.", css: [".k-address__province"], measure: [] },
+      { name: "فیلدها", sel: ".k-address__fields", pin: { side: "bottom", at: 0.5 }, desc: "خیابان، کوچه، پلاک، واحد و کد پستی با اعتبارسنجی.", css: [".k-address__fields"], measure: ["gap"] },
+    ],
+    states: [{ key: "empty", label: "خالی", desc: "فیلدهای لازم با ستاره." }],
+    motion: [],
+    a11y: {
+      role: "fieldset با legend؛ فیلدهای جدا با برچسب و autocomplete",
+      keyboard: [["Tab", "فیلد به فیلد"]],
+      sr: ["فیلدهای لازم aria-required دارند و ستاره تزئینی است."],
+      target: ".k-address__province .k-input",
+    },
+  },
+  "/docs/persian/activity-heatmap/": {
+    parts: [
+      { name: "ماه‌ها", sel: ".k-heatmap__months", pin: { side: "top", at: 0.5 }, desc: "ماه‌های شمسی.", css: [".k-heatmap__months"], measure: ["font-size", "color"] },
+      { name: "خانهٔ روز", sel: ".k-heatmap__body .k-heatmap__cell", pin: { side: "bottom", at: 0.5 }, desc: "پنج سطح رنگ؛ هفته از شنبه.", css: [".k-heatmap__cell"], measure: ["width", "radius"] },
+      { name: "راهنما", sel: ".k-heatmap__scale", pin: { side: "bottom" }, desc: "کمتر ← بیشتر.", css: [".k-heatmap__scale"], measure: ["font-size"] },
+    ],
+    states: [{ key: "year", label: "یک سال", desc: "۱۴۰۵." }],
+    motion: [],
+    a11y: {
+      role: "region فوکوس‌پذیر (اسکرول افقی) با یک img که جمع فعالیت را می‌گوید",
+      keyboard: [["Tab", "به ناحیه"], ["← →", "اسکرول افقی"]],
+      sr: ["صفحه‌خوان فقط جمع سال را می‌شنود («فعالیت در سال ۱۴۰۵: ۲۳۰ فعالیت»)، نه هر روز را؛ اگر جزئیات روزها مهم است، جدول یا خلاصهٔ متنی کنارش بگذارید."],
+      target: ".k-heatmap__scroll",
+    },
+  },
+  "/docs/persian/date-range/": {
+    parts: [
+      { name: "دکمه", sel: ".k-daterange__trigger", pin: { side: "bottom", at: 0.1 }, desc: "بازهٔ انتخاب‌شده یا «انتخاب بازهٔ تاریخ».", css: [".k-select__control"], measure: ["height", "radius", "border"] },
+    ],
+    states: [{ key: "empty", label: "خالی", desc: "بدون بازه." }, { key: "value", label: "با بازه", desc: "از و تا." }, FOCUS],
+    motion: [],
+    a11y: {
+      role: "دکمه با aria-haspopup=dialog؛ دو تقویم با grid",
+      keyboard: [["Enter / Space", "باز کردن"], ["فلش‌ها", "مثل تقویم DatePicker"], ["Esc", "بستن"]],
+      sr: ["هر روز برچسب کامل شمسی دارد و روزهای داخل بازه علامت دارند."],
+      target: ".k-daterange__trigger",
+    },
+  },
+  "/docs/persian/province/": {
+    parts: [
+      { name: "فیلد", sel: ".k-input", pin: { side: "bottom", at: 0.1 }, desc: "Combobox با ۳۱ استان و شهرهایشان؛ «ك/ي» عربی را هم پیدا می‌کند.", css: [".k-input"], measure: ["height", "radius"] },
+    ],
+    states: [{ key: "empty", label: "خالی", desc: "جستجوی استان یا شهر." }, FOCUS],
+    motion: [
+      { key: "search", label: "جستجو", desc: "با نوشتن بخشی از نام شهر، استانش هم پیدا می‌شود.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["type", "کاش"], ["wait", 800], ["key", "ArrowDown"], ["wait", 400], ["key", "Enter"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "combobox با listbox",
+      keyboard: [["↓ ↑", "حرکت"], ["Enter", "انتخاب"], ["Esc", "بستن"]],
+      sr: ["تعداد نتیجه با aria-live اعلام می‌شود."],
+      target: ".k-input",
+    },
+  },
+  "/docs/persian/input/": {
+    parts: [
+      { name: "فیلد", sel: ".k-input", pin: { side: "bottom", at: 0.1 }, desc: "inputMode عددی و dir=ltr برای عددها؛ ارقام فارسی و عربی خودکار پذیرفته می‌شوند.", css: [".k-input"], measure: ["height", "radius"] },
+      { name: "مقدار", sel: ".k-input__control", pin: { side: "top", at: 0.5 }, desc: "قالب‌بندی هنگام نوشتن (فاصله در کارت و شبا، جداکننده در مبلغ).", css: [".k-input__control"], measure: ["font-size"] },
+    ],
+    states: [{ key: "national", label: "کد ملی", desc: "رقم کنترل بررسی می‌شود." }, { key: "error", label: "کد ملی نامعتبر", desc: "پیام خطا پس از ترک فیلد." }, { key: "mobile", label: "موبایل", desc: "اپراتور تشخیص داده می‌شود." }],
+    motion: [],
+    a11y: {
+      role: "textbox با inputMode مناسب",
+      keyboard: [],
+      sr: ["خطای اعتبارسنجی با aria-invalid و aria-describedby به فیلد وصل است.", "فیلدهای عددی چپ‌به‌راست‌اند تا ترتیب ارقام درست خوانده شود."],
+      target: ".k-input",
+    },
+  },
+  "/docs/persian/text-fix/": {
+    parts: [
+      { name: "فیلد", sel: ".k-input", pin: { side: "bottom", at: 0.1 }, desc: "متن انگلیسی‌ای که با کیبورد اشتباه تایپ شده.", css: [".k-input"], measure: ["height"] },
+      { name: "پیشنهاد", sel: ".k-kbfix", pin: { side: "bottom", at: 0.6 }, desc: "role=status: «منظورتان «سلام» بود؟».", css: [".k-kbfix"], measure: ["font-size", "color"], contrast: true },
+      { name: "دکمهٔ اصلاح", sel: ".k-kbfix__btn", pin: { side: "top" }, desc: "متن درست را جایگزین می‌کند.", css: [".k-kbfix__btn"], measure: ["font-weight", "color"], contrast: true },
+    ],
+    states: [{ key: "suggest", label: "پیشنهاد", desc: "«sghl» ← «سلام»." }],
+    motion: [],
+    a11y: {
+      role: "textbox با پیام role=status",
+      keyboard: [["Tab", "به دکمهٔ اصلاح"], ["Enter", "جایگزینی"]],
+      sr: ["پیشنهاد مؤدبانه اعلام می‌شود و فوکوس جابه‌جا نمی‌شود."],
+      target: ".k-kbfix__btn",
+    },
+  },
+  "/docs/persian/iran-map/": {
+    parts: [
+      { name: "استان", sel: ".k-iran-map__province", pin: { side: "top", at: 0.5 }, desc: "مسیر SVG؛ رنگ از داده یا انتخاب.", css: [".k-iran-map__province"], measure: [] },
+      { name: "راهنما", sel: ".k-iran-map__legend", pin: { side: "bottom", at: 0.5 }, desc: "مقیاس رنگ با کمینه و بیشینه.", css: [".k-iran-map__legend"], measure: ["font-size"] },
+    ],
+    states: [{ key: "data", label: "داده", desc: "رنگ هر استان از مقدار." }],
+    motion: [],
+    a11y: {
+      role: "img با برچسب (یا radiogroup/group با selectable)",
+      keyboard: [["Tab", "به نقشه (یک استان در ترتیب Tab)"], ["فلش‌ها", "استان قبلی و بعدی"], ["Home / End", "اولین و آخرین"], ["Enter / Space", "انتخاب در حالت selectable"]],
+      sr: ["در حالت انتخابی هر استان radio یا checkbox با نام و مقدار است.", "با data، یک جدول پنهان برای صفحه‌خوان مقدار هر استان را می‌گوید و برچسب نقشه به آن اشاره می‌کند."],
+      target: ".k-iran-map",
+    },
+  },
 };
 
 /** نام کوتاه صفحه، کلید نمونه‌ها و پوشهٔ رسانه */
