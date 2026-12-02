@@ -28,8 +28,7 @@
 .k-invoice__dl div { display: grid; gap: 2px; min-inline-size: 0; }
 .k-invoice__dl dt { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .k-invoice__dl dd { margin: 0; overflow-wrap: anywhere; font-weight: var(--k-weight-medium); }
-.k-invoice__dl dd[dir="ltr"] { text-align: end; font-variant-numeric: tabular-nums; }
-.k-invoice__dl dd[dir="ltr"]:dir(rtl) { text-align: right; }
+.k-invoice__dl .k-invoice__num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
 .k-invoice__wide { grid-column: 1 / -1; }
 .k-invoice__table-wrap { overflow-x: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); }
 .k-invoice__table { inline-size: 100%; border-collapse: collapse; }

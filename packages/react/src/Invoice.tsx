@@ -97,10 +97,10 @@ export function Invoice({
       <h3 className="k-invoice__party-title">{title}</h3>
       <dl className="k-invoice__dl">
         <div><dt>{I.name}</dt><dd>{p.name}</dd></div>
-        {p.economicCode && <div><dt>{I.economicCode}</dt><dd dir="ltr">{n(p.economicCode)}</dd></div>}
-        {p.nationalId && <div><dt>{I.nationalId}</dt><dd dir="ltr">{n(p.nationalId)}</dd></div>}
-        {p.postalCode && <div><dt>{I.postal}</dt><dd dir="ltr">{n(p.postalCode)}</dd></div>}
-        {p.phone && <div><dt>{I.phone}</dt><dd dir="ltr">{n(p.phone)}</dd></div>}
+        {p.economicCode && <div><dt>{I.economicCode}</dt><dd className="k-invoice__num">{n(p.economicCode)}</dd></div>}
+        {p.nationalId && <div><dt>{I.nationalId}</dt><dd className="k-invoice__num">{n(p.nationalId)}</dd></div>}
+        {p.postalCode && <div><dt>{I.postal}</dt><dd className="k-invoice__num">{n(p.postalCode)}</dd></div>}
+        {p.phone && <div><dt>{I.phone}</dt><dd className="k-invoice__num">{n(p.phone)}</dd></div>}
         {p.address && <div className="k-invoice__wide"><dt>{I.address}</dt><dd>{p.address}</dd></div>}
       </dl>
     </section>

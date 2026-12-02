@@ -204,7 +204,8 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
             onPointerMove={(e) => {
               const s = current.current;
               if (!s) return;
-              const events = e.nativeEvent.getCoalescedEvents?.() ?? [e.nativeEvent];
+              const coalesced = e.nativeEvent.getCoalescedEvents?.();
+              const events = coalesced && coalesced.length ? coalesced : [e.nativeEvent];
               const r = e.currentTarget.getBoundingClientRect();
               for (const ev of events) {
                 const p: [number, number, number] = [(ev.clientX - r.left) / r.width, (ev.clientY - r.top) / r.height, ev.pointerType === "pen" && ev.pressure > 0 ? ev.pressure : 0.5];

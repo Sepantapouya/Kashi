@@ -367,3 +367,8 @@ test("xlsx: فایل zip معتبر با برگهٔ راست‌به‌چپ و ت
   assert.ok(text.includes("&lt;x&amp;y&gt;"));
   assert.ok(text.includes("xl/worksheets/sheet1.xml"));
 });
+
+test("جستجوی فارسی: تطبیق داخل واژه فقط با صامت اول یکسان", () => {
+  assert.ok(P.persianMatch("mamad", "محمد") > 0);
+  assert.equal(P.persianMatch("mamad", "خسرو احمدی"), 0);
+});

@@ -533,7 +533,7 @@ double _skeletonScore(List<String> q, List<String> t, int typed) {
     while (ti < t.length && !t[ti].startsWith(w)) {
       ti++;
     }
-    if (ti == t.length) return t.join().contains(qs) ? 0.8 : 0;
+    if (ti == t.length) return q.length == 1 && t.any((w) => w.isNotEmpty && w[0] == qs[0] && w.contains(qs)) ? 0.8 : 0;
     if (first < 0) first = ti;
     ti++;
   }

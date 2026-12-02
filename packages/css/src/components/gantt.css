@@ -93,7 +93,8 @@
 .k-gantt__dep[data-backward] { display: none; }
 /* خط امروز */
 .k-gantt__now { position: absolute; inset-block: 0; inset-inline-start: calc(var(--_label) + (var(--today) + 0.5) * var(--_day) - 1px); z-index: var(--k-z-raised); inline-size: 2px; background: var(--k-bg-brand); pointer-events: none; }
-.k-gantt__now span { position: sticky; inset-block-start: 3.75rem; display: block; inline-size: max-content; margin-inline-start: -1.25rem; padding: 1px var(--k-space-2); border-radius: var(--k-radius-full); background: var(--k-bg-brand); color: var(--k-text-on-brand); font-size: 0.6875rem; font-weight: var(--k-weight-semibold); }
+/* متن «امروز» فقط برای خواندن کد است؛ روز امروز در سرستون با دایرهٔ برند مشخص است */
+.k-gantt__now span { display: none; }
 @keyframes k-gantt-grow { from { scale: 0.2 1; opacity: 0; } }
 @keyframes k-gantt-pop { from { scale: 0; } }
 @media (prefers-reduced-motion: reduce) { .k-gantt__bar, .k-gantt__fill { animation: none; transition: none; } }

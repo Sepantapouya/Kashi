@@ -5,7 +5,7 @@ import {
   BillIdInput, PaymentIdInput, Combobox, DataTable, DateRangePicker, Gantt, ImageCropper, InfiniteScroll, Invoice, SignaturePad, VirtualList,
   type Column, type GanttTask, type ImageCropperHandle, type InvoiceItem,
 } from "@kashi-ui/react";
-import { formatJalali, formatNumber } from "@kashi-ui/persian";
+import { formatJalali, formatNumber, toFaDigits } from "@kashi-ui/persian";
 
 const TODAY = new Date(2026, 10, 30); // ۹ آذر ۱۴۰۵
 const d = (m: number, day: number) => new Date(2026, m - 1, day);
@@ -120,11 +120,11 @@ const ORDERS: Order[] = [
 export function DataTableProDemo() {
   const [rows, setRows] = useState(ORDERS);
   const columns: Column<Order>[] = [
-    { key: "id", header: "شماره", pin: "start", width: "6rem" },
+    { key: "id", header: "شماره", pin: "start", width: "6rem", render: (r) => toFaDigits(r.id) },
     { key: "customer", header: "مشتری", pin: "start", editable: true },
     { key: "city", header: "شهر", editable: true },
     { key: "date", header: "تاریخ", render: (r) => formatJalali(r.date), sortValue: (r) => r.date.getTime(), sortable: true, exportValue: (r) => r.date },
-    { key: "items", header: "تعداد", numeric: true, editable: true },
+    { key: "items", header: "تعداد", numeric: true, editable: true, render: (r) => formatNumber(r.items) },
     { key: "total", header: "مبلغ (تومان)", numeric: true, render: (r) => formatNumber(r.total), sortable: true, editable: true },
     { key: "status", header: "وضعیت" },
     { key: "note", header: "یادداشت", editable: true, render: (r) => r.note || "—" },
@@ -184,7 +184,7 @@ export function VirtualListDemo() {
       <VirtualList
         items={CONTACTS}
         getKey={(c) => c.id}
-        estimateSize={56}
+        estimateSize={78}
         height="22rem"
         label="۱۰٬۰۰۰ مخاطب"
         renderItem={(c) => (

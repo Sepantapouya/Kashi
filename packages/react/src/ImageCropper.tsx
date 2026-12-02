@@ -101,8 +101,12 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
   const { messages: M, n } = useKashi();
   const C = M.cropper;
   const stage = useRef<HTMLDivElement>(null);
+  const imgRef = useRef<HTMLImageElement>(null);
   const [inner, setInner] = useState<CropState>({ ...START, ...defaultValue });
   const state = value ?? inner;
+  // آخرین حالت، تا کلیدها و رویدادهای پشت‌سرهم (پیش از رندر بعدی) روی حالت کهنه حساب نشوند
+  const latest = useRef(state);
+  latest.current = state;
   const [nat, setNat] = useState<{ w: number; h: number } | null>(null);
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [live, setLive] = useState("");
@@ -121,6 +125,12 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
+
+  // تصویری که پیش از hydrate شدن (یا از حافظهٔ مرورگر) بارگذاری شده، رویداد load را دوباره نمی‌فرستد
+  useEffect(() => {
+    const img = imgRef.current;
+    if (img?.complete && img.naturalWidth) setNat({ w: img.naturalWidth, h: img.naturalHeight });
+  }, [src]);
 
   // کادر: بزرگ‌ترین مستطیل با نسبت aspect با ۱۶px فاصله از لبه‌ها
   const pad = 16;
@@ -152,6 +162,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
 
   const set = useCallback((next: CropState, announce?: string) => {
     const s = clampState(next);
+    latest.current = s;
     if (value === undefined) setInner(s);
     onChange?.(s);
     if (nat) onCropComplete?.(area(s), s);
@@ -169,7 +180,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
     reset: () => set(START),
   }));
 
-  const zoomBy = (f: number) => set({ ...state, zoom: state.zoom * f }, C.zoomed(n(Math.round(clampN(state.zoom * f, 1, maxZoom) * 100))));
+  const zoomBy = (f: number) => { const z = latest.current.zoom * f; set({ ...latest.current, zoom: z }, C.zoomed(n(Math.round(clampN(z, 1, maxZoom) * 100)))); };
 
   const tx = box.w / 2 + state.x * fw - (iw * scale) / 2;
   const ty = box.h / 2 + state.y * fh - (ih * scale) / 2;
@@ -190,16 +201,16 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
           pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
           if (pointers.current.size === 2) {
             const [a, b] = [...pointers.current.values()];
-            pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: state.zoom };
+            pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: latest.current.zoom };
             drag.current = null;
-          } else drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, start: state };
+          } else drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, start: latest.current };
         }}
         onPointerMove={(e) => {
           if (!pointers.current.has(e.pointerId)) return;
           pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
           if (pinch.current && pointers.current.size === 2) {
             const [a, b] = [...pointers.current.values()];
-            set({ ...state, zoom: (pinch.current.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.current.d });
+            set({ ...latest.current, zoom: (pinch.current.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.current.d });
           } else if (drag.current?.id === e.pointerId) {
             const d = drag.current;
             set({ ...d.start, x: d.start.x + (e.clientX - d.x) / fw, y: d.start.y + (e.clientY - d.y) / fh });
@@ -214,7 +225,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
         onWheel={(e) => {
           if (!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
           e.preventDefault();
-          set({ ...state, zoom: state.zoom * Math.exp(-e.deltaY / 400) });
+          set({ ...latest.current, zoom: latest.current.zoom * Math.exp(-e.deltaY / 400) });
         }}
         onKeyDown={(e) => {
           const step = e.shiftKey ? 0.1 : 0.02;
@@ -222,7 +233,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
           if (moves[e.key]) {
             e.preventDefault();
             const [dx, dy] = moves[e.key];
-            const next = clampState({ ...state, x: state.x + dx, y: state.y + dy });
+            const next = clampState({ ...latest.current, x: latest.current.x + dx, y: latest.current.y + dy });
             set(next, C.moved(n(Math.round((0.5 - next.x) * 100)), n(Math.round((0.5 - next.y) * 100))));
           } else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1.1); }
           else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(1 / 1.1); }
@@ -230,6 +241,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
         }}
       >
         <img
+          ref={imgRef}
           className="k-cropper__img"
           src={src}
           alt={alt}
@@ -258,13 +270,13 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
           value={state.zoom}
           aria-label={C.zoom}
           aria-valuetext={M.common.percent(n(Math.round(state.zoom * 100)))}
-          onChange={(e) => set({ ...state, zoom: Number(e.target.value) })}
+          onChange={(e) => set({ ...latest.current, zoom: Number(e.target.value) })}
         />
         <button type="button" className="k-cropper__btn" onClick={() => zoomBy(1.2)} aria-label={`${C.zoom} +`} disabled={state.zoom >= maxZoom}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10M10 5v10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
         </button>
         {rotatable && (
-          <button type="button" className="k-cropper__btn" onClick={() => set({ ...state, rotation: (state.rotation + 90) % 360, x: 0, y: 0 })} aria-label={C.rotate} title={C.rotate}>
+          <button type="button" className="k-cropper__btn" onClick={() => set({ ...latest.current, rotation: (latest.current.rotation + 90) % 360, x: 0, y: 0 })} aria-label={C.rotate} title={C.rotate}>
             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M15.5 9A5.5 5.5 0 1 0 14 13.3M15.5 4.5V9H11" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
         )}

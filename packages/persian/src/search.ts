@@ -87,7 +87,8 @@ function skeletonScore(q: string[], t: string[], typed: number): number {
   for (const w of q) {
     while (ti < t.length && !t[ti].startsWith(w)) ti++;
     if (ti === t.length) {
-      return t.join("").includes(qs) ? 0.8 : 0;
+      // تطبیق داخل یک واژه، به شرط این‌که صامت اول هم یکی باشد («mamad» ← «محمد»، ولی نه «احمدی»)
+      return q.length === 1 && t.some((w) => w[0] === qs[0] && w.includes(qs)) ? 0.8 : 0;
     }
     if (firstAt < 0) firstAt = ti;
     ti++;

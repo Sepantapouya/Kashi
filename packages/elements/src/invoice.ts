@@ -81,7 +81,7 @@ export class KashiInvoice extends HTMLBase {
     const t = this.totals;
     const unit = (d.currency ?? "rial") === "rial" ? I.rial : I.toman;
     const hasDiscount = d.items.some((i) => i.discount);
-    const row = (k: string, v: string | undefined, ltr = false, wide = false) => (v ? `<div${wide ? ' class="k-invoice__wide"' : ""}><dt>${esc(k)}</dt><dd${ltr ? ' dir="ltr"' : ""}>${esc(ltr ? num(this, v) : v)}</dd></div>` : "");
+    const row = (k: string, v: string | undefined, ltr = false, wide = false) => (v ? `<div${wide ? ' class="k-invoice__wide"' : ""}><dt>${esc(k)}</dt><dd${ltr ? ' class="k-invoice__num"' : ""}>${esc(ltr ? num(this, v) : v)}</dd></div>` : "");
     const party = (title: string, p: InvoicePartyData) => `<section class="k-invoice__party" aria-label="${esc(title)}"><h3 class="k-invoice__party-title">${esc(title)}</h3><dl class="k-invoice__dl">${row(I.name, p.name)}${row(I.economicCode, p.economicCode, true)}${row(I.nationalId, p.nationalId, true)}${row(I.postal, p.postalCode, true)}${row(I.phone, p.phone, true)}${row(I.address, p.address, false, true)}</dl></section>`;
     const variant = d.variant ?? "official";
     const titleId = `${this.id || "kashi"}-invoice-title`;

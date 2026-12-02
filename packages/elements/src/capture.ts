@@ -95,7 +95,8 @@ export class KashiSignaturePad extends HTMLBase {
       const s = this.current;
       if (!s) return;
       const r = c.getBoundingClientRect();
-      for (const ev of e.getCoalescedEvents?.() ?? [e]) {
+      const coalesced = e.getCoalescedEvents?.();
+      for (const ev of coalesced && coalesced.length ? coalesced : [e]) {
         const p = at(ev);
         const last = s[s.length - 1];
         const d = Math.hypot(p[0] - last[0], p[1] - last[1]) * r.width;
