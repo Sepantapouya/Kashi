@@ -1292,7 +1292,7 @@ export const SPECS: Record<string, Spec> = {
   "/docs/persian/date-picker/": {
     video: { width: 560, height: 520 },
     parts: [
-      { name: "فیلد", sel: ".k-input", pin: { side: "top", at: 0.1 }, desc: "تاریخ شمسی را تایپی هم می‌پذیرد (۱۴۰۵/۸/۱۶ یا 1405-08-16).", css: [".k-input"], measure: ["height", "radius", "border"] },
+      { name: "فیلد", sel: ".k-input", pin: { side: "top", at: 0.75 }, desc: "تاریخ شمسی را تایپی هم می‌پذیرد (۱۴۰۵/۸/۱۶ یا 1405-08-16).", css: [".k-input"], measure: ["height", "radius", "border"] },
       { name: "دکمهٔ تقویم", sel: ".k-datepicker__toggle", pin: { side: "top" }, desc: "برچسبش تاریخ فعلی را هم می‌گوید.", css: [".k-datepicker__toggle"], measure: ["width", "height"] },
       { name: "سرماه", sel: ".k-calendar__header", pin: { side: "bottom", at: 0.5 }, desc: "ماه و سال شمسی و دکمه‌های ماه قبل و بعد.", css: [".k-calendar__header"], measure: ["font-size", "font-weight"] },
       { name: "روز", sel: "[aria-selected=false] .k-calendar__day:not([aria-disabled]):not([aria-current])", pin: { side: "bottom", at: 0.5 }, desc: "هفته از شنبه؛ جمعه و تعطیلات رسمی رنگ دیگر دارند.", css: [".k-calendar__day"], measure: ["width", "height", "radius", "font-size"] },
