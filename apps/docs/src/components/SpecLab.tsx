@@ -2,7 +2,7 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type ReactNode } from "react";
-import { Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
+import { Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { InboxIcon, MailIcon, PlusIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "@kashi-ui/icons/react";
 
@@ -482,6 +482,49 @@ function ToastFlow() {
   );
 }
 FIXTURES.toast = { anatomy: <ToastShots />, states: { tones: <ToastShots many /> }, motion: { show: <ToastFlow /> } };
+
+const CITIES = [{ value: "thr", label: "تهران" }, { value: "isf", label: "اصفهان" }, { value: "shz", label: "شیراز" }, { value: "tbz", label: "تبریز" }, { value: "msh", label: "مشهد" }];
+/** فهرست باز برای آناتومی: پس از hydrate فیلد را فوکوس و ↓ می‌زند */
+function OpenList({ sel, children }: { sel: string; children: ReactNode }) {
+  useEffect(() => {
+    const el = document.querySelector<HTMLInputElement>(`[data-lab=anatomy] ${sel}`);
+    el?.focus();
+    el?.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
+  }, [sel]);
+  return <div style={{ paddingBlockEnd: "14rem" }}>{children}</div>;
+}
+const combo = (extra: Record<string, unknown> = {}) => W("18rem", <Combobox label="شهر" placeholder="جستجو…" options={CITIES} {...extra} />);
+FIXTURES.combobox = {
+  anatomy: <OpenList sel="input">{combo()}</OpenList>,
+  states: { empty: combo(), value: combo({ defaultValue: "isf" }), focus: combo({ defaultValue: "isf" }), error: combo({ error: "یک شهر انتخاب کنید." }) },
+  motion: { filter: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{combo()}</div> },
+};
+
+const TAGS = [{ value: "ui", label: "رابط کاربری" }, { value: "type", label: "تایپوگرافی" }, { value: "color", label: "رنگ" }, { value: "motion", label: "حرکت" }];
+const multi = (extra: Record<string, unknown> = {}) => W("20rem", <MultiSelect label="مهارت‌ها" options={TAGS} defaultValue={["ui", "type"]} {...extra} />);
+FIXTURES["multi-select"] = {
+  anatomy: <OpenList sel="input">{multi()}</OpenList>,
+  states: { value: multi(), focus: multi(), error: multi({ defaultValue: [], error: "دست‌کم یک مهارت." }) },
+  motion: { pick: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{multi({ defaultValue: ["ui"] })}</div> },
+};
+
+const tags = (extra: Record<string, unknown> = {}) => W("20rem", <TagInput label="برچسب‌ها" placeholder="بنویسید و Enter بزنید" defaultValue={["طراحی", "فارسی", "RTL"]} {...extra} />);
+FIXTURES["tag-input"] = {
+  anatomy: tags(),
+  states: { value: tags(), focus: tags(), error: tags({ error: "«طراحی» تکراری است." }) },
+  motion: { type: tags({ defaultValue: ["طراحی"] }) },
+};
+
+const TREE = [
+  { id: "src", label: "src", children: [{ id: "cmp", label: "components", children: [{ id: "btn", label: "Button.tsx" }, { id: "inp", label: "Input.tsx" }] }, { id: "idx", label: "index.ts" }] },
+  { id: "pkg", label: "package.json" },
+];
+const tree = () => W("16rem", <TreeView label="فایل‌ها" items={TREE} defaultExpanded={["src"]} defaultSelected="idx" />);
+FIXTURES["tree-view"] = { anatomy: tree(), states: { default: tree(), focus: tree() }, motion: { keyboard: tree() } };
+
+const pane = (t: string) => <div style={{ display: "grid", placeItems: "center", blockSize: "100%", color: "var(--k-text-secondary)" }}>{t}</div>;
+const split = () => <div style={{ inlineSize: "26rem", border: "1px solid var(--k-border-secondary)", borderRadius: "var(--k-radius-lg)", overflow: "hidden" }}><Splitter label="تقسیم فهرست و پیش‌نمایش" height="9rem">{pane("فهرست")}{pane("پیش‌نمایش")}</Splitter></div>;
+FIXTURES.splitter = { anatomy: split(), states: { default: split(), focus: split() }, motion: { keyboard: split() } };
 
 export default function SpecLab({ slug }: { slug: string }) {
   const f = FIXTURES[slug];

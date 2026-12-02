@@ -898,6 +898,114 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-toast__close",
     },
   },
+  "/docs/components/combobox/": {
+    parts: [
+      { name: "برچسب", sel: ".k-label", pin: { side: "top", at: 0.8 }, desc: "بالای فیلد.", css: [".k-label"], measure: ["font-size", "color"], contrast: true },
+      { name: "ورودی", sel: ".k-input", pin: { side: "bottom", at: 0.05 }, desc: "role=combobox؛ با نوشتن فهرست فیلتر می‌شود (حروف فارسی و عربی یکسان شمرده می‌شوند).", css: [".k-input"], measure: ["height", "radius", "border"] },
+      { name: "دکمهٔ فهرست", sel: ".k-combobox__toggle", pin: { side: "top" }, desc: "نمایش همهٔ گزینه‌ها؛ tabindex=-1.", css: [".k-input__action"], measure: ["width"] },
+      { name: "فهرست", sel: ".k-listbox", pin: { side: "bottom", at: 0.3 }, desc: "listbox زیر فیلد.", css: [".k-listbox"], measure: ["padding-block", "radius", "bg"] },
+      { name: "گزینهٔ فعال", sel: ".k-option[data-active], .k-option[aria-selected=true], .k-option", pin: { side: "top", at: 0.8 }, desc: "با aria-activedescendant؛ فوکوس در ورودی می‌ماند.", css: [".k-option"], measure: ["height", "padding-inline", "radius", "font-size"] },
+    ],
+    states: [
+      { key: "empty", label: "خالی", desc: "placeholder." },
+      { key: "value", label: "با مقدار", desc: "گزینهٔ انتخاب‌شده." },
+      FOCUS,
+      { key: "error", label: "خطا", desc: "حاشیهٔ قرمز و پیام." },
+    ],
+    motion: [
+      { key: "filter", label: "جستجو و انتخاب", desc: "نوشتن فهرست را فیلتر می‌کند، فلش‌ها حرکت و Enter انتخاب.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["wait", 300], ["type", "اص"], ["wait", 600], ["key", "ArrowDown"], ["wait", 400], ["key", "Enter"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "combobox با listbox (الگوی Combobox در APG، فهرست با تکمیل خودکار)",
+      keyboard: [["↓ ↑", "باز کردن و حرکت"], ["Home / End", "اولین و آخرین گزینه"], ["Enter", "انتخاب"], ["Esc", "بستن فهرست، و بار دوم پاک کردن"]],
+      sr: ["تعداد نتیجه‌ها با aria-live اعلام می‌شود.", "گزینهٔ فعال با aria-activedescendant خوانده می‌شود."],
+      target: ".k-input",
+    },
+  },
+  "/docs/components/multi-select/": {
+    parts: [
+      { name: "ظرف", sel: ".k-tag-input", pin: { side: "bottom", at: 0.05 }, desc: "گزینه‌های انتخاب‌شده به شکل برچسب و ورودی جستجو.", css: [".k-tag-input"], measure: ["height", "padding-inline", "gap", "radius", "border"] },
+      { name: "برچسب انتخاب", sel: ".k-badge", pin: { side: "top" }, desc: "Badge قابل حذف («حذف الف»).", css: [".k-badge"], measure: ["height", "font-size"] },
+      { name: "ورودی جستجو", sel: ".k-tag-input__control", pin: { side: "top", at: 0.3 }, desc: "role=combobox.", css: [".k-tag-input__control"], measure: ["font-size"] },
+      { name: "فهرست", sel: ".k-listbox", pin: { side: "bottom", at: 0.3 }, desc: "aria-multiselectable؛ تیک کنار گزینه‌های انتخاب‌شده.", css: [".k-listbox"], measure: ["radius", "bg"] },
+    ],
+    states: [
+      { key: "value", label: "با انتخاب", desc: "دو برچسب." },
+      FOCUS,
+      { key: "error", label: "خطا", desc: "پیام زیر فیلد." },
+    ],
+    motion: [
+      { key: "pick", label: "انتخاب چندتایی", desc: "Enter گزینه را اضافه یا حذف می‌کند و فهرست باز می‌ماند؛ Backspace در ورودی خالی آخرین برچسب را برمی‌دارد.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["wait", 400], ["key", "ArrowDown"], ["wait", 300], ["key", "ArrowDown"], ["wait", 300], ["key", "Enter"], ["wait", 500], ["key", "Escape"], ["wait", 300], ["key", "Backspace"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "combobox با listbox چندانتخابی",
+      keyboard: [["↓ ↑", "باز کردن و حرکت"], ["Enter", "اضافه یا حذف گزینه"], ["Backspace", "در ورودی خالی، حذف آخرین انتخاب"], ["Esc", "بستن فهرست"]],
+      sr: ["تعداد انتخاب‌ها («۲ مورد انتخاب شده») با aria-describedby خوانده می‌شود.", "هر برچسب دکمهٔ حذف با نام گزینه دارد."],
+      target: ".k-tag-input",
+    },
+  },
+  "/docs/components/tag-input/": {
+    parts: [
+      { name: "ظرف", sel: ".k-tag-input", pin: { side: "bottom", at: 0.05 }, desc: "برچسب‌ها و ورودی در یک ردیف که در صورت نیاز می‌شکند.", css: [".k-tag-input"], measure: ["height", "padding-inline", "gap", "radius", "border"] },
+      { name: "برچسب", sel: ".k-badge", pin: { side: "top" }, desc: "Badge قابل حذف.", css: [".k-badge"], measure: ["height"] },
+      { name: "ورودی", sel: ".k-tag-input__control", pin: { side: "top", at: 0.3 }, desc: "Enter، «,» یا «،» برچسب می‌سازد؛ چسباندن فهرست چند برچسب.", css: [".k-tag-input__control"], measure: ["font-size"] },
+    ],
+    states: [
+      { key: "value", label: "با برچسب", desc: "سه برچسب." },
+      FOCUS,
+      { key: "error", label: "خطا", desc: "مثلاً برچسب تکراری یا نامعتبر." },
+    ],
+    motion: [
+      { key: "type", label: "ساختن و حذف", desc: "Enter یا ویرگول فارسی برچسب می‌سازد و Backspace آخرین را حذف می‌کند.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["type", "تایپوگرافی"], ["key", "Enter"], ["wait", 400], ["type", "رنگ،"], ["wait", 500], ["key", "Backspace"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "textbox با فهرست برچسب‌ها",
+      keyboard: [["Enter / , / ،", "ساختن برچسب"], ["Backspace", "در ورودی خالی، حذف آخرین برچسب"]],
+      sr: ["افزودن و حذف برچسب با aria-live اعلام می‌شود («تایپوگرافی اضافه شد»).", "دکمهٔ حذف هر برچسب نام آن را دارد."],
+      target: ".k-tag-input",
+    },
+  },
+  "/docs/components/tree-view/": {
+    parts: [
+      { name: "گره باز", sel: "[role=treeitem][aria-expanded=true] > .k-tree__row", pin: { side: "top", at: 0.8 }, desc: "treeitem با aria-expanded.", css: [".k-tree__row"], measure: ["height", "padding-inline", "gap", "radius", "font-size"] },
+      { name: "پیکان", sel: ".k-tree__toggle", pin: { side: "top" }, desc: "در RTL رو به چپ؛ با باز شدن می‌چرخد.", css: [".k-tree__toggle"], measure: ["width", "color", "motion"] },
+      { name: "برگ", sel: "[aria-level='2'] > .k-tree__row", pin: { side: "bottom", at: 0.8 }, desc: "هر سطح تورفتگی از توکن.", css: [".k-tree__row"], measure: ["padding-inline"] },
+      { name: "انتخاب‌شده", sel: "[aria-selected=true] > .k-tree__row", pin: { side: "bottom", at: 0.3 }, desc: "aria-selected و زمینهٔ برند.", css: [".k-tree__row"], measure: ["bg", "color"], contrast: true },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "یک شاخه باز و یک برگ انتخاب‌شده." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "↑↓ بین گره‌ها؛ در RTL ← باز می‌کند و به فرزند می‌رود و → می‌بندد و به والد برمی‌گردد.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "ArrowUp"], ["wait", 500], ["key", "ArrowLeft"], ["wait", 600], ["key", "ArrowLeft"], ["wait", 500], ["key", "ArrowRight"], ["wait", 500], ["key", "ArrowRight"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "tree، treeitem و group (الگوی Tree View در APG)",
+      keyboard: [["↑ ↓", "گره قبلی و بعدی"], ["← (RTL) / → (LTR)", "باز کردن، و بعد رفتن به اولین فرزند"], ["→ (RTL) / ← (LTR)", "بستن، و بعد رفتن به والد"], ["Home / End", "اولین و آخرین گره"], ["Enter / Space", "انتخاب"]],
+      sr: ["سطح، وضعیت باز و انتخاب با aria-level، aria-expanded و aria-selected خوانده می‌شود.", "فقط یک گره در ترتیب Tab است (roving tabindex)."],
+      target: ".k-tree__row",
+    },
+  },
+  "/docs/components/splitter/": {
+    parts: [
+      { name: "پنل اول", sel: ".k-splitter__pane:first-child", pin: { side: "top", at: 0.5 }, desc: "در RTL سمت راست؛ اندازه با درصد.", css: [".k-splitter__pane"], measure: [] },
+      { name: "دستگیره", sel: ".k-splitter__handle", pin: { side: "top" }, desc: "role=separator فوکوس‌پذیر با aria-valuenow؛ کشیدن یا کیبورد.", css: [".k-splitter__handle"], measure: ["width", "bg", "motion"] },
+      { name: "پنل دوم", sel: ".k-splitter__pane:last-child", pin: { side: "bottom", at: 0.5 }, desc: "بقیهٔ فضا.", css: [".k-splitter__pane"], measure: [] },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "۴۰ به ۶۰." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "فلش‌ها ۵٪ جابه‌جا می‌کنند (در RTL ← پنل اول را بزرگ می‌کند)، Home و End به کمینه و بیشینه.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 300], ["key", "ArrowLeft"], ["wait", 300], ["key", "ArrowLeft"], ["wait", 500], ["key", "Home"], ["wait", 600], ["key", "End"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "separator فوکوس‌پذیر (الگوی Window Splitter در APG)",
+      keyboard: [["← →", "۵٪ (در جهت صفحه)"], ["↑ ↓", "۵٪ در حالت عمودی"], ["Home / End", "کمینه و بیشینه"]],
+      sr: ["aria-valuetext اندازهٔ پنل اول را با ارقام فارسی می‌خواند («۴۰٪»).", "label برای دستگیره لازم است («تقسیم فهرست و پیش‌نمایش»)."],
+      target: ".k-splitter__handle",
+    },
+  },
 };
 
 /** نام کوتاه صفحه، کلید نمونه‌ها و پوشهٔ رسانه */
