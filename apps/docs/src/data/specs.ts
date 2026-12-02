@@ -1184,6 +1184,132 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-table__sort",
     },
   },
+  "/docs/components/gantt/": {
+    video: { width: 720, height: 300 },
+    parts: [
+      { name: "سرستون شمسی", sel: ".k-gantt__head", pin: { side: "top", at: 0.5 }, desc: "ماه و روز شمسی، چسبیده به بالا؛ امروز با دایرهٔ برند و جمعه قرمز.", css: [".k-gantt__head", ".k-gantt__day"], measure: ["height", "bg"] },
+      { name: "ستون نام کار", sel: ".k-gantt__name", pin: { side: "bottom", at: 0.8 }, desc: "rowheader چسبیده به شروع؛ نام و طول کار.", css: [".k-gantt__name", ".k-gantt__label"], measure: ["height", "padding-inline", "font-size", "font-weight", "color"], contrast: true },
+      { name: "نوار کار", sel: ".k-gantt__bar", pin: { side: "top", at: 0.3 }, desc: "دکمه؛ زمینه رنگ کار ۲۲٪ و پیشرفت پررنگ. با کیبورد و ماوس جابه‌جا می‌شود.", css: [".k-gantt__bar", ".k-gantt__text"], measure: ["height", "radius", "font-size", "bg", "motion"] },
+      { name: "وابستگی", sel: ".k-gantt__dep", pin: { side: "bottom" }, desc: "خط از پایان کار قبلی تا شروع این کار.", css: [".k-gantt__dep"], measure: ["border-color"] },
+      { name: "خط امروز", sel: ".k-gantt__now", pin: { side: "bottom" }, desc: "خط برند روی روز جاری.", css: [".k-gantt__now"], measure: ["width", "bg"] },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "کارها با پیشرفت، وابستگی و نقطهٔ عطف." },
+      { key: "readonly", label: "فقط‌خواندنی", desc: "بدون onTaskChange؛ دستگیرهٔ تغییر طول نیست." },
+      { ...FOCUS, desc: "حلقهٔ فوکوس روی نوار؛ کلیدهای جهت جابه‌جا می‌کنند." },
+    ],
+    motion: [
+      { key: "keyboard", label: "جابه‌جایی با کیبورد", desc: "Tab به نوار، ← یک روز جلو (در RTL)، Shift + ← طول بیشتر؛ تاریخ تازه اعلام می‌شود.", steps: [["wait", 400], ["key", "Tab"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 500], ["key", "ArrowLeft"], ["wait", 500], ["key", "Shift+ArrowLeft"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "role=table؛ هر کار یک row با rowheader و نوار دکمه",
+      keyboard: [["Tab", "بین نوارها"], ["← →", "جابه‌جایی یک روز (در RTL چپ یعنی بعد)"], ["Shift + ← →", "تغییر روز پایان"]],
+      sr: ["نام هر نوار متن کامل است: نام، از تا، درصد پیشرفت و وابستگی.", "بعد از هر جابه‌جایی تاریخ تازه با aria-live اعلام می‌شود و فوکوس روی همان نوار می‌ماند."],
+      target: ".k-gantt__bar",
+    },
+  },
+  "/docs/components/signature-pad/": {
+    parts: [
+      { name: "حالت‌ها", sel: ".k-signature__modes", pin: { side: "top", at: 0.5 }, desc: "radiogroup «رسم امضا» و «تایپ امضا».", css: [".k-signature__modes", ".k-signature__mode"], measure: ["padding-inline", "radius", "font-size", "bg"] },
+      { name: "کادر", sel: ".k-signature__pad", pin: { side: "bottom", at: 0.15 }, desc: "حاشیهٔ خط‌چین تا امضا؛ ارتفاع از --k-signature-height.", css: [".k-signature__pad"], measure: ["height", "radius", "border", "border-color", "motion"] },
+      { name: "خط امضا", sel: ".k-signature__line", pin: { side: "bottom", at: 0.85 }, desc: "خط و «×»؛ بعد از امضا کم‌رنگ می‌شود.", css: [".k-signature__line"], measure: ["color"] },
+      { name: "ابزارها", sel: ".k-signature__tools", pin: { side: "top", at: 0.1 }, desc: "برگرداندن و پاک کردن؛ وقتی کاری ندارند غیرفعال‌اند.", css: [".k-signature__tool"], measure: ["height", "radius", "font-size"] },
+      { name: "راهنما", sel: ".k-hint", pin: { side: "bottom" }, desc: "متن راهنما یا خطا زیر کادر.", css: [".k-hint"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "empty", label: "خالی", desc: "حاشیهٔ خط‌چین و راهنما." },
+      { key: "typed", label: "تایپ امضا", desc: "نام با فونت نمایشی کاشی." },
+      { key: "error", label: "خطا", desc: "حاشیهٔ قرمز و پیام زیر کادر." },
+      { key: "disabled", label: "غیرفعال", desc: "بدون ابزار و حالت‌ها." },
+    ],
+    motion: [
+      { key: "type", label: "تایپ امضا", desc: "انتخاب «تایپ امضا» و نوشتن نام؛ تصویر خروجی همان لحظه ساخته می‌شود.", steps: [["wait", 300], ["move", "[data-target]"], ["click", "[data-target]"], ["wait", 400], ["click", ".k-signature__typed-input"], ["type", "سارا محمدی"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "canvas با role=img و نام «کادر امضا»؛ حالت تایپ یک فیلد متنی",
+      keyboard: [["Tab", "به حالت‌ها، فیلد تایپ و ابزارها"], ["← →", "بین «رسم» و «تایپ»"]],
+      sr: ["تا امضا خالی است «امضا خالی است» خوانده می‌شود.", "«امضا ثبت شد» و «امضا پاک شد» با aria-live اعلام می‌شوند."],
+      target: ".k-signature__mode",
+    },
+  },
+  "/docs/components/image-cropper/": {
+    parts: [
+      { name: "صحنه", sel: ".k-cropper__stage", pin: { side: "top", at: 0.1 }, desc: "فوکوس‌پذیر؛ کشیدن، چرخ ماوس، دو انگشت و کیبورد. ارتفاع از --k-cropper-height.", css: [".k-cropper__stage"], measure: ["height", "radius"] },
+      { name: "کادر برش", sel: ".k-cropper__frame", pin: { side: "bottom", at: 0.5 }, desc: "ثابت وسط؛ بیرونش ۵۵٪ تیره. خطوط یک‌سوم فقط هنگام کشیدن.", css: [".k-cropper__frame"], measure: ["border", "motion"] },
+      { name: "بزرگ‌نمایی", sel: ".k-cropper__zoom", pin: { side: "bottom", at: 0.5 }, desc: "input range با درصد برای صفحه‌خوان.", css: [".k-cropper__zoom"], measure: ["height"] },
+      { name: "دکمه‌ها", sel: ".k-cropper__btn", pin: { side: "top" }, desc: "−، + و چرخش ۹۰ درجه.", css: [".k-cropper__btn"], measure: ["width", "height", "radius", "border"] },
+    ],
+    states: [
+      { key: "circle", label: "دایره", desc: "عکس پروفایل." },
+      { key: "wide", label: "۱۶:۹", desc: "کاور و سربرگ." },
+      { ...FOCUS, desc: "حلقهٔ فوکوس دور صحنه؛ کلیدها کار می‌کنند." },
+    ],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "Tab به صحنه، + بزرگ‌نمایی، کلیدهای جهت جابه‌جایی و ۰ بازنشانی.", steps: [["wait", 300], ["key", "Tab"], ["wait", 300], ["key", "+"], ["wait", 250], ["key", "+"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 250], ["key", "ArrowLeft"], ["wait", 250], ["key", "ArrowUp"], ["wait", 500], ["key", "0"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "role=application با aria-roledescription «برش تصویر»؛ اسلایدر range بومی",
+      keyboard: [["← → ↑ ↓", "جابه‌جایی (با Shift بیشتر)"], ["+ / −", "بزرگ و کوچک کردن"], ["0", "بازنشانی"]],
+      sr: ["جای کادر و درصد بزرگ‌نمایی با aria-live اعلام می‌شود.", "دکمه‌های −، + و چرخش نام دارند و در حد بزرگ‌نمایی غیرفعال می‌شوند."],
+      target: ".k-cropper__btn",
+    },
+  },
+  "/docs/components/virtual-list/": {
+    parts: [
+      { name: "ظرف", sel: ".k-vlist", pin: { side: "top", at: 0.1 }, desc: "role=list فوکوس‌پذیر؛ ارتفاع از --k-vlist-height.", css: [".k-vlist"], measure: ["height", "radius", "border"] },
+      { name: "مورد", sel: ".k-vlist__item", pin: { side: "bottom", at: 0.8 }, desc: "listitem با aria-posinset و aria-setsize؛ ارتفاع خودکار اندازه گرفته می‌شود.", css: [".k-vlist__item"], measure: ["height"] },
+    ],
+    states: [{ key: "default", label: "۱۰٬۰۰۰ مورد", desc: "فقط موردهای دیده‌شده ساخته شده‌اند." }],
+    motion: [
+      { key: "scroll", label: "اسکرول", desc: "Tab به فهرست و Page Down؛ موردهای تازه بی‌پرش ساخته می‌شوند.", steps: [["wait", 300], ["key", "Tab"], ["wait", 300], ["key", "PageDown"], ["wait", 400], ["key", "PageDown"], ["wait", 400], ["key", "End"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "role=list با نام «فهرست n موردی»؛ هر مورد listitem",
+      keyboard: [["Tab", "به فهرست"], ["↑ ↓ / Page Up / Page Down / Home / End", "اسکرول"]],
+      sr: ["aria-posinset و aria-setsize جای واقعی هر مورد را در کل فهرست می‌گویند.", "جستجوی مرورگر موردهای ساخته‌نشده را نمی‌بیند؛ فیلد جستجو بگذارید."],
+      target: ".k-vlist",
+    },
+  },
+  "/docs/components/infinite-scroll/": {
+    parts: [
+      { name: "فهرست", sel: ".k-infinite__items", pin: { side: "top", at: 0.1 }, desc: "role=feed با aria-busy هنگام بارگذاری.", css: [".k-infinite__items"], measure: ["gap"] },
+      { name: "اسکلت", sel: ".k-infinite__loader", pin: { side: "bottom", at: 0.5 }, desc: "سه اسکلت کم‌رنگ‌شونده.", css: [".k-infinite__sk"], measure: ["height", "radius"] },
+      { name: "خطا", sel: ".k-infinite__error", pin: { side: "bottom", at: 0.3 }, desc: "role=alert با «تلاش دوباره».", css: [".k-infinite__error"], measure: ["padding-inline", "radius", "font-size", "color", "bg"], contrast: true },
+    ],
+    states: [
+      { key: "loading", label: "در حال بارگذاری", desc: "اسکلت و aria-busy." },
+      { key: "error", label: "خطا", desc: "پیام و «تلاش دوباره»." },
+      { key: "end", label: "پایان", desc: "پیام پایان فهرست." },
+      { key: "button", label: "دکمه", desc: "mode=\"button\" به‌جای بارگذاری خودکار." },
+    ],
+    motion: [],
+    a11y: {
+      role: "role=feed (یا list) با نام؛ aria-busy هنگام بارگذاری",
+      keyboard: [["Tab", "به «نمایش بیشتر» یا «تلاش دوباره»"]],
+      sr: ["«در حال بارگذاری موارد بیشتر» و «n مورد دیگر بارگذاری شد» اعلام می‌شوند؛ فوکوس جابه‌جا نمی‌شود.", "خطا role=alert دارد."],
+      target: ".k-infinite__error .k-btn",
+    },
+  },
+  "/docs/persian/invoice/": {
+    parts: [
+      { name: "سربرگ", sel: ".k-invoice__head", pin: { side: "top", at: 0.8 }, desc: "عنوان، شماره، تاریخ شمسی و شمارهٔ مالیاتی؛ خط زیرین پررنگ.", css: [".k-invoice__head", ".k-invoice__title"], measure: ["padding-block", "font-size", "font-weight"] },
+      { name: "طرفین", sel: ".k-invoice__party", pin: { side: "top", at: 0.5 }, desc: "فروشنده و خریدار با کد اقتصادی و شناسهٔ ملی.", css: [".k-invoice__party"], measure: ["padding-inline", "radius", "bg"] },
+      { name: "جدول ردیف‌ها", sel: ".k-invoice__table", pin: { side: "bottom", at: 0.3 }, desc: "جدول واقعی؛ عددها هم‌عرض و تراز انتها.", css: [".k-invoice__table th", ".k-invoice__table td"], measure: ["font-size", "padding-inline"] },
+      { name: "جمع و مبلغ به حروف", sel: ".k-invoice__summary", pin: { side: "bottom", at: 0.1 }, desc: "مالیات بر ارزش افزوده و مبلغ قابل پرداخت به عدد و به حروف.", css: [".k-invoice__words"], measure: ["font-size", "color", "bg"], contrast: true },
+      { name: "امضا", sel: ".k-invoice__signs", pin: { side: "bottom", at: 0.5 }, desc: "جای مهر و امضای دو طرف.", css: [".k-invoice__sign"], measure: ["height", "border"] },
+    ],
+    states: [
+      { key: "official", label: "صورتحساب رسمی", desc: "با شمارهٔ مالیاتی و امضا." },
+      { key: "proforma", label: "پیش‌فاکتور", desc: "با تاریخ اعتبار، بدون امضا." },
+    ],
+    motion: [],
+    a11y: {
+      role: "article با عنوان؛ مشخصات با dl و ردیف‌ها با table بومی",
+      keyboard: [["Tab", "به دکمهٔ «چاپ یا ذخیرهٔ PDF»"]],
+      sr: ["مبلغ به حروف کنار عدد است و هر دو خوانده می‌شوند.", "در چاپ دکمه پنهان و رنگ‌ها سیاه و سفید می‌شوند."],
+      target: ".k-invoice__print",
+    },
+  },
   "/docs/components/code-block/": {
     parts: [
       { name: "سربرگ", sel: ".k-code__head", pin: { side: "top", at: 0.5 }, desc: "زبان و ابزارها.", css: [".k-code__head"], measure: ["height", "padding-inline", "bg"] },

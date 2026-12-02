@@ -1,0 +1,350 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/signature-pad/anatomy-light.webp",
+  "ratio": "576 / 396",
+  "dark": "/spec/signature-pad/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "حالت‌ها",
+   "box": {
+    "x": 0.5671657986111112,
+    "y": 0.22431196277896065,
+    "w": 0.2939453125,
+    "h": 0.0921063007649239
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 2,
+     "tokens": [
+      "--k-space-1",
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-1) var(--k-space-3)"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [],
+     "source": "border-radius: calc(var(--k-radius-md) - 2px)"
+    },
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      236,
+      238,
+      242,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "background: none"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#eceef2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#14161b",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "کادر",
+   "box": {
+    "x": 0.1388888888888889,
+    "y": 0.3315590253134611,
+    "w": 0.7222222222222222,
+    "h": 0.44412901190757825
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 176,
+     "tokens": [
+      "--k-signature-height-default"
+     ],
+     "hooks": [
+      "--k-signature-height"
+     ],
+     "source": "block-size: var(--k-signature-height, var(--k-signature-height-default))"
+    },
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [
+      "--k-radius-lg"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-lg)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-primary"
+     ],
+     "hooks": [],
+     "source": "border: 1px dashed var(--k-border-primary)"
+    },
+    {
+     "k": "border-color",
+     "value": [
+      177,
+      185,
+      201,
+      255
+     ],
+     "tokens": [
+      "--k-border-primary"
+     ],
+     "hooks": [],
+     "source": "border: 1px dashed var(--k-border-primary)"
+    },
+    {
+     "k": "motion",
+     "value": "0.12s",
+     "tokens": [
+      "--k-duration-fast"
+     ],
+     "hooks": [],
+     "source": "transition: border-color var(--k-duration-fast), box-shadow var(--k-duration-fast)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#b1b9c9"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "خط امضا",
+   "box": {
+    "x": 0.18229166666666666,
+    "y": 0.6073259206687169,
+    "w": 0.6354166666666666,
+    "h": 0.04289882501380017
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      104,
+      116,
+      145,
+      255
+     ],
+     "tokens": [
+      "--k-text-quaternary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-quaternary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#687491",
+     "bg": "#ffffff",
+     "border": "#687491"
+    },
+    "dark": {
+     "color": "#687491",
+     "bg": "#101216",
+     "border": "#687491"
+    }
+   }
+  },
+  {
+   "name": "ابزارها",
+   "box": {
+    "x": 0.1545138888888889,
+    "y": 0.3542701679678259,
+    "w": 0.1924099392361111,
+    "h": 0.0807507294377415
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 32,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 2rem"
+    },
+    {
+     "k": "radius",
+     "value": 0,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-md)"
+    },
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "راهنما",
+   "box": {
+    "x": 0.1388888888888889,
+    "y": 0.7908287989906159,
+    "w": 0.7222222222222222,
+    "h": 0.047669742133901113
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-type-hint-size"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-type-hint-size)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#07080a",
+     "ratio": 6.42
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/signature-pad/state-empty-light.webp",
+    "dark": "/spec/signature-pad/state-empty-dark.webp"
+   }
+  },
+  {
+   "key": "typed",
+   "img": {
+    "light": "/spec/signature-pad/state-typed-light.webp",
+    "dark": "/spec/signature-pad/state-typed-dark.webp"
+   }
+  },
+  {
+   "key": "error",
+   "img": {
+    "light": "/spec/signature-pad/state-error-light.webp",
+    "dark": "/spec/signature-pad/state-error-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/signature-pad/state-disabled-light.webp",
+    "dark": "/spec/signature-pad/state-disabled-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "type",
+   "dur": 3.8,
+   "src": {
+    "light": {
+     "webm": "/spec/signature-pad/motion-type-light.webm",
+     "mp4": "/spec/signature-pad/motion-type-light.mp4",
+     "poster": "/spec/signature-pad/motion-type-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/signature-pad/motion-type-dark.webm",
+     "mp4": "/spec/signature-pad/motion-type-dark.mp4",
+     "poster": "/spec/signature-pad/motion-type-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 80.6,
+   "h": 32.5
+  }
+ },
+ "bytes": 301735
+}

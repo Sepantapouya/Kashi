@@ -1,0 +1,229 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/image-cropper/anatomy-light.webp",
+  "ratio": "544 / 496",
+  "dark": "/spec/image-cropper/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "صحنه",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.12903225806451613,
+    "w": 0.7058823529411765,
+    "h": 0.6451612903225806
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 320,
+     "tokens": [
+      "--k-cropper-height-default"
+     ],
+     "hooks": [
+      "--k-cropper-height"
+     ],
+     "source": "block-size: var(--k-cropper-height, var(--k-cropper-height-default))"
+    },
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [
+      "--k-radius-lg"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-lg)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "کادر برش",
+   "box": {
+    "x": 0.23529411764705882,
+    "y": 0.16129032258064516,
+    "w": 0.5294117647058824,
+    "h": 0.5806451612903226
+   },
+   "metrics": [
+    {
+     "k": "border",
+     "value": 2,
+     "tokens": [],
+     "hooks": [],
+     "source": "border: 2px solid rgb(255 255 255 / 0.95)"
+    },
+    {
+     "k": "motion",
+     "value": "0.2s",
+     "tokens": [
+      "--k-duration-normal",
+      "--k-ease-emphasized"
+     ],
+     "hooks": [],
+     "source": "transition: border-radius var(--k-duration-normal) var(--k-ease-emphasized)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "بزرگ‌نمایی",
+   "box": {
+    "x": 0.3125,
+    "y": 0.8185483870967742,
+    "w": 0.45588235294117646,
+    "h": 0.03225806451612903
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 16,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#101010",
+     "bg": "#ffffff",
+     "border": "#101010"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#3b3b3b",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "دکمه‌ها",
+   "box": {
+    "x": 0.7867647058823529,
+    "y": 0.7983870967741935,
+    "w": 0.0661764705882353,
+    "h": 0.07258064516129033
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 36,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 2.25rem"
+    },
+    {
+     "k": "height",
+     "value": 36,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 2.25rem"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-md)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "circle",
+   "img": {
+    "light": "/spec/image-cropper/state-circle-light.webp",
+    "dark": "/spec/image-cropper/state-circle-dark.webp"
+   }
+  },
+  {
+   "key": "wide",
+   "img": {
+    "light": "/spec/image-cropper/state-wide-light.webp",
+    "dark": "/spec/image-cropper/state-wide-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/image-cropper/state-focus-light.webp",
+    "dark": "/spec/image-cropper/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "keyboard",
+   "dur": 3.1,
+   "src": {
+    "light": {
+     "webm": "/spec/image-cropper/motion-keyboard-light.webm",
+     "mp4": "/spec/image-cropper/motion-keyboard-light.mp4",
+     "poster": "/spec/image-cropper/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/image-cropper/motion-keyboard-dark.webm",
+     "mp4": "/spec/image-cropper/motion-keyboard-dark.mp4",
+     "poster": "/spec/image-cropper/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 36,
+   "h": 36
+  }
+ },
+ "bytes": 597052
+}
