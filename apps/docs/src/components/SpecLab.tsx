@@ -6,6 +6,8 @@ import { ActivityHeatmap, AddressForm, AppointmentPicker, BusinessHours, DateRan
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "@kashi-ui/icons/react";
 import { formatNumber } from "@kashi-ui/persian";
+import { BarChartDemo, BarListDemo, BottomSheetDemo, CarouselDemo, CommandDemo, FormDemo, LineChartDemo, PieDemo, TourDemo } from "./demos";
+import { GalleryDemo, GalleryMaxDemo, KanbanDemo, RichTextDemo, SchedulerDemo, SortableDemo } from "./demos-extra";
 
 interface Fixture {
   anatomy: ReactNode;
@@ -745,6 +747,43 @@ FIXTURES["fa-text-fix"] = { anatomy: W("20rem", <KeyboardFixInput label="جست�
 
 const MAP = { "تهران": 92, "اصفهان": 71, "فارس": 64, "خراسان رضوی": 80, "آذربایجان شرقی": 55, "خوزستان": 47, "گیلان": 38, "مازندران": 44, "کرمان": 33 };
 FIXTURES["fa-iran-map"] = { anatomy: W("24rem", <IranMap label="فروش به تفکیک استان" data={MAP} />), states: { data: W("24rem", <IranMap label="فروش به تفکیک استان" data={MAP} />) }, motion: {} };
+
+/** پس از hydrate روی اولین «sel» داخل بخش نمایش‌داده‌شده کلیک می‌کند (برای باز بودن پنجره در عکس) */
+function Clicked({ sel, children }: { sel: string; children: ReactNode }) {
+  useEffect(() => {
+    const t = setTimeout(() => document.querySelector<HTMLElement>(`[data-lab] ${sel}`)?.click(), 50);
+    return () => clearTimeout(t);
+  }, [sel]);
+  return <>{children}</>;
+}
+
+FIXTURES["bottom-sheet"] = {
+  anatomy: <Clicked sel="button"><BottomSheetDemo /></Clicked>,
+  states: { open: <Clicked sel="button"><BottomSheetDemo /></Clicked> },
+  motion: { open: <BottomSheetDemo /> },
+};
+FIXTURES.carousel = { anatomy: W("26rem", <CarouselDemo />), states: { default: W("26rem", <CarouselDemo />) }, motion: { keyboard: W("26rem", <CarouselDemo />) } };
+FIXTURES.charts = {
+  anatomy: W("28rem", <BarChartDemo />),
+  states: { bars: W("28rem", <BarChartDemo />), line: W("28rem", <LineChartDemo />), pie: W("28rem", <PieDemo />), list: W("28rem", <BarListDemo />) },
+  motion: {},
+};
+FIXTURES["command-palette"] = {
+  anatomy: <Clicked sel="button"><CommandDemo /></Clicked>,
+  states: { open: <Clicked sel="button"><CommandDemo /></Clicked> },
+  motion: { search: <CommandDemo /> },
+};
+FIXTURES.form = { anatomy: W("24rem", <Clicked sel="button[type=submit]"><FormDemo /></Clicked>), states: { errors: W("24rem", <Clicked sel="button[type=submit]"><FormDemo /></Clicked>) }, motion: {} };
+FIXTURES.gallery = { anatomy: W("26rem", <GalleryMaxDemo />), states: { grid: W("26rem", <GalleryDemo />) }, motion: {} };
+FIXTURES.kanban = { anatomy: W("46rem", <KanbanDemo />), states: { board: W("46rem", <KanbanDemo />) }, motion: { keyboard: W("46rem", <KanbanDemo />) } };
+FIXTURES["rich-text"] = { anatomy: W("30rem", <RichTextDemo />), states: { default: W("30rem", <RichTextDemo />) }, motion: {} };
+FIXTURES.scheduler = { anatomy: W("46rem", <SchedulerDemo />), states: { week: W("46rem", <SchedulerDemo />) }, motion: {} };
+FIXTURES.sortable = { anatomy: W("22rem", <SortableDemo />), states: { list: W("22rem", <SortableDemo />), focus: W("22rem", <SortableDemo />) }, motion: { keyboard: W("22rem", <SortableDemo />) } };
+FIXTURES.tour = {
+  anatomy: <Clicked sel=".k-btn--primary"><TourDemo /></Clicked>,
+  states: { step: <Clicked sel=".k-btn--primary"><TourDemo /></Clicked> },
+  motion: { steps: <TourDemo /> },
+};
 
 export default function SpecLab({ slug }: { slug: string }) {
   const f = FIXTURES[slug];

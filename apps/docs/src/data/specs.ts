@@ -1576,6 +1576,182 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-iran-map",
     },
   },
+  "/docs/components/bottom-sheet/": {
+    viewport: { width: 420, height: 620 },
+    parts: [
+      { name: "برگه", sel: ".k-sheet", pin: { side: "top", at: 0.1 }, desc: "<dialog> مودال چسبیده به پایین؛ گوشه‌های بالا گرد.", css: [".k-dialog", ".k-sheet"], measure: ["radius", "bg", "motion"] },
+      { name: "دستگیره", sel: ".k-sheet__handle", pin: { side: "top" }, desc: "کشیدن برای تغییر ارتفاع یا بستن؛ تزئینی برای صفحه‌خوان.", css: [".k-sheet__handle"], measure: ["width", "height", "radius"] },
+      { name: "عنوان", sel: ".k-dialog__title", pin: { side: "bottom", at: 0.7 }, desc: "aria-labelledby برگه.", css: [".k-dialog__title"], measure: ["font-size", "font-weight"] },
+      { name: "بدنه", sel: ".k-sheet__body", pin: { side: "bottom", at: 0.3 }, desc: "اسکرول جدا.", css: [".k-dialog__body"], measure: ["padding-inline"] },
+    ],
+    states: [{ key: "open", label: "باز", desc: "ارتفاع خودکار." }],
+    motion: [
+      { key: "open", label: "باز و بسته شدن", desc: "از پایین می‌لغزد؛ Esc یا کلیک بیرون می‌بندد.", steps: [["wait", 300], ["move", "button"], ["click", "button"], ["wait", 1200], ["key", "Escape"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "dialog مودال (<dialog> با showModal)",
+      keyboard: [["Tab", "چرخش فوکوس داخل برگه"], ["Esc", "بستن و برگشت فوکوس"]],
+      sr: ["کشیدن تنها راه نیست: Esc، دکمهٔ بستن و کلیک بیرون هم کار می‌کنند.", "عنوان با aria-labelledby خوانده می‌شود."],
+      target: ".k-sheet",
+    },
+  },
+  "/docs/components/carousel/": {
+    parts: [
+      { name: "اسلاید", sel: ".k-carousel__slide", pin: { side: "top", at: 0.5 }, desc: "group با aria-roledescription «اسلاید» و برچسب «۱ از ۵».", css: [".k-carousel__slide"], measure: ["radius"] },
+      { name: "دکمه‌های قبلی و بعدی", sel: ".k-carousel__nav", pin: { side: "bottom" }, desc: "در RTL جهت فلش‌ها برعکس.", css: [".k-carousel__nav"], measure: ["width", "height", "radius"] },
+      { name: "نقطه‌ها", sel: ".k-carousel__dots", pin: { side: "bottom", at: 0.5 }, desc: "رفتن مستقیم به یک اسلاید.", css: [".k-carousel__dots"], measure: ["gap"] },
+    ],
+    states: [{ key: "default", label: "پیش‌فرض", desc: "با نقطه‌ها." }],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "فوکوس روی نوار و فلش‌ها (در RTL ← بعدی)؛ Home و End اول و آخر.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 900], ["key", "ArrowLeft"], ["wait", 900], ["key", "Home"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "section با aria-roledescription «اسلایدر»",
+      keyboard: [["← →", "اسلاید قبلی و بعدی (در RTL جهت برعکس)"], ["Home / End", "اولین و آخرین"], ["Enter", "نمای بزرگ (با lightbox)"]],
+      sr: ["اسلاید تازه مؤدبانه اعلام می‌شود، ولی هنگام پخش خودکار اعلام خاموش است.", "پخش خودکار دکمهٔ توقف دارد (WCAG 2.2.2) و با کاهش حرکت متوقف است."],
+      target: ".k-carousel__nav",
+    },
+  },
+  "/docs/components/charts/": {
+    parts: [
+      { name: "نمودار", sel: ".k-chart", pin: { side: "bottom", at: 0.05 }, desc: "SVG یا CSS با رنگ‌های --k-chart-1 تا ۸ (روشن و تیره).", css: [".k-chart"], measure: [] },
+    ],
+    states: [{ key: "bars", label: "ستونی", desc: "BarChart." }, { key: "line", label: "خطی", desc: "LineChart." }, { key: "pie", label: "دایره‌ای", desc: "PieChart حلقه‌ای." }, { key: "list", label: "فهرست میله‌ای", desc: "BarList." }],
+    motion: [],
+    a11y: {
+      role: "figure با عنوان؛ جدول داده برای صفحه‌خوان",
+      keyboard: [["Tab", "به نقطه‌ها و ستون‌ها برای دیدن مقدار"]],
+      sr: ["هر نمودار یک جدول پنهان با همهٔ عددها برای صفحه‌خوان دارد.", "ستون‌ها و نقطه‌ها فوکوس‌پذیرند و با فوکوس مقدار را نشان می‌دهند؛ عددها با ارقام فارسی."],
+      target: ".k-chart",
+    },
+  },
+  "/docs/components/command-palette/": {
+    viewport: { width: 760, height: 520 },
+    parts: [
+      { name: "پنجره", sel: ".k-command", pin: { side: "top", at: 0.1 }, desc: "dialog مودال با جستجو و فهرست.", css: [".k-command"], measure: ["width", "radius", "bg"] },
+      { name: "فهرست", sel: ".k-command__list", pin: { side: "bottom", at: 0.5 }, desc: "گروه‌بندی‌شده؛ میان‌بر هر دستور کنارش.", css: [".k-command__list"], measure: [] },
+    ],
+    states: [{ key: "open", label: "باز", desc: "با Ctrl+K یا ⌘K." }],
+    motion: [
+      { key: "search", label: "جستجو و اجرا", desc: "Ctrl+K باز می‌کند، نوشتن فیلتر می‌کند و Enter اجرا.", steps: [["wait", 300], ["key", "ControlOrMeta+k"], ["wait", 700], ["type", "کار"], ["wait", 600], ["key", "ArrowDown"], ["wait", 400], ["key", "Escape"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "dialog مودال با combobox و listbox",
+      keyboard: [["Ctrl+K / ⌘K", "باز کردن"], ["↑ ↓", "حرکت"], ["Home / End", "اولین و آخرین"], ["Enter", "اجرا"], ["Esc", "بستن"]],
+      sr: ["گزینهٔ فعال با aria-activedescendant خوانده می‌شود و فوکوس در جستجو می‌ماند."],
+      target: ".k-command",
+    },
+  },
+  "/docs/components/form/": {
+    parts: [
+      { name: "فیلد", sel: ".k-field", pin: { side: "top", at: 0.9 }, desc: "useForm مقدار، خطا و touched هر فیلد را نگه می‌دارد.", css: [".k-field"], measure: ["gap"] },
+      { name: "پیام خطا", sel: ".k-hint--error", pin: { side: "bottom", at: 0.6 }, desc: "پیام فارسی قاعده (rules.nationalId و…)؛ پس از ترک فیلد یا ارسال.", css: [".k-hint", ".k-hint--error"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [{ key: "errors", label: "پس از ارسال", desc: "خطاها و فوکوس روی اولین فیلد نادرست." }],
+    motion: [],
+    a11y: {
+      role: "form بومی؛ فیلدها با aria-invalid و aria-describedby",
+      keyboard: [["Enter", "ارسال"]],
+      sr: ["با ارسال ناموفق فوکوس به اولین فیلد نادرست می‌رود و پیامش خوانده می‌شود."],
+      target: ".k-field .k-input",
+    },
+  },
+  "/docs/components/gallery/": {
+    parts: [
+      { name: "شبکه", sel: ".k-gallery", pin: { side: "bottom", at: 0.05 }, desc: "ستون‌ها و فاصله از توکن.", css: [".k-gallery"], measure: ["gap"] },
+      { name: "عکس", sel: ".k-gallery__item", pin: { side: "top", at: 0.5 }, desc: "دکمه؛ نمای بزرگ (Lightbox) را باز می‌کند.", css: [".k-gallery__item"], measure: ["radius"] },
+    ],
+    states: [{ key: "grid", label: "شبکه", desc: "سه ستون." }],
+    motion: [],
+    a11y: {
+      role: "فهرست دکمه‌ها؛ Lightbox یک dialog مودال",
+      keyboard: [["Enter", "باز کردن نمای بزرگ"], ["← →", "در نمای بزرگ، عکس قبلی و بعدی"], ["Esc", "بستن"]],
+      sr: ["هر عکس دکمه‌ای با برچسب «باز کردن <متن جایگزین>» است و آخرین عکس تعداد عکس‌های پنهان را هم می‌گوید («+۳»)."],
+      target: ".k-gallery__item",
+    },
+  },
+  "/docs/components/kanban/": {
+    video: { width: 860, height: 400 },
+    parts: [
+      { name: "ستون", sel: ".k-kanban__col", pin: { side: "top", at: 0.1 }, desc: "عنوان و تعداد کارت‌ها.", css: [".k-kanban__col"], measure: ["width", "padding-inline", "radius", "bg"] },
+      { name: "کارت", sel: ".k-kanban__card", pin: { side: "bottom", at: 0.5 }, desc: "کشیدنی با ماوس و لمس، و با کیبورد.", css: [".k-kanban__card"], measure: ["padding-inline", "radius", "bg", "border"] },
+      { name: "شمارنده", sel: ".k-kanban__count", pin: { side: "top" }, desc: "تعداد کارت‌ها با ارقام فارسی.", css: [".k-kanban__count"], measure: ["font-size"] },
+    ],
+    states: [{ key: "board", label: "تخته", desc: "سه ستون." }],
+    motion: [
+      { key: "keyboard", label: "جابه‌جایی با کیبورد", desc: "Space برمی‌دارد، فلش‌ها جابه‌جا می‌کنند (بین ستون‌ها هم)، Space دوباره می‌گذارد و Esc لغو می‌کند؛ هر حرکت اعلام می‌شود.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", " "], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", "ArrowLeft"], ["wait", 600], ["key", " "], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "ستون‌ها فهرست؛ کارت‌ها فوکوس‌پذیر با توضیح کشیدن",
+      keyboard: [["Space / Enter", "برداشتن و گذاشتن کارت"], ["↑ ↓", "جابه‌جایی در ستون"], ["← →", "رفتن به ستون دیگر"], ["Esc", "لغو"]],
+      sr: ["هر حرکت با aria-live فوری اعلام می‌شود («در ستون انجام‌شده، جای ۲ از ۳»)."],
+      target: ".k-kanban__card",
+    },
+  },
+  "/docs/components/rich-text/": {
+    parts: [
+      { name: "نوار ابزار", sel: ".k-rte__bar", pin: { side: "top", at: 0.5 }, desc: "role=toolbar؛ دکمه‌ها با aria-pressed.", css: [".k-rte__bar"], measure: ["gap", "padding-inline"] },
+      { name: "ابزار", sel: ".k-rte__tool", pin: { side: "top" }, desc: "پررنگ، کج، فهرست، پیوند و…", css: [".k-rte__tool"], measure: ["width", "height", "radius"] },
+      { name: "متن", sel: ".k-rte__area", pin: { side: "bottom", at: 0.5 }, desc: "contenteditable با dir=auto برای هر پاراگراف.", css: [".k-rte__area"], measure: ["padding-inline", "font-size", "line-height"] },
+    ],
+    states: [{ key: "default", label: "پیش‌فرض", desc: "با متن نمونه." }],
+    motion: [],
+    a11y: {
+      role: "textbox چندخطی (contenteditable) با toolbar",
+      keyboard: [["Ctrl+B / Ctrl+I", "پررنگ و کج"], ["Tab", "از نوار ابزار به متن"]],
+      sr: ["دکمه‌های نوار ابزار وضعیت فعال را با aria-pressed می‌گویند."],
+      target: ".k-rte__tool",
+    },
+  },
+  "/docs/components/scheduler/": {
+    parts: [
+      { name: "سرستون روز", sel: ".k-sched__dayhead", pin: { side: "top", at: 0.5 }, desc: "روز هفته و تاریخ شمسی؛ هفته از شنبه.", css: [".k-sched__dayhead"], measure: ["font-size"] },
+      { name: "رویداد", sel: ".k-sched__event", pin: { side: "bottom", at: 0.5 }, desc: "دکمه با عنوان و ساعت.", css: [".k-sched__event"], measure: ["radius", "padding-inline", "font-size"] },
+      { name: "اکنون", sel: ".k-sched__now", pin: { side: "top", at: 0.3 }, desc: "خط زمان فعلی.", css: [".k-sched__now"], measure: [] },
+    ],
+    states: [{ key: "week", label: "هفته", desc: "نمای هفتگی." }],
+    motion: [],
+    a11y: {
+      role: "ستون هر روز group با برچسب تاریخ؛ رویدادها و خانه‌های خالی دکمه",
+      keyboard: [["Tab", "رویدادها و دکمه‌های ناوبری"], ["Enter", "باز کردن رویداد یا ساختن رویداد در خانه"]],
+      sr: ["هر رویداد عنوان و ساعتش را می‌گوید و ستون روز برچسب کامل شمسی دارد؛ خط «اکنون» هم ساعت فعلی را می‌گوید.", "هر خانهٔ خالی دکمه‌ای با روز و ساعت است."],
+      target: ".k-sched__event",
+    },
+  },
+  "/docs/components/sortable/": {
+    parts: [
+      { name: "مورد", sel: ".k-sortable__item", pin: { side: "top", at: 0.5 }, desc: "کشیدنی با ماوس و لمس، و با کیبورد.", css: [".k-sortable__item"], measure: ["height", "padding-inline", "radius", "bg", "border"] },
+      { name: "دستگیره", sel: ".k-sortable__handle", pin: { side: "bottom" }, desc: "شش نقطه؛ نشانهٔ کشیدنی بودن.", css: [".k-sortable__handle"], measure: ["width", "color"] },
+    ],
+    states: [{ key: "list", label: "فهرست", desc: "چهار مورد." }, FOCUS],
+    motion: [
+      { key: "keyboard", label: "جابه‌جایی با کیبورد", desc: "Space برمی‌دارد، ↑↓ جابه‌جا می‌کند، Space می‌گذارد؛ Esc لغو.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", " "], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", " "], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "فهرست با موردهای فوکوس‌پذیر",
+      keyboard: [["Space / Enter", "برداشتن و گذاشتن"], ["↑ ↓ (← → در افقی)", "جابه‌جایی"], ["Home / End", "اول و آخر فهرست"], ["Esc", "لغو و برگشت به جای قبل"]],
+      sr: ["هر حرکت با aria-live فوری اعلام می‌شود («جای ۲ از ۴»)."],
+      target: ".k-sortable__item",
+    },
+  },
+  "/docs/components/tour/": {
+    viewport: { width: 760, height: 460 },
+    parts: [
+      { name: "کارت", sel: ".k-tour__card", pin: { side: "bottom", at: 0.2 }, desc: "dialog غیرمودال کنار عنصر هدف.", css: [".k-tour__card"], measure: ["width", "padding-inline", "radius", "bg"] },
+      { name: "شمارهٔ مرحله", sel: ".k-tour__step", pin: { side: "top", at: 0.8 }, desc: "«مرحلهٔ ۱ از ۳».", css: [".k-tour__step"], measure: ["font-size", "color"] },
+      { name: "پیشرفت", sel: ".k-tour__progress", pin: { side: "bottom" }, desc: "نقطه‌ها؛ تزئینی.", css: [".k-tour__progress"], measure: ["gap"] },
+    ],
+    states: [{ key: "step", label: "مرحلهٔ اول", desc: "با برجسته کردن هدف." }],
+    motion: [
+      { key: "steps", label: "مرحله‌ها", desc: "در RTL ← مرحلهٔ بعد و → قبلی؛ Esc راهنما را می‌بندد.", steps: [["wait", 300], ["move", ".k-btn--primary"], ["click", ".k-btn--primary"], ["wait", 1000], ["key", "ArrowLeft"], ["wait", 1000], ["key", "Escape"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "dialog غیرمودال با عنوان و توضیح",
+      keyboard: [["← → (در RTL جهت برعکس)", "مرحلهٔ بعد و قبل"], ["Esc", "بستن"], ["Tab", "دکمه‌های رد کردن، قبلی و بعدی"]],
+      sr: ["شمارهٔ مرحله و عنوان با aria-labelledby و aria-describedby خوانده می‌شوند."],
+      target: ".k-tour__card",
+    },
+  },
 };
 
 /** نام کوتاه صفحه، کلید نمونه‌ها و پوشهٔ رسانه */

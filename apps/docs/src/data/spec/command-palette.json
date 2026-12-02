@@ -1,0 +1,114 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/command-palette/anatomy-light.webp",
+  "ratio": "760 / 520",
+  "dark": "/spec/command-palette/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "پنجره",
+   "box": {
+    "x": 0.12105263157894737,
+    "y": 0.10480769230769231,
+    "w": 0.7578947368421053,
+    "h": 0.7903846153846154
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 576,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 28,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "فهرست",
+   "box": {
+    "x": 0.12236842105263158,
+    "y": 0.2144230769230769,
+    "w": 0.7552631578947369,
+    "h": 0.6
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "open",
+   "img": {
+    "light": "/spec/command-palette/state-open-light.webp",
+    "dark": "/spec/command-palette/state-open-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "search",
+   "dur": 3.1,
+   "src": {
+    "light": {
+     "webm": "/spec/command-palette/motion-search-light.webm",
+     "mp4": "/spec/command-palette/motion-search-light.mp4",
+     "poster": "/spec/command-palette/motion-search-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/command-palette/motion-search-dark.webm",
+     "mp4": "/spec/command-palette/motion-search-dark.mp4",
+     "poster": "/spec/command-palette/motion-search-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 576,
+   "h": 411
+  }
+ },
+ "bytes": 363474
+}

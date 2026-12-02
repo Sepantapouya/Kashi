@@ -1,0 +1,71 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/charts/anatomy-light.webp",
+  "ratio": "608 / 389",
+  "dark": "/spec/charts/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "نمودار",
+   "box": {
+    "x": 0.13157894736842105,
+    "y": 0.16473616473616473,
+    "w": 0.7368421052631579,
+    "h": 0.6705276705276705
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "bars",
+   "img": {
+    "light": "/spec/charts/state-bars-light.webp",
+    "dark": "/spec/charts/state-bars-dark.webp"
+   }
+  },
+  {
+   "key": "line",
+   "img": {
+    "light": "/spec/charts/state-line-light.webp",
+    "dark": "/spec/charts/state-line-dark.webp"
+   }
+  },
+  {
+   "key": "pie",
+   "img": {
+    "light": "/spec/charts/state-pie-light.webp",
+    "dark": "/spec/charts/state-pie-dark.webp"
+   }
+  },
+  {
+   "key": "list",
+   "img": {
+    "light": "/spec/charts/state-list-light.webp",
+    "dark": "/spec/charts/state-list-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 448,
+   "h": 260.5
+  }
+ },
+ "bytes": 199066
+}
