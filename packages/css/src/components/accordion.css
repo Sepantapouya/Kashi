@@ -1,6 +1,8 @@
 /* آکاردئون — روی <details> و <summary> بومی؛ بدون JavaScript دسترس‌پذیر است
  * متغیرها: --k-accordion-radius  --k-accordion-padding  --k-accordion-bg  --k-accordion-gap
  * باز شدن تنها یک بخش در هر لحظه: name یکسان روی همهٔ <details>
+ * اندازهٔ فشرده: k-accordion--sm — غیرفعال: k-accordion__item--disabled و aria-disabled روی summary
+ * سرتیتر غنی: .k-accordion__head > .k-accordion__icon + .k-accordion__titles > .k-accordion__title + .k-accordion__description
  */
 /* نسخهٔ ۲: هر بخش یک کارت نرم و جدا، بدون حاشیه؛ k-accordion--flush فهرست ساده با خط جداکننده است */
 .k-accordion { display: grid; gap: var(--k-accordion-gap, var(--k-space-3)); }
@@ -51,4 +53,22 @@
   .k-accordion__item::details-content { block-size: 0; overflow: clip; transition: block-size var(--k-duration-normal) var(--k-ease-standard), content-visibility var(--k-duration-normal) allow-discrete; }
   .k-accordion__item[open]::details-content { block-size: auto; }
 }
-@media (forced-colors: active) { .k-accordion__trigger::after { background: CanvasText; } }
+/* سرتیتر با آیکون و یک خط توضیح */
+.k-accordion__head { display: flex; flex: 1; align-items: center; gap: var(--k-space-3); min-inline-size: 0; }
+.k-accordion__icon { display: grid; flex: none; place-items: center; color: var(--k-text-tertiary); }
+.k-accordion__icon > svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.k-accordion__titles { display: grid; gap: var(--k-space-0_5); min-inline-size: 0; }
+.k-accordion__description { color: var(--k-text-tertiary); font-size: var(--k-type-hint-size); font-weight: var(--k-type-hint-weight); line-height: var(--k-type-hint-leading); }
+.k-accordion__trigger:hover .k-accordion__description { color: var(--k-text-tertiary); }
+
+/* فشرده: برای فیلترها و پنل‌های کناری */
+.k-accordion--sm { gap: var(--k-accordion-gap, var(--k-space-2)); }
+.k-accordion--sm .k-accordion__trigger { padding: var(--k-space-3) var(--k-accordion-padding, var(--k-space-4)); font-size: var(--k-text-sm); }
+.k-accordion--sm .k-accordion__content { padding: 0 var(--k-accordion-padding, var(--k-space-4)) var(--k-space-3); font-size: var(--k-text-sm); }
+.k-accordion--sm.k-accordion--flush :is(.k-accordion__trigger, .k-accordion__content) { padding-inline: 0; }
+
+/* غیرفعال: باز و بسته نمی‌شود */
+.k-accordion__item--disabled > .k-accordion__trigger { color: var(--k-text-quaternary); cursor: not-allowed; }
+.k-accordion__item--disabled > .k-accordion__trigger:hover { color: var(--k-text-quaternary); }
+
+@media (forced-colors: active) { .k-accordion__trigger::after { background: CanvasText; } .k-accordion__item--disabled > .k-accordion__trigger { color: GrayText; } }

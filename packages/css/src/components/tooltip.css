@@ -1,6 +1,7 @@
 /* راهنمای کوتاه (Tooltip) — با hover و فوکوس، بسته شدن با Esc (WCAG 1.4.13)
  * فقط برای توضیح تکمیلی؛ اطلاعات ضروری را در tooltip پنهان نکنید.
  * جایگاه: پیش‌فرض بالا | k-tooltip--bottom | k-tooltip--start | k-tooltip--end
+ * راهنمای غنی: k-tooltip--rich با .k-tooltip__title و .k-tooltip__body — میان‌بر: <kbd class="k-tooltip__kbd">
  * متغیرها: --k-tooltip-bg  --k-tooltip-fg  --k-tooltip-max-width  --k-tooltip-radius
  */
 .k-tooltip-anchor { position: relative; display: inline-flex; }
@@ -54,6 +55,30 @@
 .k-tooltip--end::after { inset-inline: auto 100%; border-inline-end-color: var(--k-tooltip-bg, var(--k-text-primary)); }
 @keyframes k-tip-side { from { opacity: 0; } }
 .k-tooltip { max-inline-size: var(--k-tooltip-max-width, var(--k-tooltip-max-width-default)); border-radius: var(--k-tooltip-radius, var(--k-radius-md)); }
+
+/* میان‌بر کیبورد کنار متن. فاصله با gap، نه margin: kbd خودش dir="ltr" است و margin-inline-start آن
+ * در RTL به سمت اشتباه می‌رفت */
+.k-tooltip:has(> .k-tooltip__kbd):not(.k-tooltip--rich, [hidden]) { display: flex; align-items: center; gap: var(--k-space-2); }
+.k-tooltip__kbd {
+  display: inline-block;
+  padding: 0 var(--k-space-1);
+  border-radius: var(--k-radius-sm);
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font-family: var(--k-font-mono);
+  font-size: var(--k-text-xs);
+  unicode-bidi: isolate;
+}
+
+/* راهنمای غنی: عنوان و یک یا دو جمله، تراز ابتدای خط */
+.k-tooltip--rich {
+  display: grid;
+  gap: var(--k-space-0_5);
+  padding: var(--k-space-2) var(--k-space-3);
+  text-align: start;
+}
+.k-tooltip__title { font-weight: var(--k-weight-semibold); }
+.k-tooltip__body { font-weight: var(--k-weight-regular); opacity: 0.85; }
+.k-tooltip--rich .k-tooltip__kbd { justify-self: start; }
 
 @media (forced-colors: active) {
   .k-tooltip { border: 1px solid CanvasText; }

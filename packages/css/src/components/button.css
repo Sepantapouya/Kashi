@@ -16,7 +16,7 @@
   --_fg: var(--k-text-secondary);
   --_fg-hover: var(--k-text-primary);
   --_border: var(--k-border-control);
-  --_shadow: none;
+  --_shadow: 0 0 #0000; /* نه none: «none, حلقه» نامعتبر است و حلقهٔ فوکوس حذف می‌شد */
   --_ring: var(--k-ring-brand);
 
   position: relative;
@@ -75,7 +75,7 @@
   --_bg: var(--k-bg-secondary);
   --_fg: var(--k-text-quaternary);
   --_border: var(--k-border-secondary);
-  --_shadow: none;
+  --_shadow: 0 0 #0000;
   cursor: not-allowed;
 }
 .k-btn[aria-disabled="true"]:hover { background: var(--_bg); color: var(--_fg); }
@@ -102,7 +102,7 @@
   --_bg: transparent;
   --_bg-hover: var(--k-bg-hover);
   --_border: transparent;
-  --_shadow: none;
+  --_shadow: 0 0 #0000;
 }
 .k-btn--link {
   --_bg: transparent;
@@ -110,7 +110,7 @@
   --_fg: var(--k-text-brand);
   --_fg-hover: var(--k-text-brand);
   --_border: transparent;
-  --_shadow: none;
+  --_shadow: 0 0 #0000;
   --_h: auto;
   --_px: 0;
 }

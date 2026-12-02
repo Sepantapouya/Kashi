@@ -1,0 +1,62 @@
+---
+// صفحهٔ آزمایشگاه مشخصات (scripts/spec-media.mjs): هر کامپوننت با ?show=anatomy|states|motion:<key> و ?theme=light|dark.
+// در فهرست سایت نیست (noindex و مسیر /test/).
+import "../../../styles/layers.css";
+import "@kashi-ui/css";
+import SpecLab from "../../../components/SpecLab";
+import { SPECS, specSlug } from "../../../data/specs";
+
+export function getStaticPaths() {
+  return Object.keys(SPECS).map((p) => ({ params: { slug: specSlug(p) } }));
+}
+const { slug } = Astro.params;
+---
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>آزمایشگاه مشخصات · {slug}</title>
+  <script is:inline>
+    const q = new URLSearchParams(location.search);
+    document.documentElement.dataset.theme = q.get("theme") === "dark" ? "dark" : "light";
+    document.documentElement.dataset.show = q.get("show") ?? "";
+  </script>
+  <style is:global>
+    body { margin: 0; background: var(--k-bg-primary); color: var(--k-text-primary); font-family: var(--k-font-sans); }
+    :where([data-show]:not([data-show=""])) [data-lab] { display: none; }
+    [data-show="anatomy"] [data-lab="anatomy"], [data-show="states"] [data-lab="states"] { display: flex; }
+    [data-lab] { flex-wrap: wrap; gap: var(--k-space-4); padding: var(--k-space-4); }
+    /* فضای خالی دور نمونه جای شماره‌های آناتومی است */
+    .lab-stage { display: inline-flex; align-items: center; justify-content: center; padding: var(--k-space-16) var(--k-space-20); background: var(--k-bg-primary); }
+    .lab-stage--cell { padding: var(--k-space-8) var(--k-space-10); }
+    .lab-stage--motion { box-sizing: border-box; inline-size: 100vw; block-size: 100vh; padding: 0; }
+    [data-lab^="motion:"] { padding: 0; }
+    /* نشانگر ماوس و کلیدها در ویدیو؛ Playwright نشانگر واقعی را ضبط نمی‌کند */
+    .lab-cursor { position: fixed; z-index: 10; inset: 0 auto auto 0; inline-size: 20px; block-size: 20px; margin: -10px 0 0 -10px; border: 2px solid #fff; border-radius: 50%; background: rgb(20 20 30 / 0.55); box-shadow: 0 1px 4px rgb(0 0 0 / 0.35); pointer-events: none; transition: scale 120ms; }
+    .lab-cursor[data-down] { scale: 0.75; background: rgb(20 20 30 / 0.8); }
+    .lab-key { position: fixed; z-index: 10; inset-block-end: 12px; inset-inline-start: 50%; translate: 50% 0; padding: 3px 10px; border-radius: 8px; background: rgb(20 20 30 / 0.82); color: #fff; font: 600 13px/1.6 var(--k-font-mono); direction: ltr; opacity: 0; transition: opacity 150ms; }
+    .lab-key[data-on] { opacity: 1; }
+  </style>
+</head>
+<body>
+  <main>
+    <SpecLab slug={slug} client:load />
+  </main>
+  <script is:inline>
+    if (document.documentElement.dataset.show.startsWith("motion:")) {
+      const sec = document.querySelector(`[data-lab="${CSS.escape(document.documentElement.dataset.show)}"]`);
+      if (sec) sec.style.display = "block";
+      const c = Object.assign(document.createElement("div"), { className: "lab-cursor", hidden: true });
+      const k = Object.assign(document.createElement("div"), { className: "lab-key" });
+      document.body.append(c, k);
+      addEventListener("mousemove", (e) => { c.hidden = false; c.style.translate = `${e.clientX}px ${e.clientY}px`; }, true);
+      addEventListener("mousedown", () => c.setAttribute("data-down", ""), true);
+      addEventListener("mouseup", () => c.removeAttribute("data-down"), true);
+      let t;
+      window.__key = (name) => { k.textContent = name; k.setAttribute("data-on", ""); clearTimeout(t); t = setTimeout(() => k.removeAttribute("data-on"), 700); };
+    }
+  </script>
+</body>
+</html>

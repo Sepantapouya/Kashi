@@ -1,0 +1,280 @@
+---
+// بخش‌های ثابت صفحه‌های کامپوننت در سطح Material: آناتومی، مشخصات (spec)، حالت‌های تعامل، حرکت و دسترس‌پذیری.
+// «چه چیزی» از data/specs.ts می‌آید و همهٔ عددها، رنگ‌ها، توکن‌ها، عکس‌ها و ویدیوها از data/spec/<slug>.json که
+// scripts/spec-media.mjs در مرورگر اندازه گرفته و ساخته؛ این‌جا هیچ عددی دستی نوشته نمی‌شود.
+import { SPECS, specSlug, type Metric } from "../data/specs";
+
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const spec = SPECS[path];
+const files = import.meta.glob<{ default: SpecData }>("../data/spec/*.json", { eager: true });
+
+interface Shot { light: string; dark: string }
+interface SpecData {
+  anatomy: Shot & { ratio: string };
+  parts: {
+    name: string;
+    box: { x: number; y: number; w: number; h: number };
+    metrics: { k: Metric; value: number | string | number[]; tokens: string[]; hooks: string[]; source?: string }[];
+    colors: Record<"light" | "dark", { color: string; bg: string; border: string }>;
+    contrast: Partial<Record<"light" | "dark", { fg: string; bg: string; ratio: number }>>;
+  }[];
+  states: { key: string; img: Shot }[];
+  motion: { key: string; dur: number; src: Record<"light" | "dark", { webm: string; mp4: string; poster: string }> }[];
+  a11y: { target: { w: number; h: number } };
+  bytes: number;
+}
+const data = spec ? files[`../data/spec/${specSlug(path)}.json`]?.default : undefined;
+
+const fa = (n: number, d = 0) => n.toLocaleString("fa-IR", { maximumFractionDigits: d });
+const LABEL: Record<Metric, string> = {
+  height: "ارتفاع", width: "عرض", "padding-inline": "فاصلهٔ داخلی افقی", "padding-block": "فاصلهٔ داخلی عمودی", gap: "فاصلهٔ اجزا",
+  radius: "گردی گوشه", border: "ضخامت حاشیه", "font-size": "اندازهٔ متن", "font-weight": "وزن متن", "line-height": "ارتفاع خط",
+  color: "رنگ متن", bg: "زمینه", "border-color": "رنگ حاشیه", motion: "مدت انتقال",
+};
+const COLOR: Metric[] = ["color", "bg", "border-color"];
+const colorKey = { color: "color", bg: "bg", "border-color": "border" } as const;
+const px = (v: number) => `${fa(Math.round(v * 10) / 10, 1)} پیکسل`;
+const fmt = (k: Metric, v: unknown) =>
+  k === "font-weight" ? fa(v as number)
+  : k === "motion" ? `${fa(parseFloat(String(v)) * (String(v).endsWith("ms") ? 1 : 1000))} میلی‌ثانیه`
+  : typeof v === "number" && (k === "border" || k === "font-weight") ? px(v)
+  : typeof v === "number" ? `${px(v)} · ${fa(Math.round((v / 16) * 1000) / 1000, 3)}rem`
+  : "";
+const grade = (r: number) => (r >= 7 ? "AAA" : r >= 4.5 ? "AA" : r >= 3 ? "AA متن درشت" : "ناکافی");
+// جای شماره: از data/specs.ts (بالا/پایین و نقطهٔ اتصال)، وگرنه یکی بالا و یکی پایین. جعبه‌ها فیزیکی‌اند (از چپ عکس)
+const marker = (b: SpecData["parts"][number]["box"], i: number) => {
+  const pin = spec!.parts[i]?.pin ?? {};
+  const up = (pin.side ?? (i % 2 === 0 ? "top" : "bottom")) === "top";
+  return { left: `${(b.x + b.w * (pin.at ?? 0.5)) * 100}%`, up, edge: `${(up ? b.y : b.y + b.h) * 100}%` };
+};
+---
+{spec && (
+  <>
+    <>
+      <h2 id="آناتومی">آناتومی</h2>
+      {data ? (
+        <>
+          <div class="spec-anat">
+            {(["light", "dark"] as const).map((t) => (
+              <figure class="spec-anat__fig">
+                <div class="spec-anat__stage" style={`aspect-ratio: ${data.anatomy.ratio}`}>
+                  <img src={data.anatomy[t]} alt="" loading="lazy" decoding="async" />
+                  {data.parts.map((p, i) => {
+                    const m = marker(p.box, i);
+                    return (
+                      <span class:list={["spec-anat__pin", { "spec-anat__pin--down": !m.up }]} style={`left: ${m.left}; ${m.up ? `inset-block-end: calc(100% - ${m.edge})` : `inset-block-start: ${m.edge}`}`} aria-hidden="true">
+                        <span class="spec-anat__n">{fa(i + 1)}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+                <figcaption>{t === "light" ? "تم روشن" : "تم تیره"}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <ol class="spec-parts" role="list">
+            {spec.parts.map((p, i) => <li><span class="spec-anat__n" aria-hidden="true">{fa(i + 1)}</span><span><strong>{p.name}</strong> <span class="spec-muted">{p.desc}</span></span></li>)}
+          </ol>
+        </>
+      ) : (
+        <ol>{spec.parts.map((p) => <li><strong>{p.name}</strong>: {p.desc}</li>)}</ol>
+      )}
+    </>
+
+    {data && (
+      <>
+        <h2 id="مشخصات">مشخصات</h2>
+        <p class="spec-muted">اندازه‌ها در Chromium با چگالی پیش‌فرض (<code dir="ltr">--k-density: 1</code>) اندازه گرفته شده‌اند و توکن هر ویژگی از CSS خود کامپوننت پیدا شده؛ با تغییر توکن‌ها، <code dir="ltr">npm run media -w @kashi-ui/docs</code> این جدول را دوباره می‌سازد.</p>
+        {data.parts.map((p, i) => (
+          <>
+          <h3 class="spec-part"><span class="spec-anat__n" aria-hidden="true">{fa(i + 1)}</span>{p.name}</h3>
+          <div class="table-wrap spec-table" role="region" aria-label={`مشخصات ${p.name}`} tabindex="0">
+            <table class="ref-table">
+              <caption class="k-sr-only">{p.name}</caption>
+              <thead><tr><th scope="col">ویژگی</th><th scope="col">مقدار</th><th scope="col">توکن</th></tr></thead>
+              <tbody>
+                {p.metrics.map((m) => (
+                  <tr>
+                    <th scope="row">{LABEL[m.k]}</th>
+                    <td>
+                      {COLOR.includes(m.k) ? (
+                        <span class="spec-colors">
+                          {(["light", "dark"] as const).map((t) => <span class="spec-color"><span class="spec-swatch" style={`background:${p.colors[t][colorKey[m.k as "color"]]}`} /><code dir="ltr">{p.colors[t][colorKey[m.k as "color"]]}</code><span class="spec-muted">{t === "light" ? "روشن" : "تیره"}</span></span>)}
+                        </span>
+                      ) : fmt(m.k, m.value)}
+                    </td>
+                    <td>
+                      {m.tokens.map((t) => <code dir="ltr" class="spec-token">{t}</code>)}
+                      {m.tokens.length === 0 && m.source && <span class="spec-hook">مقدار CSS: <code dir="ltr">{m.source.replace(/^[\w-]+:\s*/, "")}</code></span>}
+                      {m.hooks.length > 0 && <span class="spec-hook">بازنویسی: {m.hooks.map((h) => <code dir="ltr">{h}</code>)}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          </>
+        ))}
+      </>
+    )}
+
+    {data && data.states.length > 0 && (
+      <>
+        <h2 id="حالت‌های-تعامل">حالت‌های تعامل</h2>
+        <ul class="spec-states" role="list">
+          {spec.states.map((s) => {
+            const d = data.states.find((x) => x.key === s.key);
+            return (
+              <li class="spec-card">
+                {d && <div class="spec-shot">
+                  <img class="spec-theme--light" src={d.img.light} alt="" loading="lazy" decoding="async" />
+                  <img class="spec-theme--dark" src={d.img.dark} alt="" loading="lazy" decoding="async" />
+                </div>}
+                <p><strong>{s.label}</strong><br /><span class="spec-muted">{s.desc}</span></p>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    )}
+
+    {data && data.motion.length > 0 && (
+      <>
+        <h2 id="حرکت-و-تعامل">حرکت و تعامل</h2>
+        <p class="spec-muted">ویدیوها خودکار از نمونه‌های همین سایت ضبط شده‌اند و فقط وقتی دیده شوند پخش می‌شوند؛ با «کاهش حرکت» سیستم، خودکار پخش نمی‌شوند.</p>
+        <ul class="spec-motion" role="list">
+          {spec.motion.map((mo) => {
+            const d = data.motion.find((x) => x.key === mo.key);
+            return d && (
+              <li class="spec-card">
+                <div class="spec-video" data-spec-video>
+                  {(["light", "dark"] as const).map((t) => (
+                    <video class={`spec-theme--${t}`} muted loop playsinline preload="none" poster={d.src[t].poster} aria-label={`${mo.label}: ${mo.desc}`}>
+                      <source src={d.src[t].webm} type="video/webm" />
+                      <source src={d.src[t].mp4} type="video/mp4" />
+                    </video>
+                  ))}
+                  <button type="button" class="k-btn k-btn--secondary k-btn--xs k-btn--pill spec-video__btn" data-spec-play aria-pressed="false">پخش</button>
+                </div>
+                <p><strong>{mo.label}</strong> <span class="spec-muted">· {fa(d.dur, 1)} ثانیه</span><br /><span class="spec-muted">{mo.desc}</span></p>
+              </li>
+            );
+          })}
+        </ul>
+      </>
+    )}
+
+    <>
+      <h2 id="مشخصات-دسترس‌پذیری">مشخصات دسترس‌پذیری</h2>
+      <dl class="spec-dl">
+        <dt>نقش</dt><dd>{spec.a11y.role}</dd>
+        {data && <><dt>هدف لمسی</dt><dd>
+          {fa(data.a11y.target.w, 1)}×{fa(data.a11y.target.h, 1)} پیکسل (اندازه‌گیری‌شده)؛
+          {" "}<span class:list={["spec-pass", { "spec-fail": Math.min(data.a11y.target.w, data.a11y.target.h) < 24 }]}>WCAG 2.5.8 (حداقل ۲۴): {Math.min(data.a11y.target.w, data.a11y.target.h) >= 24 ? "قبول" : "رد"}</span>
+          {" "}<span class:list={["spec-pass", { "spec-warn": Math.min(data.a11y.target.w, data.a11y.target.h) < 44 }]}>هدف پیشنهادی ۴۴ (2.5.5 AAA): {Math.min(data.a11y.target.w, data.a11y.target.h) >= 44 ? "قبول" : "کوچک‌تر؛ در موبایل اندازهٔ lg"}</span>
+        </dd></>}
+      </dl>
+      <div class="table-wrap" role="region" aria-label="کلیدها" tabindex="0">
+        <table class="ref-table">
+          <caption class="k-sr-only">کیبورد</caption>
+          <thead><tr><th scope="col">کلید</th><th scope="col">کار</th></tr></thead>
+          <tbody>{spec.a11y.keyboard.map(([k, v]) => <tr><td><kbd dir="ltr">{k}</kbd></td><td>{v}</td></tr>)}</tbody>
+        </table>
+      </div>
+      <h3>صفحه‌خوان</h3>
+      <ul>{spec.a11y.sr.map((s) => <li>{s}</li>)}</ul>
+      {data && data.parts.some((p) => p.contrast.light) && (
+        <>
+          <h3>کنتراست اندازه‌گیری‌شده</h3>
+          <div class="table-wrap" role="region" aria-label="کنتراست" tabindex="0">
+            <table class="ref-table">
+              <thead><tr><th scope="col">جزء</th><th scope="col">روشن</th><th scope="col">تیره</th></tr></thead>
+              <tbody>
+                {data.parts.filter((p) => p.contrast.light).map((p) => (
+                  <tr>
+                    <th scope="row">{p.name}</th>
+                    {(["light", "dark"] as const).map((t) => {
+                      const c = p.contrast[t]!;
+                      return <td><span class="spec-pair" style={`background:${c.bg};color:${c.fg}`} aria-hidden="true">آب</span> <bdi>{fa(c.ratio, 2)}:۱</bdi> <span class:list={["spec-pass", { "spec-fail": c.ratio < 4.5 }]}>{grade(c.ratio)}</span></td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </>
+  </>
+)}
+
+<script>
+  // ویدیوی تم فعلی وقتی دیده شود پخش می‌شود؛ با prefers-reduced-motion فقط با دکمه
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  const visible = (box: Element) => [...box.querySelectorAll("video")].find((v) => v.offsetParent !== null);
+  const set = (box: Element, on: boolean) => {
+    const v = visible(box);
+    const b = box.querySelector<HTMLButtonElement>("[data-spec-play]")!;
+    box.querySelectorAll("video").forEach((x) => x !== v && x.pause());
+    if (!v) return;
+    if (on) v.play().catch(() => {}); else v.pause();
+    b.setAttribute("aria-pressed", String(on));
+    b.textContent = on ? "توقف" : "پخش";
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) {
+      const box = e.target as HTMLElement;
+      if (box.dataset.user) continue;
+      set(box, e.isIntersecting && !reduce.matches);
+    }
+  }, { threshold: 0.6 });
+  document.querySelectorAll("[data-spec-video]").forEach((box) => {
+    io.observe(box);
+    box.querySelector("[data-spec-play]")!.addEventListener("click", (e) => {
+      (box as HTMLElement).dataset.user = "1";
+      set(box, (e.currentTarget as HTMLElement).getAttribute("aria-pressed") !== "true");
+    });
+  });
+</script>
+
+<style>
+  .spec-muted { color: var(--k-text-tertiary); }
+
+  .spec-anat { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--k-space-4); margin-block: var(--k-space-5) var(--k-space-4); }
+  .spec-anat__fig { margin: 0; }
+  .spec-anat__fig figcaption { margin-block-start: var(--k-space-2); color: var(--k-text-tertiary); font-size: var(--k-type-caption-size); text-align: center; }
+  .spec-anat__stage { position: relative; overflow: hidden; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); }
+  .spec-anat__stage img { display: block; inline-size: 100%; block-size: 100%; }
+  .spec-anat__pin { position: absolute; display: flex; flex-direction: column; align-items: center; translate: -50% 0; }
+  .spec-anat__pin::after { content: ""; inline-size: 1px; block-size: var(--k-space-5); background: var(--k-text-brand); }
+  .spec-anat__pin--down { flex-direction: column-reverse; }
+  .spec-anat__n { display: inline-grid; flex: none; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; border-radius: var(--k-radius-full); background: var(--k-bg-brand); color: var(--k-text-on-brand); font-size: var(--k-type-caption-size); font-weight: var(--k-weight-semibold); }
+  .spec-parts { display: grid; gap: var(--k-space-2); margin: 0; padding: 0; list-style: none; }
+  .spec-parts li { display: flex; align-items: baseline; gap: var(--k-space-3); }
+
+  .spec-part { display: flex; align-items: center; gap: var(--k-space-2); }
+  .spec-token { margin-inline-end: var(--k-space-1); }
+  .spec-hook { display: block; margin-block-start: var(--k-space-1); color: var(--k-text-tertiary); font-size: var(--k-type-caption-size); }
+  .spec-colors { display: flex; flex-wrap: wrap; gap: var(--k-space-3); }
+  .spec-color { display: inline-flex; align-items: center; gap: var(--k-space-1_5); }
+  .spec-swatch { inline-size: 1rem; block-size: 1rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-sm); }
+
+  .spec-states, .spec-motion { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: var(--k-space-4); margin: var(--k-space-5) 0; padding: 0; list-style: none; }
+  .spec-motion { grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+  .spec-card { margin: 0; }
+  .spec-card p { margin: var(--k-space-2) 0 0; font-size: var(--k-type-body-sm-size); line-height: var(--k-type-body-sm-leading); }
+  .spec-shot, .spec-video { position: relative; display: grid; place-items: center; overflow: hidden; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); }
+  .spec-shot img { display: block; max-inline-size: 100%; block-size: auto; }
+  .spec-video video { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 2 / 1; }
+  .spec-video__btn { position: absolute; inset-block-end: var(--k-space-2); inset-inline-start: var(--k-space-2); }
+
+  .spec-dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--k-space-2) var(--k-space-4); }
+  .spec-dl dt { font-weight: var(--k-weight-semibold); }
+  .spec-dl dd { margin: 0; }
+  .spec-pass { display: inline-block; padding: 0 var(--k-space-2); border-radius: var(--k-radius-full); background: var(--k-bg-success-subtle); color: var(--k-text-success); font-size: var(--k-type-caption-size); }
+  .spec-warn { background: var(--k-bg-warning-subtle); color: var(--k-text-warning); }
+  .spec-fail { background: var(--k-bg-error-subtle); color: var(--k-text-error); }
+  .spec-pair { display: inline-grid; place-items: center; inline-size: 2rem; block-size: 1.5rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-sm); font-weight: var(--k-weight-semibold); }
+  /* تم: فقط عکس و ویدیوی تم فعلی؛ آخر فایل، چون هم‌وزن قاعده‌های display بالاست. عکس پنهان lazy دانلود نمی‌شود */
+  :global(html[data-theme="light"]) .spec-theme--dark, :global(html:not([data-theme="light"])) .spec-theme--light { display: none; }
+</style>

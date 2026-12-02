@@ -5,7 +5,7 @@ description: بخش‌های جمع‌شونده برای محتوای طولا�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { AccordionDemo } from "../../../components/demos";
+import { AccordionDemo, AccordionMoreDemo } from "../../../components/demos";
 
 ```tsx
 import { Accordion, AccordionItem } from "@kashi-ui/react";
@@ -23,11 +23,33 @@ import { Accordion, AccordionItem } from "@kashi-ui/react";
   <AccordionDemo />
 </Demo>
 
+## آیکون، توضیح، غیرفعال و کنترل
+
+هر بخش می‌تواند `icon` و یک خط `description` زیر عنوان داشته باشد. `disabled` بخش را قفل می‌کند (باز و بسته نمی‌شود و از ترتیب Tab خارج است). با `value` روی هر بخش و `value`/`onValueChange` روی آکاردئون، بخش‌های باز را خودتان نگه می‌دارید؛ مثلاً برای دکمهٔ «باز کردن همه» یا نگه داشتن وضعیت در نشانی صفحه. `size="sm"` برای فیلترها و پنل‌های کناری است.
+
+<Demo html={false} code={`const [open, setOpen] = useState(["ship"]);
+
+<Button size="sm" onClick={() => setOpen(["ship", "return"])}>باز کردن همه</Button>
+<Accordion size="sm" value={open} onValueChange={setOpen}>
+  <AccordionItem value="ship" icon={<TruckIcon />} title="ارسال" description="۱ تا ۴ روز کاری">…</AccordionItem>
+  <AccordionItem value="return" title="بازگشت کالا" description="تا ۷ روز پس از تحویل">…</AccordionItem>
+  <AccordionItem value="pay" title="پرداخت در محل" disabled>…</AccordionItem>
+</Accordion>`}>
+  <AccordionMoreDemo client:load />
+</Demo>
+
 <Props rows={[
   ["type", '"single" | "multiple"', '"multiple"', "فقط یک بخش باز یا چند بخش (Accordion)"],
   ["flush", "boolean", "false", "بدون حاشیه (Accordion)"],
+  ["size", '"sm" | "md"', '"md"', "فشرده برای فیلترها (Accordion)"],
+  ["value / defaultValue", "string[]", "", "بخش‌های باز، کنترل‌شده یا کنترل‌نشده (Accordion)"],
+  ["onValueChange", "(value: string[]) => void", "", "با باز و بسته شدن هر بخش (Accordion)"],
   ["title", "ReactNode", "", "عنوان بخش (AccordionItem)"],
-  ["defaultOpen", "boolean", "false", "باز در ابتدا (AccordionItem)"],
+  ["value", "string", "خودکار", "شناسهٔ بخش برای value آکاردئون (AccordionItem)"],
+  ["defaultOpen", "boolean", "false", "باز در ابتدا، وقتی آکاردئون value ندارد (AccordionItem)"],
+  ["icon", "ReactNode", "", "آیکون ابتدای سرتیتر (AccordionItem)"],
+  ["description", "ReactNode", "", "یک خط توضیح زیر عنوان (AccordionItem)"],
+  ["disabled", "boolean", "false", "قفل، با aria-disabled (AccordionItem)"],
 ]} />
 
 ## دسترس‌پذیری

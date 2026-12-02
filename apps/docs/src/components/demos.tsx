@@ -533,6 +533,47 @@ export const TooltipSidesDemo = () => (
   </>
 );
 
+/** آکاردئون کنترل‌شده با آیکون، توضیح و بخش غیرفعال */
+export const AccordionMoreDemo = () => {
+  const [open, setOpen] = useState<string[]>(["ship"]);
+  const all = ["ship", "return"];
+  return (
+    <div className="demo-stack" style={{ inlineSize: "min(100%, 26rem)" }}>
+      <div style={{ display: "flex", gap: 8 }}>
+        <Button size="sm" onClick={() => setOpen(all)}>باز کردن همه</Button>
+        <Button size="sm" variant="tertiary" onClick={() => setOpen([])}>بستن همه</Button>
+      </div>
+      <Accordion size="sm" value={open} onValueChange={setOpen}>
+        <AccordionItem value="ship" icon={<InboxIcon />} title="ارسال" description="۱ تا ۴ روز کاری">تهران یک روز کاری، شهرستان دو تا چهار روز.</AccordionItem>
+        <AccordionItem value="return" icon={<WalletIcon />} title="بازگشت کالا" description="تا ۷ روز پس از تحویل">از صفحهٔ سفارش‌ها درخواست بدهید؛ هزینهٔ ارسال برگشت با ماست.</AccordionItem>
+        <AccordionItem value="pay" icon={<SettingsIcon />} title="پرداخت در محل" description="به‌زودی" disabled>هنوز فعال نیست.</AccordionItem>
+      </Accordion>
+    </div>
+  );
+};
+
+/** راهنمای غنی، میان‌بر، کنترل‌شده و غیرفعال */
+export const TooltipMoreDemo = () => {
+  const [pinned, setPinned] = useState(false);
+  const [off, setOff] = useState(false);
+  return (
+    <div className="demo-stack" style={{ alignItems: "center" }}>
+      <div style={{ display: "flex", gap: 12, flexWrap: "wrap", justifyContent: "center" }}>
+        <Tooltip content="ذخیرهٔ پیش‌نویس" shortcut="Ctrl+S" disabled={off}>
+          <Button>ذخیره</Button>
+        </Tooltip>
+        <Tooltip title="سطل زباله" content="فایل‌های حذف‌شده تا ۳۰ روز این‌جا می‌مانند و بعد برای همیشه پاک می‌شوند." open={pinned || undefined} disabled={off}>
+          <Button variant="tertiary" iconOnly aria-label="سطل زباله"><TrashIcon /></Button>
+        </Tooltip>
+      </div>
+      <div style={{ display: "flex", gap: 16, flexWrap: "wrap", justifyContent: "center" }}>
+        <Switch label="باز نگه داشتن (open)" checked={pinned} onChange={(e) => setPinned(e.currentTarget.checked)} />
+        <Switch label="غیرفعال (disabled)" checked={off} onChange={(e) => setOff(e.currentTarget.checked)} />
+      </div>
+    </div>
+  );
+};
+
 export const TableExtrasDemo = () => {
   const [loading, setLoading] = useState(false);
   const [page, setPage] = useState(1);

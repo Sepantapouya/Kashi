@@ -339,7 +339,7 @@ export class KashiBreadcrumb extends HTMLBase {
  * type="single" باز شدن هر بخش بقیه را می‌بندد؛ flush بدون پس‌زمینه. data-open بخش را باز شروع می‌کند.
  */
 export class KashiAccordion extends HTMLBase {
-  static observedAttributes = ["type", "flush"];
+  static observedAttributes = ["type", "flush", "size"];
   private box: HTMLDivElement | null = null;
   private key = uid("k-acc");
   connectedCallback() {
@@ -363,15 +363,29 @@ export class KashiAccordion extends HTMLBase {
       else if (child.hasAttribute("data-title")) {
         d = document.createElement("details");
         d.innerHTML = "<summary></summary>";
-        d.querySelector("summary")!.textContent = child.getAttribute("data-title");
+        const sum = d.querySelector("summary")!;
+        const desc = child.getAttribute("data-description");
+        if (desc) {
+          sum.innerHTML = `<span class="k-accordion__head"><span class="k-accordion__titles"><span class="k-accordion__title"></span><span class="k-accordion__description"></span></span></span>`;
+          sum.querySelector(".k-accordion__title")!.textContent = child.getAttribute("data-title");
+          sum.querySelector(".k-accordion__description")!.textContent = desc;
+        } else sum.textContent = child.getAttribute("data-title");
         d.open = child.hasAttribute("data-open");
+        if (child.hasAttribute("data-disabled")) d.setAttribute("data-disabled", "");
+        if (child.hasAttribute("data-value")) d.dataset.value = child.getAttribute("data-value")!;
         const body = document.createElement("div");
         body.append(...child.childNodes);
         d.append(body);
       } else continue;
       d.classList.add("k-accordion__item");
-      const summary = d.querySelector(":scope > summary");
+      const summary = d.querySelector<HTMLElement>(":scope > summary");
       summary?.classList.add("k-accordion__trigger");
+      if (d.hasAttribute("data-disabled") && summary) {
+        d.classList.add("k-accordion__item--disabled");
+        summary.setAttribute("aria-disabled", "true");
+        summary.tabIndex = -1;
+        summary.addEventListener("click", (e) => e.preventDefault());
+      }
       const rest = [...d.childNodes].filter((n) => n !== summary);
       const content = rest.length === 1 && rest[0] instanceof HTMLElement && rest[0].classList.contains("k-accordion__content") ? rest[0] : null;
       if (!content) {
@@ -389,11 +403,11 @@ export class KashiAccordion extends HTMLBase {
       const d = e.target as HTMLDetailsElement;
       if (d.parentElement !== box) return;
       if (d.open && this.getAttribute("type") === "single") for (const x of this.details) if (x !== d && x.open) x.open = false;
-      emit(this, "kashi-toggle", { index: this.details.indexOf(d), open: d.open });
+      emit(this, "kashi-toggle", { index: this.details.indexOf(d), value: d.dataset.value, open: d.open });
     }, true);
   }
   private update() {
-    this.box!.className = cx("k-accordion", bool(this, "flush") && "k-accordion--flush");
+    this.box!.className = cx("k-accordion", bool(this, "flush") && "k-accordion--flush", this.getAttribute("size") === "sm" && "k-accordion--sm");
     const single = this.getAttribute("type") === "single";
     for (const d of this.details) {
       if (single) d.setAttribute("name", this.key);

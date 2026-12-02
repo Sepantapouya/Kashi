@@ -453,3 +453,15 @@ code, pre, kbd {
   font-size: var(--k-text-sm);
 }
 .demo-panel { margin: 0; padding: var(--k-space-4); border-radius: var(--k-radius-md); background: var(--k-bg-secondary); color: var(--k-text-secondary); }
+
+/* تب‌های صفحهٔ کامپوننت (نمای کلی، مشخصات، دسترس‌پذیری) — Docs.astro هر فرزند prose را با data-doc-tab علامت می‌زند */
+.doc-tabs.k-tabs { position: sticky; inset-block-start: var(--header-h, 4rem); z-index: 2; margin-block: var(--k-space-6) var(--k-space-2); background: var(--k-bg-primary); }
+.doc-tabs .k-tabs__tab { color: var(--k-text-tertiary); text-decoration: none; }
+.doc-tabs .k-tabs__tab:hover { color: var(--k-text-primary); }
+.doc-tabs .k-tabs__tab[aria-current="true"] { color: var(--k-text-primary); }
+.doc-tabs .k-tabs__tab[aria-current="true"]::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 2px; border-radius: 2px; background: var(--k-tabs-indicator, var(--k-border-brand)); }
+.prose[data-tab="overview"] > [data-doc-tab]:not([data-doc-tab="overview"]),
+.prose[data-tab="spec"] > [data-doc-tab]:not([data-doc-tab="spec"]),
+.prose[data-tab="a11y"] > [data-doc-tab]:not([data-doc-tab="a11y"]) { display: none; }
+.prose[data-tab]:not([data-tab="overview"]) > .doc-tabs + [data-doc-tab] { margin-block-start: var(--k-space-6); }
+.toc li[hidden] { display: none; }
