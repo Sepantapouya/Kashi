@@ -1,5 +1,21 @@
 # @kashi-ui/css
 
+## 2.24.0
+
+### Minor Changes
+
+- ba6a483: کامل‌تر شدن Tooltip و Accordion.
+  
+  - **Tooltip:** `open` / `defaultOpen` / `onOpenChange` (کنترل‌شده و کنترل‌نشده، مثل Radix)، `disabled` (بدون `aria-describedby`)، `closeDelay`، `shortcut` (میان‌بر کیبورد با `<kbd>`) و `title` برای راهنمای غنی (مثل rich tooltip در Material). در `kashi-tooltip`: ویژگی‌های `heading`، `shortcut`، `open`، `disabled`، `close-delay` و رویداد `kashi-toggle`.
+  - **Accordion:** `value` / `defaultValue` / `onValueChange` روی آکاردئون و `value` روی هر بخش، `disabled`، `icon` و `description` در سرتیتر و `size="sm"`. در `kashi-accordion`: `size`، و روی هر فرزند `data-description`، `data-disabled` و `data-value`؛ `kashi-toggle` حالا `value` هم دارد.
+  
+  همهٔ ویژگی‌های قبلی بدون تغییر کار می‌کنند.
+
+### Patch Changes
+
+- 21865e0: حلقهٔ فوکوس دکمه‌ها برگشت. `box-shadow: none, <حلقه>` در CSS نامعتبر است و مرورگر کل اعلان را دور می‌ریخت؛ برای همین هیچ‌کدام از هفت گونهٔ `k-btn` با کیبورد حلقهٔ فوکوس نشان نمی‌داد (با `getComputedStyle` روی صفحهٔ دکمه اندازه گرفته شد: `box-shadow: none` در حالت `:focus-visible`). حالا `--_shadow` به‌جای `none` یک سایهٔ خالی است.
+- @kashi-ui/tokens@2.24.0
+
 ## 2.23.0
 
 ### Patch Changes
