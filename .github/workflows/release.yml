@@ -36,6 +36,9 @@ jobs:
           publish-script: npm run release
           pr-title: "نسخهٔ جدید کاشی"
           commit-message: "chore: version packages"
+          # نسخهٔ PR شامل خروجی پلاگین فیگما است (code.js و zip، حدود ۲۵ مگابایت). با API گیت‌هاب کل commit در یک
+          # درخواست GraphQL می‌رود که نزدیک سقف اندازه است و بی‌پیام شکست می‌خورد؛ git push چنین سقفی ندارد.
+          push-with-git-cli: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # تا پیش از تنظیم Trusted Publishing در npm، از توکن استفاده می‌شود

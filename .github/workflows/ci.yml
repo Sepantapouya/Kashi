@@ -41,6 +41,9 @@ jobs:
           git diff --exit-code apps/figma-plugin/plugin apps/docs/public/downloads || (echo "Figma plugin output is stale: run npm run figma:build" && exit 1)
       - name: Build docs site
         run: npm run build -w @kashi-ui/docs
+      # ریلیز: commit نسخه با git push (نه API) و هیچ فایل بالای ۵۰ مگابایت؛ ببینید scripts/check-release-safety.mjs
+      - name: Release safety
+        run: node scripts/check-release-safety.mjs
       - name: Check package contents
         run: |
           npm run check:icon-package
