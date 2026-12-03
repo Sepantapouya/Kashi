@@ -1,0 +1,1268 @@
+{
+ "Kashi <kashi-national-id>": {
+  "prefix": [
+   "kashi-national-id",
+   "k-national-id"
+  ],
+  "body": [
+   "<kashi-national-id name=\"national_id\" required></kashi-national-id>",
+   "<kashi-mobile name=\"mobile\"></kashi-mobile>",
+   "<kashi-card-number name=\"card\"></kashi-card-number>",
+   "<kashi-price name=\"amount\" max=\"50000000\"></kashi-price>"
+  ],
+  "description": "فیلد فارسی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-date-picker>": {
+  "prefix": [
+   "kashi-date-picker",
+   "k-date-picker"
+  ],
+  "body": [
+   "<kashi-date-picker label=\"تاریخ تحویل\" name=\"delivery\" holidays></kashi-date-picker>"
+  ],
+  "description": "دیت‌پیکر شمسی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-otp>": {
+  "prefix": [
+   "kashi-otp",
+   "k-otp"
+  ],
+  "body": [
+   "<kashi-otp label=\"کد ارسال‌شده\" length=\"6\" group-after=\"3\" name=\"code\"></kashi-otp>"
+  ],
+  "description": "کد تأیید (OTP) — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-countdown>": {
+  "prefix": [
+   "kashi-countdown",
+   "k-countdown"
+  ],
+  "body": [
+   "<kashi-countdown seconds=\"120\" label=\"ارسال دوباره\"></kashi-countdown>",
+   "<kashi-countdown seconds=\"93784\" variant=\"blocks\"></kashi-countdown>"
+  ],
+  "description": "شمارش معکوس — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-province-select>": {
+  "prefix": [
+   "kashi-province-select",
+   "k-province-select"
+  ],
+  "body": [
+   "<kashi-province-select name=\"province\"></kashi-province-select>",
+   "<kashi-city-select name=\"city\"></kashi-city-select>"
+  ],
+  "description": "انتخاب استان — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-iran-map>": {
+  "prefix": [
+   "kashi-iran-map",
+   "k-iran-map"
+  ],
+  "body": [
+   "<kashi-iran-map selectable name=\"province\" unit=\"سفارش\" data='{\"تهران\": 1200, \"اصفهان\": 420, \"خراسان رضوی\": 380, \"فارس\": 260, \"آذربایجان شرقی\": 190\\}'></kashi-iran-map>"
+  ],
+  "description": "نقشهٔ ایران — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-address-form>": {
+  "prefix": [
+   "kashi-address-form",
+   "k-address-form"
+  ],
+  "body": [
+   "<kashi-address-form name=\"shipping\" legend=\"نشانی تحویل\"></kashi-address-form>"
+  ],
+  "description": "فرم نشانی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-money>": {
+  "prefix": [
+   "kashi-money",
+   "k-money"
+  ],
+  "body": [
+   "<kashi-money value=\"1250000\" size=\"lg\"></kashi-money>",
+   "<kashi-money value=\"3800000000\" compact></kashi-money>",
+   "<kashi-money value=\"-45000\" signed></kashi-money>"
+  ],
+  "description": "نمایش مبلغ — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-date>": {
+  "prefix": [
+   "kashi-date",
+   "k-date"
+  ],
+  "body": [
+   "<kashi-date datetime=\"2026-03-21\" format=\"full\"></kashi-date>",
+   "<kashi-relative-time datetime=\"2026-01-01T09:30:00Z\"></kashi-relative-time>"
+  ],
+  "description": "ابزارهای فارسی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-dialog>": {
+  "prefix": [
+   "kashi-dialog",
+   "k-dialog"
+  ],
+  "body": [
+   "<button class=\"k-btn k-btn--danger\" data-kashi-open=\"page-dialog\">حذف فایل</button>",
+   "<kashi-dialog id=\"page-dialog\" heading=\"فایل حذف شود؟\" description=\"این کار قابل بازگشت نیست.\" tone=\"danger\" size=\"sm\">",
+   "  <div slot=\"footer\">",
+   "    <button class=\"k-btn k-btn--secondary\" data-kashi-close>انصراف</button>",
+   "    <button class=\"k-btn k-btn--danger\" data-kashi-close=\"delete\">حذف</button>",
+   "  </div>",
+   "</kashi-dialog>"
+  ],
+  "description": "دیالوگ — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-tabs>": {
+  "prefix": [
+   "kashi-tabs",
+   "k-tabs"
+  ],
+  "body": [
+   "<kashi-tabs label=\"تنظیمات حساب\">",
+   "  <section data-tab=\"پروفایل\">نام، تصویر و نام کاربری.</section>",
+   "  <section data-tab=\"امنیت\">رمز عبور و ورود دومرحله‌ای.</section>",
+   "  <section data-tab=\"اعلان‌ها\">پیامک و ایمیل.</section>",
+   "</kashi-tabs>"
+  ],
+  "description": "تب‌ها — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-tooltip>": {
+  "prefix": [
+   "kashi-tooltip",
+   "k-tooltip"
+  ],
+  "body": [
+   "<kashi-tooltip content=\"تغییرات در پیش‌نویس ذخیره می‌شود\">",
+   "  <button class=\"k-btn k-btn--secondary\">ذخیره</button>",
+   "</kashi-tooltip>"
+  ],
+  "description": "تولتیپ — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-toaster>": {
+  "prefix": [
+   "kashi-toaster",
+   "k-toaster"
+  ],
+  "body": [
+   "<button class=\"k-btn k-btn--primary\" data-kashi-toast=\"ذخیره شد\" data-description=\"تغییرات شما اعمال شد.\" data-tone=\"success\">نمایش اعلان</button>"
+  ],
+  "description": "توست — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-copy-button>": {
+  "prefix": [
+   "kashi-copy-button",
+   "k-copy-button"
+  ],
+  "body": [
+   "<kashi-copy-button value=\"IR820540102680020817909002\"></kashi-copy-button>",
+   "<kashi-copy-button value=\"6037991234567893\" icon-only label=\"کپی شمارهٔ کارت\"></kashi-copy-button>"
+  ],
+  "description": "دکمهٔ کپی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-combobox>": {
+  "prefix": [
+   "kashi-combobox",
+   "k-combobox"
+  ],
+  "body": [
+   "<kashi-combobox label=\"زبان برنامه‌نویسی\" name=\"lang\" placeholder=\"جستجو…\">",
+   "  <optgroup label=\"وب\">",
+   "    <option value=\"ts\" data-description=\"TypeScript\">تایپ‌اسکریپت</option>",
+   "    <option value=\"js\">جاوااسکریپت</option>",
+   "  </optgroup>",
+   "  <option value=\"py\">پایتون</option>",
+   "  <option value=\"go\">گو</option>",
+   "</kashi-combobox>"
+  ],
+  "description": "کامبوباکس — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-dropdown-menu>": {
+  "prefix": [
+   "kashi-dropdown-menu",
+   "k-dropdown-menu"
+  ],
+  "body": [
+   "<kashi-dropdown-menu label=\"عملیات\">",
+   "  <button class=\"k-btn k-btn--secondary\">بیشتر</button>",
+   "  <button data-value=\"edit\" data-shortcut=\"⌘E\">ویرایش</button>",
+   "  <button data-value=\"pin\" data-checked=\"false\">سنجاق کردن</button>",
+   "  <hr>",
+   "  <button data-value=\"delete\" data-tone=\"danger\">حذف</button>",
+   "</kashi-dropdown-menu>"
+  ],
+  "description": "دراپ‌داون — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-popover>": {
+  "prefix": [
+   "kashi-popover",
+   "k-popover"
+  ],
+  "body": [
+   "<kashi-popover heading=\"فیلتر قیمت\">",
+   "  <button class=\"k-btn k-btn--secondary\">فیلتر</button>",
+   "  <kashi-price label=\"بیشترین قیمت\"></kashi-price>",
+   "</kashi-popover>"
+  ],
+  "description": "پاپ‌اور — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-tag-input>": {
+  "prefix": [
+   "kashi-tag-input",
+   "k-tag-input"
+  ],
+  "body": [
+   "<kashi-tag-input label=\"مهارت‌ها\" name=\"skills\" value=\"طراحی، فیگما\" max=\"5\" placeholder=\"بنویسید و Enter بزنید\"></kashi-tag-input>"
+  ],
+  "description": "ورودی تگ — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-number-input>": {
+  "prefix": [
+   "kashi-number-input",
+   "k-number-input"
+  ],
+  "body": [
+   "<kashi-number-input label=\"تعداد\" name=\"qty\" value=\"1\" min=\"1\" max=\"10\"></kashi-number-input>"
+  ],
+  "description": "ورودی عدد — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-rating>": {
+  "prefix": [
+   "kashi-rating",
+   "k-rating"
+  ],
+  "body": [
+   "<kashi-rating name=\"stars\" value=\"4\" show-value></kashi-rating>",
+   "<kashi-rating value=\"3.5\" readonly></kashi-rating>"
+  ],
+  "description": "امتیاز ستاره‌ای — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-pagination>": {
+  "prefix": [
+   "kashi-pagination",
+   "k-pagination"
+  ],
+  "body": [
+   "<kashi-pagination page=\"5\" total=\"20\"></kashi-pagination>"
+  ],
+  "description": "صفحه‌بندی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-data-table>": {
+  "prefix": [
+   "kashi-data-table",
+   "k-data-table"
+  ],
+  "body": [
+   "<kashi-data-table selectable searchable name=\"orders\">",
+   "  <table>",
+   "    <caption>سفارش‌های امروز</caption>",
+   "    <thead><tr><th data-sort>مشتری</th><th data-sort>شهر</th><th data-sort data-numeric>مبلغ (تومان)</th></tr></thead>",
+   "    <tbody>",
+   "      <tr data-id=\"1\"><td>سارا احمدی</td><td>تهران</td><td>۱٬۲۰۰٬۰۰۰</td></tr>",
+   "      <tr data-id=\"2\"><td>علی رضایی</td><td>اصفهان</td><td>۹۸۰٬۰۰۰</td></tr>",
+   "      <tr data-id=\"3\"><td>مینا کریمی</td><td>شیراز</td><td>۳۵۰٬۰۰۰</td></tr>",
+   "    </tbody>",
+   "  </table>",
+   "</kashi-data-table>"
+  ],
+  "description": "جدول داده — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-multi-select>": {
+  "prefix": [
+   "kashi-multi-select",
+   "k-multi-select"
+  ],
+  "body": [
+   "<kashi-multi-select label=\"مهارت‌ها\" name=\"skills\" max=\"4\" placeholder=\"جستجو…\">",
+   "  <option value=\"figma\" selected>فیگما</option>",
+   "  <option value=\"react\">ری‌اکت</option>",
+   "  <option value=\"css\" data-description=\"Cascade Layers\">CSS</option>",
+   "  <option value=\"a11y\">دسترس‌پذیری</option>",
+   "</kashi-multi-select>"
+  ],
+  "description": "انتخاب چندتایی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-slider>": {
+  "prefix": [
+   "kashi-slider",
+   "k-slider"
+  ],
+  "body": [
+   "<kashi-slider label=\"حجم صدا\" value=\"40\" name=\"volume\"></kashi-slider>",
+   "<kashi-slider label=\"قیمت\" range min=\"0\" max=\"1000000\" step=\"50000\" value=\"200000, 750000\" unit=\"تومان\" name=\"price\"></kashi-slider>"
+  ],
+  "description": "اسلایدر — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-search-suggest>": {
+  "prefix": [
+   "kashi-search-suggest",
+   "k-search-suggest"
+  ],
+  "body": [
+   "<kashi-search-suggest",
+   "  placeholder=\"جستجو در همهٔ کالاها\"",
+   "  popular=\"ساعت هوشمند، عروسک، اسکوتر برقی\"",
+   "  suggestions=\"ساعت مچی زنانه، ساعت هوشمند، گوشی هوشمند، هدفون بی‌سیم، میز آرایش\"",
+   "  storage-key=\"demo-recent\"",
+   "></kashi-search-suggest>"
+  ],
+  "description": "جستجو با پیشنهاد — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-swatch-group>": {
+  "prefix": [
+   "kashi-swatch-group",
+   "k-swatch-group"
+  ],
+  "body": [
+   "<kashi-swatch-group label=\"رنگ\" name=\"color\" value=\"blue\">",
+   "  <option value=\"blue\" data-color=\"#3b6fd4\">آبی</option>",
+   "  <option value=\"white\" data-color=\"#ffffff\">سفید</option>",
+   "  <option value=\"black\" data-color=\"#111111\">مشکی</option>",
+   "  <option value=\"silver\" data-color=\"radial-gradient(circle at 35% 30%, #fff, #a9adb3)\">نقره‌ای</option>",
+   "</kashi-swatch-group>"
+  ],
+  "description": "نمونهٔ رنگ — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-price-range>": {
+  "prefix": [
+   "kashi-price-range",
+   "k-price-range"
+  ],
+  "body": [
+   "<kashi-price-range label=\"قیمت\" min=\"0\" max=\"25000000\" step=\"100000\" value=\"1500000,18000000\" name=\"price\"></kashi-price-range>"
+  ],
+  "description": "بازهٔ قیمت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-chip-group>": {
+  "prefix": [
+   "kashi-chip-group",
+   "k-chip-group"
+  ],
+  "body": [
+   "<kashi-chip-group label=\"دسته‌بندی\" name=\"category\">",
+   "  <button data-value=\"all\" data-pressed>همه</button>",
+   "  <button data-value=\"new\" data-count=\"12\">تازه‌ها</button>",
+   "  <button data-value=\"sale\" data-count=\"5\">تخفیف‌دار</button>",
+   "</kashi-chip-group>"
+  ],
+  "description": "چیپس — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-password-strength>": {
+  "prefix": [
+   "kashi-password-strength",
+   "k-password-strength"
+  ],
+  "body": [
+   "<label class=\"k-label\" for=\"new-password\">رمز تازه</label>",
+   "<div class=\"k-input\"><input id=\"new-password\" class=\"k-input__control\" type=\"password\" autocomplete=\"new-password\"></div>",
+   "<kashi-password-strength for=\"new-password\"></kashi-password-strength>"
+  ],
+  "description": "قدرت رمز عبور — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-persian-textarea>": {
+  "prefix": [
+   "kashi-persian-textarea",
+   "k-persian-textarea"
+  ],
+  "body": [
+   "<kashi-persian-textarea label=\"توضیحات\" name=\"body\" value=\"اين متن ، ي و ك عربي دارد\"></kashi-persian-textarea>",
+   "<kashi-keyboard-fix label=\"جستجو\" value=\"sghl\"></kashi-keyboard-fix>"
+  ],
+  "description": "ویرایش نگارشی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-inline-edit>": {
+  "prefix": [
+   "kashi-inline-edit",
+   "k-inline-edit"
+  ],
+  "body": [
+   "<kashi-inline-edit label=\"نام پروژه\" value=\"فروشگاه کاشی\"></kashi-inline-edit>"
+  ],
+  "description": "ویرایش درجا — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-date-range-picker>": {
+  "prefix": [
+   "kashi-date-range-picker",
+   "k-date-range-picker"
+  ],
+  "body": [
+   "<kashi-date-range-picker label=\"بازهٔ گزارش\" name=\"report\" holidays></kashi-date-range-picker>"
+  ],
+  "description": "بازهٔ تاریخ شمسی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-time-picker>": {
+  "prefix": [
+   "kashi-time-picker",
+   "k-time-picker"
+  ],
+  "body": [
+   "<kashi-time-picker label=\"ساعت جلسه\" value=\"09:30\" name=\"time\"></kashi-time-picker>"
+  ],
+  "description": "انتخاب ساعت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-month-picker>": {
+  "prefix": [
+   "kashi-month-picker",
+   "k-month-picker"
+  ],
+  "body": [
+   "<kashi-month-picker value=\"1405-01\" name=\"month\"></kashi-month-picker>"
+  ],
+  "description": "انتخاب ماه — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-file-upload>": {
+  "prefix": [
+   "kashi-file-upload",
+   "k-file-upload"
+  ],
+  "body": [
+   "<kashi-file-upload name=\"documents\" accept=\".pdf,image/*\" max-size=\"5242880\" hint=\"PDF یا تصویر، حداکثر ۵ مگابایت\"></kashi-file-upload>"
+  ],
+  "description": "آپلود فایل — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-color-picker>": {
+  "prefix": [
+   "kashi-color-picker",
+   "k-color-picker"
+  ],
+  "body": [
+   "<kashi-color-picker label=\"رنگ برند\" value=\"#0b8077\" name=\"brand\"></kashi-color-picker>"
+  ],
+  "description": "انتخاب رنگ — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-bar-chart>": {
+  "prefix": [
+   "kashi-bar-chart",
+   "k-bar-chart"
+  ],
+  "body": [
+   "<kashi-bar-chart label=\"فروش ماهانه\" unit=\"سفارش\" data='[{\"label\": \"فروردین\", \"value\": 120\\}, {\"label\": \"اردیبهشت\", \"value\": 180\\}, {\"label\": \"خرداد\", \"value\": 150\\}]'></kashi-bar-chart>",
+   "<kashi-line-chart label=\"بازدید\" labels='[\"شنبه\", \"یکشنبه\", \"دوشنبه\", \"سه‌شنبه\"]' series='[{\"name\": \"وب\", \"values\": [40, 65, 58, 80]\\}, {\"name\": \"اپ\", \"values\": [20, 30, 45, 50]\\}]'></kashi-line-chart>",
+   "<kashi-pie-chart label=\"منبع ورود\" data='[{\"label\": \"جستجو\", \"value\": 520\\}, {\"label\": \"مستقیم\", \"value\": 310\\}, {\"label\": \"شبکه‌های اجتماعی\", \"value\": 170\\}]'></kashi-pie-chart>"
+  ],
+  "description": "نمودار — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-activity-heatmap>": {
+  "prefix": [
+   "kashi-activity-heatmap",
+   "k-activity-heatmap"
+  ],
+  "body": [
+   "<kashi-activity-heatmap year=\"1405\" unit=\"سفارش\" data='{\"2026-03-21\": 4, \"2026-03-22\": 9, \"2026-04-02\": 2, \"2026-05-10\": 7\\}'></kashi-activity-heatmap>"
+  ],
+  "description": "هیت‌مپ فعالیت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-command-palette>": {
+  "prefix": [
+   "kashi-command-palette",
+   "k-command-palette"
+  ],
+  "body": [
+   "<button class=\"k-btn k-btn--secondary\" data-kashi-command=\"palette\">جستجو <kbd class=\"k-kbd\">Ctrl K</kbd></button>",
+   "<kashi-command-palette id=\"palette\">",
+   "  <a href=\"/docs/\" data-group=\"صفحه‌ها\">مستندات</a>",
+   "  <a href=\"/docs/web-components/\" data-group=\"صفحه‌ها\" data-keywords=\"html, vue\">وب کامپوننت‌ها</a>",
+   "  <button data-value=\"theme\" data-group=\"دستورها\" data-shortcut=\"⌘D\">تغییر تم</button>",
+   "</kashi-command-palette>"
+  ],
+  "description": "کامند پالت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-context-menu>": {
+  "prefix": [
+   "kashi-context-menu",
+   "k-context-menu"
+  ],
+  "body": [
+   "<kashi-context-menu label=\"گزینه‌های فایل\">",
+   "  <div class=\"k-card\" tabindex=\"0\" style=\"padding: 2rem; text-align: center\">روی این کارت راست‌کلیک کنید</div>",
+   "  <div data-menu>",
+   "    <button data-value=\"rename\">تغییر نام</button>",
+   "    <button data-value=\"copy\" data-shortcut=\"⌘C\">کپی</button>",
+   "    <hr>",
+   "    <button data-value=\"delete\" data-tone=\"danger\">حذف</button>",
+   "  </div>",
+   "</kashi-context-menu>"
+  ],
+  "description": "منوی راست‌کلیک — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-carousel>": {
+  "prefix": [
+   "kashi-carousel",
+   "k-carousel"
+  ],
+  "body": [
+   "<kashi-carousel label=\"محصولات\" per-view=\"2\">",
+   "  <div class=\"k-card\" style=\"padding: 2rem\">محصول ۱</div>",
+   "  <div class=\"k-card\" style=\"padding: 2rem\">محصول ۲</div>",
+   "  <div class=\"k-card\" style=\"padding: 2rem\">محصول ۳</div>",
+   "  <div class=\"k-card\" style=\"padding: 2rem\">محصول ۴</div>",
+   "</kashi-carousel>"
+  ],
+  "description": "کاروسل — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-tree-view>": {
+  "prefix": [
+   "kashi-tree-view",
+   "k-tree-view"
+  ],
+  "body": [
+   "<kashi-tree-view label=\"فایل‌های پروژه\" expanded=\"src\" selected=\"app\">",
+   "  <ul>",
+   "    <li data-id=\"src\">src",
+   "      <ul>",
+   "        <li data-id=\"app\" data-meta=\"۲ کیلوبایت\">App.tsx</li>",
+   "        <li data-id=\"main\">main.tsx</li>",
+   "      </ul>",
+   "    </li>",
+   "    <li data-id=\"readme\">README.md</li>",
+   "  </ul>",
+   "</kashi-tree-view>"
+  ],
+  "description": "نمای درختی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-tour>": {
+  "prefix": [
+   "kashi-tour",
+   "k-tour"
+  ],
+  "body": [
+   "<button class=\"k-btn k-btn--primary\" id=\"tour-start\" data-kashi-tour=\"intro\">شروع تور</button>",
+   "<kashi-tour id=\"intro\">",
+   "  <div data-target=\"#tour-start\" data-title=\"شروع از اینجا\">با این دکمه تور دوباره شروع می‌شود.</div>",
+   "  <div data-target=\".page-head h1\" data-title=\"عنوان صفحه\">نام کامپوننت و توضیح کوتاهش.</div>",
+   "</kashi-tour>"
+  ],
+  "description": "تور معرفی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-splitter>": {
+  "prefix": [
+   "kashi-splitter",
+   "k-splitter"
+  ],
+  "body": [
+   "<kashi-splitter size=\"35\" height=\"12rem\">",
+   "  <div style=\"padding: 1rem\">فهرست</div>",
+   "  <div style=\"padding: 1rem\">جزئیات</div>",
+   "</kashi-splitter>"
+  ],
+  "description": "اسپلیتر — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-side-nav>": {
+  "prefix": [
+   "kashi-side-nav",
+   "k-side-nav"
+  ],
+  "body": [
+   "<kashi-side-nav>",
+   "  <nav class=\"k-sidenav\" aria-label=\"اصلی\">",
+   "    <ul class=\"k-sidenav__group\" role=\"list\">",
+   "      <li><a class=\"k-sidenav__item\" href=\"#\" aria-current=\"page\"><span class=\"k-sidenav__text\">داشبورد</span></a></li>",
+   "      <li><button type=\"button\" class=\"k-sidenav__item\" aria-expanded=\"false\" aria-controls=\"nav-orders\"><span class=\"k-sidenav__text\">سفارش‌ها</span></button>",
+   "        <ul class=\"k-sidenav__sub\" id=\"nav-orders\" role=\"list\" hidden>",
+   "          <li><a class=\"k-sidenav__item\" href=\"#\"><span class=\"k-sidenav__text\">همه</span></a></li>",
+   "          <li><a class=\"k-sidenav__item\" href=\"#\"><span class=\"k-sidenav__text\">در انتظار</span></a></li>",
+   "        </ul>",
+   "      </li>",
+   "    </ul>",
+   "  </nav>",
+   "</kashi-side-nav>"
+  ],
+  "description": "سایدبار — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-input>": {
+  "prefix": [
+   "kashi-input",
+   "k-input"
+  ],
+  "body": [
+   "<kashi-input label=\"ایمیل\" name=\"email\" type=\"email\" placeholder=\"you@example.com\" clearable></kashi-input>",
+   "<kashi-input label=\"رمز عبور\" name=\"password\" type=\"password\" hint=\"حداقل ۸ نویسه\"></kashi-input>",
+   "<kashi-textarea label=\"توضیحات\" name=\"bio\" maxlength=\"200\" show-count optional></kashi-textarea>"
+  ],
+  "description": "ورودی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-banner>": {
+  "prefix": [
+   "kashi-banner",
+   "k-banner"
+  ],
+  "body": [
+   "<kashi-banner tone=\"brand\" dismissible remember=\"v25\">",
+   "  نسخهٔ <strong>۰.۲۵</strong> منتشر شد: همهٔ کامپوننت‌ها حالا بدون React هم هستند.",
+   "  <a slot=\"actions\" class=\"k-btn k-btn--secondary k-btn--sm\" href=\"/docs/web-components/\">ببینید</a>",
+   "</kashi-banner>"
+  ],
+  "description": "بنر — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-appointment-picker>": {
+  "prefix": [
+   "kashi-appointment-picker",
+   "k-appointment-picker"
+  ],
+  "body": [
+   "<kashi-appointment-picker name=\"visit\" from=\"09:00\" to=\"17:00\" step=\"30\" booked='{\"2026-11-04\": [\"09:30\", \"10:00\"]\\}'></kashi-appointment-picker>"
+  ],
+  "description": "انتخاب نوبت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-badge>": {
+  "prefix": [
+   "kashi-badge",
+   "k-badge"
+  ],
+  "body": [
+   "<kashi-badge tone=\"success\" dot>فعال</kashi-badge>",
+   "<kashi-badge tone=\"brand\" variant=\"solid\">جدید</kashi-badge>",
+   "<kashi-badge tone=\"warning\" variant=\"outline\">در انتظار</kashi-badge>",
+   "<kashi-badge removable>تهران</kashi-badge>"
+  ],
+  "description": "بج — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-avatar>": {
+  "prefix": [
+   "kashi-avatar",
+   "k-avatar"
+  ],
+  "body": [
+   "<kashi-avatar name=\"سارا محمدی\" color=\"auto\" status=\"online\"></kashi-avatar>",
+   "<kashi-avatar name=\"علی رضایی\" size=\"lg\" brand></kashi-avatar>",
+   "<kashi-avatar-group max=\"3\">",
+   "  <kashi-avatar name=\"مریم کاظمی\" color=\"auto\"></kashi-avatar>",
+   "  <kashi-avatar name=\"رضا احمدی\" color=\"auto\"></kashi-avatar>",
+   "  <kashi-avatar name=\"نگار صادقی\" color=\"auto\"></kashi-avatar>",
+   "  <kashi-avatar name=\"حسین نوری\" color=\"auto\"></kashi-avatar>",
+   "</kashi-avatar-group>"
+  ],
+  "description": "آواتار — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-divider>": {
+  "prefix": [
+   "kashi-divider",
+   "k-divider"
+  ],
+  "body": [
+   "<kashi-divider></kashi-divider>",
+   "<kashi-divider label=\"یا\"></kashi-divider>"
+  ],
+  "description": "جداکننده و کلید میان‌بر — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-skeleton>": {
+  "prefix": [
+   "kashi-skeleton",
+   "k-skeleton"
+  ],
+  "body": [
+   "<div aria-busy=\"true\" style=\"display: flex; gap: 0.75rem; align-items: center\">",
+   "  <kashi-skeleton circle width=\"48\"></kashi-skeleton>",
+   "  <div style=\"flex: 1\"><kashi-skeleton lines=\"2\"></kashi-skeleton></div>",
+   "</div>"
+  ],
+  "description": "اسکلتون — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-card>": {
+  "prefix": [
+   "kashi-card",
+   "k-card"
+  ],
+  "body": [
+   "<kashi-card heading=\"اشتراک سالانه\" description=\"تمدید خودکار در ۱ فروردین\" style=\"max-width: 22rem\">",
+   "  <button slot=\"actions\" class=\"k-btn k-btn--tertiary k-btn--sm\">ویرایش</button>",
+   "  <p>۱۲ ماه دسترسی کامل به همهٔ امکانات، با پشتیبانی تلفنی.</p>",
+   "  <div slot=\"footer\"><button class=\"k-btn k-btn--primary k-btn--sm\">تمدید</button></div>",
+   "</kashi-card>"
+  ],
+  "description": "کارت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-empty-state>": {
+  "prefix": [
+   "kashi-empty-state",
+   "k-empty-state"
+  ],
+  "body": [
+   "<kashi-empty-state preset=\"no-results\" bordered>",
+   "  <button slot=\"actions\" class=\"k-btn k-btn--secondary k-btn--sm\">پاک کردن فیلترها</button>",
+   "</kashi-empty-state>"
+  ],
+  "description": "حالت خالی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-stat-card>": {
+  "prefix": [
+   "kashi-stat-card",
+   "k-stat-card"
+  ],
+  "body": [
+   "<kashi-stat-card label=\"فروش این ماه\" value=\"۴۸٬۲۰۰٬۰۰۰\" unit=\"تومان\" change=\"12.5\" caption=\"نسبت به ماه قبل\" style=\"max-width: 18rem\"></kashi-stat-card>"
+  ],
+  "description": "کارت آمار — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-alert>": {
+  "prefix": [
+   "kashi-alert",
+   "k-alert"
+  ],
+  "body": [
+   "<kashi-alert tone=\"warning\" heading=\"پرداخت در انتظار تأیید\" dismissible>",
+   "  تأیید بانک ممکن است تا ۷۲ ساعت طول بکشد.",
+   "  <a slot=\"actions\" class=\"k-btn k-btn--secondary k-btn--sm\" href=\"#\">پیگیری</a>",
+   "</kashi-alert>"
+  ],
+  "description": "هشدار — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-meter>": {
+  "prefix": [
+   "kashi-meter",
+   "k-meter"
+  ],
+  "body": [
+   "<kashi-meter label=\"فضای ذخیره\" value=\"8.6\" max=\"10\" unit=\"گیگابایت\" style=\"max-width: 22rem\"></kashi-meter>"
+  ],
+  "description": "گیج — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-progress>": {
+  "prefix": [
+   "kashi-progress",
+   "k-progress"
+  ],
+  "body": [
+   "<kashi-progress label=\"بارگذاری فایل\" value=\"64\" show-value style=\"max-width: 22rem\"></kashi-progress>",
+   "<kashi-progress variant=\"circular\" value=\"72\" show-value aria-label=\"پیشرفت دوره\"></kashi-progress>",
+   "<kashi-progress aria-label=\"در حال بارگذاری\" style=\"max-width: 22rem\"></kashi-progress>"
+  ],
+  "description": "نوار پیشرفت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-timeline>": {
+  "prefix": [
+   "kashi-timeline",
+   "k-timeline"
+  ],
+  "body": [
+   "<kashi-timeline>",
+   "  <div data-title=\"سفارش ثبت شد\" data-time=\"ساعت ۹:۱۵\" data-tone=\"brand\"></div>",
+   "  <div data-title=\"پرداخت تأیید شد\" data-time=\"ساعت ۹:۱۶\" data-tone=\"success\"></div>",
+   "  <div data-title=\"یادداشت فروشنده\" data-time=\"ساعت ۱۰:۴۰\">بسته‌بندی کادویی انجام شود.</div>",
+   "</kashi-timeline>"
+  ],
+  "description": "تایم‌لاین — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-stepper>": {
+  "prefix": [
+   "kashi-stepper",
+   "k-stepper"
+  ],
+  "body": [
+   "<kashi-stepper current=\"1\">",
+   "  <li>سبد خرید</li>",
+   "  <li data-description=\"تهران، خیابان ولیعصر\">نشانی</li>",
+   "  <li>پرداخت</li>",
+   "</kashi-stepper>"
+  ],
+  "description": "استپر — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-button>": {
+  "prefix": [
+   "kashi-button",
+   "k-button"
+  ],
+  "body": [
+   "<kashi-button variant=\"primary\">ذخیره</kashi-button>",
+   "<kashi-button>انصراف</kashi-button>",
+   "<kashi-button variant=\"primary\" loading>در حال ارسال</kashi-button>",
+   "<kashi-button variant=\"link\" href=\"/docs/\">مستندات</kashi-button>"
+  ],
+  "description": "دکمه — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-button-group>": {
+  "prefix": [
+   "kashi-button-group",
+   "k-button-group"
+  ],
+  "body": [
+   "<kashi-button-group label=\"تراز متن\" toggle=\"single\">",
+   "  <button class=\"k-btn k-btn--secondary\" data-value=\"right\" aria-pressed=\"true\">راست</button>",
+   "  <button class=\"k-btn k-btn--secondary\" data-value=\"center\">وسط</button>",
+   "  <button class=\"k-btn k-btn--secondary\" data-value=\"left\">چپ</button>",
+   "</kashi-button-group>"
+  ],
+  "description": "گروه دکمه — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-segmented-control>": {
+  "prefix": [
+   "kashi-segmented-control",
+   "k-segmented-control"
+  ],
+  "body": [
+   "<kashi-segmented-control label=\"نمایش\" value=\"list\">",
+   "  <option value=\"list\">فهرست</option>",
+   "  <option value=\"grid\">کارت</option>",
+   "  <option value=\"table\">جدول</option>",
+   "</kashi-segmented-control>"
+  ],
+  "description": "سگمنت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-breadcrumb>": {
+  "prefix": [
+   "kashi-breadcrumb",
+   "k-breadcrumb"
+  ],
+  "body": [
+   "<kashi-breadcrumb max-items=\"3\">",
+   "  <a href=\"/\">خانه</a>",
+   "  <a href=\"/docs/\">مستندات</a>",
+   "  <a href=\"/docs/components/\">کامپوننت‌ها</a>",
+   "  <span>بردکرامب</span>",
+   "</kashi-breadcrumb>"
+  ],
+  "description": "بردکرامب — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-accordion>": {
+  "prefix": [
+   "kashi-accordion",
+   "k-accordion"
+  ],
+  "body": [
+   "<kashi-accordion type=\"single\">",
+   "  <details open><summary>ارسال چقدر طول می‌کشد؟</summary>تهران یک روز کاری، شهرستان دو تا چهار روز.</details>",
+   "  <details><summary>می‌توانم سفارش را لغو کنم؟</summary>تا پیش از ارسال، از صفحهٔ سفارش‌ها.</details>",
+   "  <section data-title=\"بازگشت کالا\">تا ۷ روز پس از تحویل.</section>",
+   "</kashi-accordion>"
+  ],
+  "description": "آکاردئون — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-checkbox>": {
+  "prefix": [
+   "kashi-checkbox",
+   "k-checkbox"
+  ],
+  "body": [
+   "<kashi-checkbox label=\"قوانین را می‌پذیرم\" name=\"terms\" required></kashi-checkbox>",
+   "<kashi-checkbox label=\"خبرنامه\" description=\"هفته‌ای یک ایمیل، بدون تبلیغ\" checked></kashi-checkbox>",
+   "<kashi-checkbox label=\"انتخاب همه\" indeterminate></kashi-checkbox>"
+  ],
+  "description": "چک‌باکس — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-switch>": {
+  "prefix": [
+   "kashi-switch",
+   "k-switch"
+  ],
+  "body": [
+   "<kashi-switch label=\"اعلان پیامکی\" description=\"برای ورود و پرداخت\" checked></kashi-switch>",
+   "<kashi-switch label=\"حالت تیره\" label-position=\"start\" style=\"max-width: 20rem\"></kashi-switch>"
+  ],
+  "description": "سوییچ — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-radio-group>": {
+  "prefix": [
+   "kashi-radio-group",
+   "k-radio-group"
+  ],
+  "body": [
+   "<kashi-radio-group label=\"روش ارسال\" name=\"shipping\" value=\"post\" required>",
+   "  <option value=\"post\" data-description=\"۳ تا ۵ روز کاری\">پست پیشتاز</option>",
+   "  <option value=\"courier\" data-description=\"امروز، فقط تهران\" data-badge=\"سریع\">پیک</option>",
+   "  <option value=\"pickup\" disabled>تحویل حضوری</option>",
+   "</kashi-radio-group>"
+  ],
+  "description": "رادیو — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-select>": {
+  "prefix": [
+   "kashi-select",
+   "k-select"
+  ],
+  "body": [
+   "<kashi-select label=\"شهر\" name=\"city\" placeholder=\"انتخاب کنید\" style=\"max-width: 20rem\">",
+   "  <option value=\"thr\">تهران</option>",
+   "  <option value=\"isf\">اصفهان</option>",
+   "  <option value=\"kashan\">کاشان</option>",
+   "  <optgroup label=\"شمال\"><option value=\"rasht\">رشت</option><option value=\"sari\">ساری</option></optgroup>",
+   "</kashi-select>"
+  ],
+  "description": "سلکت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-drawer>": {
+  "prefix": [
+   "kashi-drawer",
+   "k-drawer"
+  ],
+  "body": [
+   "<button class=\"k-btn k-btn--secondary\" data-kashi-open=\"page-drawer\">فیلترها</button>",
+   "<kashi-drawer id=\"page-drawer\" heading=\"فیلترها\" description=\"نتیجه‌ها را محدود کنید\">",
+   "  <p>محتوای کشو…</p>",
+   "  <div slot=\"footer\">",
+   "    <button class=\"k-btn k-btn--secondary\" data-kashi-close>انصراف</button>",
+   "    <button class=\"k-btn k-btn--primary\" data-kashi-close=\"apply\">اعمال</button>",
+   "  </div>",
+   "</kashi-drawer>"
+  ],
+  "description": "کشو — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-bottom-sheet>": {
+  "prefix": [
+   "kashi-bottom-sheet",
+   "k-bottom-sheet"
+  ],
+  "body": [
+   "<button class=\"k-btn k-btn--secondary\" data-kashi-open=\"page-sheet\">انتخاب روش پرداخت</button>",
+   "<kashi-bottom-sheet id=\"page-sheet\" heading=\"روش پرداخت\" snap-points=\"0.5, 0.9\">",
+   "  <p>درگاه بانکی، کیف پول یا پرداخت در محل.</p>",
+   "</kashi-bottom-sheet>"
+  ],
+  "description": "برگهٔ پایین — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-navbar>": {
+  "prefix": [
+   "kashi-navbar",
+   "k-navbar"
+  ],
+  "body": [
+   "<kashi-navbar sticky=\"false\">",
+   "  <strong slot=\"brand\">کاشی</strong>",
+   "  <a href=\"#\" aria-current=\"page\">خانه</a>",
+   "  <a href=\"#\">محصولات</a>",
+   "  <a href=\"#\" data-badge=\"جدید\">قیمت‌ها</a>",
+   "  <a slot=\"actions\" class=\"k-btn k-btn--primary k-btn--sm\" href=\"#\">ورود</a>",
+   "</kashi-navbar>"
+  ],
+  "description": "نوار ناوبری — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-notification-center>": {
+  "prefix": [
+   "kashi-notification-center",
+   "k-notification-center"
+  ],
+  "body": [
+   "<kashi-notification-center placement=\"bottom-start\" items='[{\"id\":\"1\",\"title\":\"سفارش ۱۰۲۴ ارسال شد\",\"body\":\"کد رهگیری پست برایتان پیامک شد.\",\"time\":\"2026-11-30T08:00:00\",\"tone\":\"success\"\\},{\"id\":\"2\",\"title\":\"پرداخت موفق\",\"time\":\"2026-11-29T18:30:00\",\"read\":true\\}]'></kashi-notification-center>"
+  ],
+  "description": "مرکز اعلان‌ها — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-chat>": {
+  "prefix": [
+   "kashi-chat",
+   "k-chat"
+  ],
+  "body": [
+   "<kashi-chat style=\"--k-chat-height: 20rem\">",
+   "  <kashi-chat-message from=\"user\" status=\"read\" time=\"۱۰:۲۱\">کد تخفیف من کار نمی‌کند.</kashi-chat-message>",
+   "  <kashi-chat-message copyable feedback>کد را بدون فاصله وارد کنید؛ اگر باز هم خطا داد، تاریخ انقضایش را بفرستید.</kashi-chat-message>",
+   "  <kashi-typing-indicator name=\"پشتیبانی\"></kashi-typing-indicator>",
+   "</kashi-chat>"
+  ],
+  "description": "گفتگو — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-chat-composer>": {
+  "prefix": [
+   "kashi-chat-composer",
+   "k-chat-composer"
+  ],
+  "body": [
+   "<kashi-chat-composer attach=\"image/*,.pdf\" max-length=\"500\" show-hint></kashi-chat-composer>"
+  ],
+  "description": "کادر پیام — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-streaming-text>": {
+  "prefix": [
+   "kashi-streaming-text",
+   "k-streaming-text"
+  ],
+  "body": [
+   "<kashi-streaming-text speed=\"12\" text=\"کاشی دیزاین‌سیستم فارسی است؛ همهٔ کامپوننت‌ها راست‌به‌چپ، با تقویم شمسی و ارقام فارسی.\"></kashi-streaming-text>"
+  ],
+  "description": "متن کلمه‌به‌کلمه — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-code-block>": {
+  "prefix": [
+   "kashi-code-block",
+   "k-code-block"
+  ],
+  "body": [
+   "<kashi-code-block language=\"js\" line-numbers highlight-lines=\"2\">",
+   "  <template>import { toFaDigits \\} from \"@kashi-ui/persian\";",
+   "toFaDigits(\"1405\"); // ۱۴۰۵</template>",
+   "</kashi-code-block>"
+  ],
+  "description": "بلوک کد — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-sortable>": {
+  "prefix": [
+   "kashi-sortable",
+   "k-sortable"
+  ],
+  "body": [
+   "<kashi-sortable label=\"اولویت کارها\" style=\"max-width: 22rem\">",
+   "  <li data-id=\"design\">طراحی صفحهٔ پرداخت</li>",
+   "  <li data-id=\"api\">اتصال به درگاه</li>",
+   "  <li data-id=\"test\">تست روی گوشی</li>",
+   "</kashi-sortable>"
+  ],
+  "description": "فهرست کشیدنی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-kanban>": {
+  "prefix": [
+   "kashi-kanban",
+   "k-kanban"
+  ],
+  "body": [
+   "<kashi-kanban addable>",
+   "  <section data-column=\"todo\" data-title=\"انجام نشده\" data-color=\"var(--k-chart-1)\">",
+   "    <div data-id=\"t1\">طراحی صفحهٔ ورود</div>",
+   "    <div data-id=\"t2\">متن‌های خطا</div>",
+   "  </section>",
+   "  <section data-column=\"doing\" data-title=\"در حال انجام\" data-limit=\"2\" data-color=\"var(--k-chart-3)\">",
+   "    <div data-id=\"t3\">اتصال پیامک</div>",
+   "  </section>",
+   "  <section data-column=\"done\" data-title=\"انجام شد\" data-color=\"var(--k-chart-2)\"></section>",
+   "</kashi-kanban>"
+  ],
+  "description": "کانبان — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-invoice>": {
+  "prefix": [
+   "kashi-invoice",
+   "k-invoice"
+  ],
+  "body": [
+   "<kashi-invoice data='{\"number\":\"۱۴۰۵-۰۴۷\",\"date\":\"2026-11-30\",\"seller\":{\"name\":\"شرکت نرم‌افزاری کاشی\",\"economicCode\":\"10380284790\"\\},\"buyer\":{\"name\":\"فروشگاه آفتاب\",\"economicCode\":\"10103265743\"\\},\"items\":[{\"description\":\"طراحی رابط کاربری\",\"quantity\":40,\"unit\":\"ساعت\",\"unitPrice\":4500000\\},{\"description\":\"پیاده‌سازی\",\"quantity\":60,\"unit\":\"ساعت\",\"unitPrice\":5000000,\"discount\":15000000\\}]\\}'></kashi-invoice>"
+  ],
+  "description": "فاکتور رسمی و پیش‌فاکتور — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-gantt>": {
+  "prefix": [
+   "kashi-gantt",
+   "k-gantt"
+  ],
+  "body": [
+   "<kashi-gantt editable today=\"2026-11-30\" tasks='[{\"id\":\"research\",\"name\":\"پژوهش کاربر\",\"start\":\"2026-11-22\",\"end\":\"2026-11-26\",\"progress\":100\\},{\"id\":\"design\",\"name\":\"طراحی رابط\",\"start\":\"2026-11-27\",\"end\":\"2026-12-04\",\"progress\":60,\"dependsOn\":[\"research\"]\\},{\"id\":\"build\",\"name\":\"پیاده‌سازی\",\"start\":\"2026-12-05\",\"end\":\"2026-12-16\",\"progress\":10,\"dependsOn\":[\"design\"]\\},{\"id\":\"launch\",\"name\":\"انتشار\",\"start\":\"2026-12-18\",\"end\":\"2026-12-18\",\"milestone\":true,\"dependsOn\":[\"build\"]\\}]'></kashi-gantt>"
+  ],
+  "description": "نمودار گانت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-signature-pad>": {
+  "prefix": [
+   "kashi-signature-pad",
+   "k-signature-pad"
+  ],
+  "body": [
+   "<kashi-signature-pad label=\"امضای قرارداد\" name=\"signature\" required></kashi-signature-pad>"
+  ],
+  "description": "امضا — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-image-cropper>": {
+  "prefix": [
+   "kashi-image-cropper",
+   "k-image-cropper"
+  ],
+  "body": [
+   "<kashi-image-cropper src=\"/og.png\" alt=\"تصویر نمونه\" shape=\"circle\" label=\"عکس پروفایل\"></kashi-image-cropper>"
+  ],
+  "description": "برش تصویر — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-infinite-scroll>": {
+  "prefix": [
+   "kashi-infinite-scroll",
+   "k-infinite-scroll"
+  ],
+  "body": [
+   "<kashi-infinite-scroll has-more max-height=\"16rem\" label=\"خبرها\">",
+   "  <article class=\"k-card\" style=\"padding: 1rem\">خبر ۱</article>",
+   "  <article class=\"k-card\" style=\"padding: 1rem\">خبر ۲</article>",
+   "</kashi-infinite-scroll>"
+  ],
+  "description": "بارگذاری پیوسته — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-scheduler>": {
+  "prefix": [
+   "kashi-scheduler",
+   "k-scheduler"
+  ],
+  "body": [
+   "<kashi-scheduler date=\"2026-11-30\" now=\"2026-11-30T11:20:00\" start-hour=\"9\" end-hour=\"17\" events='[{\"id\":\"1\",\"title\":\"جلسهٔ تیم\",\"start\":\"2026-11-30T10:00:00\",\"end\":\"2026-11-30T11:00:00\",\"description\":\"اتاق ۲\"\\},{\"id\":\"2\",\"title\":\"دمو برای مشتری\",\"start\":\"2026-12-01T13:00:00\",\"end\":\"2026-12-01T14:30:00\",\"color\":\"var(--k-chart-3)\"\\}]'></kashi-scheduler>"
+  ],
+  "description": "برنامهٔ زمانی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-gallery>": {
+  "prefix": [
+   "kashi-gallery",
+   "k-gallery"
+  ],
+  "body": [
+   "<kashi-gallery columns=\"3\" aspect=\"4 / 3\">",
+   "  <img src=\"/og.png\" alt=\"کاشی\" data-caption=\"کاشی، دیزاین‌سیستم فارسی\">",
+   "  <img src=\"/og.png\" alt=\"کاشی ۲\">",
+   "  <img src=\"/og.png\" alt=\"کاشی ۳\">",
+   "</kashi-gallery>"
+  ],
+  "description": "گالری تصاویر — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-qr-code>": {
+  "prefix": [
+   "kashi-qr-code",
+   "k-qr-code"
+  ],
+  "body": [
+   "<kashi-qr-code value=\"https://kashi.sepantapouya.com\" size=\"160\"></kashi-qr-code>"
+  ],
+  "description": "کد QR — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-rich-text>": {
+  "prefix": [
+   "kashi-rich-text",
+   "k-rich-text"
+  ],
+  "body": [
+   "<kashi-rich-text label=\"توضیح محصول\" name=\"description\" style=\"max-width: 36rem\"><p>این کتاب <strong>چاپ دوم</strong> است.</p></kashi-rich-text>"
+  ],
+  "description": "ویرایشگر متن — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-form>": {
+  "prefix": [
+   "kashi-form",
+   "k-form"
+  ],
+  "body": [
+   "<kashi-form>",
+   "  <form style=\"display: grid; gap: 1rem; max-width: 24rem\">",
+   "    <kashi-input label=\"نام و نام خانوادگی\" name=\"name\" data-rules=\"required minLength:3\"></kashi-input>",
+   "    <kashi-national-id label=\"کد ملی\" name=\"nationalId\" data-rules=\"required nationalId\"></kashi-national-id>",
+   "    <kashi-checkbox label=\"قوانین را می‌پذیرم\" name=\"agree\" data-rules=\"required\"></kashi-checkbox>",
+   "    <button class=\"k-btn k-btn--primary\">ثبت‌نام</button>",
+   "  </form>",
+   "</kashi-form>"
+  ],
+  "description": "اعتبارسنجی فرم — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-bank-card>": {
+  "prefix": [
+   "kashi-bank-card",
+   "k-bank-card"
+  ],
+  "body": [
+   "<kashi-bank-card number=\"6037991234567893\" holder=\"سارا محمدی\" expiry=\"08/05\" style=\"max-width: 22rem\"></kashi-bank-card>"
+  ],
+  "description": "کارت بانکی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-receipt>": {
+  "prefix": [
+   "kashi-receipt",
+   "k-receipt"
+  ],
+  "body": [
+   "<kashi-receipt status=\"success\" amount=\"1250000\" merchant=\"فروشگاه کاشی\" tracking-code=\"583920174\" card-number=\"6037991234567893\" date=\"2026-11-30T10:24:00\" style=\"max-width: 24rem\">",
+   "  <a class=\"k-btn k-btn--primary k-btn--block\" href=\"#\">بازگشت به فروشگاه</a>",
+   "</kashi-receipt>"
+  ],
+  "description": "رسید پرداخت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-date-tile>": {
+  "prefix": [
+   "kashi-date-tile",
+   "k-date-tile"
+  ],
+  "body": [
+   "<kashi-date-tile date=\"2026-03-21\"></kashi-date-tile>",
+   "<kashi-date-tile date=\"2026-11-30\" size=\"sm\"></kashi-date-tile>"
+  ],
+  "description": "برگ تقویم — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-business-hours>": {
+  "prefix": [
+   "kashi-business-hours",
+   "k-business-hours"
+  ],
+  "body": [
+   "<kashi-business-hours name=\"hours\" style=\"max-width: 40rem\"></kashi-business-hours>"
+  ],
+  "description": "ساعت کاری — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ }
+}

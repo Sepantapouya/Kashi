@@ -25,3 +25,6 @@ packages/vue/src/index.ts
 packages/svelte/src/components
 packages/svelte/src/index.js
 packages/svelte/src/index.d.ts
+
+# افزونهٔ VS Code هنگام بیلد مستندات ساخته می‌شود (apps/vscode)
+apps/docs/public/downloads/kashi-vscode.vsix
