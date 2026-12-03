@@ -16,7 +16,8 @@ import { EconomicCodeInput, type EconomicCodeInputProps } from "./EconomicCodeIn
 import { TaxIdInput, type TaxIdInputProps } from "./TaxIdInput.js";
 import { PriceInput, type PriceInputProps } from "./PriceInput.js";
 import { TimeInput, type TimeInputProps } from "./TimeInput.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faPersianInput } from "@kashi-ui/persian";
 
 /** نوع‌های پشتیبانی‌شده و ویژگی‌های هر کدام؛ همان ویژگی‌های کامپوننت تخصصی */
 export interface PersianInputKinds {
@@ -86,7 +87,7 @@ const COMPONENTS = {
 export const PersianInput = forwardRef<HTMLInputElement, PersianInputProps>(function PersianInput({ kind, ...rest }, ref) {
   const Component = COMPONENTS[kind] as unknown as (p: Record<string, unknown> & { ref?: unknown }) => ReactNode;
   const props = rest as Record<string, unknown>;
-  const { messages: M } = useKashi();
+  const M = useMessages({ persianInput: faPersianInput });
   const label = props.label ?? (props["aria-label"] ? undefined : M.persianInput[kind]);
   // PlateInput چند فیلد دارد و ref نمی‌گیرد
   return <Component ref={kind === "plate" ? undefined : ref} {...props} label={label} data-kind={kind} />;

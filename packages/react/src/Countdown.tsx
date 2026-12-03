@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faCountdown } from "@kashi-ui/persian";
 
 export interface CountdownProps {
   /** زمان پایان */
@@ -25,7 +26,8 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /** شمارش معکوس با ارقام فارسی؛ هر ثانیه به‌روز می‌شود و در پایان onComplete را صدا می‌زند */
 export function Countdown({ to, seconds, onComplete, variant = "clock", digits, "aria-label": ariaLabel, className, labels = {} }: CountdownProps) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ common: faCommon, countdown: faCountdown });
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   const { days = M.countdown.days, hours = M.countdown.hours, minutes = M.countdown.minutes, seconds: secLabel = M.countdown.seconds } = labels;
   const end = useRef(to?.getTime() ?? Date.now() + (seconds ?? 0) * 1000);

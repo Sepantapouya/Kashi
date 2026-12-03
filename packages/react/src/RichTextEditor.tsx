@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faRichText } from "@kashi-ui/persian";
 
 export type RichTextTool =
   | "bold" | "italic" | "underline" | "strike" | "heading" | "quote" | "bullet" | "ordered" | "link" | "direction" | "undo" | "clear" | "|";
@@ -114,7 +115,8 @@ const DIR_ICON = I(<path d="M9 4h6M13 4v12M9 4v8a3 3 0 0 1-3-3 3 3 0 0 1 3-3M4 1
 export function RichTextEditor({
   value, defaultValue = "", onChange, label, "aria-label": ariaLabel, placeholder, tools = DEFAULT_TOOLS, minHeight = "8rem", showCount = true, name, hint, error, disabled, className,
 }: RichTextEditorProps) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ richText: faRichText });
+  const { n } = useKashiLocale();
   const R = M.richText;
   const area = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);

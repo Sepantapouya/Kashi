@@ -3,11 +3,13 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { formatNumber } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faChart, faCommon } from "@kashi-ui/persian";
 
 /** متن‌ها و قالب عددهای نمودار به زبان و ارقام KashiProvider */
 function useChartText() {
-  const { messages: M, digits } = useKashi();
+  const M = useMessages({ chart: faChart, common: faCommon });
+  const { digits } = useKashiLocale();
   const num = (n: number) => formatNumber(n, { digits });
   const dec = (x: number) => num(Math.round(x * 10) / 10).replace(".", M.common.decimal);
   return {
@@ -65,7 +67,7 @@ const tipAt = (el: HTMLElement, box: HTMLElement | null, i: number, anchor?: HTM
 
 /** جدول هم‌ارز برای صفحه‌خوان و چاپ */
 function DataTable({ caption, labels, series, format }: { caption: string; labels: string[]; series: { name: string; values: number[] }[]; format: (n: number) => string }) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ chart: faChart, common: faCommon });
   return (
     <table className="k-sr-only">
       <caption>{caption}</caption>
@@ -78,7 +80,7 @@ function DataTable({ caption, labels, series, format }: { caption: string; label
 
 /** قاب نمودار در حالت بارگذاری یا بی‌داده: عنوان می‌ماند، جای نمودار اسکلت یا پیام */
 function ChartPlaceholder({ title, loading, emptyMessage, className }: { title?: ReactNode; loading?: boolean; emptyMessage?: ReactNode; className?: string }) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ chart: faChart, common: faCommon });
   return (
     <figure className={cx("k-chart", className)} style={{ margin: 0 }} aria-busy={loading || undefined}>
       {title && <figcaption className="k-chart__head"><p className="k-chart__title">{title}</p></figcaption>}

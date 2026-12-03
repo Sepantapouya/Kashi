@@ -6,7 +6,8 @@ import {
   formatJalali, getIranHoliday, jalaliMonthLength, jalaliWeekday, toFaDigits, toGregorian, toJalali,
 } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCalendar, faCommon } from "@kashi-ui/persian";
 
 export const sameDay = (a?: Date | null, b?: Date | null) =>
   !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -76,7 +77,8 @@ export function Calendar({
   value, defaultValue = null, onChange, min, max, isDateDisabled, holidays, digits, autoFocus = false,
   yearRange, labels = {}, footer, range, className, "aria-label": ariaLabel,
 }: CalendarProps) {
-  const { messages: M, digits: D, locale, months: MONTHS, weekdays: WD, weekdaysShort: WDS, friday: FRI } = useKashi();
+  const M = useMessages({ calendar: faCalendar, common: faCommon });
+  const { digits: D, locale, months: MONTHS, weekdays: WD, weekdaysShort: WDS, friday: FRI } = useKashiLocale();
   digits ??= D;
   ariaLabel ??= M.calendar.label;
   const id = useId();

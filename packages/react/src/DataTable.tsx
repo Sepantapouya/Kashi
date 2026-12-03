@@ -4,7 +4,8 @@ import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useSta
 import { toEnDigits } from "@kashi-ui/persian";
 import type { XlsxCell } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon, faTable } from "@kashi-ui/persian";
 
 export interface Column<T> {
   key: string;
@@ -124,7 +125,7 @@ export function DataTable<T extends Record<string, unknown>>({
     if (allRef.current) allRef.current.indeterminate = some;
   }, [some]);
 
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon, table: faTable });
   const { selectAll = M.table.selectAll, selectRow = () => M.table.selectRow, loading: loadingLabel = M.common.loading } = labels;
   const loadingRows = loading === true ? 5 : typeof loading === "number" ? loading : 0;
   const cellCls = (c: Column<T>) =>

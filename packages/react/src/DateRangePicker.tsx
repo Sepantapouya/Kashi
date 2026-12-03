@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { faMessages, fiscalYearOf, fiscalYearRange, formatJalali, jalaliSeason, seasonRange, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
+import { faDateRange, fiscalYearOf, fiscalYearRange, formatJalali, jalaliSeason, seasonRange, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
 import { Calendar, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon } from "@kashi-ui/persian";
 
 export interface DateRange {
   start: Date | null;
@@ -48,7 +49,7 @@ const span = (r: { from: Date; to: Date }) => ({ start: r.from, end: r.to });
  * startMonth ماه شروع سال مالی است (۱ = فروردین؛ برای سال مالی تیرماهی ۴).
  */
 export function fiscalRangePresets(
-  { messages = faMessages.dateRange, n = (v: number) => toFaDigits(v), startMonth = 1, today = new Date() }:
+  { messages = faDateRange, n = (v: number) => toFaDigits(v), startMonth = 1, today = new Date() }:
   { messages?: KashiMessages["dateRange"]; n?: (v: number) => string; startMonth?: number; today?: Date } = {},
 ): DateRangePreset[] {
   const fy = fiscalYearOf(today, startMonth);
@@ -66,7 +67,7 @@ export function fiscalRangePresets(
 }
 
 /** میان‌برهای پیش‌فرض به فارسی؛ بدون presets، کامپوننت همین‌ها را به زبان KashiProvider نشان می‌دهد */
-export const defaultRangePresets: DateRangePreset[] = presetsFor(faMessages.dateRange, (v) => toFaDigits(v));
+export const defaultRangePresets: DateRangePreset[] = presetsFor(faDateRange, (v) => toFaDigits(v));
 
 export interface DateRangePickerProps {
   label?: ReactNode;
@@ -110,7 +111,8 @@ export function DateRangePicker({
   label, hint, error, value, defaultValue = { start: null, end: null }, onChange, min, max, isDateDisabled, holidays,
   presets, fiscalPresets, today: todayProp, digits, name, disabled, readOnly, id, className, calendarLabels, labels = {},
 }: DateRangePickerProps) {
-  const { messages: M, digits: D, locale, n: N } = useKashi();
+  const M = useMessages({ common: faCommon, dateRange: faDateRange });
+  const { digits: D, locale, n: N } = useKashiLocale();
   digits ??= D;
   presets ??= fiscalPresets
     ? fiscalRangePresets({ messages: M.dateRange, n: N, startMonth: typeof fiscalPresets === "number" ? fiscalPresets : 1, today: todayProp ?? new Date() })

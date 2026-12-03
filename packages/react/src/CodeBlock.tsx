@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCodeBlock } from "@kashi-ui/persian";
 
 export interface CodeBlockProps {
   code: string;
@@ -60,7 +61,8 @@ const Wrap = () => (
 
 /** نمایش کد در پاسخ دستیار یا مستندات: همیشه چپ‌به‌راست، با برچسب زبان، دکمهٔ کپی و شکستن خط */
 export function CodeBlock({ code, language, filename, lineNumbers, highlightLines = [], wrap: wrapDefault = false, highlight = true, maxHeight, className }: CodeBlockProps) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ codeBlock: faCodeBlock });
+  const { n } = useKashiLocale();
   const B = M.codeBlock;
   const [copied, setCopied] = useState(false);
   const [wrap, setWrap] = useState(wrapDefault);

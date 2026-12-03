@@ -6,7 +6,8 @@ import { BankBadge } from "./BankBadge.js";
 import { Input, type InputProps } from "./Input.js";
 import { useDigitsInput } from "./useDigitsInput.js";
 import { mergeRefs } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode" | "addonEnd">;
 
@@ -31,7 +32,8 @@ export const CardNumberInput = forwardRef<HTMLInputElement, CardNumberInputProps
   { value, defaultValue, onValueChange, digits, showBank = true, showBankLogo = true, invalidMessage, error, name, id, onBlur, placeholder, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D, locale } = useKashi();
+  const M = useMessages({ invalid: faInvalid });
+  const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.card;
   const autoId = useId();

@@ -3,7 +3,8 @@
 import { forwardRef, type HTMLAttributes, type ReactElement, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { CloseIcon, ErrorIcon, InfoIcon, SuccessIcon, WarningIcon } from "./icons.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faAlert } from "@kashi-ui/persian";
 
 export type AlertTone = "neutral" | "brand" | "info" | "success" | "warning" | "error";
 
@@ -41,7 +42,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
   { tone = "neutral", title, icon, actions, onClose, closeLabel, tinted = false, layout = "card", size = "md", classNames = {}, role, className, children, ...rest },
   ref,
 ) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ alert: faAlert });
   closeLabel ??= M.alert.close;
   const Icon = ICONS[tone];
   return (

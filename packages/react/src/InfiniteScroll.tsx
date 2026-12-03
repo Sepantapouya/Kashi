@@ -2,7 +2,8 @@
 
 import { Children, isValidElement, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faInfinite } from "@kashi-ui/persian";
 
 export interface InfiniteScrollProps {
   children: ReactNode;
@@ -43,7 +44,8 @@ export function InfiniteScroll({
 }: InfiniteScrollProps) {
   const kids = Children.toArray(children);
   const role = roleProp ?? (kids.length > 0 && kids.every((c) => isValidElement(c) && c.type === "article") ? "feed" : "none");
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ infinite: faInfinite });
+  const { n } = useKashiLocale();
   const L = M.infinite;
   const root = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLDivElement>(null);

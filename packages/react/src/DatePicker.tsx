@@ -5,7 +5,8 @@ import { formatJalali, parseJalali, toISODate } from "@kashi-ui/persian";
 import { Calendar, sameDay, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Input, type InputProps } from "./Input.js";
 import { mergeRefs, useIsomorphicLayoutEffect } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faDatePicker } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "addonEnd" | "min" | "max">;
 
@@ -42,7 +43,8 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   },
   ref,
 ) {
-  const { messages: M, digits: D, locale } = useKashi();
+  const M = useMessages({ common: faCommon, datePicker: faDatePicker });
+  const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.datePicker.invalid;
   openLabel ??= M.datePicker.open;

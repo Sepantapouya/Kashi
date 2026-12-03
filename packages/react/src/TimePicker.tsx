@@ -5,7 +5,8 @@ import { formatTime, parseTime, toFaDigits } from "@kashi-ui/persian";
 import { TimeClock, type TimeClockView } from "./TimeClock.js";
 import { TimeInput, type TimeInputProps } from "./TimeInput.js";
 import { useIsomorphicLayoutEffect } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faTimePicker } from "@kashi-ui/persian";
 
 export interface TimePickerProps extends Omit<TimeInputProps, "addonEnd"> {
   /** گام دقیقه‌ها روی صفحهٔ ساعت و با ↑↓ در فیلد @default 5 */
@@ -24,7 +25,8 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
   { value, defaultValue = null, onChange, step = 5, min, max, digits, openLabel, showNow = true, readOnly, disabled, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ common: faCommon, timePicker: faTimePicker });
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   openLabel ??= M.timePicker.open;
   const id = useId();

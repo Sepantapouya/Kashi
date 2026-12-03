@@ -5,7 +5,8 @@ import { PROVINCES, formatNumber } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { ChartTip } from "./Chart.js";
 import { IRAN_PROVINCES, IRAN_VIEWBOX } from "./iranMapData.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faIranMap, faProvince } from "@kashi-ui/persian";
 
 type Selection = string | string[] | null;
 
@@ -56,7 +57,8 @@ const [, , VW, VH] = IRAN_VIEWBOX.split(" ").map(Number);
 
 /** نقشهٔ ۳۱ استان ایران؛ نقشهٔ رنگی برای داده و/یا انتخاب یک یا چند استان، با صفحه‌کلید و جدول هم‌ارز */
 export function IranMap(props: IranMapProps) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ iranMap: faIranMap, province: faProvince });
+  const { digits: D } = useKashiLocale();
   const {
     data, value, defaultValue, multiple = false, label = M.iranMap.label, unit,
     format = (n: number) => formatNumber(n, { digits: D }), steps = 5, scale = "quantile", legend, tooltip, className,

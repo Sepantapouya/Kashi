@@ -4,7 +4,8 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEv
 import { toFaDigits } from "@kashi-ui/persian";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faColorPicker, faCommon } from "@kashi-ui/persian";
 
 export interface ColorPickerProps {
   label?: ReactNode;
@@ -75,7 +76,8 @@ const Dropper = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor"
 
 /** پنل انتخاب رنگ: سطح اشباع و روشنایی، نوار رنگ‌مایه، قطره‌چکان و کدها */
 function ColorPanel({ hex, onChange, onClose }: { hex: string; onChange: (hex: string) => void; onClose: () => void }) {
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ colorPicker: faColorPicker, common: faCommon });
+  const { n: N } = useKashiLocale();
   const C = M.colorPicker;
   const [hsv, setHsv] = useState(() => hexToHsv(hex));
   const area = useRef<HTMLDivElement>(null);
@@ -201,7 +203,8 @@ const Check = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" s
 
 /** انتخاب رنگ برند یا برچسب: نمونه‌رنگ‌ها، پنل انتخاب دلخواه و کد hex، با کنتراست متن روی آن */
 export function ColorPicker({ label, hint, value, defaultValue = "#0b8077", onChange, swatches: swatchesProp, showContrast = true, name, id, className }: ColorPickerProps) {
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ colorPicker: faColorPicker, common: faCommon });
+  const { n: N } = useKashiLocale();
   const swatches = swatchesProp ?? DEFAULT_SWATCHES.map((s) => ({ name: M.colorPicker.names[s.key], value: s.value }));
   const autoId = useId();
   const fieldId = id ?? autoId;

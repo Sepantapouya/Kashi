@@ -3,7 +3,8 @@
 import { useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { formatJalali, getIranHoliday, toJalali } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faGantt } from "@kashi-ui/persian";
 
 export interface GanttTask {
   id: string;
@@ -50,7 +51,8 @@ const diffDays = (a: Date, b: Date) => Math.round((midnight(b).getTime() - midni
  * نوارها با ماوس و لمس جابه‌جا و کشیده می‌شوند و با کیبورد هم (جهت‌ها جابه‌جا، Shift + جهت طول).
  */
 export function Gantt({ tasks, label, from, to, today: todayProp, onTaskChange, onTaskClick, holidays = true, taskHeader, className }: GanttProps) {
-  const { messages: M, months, n, locale, digits } = useKashi();
+  const M = useMessages({ common: faCommon, gantt: faGantt });
+  const { months, n, locale, digits } = useKashiLocale();
   const G = M.gantt;
   const id = useId();
   const today = midnight(todayProp ?? new Date());

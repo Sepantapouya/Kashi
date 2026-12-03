@@ -2,7 +2,8 @@
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faVirtualList } from "@kashi-ui/persian";
 
 export interface VirtualListHandle {
   /** اسکرول تا یک مورد */
@@ -37,7 +38,8 @@ function VirtualListInner<T>(
   { items, renderItem, getKey, estimateSize = 48, fixedSize, overscan = 6, height, onEndReached, gap = 0, label, className, style }: VirtualListProps<T>,
   ref: React.ForwardedRef<VirtualListHandle>,
 ) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ virtualList: faVirtualList });
+  const { n } = useKashiLocale();
   const scroller = useRef<HTMLDivElement>(null);
   const sizes = useRef(new Map<string, number>());
   const [version, setVersion] = useState(0);

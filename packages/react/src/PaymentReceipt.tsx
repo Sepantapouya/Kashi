@@ -7,7 +7,8 @@ import { CopyButton } from "./CopyButton.js";
 import { cx } from "./cx.js";
 import { ErrorIcon, SuccessIcon, WarningIcon } from "./icons.js";
 import { Money } from "./Money.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faBankCard, faCommon, faMoney, faReceipt } from "@kashi-ui/persian";
 
 export type ReceiptStatus = "success" | "failed" | "pending";
 
@@ -41,7 +42,8 @@ export const PaymentReceipt = forwardRef<HTMLElement, PaymentReceiptProps>(funct
   { status, amount, unit = "toman", title, description, merchant, trackingCode, referenceId, cardNumber, date, rows = [], children, className, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D, locale, n } = useKashi();
+  const M = useMessages({ bankCard: faBankCard, common: faCommon, money: faMoney, receipt: faReceipt });
+  const { digits: D, locale, n } = useKashiLocale();
   const R = M.receipt;
   const id = useId();
   const card = cardNumber ? onlyDigits(cardNumber) : "";

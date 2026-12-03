@@ -3,7 +3,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { Drawer } from "./Drawer.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faNavbar } from "@kashi-ui/persian";
 
 export interface NavbarLink {
   href: string;
@@ -53,7 +54,7 @@ const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect
 export function Navbar({
   brand, brandHref = "/", links = [], actions, sticky = true, variant = "line", centered, floating, transparent, collapseBelow = "md", menuFooter, linkAs, "aria-label": ariaLabel, className,
 }: NavbarProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ navbar: faNavbar });
   const label = ariaLabel ?? M.navbar.label;
   const A = linkAs ?? "a";
   const [open, setOpen] = useState(false);

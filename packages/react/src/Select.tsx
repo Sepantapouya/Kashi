@@ -7,7 +7,8 @@ import {
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { useIsomorphicLayoutEffect } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon } from "@kashi-ui/persian";
 
 export interface SelectOption { value: string; label: ReactNode; disabled?: boolean }
 
@@ -102,7 +103,7 @@ function CustomSelect({
   rest: Omit<SelectHTMLAttributes<HTMLSelectElement>, "size">; forwardedRef: React.ForwardedRef<HTMLSelectElement>;
 }) {
   const { value, defaultValue, onChange, disabled, name, form, autoComplete, onBlur, onFocus, ...other } = rest;
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon });
   const items = useMemo(() => collect(options, children), [options, children]);
   const opts = items.filter((i): i is Extract<Item, { kind: "option" }> => i.kind === "option");
 

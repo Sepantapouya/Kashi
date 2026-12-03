@@ -60,16 +60,20 @@ export default function App({ children }) {
 <KashiProvider locale="en" messages={{ common: { close: "Dismiss" }, address: { plaque: "Building no." } }}>
 ```
 
-فرهنگ کامل متن‌ها با `faMessages` و `enMessages` در دسترس است تا کلیدها را ببینید یا زبان دیگری بسازید. در کامپوننت‌های خودتان هم با `useKashi()` به همان زبان، ارقام و نام ماه‌ها دسترسی دارید:
+فرهنگ کامل متن‌ها با `faMessages` و `enMessages` در دسترس است تا کلیدها را ببینید یا زبان دیگری بسازید. در کامپوننت‌های خودتان با `useKashiLocale()` به همان زبان، ارقام و نام ماه‌ها دسترسی دارید:
 
 ```tsx
-import { useKashi } from "@kashi-ui/react";
+import { useKashiLocale } from "@kashi-ui/react";
 
 function OrderCount({ count }: { count: number }) {
-  const { n, locale } = useKashi();
+  const { n, locale } = useKashiLocale();
   return <span>{locale === "en" ? `${n(count)} orders` : `${n(count)} سفارش`}</span>;
 }
 ```
+
+### حجم متن‌ها
+
+هر کامپوننت کاشی فقط متن‌های خودش را در بسته دارد: بخش‌های فارسی جدا export شده‌اند (`faTable`، `faGantt`، …) و کامپوننت با `useMessages({ table: faTable })` همان‌ها را می‌گیرد. صفحه‌ای که فقط یک دکمه و یک فیلد کد ملی دارد، متن جدول و گانت را دانلود نمی‌کند. فرهنگ کامل (فارسی و انگلیسی، حدود ۱۲ کیلوبایت gzip) فقط با `KashiProvider` می‌آید، یعنی وقتی زبان یا متن‌ها را عوض می‌کنید. `useKashi()` هنوز کار می‌کند و `messages` کامل را هم می‌دهد، ولی همهٔ متن‌ها را در بسته می‌آورد؛ برای کامپوننت‌های خودتان `useKashiLocale()` بهتر است.
 
 ## وب کامپوننت‌ها
 

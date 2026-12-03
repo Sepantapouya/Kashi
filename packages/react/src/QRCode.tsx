@@ -2,7 +2,8 @@
 
 import { useMemo, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faQr } from "@kashi-ui/persian";
 import { encodeQr, type QrLevel } from "./qr.js";
 
 export interface QRCodeProps {
@@ -28,7 +29,7 @@ export interface QRCodeProps {
  * کد همیشه تیره روی روشن است تا همهٔ دوربین‌ها بخوانندش، حتی در تم تیره.
  */
 export function QRCode({ value, size = 160, level = "M", margin = 4, logo, rounded = true, "aria-label": ariaLabel, className }: QRCodeProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ qr: faQr });
   const lvl = logo ? "H" : level;
   const matrix = useMemo(() => encodeQr(value, lvl), [value, lvl]);
   if (!matrix) return <p className="k-hint k-hint--error">{M.qr.tooLong}</p>;

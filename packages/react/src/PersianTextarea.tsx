@@ -4,7 +4,8 @@ import { forwardRef, useMemo, useState } from "react";
 import { fixPersianText, toFaDigits } from "@kashi-ui/persian";
 import { Button } from "./Button.js";
 import { Textarea, type TextareaProps } from "./Input.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faTextFix } from "@kashi-ui/persian";
 
 type Base = Omit<TextareaProps, "value" | "defaultValue" | "onChange">;
 
@@ -26,7 +27,8 @@ export const PersianTextarea = forwardRef<HTMLTextAreaElement, PersianTextareaPr
   { value, defaultValue = "", onValueChange, fixDigits = true, fixOnBlur = false, labels = {}, hint, onBlur, ...rest },
   ref,
 ) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ common: faCommon, textFix: faTextFix });
+  const { n } = useKashiLocale();
   const { fix = M.textFix.fix, clean = M.textFix.clean } = labels;
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;

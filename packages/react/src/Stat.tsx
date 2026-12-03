@@ -3,7 +3,8 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faStat } from "@kashi-ui/persian";
 
 export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   label: ReactNode;
@@ -35,7 +36,8 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(function StatC
   { label, value, unit, icon, change, invertTrend, caption, children, labels = {}, loading, className, ...rest },
   ref,
 ) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ common: faCommon, stat: faStat });
+  const { n } = useKashiLocale();
   const { up = M.stat.up, down = M.stat.down, flat = M.stat.flat } = labels;
   const dir = change === undefined ? null : change > 0 ? "up" : change < 0 ? "down" : "flat";
   // رنگ بر اساس خوب یا بد بودن، نه جهت

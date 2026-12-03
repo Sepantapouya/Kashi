@@ -3,7 +3,8 @@
 import { forwardRef, useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
 import { formatTime, parseTime, toFaDigits, type Time } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step">;
 
@@ -38,7 +39,8 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
     rangeMessage, error, name, placeholder, onBlur, onKeyDown, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D, locale } = useKashi();
+  const M = useMessages({ invalid: faInvalid });
+  const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.time;
   rangeMessage ??= M.invalid.timeRange;

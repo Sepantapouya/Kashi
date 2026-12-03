@@ -2,7 +2,8 @@
 
 import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faEmpty } from "@kashi-ui/persian";
 
 export type EmptyStatePreset = "noData" | "noResults" | "error" | "offline" | "noAccess" | "done";
 
@@ -37,7 +38,7 @@ const ICONS: Record<EmptyStatePreset, ReactNode> = {
 
 /** حالت خالی: وقتی داده‌ای برای نمایش نیست؛ بگویید چرا و قدم بعدی را پیشنهاد کنید */
 export function EmptyState({ title, description, icon, actions, preset, size = "md", bordered, className, ...rest }: EmptyStateProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ empty: faEmpty });
   const text = preset ? M.empty[preset] : undefined;
   title ??= text?.[0];
   description ??= text?.[1];

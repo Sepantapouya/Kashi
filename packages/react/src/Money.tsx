@@ -3,7 +3,8 @@
 import { forwardRef, type HTMLAttributes } from "react";
 import { formatMoney, numberToWords, rialToToman, tomanToRial, type FormatMoneyOptions } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faMoney } from "@kashi-ui/persian";
 
 export interface MoneyProps extends Omit<HTMLAttributes<HTMLElement>, "children">, Pick<FormatMoneyOptions, "unit" | "from" | "compact" | "digits"> {
   value: number;
@@ -19,7 +20,8 @@ export const Money = forwardRef<HTMLElement, MoneyProps>(function Money(
   { value, unit = "toman", from = "toman", compact, digits, signed, words = true, size = "md", className, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D, locale } = useKashi();
+  const M = useMessages({ money: faMoney });
+  const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   const n = from === unit ? value : from === "rial" ? rialToToman(value) : tomanToRial(value);
   const amount = formatMoney(n, { unit, compact, digits, locale, showUnit: false });

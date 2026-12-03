@@ -5,7 +5,8 @@ import { normalizePersian, persianMatch, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { mergeRefs } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCombobox, faCommon } from "@kashi-ui/persian";
 
 export interface ComboboxOption {
   value: string;
@@ -91,7 +92,8 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   },
   ref,
 ) {
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ combobox: faCombobox, common: faCommon });
+  const { n: N } = useKashiLocale();
   emptyMessage ??= M.common.noResults;
   resultsLabel ??= (x: number) => M.common.results(N(x));
   const autoId = useId();

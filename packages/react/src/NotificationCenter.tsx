@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { formatRelative } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faNotifications } from "@kashi-ui/persian";
 import { Popover } from "./Popover.js";
 
 export interface NotificationItem {
@@ -44,7 +45,8 @@ const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).ge
 
 /** فهرست اعلان‌ها با زبانه‌های «همه» و «خوانده‌نشده»، گروه امروز و دیروز و زمان نسبی فارسی؛ تنها یا داخل NotificationCenter */
 export function NotificationList({ items, onRead, onReadAll, onSelect, onSettings, viewAllHref, title, now, className }: NotificationListProps) {
-  const { messages: M, locale, digits, n } = useKashi();
+  const M = useMessages({ notifications: faNotifications });
+  const { locale, digits, n } = useKashiLocale();
   const N = M.notifications;
   const [tab, setTab] = useState<"all" | "unread">("all");
   const unread = items.filter((x) => !x.read).length;
@@ -136,7 +138,8 @@ export interface NotificationCenterProps extends NotificationListProps {
 
 /** دکمهٔ زنگ با شمار اعلان‌های خوانده‌نشده که فهرست اعلان‌ها را در پاپ‌اور باز می‌کند */
 export function NotificationCenter({ open, onOpenChange, placement = "bottom-end", className, ...list }: NotificationCenterProps) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ notifications: faNotifications });
+  const { n } = useKashiLocale();
   const N = M.notifications;
   const unread = list.items.filter((x) => !x.read).length;
   // با رسیدن اعلان تازه، شمارنده یک بار تکان می‌خورد

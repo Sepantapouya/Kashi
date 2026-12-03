@@ -8,7 +8,8 @@ import { Input, Textarea } from "./Input.js";
 import { IranMap } from "./IranMap.js";
 import { PostalCodeInput } from "./PostalCodeInput.js";
 import { ProvinceSelect } from "./ProvinceSelect.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faAddress, faIranMap } from "@kashi-ui/persian";
 
 type Field = keyof IranAddress;
 
@@ -42,7 +43,7 @@ export function AddressForm({
 }: AddressFormProps) {
   const [inner, setInner] = useState<IranAddress>({ ...EMPTY_ADDRESS, ...defaultValue });
   const address = value ?? inner;
-  const { messages: M } = useKashi();
+  const M = useMessages({ address: faAddress, iranMap: faIranMap });
   const A = M.address;
   if (legend === undefined) legend = A.legend;
   const labels: Record<Field, string> = { province: A.province, city: A.city, street: A.street, plaque: A.plaque, unit: A.unit, postalCode: A.postalCode, ...labelsProp };

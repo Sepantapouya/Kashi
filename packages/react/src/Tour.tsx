@@ -2,7 +2,8 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faTour } from "@kashi-ui/persian";
 
 export interface TourStep {
   /** CSS selector عنصری که این مرحله دربارهٔ آن است، مثل "#export-btn" */
@@ -26,7 +27,8 @@ export interface TourProps {
  */
 export function Tour({ steps, open, onOpenChange, onFinish, labels = {} }: TourProps) {
   const id = useId();
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ common: faCommon, tour: faTour });
+  const { n: N } = useKashiLocale();
   const { next = M.common.next, prev = M.common.prev, done = M.tour.done, skip = M.tour.skip, step: stepLabel = (a: number, t: number) => M.tour.step(N(a), N(t)) } = labels;
   const [i, setI] = useState(0);
   const [rect, setRect] = useState<DOMRect | null>(null);

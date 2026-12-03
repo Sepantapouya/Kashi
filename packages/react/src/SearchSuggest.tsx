@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState, type FormEvent, type KeyboardEvent, type ReactNode } from "react";
 import { persianFilter } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faSearchSuggest } from "@kashi-ui/persian";
 import { useIsomorphicLayoutEffect } from "./utils.js";
 
 export interface SearchSuggestProps {
@@ -44,7 +45,7 @@ export function SearchSuggest({
   value, defaultValue, onChange, onSearch, recent, onClearRecent, storageKey, popular = [], suggestions,
   placeholder, label, name, className, labels = {}, loading, emptyMessage,
 }: SearchSuggestProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ searchSuggest: faSearchSuggest });
   const id = useId();
   const listId = `${id}-panel`;
   const [inner, setInner] = useState(defaultValue ?? "");

@@ -3,7 +3,8 @@
 import { forwardRef, type ButtonHTMLAttributes, type ElementType, type MouseEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { isDev } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon } from "@kashi-ui/persian";
 
 export type ButtonVariant = "primary" | "secondary" | "outline" | "tertiary" | "link" | "danger" | "danger-secondary";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
@@ -45,7 +46,7 @@ export const Button = forwardRef<HTMLElement, ButtonProps>(function Button(
   },
   ref,
 ) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon });
   loadingLabel ??= M.common.loading;
   if (isDev() && iconOnly && !rest["aria-label"] && !rest["aria-labelledby"]) {
     console.warn("[kashi] <Button iconOnly> بدون aria-label برای صفحه‌خوان‌ها بی‌نام است.");

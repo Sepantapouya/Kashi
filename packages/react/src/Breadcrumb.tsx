@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faBreadcrumb } from "@kashi-ui/persian";
 
 export interface BreadcrumbItem {
   label: ReactNode;
@@ -28,7 +29,7 @@ export interface BreadcrumbProps {
 
 /** مسیر صفحه؛ آخرین مورد با aria-current="page" مشخص می‌شود و مسیرهای بلند جمع می‌شوند */
 export function Breadcrumb({ items, maxItems, separator = "chevron", label, expandLabel, className }: BreadcrumbProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ breadcrumb: faBreadcrumb });
   label ??= M.breadcrumb.label;
   expandLabel ??= M.breadcrumb.expand;
   const [expanded, setExpanded] = useState(false);

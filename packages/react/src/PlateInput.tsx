@@ -3,7 +3,8 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { PLATE_LETTERS, formatPlate, isValidPlate, onlyDigits, plateType, toFaDigits, type Plate } from "@kashi-ui/persian";
 import { Field, describedBy } from "./Field.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faInvalid, faPlate } from "@kashi-ui/persian";
 
 export interface PlateInputProps {
   label?: ReactNode;
@@ -32,7 +33,7 @@ export function PlateInput({
   label, hint, error, value, defaultValue, onChange, name, disabled, id, className,
   invalidMessage, labels = {},
 }: PlateInputProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ invalid: faInvalid, plate: faPlate });
   invalidMessage ??= M.invalid.plate;
   const autoId = useId();
   const groupId = id ?? autoId;

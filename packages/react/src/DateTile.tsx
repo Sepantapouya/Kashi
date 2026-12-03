@@ -3,7 +3,7 @@
 import { forwardRef, type HTMLAttributes } from "react";
 import { getIranHoliday, JALALI_MONTHS, jalaliWeekday, toFaDigits, toISODate, toJalali, WEEKDAYS, type HolidayOptions } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale } from "./KashiProvider.js";
 
 export interface DateTileProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   date: Date;
@@ -23,7 +23,7 @@ export const DateTile = forwardRef<HTMLTimeElement, DateTileProps>(function Date
   ref,
 ) {
   const { jy, jm, jd } = toJalali(date);
-  const { n, locale, months: MONTHS, weekdays: WD, friday: FRI } = useKashi();
+  const { n, locale, months: MONTHS, weekdays: WD, friday: FRI } = useKashiLocale();
   const holiday = holidays ? getIranHoliday(date, holidays === true ? { locale } : { locale, ...holidays }) : null;
   const occasion = holiday && holiday !== FRI ? holiday : null;
   return (

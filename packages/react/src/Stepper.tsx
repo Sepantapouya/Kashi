@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faStepper } from "@kashi-ui/persian";
 
 export interface Step { title: ReactNode; description?: ReactNode }
 
@@ -24,7 +25,8 @@ const Check = () => (
 
 /** مراحل یک فرایند؛ مرحلهٔ فعلی با aria-current="step" و وضعیت هر مرحله برای صفحه‌خوان */
 export function Stepper({ steps, current, orientation = "horizontal", label, labels = {}, className }: StepperProps) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ common: faCommon, stepper: faStepper });
+  const { n } = useKashiLocale();
   label ??= M.stepper.label;
   const { complete = M.stepper.complete, current: currentLabel = M.stepper.current } = labels;
   return (

@@ -3,7 +3,8 @@
 import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faSplitter } from "@kashi-ui/persian";
 
 export interface SplitterProps {
   /** دقیقاً دو فرزند: پنل ابتدا و پنل انتها */
@@ -27,7 +28,8 @@ export interface SplitterProps {
 
 /** دو پنل با مرز قابل‌کشیدن؛ با کیبورد: ←→ (یا ↑↓) پنج درصد، Home/End کمینه و بیشینه */
 export function Splitter({ children, orientation = "horizontal", size, defaultSize = 40, onSizeChange, min = 15, max = 85, label, height, className }: SplitterProps) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ common: faCommon, splitter: faSplitter });
+  const { n } = useKashiLocale();
   label ??= M.splitter.label;
   const [inner, setInner] = useState(defaultSize);
   const current = size ?? inner;

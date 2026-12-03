@@ -3,7 +3,8 @@
 import { forwardRef } from "react";
 import { PROVINCES } from "@kashi-ui/persian";
 import { Combobox, type ComboboxProps } from "./Combobox.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faProvince } from "@kashi-ui/persian";
 
 export interface ProvinceSelectProps extends Omit<ComboboxProps, "options"> {
   /** نمایش مرکز استان زیر نام @default true */
@@ -18,6 +19,6 @@ export const ProvinceSelect = forwardRef<HTMLInputElement, ProvinceSelectProps>(
   { showCapital = true, label, placeholder, ...rest },
   ref,
 ) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ province: faProvince });
   return <Combobox ref={ref} label={label ?? M.province.label} placeholder={placeholder ?? M.province.search} options={options(showCapital, M.province.capital)} {...rest} />;
 });

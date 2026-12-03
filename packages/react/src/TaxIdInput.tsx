@@ -3,7 +3,8 @@
 import { forwardRef, useState, type ReactNode } from "react";
 import { isValidTaxId, normalizeTaxId } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode">;
 
@@ -23,7 +24,7 @@ export const TaxIdInput = forwardRef<HTMLInputElement, TaxIdInputProps>(function
   { value, defaultValue = "", onValueChange, invalidMessage, error, name, onBlur, placeholder, ...rest },
   ref,
 ) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ invalid: faInvalid });
   invalidMessage ??= M.invalid.taxId;
   const [inner, setInner] = useState(() => normalizeTaxId(defaultValue).slice(0, 22));
   const [touched, setTouched] = useState(false);

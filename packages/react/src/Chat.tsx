@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { formatRelative } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faChat } from "@kashi-ui/persian";
 
 /* ---------- آیکون‌ها ---------- */
 const svg = (d: ReactNode, w = 1.7) => (
@@ -34,7 +35,7 @@ export interface ChatThreadProps extends HTMLAttributes<HTMLDivElement> {
  * (مگر کاربر بالا رفته باشد) و دکمهٔ «رفتن به آخرین پیام» نشان می‌دهد.
  */
 export function ChatThread({ label, autoScroll = true, className, children, ...rest }: ChatThreadProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ chat: faChat });
   const ref = useRef<HTMLDivElement>(null);
   const stick = useRef(true);
   const [away, setAway] = useState(false);
@@ -131,7 +132,8 @@ export interface ChatMessageProps extends Omit<HTMLAttributes<HTMLDivElement>, "
 export function ChatMessage({
   from = "assistant", name, avatar, time, status, edited, copyText, onRetry, onFeedback, feedback, actions, className, children, ...rest
 }: ChatMessageProps) {
-  const { messages: M, locale, digits } = useKashi();
+  const M = useMessages({ chat: faChat });
+  const { locale, digits } = useKashiLocale();
   const C = M.chat;
   const [copied, setCopied] = useState(false);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -206,7 +208,7 @@ export interface TypingIndicatorProps {
 
 /** نشانگر «در حال نوشتن…» با سه نقطهٔ موجی؛ صفحه‌خوان یک بار می‌خواندش */
 export function TypingIndicator({ name, showLabel, className }: TypingIndicatorProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ chat: faChat });
   const text = name ? M.chat.typing(name) : M.chat.typingShort;
   return (
     <div className={cx("k-typing", className)} role="status">

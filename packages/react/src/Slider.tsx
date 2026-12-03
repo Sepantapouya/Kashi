@@ -3,7 +3,8 @@
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { formatNumber } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faSlider } from "@kashi-ui/persian";
 
 type Val = number | [number, number];
 /** نوع مقدار فقط از value/defaultValue حدس زده شود، نه از onChange؛ وگرنه setState (که تابع هم می‌پذیرد) خطای نوع می‌دهد. با همهٔ نسخه‌های TypeScript کار می‌کند */
@@ -46,7 +47,8 @@ export function Slider<V extends Val>({
   const current = (value ?? inner) as Val;
   const [lo, hi] = Array.isArray(current) ? current : [min, current];
   const pct = (n: number) => `${((n - min) / (max - min)) * 100}%`;
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ common: faCommon, slider: faSlider });
+  const { digits: D } = useKashiLocale();
   format ??= (x: number) => formatNumber(x, { digits: D });
   const { from = M.slider.from, to = M.slider.to, separator = M.common.range } = labels;
 

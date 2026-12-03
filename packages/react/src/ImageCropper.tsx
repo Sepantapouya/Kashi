@@ -2,7 +2,8 @@
 
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faCropper } from "@kashi-ui/persian";
 
 /** ناحیهٔ برش به پیکسل تصویر اصلی (بعد از چرخش) */
 export interface CropArea {
@@ -98,7 +99,8 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
   { src, alt = "", aspect = 1, shape = "rect", maxZoom = 4, value, defaultValue, onChange, onCropComplete, rotatable = true, label, className },
   ref,
 ) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ common: faCommon, cropper: faCropper });
+  const { n } = useKashiLocale();
   const C = M.cropper;
   const stage = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);

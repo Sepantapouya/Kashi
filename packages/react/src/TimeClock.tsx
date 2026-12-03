@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import { formatTime, parseTime, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faTimePicker } from "@kashi-ui/persian";
 
 export type TimeClockView = "hour" | "minute";
 
@@ -56,7 +57,8 @@ export function TimeClock({
   value, defaultValue = null, onChange, onComplete, view, defaultView = "hour", onViewChange, step = 5, min, max, digits,
   "aria-label": ariaLabel, labels = {}, autoFocus, className,
 }: TimeClockProps) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ timePicker: faTimePicker });
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   ariaLabel ??= M.timePicker.clock;
   const { hour: hourLabel = M.timePicker.hour, minute: minuteLabel = M.timePicker.minute } = labels;

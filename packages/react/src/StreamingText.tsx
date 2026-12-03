@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ElementType } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faStreaming } from "@kashi-ui/persian";
 
 export interface StreamingTextProps {
   /** متن تا این لحظه؛ در پاسخ زندهٔ مدل زبانی با هر تکهٔ تازه بلندتر می‌شود */
@@ -32,7 +33,7 @@ const words = (s: string) => s.match(/\S+\s*|\s+/g) ?? [];
  * صفحه‌خوان هر کلمه را جدا نمی‌خواند: متن تا پایان aria-busy است و پایان پاسخ یک بار اعلام می‌شود.
  */
 export function StreamingText({ text, streaming = false, speed, onDone, cursor = true, as: Tag = "p", className }: StreamingTextProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ streaming: faStreaming });
   const all = words(text);
   const [shown, setShown] = useState(() => (speed && !reduced() ? 0 : all.length));
   // کلمه‌هایی که پیش از این دیده شده‌اند انیمیشن نمی‌گیرند

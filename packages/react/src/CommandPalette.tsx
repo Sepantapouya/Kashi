@@ -4,7 +4,8 @@ import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type R
 import { toFaDigits } from "@kashi-ui/persian";
 import { defaultFilter, highlight, type ComboboxOption } from "./Combobox.js";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommand, faCommon } from "@kashi-ui/persian";
 
 export interface CommandItem {
   id: string;
@@ -41,7 +42,8 @@ export function CommandPalette({
   open, onOpenChange, items, shortcut = true, placeholder, emptyMessage,
   labels = {}, className,
 }: CommandPaletteProps) {
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ command: faCommand, common: faCommon });
+  const { n: N } = useKashiLocale();
   placeholder ??= M.command.placeholder;
   emptyMessage ??= M.command.empty;
   const id = useId();

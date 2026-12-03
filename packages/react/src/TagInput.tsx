@@ -6,7 +6,8 @@ import { Badge, type BadgeTone } from "./Badge.js";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { mergeRefs } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faTagInput } from "@kashi-ui/persian";
 
 export interface TagInputProps {
   label?: ReactNode;
@@ -50,7 +51,8 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
   const [localError, setLocalError] = useState<string>();
   const [announce, setAnnounce] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ common: faCommon, tagInput: faTagInput });
+  const { n: N } = useKashiLocale();
   const {
     added = M.common.added, removed = M.common.removed, remove = M.common.remove,
     max: maxMsg = (x: number) => M.common.max(N(x)), duplicate = M.tagInput.duplicate,

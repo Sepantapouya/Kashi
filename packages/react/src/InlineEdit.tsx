@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon, faInlineEdit } from "@kashi-ui/persian";
 
 export interface InlineEditProps {
   value?: string;
@@ -26,7 +27,7 @@ const X = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strok
 
 /** ویرایش درجا: کلیک یا Enter برای ویرایش، Enter ثبت، Esc انصراف */
 export function InlineEdit({ value, defaultValue = "", onSave, label, placeholder, validate, renderView, className, labels = {} }: InlineEditProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon, inlineEdit: faInlineEdit });
   const { edit = M.common.edit, save = M.common.save, cancel = M.common.cancel, empty = M.inlineEdit.empty } = labels;
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;

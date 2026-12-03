@@ -4,7 +4,8 @@ import { forwardRef, useId, useState, type KeyboardEvent, type ReactNode } from 
 import { formatNumber, onlyDigits, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faNumberInput } from "@kashi-ui/persian";
 
 export interface NumberInputProps {
   label?: ReactNode;
@@ -40,7 +41,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   { label, hint, error, value, defaultValue = null, onChange, min, max, step = 1, thousands, digits, unit, disabled, readOnly, name, id, className, labels = {} },
   ref,
 ) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ numberInput: faNumberInput });
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   const autoId = useId();
   const inputId = id ?? autoId;
