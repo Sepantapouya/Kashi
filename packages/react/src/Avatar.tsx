@@ -3,7 +3,8 @@
 import { Children, forwardRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { toFaDigits } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faAvatar, faCommon } from "@kashi-ui/persian";
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl" | "2xl";
 export type AvatarStatus = "online" | "offline" | "busy" | "away";
@@ -52,7 +53,7 @@ export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
   const [failed, setFailed] = useState(false);
   const showImage = src && !failed;
   const tone = color === "auto" ? autoTone(name) : color ?? (brand ? "brand" : "neutral");
-  const { messages: M } = useKashi();
+  const M = useMessages({ avatar: faAvatar, common: faCommon });
   const statusText = status ? (statusLabels?.[status] ?? M.avatar[status]) : undefined;
   return (
     <span
@@ -84,7 +85,8 @@ export interface AvatarGroupProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function AvatarGroup({ max, size = "md", moreLabel, className, children, ...rest }: AvatarGroupProps) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ avatar: faAvatar, common: faCommon });
+  const { n } = useKashiLocale();
   moreLabel ??= (x: number) => M.avatar.more(n(x));
   const items = Children.toArray(children);
   const visible = max ? items.slice(0, max) : items;

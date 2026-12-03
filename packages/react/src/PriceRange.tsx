@@ -3,7 +3,8 @@
 import { useEffect, useId, useState, type ReactNode } from "react";
 import { formatNumber, toEnDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faPriceRange } from "@kashi-ui/persian";
 import { Slider } from "./Slider.js";
 
 export interface PriceRangeProps {
@@ -31,7 +32,8 @@ export interface PriceRangeProps {
 export function PriceRange({
   min, max, value, defaultValue, onChange, step = 1000, label, unit, name, disabled, className, labels = {},
 }: PriceRangeProps) {
-  const { messages: M, digits: D, locale } = useKashi();
+  const M = useMessages({ priceRange: faPriceRange });
+  const { digits: D, locale } = useKashiLocale();
   const id = useId();
   const [inner, setInner] = useState<[number, number]>(defaultValue ?? [min, max]);
   const [lo, hi] = value ?? inner;

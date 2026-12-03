@@ -2,7 +2,8 @@
 
 import { type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon } from "@kashi-ui/persian";
 
 /** کلاس دلخواه برای هر بخش داخلی فیلد */
 export interface FieldClassNames {
@@ -39,7 +40,7 @@ export function describedBy(id: string, hint: unknown, error: unknown, extra?: s
 
 /** قالب مشترک برچسب + کنترل + راهنما/خطا */
 export function Field({ id, label, hint, error, required, optional, labelEnd, hintEnd, className, classNames = {}, children }: FieldProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon });
   const optionalText = optional === true ? M.common.optional : optional;
   return (
     <div className={cx("k-field", className, classNames.root)} data-invalid={error ? "" : undefined}>

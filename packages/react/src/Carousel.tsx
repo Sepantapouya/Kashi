@@ -2,7 +2,8 @@
 
 import { Children, useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCarousel, faCommon } from "@kashi-ui/persian";
 
 export interface CarouselProps {
   /** هر فرزند یک اسلاید */
@@ -87,7 +88,8 @@ export function Carousel({
   children, label, perView: perViewProp = 1, dots = true, effect = "slide", autoplay, thumbnails, lightbox, onIndexChange, className, labels = {},
 }: CarouselProps) {
   const id = useId();
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ carousel: faCarousel, common: faCommon });
+  const { n: N } = useKashiLocale();
   const {
     prev = M.common.prev, next = M.common.next, slide = (a: number, t: number) => M.carousel.slideOf(N(a), N(t)),
     play = M.carousel.play, pause = M.carousel.pause, expand = M.carousel.expand,

@@ -3,7 +3,8 @@
 import { useId, useState } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faRating } from "@kashi-ui/persian";
 
 export interface RatingProps {
   value?: number;
@@ -40,7 +41,8 @@ export function Rating({
   value, defaultValue = 0, onChange, max = 5, readOnly, showValue, size = "md", label, name, disabled, className,
   starLabel,
 }: RatingProps) {
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ common: faCommon, rating: faRating });
+  const { n: N } = useKashiLocale();
   const fa = (x: number) => N(x).replace(".", M.common.decimal);
   label ??= M.rating.label;
   starLabel ??= (a: number, b: number) => M.common.of(fa(a), fa(b));

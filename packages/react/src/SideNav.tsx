@@ -2,7 +2,8 @@
 
 import { useId, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faSideNav } from "@kashi-ui/persian";
 
 export interface SideNavItem {
   label: string;
@@ -71,7 +72,7 @@ function Item({ item, collapsed }: { item: SideNavItem; collapsed?: boolean }) {
 
 /** ناوبری کناری پنل مدیریت با گروه، زیرمنو، نشان و حالت جمع‌شده */
 export function SideNav({ sections, header, footer, collapsed, "aria-label": ariaLabel, className }: SideNavProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ sideNav: faSideNav });
   ariaLabel ??= M.sideNav.label;
   const id = useId();
   return (

@@ -5,7 +5,8 @@ import { economicCodeType, isValidEconomicCode, type EconomicCodeType } from "@k
 import { Input, type InputProps } from "./Input.js";
 import { useDigitsInput } from "./useDigitsInput.js";
 import { mergeRefs } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faInvalid, faTaxCode } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode">;
 
@@ -29,7 +30,8 @@ export const EconomicCodeInput = forwardRef<HTMLInputElement, EconomicCodeInputP
   { value, defaultValue, onValueChange, showType = true, digits, invalidMessage, error, name, onBlur, placeholder, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ invalid: faInvalid, taxCode: faTaxCode });
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.economicCode;
   const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 12, format: (d) => d, digits });

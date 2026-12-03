@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { formatBytes } from "./FileUpload.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faComposer } from "@kashi-ui/persian";
 import { useIsomorphicLayoutEffect } from "./utils.js";
 
 export interface ChatComposerSend {
@@ -60,7 +61,8 @@ export function ChatComposer({
   onSend, streaming, onStop, value, onValueChange, attach, maxFiles = 5, maxSize, maxLength, maxRows = 8,
   placeholder, label, showHint, tools, disabled, autoFocus, className,
 }: ChatComposerProps) {
-  const { messages: M, locale, n } = useKashi();
+  const M = useMessages({ composer: faComposer });
+  const { locale, n } = useKashiLocale();
   const C = M.composer;
   const [inner, setInner] = useState("");
   const text = value ?? inner;

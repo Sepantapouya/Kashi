@@ -4,7 +4,8 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode
 import { cx } from "./cx.js";
 import { move, useFlip } from "./dnd.js";
 import { useIsomorphicLayoutEffect } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faSortable } from "@kashi-ui/persian";
 
 export interface SortableRenderState {
   /** دستگیرهٔ کشیدن؛ هر جای مورد که بخواهید بگذاریدش */
@@ -40,7 +41,8 @@ const Grip = () => (
  * فاصلهٔ دوباره برای رها کردن و Escape برای لغو. هر حرکت برای صفحه‌خوان اعلام می‌شود.
  */
 export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem, "aria-label": ariaLabel, disabled, className }: SortableListProps<T>) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ sortable: faSortable });
+  const { n } = useKashiLocale();
   const S = M.sortable;
   const root = useRef<HTMLUListElement>(null);
   // ترتیب پیش‌نمایش هنگام کشیدن؛ null یعنی همان items

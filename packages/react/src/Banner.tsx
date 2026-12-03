@@ -3,7 +3,8 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "./cx.js";
 import { CloseIcon } from "./icons.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faBanner } from "@kashi-ui/persian";
 
 export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, "title"> {
   /** @default "neutral" */
@@ -24,7 +25,7 @@ export interface BannerProps extends Omit<HTMLAttributes<HTMLDivElement>, "title
 
 /** نوار اطلاع‌رسانی سطح صفحه، مثل نسخهٔ جدید، پایان اشتراک یا اختلال سرویس */
 export function Banner({ tone = "neutral", icon, actions, onClose, flush, label, closeLabel, className, children, ...rest }: BannerProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ banner: faBanner });
   label ??= M.banner.label;
   closeLabel ??= M.banner.close;
   return (

@@ -3,7 +3,8 @@
 import { useId, type ReactNode } from "react";
 import { formatJalali, formatNumber, numberToWords } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faInvoice } from "@kashi-ui/persian";
 
 export interface InvoiceParty {
   name: string;
@@ -83,7 +84,8 @@ export function Invoice({
   variant = "official", number, date, validUntil, taxId, seller, buyer, items, vatRate = 10, currency = "rial",
   notes, logo, signatures = true, printButton = true, footer, className,
 }: InvoiceProps) {
-  const { messages: M, locale, digits, n } = useKashi();
+  const M = useMessages({ invoice: faInvoice });
+  const { locale, digits, n } = useKashiLocale();
   const I = M.invoice;
   const t = invoiceTotals(items, vatRate);
   const money = (v: number) => formatNumber(v, { digits });

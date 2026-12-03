@@ -47,4 +47,8 @@ export { normalizeForSearch, searchSkeleton, persianMatch, persianFilter } from 
 export { toXlsx } from "./xlsx.js";
 export type { XlsxCell, XlsxOptions } from "./xlsx.js";
 export { faMessages, enMessages, getMessages } from "./messages.js";
+// هر بخش متن فارسی جدا (برای useMessages)
+export {
+  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList,
+} from "./messages-fa.js";
 export type { KashiMessages, KashiMessagesInput, KashiLocale } from "./messages.js";

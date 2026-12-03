@@ -4,7 +4,8 @@ import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNod
 import { isDev } from "./utils.js";
 import { cx } from "./cx.js";
 import { CloseIcon, ErrorIcon, InfoIcon, SuccessIcon, WarningIcon } from "./icons.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faToast } from "@kashi-ui/persian";
 
 export type ToastTone = "neutral" | "success" | "error" | "warning" | "info";
 
@@ -164,7 +165,7 @@ const subscribeToasters = (l: () => void) => {
 
 /** محل نمایش اعلان‌ها؛ یک بار در ریشهٔ برنامه قرار دهید */
 export function Toaster({ placement, position, max = 5, label, closeLabel }: ToasterProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ toast: faToast });
   label ??= M.toast.region;
   closeLabel ??= M.toast.close;
   const id = useId();

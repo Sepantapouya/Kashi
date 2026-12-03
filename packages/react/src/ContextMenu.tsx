@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { MenuCtx, items, menuKeyDown } from "./DropdownMenu.js";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faContextMenu } from "@kashi-ui/persian";
 
 export interface ContextMenuProps {
   /** ناحیه‌ای که راست‌کلیک روی آن منو را باز می‌کند */
@@ -20,7 +21,7 @@ export interface ContextMenuProps {
  * همان گزینه‌ها و پیمایش منوی کشویی را دارد.
  */
 export function ContextMenu({ children, menu, label, className }: ContextMenuProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ contextMenu: faContextMenu });
   label ??= M.contextMenu.label;
   const id = useId();
   const [pos, setPos] = useState<{ x: number; y: number } | null>(null);

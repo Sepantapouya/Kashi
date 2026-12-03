@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type HTMLAttributes } from "react";
 import { formatJalali, formatRelative } from "@kashi-ui/persian";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale } from "./KashiProvider.js";
 
 export interface RelativeTimeProps extends Omit<HTMLAttributes<HTMLTimeElement>, "children"> {
   date: Date;
@@ -14,7 +14,7 @@ export interface RelativeTimeProps extends Omit<HTMLAttributes<HTMLTimeElement>,
 
 /** «۵ دقیقه پیش» در یک <time> معنایی؛ تاریخ کامل شمسی در title و برای صفحه‌خوان در دسترس است */
 export function RelativeTime({ date, digits, refresh = 60_000, ...rest }: RelativeTimeProps) {
-  const { digits: D, locale } = useKashi();
+  const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {

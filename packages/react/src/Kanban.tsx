@@ -4,7 +4,8 @@ import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode
 import { cx } from "./cx.js";
 import { isRtl, useFlip } from "./dnd.js";
 import { useIsomorphicLayoutEffect } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faKanban } from "@kashi-ui/persian";
 
 export interface KanbanColumn<T> {
   id: string;
@@ -56,7 +57,8 @@ const tr = (el: HTMLElement) => {
  * چپ و راست بین ستون‌ها (در راست‌به‌چپ، چپ یعنی ستون بعد)، فاصله برای رها کردن و Escape برای لغو.
  */
 export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAdd, addLabel, "aria-label": ariaLabel, className }: KanbanProps<T>) {
-  const { messages: M, n } = useKashi();
+  const M = useMessages({ common: faCommon, kanban: faKanban });
+  const { n } = useKashiLocale();
   const K = M.kanban;
   const root = useRef<HTMLDivElement>(null);
   const [preview, setPreview] = useState<KanbanColumn<T>[] | null>(null);

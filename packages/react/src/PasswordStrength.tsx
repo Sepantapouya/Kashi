@@ -1,8 +1,8 @@
 "use client";
 
-import { faMessages, toFaDigits, type KashiMessages } from "@kashi-ui/persian";
+import { faPassword, toFaDigits, type KashiMessages } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
 
 export interface PasswordRule {
   label: string;
@@ -18,7 +18,7 @@ const rulesFor = (m: KashiMessages["password"], n: (v: number) => string): Passw
 ];
 
 /** شرط‌های پیش‌فرض به فارسی؛ بدون rules، کامپوننت همین‌ها را به زبان KashiProvider نشان می‌دهد */
-export const defaultPasswordRules: PasswordRule[] = rulesFor(faMessages.password, (v) => toFaDigits(v));
+export const defaultPasswordRules: PasswordRule[] = rulesFor(faPassword, (v) => toFaDigits(v));
 
 export interface PasswordStrengthProps {
   password: string;
@@ -38,7 +38,8 @@ const Dot = () => <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy
 
 /** قدرت رمز عبور با نوار چهارقسمتی و فهرست شرط‌ها؛ زیر فیلد رمز بگذارید و با id به آن وصل کنید */
 export function PasswordStrength({ password, rules, showRules = true, warnPersian = true, id, className, labels = {} }: PasswordStrengthProps) {
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ password: faPassword });
+  const { n: N } = useKashiLocale();
   rules ??= rulesFor(M.password, N);
   const { title = M.password.title, levels = M.password.levels, persian = M.password.persian } = labels;
   const met = rules.map((r) => r.test(password));

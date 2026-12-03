@@ -8,7 +8,8 @@ import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy, type FieldClassNames } from "./Field.js";
 import { mergeRefs, useIsomorphicLayoutEffect } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faInput } from "@kashi-ui/persian";
 
 export type InputSize = "sm" | "md" | "lg";
 
@@ -110,7 +111,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const [revealed, setRevealed] = useState(false);
   const [length, trackLength] = useLength(value, defaultValue);
   const isPassword = type === "password";
-  const { messages: M } = useKashi();
+  const M = useMessages({ input: faInput });
   const { clear = M.input.clear, show = M.input.show, hide = M.input.hide, loading: loadingLabel = M.input.checking } = labels;
   const counterId = `${inputId}-count`;
   const canClear = clearable && length > 0 && !disabled && !readOnly;

@@ -5,7 +5,8 @@ import { formatSayad, isValidSayad } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
 import { useDigitsInput } from "./useDigitsInput.js";
 import { mergeRefs } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode">;
 
@@ -25,7 +26,8 @@ export const SayadInput = forwardRef<HTMLInputElement, SayadInputProps>(function
   { value, defaultValue, onValueChange, digits, invalidMessage, error, name, onBlur, placeholder, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ invalid: faInvalid });
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.sayad;
   const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 16, format: formatSayad, digits });

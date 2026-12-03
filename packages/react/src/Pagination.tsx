@@ -3,7 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faPagination } from "@kashi-ui/persian";
 
 /** صفحه‌هایی که نمایش داده می‌شوند؛ null یعنی «…» */
 export function pageRange(page: number, total: number, siblings = 1): (number | null)[] {
@@ -51,7 +52,8 @@ const Chevron = ({ dir }: { dir: "prev" | "next" }) => (
 export function Pagination({
   page, total, onChange, getHref, siblings = 1, summary, digits, pageSize, pageSizes = [10, 20, 50, 100], onPageSizeChange, jumper, labels = {}, className,
 }: PaginationProps) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ common: faCommon, pagination: faPagination });
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   const n = (v: number) => (digits === "fa" ? toFaDigits(v) : String(v));
   const { nav = M.pagination.nav, prev = M.common.prev, next = M.common.next, page: pageLabel = (x: string) => M.pagination.page(x), perPage = M.pagination.perPage, jump = M.pagination.jump } = labels;

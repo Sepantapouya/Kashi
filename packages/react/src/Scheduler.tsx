@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { formatJalali, formatTime, getIranHoliday, jalaliWeekday, toJalali } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faScheduler } from "@kashi-ui/persian";
 import { SegmentedControl } from "./SegmentedControl.js";
 
 export interface SchedulerEvent {
@@ -88,7 +89,8 @@ export function Scheduler({
   events, date, defaultDate, onDateChange, view, defaultView = "week", onViewChange, startHour = 8, endHour = 20, step = 30,
   onSlotClick, onEventClick, holidays = true, now: nowProp, hourHeight = "3.5rem", className,
 }: SchedulerProps) {
-  const { messages: M, locale, digits, weekdays, weekdaysShort, months, n } = useKashi();
+  const M = useMessages({ common: faCommon, scheduler: faScheduler });
+  const { locale, digits, weekdays, weekdaysShort, months, n } = useKashiLocale();
   const S = M.scheduler;
   const [innerDate, setInnerDate] = useState(() => day0(defaultDate ?? new Date()));
   const [innerView, setInnerView] = useState(defaultView);

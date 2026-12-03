@@ -3,7 +3,8 @@
 import { useId, useRef, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { CloseIcon } from "./icons.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon } from "@kashi-ui/persian";
 import { useModalDialog } from "./modal.js";
 
 export interface DrawerProps {
@@ -32,7 +33,7 @@ export interface DrawerProps {
 export function Drawer({
   open, onOpenChange, title, description, side = "end", size = "md", footer, dismissible = true, closeLabel, className, children,
 }: DrawerProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon });
   closeLabel ??= M.common.close;
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();

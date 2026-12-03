@@ -5,7 +5,7 @@ import { onlyDigits, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { mergeRefs } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale } from "./KashiProvider.js";
 
 export interface OtpInputProps {
   label?: ReactNode;
@@ -40,7 +40,7 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
   { label, hint, error, length = 6, value, defaultValue = "", onChange, onComplete, digits, groupAfter, size = "md", disabled, readOnly, autoFocus, name, id, className },
   ref,
 ) {
-  const { digits: D } = useKashi();
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   const autoId = useId();
   const inputId = id ?? autoId;

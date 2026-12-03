@@ -3,7 +3,8 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent as RKeyboardEvent, type PointerEvent as RPointerEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { CloseIcon } from "./icons.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon, faSheet } from "@kashi-ui/persian";
 import { useModalDialog } from "./modal.js";
 
 export interface BottomSheetProps {
@@ -48,7 +49,7 @@ export function BottomSheet({
   open, onOpenChange, title, description, hideTitle, snapPoints, defaultSnap = 0, snap, onSnapChange,
   footer, dismissible = true, showClose = false, closeLabel, className, children,
 }: BottomSheetProps) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon, sheet: faSheet });
   closeLabel ??= M.common.close;
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();

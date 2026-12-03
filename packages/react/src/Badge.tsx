@@ -2,7 +2,8 @@
 
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon } from "@kashi-ui/persian";
 
 export type BadgeTone = "neutral" | "brand" | "error" | "warning" | "success" | "info";
 
@@ -29,7 +30,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
   { tone = "neutral", variant = "soft", size = "md", dot = false, icon, square = false, onRemove, removeLabel, className, children, ...rest },
   ref,
 ) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon });
   const label = removeLabel ?? (typeof children === "string" ? M.common.remove(children) : M.common.removeShort);
   return (
     <span

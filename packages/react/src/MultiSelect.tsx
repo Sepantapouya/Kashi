@@ -6,7 +6,8 @@ import { Badge } from "./Badge.js";
 import { defaultFilter, highlight, type ComboboxOption } from "./Combobox.js";
 import { Field, describedBy } from "./Field.js";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faMultiSelect } from "@kashi-ui/persian";
 
 export interface MultiSelectProps {
   label?: ReactNode;
@@ -44,7 +45,8 @@ export function MultiSelect({
   label, hint, error, options, value, defaultValue = [], onChange, placeholder, max, filter = defaultFilter,
   emptyMessage, disabled, readOnly, loading, name, id, className, labels = {},
 }: MultiSelectProps) {
-  const { messages: M, n: N } = useKashi();
+  const M = useMessages({ common: faCommon, multiSelect: faMultiSelect });
+  const { n: N } = useKashiLocale();
   emptyMessage ??= M.common.noResults;
   const {
     remove = M.common.remove, selected: selectedLabel = (x: number) => M.multiSelect.selected(N(x)),

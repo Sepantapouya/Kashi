@@ -3,7 +3,8 @@
 import { forwardRef, useState, type ReactNode } from "react";
 import { isValidLegalId, onlyDigits, toFaDigits } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode">;
 
@@ -23,7 +24,8 @@ export const LegalIdInput = forwardRef<HTMLInputElement, LegalIdInputProps>(func
   { value, defaultValue = "", onValueChange, digits, invalidMessage, error, name, onBlur, placeholder, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D, locale } = useKashi();
+  const M = useMessages({ invalid: faInvalid });
+  const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.legalId;
   const [inner, setInner] = useState(() => onlyDigits(defaultValue).slice(0, 11));

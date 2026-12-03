@@ -29,13 +29,14 @@ async function bundle(input, external) {
 const react = {};
 const reactDist = join(root, "packages/react/dist");
 const EXT = [/^react($|\/)/, /^react-dom($|\/)/, "@kashi-ui/bank-logos"];
-// هسته: آنچه هر کامپوننتی می‌برد (useKashi و فرهنگ فارسی)؛ انگلیسی فقط با KashiProvider locale="en" اضافه می‌شود
+// هسته: آنچه هر کامپوننتی می‌برد (useKashiLocale و useMessages؛ متن فارسی هر کامپوننت جزو حجم خود اوست)؛
+// فرهنگ کامل (فارسی و انگلیسی) فقط با KashiProvider می‌آید
 const entry = (code) => {
   const f = join(root, "scripts/.size-entry.mjs");
   writeFileSync(f, code);
   return f;
 };
-const core = gz(await bundle(entry(`export { useKashi } from "../packages/react/dist/KashiProvider.js";`), EXT));
+const core = gz(await bundle(entry(`export { useKashiLocale, useMessages } from "../packages/react/dist/KashiProvider.js";`), EXT));
 const withEn = gz(await bundle(entry(`export { KashiProvider, useKashi } from "../packages/react/dist/KashiProvider.js";`), EXT));
 rmSync(join(root, "scripts/.size-entry.mjs"));
 for (const f of readdirSync(reactDist).filter((f) => f.endsWith(".js")).sort()) {

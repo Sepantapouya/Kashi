@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import { formatNumber, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faMeter } from "@kashi-ui/persian";
 
 export interface MeterProps {
   label: ReactNode;
@@ -24,7 +25,8 @@ const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 20 20" fill="none" stro
 
 /** سنجهٔ یک مقدار در برابر سقف، مثل فضای ذخیره یا سهمیهٔ پیامک؛ وضعیت با متن و آیکون، نه فقط رنگ */
 export function Meter({ label, value, max = 100, warning = max * 0.8, critical = max * 0.95, format, className, labels = {} }: MeterProps) {
-  const { messages: M, n, digits: D } = useKashi();
+  const M = useMessages({ common: faCommon, meter: faMeter });
+  const { n, digits: D } = useKashiLocale();
   format ??= (x: number) => formatNumber(x, { digits: D });
   const { ok = M.meter.ok, warning: warnText = M.meter.warning, critical: critText = M.meter.critical, of } = labels;
   const v = Math.min(max, Math.max(0, value));

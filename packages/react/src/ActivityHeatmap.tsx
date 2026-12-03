@@ -4,7 +4,8 @@ import { JALALI_MONTHS, formatJalali, formatNumber, jalaliMonthLength, toGregori
 import { useRef, useState } from "react";
 import { cx } from "./cx.js";
 import { ChartTip } from "./Chart.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faHeatmap } from "@kashi-ui/persian";
 
 export interface ActivityHeatmapProps {
   /** تعداد فعالیت در هر روز؛ کلید تاریخ میلادی YYYY-MM-DD */
@@ -21,7 +22,8 @@ export interface ActivityHeatmapProps {
 
 /** نقشهٔ فعالیت سالانه با ماه‌های شمسی؛ هفته از شنبه شروع می‌شود */
 export function ActivityHeatmap({ data, year = toJalali(new Date()).jy, label, unit, className }: ActivityHeatmapProps) {
-  const { messages: M, digits: D, locale, n, months: MONTHS } = useKashi();
+  const M = useMessages({ heatmap: faHeatmap });
+  const { digits: D, locale, n, months: MONTHS } = useKashiLocale();
   const H = M.heatmap;
   const num = (v: number) => formatNumber(v, { digits: D });
   unit ??= H.unit;

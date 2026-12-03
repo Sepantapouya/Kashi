@@ -5,7 +5,8 @@ import { billService, formatMoney, isValidBillId, parseBill, type BillInfo, type
 import { Input, type InputProps } from "./Input.js";
 import { useDigitsInput } from "./useDigitsInput.js";
 import { mergeRefs } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faBill, faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode">;
 
@@ -29,7 +30,8 @@ export const BillIdInput = forwardRef<HTMLInputElement, BillIdInputProps>(functi
   { value, defaultValue, onValueChange, showService = true, digits, invalidMessage, error, name, onBlur, placeholder, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D } = useKashi();
+  const M = useMessages({ bill: faBill, invalid: faInvalid });
+  const { digits: D } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.billId;
   const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 13, format: (d) => d, digits });
@@ -89,7 +91,8 @@ export const PaymentIdInput = forwardRef<HTMLInputElement, PaymentIdInputProps>(
   { billId, value, defaultValue, onValueChange, showAmount = true, unit = "toman", digits, invalidMessage, error, hint, name, onBlur, placeholder, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D, locale } = useKashi();
+  const M = useMessages({ bill: faBill, invalid: faInvalid });
+  const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.paymentId;
   const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 13, format: (d) => d, digits });

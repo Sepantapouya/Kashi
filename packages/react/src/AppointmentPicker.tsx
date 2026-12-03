@@ -3,7 +3,8 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { JALALI_MONTHS, WEEKDAYS, formatJalali, formatTime, getIranHoliday, parseTime, toFaDigits, toISODate, toJalali } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faAppointment, faCommon } from "@kashi-ui/persian";
 
 export interface AppointmentSlot {
   /** ساعت به شکل HH:MM */
@@ -97,7 +98,8 @@ export function AppointmentPicker({
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, []);
-  const { messages: M, digits: D, locale, weekdays: WD, months: MONTHS } = useKashi();
+  const M = useMessages({ appointment: faAppointment, common: faCommon });
+  const { digits: D, locale, weekdays: WD, months: MONTHS } = useKashiLocale();
   const A = M.appointment;
   digits ??= D;
   label ??= A.label;

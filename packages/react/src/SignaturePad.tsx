@@ -2,7 +2,8 @@
 
 import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useRef, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCommon, faSignature } from "@kashi-ui/persian";
 
 /** یک خط امضا: نقطه‌ها به نسبت کادر (۰ تا ۱) و فشار قلم، تا با تغییر اندازه دوباره کشیده شود */
 export type SignatureStroke = Array<[x: number, y: number, pressure: number]>;
@@ -49,7 +50,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
   { label, hint, error, onChange, defaultStrokes = [], name, required, disabled, readOnly, allowTyped = true, penWidth = 2.5, exportColor = "#0b0c0f", id, className },
   ref,
 ) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ common: faCommon, signature: faSignature });
   const S = M.signature;
   const autoId = useId();
   const fieldId = id ?? autoId;

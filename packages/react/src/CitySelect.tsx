@@ -3,7 +3,8 @@
 import { forwardRef, useMemo, useState } from "react";
 import { CITIES, getCities } from "@kashi-ui/persian";
 import { Combobox, searchText, type ComboboxOption, type ComboboxProps } from "./Combobox.js";
-import { useKashi } from "./KashiProvider.js";
+import { useMessages } from "./KashiProvider.js";
+import { faCity } from "@kashi-ui/persian";
 
 export interface CitySelectProps extends Omit<ComboboxProps, "options" | "value" | "defaultValue" | "onChange"> {
   /** فقط شهرهای این استان؛ بدون استان، همهٔ شهرها با نام استانشان */
@@ -28,7 +29,7 @@ export const CitySelect = forwardRef<HTMLInputElement, CitySelectProps>(function
   { province, value, defaultValue = null, onChange, allowCustom = true, label, placeholder, onInputChange, ...rest },
   ref,
 ) {
-  const { messages: M } = useKashi();
+  const M = useMessages({ city: faCity });
   label ??= M.city.label;
   const [query, setQuery] = useState("");
   const [inner, setInner] = useState<string | null>(defaultValue);

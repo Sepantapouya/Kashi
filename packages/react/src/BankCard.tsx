@@ -4,7 +4,8 @@ import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
 import { formatCardNumber, getBankByCard, onlyDigits, toFaDigits, type Bank, bankName } from "@kashi-ui/persian";
 import { useBankLogo } from "./BankBadge.js";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faBankCard, faCommon } from "@kashi-ui/persian";
 
 export interface BankCardProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** شمارهٔ کارت با هر خطی؛ بانک از شش رقم اول تشخیص داده می‌شود */
@@ -43,7 +44,8 @@ export const BankCard = forwardRef<HTMLElement, BankCardProps>(function BankCard
   { number, holder, expiry, masked, bank, digits, showLogo = true, className, style, ...rest },
   ref,
 ) {
-  const { messages: M, digits: D, locale } = useKashi();
+  const M = useMessages({ bankCard: faBankCard, common: faCommon });
+  const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   const raw = onlyDigits(number).slice(0, 16);
   const detected = bank === undefined ? getBankByCard(raw) : bank;

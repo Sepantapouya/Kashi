@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type DragEvent, type ReactNode } from "react";
-import { getMessages, toFaDigits, type KashiLocale } from "@kashi-ui/persian";
+import { faFileUpload, toFaDigits, type KashiLocale } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Progress } from "./Progress.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon } from "@kashi-ui/persian";
 
 export type FileStatus = "uploading" | "done" | "error";
 export interface FileItem {
@@ -21,9 +22,10 @@ export interface FileItem {
 }
 
 /** حجم فایل: ۱٫۲ مگابایت؛ با locale="en" ← «1.2 MB» */
-export function formatBytes(bytes: number, locale: KashiLocale = "fa"): string {
+export function formatBytes(bytes: number, locale: KashiLocale = "fa", units?: readonly string[]): string {
   const en = locale === "en";
-  const units = getMessages(locale).fileUpload.units;
+  // واحدها از متن‌های کامپوننت (units)؛ بدون آن فارسی، یا نمادهای بین‌المللی برای انگلیسی
+  units ??= en ? ["B", "KB", "MB", "GB"] : faFileUpload.units;
   let v = bytes;
   let i = 0;
   while (v >= 1024 && i < units.length - 1) {
@@ -143,8 +145,9 @@ export function FileUpload({
   itemsRef.current = items;
   const [dragging, setDragging] = useState(false);
   const [announce, setAnnounce] = useState("");
-  const { messages: M, n: N, locale } = useKashi();
-  const bytes = (b: number) => formatBytes(b, locale);
+  const M = useMessages({ common: faCommon, fileUpload: faFileUpload });
+  const { n: N, locale } = useKashiLocale();
+  const bytes = (b: number) => formatBytes(b, locale, M.fileUpload.units);
   const {
     browse = M.fileUpload.browse, drop = M.fileUpload.drop, remove = M.common.remove,
     tooBig = M.fileUpload.tooBig, wrongType = M.fileUpload.wrongType,

@@ -4,7 +4,8 @@ import { forwardRef, useRef, useState, type ReactNode } from "react";
 import { fixKeyboardLayout, looksLikeWrongLayout } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
 import { mergeRefs } from "./utils.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faKeyboardFix } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange">;
 
@@ -26,7 +27,8 @@ export const KeyboardFixInput = forwardRef<HTMLInputElement, KeyboardFixInputPro
   { value, defaultValue = "", onValueChange, suggest = "auto", renderSuggestion, hint, ...rest },
   ref,
 ) {
-  const { messages: M, locale } = useKashi();
+  const M = useMessages({ keyboardFix: faKeyboardFix });
+  const { locale } = useKashiLocale();
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;
   const el = useRef<HTMLInputElement>(null);

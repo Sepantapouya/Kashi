@@ -3,7 +3,8 @@
 import { useId, useState } from "react";
 import { defaultWeekHours, invalidRanges, isOpenAt, summarizeHours, type DayHours, type WeekHours } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useKashi } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faBusinessHours, faCommon } from "@kashi-ui/persian";
 import { TimeInput } from "./TimeInput.js";
 
 export interface WeekdayPickerProps {
@@ -21,7 +22,8 @@ export interface WeekdayPickerProps {
 
 /** انتخاب روزهای هفتهٔ شمسی از شنبه تا جمعه؛ هر روز یک دکمهٔ روشن و خاموش */
 export function WeekdayPicker({ value, defaultValue = [], onChange, format = "short", "aria-label": ariaLabel, disabled, className }: WeekdayPickerProps) {
-  const { messages: M, weekdays, weekdaysShort } = useKashi();
+  const M = useMessages({ businessHours: faBusinessHours, common: faCommon });
+  const { weekdays, weekdaysShort } = useKashiLocale();
   const [inner, setInner] = useState(defaultValue);
   const days = value ?? inner;
   const toggle = (d: number) => {
@@ -67,7 +69,8 @@ export interface BusinessHoursProps {
 export function BusinessHours({
   value, defaultValue, onChange, label, step = 30, maxRanges = 3, summary = true, now, name, digits, disabled, className,
 }: BusinessHoursProps) {
-  const { messages: M, weekdays, locale, digits: D } = useKashi();
+  const M = useMessages({ businessHours: faBusinessHours, common: faCommon });
+  const { weekdays, locale, digits: D } = useKashiLocale();
   digits ??= D;
   const B = M.businessHours;
   const [inner, setInner] = useState<WeekHours>(() => defaultValue ?? defaultWeekHours());
