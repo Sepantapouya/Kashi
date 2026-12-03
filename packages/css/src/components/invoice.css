@@ -31,6 +31,7 @@
 .k-invoice__dl .k-invoice__num { font-variant-numeric: tabular-nums; unicode-bidi: isolate; }
 .k-invoice__wide { grid-column: 1 / -1; }
 .k-invoice__table-wrap { overflow-x: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); }
+.k-invoice__table-wrap:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; }
 .k-invoice__table { inline-size: 100%; border-collapse: collapse; }
 .k-invoice__table th, .k-invoice__table td { padding: var(--k-space-2_5) var(--k-space-3); border-block-end: 1px solid var(--k-border-secondary); text-align: start; vertical-align: top; }
 .k-invoice__table thead th { background: var(--k-bg-muted); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); white-space: nowrap; }

@@ -46,6 +46,16 @@ npm publish -w @kashi-ui/react
 > - توکن npm باید گزینهٔ **Bypass two-factor authentication** را داشته باشد؛ وگرنه انتشار از GitHub با `E403` رد می‌شود.
 > - Trusted Publishing فقط برای پکیجی که از قبل روی npm هست کار می‌کند. پکیج تازه (مثل `@kashi-ui/codemod`) اولین بار با توکن یا دستی منتشر می‌شود و بعد می‌توان Trusted Publisher را برایش تنظیم کرد.
 
+### CI روی PR نسخه و قفل main
+
+PR «نسخهٔ جدید کاشی» را گردش کار Release می‌سازد. اگر با توکن پیش‌فرض (`GITHUB_TOKEN`) ساخته شود، گیت‌هاب برایش CI اجرا نمی‌کند و خطاها فقط بعد از ادغام، هنگام انتشار، پیدا می‌شوند (۲.۲۵ همین‌طور شکست خورد). یک بار:
+
+1. یک [توکن fine-grained](https://github.com/settings/personal-access-tokens/new) فقط برای مخزن `Sepantapouya/Kashi` بسازید با دسترسی **Contents: Read and write** و **Pull requests: Read and write**.
+2. در Settings ← Secrets and variables ← Actions ← Secrets آن را با نام `RELEASE_TOKEN` ذخیره کنید. Release خودش از آن استفاده می‌کند.
+3. در Settings ← Rules ← Rulesets یک قانون برای `main` بسازید: «Require a pull request before merging» و «Require status checks to pass» با این چک‌ها: `Build, contrast check and tests`، `Accessibility (axe) and keyboard tests`، `Install in a Next.js app (npm + shadcn)` و `Flutter package (kashi)`. از این به بعد PR با چک قرمز ادغام نمی‌شود.
+
+بدون قدم ۱ و ۲، قدم ۳ PR نسخه را برای همیشه قفل می‌کند (چکی رویش اجرا نمی‌شود)؛ ترتیب را رعایت کنید.
+
 ## هر بار: انتشار نسخهٔ جدید
 
 بستهٔ آیکون‌ها پیش از انتشار با `npm run check:icon-package` بررسی می‌شود: شمار فایل‌ها باید کمتر از ۶۴۰۰۰ باشد و تمام مسیرهای عمومی SVG، اسپرایت‌ها و مجوزها در آرشیو موجود باشند. فایل SVG نشان‌های رسمی در سبک‌های مختلف یکسان است. نسخه‌های منحنی و دورنگِ عیناً یکسان با SVG پایه هم از طریق `exports` به فایل پایه اشاره می‌کنند. پس از تغییر هندسه یا موتور سبک‌ها، با `node packages/icons/scripts/update-svg-exports.mjs` نگاشت‌ها را به‌روز کنید.

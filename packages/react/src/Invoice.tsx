@@ -124,7 +124,7 @@ export function Invoice({
         {party(I.buyer, buyer)}
       </div>
 
-      <div className="k-invoice__table-wrap">
+      <div className="k-invoice__table-wrap" role="region" tabIndex={0} aria-label={I.description}>
         <table className="k-invoice__table">
           <thead>
             <tr>

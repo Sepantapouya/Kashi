@@ -88,11 +88,16 @@ function build(): RegistryItem[] {
     let code = readFileSync(`${SRC}/${file}`, "utf8");
     const internal = new Set<string>();
     const deps = new Set<string>();
-    // importهای داخلی بدون پسوند .js تا در Next.js و Vite بدون تنظیم اضافه کار کنند
-    code = code.replace(/from "\.\/([\w]+)\.js"/g, (_, base: string) => {
-      internal.add(byFile.get(base)!);
-      return `from "./${base}"`;
+    // importهای داخلی بدون پسوند .js تا در Next.js و Vite بدون تنظیم اضافه کار کنند. هر شکلی را می‌گیرد:
+    // from "./x.js"، export … from "./x.js" و import("./x.js") پویا (خروجی اکسل DataTable یک بار جا افتاد
+    // و تست Next.js و انتشار ۲.۲۵ را شکست؛ حالا هر رشتهٔ "./x.js" یک وابستگی است).
+    code = code.replace(/(["'])\.\/([\w-]+)\.js\1/g, (_, q: string, base: string) => {
+      const dep = byFile.get(base);
+      if (!dep) throw new Error(`registry: ${file} به ./${base}.js اشاره می‌کند ولی چنین فایلی در packages/react/src نیست`);
+      internal.add(dep);
+      return `${q}./${base}${q}`;
     });
+    if (/["']\.\.?\/[^"']+\.js["']/.test(code)) throw new Error(`registry: import نسبی ناشناخته در ${file}؛ shadcn آن را کپی نمی‌کند`);
     for (const m of code.matchAll(/(?:from |import\()"(@[\w-]+\/[\w-]+|[\w-]+)(?:\/[^"]*)?"/g)) if (m[1] !== "react") deps.add(`${m[1]}@${m[1].startsWith("@kashi-ui/") ? RANGE : "latest"}`);
     if (name === "cx") {
       // CSS کاشی یک بار همراه تابع کمکی‌ای می‌آید که همهٔ کامپوننت‌ها به آن وابسته‌اند
