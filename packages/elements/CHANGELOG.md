@@ -1,5 +1,14 @@
 # @kashi-ui/elements
 
+## 2.26.0
+
+### Patch Changes
+
+- Updated dependencies [44a4237]
+  - @kashi-ui/persian@2.26.0
+  - @kashi-ui/bank-logos@2.26.0
+  - @kashi-ui/css@2.26.0
+
 ## 2.25.0
 
 ### Minor Changes
