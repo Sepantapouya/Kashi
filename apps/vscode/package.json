@@ -1,0 +1,53 @@
+{
+  "name": "kashi-vscode",
+  "displayName": "Kashi (کاشی)",
+  "description": "Kashi design system: k-* class and --k-* token completion, React and web component docs on hover, snippets, and a warning for hard-coded Persian text.",
+  "version": "0.1.0",
+  "private": true,
+  "publisher": "kashi-ui",
+  "license": "MIT",
+  "icon": "icon.png",
+  "homepage": "https://kashi.sepantapouya.com/docs/vscode/",
+  "repository": { "type": "git", "url": "https://github.com/Sepantapouya/Kashi", "directory": "apps/vscode" },
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Snippets", "Linters", "Other"],
+  "keywords": ["kashi", "persian", "farsi", "rtl", "design system", "react", "web components", "کاشی"],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:html", "onLanguage:javascriptreact", "onLanguage:typescriptreact", "onLanguage:javascript", "onLanguage:typescript",
+    "onLanguage:vue", "onLanguage:svelte", "onLanguage:astro", "onLanguage:css", "onLanguage:scss", "onLanguage:less"
+  ],
+  "contributes": {
+    "html": { "customData": ["./data/html-custom-data.json"] },
+    "snippets": [
+      { "language": "javascriptreact", "path": "./snippets/react.code-snippets" },
+      { "language": "typescriptreact", "path": "./snippets/react.code-snippets" },
+      { "language": "html", "path": "./snippets/html.code-snippets" },
+      { "language": "vue", "path": "./snippets/html.code-snippets" },
+      { "language": "svelte", "path": "./snippets/html.code-snippets" },
+      { "language": "astro", "path": "./snippets/html.code-snippets" }
+    ],
+    "commands": [{ "command": "kashi.openDocs", "title": "Kashi: Open docs for the symbol under the cursor" }],
+    "configuration": {
+      "title": "Kashi",
+      "properties": {
+        "kashi.persianText.severity": {
+          "type": "string",
+          "enum": ["off", "info", "warning", "error"],
+          "default": "off",
+          "markdownDescription": "Flag hard-coded Persian text in JS/TS/JSX strings and JSX text, for components that should take their text from `faMessages`/`enMessages`. Off by default: Persian in your own app's pages is normal."
+        },
+        "kashi.persianText.include": { "type": "array", "items": { "type": "string" }, "default": ["**/src/**"], "description": "Glob patterns of files to check." },
+        "kashi.persianText.exclude": { "type": "array", "items": { "type": "string" }, "default": ["**/*.test.*", "**/test/**", "**/demos*"], "description": "Glob patterns of files to skip." }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node scripts/build-data.mjs",
+    "test": "node --test test/*.test.mjs",
+    "package": "node scripts/build-data.mjs && vsce package --no-dependencies --allow-missing-repository -o ../docs/public/downloads/kashi-vscode.vsix"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.6.0"
+  }
+}

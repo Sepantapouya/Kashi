@@ -103,3 +103,7 @@ npm run build && npm run test:consumer
 - `next build` با بررسی TypeScript هم صفحهٔ سرور (import مستقیم از `@kashi-ui/react`) و هم صفحهٔ کلاینت (کدهای کپی‌شده) را می‌سازد.
 
 حدود چند دقیقه طول می‌کشد و به اینترنت نیاز دارد (Next.js و وابستگی‌های دیگر از npm می‌آیند). با `KEEP=1` پوشهٔ موقت برای بررسی نگه داشته می‌شود.
+
+## افزونهٔ VS Code
+
+افزونه (`apps/vscode`) جدا از پکیج‌های npm منتشر می‌شود. برای نسخهٔ تازه، `version` را در `apps/vscode/package.json` بالا ببرید و یک خط در `apps/vscode/CHANGELOG.md` بنویسید. با ادغام در `main`، گردش کار **VS Code extension** افزونه را در Open VSX (برای Cursor، Windsurf و VSCodium) منتشر می‌کند؛ VS Code Marketplace فعلاً استفاده نمی‌شود و بدون `VSCE_PAT` رد می‌شود. نسخه‌ای که قبلاً منتشر شده دوباره فرستاده نمی‌شود. Secretها: `OVSX_PAT` (توکن Open VSX) و `VSCE_PAT` (توکن Azure DevOps با دسترسی Marketplace: Manage).

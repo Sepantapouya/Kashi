@@ -1,0 +1,1587 @@
+{
+ "Kashi Accordion": {
+  "prefix": [
+   "k-accordion",
+   "kashi accordion",
+   "<Accordion"
+  ],
+  "body": [
+   "<Accordion type=\"single\">",
+   "  <AccordionItem title=\"کاشی رایگان است؟\" defaultOpen>بله. …</AccordionItem>",
+   "  <AccordionItem title=\"با Next.js کار می‌کند؟\">بله؛ …</AccordionItem>",
+   "  <AccordionItem title=\"می‌توانم فونت خودم را استفاده کنم؟\">بله، …</AccordionItem>",
+   "</Accordion>"
+  ],
+  "description": "آکاردئون — بخش‌های جمع‌شونده برای محتوای طولانی، مثل پرسش‌های متداول؛ روی details بومی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Alert": {
+  "prefix": [
+   "k-alert",
+   "kashi alert",
+   "<Alert"
+  ],
+  "body": [
+   "<Alert tone=\"brand\" title=\"نسخهٔ جدید منتشر شد\">کاشی ۰.۲ با هفت کامپوننت تازه در دسترس است.</Alert>",
+   "<Alert tone=\"success\" title=\"تغییرات ذخیره شد\" />",
+   "<Alert tone=\"warning\" title=\"اشتراک شما ۳ روز دیگر تمام می‌شود\">برای جلوگیری از قطع سرویس، اشتراک را تمدید کنید.</Alert>",
+   "<Alert tone=\"error\" title=\"پرداخت ناموفق بود\">موجودی کارت کافی نیست. کارت دیگری را امتحان کنید.</Alert>"
+  ],
+  "description": "هشدار — پیامی مهم دربارهٔ وضعیت سیستم یا نتیجهٔ یک عمل، با آیکون شاخص و عمل‌های اختیاری.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Avatar": {
+  "prefix": [
+   "k-avatar",
+   "kashi avatar",
+   "<Avatar"
+  ],
+  "body": [
+   "<Avatar name=\"سپنتا پویا\" src=\"/images/sepanta-pouya.jpg\" size=\"lg\" />",
+   "<Avatar name=\"سارا احمدی\" size=\"lg\" />",
+   "<Avatar name=\"علی رضایی\" size=\"lg\" brand />",
+   "<Avatar name=\"کاشی\" size=\"lg\" square />"
+  ],
+  "description": "آواتار — نمایش تصویر یا حروف اول یک شخص، با وضعیت حضور و گروه‌بندی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Badge": {
+  "prefix": [
+   "k-badge",
+   "kashi badge",
+   "<Badge"
+  ],
+  "body": [
+   "<Badge>پیش‌نویس</Badge>",
+   "<Badge tone=\"brand\">جدید</Badge>",
+   "<Badge tone=\"success\" dot>فعال</Badge>",
+   "<Badge tone=\"warning\">در انتظار</Badge>",
+   "<Badge tone=\"error\">رد شده</Badge>",
+   "<Badge tone=\"info\">بتا</Badge>"
+  ],
+  "description": "بج — برچسب کوچک برای وضعیت، دسته‌بندی یا شمارش؛ در رنگ‌های مختلف، با نقطه یا آیکون و دکمهٔ حذف.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Banner": {
+  "prefix": [
+   "k-banner",
+   "kashi banner",
+   "<Banner"
+  ],
+  "body": [
+   "<Banner tone=\"brand\" icon={<InfoIcon />\\} onClose={dismiss\\}",
+   "  actions={<Button size=\"sm\" variant=\"primary\">مشاهدهٔ تغییرات</Button>\\}>",
+   "  <strong>نسخهٔ ۰٫۱۰ منتشر شد.</strong> هفت کامپوننت تازه…",
+   "</Banner>",
+   "",
+   "<Banner tone=\"warning\" icon={<WarningIcon />\\} actions={<Button size=\"sm\">تمدید اشتراک</Button>\\}>",
+   "  <strong>اشتراک شما ۳ روز دیگر تمام می‌شود.</strong> …",
+   "</Banner>"
+  ],
+  "description": "بنر — پیام سطح صفحه مثل نسخهٔ جدید، پایان اشتراک یا اختلال سرویس، با دکمهٔ عمل و بستن.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi BottomSheet": {
+  "prefix": [
+   "k-bottom-sheet",
+   "kashi bottom-sheet",
+   "<BottomSheet"
+  ],
+  "body": [
+   "<BottomSheet open={open\\} onOpenChange={setOpen\\} title=\"مرتب‌سازی\">",
+   "  <RadioGroup label=\"ترتیب نمایش\">…</RadioGroup>",
+   "</BottomSheet>",
+   "",
+   "// دو ارتفاع: نیمه و تقریباً تمام صفحه",
+   "<BottomSheet",
+   "  open={open\\}",
+   "  onOpenChange={setOpen\\}",
+   "  title=\"نظر خریداران\"",
+   "  snapPoints={[0.45, 0.9]\\}",
+   "  footer={<Button variant=\"primary\">نوشتن نظر</Button>\\}",
+   ">",
+   "  …",
+   "</BottomSheet>"
+  ],
+  "description": "برگهٔ پایین — پنلی که از پایین صفحهٔ گوشی بالا می‌آید؛ با دستگیره کشیده می‌شود، روی ارتفاع‌های تعیین‌شده می‌ایستد و با کشیدن به پایین بسته می‌شود.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Breadcrumb": {
+  "prefix": [
+   "k-breadcrumb",
+   "kashi breadcrumb",
+   "<Breadcrumb"
+  ],
+  "body": [
+   "<Breadcrumb items={[",
+   "  { label: \"خانه\", href: \"/\", icon: <HomeIcon />, hideLabel: true \\},",
+   "  { label: \"تنظیمات\", href: \"/settings\" \\},",
+   "  { label: \"امنیت\" \\},",
+   "]\\} />"
+  ],
+  "description": "بردکرامب — مسیر صفحه را نشان می‌دهد تا کاربر بداند کجای سایت است و با یک کلیک به بخش بالاتر برگردد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ButtonGroup": {
+  "prefix": [
+   "k-button-group",
+   "kashi button-group",
+   "<ButtonGroup"
+  ],
+  "body": [
+   "<ButtonGroup aria-label=\"بازهٔ تقویم\">",
+   "  <Button aria-pressed={view === \"day\"\\} onClick={() => setView(\"day\")\\}>روز</Button>",
+   "  <Button aria-pressed={view === \"week\"\\} onClick={() => setView(\"week\")\\}>هفته</Button>",
+   "  <Button aria-pressed={view === \"month\"\\} onClick={() => setView(\"month\")\\}>ماه</Button>",
+   "</ButtonGroup>",
+   "",
+   "<ButtonGroup aria-label=\"پیمایش\">",
+   "  <Button iconOnly aria-label=\"قبلی\">…</Button>",
+   "  <Button>امروز</Button>",
+   "  <Button iconOnly aria-label=\"بعدی\">…</Button>",
+   "</ButtonGroup>"
+  ],
+  "description": "گروه دکمه — دکمه‌های چسبیده به هم برای عمل‌های مرتبط، مثل «روز / هفته / ماه» یا «قبلی / امروز / بعدی».",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Button": {
+  "prefix": [
+   "k-button",
+   "kashi button",
+   "<Button"
+  ],
+  "body": [
+   "<Button variant=\"primary\">ذخیره</Button>",
+   "<Button variant=\"outline\">تماس با فروش</Button>",
+   "<Button variant=\"secondary\">پیش‌نمایش</Button>",
+   "<Button variant=\"tertiary\">انصراف</Button>",
+   "<Button variant=\"link\">اطلاعات بیشتر</Button>",
+   "<Button variant=\"danger\">حذف</Button>",
+   "<Button variant=\"danger-secondary\">بایگانی</Button>"
+  ],
+  "description": "دکمه — برای اجرای یک عمل. هفت گونه برای سلسله‌مراتب بصری، چند اندازه و حالت بارگذاری دسترس‌پذیر.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Card": {
+  "prefix": [
+   "k-card",
+   "kashi card",
+   "<Card"
+  ],
+  "body": [
+   "<Card>",
+   "  <CardHeader>",
+   "    <CardTitle>پلن حرفه‌ای</CardTitle>",
+   "    <CardDescription>برای تیم‌های در حال رشد</CardDescription>",
+   "  </CardHeader>",
+   "  <CardBody>۴۹۰ هزار تومان در ماه، تا ۲۰ کاربر.</CardBody>",
+   "  <CardFooter>",
+   "    <Button variant=\"tertiary\">مقایسه</Button>",
+   "    <Button variant=\"primary\">انتخاب پلن</Button>",
+   "  </CardFooter>",
+   "</Card>"
+  ],
+  "description": "کارت — ظرفی برای گروه‌بندی محتوای مرتبط، با سربرگ، بدنه و پانویس.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Carousel": {
+  "prefix": [
+   "k-carousel",
+   "kashi carousel",
+   "<Carousel"
+  ],
+  "body": [
+   "<Carousel label=\"محصولات پیشنهادی\" perView={2\\}>",
+   "  {products.map((p) => <ProductCard key={p.id\\} {...p\\} />)\\}",
+   "</Carousel>"
+  ],
+  "description": "کاروسل — نمایش چند کارت یا تصویر در یک ردیف قابل‌پیمایش، مثل محصولات پیشنهادی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi BarChart": {
+  "prefix": [
+   "k-charts",
+   "kashi charts",
+   "<BarChart"
+  ],
+  "body": [
+   "<BarChart",
+   "  title=\"فروش ماهانه (میلیون تومان)\"",
+   "  data={[{ label: \"فروردین\", value: 82 \\}, { label: \"اردیبهشت\", value: 96 \\}, …]\\}",
+   "/>"
+  ],
+  "description": "نمودار — نمودار ستونی، انباشته، خطی، دایره‌ای و دونات، میله‌ای افقی، سهم از کل و خط روند؛ با ارقام فارسی و جدول هم‌ارز برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ChatComposer": {
+  "prefix": [
+   "k-chat-composer",
+   "kashi chat-composer",
+   "<ChatComposer"
+  ],
+  "body": [
+   "const [streaming, setStreaming] = useState(false);",
+   "",
+   "<ChatComposer",
+   "  attach=\"image/*,.pdf\"",
+   "  maxSize={5 * 1024 * 1024\\}",
+   "  showHint",
+   "  streaming={streaming\\}",
+   "  onStop={() => controller.abort()\\}",
+   "  onSend={async ({ text, files \\}) => {",
+   "    setStreaming(true);",
+   "    await ask(text, files);",
+   "    setStreaming(false);",
+   "  \\}\\}",
+   "/>"
+  ],
+  "description": "کادر پیام — کادر نوشتن پیام برای چت و دستیار هوش مصنوعی؛ بلند شدن خودکار، Enter برای ارسال، پیوست فایل و تصویر، و دکمهٔ توقف هنگام پاسخ.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ChatThread": {
+  "prefix": [
+   "k-chat",
+   "kashi chat",
+   "<ChatThread"
+  ],
+  "body": [
+   "<ChatThread>",
+   "  <ChatDivider>امروز</ChatDivider>",
+   "  <ChatMessage from=\"user\" time={sentAt\\} status=\"read\">کاشی را چطور در Next.js نصب کنم؟</ChatMessage>",
+   "  <ChatMessage",
+   "    from=\"assistant\"",
+   "    avatar={<Avatar name=\"دستیار کاشی\" size=\"sm\" />\\}",
+   "    copyText={answer\\}",
+   "    onRetry={regenerate\\}",
+   "    onFeedback={setFeedback\\}",
+   "    feedback={feedback\\}",
+   "  >",
+   "    {answer\\}",
+   "  </ChatMessage>",
+   "  <TypingIndicator name=\"دستیار کاشی\" />",
+   "</ChatThread>"
+  ],
+  "description": "گفتگو — حباب پیام، جداکنندهٔ روز و نشانگر «در حال نوشتن» برای چت و دستیار هوش مصنوعی؛ راست‌به‌چپ، با جهت خودکار هر پیام و ناحیهٔ log برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Checkbox": {
+  "prefix": [
+   "k-checkbox",
+   "kashi checkbox",
+   "<Checkbox"
+  ],
+  "body": [
+   "<Checkbox label=\"مرا به خاطر بسپار\" defaultChecked />",
+   "<Checkbox label=\"خبرنامه\" description=\"ماهی یک ایمیل، بدون تبلیغات.\" />"
+  ],
+  "description": "چک‌باکس — برای انتخاب یک یا چند گزینه، یا تأیید یک مورد. روی input بومی ساخته شده است.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ChipGroup": {
+  "prefix": [
+   "k-chips",
+   "kashi chips",
+   "<ChipGroup"
+  ],
+  "body": [
+   "<ChipGroup aria-label=\"وضعیت سفارش\" value={v\\} onChange={setV\\} options={[",
+   "  { value: \"paid\", label: \"پرداخت‌شده\", count: 128 \\},",
+   "  { value: \"pending\", label: \"در انتظار\", count: 14 \\},",
+   "  { value: \"shipped\", label: \"ارسال‌شده\", count: 96 \\},",
+   "]\\} />"
+  ],
+  "description": "چیپس — فیلترهای روشن و خاموش‌شونده با تعداد نتیجه، بالای فهرست یا جدول.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi CodeBlock": {
+  "prefix": [
+   "k-code-block",
+   "kashi code-block",
+   "<CodeBlock"
+  ],
+  "body": [
+   "<CodeBlock",
+   "  language=\"tsx\"",
+   "  filename=\"App.tsx\"",
+   "  lineNumbers",
+   "  highlightLines={[4]\\}",
+   "  code={source\\}",
+   "/>"
+  ],
+  "description": "بلوک کد — نمایش کد در پاسخ دستیار یا مستندات؛ همیشه چپ‌به‌راست حتی در صفحهٔ فارسی، با نام زبان، دکمهٔ کپی، شمارهٔ خط و شکستن خط‌های بلند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ColorPicker": {
+  "prefix": [
+   "k-color-picker",
+   "kashi color-picker",
+   "<ColorPicker"
+  ],
+  "body": [
+   "<ColorPicker label=\"رنگ برند\" value={color\\} onChange={setColor\\} name=\"brand\" />"
+  ],
+  "description": "انتخاب رنگ — انتخاب رنگ برند یا برچسب با نمونه‌رنگ‌ها، پنل انتخاب دلخواه و کد hex، همراه کنتراست متن.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Combobox": {
+  "prefix": [
+   "k-combobox",
+   "kashi combobox",
+   "<Combobox"
+  ],
+  "body": [
+   "const [city, setCity] = useState<string | null>(null);",
+   "",
+   "<Combobox label=\"استان\" placeholder=\"جستجو کنید…\"",
+   "  options={provinces.map((p) => ({ value: p, label: p \\}))\\}",
+   "  value={city\\} onChange={setCity\\} />"
+  ],
+  "description": "کامبوباکس — فیلد جستجو با فهرست پیشنهادها (Combobox)؛ برای فهرست‌های بلند مثل شهر، کاربر یا محصول.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi CommandPalette": {
+  "prefix": [
+   "k-command-palette",
+   "kashi command-palette",
+   "<CommandPalette"
+  ],
+  "body": [
+   "const [open, setOpen] = useState(false);",
+   "const items: CommandItem[] = [",
+   "  { id: \"home\", label: \"داشبورد\", group: \"صفحه‌ها\", icon: <HomeIcon />, shortcut: \"G D\", href: \"/\" \\},",
+   "  { id: \"users\", label: \"کاربران\", group: \"صفحه‌ها\", keywords: [\"users\"], href: \"/users\" \\},",
+   "  { id: \"new\", label: \"پروژهٔ جدید\", group: \"عملیات\", shortcut: \"N\", onSelect: createProject \\},",
+   "];",
+   "",
+   "<Button onClick={() => setOpen(true)\\}>جستجوی دستور <Kbd keys={[\"Ctrl\", \"K\"]\\} /></Button>",
+   "<CommandPalette open={open\\} onOpenChange={setOpen\\} items={items\\} />"
+  ],
+  "description": "کامند پالت — جستجوی سریع صفحه‌ها و عملیات با Ctrl+K، به سبک ابزارهای حرفه‌ای.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ContextMenu": {
+  "prefix": [
+   "k-context-menu",
+   "kashi context-menu",
+   "<ContextMenu"
+  ],
+  "body": [
+   "<ContextMenu label=\"عملیات فایل\" menu={",
+   "  <>",
+   "    <MenuItem onSelect={open\\}>باز کردن</MenuItem>",
+   "    <MenuItem shortcut=\"Ctrl+D\" onSelect={copy\\}>کپی</MenuItem>",
+   "    <MenuSeparator />",
+   "    <MenuItem tone=\"danger\" onSelect={remove\\}>حذف</MenuItem>",
+   "  </>",
+   "\\}>",
+   "  <FileCard tabIndex={0\\} />",
+   "</ContextMenu>"
+  ],
+  "description": "منوی راست‌کلیک — منوی میان‌بر روی فایل، ردیف جدول یا کارت؛ با موس و کیبورد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi CopyButton": {
+  "prefix": [
+   "k-copy-button",
+   "kashi copy-button",
+   "<CopyButton"
+  ],
+  "body": [
+   "<Input aria-label=\"کلید API\" readOnly value=\"sk_live_4f9a…b21c\" />",
+   "<CopyButton value={apiKey\\} />",
+   "<CopyButton value={iban\\} iconOnly labels={{ copy: \"کپی شماره شبا\" \\}\\} />"
+  ],
+  "description": "دکمهٔ کپی — کپی متن در کلیپ‌بورد با بازخورد «کپی شد»، برای کلید API، شماره شبا یا کد تخفیف.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Dialog": {
+  "prefix": [
+   "k-dialog",
+   "kashi dialog",
+   "<Dialog"
+  ],
+  "body": [
+   "const [open, setOpen] = useState(false);",
+   "",
+   "<Button onClick={() => setOpen(true)\\}>دعوت هم‌تیمی</Button>",
+   "<Dialog",
+   "  open={open\\}",
+   "  onOpenChange={setOpen\\}",
+   "  title=\"دعوت به تیم\"",
+   "  description=\"ایمیل هم‌تیمی را وارد کنید تا دعوت‌نامه برایش ارسال شود.\"",
+   "  icon={<UserIcon />\\}",
+   "  footer={<>",
+   "    <Button variant=\"secondary\" onClick={() => setOpen(false)\\}>انصراف</Button>",
+   "    <Button variant=\"primary\">ارسال دعوت</Button>",
+   "  </>\\}",
+   ">",
+   "  <Input label=\"ایمیل\" type=\"email\" autoFocus />",
+   "</Dialog>",
+   "",
+   "// تأیید عملیات مخرب",
+   "<Dialog tone=\"danger\" size=\"sm\" title=\"پروژه حذف شود؟\" … />"
+  ],
+  "description": "دیالوگ — پنجره‌ای روی صفحه برای کاری کوتاه یا تأیید یک تصمیم، روی dialog بومی مرورگر.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Divider": {
+  "prefix": [
+   "k-divider",
+   "kashi divider",
+   "<Divider"
+  ],
+  "body": [
+   "<Divider />",
+   "<Divider label=\"یا\" />"
+  ],
+  "description": "جداکننده و کلید میان‌بر — خط جداکننده با متن اختیاری، و نمایش کلیدهای صفحه‌کلید.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Drawer": {
+  "prefix": [
+   "k-drawer",
+   "kashi drawer",
+   "<Drawer"
+  ],
+  "body": [
+   "const [open, setOpen] = useState(false);",
+   "",
+   "<Button onClick={() => setOpen(true)\\}>فیلترها</Button>",
+   "<Drawer",
+   "  open={open\\}",
+   "  onOpenChange={setOpen\\}",
+   "  title=\"فیلترها\"",
+   "  description=\"نتایج را محدود کنید.\"",
+   "  footer={<>",
+   "    <Button variant=\"secondary\" onClick={() => setOpen(false)\\}>پاک کردن</Button>",
+   "    <Button variant=\"primary\">اعمال</Button>",
+   "  </>\\}",
+   ">",
+   "  <RadioGroup label=\"وضعیت پرداخت\">…</RadioGroup>",
+   "</Drawer>"
+  ],
+  "description": "کشو — پنلی که از کنار صفحه باز می‌شود؛ برای فیلترها، جزئیات یک ردیف، تنظیمات و منوی گوشی، با انیمیشن ورود و خروج.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi DropdownMenu": {
+  "prefix": [
+   "k-dropdown-menu",
+   "kashi dropdown-menu",
+   "<DropdownMenu"
+  ],
+  "body": [
+   "<DropdownMenu trigger={<Button>گزینه‌ها</Button>\\}>",
+   "  <MenuLabel>پروژه</MenuLabel>",
+   "  <MenuItem icon={<EditIcon />\\} shortcut=\"Ctrl+E\" onSelect={edit\\}>ویرایش</MenuItem>",
+   "  <MenuItem icon={<CopyIcon />\\} shortcut=\"Ctrl+D\" onSelect={copy\\}>کپی</MenuItem>",
+   "  <MenuItem icon={<ArchiveIcon />\\} disabled>بایگانی</MenuItem>",
+   "  <MenuSeparator />",
+   "  <MenuItem icon={<TrashIcon />\\} tone=\"danger\" onSelect={remove\\}>حذف</MenuItem>",
+   "</DropdownMenu>",
+   "",
+   "<DropdownMenu align=\"end\" label=\"عملیات ردیف\"",
+   "  trigger={<Button variant=\"tertiary\" iconOnly aria-label=\"عملیات بیشتر\"><DotsIcon /></Button>\\}>",
+   "  …",
+   "</DropdownMenu>"
+  ],
+  "description": "دراپ‌داون — فهرستی از عمل‌ها که با یک دکمه باز می‌شود؛ با الگوی Menu Button و پیمایش کامل کیبورد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi EmptyState": {
+  "prefix": [
+   "k-empty-state",
+   "kashi empty-state",
+   "<EmptyState"
+  ],
+  "body": [
+   "<EmptyState",
+   "  icon={<FolderIcon />\\}",
+   "  title=\"هنوز پروژه‌ای ندارید\"",
+   "  description=\"اولین پروژه را بسازید یا از یکی از قالب‌های آماده شروع کنید.\"",
+   "  actions={<>",
+   "    <Button variant=\"secondary\">مشاهدهٔ قالب‌ها</Button>",
+   "    <Button variant=\"primary\">پروژهٔ جدید</Button>",
+   "  </>\\}",
+   "/>"
+  ],
+  "description": "حالت خالی — وقتی داده‌ای برای نمایش نیست؛ توضیح بدهید چرا و قدم بعدی را پیشنهاد کنید.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi FileUpload": {
+  "prefix": [
+   "k-file-upload",
+   "kashi file-upload",
+   "<FileUpload"
+  ],
+  "body": [
+   "<FileUpload",
+   "  accept=\"image/png,image/jpeg,application/pdf\"",
+   "  maxSize={5 * 1024 * 1024\\}",
+   "  maxFiles={4\\}",
+   "  hint=\"PNG، JPG یا PDF؛ هر فایل تا ۵ مگابایت\"",
+   "  uploader={(file, onProgress) => upload(file, { onProgress \\})\\}",
+   "/>"
+  ],
+  "description": "آپلود فایل — کشیدن و رها کردن یا انتخاب فایل، با بررسی نوع و حجم و نوار پیشرفت هر فایل.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Gallery": {
+  "prefix": [
+   "k-gallery",
+   "kashi gallery",
+   "<Gallery"
+  ],
+  "body": [
+   "<Gallery",
+   "  aspect=\"4 / 3\"",
+   "  images={[",
+   "    { src: \"/photos/1.jpg\", alt: \"نمای مسجد\", caption: \"مسجد شیخ لطف‌الله\", width: 1200, height: 900 \\},",
+   "    …",
+   "  ]\\}",
+   "/>"
+  ],
+  "description": "گالری تصاویر — شبکهٔ تصویرهای کوچک که در نمایش تمام‌صفحه (Lightbox) باز می‌شوند؛ با فلش‌ها، کشیدن انگشت، بزرگ‌نمایی و نوار تصویرهای کوچک.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Gantt": {
+  "prefix": [
+   "k-gantt",
+   "kashi gantt",
+   "<Gantt"
+  ],
+  "body": [
+   "<Gantt",
+   "  label=\"برنامهٔ پروژهٔ اپ فروشگاه\"",
+   "  tasks={[",
+   "    { id: \"research\", name: \"پژوهش کاربر\", start, end, progress: 100 \\},",
+   "    { id: \"design\", name: \"طراحی رابط\", start, end, progress: 60, dependsOn: [\"research\"] \\},",
+   "    { id: \"launch\", name: \"انتشار نسخهٔ ۱\", start: day, end: day, milestone: true, dependsOn: [\"qa\"] \\},",
+   "  ]\\}",
+   "  onTaskChange={(task, { start, end \\}) => save(task.id, start, end)\\}",
+   "/>"
+  ],
+  "description": "نمودار گانت — نمودار گانت با تقویم شمسی؛ ماه و روز شمسی، جمعه و تعطیلات رسمی، خط امروز، وابستگی کارها، پیشرفت، نقطهٔ عطف و جابه‌جایی با ماوس و کیبورد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ImageCropper": {
+  "prefix": [
+   "k-image-cropper",
+   "kashi image-cropper",
+   "<ImageCropper"
+  ],
+  "body": [
+   "const ref = useRef<ImageCropperHandle>(null);",
+   "<ImageCropper ref={ref\\} src={file\\} shape=\"circle\" label=\"عکس پروفایل\" />",
+   "<Button onClick={async () => upload(await ref.current.crop({ width: 256 \\}))\\}>برش و ذخیره</Button>"
+  ],
+  "description": "برش تصویر — برش عکس پروفایل و کاور؛ کشیدن، چرخ ماوس، دو انگشت و کیبورد، کادر گرد یا مستطیل با هر نسبت، چرخش ۹۰ درجه و خروجی WebP یا PNG.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi InfiniteScroll": {
+  "prefix": [
+   "k-infinite-scroll",
+   "kashi infinite-scroll",
+   "<InfiniteScroll"
+  ],
+  "body": [
+   "<InfiniteScroll hasMore={hasMore\\} loading={loading\\} error={error\\} onLoadMore={loadNextPage\\} itemCount={posts.length\\} maxHeight=\"22rem\" label=\"خبرها\">",
+   "  {posts.map((p) => <PostCard key={p.id\\} post={p\\} />)\\}",
+   "</InfiniteScroll>"
+  ],
+  "description": "بارگذاری پیوسته — بارگذاری صفحهٔ بعد با رسیدن به پایین فهرست یا دکمهٔ «نمایش بیشتر»؛ اسکلت هنگام بارگذاری، خطا با «تلاش دوباره»، پیام پایان و اعلام برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi InlineEdit": {
+  "prefix": [
+   "k-inline-edit",
+   "kashi inline-edit",
+   "<InlineEdit"
+  ],
+  "body": [
+   "<InlineEdit label=\"نام پروژه\" defaultValue=\"بازطراحی فروشگاه\"",
+   "  validate={(v) => (v ? undefined : \"نام پروژه نمی‌تواند خالی باشد.\")\\}",
+   "  onSave={(v) => api.rename(v)\\} />"
+  ],
+  "description": "ویرایش درجا — ویرایش متن در همان جا، مثل نام پروژه یا عنوان کارت، بدون فرم جداگانه.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Input": {
+  "prefix": [
+   "k-input",
+   "kashi input",
+   "<Input"
+  ],
+  "body": [
+   "<Input label=\"نام و نام خانوادگی\" placeholder=\"مثلاً سارا احمدی\" hint=\"همان‌طور که در کارت ملی آمده است.\" required />"
+  ],
+  "description": "ورودی — فیلد متن تک‌خطی و چندخطی، با برچسب، متن راهنما، پیام خطا و افزونه.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Kanban": {
+  "prefix": [
+   "k-kanban",
+   "kashi kanban",
+   "<Kanban"
+  ],
+  "body": [
+   "const [columns, setColumns] = useState<KanbanColumn<Task>[]>([",
+   "  { id: \"todo\", title: \"برای انجام\", items: [...] \\},",
+   "  { id: \"doing\", title: \"در حال انجام\", limit: 2, items: [...] \\},",
+   "  { id: \"done\", title: \"انجام شد\", items: [...] \\},",
+   "]);",
+   "",
+   "<Kanban",
+   "  columns={columns\\}",
+   "  onChange={setColumns\\}",
+   "  getId={(t) => t.id\\}",
+   "  getLabel={(t) => t.title\\}",
+   "  onAdd={(columnId) => openNewTask(columnId)\\}",
+   "  renderCard={(t, { handle \\}) => (<>{handle\\}<TaskCard task={t\\} /></>)\\}",
+   "/>"
+  ],
+  "description": "کانبان — تابلوی کانبان با ستون‌های کار؛ کارت‌ها را بین ستون‌ها بکشید یا با کیبورد جابه‌جا کنید، با سقف کارت هر ستون و اعلام جابه‌جایی برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Meter": {
+  "prefix": [
+   "k-meter",
+   "kashi meter",
+   "<Meter"
+  ],
+  "body": [
+   "<Meter label=\"فضای ذخیره‌سازی\" value={4.2\\} max={10\\} format={(n) => `\\${n\\} گیگابایت\\\\"
+  ],
+  "description": "گیج — نمایش یک مقدار در برابر سقف، مثل فضای ذخیره، سهمیهٔ پیامک یا ظرفیت پلن.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi MultiSelect": {
+  "prefix": [
+   "k-multi-select",
+   "kashi multi-select",
+   "<MultiSelect"
+  ],
+  "body": [
+   "<MultiSelect label=\"مسئولان پروژه\" options={team\\} value={owners\\} onChange={setOwners\\}",
+   "  max={3\\} placeholder=\"جستجوی همکار\" name=\"owners\" />"
+  ],
+  "description": "انتخاب چندتایی — انتخاب چند گزینه از یک فهرست بلند با جستجو، مثل مسئولان پروژه یا برچسب‌های یک محصول.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Navbar": {
+  "prefix": [
+   "k-navbar",
+   "kashi navbar",
+   "<Navbar"
+  ],
+  "body": [
+   "<Navbar",
+   "  brand={<><Logo />فروشگاه کاشی</>\\}",
+   "  links={[",
+   "    { href: \"/\", label: \"خانه\" \\},",
+   "    { href: \"/products\", label: \"محصولات\", current: true \\},",
+   "    { href: \"/pricing\", label: \"قیمت‌ها\" \\},",
+   "    { href: \"/blog\", label: \"وبلاگ\", badge: \"جدید\" \\},",
+   "  ]\\}",
+   "  actions={<>",
+   "    <Button size=\"sm\" variant=\"tertiary\">ورود</Button>",
+   "    <Button size=\"sm\" variant=\"primary\">ثبت‌نام</Button>",
+   "  </>\\}",
+   "/>"
+  ],
+  "description": "نوار ناوبری — نوار بالای سایت با لوگو، پیوندها و دکمه‌ها؛ نشانگر لغزان روی پیوندها، سایه هنگام اسکرول و منوی کشو در گوشی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi NotificationCenter": {
+  "prefix": [
+   "k-notifications",
+   "kashi notifications",
+   "<NotificationCenter"
+  ],
+  "body": [
+   "const [items, setItems] = useState(notifications);",
+   "",
+   "<NotificationCenter",
+   "  items={items\\}",
+   "  onRead={(id) => setItems((l) => l.map((x) => (x.id === id ? { ...x, read: true \\} : x)))\\}",
+   "  onReadAll={() => setItems((l) => l.map((x) => ({ ...x, read: true \\})))\\}",
+   "  onSettings={openSettings\\}",
+   "  viewAllHref=\"/notifications\"",
+   "/>"
+  ],
+  "description": "مرکز اعلان‌ها — دکمهٔ زنگ با شمار اعلان‌های خوانده‌نشده و فهرست اعلان‌ها با زبانه‌های «همه» و «خوانده‌نشده»، گروه امروز و دیروز و زمان نسبی فارسی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi NumberInput": {
+  "prefix": [
+   "k-number-input",
+   "kashi number-input",
+   "<NumberInput"
+  ],
+  "body": [
+   "<NumberInput label=\"تعداد مسافر\" min={1\\} max={9\\} value={n\\} onChange={setN\\} unit=\"نفر\" />",
+   "<NumberInput label=\"بودجه\" min={0\\} step={100_000\\} defaultValue={1_500_000\\} thousands unit=\"تومان\" />"
+  ],
+  "description": "ورودی عدد — فیلد عدد با دکمه‌های افزایش و کاهش، محدودهٔ مجاز و ارقام فارسی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Pagination": {
+  "prefix": [
+   "k-pagination",
+   "kashi pagination",
+   "<Pagination"
+  ],
+  "body": [
+   "const [page, setPage] = useState(4);",
+   "",
+   "<Pagination page={page\\} total={12\\} onChange={setPage\\} summary=\"صفحهٔ ۴ از ۱۲\" />",
+   "",
+   "// با لینک (بهتر برای موتورهای جستجو)",
+   "<Pagination page={page\\} total={12\\} getHref={(p) => `?page=\\${p\\}\\\\"
+  ],
+  "description": "صفحه‌بندی — پیمایش بین صفحه‌های یک فهرست، با ارقام فارسی و «…» برای صفحه‌های زیاد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi PasswordStrength": {
+  "prefix": [
+   "k-password-strength",
+   "kashi password-strength",
+   "<PasswordStrength"
+  ],
+  "body": [
+   "<Input label=\"رمز عبور\" type=\"password\" value={p\\} onChange={…\\} aria-describedby=\"pw-strength\" />",
+   "<PasswordStrength id=\"pw-strength\" password={p\\} />"
+  ],
+  "description": "قدرت رمز عبور — نوار قدرت رمز و فهرست شرط‌ها زیر فیلد رمز، با هشدار صفحه‌کلید فارسی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Popover": {
+  "prefix": [
+   "k-popover",
+   "kashi popover",
+   "<Popover"
+  ],
+  "body": [
+   "<Popover title=\"فیلتر سفارش‌ها\" trigger={<Button iconStart={<FilterIcon />\\}>فیلتر</Button>\\}>",
+   "  <Checkbox label=\"پرداخت‌شده\" />",
+   "  …",
+   "</Popover>",
+   "",
+   "<Popover placement=\"bottom-end\" aria-label=\"دربارهٔ کارمزد\"",
+   "  trigger={<Button variant=\"tertiary\">کارمزد چطور محاسبه می‌شود؟</Button>\\}>",
+   "  کارمزد هر تراکنش ۱٪ مبلغ است.",
+   "</Popover>"
+  ],
+  "description": "پاپ‌اور — محتوای تعاملی کوتاه کنار یک دکمه، مثل فیلتر، فرم کوچک یا توضیح.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Progress": {
+  "prefix": [
+   "k-progress",
+   "kashi progress",
+   "<Progress"
+  ],
+  "body": [
+   "<Progress value={35\\} label=\"آپلود گزارش.pdf\" showValue />",
+   "<Progress value={100\\} tone=\"success\" label=\"پشتیبان‌گیری\" showValue size=\"sm\" />",
+   "<Progress aria-label=\"در حال پردازش\" size=\"sm\" />   // بدون value: نامعین",
+   "<Spinner size=\"sm\" />"
+  ],
+  "description": "نوار پیشرفت — نمایش پیشرفت یک کار طولانی، به‌همراه اسپینر برای انتظارهای کوتاه.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi QRCode": {
+  "prefix": [
+   "k-qr-code",
+   "kashi qr-code",
+   "<QRCode"
+  ],
+  "body": [
+   "<QRCode value=\"https://kashi.sepantapouya.com\" size={168\\} />",
+   "<QRCode value=\"https://kashi.sepantapouya.com\" size={168\\} logo={<KashiLogo />\\} />"
+  ],
+  "description": "کد QR — کد QR بدون کتابخانهٔ جانبی، به شکل SVG؛ متن فارسی با UTF-8، چهار سطح تصحیح خطا، لوگوی وسط و گوشه‌های گرد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Rating": {
+  "prefix": [
+   "k-rating",
+   "kashi rating",
+   "<Rating"
+  ],
+  "body": [
+   "<Rating label=\"امتیاز شما به این محصول\" value={v\\} onChange={setV\\} showValue />",
+   "",
+   "<Rating value={4.5\\} readOnly size=\"sm\" showValue />"
+  ],
+  "description": "امتیاز ستاره‌ای — دریافت یا نمایش امتیاز ۱ تا ۵، با نیم‌ستاره در حالت نمایش.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi RichTextEditor": {
+  "prefix": [
+   "k-rich-text",
+   "kashi rich-text",
+   "<RichTextEditor"
+  ],
+  "body": [
+   "<RichTextEditor",
+   "  label=\"توضیحات محصول\"",
+   "  defaultValue={html\\}",
+   "  onChange={(html, text) => save(html)\\}",
+   "  hint=\"متن چسبانده‌شده پاک‌سازی می‌شود.\"",
+   "  name=\"description\"",
+   "/>"
+  ],
+  "description": "ویرایشگر متن — ویرایشگر متن غنی سبک و فارسی؛ پررنگ، عنوان، فهرست، نقل‌قول و پیوند، جهت جدا برای هر بند، نیم‌فاصله با Shift+Space و پاک‌سازی متن چسبانده‌شده.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Scheduler": {
+  "prefix": [
+   "k-scheduler",
+   "kashi scheduler",
+   "<Scheduler"
+  ],
+  "body": [
+   "const [events, setEvents] = useState<SchedulerEvent[]>([",
+   "  { id: \"1\", title: \"جلسهٔ تیم طراحی\", start: new Date(2026, 10, 7, 9), end: new Date(2026, 10, 7, 10, 30), color: \"var(--k-chart-1)\", description: \"اتاق ۲\" \\},",
+   "  …",
+   "]);",
+   "",
+   "<Scheduler",
+   "  events={events\\}",
+   "  startHour={8\\}",
+   "  endHour={18\\}",
+   "  onEventClick={(e) => openEvent(e)\\}",
+   "  onSlotClick={(start) => createEvent(start)\\}",
+   "/>"
+  ],
+  "description": "برنامهٔ زمانی — تقویم هفتگی و روزانه با تاریخ شمسی و شروع هفته از شنبه؛ رویدادها بر اساس ساعت، رویدادهای هم‌پوشان کنار هم، خط «اکنون» و تعطیلات رسمی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi SearchSuggest": {
+  "prefix": [
+   "k-search-suggest",
+   "kashi search-suggest",
+   "<SearchSuggest"
+  ],
+  "body": [
+   "<SearchSuggest",
+   "  placeholder=\"جستجو در همهٔ کالاها\"",
+   "  recent={recent\\}",
+   "  onClearRecent={() => setRecent([])\\}",
+   "  popular={[\"ساعت مچی زنانه\", \"عروسک\", \"اسکوتر برقی\"]\\}",
+   "  suggestions={products\\}",
+   "  onSearch={(q) => router.push(`/search?q=\\${q\\}`)\\}",
+   "/>"
+  ],
+  "description": "جستجو با پیشنهاد — جعبهٔ جستجو با جستجوهای اخیر و پرطرفدار و پیشنهاد هنگام تایپ؛ الگوی جستجوی فروشگاه‌های اینترنتی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi SegmentedControl": {
+  "prefix": [
+   "k-segmented-control",
+   "kashi segmented-control",
+   "<SegmentedControl"
+  ],
+  "body": [
+   "<SegmentedControl aria-label=\"نمایش\" value={view\\} onChange={setView\\} options={[",
+   "  { value: \"list\", label: \"فهرست\", icon: <ListIcon /> \\},",
+   "  { value: \"grid\", label: \"کارت\", icon: <GridIcon /> \\},",
+   "]\\} />",
+   "",
+   "<SegmentedControl aria-label=\"بازهٔ زمانی\" size=\"sm\" defaultValue=\"30\" options={[",
+   "  { value: \"1\", label: \"امروز\" \\}, { value: \"7\", label: \"۷ روز\" \\},",
+   "  { value: \"30\", label: \"۳۰ روز\" \\}, { value: \"365\", label: \"یک سال\" \\},",
+   "]\\} />"
+  ],
+  "description": "سگمنت — انتخاب یکی از چند گزینهٔ کوتاه کنار هم، مثل حالت نمایش یا بازهٔ زمانی گزارش.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Select": {
+  "prefix": [
+   "k-select",
+   "kashi select",
+   "<Select"
+  ],
+  "body": [
+   "<Select",
+   "  label=\"استان\"",
+   "  placeholder=\"انتخاب کنید\"",
+   "  hint=\"برای محاسبهٔ هزینهٔ ارسال\"",
+   "  options={[",
+   "    { value: \"thr\", label: \"تهران\" \\},",
+   "    { value: \"isf\", label: \"اصفهان\" \\},",
+   "    { value: \"frs\", label: \"فارس\" \\},",
+   "    { value: \"krm\", label: \"کرمان\" \\},",
+   "  ]\\}",
+   "/>"
+  ],
+  "description": "سلکت — انتخاب یک گزینه از فهرست؛ با ظاهر کاشی، صفحه‌کلید کامل و select بومی پنهان برای فرم.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi SideNav": {
+  "prefix": [
+   "k-side-nav",
+   "kashi side-nav",
+   "<SideNav"
+  ],
+  "body": [
+   "<SideNav",
+   "  collapsed={collapsed\\}",
+   "  header={<Logo />\\}",
+   "  sections={[",
+   "    { items: [",
+   "      { label: \"داشبورد\", href: \"/\", icon: <HomeIcon />, current: true \\},",
+   "      { label: \"صندوق ورودی\", href: \"/inbox\", icon: <InboxIcon />, badge: <Badge size=\"sm\" tone=\"brand\">۱۲</Badge> \\},",
+   "      { label: \"گزارش‌ها\", icon: <ChartIcon />, items: [",
+   "        { label: \"فروش\", href: \"/reports/sales\" \\},",
+   "        { label: \"کاربران\", href: \"/reports/users\" \\},",
+   "      ] \\},",
+   "    ] \\},",
+   "    { label: \"مدیریت\", items: [{ label: \"تیم\", href: \"/team\", icon: <UsersIcon /> \\}] \\},",
+   "  ]\\}",
+   "  footer={<UserMenu />\\}",
+   "/>"
+  ],
+  "description": "سایدبار — منوی کناری پنل مدیریت با گروه‌ها، زیرمنو، نشان و حالت جمع‌شده.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi SignaturePad": {
+  "prefix": [
+   "k-signature-pad",
+   "kashi signature-pad",
+   "<SignaturePad"
+  ],
+  "body": [
+   "<SignaturePad label=\"امضای قرارداد\" name=\"signature\" required onChange={setDataUrl\\} />"
+  ],
+  "description": "امضا — کادر امضا با ماوس، قلم و لمس؛ خط‌های نرم با پهنای وابسته به فشار، برگرداندن، پاک کردن، حالت «تایپ امضا» و خروجی PNG شفاف برای فرم و قرارداد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Skeleton": {
+  "prefix": [
+   "k-skeleton",
+   "kashi skeleton",
+   "<Skeleton"
+  ],
+  "body": [
+   "<div role=\"status\" aria-busy=\"true\" aria-label=\"در حال بارگذاری\">",
+   "  <Skeleton circle width={40\\} />",
+   "  <Skeleton lines={2\\} />",
+   "  <Skeleton height={120\\} />",
+   "  <Skeleton lines={3\\} />",
+   "</div>"
+  ],
+  "description": "اسکلتون — جای خالی محتوا هنگام بارگذاری؛ از پرش صفحه جلوگیری می‌کند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Slider": {
+  "prefix": [
+   "k-slider",
+   "kashi slider",
+   "<Slider"
+  ],
+  "body": [
+   "<Slider label=\"روشنایی\" value={v\\} onChange={setV\\} format={(n) => `\\${toFaDigits(n)\\}٪\\\\"
+  ],
+  "description": "اسلایدر — انتخاب یک عدد یا یک بازه با کشیدن، مثل صدا، روشنایی یا بازهٔ قیمت.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi SortableList": {
+  "prefix": [
+   "k-sortable",
+   "kashi sortable",
+   "<SortableList"
+  ],
+  "body": [
+   "const [items, setItems] = useState(tasks);",
+   "",
+   "<SortableList",
+   "  aria-label=\"اولویت کارها\"",
+   "  items={items\\}",
+   "  getId={(t) => t.id\\}",
+   "  getLabel={(t) => t.title\\}",
+   "  onReorder={setItems\\}",
+   "/>"
+  ],
+  "description": "فهرست کشیدنی — فهرستی که ترتیبش را با کشیدن عوض می‌کنید؛ با ماوس، لمس و کیبورد، با حرکت نرم موارد و اعلام هر جابه‌جایی برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Splitter": {
+  "prefix": [
+   "k-splitter",
+   "kashi splitter",
+   "<Splitter"
+  ],
+  "body": [
+   "<Splitter label=\"اندازهٔ فهرست فایل‌ها\" defaultSize={35\\} height=\"16rem\">",
+   "  <FileList />",
+   "  <Preview />",
+   "</Splitter>"
+  ],
+  "description": "اسپلیتر — دو پنل کنار هم یا زیر هم که کاربر اندازه‌شان را با کشیدن مرز تغییر می‌دهد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi StatCard": {
+  "prefix": [
+   "k-stat-card",
+   "kashi stat-card",
+   "<StatCard"
+  ],
+  "body": [
+   "<StatGrid>",
+   "  <StatCard label=\"فروش این ماه\" value=\"۱۸۴٬۵۰۰٬۰۰۰\" unit=\"تومان\" icon={<WalletIcon />\\}",
+   "    change={12.4\\} caption=\"نسبت به ماه قبل\">",
+   "    <Sparkline points={…\\} />",
+   "  </StatCard>",
+   "  <StatCard label=\"کاربران فعال\" value=\"۳٬۸۲۰\" unit=\"نفر\" change={-2\\} caption=\"نسبت به هفتهٔ قبل\" />",
+   "  <StatCard label=\"نرخ خطا\" value=\"۰٫۸٪\" change={-35\\} invertTrend />",
+   "</StatGrid>"
+  ],
+  "description": "کارت آمار — کارت شاخص‌های کلیدی (KPI) داشبورد با عدد اصلی، درصد تغییر نسبت به دورهٔ قبل و آیکون.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Stepper": {
+  "prefix": [
+   "k-stepper",
+   "kashi stepper",
+   "<Stepper"
+  ],
+  "body": [
+   "<Stepper current={1\\} steps={[",
+   "  { title: \"سبد خرید\", description: \"۳ کالا\" \\},",
+   "  { title: \"اطلاعات ارسال\", description: \"آدرس و زمان\" \\},",
+   "  { title: \"پرداخت\" \\},",
+   "  { title: \"تأیید\" \\},",
+   "]\\} />"
+  ],
+  "description": "استپر — نشان دادن مراحل یک فرایند چندبخشی، مثل خرید یا ثبت‌نام.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi StreamingText": {
+  "prefix": [
+   "k-streaming-text",
+   "kashi streaming-text",
+   "<StreamingText"
+  ],
+  "body": [
+   "const [text, setText] = useState(\"\");",
+   "const [streaming, setStreaming] = useState(true);",
+   "",
+   "for await (const chunk of stream) setText((t) => t + chunk);",
+   "setStreaming(false);",
+   "",
+   "<StreamingText text={text\\} streaming={streaming\\} />"
+  ],
+  "description": "متن کلمه‌به‌کلمه — متنی که کلمه‌به‌کلمه نوشته می‌شود، برای پاسخ زندهٔ دستیار هوش مصنوعی؛ با نشانگر چشمک‌زن و بدون خواندن تک‌تک کلمه‌ها برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi SwatchGroup": {
+  "prefix": [
+   "k-swatch-group",
+   "kashi swatch-group",
+   "<SwatchGroup"
+  ],
+  "body": [
+   "<SwatchGroup",
+   "  label=\"رنگ\"",
+   "  value={colors\\}",
+   "  onChange={setColors\\}",
+   "  options={[",
+   "    { value: \"blue\", label: \"آبی\", color: \"#3b6fd4\" \\},",
+   "    { value: \"white\", label: \"سفید\", color: \"#ffffff\" \\},",
+   "    { value: \"silver\", label: \"نقره‌ای\", color: \"radial-gradient(#fff, #a9adb3)\" \\},",
+   "  ]\\}",
+   "/>"
+  ],
+  "description": "نمونهٔ رنگ — انتخاب رنگ از میان نمونه‌های رنگی با نام؛ برای فیلتر رنگ در فروشگاه یا انتخاب رنگ کالا.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Switch": {
+  "prefix": [
+   "k-switch",
+   "kashi switch",
+   "<Switch"
+  ],
+  "body": [
+   "<Switch label=\"اعلان‌های ایمیلی\" description=\"خلاصهٔ هفتگی فعالیت‌ها\" defaultChecked />",
+   "<Switch label=\"حالت تعطیلات\" />"
+  ],
+  "description": "سوییچ — برای روشن و خاموش کردن تنظیمی که بلافاصله اعمال می‌شود.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi DataTable": {
+  "prefix": [
+   "k-table",
+   "kashi table",
+   "<DataTable"
+  ],
+  "body": [
+   "<DataTable",
+   "  caption=\"تراکنش‌های اخیر\"",
+   "  description=\"آخرین پرداخت‌های مشتریان در این ماه\"",
+   "  rows={transactions\\}",
+   "  getRowId={(r) => r.id\\}",
+   "  selectable",
+   "  selected={selected\\}",
+   "  onSelectedChange={setSelected\\}",
+   "  defaultSort={{ key: \"amount\", direction: \"descending\" \\}\\}",
+   "  columns={[",
+   "    { key: \"customer\", header: \"مشتری\", sortable: true \\},",
+   "    { key: \"date\", header: \"تاریخ\" \\},",
+   "    { key: \"status\", header: \"وضعیت\", render: (r) => <Badge tone=\"success\" dot>…</Badge> \\},",
+   "    { key: \"amount\", header: \"مبلغ (تومان)\", sortable: true, numeric: true,",
+   "      render: (r) => formatNumber(r.amount) \\},",
+   "  ]\\}",
+   "/>"
+  ],
+  "description": "جدول داده — جدول با مرتب‌سازی، انتخاب ردیف‌ها، ستون ثابت، ویرایش داخل خانه، خروجی اکسل با تاریخ شمسی و اسکرول مجازی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Tabs": {
+  "prefix": [
+   "k-tabs",
+   "kashi tabs",
+   "<Tabs"
+  ],
+  "body": [
+   "<Tabs defaultValue=\"account\">",
+   "  <TabList aria-label=\"تنظیمات\">",
+   "    <Tab value=\"account\">حساب کاربری</Tab>",
+   "    <Tab value=\"security\">امنیت</Tab>",
+   "    <Tab value=\"billing\">پرداخت <Badge tone=\"brand\" size=\"sm\">۲</Badge></Tab>",
+   "    <Tab value=\"api\" disabled>API</Tab>",
+   "  </TabList>",
+   "  <TabPanel value=\"account\">…</TabPanel>",
+   "  <TabPanel value=\"security\">…</TabPanel>",
+   "  <TabPanel value=\"billing\">…</TabPanel>",
+   "</Tabs>"
+  ],
+  "description": "تب‌ها — نمایش بخش‌های مرتبط یک محتوا در یک فضا، با سه سبک و پیمایش کامل کیبورد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi TagInput": {
+  "prefix": [
+   "k-tag-input",
+   "kashi tag-input",
+   "<TagInput"
+  ],
+  "body": [
+   "const [tags, setTags] = useState([\"طراحی\", \"React\"]);",
+   "",
+   "<TagInput label=\"مهارت‌ها\" value={tags\\} onChange={setTags\\} max={5\\}",
+   "  hint=\"با Enter یا ویرگول جدا کنید؛ حداکثر ۵ مورد.\" />"
+  ],
+  "description": "ورودی تگ — نوشتن چند مقدار در یک فیلد، مثل مهارت‌ها، برچسب‌ها یا گیرندگان ایمیل.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Timeline": {
+  "prefix": [
+   "k-timeline",
+   "kashi timeline",
+   "<Timeline"
+  ],
+  "body": [
+   "<Timeline items={[",
+   "  { title: <><strong>سارا محمدی</strong> سفارش را تأیید کرد</>, time: new Date(…), tone: \"success\", icon: <CheckIcon /> \\},",
+   "  { title: <><strong>رضا کریمی</strong> نظر گذاشت</>, time: new Date(…), icon: <Avatar name=\"رضا کریمی\" size=\"sm\" />,",
+   "    content: \"بسته‌بندی را دوبل کنید؛ کالا شکستنی است.\" \\},",
+   "  { title: \"سفارش ثبت شد\", time: \"۱۲ آبان، ۱۰:۲۰\" \\},",
+   "]\\} />"
+  ],
+  "description": "تایم‌لاین — نمایش رویدادها و فعالیت‌ها به ترتیب زمان، مثل تاریخچهٔ سفارش یا فعالیت تیم.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Toaster": {
+  "prefix": [
+   "k-toast",
+   "kashi toast",
+   "<Toaster"
+  ],
+  "body": [
+   "toast.success(\"تغییرات ذخیره شد\", { description: \"…\" \\});",
+   "toast.error(\"پرداخت ناموفق بود\");",
+   "toast.warning(\"اتصال اینترنت ناپایدار است\");",
+   "toast({",
+   "  title: \"پیام بایگانی شد\",",
+   "  action: { label: \"واگرد\", onClick: () => restore() \\},",
+   "\\});",
+   "",
+   "// در ریشهٔ برنامه",
+   "<Toaster />"
+  ],
+  "description": "توست — پیام کوتاه و موقت پس از یک عمل، مثل «ذخیره شد»؛ با توقف هنگام hover و امکان واگرد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Tooltip": {
+  "prefix": [
+   "k-tooltip",
+   "kashi tooltip",
+   "<Tooltip"
+  ],
+  "body": [
+   "<Tooltip content=\"جستجو در همهٔ پروژه‌ها\">",
+   "  <Button iconOnly aria-label=\"جستجو\"><SearchIcon /></Button>",
+   "</Tooltip>",
+   "",
+   "<Tooltip content=\"ایمیل برای همه قابل‌مشاهده نیست\" placement=\"bottom\">",
+   "  …",
+   "</Tooltip>"
+  ],
+  "description": "تولتیپ — توضیح کوتاه یک کنترل هنگام hover یا فوکوس صفحه‌کلید؛ مناسب دکمه‌ها و آیکون‌هایی که متن ندارند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Tour": {
+  "prefix": [
+   "k-tour",
+   "kashi tour",
+   "<Tour"
+  ],
+  "body": [
+   "<Tour open={open\\} onOpenChange={setOpen\\} steps={[",
+   "  { target: \"#search\", title: \"جستجوی سریع\", content: \"نام مشتری یا شمارهٔ سفارش را بنویسید.\" \\},",
+   "  { target: \"#export\", title: \"خروجی اکسل\", content: \"فهرست فیلترشده را دانلود کنید.\" \\},",
+   "]\\} />"
+  ],
+  "description": "تور معرفی — معرفی بخش‌های تازهٔ محصول به کاربر، مرحله به مرحله، با روشن کردن همان بخش.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi TreeView": {
+  "prefix": [
+   "k-tree-view",
+   "kashi tree-view",
+   "<TreeView"
+  ],
+  "body": [
+   "const items: TreeNode[] = [",
+   "  { id: \"docs\", label: \"اسناد\", icon: <FolderIcon />, meta: \"۳ پوشه\", children: [",
+   "    { id: \"contracts\", label: \"قراردادها\", icon: <FolderIcon />, children: [",
+   "      { id: \"c1\", label: \"قرارداد-۱۴۰۵.pdf\", icon: <FileIcon />, meta: \"۲٫۴ مگابایت\" \\},",
+   "    ] \\},",
+   "    { id: \"archive\", label: \"بایگانی\", disabled: true \\},",
+   "  ] \\},",
+   "];",
+   "",
+   "<TreeView aria-label=\"فایل‌ها\" items={items\\} selected={sel\\} onSelect={setSel\\}",
+   "  defaultExpanded={[\"docs\", \"contracts\"]\\} />"
+  ],
+  "description": "نمای درختی — نمایش ساختار سلسله‌مراتبی مثل پوشه‌ها، دسته‌بندی محصولات یا نمودار سازمانی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi VirtualList": {
+  "prefix": [
+   "k-virtual-list",
+   "kashi virtual-list",
+   "<VirtualList"
+  ],
+  "body": [
+   "<VirtualList",
+   "  items={contacts\\}",
+   "  getKey={(c) => c.id\\}",
+   "  estimateSize={78\\}",
+   "  height=\"22rem\"",
+   "  renderItem={(c) => <ContactRow contact={c\\} />\\}",
+   "/>"
+  ],
+  "description": "فهرست مجازی — فهرست مجازی برای ده‌ها هزار مورد؛ فقط موردهای دیده‌شده ساخته می‌شوند، ارتفاع هر مورد خودکار اندازه گرفته می‌شود، با scrollToIndex و onEndReached.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ActivityHeatmap": {
+  "prefix": [
+   "k-activity-heatmap",
+   "kashi activity-heatmap",
+   "<ActivityHeatmap"
+  ],
+  "body": [
+   "<ActivityHeatmap year={1405\\} unit=\"کامیت\"",
+   "  data={{ \"2026-03-21\": 3, \"2026-03-22\": 7, … \\}\\} />"
+  ],
+  "description": "هیت‌مپ فعالیت — فعالیت روزانهٔ یک سال شمسی به سبک GitHub، با ماه‌های جلالی و هفتهٔ شنبه‌تا‌جمعه.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi AppointmentPicker": {
+  "prefix": [
+   "k-appointment",
+   "kashi appointment",
+   "<AppointmentPicker"
+  ],
+  "body": [
+   "const [visit, setVisit] = useState<AppointmentValue | null>(null);",
+   "",
+   "<AppointmentPicker",
+   "  value={visit\\}",
+   "  onChange={setVisit\\}",
+   "  from=\"09:00\"",
+   "  to=\"17:00\"",
+   "  step={30\\}",
+   "  booked={{ \"2026-11-04\": [\"09:30\", \"10:00\"] \\}\\}",
+   "  name=\"visit\"",
+   "/>"
+  ],
+  "description": "انتخاب نوبت — رزرو نوبت با روزهای شمسی و ساعت‌های خالی هر روز؛ برای مطب، آرایشگاه، مشاوره و هر سرویس نوبت‌دهی. جمعه‌ها و تعطیلات رسمی بسته‌اند و نوبت‌های پر و گذشته غیرفعال.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi BankCard": {
+  "prefix": [
+   "k-bank-card",
+   "kashi bank-card",
+   "<BankCard"
+  ],
+  "body": [
+   "<BankCard number=\"6104337712345678\" holder=\"سپنتا پویا\"",
+   "  expiry={{ year: 1408, month: 5 \\}\\} masked />"
+  ],
+  "description": "کارت بانکی — نمایش کارت بانکی با رنگ و لوگوی بانک، شمارهٔ پوشانده و تاریخ انقضای شمسی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi BusinessHours": {
+  "prefix": [
+   "k-business-hours",
+   "kashi business-hours",
+   "<BusinessHours"
+  ],
+  "body": [
+   "const [hours, setHours] = useState<WeekHours>();",
+   "",
+   "<BusinessHours name=\"hours\" value={hours\\} onChange={(week, valid) => valid && setHours(week)\\} />"
+  ],
+  "description": "ساعت کاری — تنظیم ساعت کاری هفتگی با روزهای شمسی از شنبه تا جمعه؛ هر روز باز یا تعطیل، چند بازه در روز (صبح و عصر)، خلاصهٔ خوانا و وضعیت «الان باز است».",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Countdown": {
+  "prefix": [
+   "k-countdown",
+   "kashi countdown",
+   "<Countdown"
+  ],
+  "body": [
+   "ارسال دوبارهٔ کد تا <Countdown seconds={30\\} aria-label=\"زمان باقی‌مانده تا ارسال دوباره\" onComplete={() => setDone(true)\\} />",
+   "",
+   "<Countdown to={launchDate\\} variant=\"blocks\" aria-label=\"زمان باقی‌مانده تا شروع فروش\" />"
+  ],
+  "description": "شمارش معکوس — زمان باقی‌مانده با ارقام فارسی، برای ارسال دوبارهٔ کد، پایان تخفیف یا شروع رویداد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi DatePicker": {
+  "prefix": [
+   "k-date-picker",
+   "kashi date-picker",
+   "<DatePicker"
+  ],
+  "body": [
+   "const [birth, setBirth] = useState<Date | null>(null);",
+   "",
+   "<DatePicker",
+   "  label=\"تاریخ تولد\"",
+   "  name=\"birth\"",
+   "  max={new Date()\\}",
+   "  yearRange={[1300, 1405]\\}",
+   "  onChange={setBirth\\}",
+   "/>"
+  ],
+  "description": "دیت‌پیکر شمسی — فیلد تاریخ با تقویم شمسی؛ تایپ مستقیم یا انتخاب از تقویم، با پیمایش کامل کیبورد و پشتیبانی صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi DateRangePicker": {
+  "prefix": [
+   "k-date-range",
+   "kashi date-range",
+   "<DateRangePicker"
+  ],
+  "body": [
+   "const [range, setRange] = useState<DateRange>({ start: null, end: null \\});",
+   "",
+   "<DateRangePicker label=\"بازهٔ گزارش\" name=\"period\" value={range\\} onChange={setRange\\} max={new Date()\\} />"
+  ],
+  "description": "بازهٔ تاریخ شمسی — انتخاب بازهٔ تاریخ با تقویم جلالی و میان‌برهایی مثل «۷ روز اخیر» و «ماه قبل».",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi DateTile": {
+  "prefix": [
+   "k-date-tile",
+   "kashi date-tile",
+   "<DateTile"
+  ],
+  "body": [
+   "<DateTile date={new Date()\\} size=\"lg\" />",
+   "<DateTile date={new Date(2026, 2, 21)\\} />   {/* نوروز */\\}"
+  ],
+  "description": "برگ تقویم — کاشی تاریخ شمسی به شکل برگ تقویم، با روز هفته، مناسبت تعطیل و معادل میلادی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi PersianInput": {
+  "prefix": [
+   "k-input",
+   "kashi input",
+   "<PersianInput"
+  ],
+  "body": [
+   "<PersianInput kind=\"iban\" name=\"iban\" />",
+   "<PersianInput kind=\"price\" min={10000\\} />",
+   "<PersianInput kind=\"postal\" label=\"کد پستی محل کار\" />",
+   "<PersianInput kind=\"text\" label=\"جستجو\" />   {/* با پیشنهاد «sghl» ← «سلام» */\\}"
+  ],
+  "description": "فیلد فارسی — یک کامپوننت برای همهٔ داده‌های فارسی؛ کد ملی، شناسهٔ شرکت، موبایل، تلفن، کارت، شبا، مبلغ، کد پستی، ساعت، پلاک، شناسهٔ صیادی چک، کد اقتصادی، شمارهٔ مالیاتی فاکتور، شناسهٔ قبض و پرداخت و مت",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Invoice": {
+  "prefix": [
+   "k-invoice",
+   "kashi invoice",
+   "<Invoice"
+  ],
+  "body": [
+   "<Invoice",
+   "  number=\"۱۴۰۵-۰۴۷\"",
+   "  date={new Date()\\}",
+   "  taxId=\"A11B22C33D44E55F66G777\"",
+   "  seller={{ name: \"شرکت نرم‌افزاری کاشی\", economicCode: \"10380284790\", postalCode: \"1591634311\", address: \"…\" \\}\\}",
+   "  buyer={{ name: \"فروشگاه آفتاب\", economicCode: \"10103265743\", address: \"…\" \\}\\}",
+   "  items={[",
+   "    { description: \"طراحی رابط کاربری\", quantity: 40, unit: \"ساعت\", unitPrice: 4_500_000 \\},",
+   "    { description: \"پیاده‌سازی\", quantity: 60, unit: \"ساعت\", unitPrice: 5_000_000, discount: 15_000_000 \\},",
+   "  ]\\}",
+   "  notes=\"پرداخت تا ۱۰ روز پس از صدور.\"",
+   "/>"
+  ],
+  "description": "فاکتور رسمی و پیش‌فاکتور — صورتحساب فروش مطابق سامانهٔ مؤدیان و پیش‌فاکتور؛ کد اقتصادی، شمارهٔ مالیاتی، ردیف‌ها با تخفیف، مالیات بر ارزش افزوده، مبلغ به حروف، مهر و امضا، آمادهٔ چاپ و PDF.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi IranMap": {
+  "prefix": [
+   "k-iran-map",
+   "kashi iran-map",
+   "<IranMap"
+  ],
+  "body": [
+   "<IranMap",
+   "  data={{ \"تهران\": 18420, \"خراسان رضوی\": 7310, \"اصفهان\": 6980, /* … */ \\}\\}",
+   "  unit=\"سفارش\"",
+   "  label=\"سفارش‌های ماه گذشته به تفکیک استان\"",
+   "/>"
+  ],
+  "description": "نقشهٔ ایران — نقشهٔ ۳۱ استان ایران برای نمایش داده به تفکیک استان یا انتخاب یک یا چند استان؛ با صفحه‌کلید و جدول هم‌ارز برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Money": {
+  "prefix": [
+   "k-money",
+   "kashi money",
+   "<Money"
+  ],
+  "body": [
+   "<Money value={1250000\\} />",
+   "<Money value={1250000\\} compact />",
+   "<Money value={48500000\\} from=\"rial\" compact />   {/* ریال به تومان */\\}",
+   "<Money value={-85000\\} signed />"
+  ],
+  "description": "نمایش مبلغ — مبلغ با تومان یا ریال، حالت خلاصه مثل «۱٫۲ میلیون» و مبلغ به حروف برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi MonthPicker": {
+  "prefix": [
+   "k-month-picker",
+   "kashi month-picker",
+   "<MonthPicker"
+  ],
+  "body": [
+   "const [m, setM] = useState<JalaliMonth | null>(null);",
+   "",
+   "<MonthPicker aria-label=\"ماه گزارش\" value={m\\} onChange={setM\\} max={{ year: 1405, month: 12 \\}\\} />"
+  ],
+  "description": "انتخاب ماه — انتخاب ماه و سال شمسی برای گزارش ماهانه، صورت‌حساب یا تاریخ انقضا.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi OtpInput": {
+  "prefix": [
+   "k-otp",
+   "kashi otp",
+   "<OtpInput"
+  ],
+  "body": [
+   "<OtpInput",
+   "  label=\"کد ارسال‌شده به ۰۹۱۲ ••• ۶۷۸۹\"",
+   "  length={6\\}",
+   "  groupAfter={3\\}",
+   "  onComplete={(code) => verify(code)\\}",
+   "/>"
+  ],
+  "description": "کد تأیید (OTP) — ورود کد پیامکی یک‌بارمصرف؛ با پر شدن خودکار از پیامک در گوشی و ارقام فارسی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi PriceRange": {
+  "prefix": [
+   "k-price-range",
+   "kashi price-range",
+   "<PriceRange"
+  ],
+  "body": [
+   "<PriceRange",
+   "  label=\"قیمت\"",
+   "  min={0\\}",
+   "  max={25_000_000\\}",
+   "  step={100_000\\}",
+   "  value={range\\}",
+   "  onChange={setRange\\}",
+   "  name=\"price\"",
+   "/>"
+  ],
+  "description": "بازهٔ قیمت — فیلتر قیمت با دو فیلد «از» و «تا» به تومان و اسلایدر دودستگیره که با هم هماهنگ‌اند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi ProvinceSelect": {
+  "prefix": [
+   "k-province",
+   "kashi province",
+   "<ProvinceSelect"
+  ],
+  "body": [
+   "<ProvinceSelect value={province\\} onChange={setProvince\\} name=\"province\" />"
+  ],
+  "description": "انتخاب استان — انتخاب یکی از ۳۱ استان با جستجو؛ با نام مرکز استان هم پیدا می‌شود.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi PaymentReceipt": {
+  "prefix": [
+   "k-receipt",
+   "kashi receipt",
+   "<PaymentReceipt"
+  ],
+  "body": [
+   "<PaymentReceipt status=\"success\" amount={1250000\\} merchant=\"فروشگاه کاشی\"",
+   "  trackingCode=\"482913\" referenceId=\"140508270123\"",
+   "  cardNumber=\"6104337712345678\" date={paidAt\\}>",
+   "  <Button variant=\"primary\">بازگشت به فروشگاه</Button>",
+   "</PaymentReceipt>"
+  ],
+  "description": "رسید پرداخت — صفحهٔ نتیجهٔ پرداخت با وضعیت، مبلغ به حروف، کد پیگیری قابل کپی و کارت پوشانده.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi PersianTextarea": {
+  "prefix": [
+   "k-text-fix",
+   "kashi text-fix",
+   "<PersianTextarea"
+  ],
+  "body": [
+   "<PersianTextarea label=\"توضیحات محصول\" value={text\\} onValueChange={setText\\} />"
+  ],
+  "description": "ویرایش نگارشی — ناحیهٔ متن که حرف‌های عربیِ ی و ک، نیم‌فاصله، علامت‌های فارسی و ارقام را پیدا و با یک کلیک اصلاح می‌کند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi TimePicker": {
+  "prefix": [
+   "k-time-picker",
+   "kashi time-picker",
+   "<TimePicker"
+  ],
+  "body": [
+   "const [date, setDate] = useState<Date | null>(null);",
+   "const [time, setTime] = useState<string | null>(\"09:30\");",
+   "",
+   "<DatePicker label=\"تاریخ جلسه\" value={date\\} onChange={setDate\\} name=\"date\" />",
+   "<TimePicker label=\"ساعت جلسه\" value={time\\} onChange={setTime\\} name=\"time\" />"
+  ],
+  "description": "انتخاب ساعت — انتخاب ساعت ۲۴ساعته از روی صفحهٔ ساعت عقربه‌ای یا با تایپ، کنار دیت‌پیکر شمسی.",
+  "scope": "javascriptreact,typescriptreact"
+ }
+}
