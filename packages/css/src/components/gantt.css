@@ -65,10 +65,9 @@
 .k-gantt__bar:hover { translate: 0 -1px; box-shadow: inset 0 0 0 1px var(--_c), var(--k-shadow-sm); }
 .k-gantt__bar:focus-visible { outline: 2px solid transparent; box-shadow: inset 0 0 0 1px var(--_c), var(--k-ring-brand); }
 .k-gantt__bar[data-dragging] { z-index: calc(var(--k-z-raised) + 1); box-shadow: inset 0 0 0 1px var(--_c), var(--k-shadow-lg); cursor: grabbing; transition: none; }
-.k-gantt__fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--progress); background: var(--_c); transition: inline-size var(--k-duration-slow) var(--k-ease-emphasized); }
+.k-gantt__fill { position: absolute; inset-block: 0; inset-inline-start: 0; inline-size: var(--progress); background: color-mix(in srgb, var(--_c) 50%, var(--k-bg-elevated)); transition: inline-size var(--k-duration-slow) var(--k-ease-emphasized); }
 .k-gantt__bar[data-done] .k-gantt__fill { inline-size: 100%; }
 .k-gantt__text { position: relative; overflow: hidden; padding-inline: var(--k-space-2); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); white-space: nowrap; text-overflow: ellipsis; mix-blend-mode: normal; }
-.k-gantt__bar[data-done] .k-gantt__text { color: var(--k-text-on-brand); }
 .k-gantt__grip { position: absolute; inset-block: 0; inset-inline-end: 0; inline-size: 8px; cursor: ew-resize; }
 .k-gantt__grip::after { content: ""; position: absolute; inset-block: 30%; inset-inline-end: 3px; inline-size: 2px; border-radius: 1px; background: currentColor; opacity: 0; transition: opacity var(--k-duration-fast); }
 .k-gantt__bar:hover .k-gantt__grip::after { opacity: 0.45; }

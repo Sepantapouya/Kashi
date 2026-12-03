@@ -1,0 +1,36 @@
+name: Visual baselines
+
+# عکس‌های مرجع تست تصویری روی لینوکس (همان محیط CI) ساخته و روی همان شاخه commit می‌شوند.
+# وقتی تغییر ظاهری عمدی است، از تب Actions روی شاخهٔ PR اجرایش کنید؛ عکس‌های مک (darwin) را npm run test:visual:update می‌سازد.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  baselines:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build -w @kashi-ui/docs
+      - run: npx playwright install --with-deps chromium
+      - name: Update Linux baselines
+        run: npx playwright test --project=light --project=dark --update-snapshots=all || true
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tests/visual/__screenshots__/linux
+          if git diff --cached --quiet; then echo "بدون تغییر"; exit 0; fi
+          git commit -m "test(visual): Linux baselines"
+          git push

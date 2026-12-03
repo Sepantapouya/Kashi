@@ -228,8 +228,13 @@ export class KashiInfiniteScroll extends HTMLBase {
     root.style.maxBlockSize = max ?? "";
     if (max) { root.tabIndex = 0; root.setAttribute("role", "region"); root.setAttribute("aria-label", this.getAttribute("label") ?? ""); }
     else { root.removeAttribute("tabindex"); root.removeAttribute("role"); }
-    this.items!.setAttribute("role", "feed");
-    if (this.getAttribute("label")) this.items!.setAttribute("aria-label", this.getAttribute("label")!);
+    // feed فقط وقتی همهٔ موردها <article>اند (نقش feed فرزند article می‌خواهد)
+    const kids = [...this.items!.children];
+    const role = this.getAttribute("role-items") ?? (kids.length && kids.every((k) => k.tagName === "ARTICLE") ? "feed" : null);
+    if (role) this.items!.setAttribute("role", role);
+    else this.items!.removeAttribute("role");
+    if (this.getAttribute("label") && role) this.items!.setAttribute("aria-label", this.getAttribute("label")!);
+    else this.items!.removeAttribute("aria-label");
     const hasMore = bool(this, "has-more");
     const loading = this.hasAttribute("loading");
     const error = this.hasAttribute("error");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { Children, isValidElement, useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { useKashi } from "./KashiProvider.js";
 
@@ -26,7 +26,7 @@ export interface InfiniteScrollProps {
   endMessage?: ReactNode;
   /** جای‌نگه‌دار هنگام بارگذاری؛ پیش‌فرض سه اسکلت */
   loader?: ReactNode;
-  /** نقش فهرست برای فرزندان (مثل "feed" برای خبرخوان) @default "feed" */
+  /** نقش فهرست: "feed" برای خبرخوان (فرزندان باید <article> باشند)؛ پیش‌فرض feed وقتی همهٔ فرزندان article‌اند، وگرنه بدون نقش */
   role?: "feed" | "list" | "none";
   label?: string;
   className?: string;
@@ -39,8 +39,10 @@ export interface InfiniteScrollProps {
  */
 export function InfiniteScroll({
   children, hasMore, loading, error, onLoadMore, itemCount, mode = "auto", rootMargin = "320px", maxHeight, endMessage, loader,
-  role = "feed", label, className, style,
+  role: roleProp, label, className, style,
 }: InfiniteScrollProps) {
+  const kids = Children.toArray(children);
+  const role = roleProp ?? (kids.length > 0 && kids.every((c) => isValidElement(c) && c.type === "article") ? "feed" : "none");
   const { messages: M, n } = useKashi();
   const L = M.infinite;
   const root = useRef<HTMLDivElement>(null);

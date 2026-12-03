@@ -39,7 +39,7 @@ Kashi is a monorepo (`packages/*`, `apps/docs`, `apps/figma-plugin`) where every
 | Usage guidelines | `src/data/guidelines.ts` (`use`, `avoid` with links to alternatives, one do/don't pair). |
 | States table | `src/pages/docs/states.mdx` if it is a field or interactive control. |
 | Web component section | `src/data/elements.ts` (see §3); the page renders it automatically. |
-| "New in" card | `src/data/featured.ts` must match the **current minor version** after each release (the `@kashi-ui/mcp` featured test breaks `npm run release` otherwise). Update it in the release PR or right after, not in the feature PR. |
+| "New in" card | Automatic: add `<!-- featured: /docs/<section>/<slug>/ \| title \| one-line text -->` to the changeset of a headline feature; `version-packages` writes it into `src/data/featured.ts` with the new minor. |
 | Automatic | shadcn registry (`/r/<file>.json`), llms.txt and the MCP server are generated from the files above. Persian input pages need a `PAGE` entry in `src/data/registry.ts` only if they live on `persian/input`. |
 
 ## 2b. Spec tabs (Material-level docs)
@@ -112,7 +112,7 @@ Then check it in the browser (launch config with `astro dev` from the worktree o
 2. Watch CI (`curl https://api.github.com/repos/Sepantapouya/Kashi/actions/runs?branch=<branch>`); the build job takes ~30 min.
 3. After merge, the Release workflow opens the **version PR** ("نسخهٔ جدید کاشی"); publishing to npm happens only when that PR is merged. A Release run can fail transiently; the next push to `main` retries it.
 4. After publishing, `@kashi-ui/react` and `@kashi-ui/icons` can take ~10 minutes longer than the rest to show the new version on npm.
-5. Update `featured.ts` for the new minor version if this was the headline feature (§2).
+5. The "New in" card updates itself from the changeset's `featured` line (§2).
 
 ## Done means
 

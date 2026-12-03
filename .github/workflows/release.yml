@@ -22,6 +22,9 @@ jobs:
         with:
           # releases.mjs آیکون‌های تازه را از تگ‌های نسخه‌های قبل حساب می‌کند
           fetch-depth: 0
+          # push شاخهٔ PR نسخه با همین اعتبار انجام می‌شود (push-with-git-cli). با RELEASE_TOKEN، CI روی PR نسخه
+          # اجرا می‌شود؛ رویدادهایی که GITHUB_TOKEN می‌سازد هیچ workflow دیگری را راه نمی‌اندازند (RELEASING.md)
+          token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -40,7 +43,7 @@ jobs:
           # درخواست GraphQL می‌رود که نزدیک سقف اندازه است و بی‌پیام شکست می‌خورد؛ git push چنین سقفی ندارد.
           push-with-git-cli: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
           # تا پیش از تنظیم Trusted Publishing در npm، از توکن استفاده می‌شود
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

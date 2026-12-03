@@ -14,9 +14,9 @@ export const featured: {
   /** پیش‌نمایش کوچک داخل کارت */
   art: FeaturedArt;
 } = {
-  since: "2.23",
-  href: "/docs/web-components/",
-  title: "وب کامپوننت برای همه",
-  text: "هر ۸۸ کامپوننت کاشی حالا به شکل وب کامپوننت هم هست: ۱۱۵ عنصر بدون Shadow DOM، با نسخهٔ Vue و Svelte.",
+  since: "2.25",
+  href: "/docs/persian/invoice/",
+  title: "فاکتور رسمی و ابزارهای ایرانی",
+  text: "فاکتور و پیش‌فاکتور، شناسهٔ قبض، جستجوی فینگلیش، سال مالی، امضا، برش تصویر و گانت شمسی.",
   art: "sheet",
 };
