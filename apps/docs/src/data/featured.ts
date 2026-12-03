@@ -15,8 +15,8 @@ export const featured: {
   art: FeaturedArt;
 } = {
   since: "2.26",
-  href: "/docs/persian/invoice/",
-  title: "فاکتور رسمی و ابزارهای ایرانی",
-  text: "فاکتور و پیش‌فاکتور، شناسهٔ قبض، جستجوی فینگلیش، سال مالی، امضا، برش تصویر و گانت شمسی.",
+  href: "/docs/vscode/",
+  title: "افزونهٔ کاشی برای Cursor و VS Code",
+  text: "پیشنهاد کلاس‌ها و توکن‌ها، راهنمای کامپوننت‌ها و snippet همه، در ویرایشگر خودتان.",
   art: "sheet",
 };

@@ -11,7 +11,7 @@
   - `Kashi · Density`: ارتفاع و فاصلهٔ داخلی کنترل‌ها با mode های Default، Compact و Comfortable
   - `Kashi · Spacing` و `Kashi · Typography`: فاصله‌ها، فونت، اندازه و ارتفاع خط
 - متن‌ها مستقیم به متغیرهای فونت، اندازه، وزن و ارتفاع خط وصل‌اند. هر لایهٔ سایه هم رنگ و فاصله‌اش را از متغیرهای تم می‌گیرد.
-- **بیش از ۹۰ کامپوننت با حدود ۸۳۰ variant**؛ هر کامپوننت در یک صفحه، variant ها در جدول مرتب با برچسب ردیف و ستون:
+- **بیش از ۱۰۰ کامپوننت با حدود ۸۷۰ variant**؛ هر کامپوننت در یک صفحه، variant ها در جدول مرتب با برچسب ردیف و ستون:
   - **Actions:** Button، Icon button، Button group، Segmented control، Copy button
   - **Forms:** Input، Textarea، Select، Combobox، Multi select، Tag input، Checkbox، Radio، Switch، Choice card، Slider، Number input، OTP، File upload، Rating، Password strength، Color picker، Search suggest، Swatch group، Price range، Inline edit، Time input، Date picker (تقویم شمسی)، Calendar، Month picker و Form (اعتبارسنجی)
   - **Persian:**

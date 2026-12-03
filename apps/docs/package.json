@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/releases.mjs && astro dev --port 4400",
-    "build": "node scripts/releases.mjs && npm run package -w kashi-vscode && astro build",
+    "build": "node scripts/releases.mjs && node ../../scripts/sizes.mjs --write && npm run package -w kashi-vscode && astro build",
     "preview": "astro preview --port 4400",
     "docs:build": "npm run build --prefix ../.. && node scripts/releases.mjs && astro build"
   },

@@ -1,10 +1,11 @@
 // حجم هر کامپوننت همان‌طور که در برنامهٔ کاربر می‌نشیند: فقط همان کامپوننت، minify و tree-shake شده، gzip،
 // با @kashi-ui/persian و کامپوننت‌های وابسته، بدون React. CSS کل کاشی هم اندازه گرفته می‌شود.
-// «هستهٔ مشترک» (فرهنگ متن‌ها و ارقام، useKashi) در همهٔ کامپوننت‌ها هست و در برنامه فقط یک بار بارگذاری می‌شود؛
+// «هستهٔ مشترک» (useKashiLocale و useMessages) در همهٔ کامپوننت‌ها هست و در برنامه فقط یک بار بارگذاری می‌شود؛
 // برای همین برای هر کامپوننت دو عدد نگه داشته می‌شود: total (با هسته) و own (حدود اضافه بر هسته).
 // سقف‌ها روی total است تا هر بزرگ‌شدنی، حتی در هسته، گرفته شود.
 //   node scripts/sizes.mjs           اندازه‌گیری، نوشتن apps/docs/src/data/sizes.json و مقایسه با سقف
 //   node scripts/sizes.mjs --update  سقف تازه برای وقتی که بزرگ‌تر شدن عمدی است (۱۰٪ بالاتر از حجم فعلی)
+//   node scripts/sizes.mjs --write   فقط نوشتن sizes.json برای صفحهٔ /docs/sizes/ (بیلد مستندات؛ بدون بررسی سقف)
 import { build } from "rolldown";
 import { gzipSync } from "node:zlib";
 import { readFileSync, readdirSync, writeFileSync, existsSync, rmSync } from "node:fs";
@@ -15,6 +16,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const BUDGET = join(root, "scripts/size-budget.json");
 const OUT = join(root, "apps/docs/src/data/sizes.json");
 const update = process.argv.includes("--update");
+const writeOnly = process.argv.includes("--write");
 
 const kebab = (f) => f.replace(/\.js$/, "").replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 // فایل‌های کمکی که خودشان کامپوننت نیستند (همان HELPERS رجیستری)
@@ -74,6 +76,10 @@ if (update || !budget) {
   console.log("size budget written:", BUDGET);
 }
 writeFileSync(OUT, `${JSON.stringify({ ...sizes, own }, null, 2)}\n`);
+if (writeOnly) {
+  console.log(`sizes.json: ${Object.keys(react).length} React components, core ${(core / 1024).toFixed(1)}KB`);
+  process.exit(0);
+}
 
 const kb = (b) => `${(b / 1024).toFixed(1)}KB`;
 const over = [];
