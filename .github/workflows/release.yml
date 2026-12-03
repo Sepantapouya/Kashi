@@ -42,8 +42,9 @@ jobs:
           # نسخهٔ PR شامل خروجی پلاگین فیگما است (code.js و zip، حدود ۲۵ مگابایت). با API گیت‌هاب کل commit در یک
           # درخواست GraphQL می‌رود که نزدیک سقف اندازه است و بی‌پیام شکست می‌خورد؛ git push چنین سقفی ندارد.
           push-with-git-cli: true
+          # changesets/action نسخهٔ ۲ توکن را فقط از این ورودی می‌گیرد؛ متغیر GITHUB_TOKEN متفاوت با آن خطا می‌دهد
+          github-token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
         env:
-          GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
           # تا پیش از تنظیم Trusted Publishing در npm، از توکن استفاده می‌شود
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
