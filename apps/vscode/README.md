@@ -4,6 +4,10 @@ Editor support for [Kashi](https://kashi.sepantapouya.com), the Persian, RTL-fir
 
 افزونهٔ VS Code برای [کاشی](https://kashi.sepantapouya.com)، دیزاین‌سیستم فارسی و راست‌به‌چپ.
 
+## Install · نصب
+
+Cursor, Windsurf, VSCodium: search for **Kashi** in the Extensions panel ([Open VSX](https://open-vsx.org/extension/kashi-ui/kashi-vscode)). VS Code: download [kashi-vscode.vsix](https://kashi.sepantapouya.com/downloads/kashi-vscode.vsix) and use **Install from VSIX…**.
+
 ## What it does · چه می‌کند
 
 - **`k-*` class completion** in `class`, `className`, `cx(…)`, `clsx(…)` and `classList.add(…)`, in HTML, JSX/TSX, Vue, Svelte and Astro. Blocks first, then modifiers (`--`) and parts (`__`), each with a one-line description and a link to its docs page.
