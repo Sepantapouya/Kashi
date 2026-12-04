@@ -103,7 +103,7 @@ export const font = {
   },
   weight: { light: "300", regular: "400", medium: "500", semibold: "600", bold: "700", black: "900" },
   // حروف فارسی نقطه و دندانه دارند و به ارتفاع خط بیشتری نیاز دارند
-  leading: { none: "1", tight: "1.35", normal: "1.75", relaxed: "2" },
+  leading: { none: "1", tight: "1.35", snug: "1.5", cozy: "1.6", normal: "1.75", relaxed: "2" },
 };
 
 /** نقش‌های متن: هر نقش فقط به پله‌های font ارجاع می‌دهد (اندازه، وزن، ارتفاع خط و در صورت نیاز خانواده).
@@ -202,13 +202,14 @@ export const component = {
   // ارتفاع صحنهٔ برش تصویر
   cropper: { height: "20rem" },
   // md: دیالوگ وسط صفحه؛ lg: دیالوگ پایین و شیت
-  dialog: { width: { md: "30rem", lg: "40rem" } },
-  drawer: { width: "26rem" },
+  dialog: { width: { md: "30rem", lg: "40rem" }, size: { sm: "24rem", lg: "42rem" }, icon: "3rem" },
+  // پهنای کشو: پیش‌فرض و اندازه‌های k-drawer--sm و --lg
+  drawer: { width: "26rem", size: { sm: "20rem", lg: "36rem" } },
   // پهنای هر روز، ارتفاع هر ردیف و پهنای ستون نام کارها در گانت
   gantt: { day: "2.5rem", row: "2.75rem", "label-width": "11rem" },
   heatmap: { cell: "0.75rem" },
   listbox: { "max-height": "18rem" },
-  menu: { "min-width": "12rem" },
+  menu: { "min-width": "12rem", "max-height": "22rem" },
   monthpicker: { width: "18rem" },
   // md: نوار عادی؛ floating: نوار شناور
   navbar: { height: { md: "4rem", floating: "3.5rem" }, "max-width": { md: "80rem", floating: "64rem" } },
@@ -255,6 +256,8 @@ export const themes = {
     // نسخهٔ ۲: ریل و دستگیرهٔ کنترل‌های پُرزمینه (سگمنت، زبانه‌ها)؛ بدون حاشیه، فقط با تفاوت زمینه
     "bg-muted": p("shab", 910),
     "bg-raised": p("shab", 825),
+    // پردهٔ پشت دیالوگ و کشو (::backdrop)؛ در هر دو تم یکی است
+    backdrop: "rgb(8 9 12 / 0.6)",
     "bg-hover": a("shab", 0, 0.045),
     "bg-active": a("shab", 0, 0.075),
     // رنگ برند پررنگ با متن سفید، مثل Untitled UI و Linear؛ فیروزه‌ای روشن روی تیره اسباب‌بازی‌گونه دیده می‌شد
@@ -321,6 +324,8 @@ export const themes = {
     "bg-elevated": p("shab", 0),
     "bg-muted": p("shab", 100),
     "bg-raised": p("shab", 0),
+    // پردهٔ پشت دیالوگ و کشو (::backdrop)؛ در هر دو تم یکی است
+    backdrop: "rgb(8 9 12 / 0.6)",
     "bg-hover": p("shab", 50),
     "bg-active": p("shab", 100),
     "bg-brand": p("brand", 600),

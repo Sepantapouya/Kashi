@@ -12227,6 +12227,14 @@
    "value": "1.35"
   },
   {
+   "name": "--k-leading-snug",
+   "value": "1.5"
+  },
+  {
+   "name": "--k-leading-cozy",
+   "value": "1.6"
+  },
+  {
    "name": "--k-leading-normal",
    "value": "1.75"
   },
@@ -12651,8 +12659,28 @@
    "value": "40rem"
   },
   {
+   "name": "--k-dialog-size-sm",
+   "value": "24rem"
+  },
+  {
+   "name": "--k-dialog-size-lg",
+   "value": "42rem"
+  },
+  {
+   "name": "--k-dialog-icon-default",
+   "value": "3rem"
+  },
+  {
    "name": "--k-drawer-width-default",
    "value": "26rem"
+  },
+  {
+   "name": "--k-drawer-size-sm",
+   "value": "20rem"
+  },
+  {
+   "name": "--k-drawer-size-lg",
+   "value": "36rem"
   },
   {
    "name": "--k-gantt-day-default",
@@ -12677,6 +12705,10 @@
   {
    "name": "--k-menu-min-width-default",
    "value": "12rem"
+  },
+  {
+   "name": "--k-menu-max-height-default",
+   "value": "22rem"
   },
   {
    "name": "--k-monthpicker-width-default",
@@ -12869,6 +12901,10 @@
   {
    "name": "--k-bg-raised",
    "value": "var(--k-shab-825)"
+  },
+  {
+   "name": "--k-backdrop",
+   "value": "rgb(8 9 12 / 0.6)"
   },
   {
    "name": "--k-bg-hover",

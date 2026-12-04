@@ -182,6 +182,10 @@ out.push(
   "",
 );
 
+out.push("/// Breakpoints in logical pixels, the same as `breakpoint` in @kashi-ui/tokens (`2xl` is `xxl`).", "abstract final class KashiBreakpoint {");
+for (const [k, v] of Object.entries(T.breakpoint)) out.push(`  static const ${k === "2xl" ? "xxl" : k} = ${num(rem(v))};`);
+out.push("}", "");
+
 out.push("/// Motion durations and curves, the same as the CSS.", "abstract final class KashiMotion {");
 for (const [k, v] of Object.entries(T.motion.duration)) out.push(`  static const ${k} = Duration(milliseconds: ${parseInt(v)});`);
 for (const [k, v] of Object.entries(T.motion.easing)) { const [a, b, c, d] = v.match(/[\d.]+/g).map(Number); out.push(`  static const ${k} = Cubic(${a}, ${b}, ${c}, ${d});`); }
