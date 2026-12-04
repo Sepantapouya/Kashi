@@ -14,7 +14,7 @@ enum KashiButtonSize { xs, sm, md, lg, xl }
 /// a 0.97 press scale and the focus ring.
 class KashiButton extends StatefulWidget {
   const KashiButton({super.key, required this.onPressed, this.child, this.label, this.icon, this.trailingIcon,
-      this.variant = KashiButtonVariant.secondary, this.size = KashiButtonSize.md, this.expand = false});
+      this.variant = KashiButtonVariant.secondary, this.size = KashiButtonSize.md, this.expand = false, this.square = false});
   final VoidCallback? onPressed;
   final Widget? child;
   final String? label;
@@ -23,6 +23,8 @@ class KashiButton extends StatefulWidget {
   final KashiButtonSize size;
   /// full width (`inline-size: 100%`)
   final bool expand;
+  /// a square icon button (`.k-btn--icon`) around a custom [child], such as a stroke glyph
+  final bool square;
 
   /// Height of size [s]; pass the theme's [KashiMetrics] to follow its density (`KashiMetrics.of(context)`).
   static double heightOf(KashiButtonSize s, [KashiMetrics m = KashiMetrics.standard]) => switch (s) {
@@ -80,7 +82,7 @@ class _KashiButtonState extends State<KashiButton> {
       if (widget.child != null) DefaultTextStyle.merge(style: style, child: widget.child!) else if (widget.label != null) Text(widget.label!, style: style),
       if (widget.trailingIcon != null) ...[const SizedBox(width: KashiSpace.s1_5), Icon(widget.trailingIcon, size: iconSize, color: color)],
     ]);
-    final iconOnly = widget.label == null && widget.child == null;
+    final iconOnly = widget.square || (widget.label == null && widget.child == null);
     return Opacity(
       opacity: enabled ? 1 : 0.5,
       child: FocusableActionDetector(

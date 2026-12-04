@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kashi/kashi.dart';
@@ -110,6 +111,267 @@ void main() {
     await tester.pumpAndSettle();
     expect(ymd(out!), ymd(toGregorian(1404, 5, 20)));
     expect(find.text('۱۴۰۴/۰۵/۲۰'), findsOneWidget);
+  });
+
+  group('forms', () {
+    testWidgets('checkbox toggles from the row, the keyboard, and indeterminate becomes checked', (tester) async {
+      bool? v = false;
+      await tester.pumpWidget(app(StatefulBuilder(builder: (_, set) => KashiCheckbox(value: v, label: 'قبول دارم', onChanged: (n) => set(() => v = n)))));
+      await tester.tap(find.text('قبول دارم'));
+      await tester.pump();
+      expect(v, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.space);
+      await tester.pump();
+      expect(v, isFalse);
+      v = null;
+      await tester.pumpWidget(app(StatefulBuilder(builder: (_, set) => KashiCheckbox(value: v, label: 'همه', onChanged: (n) => set(() => v = n)))));
+      expect(tester.getSemantics(find.byType(KashiCheckbox)), containsSemantics(isCheckStateMixed: true, label: 'همه'));
+      await tester.tap(find.text('همه'));
+      expect(v, isTrue);
+    });
+
+    testWidgets('radio group: ← picks the next option in RTL and skips disabled ones', (tester) async {
+      var v = 'a';
+      await tester.pumpWidget(app(StatefulBuilder(builder: (_, set) => KashiRadioGroup<String>(
+            legend: 'ارسال',
+            value: v,
+            onChanged: (n) => set(() => v = n),
+            options: const [KashiRadioOption('a', 'پست'), KashiRadioOption('b', 'پیک', disabled: true), KashiRadioOption('c', 'حضوری')],
+          ))));
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pump();
+      expect(v, 'c');
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // wraps
+      await tester.pump();
+      expect(v, 'a');
+      await tester.tap(find.text('پیک'));
+      expect(v, 'a');
+    });
+
+    testWidgets('switch toggles and reports toggled to screen readers', (tester) async {
+      var v = false;
+      await tester.pumpWidget(app(StatefulBuilder(builder: (_, set) => KashiSwitch(value: v, label: 'اعلان‌ها', onChanged: (n) => set(() => v = n)))));
+      await tester.tap(find.text('اعلان‌ها'));
+      await tester.pumpAndSettle();
+      expect(v, isTrue);
+      expect(tester.getSemantics(find.byType(KashiSwitch)), containsSemantics(isToggled: true, label: 'اعلان‌ها'));
+    });
+
+    testWidgets('select: ↓ opens, ↓ moves, Enter picks, Esc closes, type-ahead jumps', (tester) async {
+      int? v;
+      const opts = [KashiOption(0, 'اصفهان'), KashiOption(1, 'تبریز', disabled: true), KashiOption(2, 'تهران'), KashiOption(3, 'شیراز')];
+      await tester.pumpWidget(app(StatefulBuilder(builder: (_, set) => KashiSelect<int>(label: 'شهر', placeholder: 'انتخاب کنید', value: v, options: opts, onChanged: (n) => set(() => v = n)))));
+      expect(find.text('انتخاب کنید'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pumpAndSettle();
+      expect(find.byType(ListView), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // skips the disabled تبریز
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(v, 2);
+      expect(find.byType(ListView), findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown);
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.byType(ListView), findsNothing);
+      expect(v, 2);
+      await tester.tap(find.byType(KashiSelect<int>));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('شیراز').last);
+      await tester.pumpAndSettle();
+      expect(v, 3);
+    });
+
+    testWidgets('OTP keeps digits only, shows them in Persian and completes', (tester) async {
+      String? done;
+      await tester.pumpWidget(app(KashiOtp(length: 4, onCompleted: (v) => done = v)));
+      await tester.enterText(find.byType(TextField), '۱2a34');
+      await tester.pump();
+      expect(done, '1234');
+      expect(find.text('۴'), findsOneWidget);
+    });
+
+    testWidgets('number input: buttons, arrow keys and clamping to min/max', (tester) async {
+      num? v = 1;
+      await tester.pumpWidget(app(StatefulBuilder(builder: (_, set) => KashiNumberInput(value: v, min: 0, max: 3, onChanged: (n) => set(() => v = n)))));
+      await tester.tap(find.bySemanticsLabel('افزایش'));
+      await tester.pump();
+      expect(v, 2);
+      await tester.tap(find.byType(TextField));
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pump();
+      expect(v, 3);
+      expect(find.text('۳'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.home);
+      await tester.pump();
+      expect(v, 0);
+      await tester.enterText(find.byType(TextField), '9');
+      FocusManager.instance.primaryFocus!.unfocus();
+      await tester.pump();
+      expect(v, 3);
+    });
+
+    testWidgets('price range commits typed amounts on Enter, rounded to the step and kept in order', (tester) async {
+      var v = (0, 1000000);
+      await tester.pumpWidget(app(StatefulBuilder(builder: (_, set) => KashiPriceRange(min: 0, max: 1000000, values: v, onChanged: (n) => set(() => v = n)))));
+      expect(find.text('۱٬۰۰۰٬۰۰۰'), findsOneWidget);
+      await tester.enterText(find.byType(TextField).first, '250400');
+      await tester.testTextInput.receiveAction(TextInputAction.done);
+      await tester.pump();
+      expect(v, (250000, 1000000));
+      expect(find.text('۲۵۰٬۰۰۰'), findsOneWidget);
+      expect(find.text('ارزان‌ترین'), findsOneWidget);
+    });
+
+    testWidgets('time picker: hour then minute on the dial, «تأیید» returns the time', (tester) async {
+      TimeOfDay? out;
+      await tester.pumpWidget(app(KashiTimeField(onChanged: (t) => out = t)));
+      await tester.tap(find.bySemanticsLabel('انتخاب ساعت از روی ساعت'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('۱۰'));
+      await tester.pumpAndSettle();
+      expect(find.text('۴۵'), findsOneWidget); // the minute view
+      await tester.tap(find.text('۴۵'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('تأیید'));
+      await tester.pumpAndSettle();
+      expect(out, const TimeOfDay(hour: 10, minute: 45));
+      expect(find.text('۱۰:۴۵'), findsOneWidget);
+    });
+
+    testWidgets('time field accepts typing and ↑ steps by five minutes', (tester) async {
+      TimeOfDay? out;
+      await tester.pumpWidget(app(KashiTimeField(onChanged: (t) => out = t)));
+      await tester.enterText(find.byType(TextField), '1045');
+      await tester.pump();
+      expect(find.text('۱۰:۴۵'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+      await tester.pump();
+      expect(out, const TimeOfDay(hour: 10, minute: 50));
+    });
+
+    testWidgets('date range: two taps make a range, a shortcut fills it, «تأیید» returns it', (tester) async {
+      ({DateTime from, DateTime to})? out;
+      await tester.pumpWidget(app(JalaliDateRangeField(onChanged: (r) => out = r)));
+      expect(find.text('انتخاب بازهٔ تاریخ'), findsOneWidget);
+      await tester.tap(find.byType(JalaliDateRangeField));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('۱۵'));
+      await tester.pump();
+      expect(find.text('حالا تاریخ پایان را انتخاب کنید.'), findsOneWidget);
+      await tester.tap(find.text('۱۰'));
+      await tester.pump();
+      await tester.tap(find.text('تأیید'));
+      await tester.pumpAndSettle();
+      expect(out!.to.difference(out!.from).inDays, 5); // swapped into order
+      await tester.tap(find.byType(JalaliDateRangeField));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('۷ روز اخیر'));
+      await tester.pump();
+      await tester.tap(find.text('تأیید'));
+      await tester.pumpAndSettle();
+      expect(out!.to.difference(out!.from).inDays, 6);
+    });
+  });
+
+  group('overlays', () {
+    testWidgets('confirm dialog returns true, Esc dismisses with false', (tester) async {
+      bool? result;
+      await tester.pumpWidget(app(Builder(builder: (ctx) => KashiButton(label: 'باز', onPressed: () async => result = await showKashiConfirm(ctx, title: 'حذف؟', confirmLabel: 'حذف', danger: true)))));
+      await tester.tap(find.text('باز'));
+      await tester.pumpAndSettle();
+      expect(find.text('حذف؟'), findsOneWidget);
+      await tester.tap(find.text('حذف'));
+      await tester.pumpAndSettle();
+      expect(result, isTrue);
+      await tester.tap(find.text('باز'));
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('حذف؟'), findsNothing);
+      expect(result, isFalse);
+    });
+
+    testWidgets('drawer and bottom sheet open with their title and close from the close button', (tester) async {
+      await tester.pumpWidget(app(Builder(
+        builder: (ctx) => Column(children: [
+          KashiButton(label: 'کشو', onPressed: () => showKashiDrawer(ctx, title: 'فیلترها', builder: (_) => const Text('بدنه'))),
+          KashiButton(label: 'برگه', onPressed: () => showKashiBottomSheet(ctx, title: 'اشتراک', builder: (_) => const Text('بدنه'))),
+        ]),
+      )));
+      await tester.tap(find.text('کشو'));
+      await tester.pumpAndSettle();
+      expect(find.text('فیلترها'), findsOneWidget);
+      // the drawer comes from the end: the left in RTL
+      expect(tester.getRect(find.text('فیلترها')).left, lessThan(400));
+      await tester.tap(find.byType(KashiCloseButton));
+      await tester.pumpAndSettle();
+      expect(find.text('فیلترها'), findsNothing);
+      await tester.tap(find.text('برگه'));
+      await tester.pumpAndSettle();
+      expect(find.text('اشتراک'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('اشتراک'), findsNothing);
+    });
+
+    testWidgets('toasts show, stack and close themselves after 5 seconds', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        theme: KashiTheme.light(),
+        builder: (_, child) => KashiToaster(child: child!),
+        home: Scaffold(body: Builder(builder: (ctx) => KashiButton(label: 'ذخیره', onPressed: () => showKashiToast(ctx, 'ذخیره شد', tone: KashiTone.success)))),
+      ));
+      await tester.tap(find.text('ذخیره'));
+      await tester.pump();
+      await tester.tap(find.text('ذخیره'));
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(find.text('ذخیره شد'), findsNWidgets(2));
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(find.text('ذخیره شد'), findsNothing);
+    });
+
+    testWidgets('menu: arrows move, Enter picks, Esc closes', (tester) async {
+      String? picked;
+      await tester.pumpWidget(app(Row(children: [
+        KashiMenu(
+          items: [KashiMenuItem('ویرایش', onSelected: () => picked = 'edit'), const KashiMenuItem('غیرفعال'), const KashiMenuDivider(), KashiMenuItem('حذف', danger: true, onSelected: () => picked = 'delete')],
+          builder: (_, toggle, __) => KashiButton(label: 'گزینه‌ها', onPressed: toggle),
+        ),
+      ])));
+      await tester.tap(find.text('گزینه‌ها'));
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowDown); // skips the disabled item
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(picked, 'delete');
+      expect(find.text('ویرایش'), findsNothing);
+      await tester.tap(find.text('گزینه‌ها'));
+      await tester.pumpAndSettle();
+      expect(find.text('ویرایش'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('ویرایش'), findsNothing);
+    });
+
+    testWidgets('popover toggles and closes on Esc; tooltip is in the semantics', (tester) async {
+      await tester.pumpWidget(app(Row(children: [
+        KashiPopover(title: 'راهنما', content: 'توضیح', builder: (_, toggle, __) => KashiButton(label: '؟', onPressed: toggle)),
+        KashiTooltip(message: 'کپی', child: KashiButton(label: 'c', onPressed: () {})),
+      ])));
+      await tester.tap(find.text('؟'));
+      await tester.pumpAndSettle();
+      expect(find.text('توضیح'), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(find.text('توضیح'), findsNothing);
+      expect(tester.getSemantics(find.byType(KashiTooltip)), containsSemantics(tooltip: 'کپی'));
+    });
   });
 }
 
