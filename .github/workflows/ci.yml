@@ -34,6 +34,9 @@ jobs:
       - name: GitHub release notes (dry run)
         run: node scripts/github-release.mjs --dry-run > /dev/null
       - run: npm test
+      # جدول‌های داده و پیام‌های پورت‌های سرور (ports/) از vectors.json ساخته می‌شوند و باید به‌روز باشند
+      - name: Server ports data is up to date
+        run: node ports/build-data.mjs --check
       # پلاگین فیگما در شبیه‌ساز اجرا می‌شود؛ plugin/ باید با src/ و توکن‌ها هم‌خوان باشد
       - name: Figma plugin
         run: |
@@ -76,6 +79,79 @@ jobs:
       - run: flutter analyze --no-fatal-infos
       - run: flutter test
       - run: dart pub publish --dry-run
+
+  # پورت‌های سرور (ports/php، ports/python، ports/go) با packages/persian/test/vectors.json تست می‌شوند؛
+  # آن فایل را خود کد TypeScript می‌سازد و تست packages/persian هم‌خوانی‌اش را چک می‌کند.
+  port-php:
+    name: Server port PHP ${{ matrix.php }} (PHPUnit, Laravel)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: "8.1"
+            testbench: "^8.0"
+          - php: "8.4"
+            testbench: ""
+    defaults:
+      run:
+        working-directory: ports/php
+    steps:
+      - uses: actions/checkout@v7
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          tools: composer:v2
+          coverage: none
+      - name: Pin Laravel version
+        if: matrix.testbench != ''
+        run: composer require --dev --no-update "orchestra/testbench:${{ matrix.testbench }}"
+      - run: composer update --no-interaction --no-progress --prefer-dist
+      - run: vendor/bin/phpunit
+
+  port-python:
+    name: Server port Python ${{ matrix.python }} (pytest, Django)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - python: "3.9"
+            django: "Django>=4.2,<5"
+          - python: "3.13"
+            django: "Django>=5"
+    defaults:
+      run:
+        working-directory: ports/python
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -e ".[test]" "${{ matrix.django }}"
+      - name: Compiled translations are up to date
+        run: python scripts/compile_messages.py --check
+      - run: pytest
+
+  port-go:
+    name: Server port Go (go test)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: ports/go
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ports/go/go.mod
+          cache: false
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - run: go test ./...
 
   browser:
     name: Accessibility (axe) and keyboard tests

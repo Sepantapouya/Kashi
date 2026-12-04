@@ -1,0 +1,42 @@
+{
+    "name": "kashi-ui/persian",
+    "description": "Persian/Iranian validators for PHP and Laravel, identical to the Kashi design system front end: national ID, card (Luhn + bank), IBAN/Sheba, mobile, postal code, bills, Jalali dates, number to words.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["persian", "farsi", "iran", "jalali", "shamsi", "national-id", "iban", "sheba", "laravel", "validation"],
+    "homepage": "https://kashi.sepantapouya.com/docs/server/",
+    "support": {
+        "issues": "https://github.com/Sepantapouya/Kashi/issues",
+        "source": "https://github.com/Sepantapouya/Kashi/tree/main/ports/php"
+    },
+    "authors": [{ "name": "Sepanta Pouya", "homepage": "https://sepantapouya.com" }],
+    "require": {
+        "php": "^8.1"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0",
+        "orchestra/testbench": "^8.0 || ^9.0 || ^10.0 || ^11.0"
+    },
+    "suggest": {
+        "illuminate/validation": "For the Laravel rules (auto-discovered service provider)"
+    },
+    "autoload": {
+        "psr-4": { "Kashi\\Persian\\": "src/" }
+    },
+    "autoload-dev": {
+        "psr-4": { "Kashi\\Persian\\Tests\\": "tests/" }
+    },
+    "extra": {
+        "laravel": {
+            "providers": ["Kashi\\Persian\\Laravel\\KashiPersianServiceProvider"]
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
