@@ -12,6 +12,11 @@
 
 require_once '/wordpress/wp-load.php';
 
+// Save the pages as an administrator does from the editor: without a user, kses filters post content and the
+// unslashing on that path breaks the JSON attributes of blocks, so WordPress saved them without attributes.
+wp_set_current_user( 1 );
+kses_remove_filters();
+
 update_option(
 	'kashi_settings',
 	array(
