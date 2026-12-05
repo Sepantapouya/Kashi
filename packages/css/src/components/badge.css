@@ -22,7 +22,7 @@
   color: var(--_fg);
   font-size: var(--k-text-sm);
   font-weight: var(--k-badge-font-weight, var(--k-weight-medium));
-  line-height: 1.5;
+  line-height: var(--k-leading-snug);
   white-space: nowrap;
 }
 

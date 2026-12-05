@@ -17,8 +17,12 @@ const double _weekdayRow = KashiSpace.s8;
 /// The Jalali month calendar, the same as `.k-calendar` on the web: weeks start on Saturday,
 /// month and year selects, today in brand with a dot, the selected day filled, Fridays and holidays in red.
 class JalaliCalendar extends StatefulWidget {
-  const JalaliCalendar({super.key, this.selected, this.onSelected, this.firstDate, this.lastDate, this.holidays = const {}, this.persianDigits = true, this.showToday = true});
+  const JalaliCalendar({super.key, this.selected, this.onSelected, this.firstDate, this.lastDate, this.holidays = const {}, this.persianDigits = true, this.showToday = true, this.rangeStart, this.rangeEnd, this.onHover});
   final DateTime? selected;
+  /// a date range to shade (`td[data-in-range]`, round ends filled in brand), as in the DateRangePicker
+  final DateTime? rangeStart, rangeEnd;
+  /// the day under the pointer (or null), to preview a range before its end is picked
+  final ValueChanged<DateTime?>? onHover;
   final ValueChanged<DateTime>? onSelected;
   final DateTime? firstDate, lastDate;
   /// extra holidays: `'1-1'` (Jalali month-day) or `'2026-03-21'` (Gregorian) → name
@@ -113,10 +117,21 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
       final date = toGregorian(_y, _m, d);
       final off = (widget.firstDate != null && date.isBefore(_day(widget.firstDate!))) || (widget.lastDate != null && date.isAfter(_day(widget.lastDate!)));
       final hol = iranHoliday(date, extra: widget.holidays);
-      final sel = _same(date, widget.selected), now = _same(date, today);
-      final color = sel ? k.textOnBrand : off ? k.textQuaternary : hol != null ? k.textError : now ? k.textBrand : k.textSecondary;
-      return Padding(
+      final rs = widget.rangeStart == null ? null : _day(widget.rangeStart!), re = widget.rangeEnd == null ? null : _day(widget.rangeEnd!);
+      final isStart = _same(date, rs), isEnd = _same(date, re);
+      final inRange = rs != null && re != null && !date.isBefore(rs) && !date.isAfter(re);
+      final edge = inRange && (isStart || isEnd);
+      final sel = _same(date, widget.selected) || edge, now = _same(date, today);
+      final color = sel ? k.textOnBrand : inRange && !off ? k.textPrimary : off ? k.textQuaternary : hol != null ? k.textError : now ? k.textBrand : k.textSecondary;
+      final r = Radius.circular(m.radiusFull);
+      return Container(
         padding: const EdgeInsets.all(_cellPad),
+        decoration: inRange
+            ? BoxDecoration(
+                color: rs == re ? null : k.bgBrandSubtle,
+                borderRadius: BorderRadiusDirectional.horizontal(start: isStart ? r : Radius.zero, end: isEnd ? r : Radius.zero).resolve(Directionality.of(context)),
+              )
+            : null,
         child: Semantics(
           button: true,
           selected: sel,
@@ -130,6 +145,7 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
               child: InkWell(
                 customBorder: const CircleBorder(),
                 hoverColor: off ? Colors.transparent : k.bgHover,
+                onHover: widget.onHover == null || off ? null : (v) => widget.onHover!(v ? date : null),
                 onTap: off ? null : () => widget.onSelected?.call(date),
                 child: Stack(alignment: Alignment.center, children: [
                   Text(n(d), style: t.labelMedium!.copyWith(

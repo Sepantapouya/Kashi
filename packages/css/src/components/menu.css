@@ -8,7 +8,7 @@
   inset-inline-start: 0;
   z-index: var(--k-z-dropdown);
   min-inline-size: var(--k-menu-min-width, var(--k-menu-min-width-default));
-  max-block-size: 22rem;
+  max-block-size: var(--k-menu-max-height, var(--k-menu-max-height-default));
   margin: 0;
   padding: var(--k-space-1_5);
   overflow-y: auto;

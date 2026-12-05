@@ -1,8 +1,8 @@
 /* کشوی کناری — روی k-dialog با k-dialog--start | k-dialog--end
  * اندازه‌ها: k-drawer--sm (۲۰rem) | پیش‌فرض (۲۶rem) | k-drawer--lg (۳۶rem) | k-drawer--full
  * متغیرها: --k-drawer-width */
-.k-drawer.k-drawer--sm { --k-drawer-width: 20rem; }
-.k-drawer.k-drawer--lg { --k-drawer-width: 36rem; }
+.k-drawer.k-drawer--sm { --k-drawer-width: var(--k-drawer-size, var(--k-drawer-size-sm)); }
+.k-drawer.k-drawer--lg { --k-drawer-width: var(--k-drawer-size, var(--k-drawer-size-lg)); }
 .k-drawer.k-drawer--full { --k-drawer-width: 100vw; }
 .k-drawer .k-drawer__header { padding-block-end: var(--k-space-4); border-block-end: 1px solid var(--k-border-secondary); }
 .k-drawer .k-drawer__body { padding-block-start: var(--k-space-5); }

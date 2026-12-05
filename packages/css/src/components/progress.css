@@ -15,8 +15,8 @@
   background: var(--k-bg-tertiary);
   overflow: hidden;
 }
-.k-progress--sm { --_h: 0.25rem; }
-.k-progress--lg { --_h: 0.75rem; }
+.k-progress--sm { --_h: var(--k-space-1); }
+.k-progress--lg { --_h: var(--k-space-3); }
 .k-progress--success { --_c: var(--k-text-success); }
 .k-progress--warning { --_c: var(--k-text-warning); }
 .k-progress--error { --_c: var(--k-text-error); }

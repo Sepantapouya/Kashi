@@ -9,7 +9,7 @@
   --_h: var(--k-control-height-md);
   display: inline-flex;
   gap: 2px;
-  padding: 3px;
+  padding: var(--k-segmented-inset, var(--k-segmented-inset-default));
   /* نسخهٔ ۲: ریل پُرزمینه بدون حاشیه؛ گزینهٔ انتخاب‌شده فقط زمینهٔ روشن‌تر می‌گیرد */
   border: 0;
   border-radius: var(--k-radius-control);
@@ -31,7 +31,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--k-space-1_5);
-  block-size: calc(var(--_h) - 6px);
+  block-size: calc(var(--_h) - 2 * var(--k-segmented-inset, var(--k-segmented-inset-default)));
   padding-inline: var(--k-space-3);
   border-radius: calc(var(--k-radius-control) - 4px);
   color: var(--k-text-tertiary);
@@ -54,7 +54,7 @@
 .k-segmented { position: relative; isolation: isolate; }
 .k-segmented__indicator {
   position: absolute;
-  inset-block: 3px;
+  inset-block: var(--k-segmented-inset, var(--k-segmented-inset-default));
   left: var(--_ix);
   inline-size: var(--_iw);
   z-index: -1;

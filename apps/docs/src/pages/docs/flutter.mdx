@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Docs.astro
 title: Flutter
-description: پکیج kashi برای Flutter؛ تم Material از توکن‌های کاشی، فونت کاشی، دیت‌پیکر شمسی و فیلدهای فارسی (کد ملی، کارت، شبا، موبایل، مبلغ).
+description: پکیج kashi برای Flutter؛ تم Material از توکن‌های کاشی، فونت کاشی، فرم‌ها، دیالوگ و منو، زبانه‌ها، جدول داده، دیت‌پیکر شمسی و فیلدهای فارسی، پیکسل‌به‌پیکسل مثل وب.
 ---
 
 پکیج `kashi` کاشی را به اپ‌های Flutter می‌آورد: همان رنگ‌ها، گردی‌ها و تایپوگرافیِ وب، فونت کاشی در ۹ وزن، ابزارهای فارسی (تاریخ شمسی، ارقام، کد ملی، کارت، شبا، موبایل، عدد به حروف)، فیلدهای فارسی و دیت‌پیکر شمسی. رنگ‌ها از همان فایل توکن‌های وب ساخته می‌شوند، پس اپ موبایل و سایت همیشه یک‌جور می‌مانند.
@@ -32,7 +32,7 @@ void main() => runApp(MaterialApp(
 
 ## یکی با وب، پیکسل‌به‌پیکسل
 
-رنگ‌ها، فاصله‌ها، گردی‌ها، اندازهٔ کنترل‌ها (ارتفاع دکمه و فیلد، فاصلهٔ برچسب، روز تقویم، حلقهٔ فوکوس) و حرکت از همان فایل توکن‌هایی ساخته می‌شوند که CSS کاشی از آن ساخته می‌شود (`--k-control-*`). تست‌های پکیج اندازه‌های واقعی را با فونت کاشی می‌سنجند و با اندازه‌های همان کامپوننت روی وب مقایسه می‌کنند: دکمه ۴۰، فیلد ۴۰ با ۶ پیکسل فاصله از برچسب، تقویم ۲۹۴ با روزهای ۴۰ پیکسلی. تنها تفاوت: Flutter ارتفاع هر خط متن را به پیکسل کامل بالا گرد می‌کند (۲۲٫۹۵ ← ۲۳).
+رنگ‌ها، فاصله‌ها، گردی‌ها، اندازهٔ کنترل‌ها (ارتفاع دکمه و فیلد، فاصلهٔ برچسب، روز تقویم، حلقهٔ فوکوس) و حرکت از همان فایل توکن‌هایی ساخته می‌شوند که CSS کاشی از آن ساخته می‌شود (`--k-control-*`). تست‌های پکیج اندازه‌های واقعی را با فونت کاشی می‌سنجند و با اندازه‌های همان کامپوننت روی وب مقایسه می‌کنند: دکمه ۴۰، فیلد ۴۰ با ۶ پیکسل فاصله از برچسب، تقویم ۲۹۴ با روزهای ۴۰ پیکسلی. تنها تفاوت: Flutter ارتفاع هر خط متن را به پیکسل کامل گرد می‌کند (۲۲٫۹۵ ← ۲۳)، پس در کامپوننت‌های چندخطی ممکن است کمتر از یک پیکسل در هر خط فرق باشد.
 
 ```dart
 KashiButton(variant: KashiButtonVariant.primary, label: 'پرداخت', onPressed: pay);   // .k-btn--primary
@@ -42,6 +42,97 @@ KashiField(label: 'ایمیل', builder: (context, d) => TextField(decoration: d
 ```
 
 `FilledButton`، `OutlinedButton` و `TextButton` خود Flutter هم در تم کاشی همان اندازه و رنگ‌های primary، secondary و tertiary را دارند.
+
+اندازه‌هایی که تست‌ها با وب مقایسه می‌کنند (همان HTML روی kashi.sepantapouya.com، با `getBoundingClientRect`):
+
+| کامپوننت | وب | Flutter |
+|---|---|---|
+| سلکت و فهرست گزینه‌ها | ۴۰؛ فهرست ۶ پیکسل پایین‌تر، گزینه‌های ۴۰ | یکسان |
+| چک‌باکس، رادیو، سوییچ | ۱۸ (lg ۲۰)؛ سوییچ ۳۶×۲۰ | یکسان |
+| متن چندخطی | ۱۵۳٫۲۵ | یکسان |
+| کد یکبار مصرف | ۵۲×۵۹٫۸، فاصلهٔ ۸ | یکسان |
+| دیالوگ sm | ۳۸۴ پهنا، ۲۱۵٫۷ ارتفاع، آیکون ۴۸ | ۳۸۴، ۲۱۵٫۷ ± گرد شدن خط‌ها |
+| اعلان (toast) | ۸۵، آیکون ۱۹ پیکسل پایین‌تر | یکسان |
+| راهنما (tooltip) | ۳۱٫۲، ۸ پیکسل بالای دکمه | ۳۱، ۸ |
+| منو | ۶ پیکسل پایین دکمه، ۱۹۲ پهنا، آیتم‌های ۳۶ | یکسان |
+| زبانه‌ها | ۴۰ (segmented ۳۶ روی ریل ۴۲) | یکسان |
+| نشان (badge) | ۲۷ (sm ۲۴، lg ۳۱) | یکسان |
+| هشدار (alert) | ۸۹ (sm ۵۲٫۵) | یکسان |
+| حالت خالی | ۲۸۰٫۷۵ | یکسان ± گرد شدن خط‌ها |
+| آکاردئون | سرتیتر ۶۶٫۲۵، فاصلهٔ ۱۲ | یکسان |
+| جدول | سرتیتر ۹۴٫۲۵، کل ۲۵۰٫۱۶ | یکسان |
+| صفحه‌بندی | صفحه‌های ۴۰ با فاصلهٔ ۲ | یکسان |
+
+## فرم‌ها
+
+```dart
+KashiSelect<String>(label: 'شهر', value: city, onChanged: (v) => setState(() => city = v),
+    options: const [KashiOption('tehran', 'تهران'), KashiOption('shiraz', 'شیراز')]);   // ↑↓، Home/End، تایپ برای پرش
+KashiCheckbox(value: terms, onChanged: (v) => ..., label: 'قوانین را می‌پذیرم');     // value: null یعنی نیمه‌انتخاب
+KashiSwitch(value: on, onChanged: (v) => ..., label: 'خبرنامه');
+KashiRadioGroup<String>(legend: 'روش ارسال', value: ship, onChanged: ..., layout: KashiRadioLayout.cards,
+    options: const [KashiRadioOption('post', 'پست'), KashiRadioOption('courier', 'پیک')]);
+KashiTextarea(label: 'توضیحات', maxLength: 200);                                   // شمارندهٔ «۱۲ / ۲۰۰»
+KashiOtp(length: 6, onCompleted: verify);                                          // چسباندن کد و ارقام فارسی
+KashiNumberInput(label: 'تعداد', value: 2, min: 1, max: 10, onChanged: ...);       // ↑↓ و PageUp/PageDown
+KashiPriceRange(min: 0, max: 5000000, values: (200000, 1800000), onChanged: ...);
+KashiTimeField(label: 'ساعت', onChanged: (TimeOfDay? t) {});                       // یا showKashiTimePicker
+JalaliDateRangeField(label: 'بازهٔ تاریخ', onChanged: (JalaliRange? r) {});         // یا showJalaliDateRangePicker
+```
+
+## پنجره‌ها، اعلان و منو
+
+```dart
+showKashiDialog(context, builder: (ctx) => KashiDialog(title: 'ایمیل را تأیید کنید', actions: [...]));
+final ok = await showKashiConfirm(context, title: 'حذف شود؟', confirmLabel: 'حذف', danger: true);
+showKashiDrawer(context, title: 'فیلترها', builder: (_) => filters);                 // از سمت پایان (چپ در فارسی)
+showKashiBottomSheet(context, title: 'اشتراک', builder: (_) => share);              // دستگیره و کشیدن برای بستن
+
+MaterialApp(builder: (context, child) => KashiToaster(child: child!), ...);
+showKashiToast(context, 'ذخیره شد', tone: KashiTone.success);                      // ۵ ثانیه، با hover مکث می‌کند
+
+KashiTooltip(message: 'کپی', shortcut: '⌘C', child: button);
+KashiPopover(title: 'درباره', content: '...', builder: (context, toggle, open) => KashiButton(label: 'درباره', onPressed: toggle));
+KashiMenu(items: [KashiMenuItem('ویرایش', onSelected: edit), const KashiMenuDivider(), KashiMenuItem('حذف', danger: true, onSelected: remove)],
+    builder: (context, toggle, open) => KashiButton(label: 'گزینه‌ها', onPressed: toggle));
+```
+
+Esc همه را می‌بندد، فوکوس داخل دیالوگ می‌ماند و صفحه‌خوان عنوان را می‌خواند.
+
+## نمایش
+
+```dart
+KashiTabs(index: i, onChanged: (v) => setState(() => i = v), variant: KashiTabsVariant.line,
+    tabs: const [KashiTab('نمای کلی'), KashiTab('گزارش', badge: '۳')], children: [overview, report]);
+KashiSegmentedControl<String>(value: range, onChanged: ..., options: const [KashiSegment('day', 'روز'), KashiSegment('week', 'هفته')]);
+KashiBadge('جدید', tone: KashiTone.brand);
+KashiAlert(tone: KashiTone.error, title: 'پرداخت ناموفق بود', description: '...', onClose: close);
+KashiBanner(title: 'تازه:', text: 'گزارش‌های ماهانه اضافه شد.', tone: KashiTone.brand);
+KashiAvatar(name: 'سارا احمدی', status: KashiAvatarStatus.online);                // حروف اول «س‌ا»
+KashiAvatarGroup(names: team, max: 4);                                             // «+۳»
+KashiDivider(label: 'یا');
+KashiSkeleton.text(lines: 3);
+KashiProgress(value: 0.4, label: 'بارگذاری');   KashiProgressRing(value: 0.72);   KashiSpinner();
+KashiEmptyState(preset: KashiEmptyPreset.noResults, actions: [...]);
+KashiAccordion(single: true, items: [KashiAccordionItem(title: 'ارسال چقدر طول می‌کشد؟', child: Text('...'))]);
+```
+
+## جدول داده و صفحه‌بندی
+
+```dart
+KashiDataTable<Order>(
+  caption: 'سفارش‌ها',
+  rows: orders,
+  rowId: (o) => o.id,
+  selectable: true,                     // چک‌باکس هر ردیف و «انتخاب همه»
+  pageSize: 10,                         // صفحه‌بندی زیر جدول
+  columns: [
+    KashiColumn(key: 'name', header: 'مشتری', value: (o) => o.name, sortable: true),
+    KashiColumn(key: 'amount', header: 'مبلغ', value: (o) => o.amount, numeric: true, sortable: true),   // «۱۲۰٬۰۰۰»
+  ],
+);
+KashiPagination(page: 5, total: 10, onChanged: (p) {});
+```
 
 ## فیلدهای فارسی
 
