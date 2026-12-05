@@ -89,6 +89,7 @@ final class Kashi_Blocks {
 				'docs'       => $def['docs'],
 				'attributes' => $attributes,
 				'properties' => $def['properties'],
+				'example'    => (string) $def['content'],
 			);
 		}
 		wp_add_inline_script(
@@ -138,6 +139,23 @@ final class Kashi_Blocks {
 	}
 
 	/**
+	 * Inner HTML of a block. A new block starts with the docs example as its content; once JSON properties are set
+	 * and that example is left untouched, it is dropped, since components such as the data table prefer light-DOM
+	 * children over their columns and rows.
+	 *
+	 * @param array  $def     Element definition.
+	 * @param string $content The block's inner HTML.
+	 * @param string $props   The block's JSON properties.
+	 * @return string
+	 */
+	public static function content( $def, $content, $props ) {
+		if ( '' !== trim( (string) $props ) && trim( (string) $content ) === trim( (string) $def['content'] ) ) {
+			return '';
+		}
+		return (string) $content;
+	}
+
+	/**
 	 * Front-end HTML of a block.
 	 *
 	 * @param string $tag        Element tag.
@@ -150,12 +168,9 @@ final class Kashi_Blocks {
 			return '';
 		}
 		$values  = array_intersect_key( $attributes, $def['attributes'] );
-		$inner   = Kashi_Renderer::render(
-			$tag,
-			$values,
-			isset( $attributes['kashiContent'] ) ? $attributes['kashiContent'] : '',
-			isset( $attributes['kashiProps'] ) ? $attributes['kashiProps'] : ''
-		);
+		$props   = isset( $attributes['kashiProps'] ) ? $attributes['kashiProps'] : '';
+		$content = isset( $attributes['kashiContent'] ) ? $attributes['kashiContent'] : '';
+		$inner   = Kashi_Renderer::render( $tag, $values, self::content( $def, $content, $props ), $props );
 		$wrapper = get_block_wrapper_attributes( array( 'class' => 'kashi-block kashi-block--' . $def['slug'] ) );
 		return '<div ' . $wrapper . '>' . $inner . '</div>';
 	}

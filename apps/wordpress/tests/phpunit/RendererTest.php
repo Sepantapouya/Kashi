@@ -89,4 +89,13 @@ final class RendererTest extends TestCase {
 		$this->assertTrue( $clean['woo_mobile'] );
 		$this->assertArrayNotHasKey( 'extra', $clean );
 	}
+
+	public function test_block_drops_the_untouched_example_once_json_properties_are_set(): void {
+		$def     = Kashi_Registry::get( 'kashi-data-table' );
+		$example = $def['content'];
+		$this->assertNotSame( '', $example );
+		$this->assertSame( $example, Kashi_Blocks::content( $def, $example, '' ) );
+		$this->assertSame( '', Kashi_Blocks::content( $def, $example, '{"rows":[]}' ) );
+		$this->assertSame( '<table></table>', Kashi_Blocks::content( $def, '<table></table>', '{"rows":[]}' ) );
+	}
 }

@@ -54,7 +54,12 @@
 				html += ' data-kashi-props="' + escapeAttr( attributes.kashiProps ) + '"';
 			} catch ( e ) {}
 		}
-		return html + '>' + ( attributes.kashiContent || '' ) + '</' + block.tag + '>';
+		// Like Kashi_Blocks::content(): with JSON properties set, the untouched docs example is dropped.
+		var content = attributes.kashiContent || '';
+		if ( attributes.kashiProps && content.trim() === ( block.example || '' ).trim() ) {
+			content = '';
+		}
+		return html + '>' + content + '</' + block.tag + '>';
 	}
 
 	function Preview( props ) {
