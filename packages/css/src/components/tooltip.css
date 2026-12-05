@@ -20,7 +20,7 @@
   box-shadow: var(--k-shadow-lg);
   font-size: var(--k-text-xs);
   font-weight: var(--k-weight-medium);
-  line-height: 1.6;
+  line-height: var(--k-leading-cozy);
   text-align: center;
   translate: 50% 0;
   pointer-events: auto;

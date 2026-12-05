@@ -13,6 +13,9 @@ analyzer:
   exclude:
     - build/**
     - web/**
+  errors:
+    # see ../analysis_options.yaml: package:flutter/material.dart is deprecated from Flutter 3.50
+    deprecated_member_use: ignore
 
 linter:
   # The lint rules applied to this project can be customized in the

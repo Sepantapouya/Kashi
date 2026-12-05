@@ -1,5 +1,13 @@
-## Unreleased
+## 0.2.0
 
+Every component below is measured against the same markup on kashi.sepantapouya.com in the tests (`test/metrics_test.dart`); sizes, spacing, radii, colors, the focus ring and the keyboard match the web. The only difference left is that Flutter rounds each line of text to a whole pixel.
+
+- Forms: `KashiSelect` (listbox, type-ahead), `KashiCheckbox` (indeterminate), `KashiRadioGroup` (stacked, inline, cards), `KashiSwitch`, `KashiTextarea` (counter, auto-resize), `KashiOtp`, `KashiNumberInput`, `KashiRangeSlider`, `KashiPriceRange`, `KashiTimeClock` / `KashiTimeField` / `showKashiTimePicker`, `JalaliDateRangeField` / `showJalaliDateRangePicker` with presets.
+- Overlays: `showKashiDialog`, `KashiDialog`, `showKashiConfirm`, `showKashiDrawer`, `showKashiBottomSheet`, `KashiToaster` / `showKashiToast`, `KashiTooltip`, `KashiPopover`, `KashiMenu`.
+- Display: `KashiTabs` (line, pill, segmented, with the sliding indicator), `KashiSegmentedControl`, `KashiBadge`, `KashiAlert`, `KashiBanner`, `KashiAvatar` / `KashiAvatarGroup`, `KashiDivider`, `KashiSkeleton`, `KashiProgress` / `KashiProgressRing` / `KashiSpinner`, `KashiEmptyState`, `KashiAccordion`.
+- Data: `KashiDataTable` (sorting, row selection, pages, Persian digits) and `KashiPagination`.
+- `KashiStrings` gained the texts of these components (from `@kashi-ui/persian`), in Persian and English.
+- New tokens, also used by the CSS: `KashiColors.backdrop`, `KashiBreakpoint`, `KashiLeading.snug` / `.cozy`, dialog, drawer, menu, empty-state and segmented sizes.
 - `BillIdField` and `PaymentIdField`: Iranian bill and payment IDs with both check digits, the bill type and the amount, like the web.
 - Utilities: `isValidBillId`, `billService`, `parseBill`, `isValidPaymentId`; `jalaliSeason`, `seasonRange`, `fiscalYearRange`, `fiscalYearOf`; Persian search with finglish and Arabic letters (`normalizeForSearch`, `persianMatch`, `persianFilter`).
 

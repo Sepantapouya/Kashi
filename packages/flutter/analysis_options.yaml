@@ -3,6 +3,10 @@ analyzer:
   exclude:
     - example/build/**
     - build/**
+  errors:
+    # Flutter 3.50 moved Material to package:material_ui and deprecates package:flutter/material.dart; the package
+    # still supports Flutter 3.24+, where material_ui does not exist, so keep the old import until the minimum moves.
+    deprecated_member_use: ignore
 linter:
   rules:
     curly_braces_in_flow_control_structures: false

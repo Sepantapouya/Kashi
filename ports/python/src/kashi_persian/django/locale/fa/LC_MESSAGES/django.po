@@ -1,0 +1,63 @@
+# Persian translations for kashi-persian (Django).
+# Generated from the Kashi messages (packages/persian/src/messages*.ts); keep in sync — tests/test_django.py checks it.
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: fa\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: kashi_persian/django/validators.py (nationalId)
+msgid "Invalid national ID."
+msgstr "کد ملی معتبر نیست."
+
+#: kashi_persian/django/validators.py (legalId)
+msgid "Invalid company ID."
+msgstr "شناسهٔ ملی معتبر نیست."
+
+#: kashi_persian/django/validators.py (economicCode)
+msgid "Invalid economic code; enter a national ID, company ID or the old 12-digit code."
+msgstr "کد اقتصادی معتبر نیست؛ کد ملی، شناسهٔ ملی یا کد ۱۲ رقمی قدیمی را وارد کنید."
+
+#: kashi_persian/django/validators.py (taxId)
+msgid "An invoice tax ID has 22 Latin letters and digits."
+msgstr "شمارهٔ مالیاتی فاکتور باید ۲۲ نویسه از ارقام و حروف لاتین باشد."
+
+#: kashi_persian/django/validators.py (card)
+msgid "Invalid card number."
+msgstr "شماره کارت معتبر نیست."
+
+#: kashi_persian/django/validators.py (iban)
+msgid "Invalid IBAN."
+msgstr "شماره شبا معتبر نیست."
+
+#: kashi_persian/django/validators.py (mobile)
+msgid "Invalid mobile number."
+msgstr "شماره موبایل معتبر نیست."
+
+#: kashi_persian/django/validators.py (landline)
+msgid "Invalid phone number."
+msgstr "شمارهٔ تلفن ثابت معتبر نیست."
+
+#: kashi_persian/django/validators.py (postal)
+msgid "Invalid postal code."
+msgstr "کد پستی معتبر نیست."
+
+#: kashi_persian/django/validators.py (billId)
+msgid "Invalid bill ID; read it from the bill again."
+msgstr "شناسهٔ قبض معتبر نیست؛ آن را از روی قبض دوباره بخوانید."
+
+#: kashi_persian/django/validators.py (paymentId)
+msgid "This payment ID doesn't match the bill ID."
+msgstr "شناسهٔ پرداخت با این شناسهٔ قبض جور نیست."
+
+#: kashi_persian/django/validators.py (sayad)
+msgid "A Sayad ID has 16 digits."
+msgstr "شناسهٔ صیادی باید ۱۶ رقم باشد."
+
+#: kashi_persian/django/validators.py (plate)
+msgid "Invalid license plate."
+msgstr "پلاک خودرو معتبر نیست."
+
+#: kashi_persian/django/validators.py (jalaliDate)
+msgid "Invalid date; enter it like 1403/05/12."
+msgstr "این تاریخ معتبر نیست؛ آن را به شکل ۱۴۰۳/۰۵/۱۲ وارد کنید."

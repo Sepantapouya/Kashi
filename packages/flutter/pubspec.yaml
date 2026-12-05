@@ -1,6 +1,6 @@
 name: kashi
-description: "Kashi for Flutter: the Persian, RTL-first design system. Material themes from Kashi's tokens, the Kashi typeface, a Jalali date picker and Persian fields (national ID, card, IBAN, mobile, price)."
-version: 0.1.0
+description: "Kashi for Flutter: the Persian, RTL-first design system, pixel for pixel like the web. Forms, dialogs, menus, tabs, a data table, the Jalali date picker and Persian fields."
+version: 0.2.0
 homepage: https://kashi.sepantapouya.com/docs/flutter
 repository: https://github.com/Sepantapouya/Kashi/tree/main/packages/flutter
 issue_tracker: https://github.com/Sepantapouya/Kashi/issues
