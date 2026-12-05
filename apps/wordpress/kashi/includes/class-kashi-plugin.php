@@ -40,6 +40,8 @@ final class Kashi_Plugin {
 		require_once $dir . 'class-kashi-settings.php';
 		require_once $dir . 'class-kashi-assets.php';
 		require_once $dir . 'class-kashi-renderer.php';
+		require_once $dir . 'class-kashi-validation.php';
+		require_once $dir . 'class-kashi-fields.php';
 		require_once $dir . 'class-kashi-shortcodes.php';
 		require_once $dir . 'class-kashi-blocks.php';
 
@@ -68,6 +70,18 @@ final class Kashi_Plugin {
 		if ( did_action( 'elementor/loaded' ) ) {
 			require_once $dir . 'class-kashi-elementor.php';
 			Kashi_Elementor::init();
+		}
+		if ( defined( 'WPCF7_VERSION' ) ) {
+			require_once $dir . 'class-kashi-cf7.php';
+			Kashi_CF7::init();
+		}
+		if ( defined( 'ELEMENTOR_PRO_VERSION' ) ) {
+			require_once $dir . 'class-kashi-elementor-forms.php';
+			Kashi_Elementor_Forms::init();
+		}
+		if ( class_exists( 'WooCommerce' ) ) {
+			require_once $dir . 'class-kashi-woocommerce.php';
+			Kashi_WooCommerce::init();
 		}
 	}
 }

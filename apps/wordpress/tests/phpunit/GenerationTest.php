@@ -79,4 +79,9 @@ final class GenerationTest extends TestCase {
 		$this->assertSame( '<kashi-mobile label="موبایل" required data-theme="light"></kashi-mobile>', $html );
 	}
 
+	public function test_every_form_field_kind_is_a_kashi_element(): void {
+		foreach ( Kashi_Fields::kinds() as $kind => $field ) {
+			$this->assertNotNull( Kashi_Registry::get( $field['tag'] ), "$kind uses {$field['tag']}, which is not an element" );
+		}
+	}
 }
