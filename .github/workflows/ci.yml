@@ -106,6 +106,9 @@ jobs:
           for u in / /plain/ /kashi-blocks/ /kashi-elementor/ /kashi-cf7/; do
             echo "$u -> $($C -o /dev/null -w '%{http_code}' "http://127.0.0.1:9400$u")" >> diag.log
           done
+          # برای عیب‌یابی: بلوک‌ها همان‌طور که در پایگاه داده ذخیره شده‌اند و تگ‌هایی که وردپرس از آن‌ها ساخته
+          cat playground/blocks-saved.txt >> diag.log 2>/dev/null || echo "no blocks-saved.txt" >> diag.log
+          $C http://127.0.0.1:9400/kashi-blocks/ | grep -o '<kashi-[a-z-]*[^>]*>' >> diag.log || true
           code=$($C -o /dev/null -w '%{http_code}' http://127.0.0.1:9400/plain/ || true)
           [ "$code" = "200" ] || { echo "/plain/ answered $code"; exit 1; }
       - name: e2e in WordPress Playground (blocks, shortcodes, Elementor, Contact Form 7)

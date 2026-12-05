@@ -62,6 +62,18 @@ kashi_demo_page(
 	'<!-- wp:kashi/data-table {"caption":"سفارش‌ها","kashiProps":"' . str_replace( '"', '"', '{"columns":[{"key":"name","label":"نام"},{"key":"city","label":"شهر"}],"rows":[{"name":"سارا","city":"تبریز"},{"name":"رضا","city":"شیراز"}]}' ) . '"} /-->'
 );
 
+// For CI diagnostics: the saved content and the attributes WordPress parses from it.
+$kashi_blocks_page = get_page_by_path( 'kashi-blocks' );
+if ( $kashi_blocks_page && is_writable( __DIR__ ) ) {
+	$parsed = array_map(
+		static function ( $b ) {
+			return $b['blockName'] . ' ' . wp_json_encode( $b['attrs'], JSON_UNESCAPED_UNICODE );
+		},
+		array_filter( parse_blocks( $kashi_blocks_page->post_content ), static fn( $b ) => null !== $b['blockName'] )
+	);
+	file_put_contents( __DIR__ . '/blocks-saved.txt', $kashi_blocks_page->post_content . "\n--- parsed:\n" . implode( "\n", $parsed ) . "\n" );
+}
+
 // Shortcodes.
 kashi_demo_page(
 	'kashi-shortcodes',
