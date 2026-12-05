@@ -101,16 +101,18 @@ jobs:
             grep -q "Ready!" playground.log && break
             sleep 5
           done
-          # کد پاسخ چند نشانی برای عیب‌یابی (در annotation نشان داده می‌شود)
-          for u in / /plain/ "/?pagename=plain" /kashi-blocks/ /wp-admin/; do
-            echo "$u -> $(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "http://127.0.0.1:9400$u")" >> diag.log
+          # Playground اول کوکی می‌گذارد و به همان نشانی 302 می‌دهد؛ curl باید کوکی نگه دارد
+          C="curl -s -L -c jar.txt -b jar.txt"
+          for u in / /plain/ /kashi-blocks/ /kashi-elementor/ /kashi-cf7/; do
+            echo "$u -> $($C -o /dev/null -w '%{http_code}' "http://127.0.0.1:9400$u")" >> diag.log
           done
-          curl -sL "http://127.0.0.1:9400/plain/" | head -c 1500 >> diag.log || true
-          code=$(curl -sL -o /dev/null -w '%{http_code}' http://127.0.0.1:9400/plain/ || true)
+          code=$($C -o /dev/null -w '%{http_code}' http://127.0.0.1:9400/plain/ || true)
           [ "$code" = "200" ] || { echo "/plain/ answered $code"; exit 1; }
       - name: e2e in WordPress Playground (blocks, shortcodes, Elementor, Contact Form 7)
         working-directory: apps/wordpress
-        run: npm run test:e2e 2>&1 | tee e2e.log; exit ${PIPESTATUS[0]}
+        run: |
+          cat diag.log
+          npm run test:e2e 2>&1 | tee e2e.log; exit ${PIPESTATUS[0]}
       - name: Show Playground and e2e logs
         if: failure()
         working-directory: apps/wordpress
