@@ -1,0 +1,39 @@
+<?xml version="1.0"?>
+<ruleset name="Kashi WordPress plugin">
+	<description>WordPress Coding Standards for the Kashi plugin.</description>
+
+	<file>./kashi</file>
+	<!-- Generated at build time or copied from ports/php (which follows PSR-12 and is tested there). -->
+	<exclude-pattern>./kashi/generated/*</exclude-pattern>
+	<exclude-pattern>./kashi/lib/*</exclude-pattern>
+	<exclude-pattern>./kashi/assets/vendor/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg value="sp"/>
+	<arg name="colors"/>
+
+	<config name="minimum_supported_wp_version" value="6.5"/>
+	<config name="testVersion" value="8.1-"/>
+
+	<rule ref="WordPress">
+		<!-- Class files are named class-kashi-*.php; that is what this sniff wants, but it also wants one class per file name for generated widget classes. -->
+		<exclude name="Universal.Files.SeparateFunctionsFromOO.Mixed"/>
+	</rule>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="kashi"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="kashi"/>
+			</property>
+		</properties>
+	</rule>
+</ruleset>

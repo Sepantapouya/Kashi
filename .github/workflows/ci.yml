@@ -54,6 +54,55 @@ jobs:
             (cd packages/$p && npm pack --dry-run --json > /dev/null)
           done
 
+  wordpress:
+    name: WordPress plugin (WPCS, PHPUnit, e2e, zip)
+    # افزونهٔ وردپرس از @kashi-ui/elements/manifest.json ساخته می‌شود؛ test/sync.test.mjs شکست می‌خورد اگر
+    # عنصری در manifest باشد و در افزونه (بلوک، شورت‌کد، ویجت المنتور) نباشد. e2e در WordPress Playground (بدون Docker).
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.1"
+          tools: composer:v2
+          coverage: none
+      - run: npm ci
+      - run: npm run build
+      - name: Plugin matches the manifest
+        run: node --test apps/wordpress/test/*.test.mjs
+      - name: Composer (PHPUnit, WPCS)
+        working-directory: apps/wordpress
+        run: composer install --no-interaction --no-progress --prefer-dist
+      - name: WordPress Coding Standards
+        working-directory: apps/wordpress
+        run: vendor/bin/phpcs
+      - name: PHPUnit
+        working-directory: apps/wordpress
+        run: vendor/bin/phpunit
+      - name: Plugin zip
+        run: npm run wordpress:zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: kashi-wordpress-plugin
+          path: apps/wordpress/dist/kashi.zip
+          retention-days: 30
+      - run: npx playwright install --with-deps chromium
+      - name: e2e in WordPress Playground (blocks, shortcodes, Elementor, Contact Form 7)
+        working-directory: apps/wordpress
+        run: npm run test:e2e
+      - name: Upload e2e report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: wordpress-e2e-report
+          path: apps/wordpress/playwright-report
+          retention-days: 7
+
   flutter:
     name: Flutter package (kashi)
     # توکن‌های Dart از همان tokens.js ساخته می‌شوند و باید با آن هم‌خوان باشند

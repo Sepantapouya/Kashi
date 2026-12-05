@@ -1,0 +1,14 @@
+{
+  "name": "kashi-wordpress",
+  "private": true,
+  "description": "افزونهٔ وردپرس کاشی؛ ساخته‌شده از @kashi-ui/elements/manifest.json",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "zip": "node scripts/zip.mjs",
+    "test": "node --test test/*.test.mjs",
+    "playground": "npx --yes @wp-playground/cli@3.1.67 server --port=9400 --mount=./kashi:/wordpress/wp-content/plugins/kashi --mount=./playground:/kashi-playground --blueprint=./playground/blueprint.json",
+    "test:e2e": "playwright test -c e2e/playwright.config.mjs"
+  },
+  "license": "MIT"
+}

@@ -3,6 +3,7 @@
 //
 //   node ports/build-data.mjs          → فایل‌های داده را بازنویسی می‌کند
 //   node ports/build-data.mjs --check  → اگر یکی کهنه باشد خطا می‌دهد
+// نسخهٔ پایتون (pyproject.toml و __init__.py) را هم از ports/VERSION پر می‌کند.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
@@ -210,6 +211,17 @@ const outputs = {
   "ports/go/persian/data.go": go(),
   "ports/php/src/Data.php": php(),
 };
+
+// نسخهٔ هر سه پورت در ports/VERSION است؛ نسخهٔ پایتون از همان پر می‌شود (PHP و Go نسخه را از تگ می‌گیرند)
+const VERSION = readFileSync(root("ports/VERSION"), "utf8").trim();
+if (!/^\d+\.\d+\.\d+$/.test(VERSION)) throw new Error(`ports/VERSION is not x.y.z: ${VERSION}`);
+const withVersion = (file, re, line) => {
+  const text = readFileSync(root(file), "utf8");
+  if (!re.test(text)) throw new Error(`no version line in ${file}`);
+  outputs[file] = text.replace(re, line);
+};
+withVersion("ports/python/pyproject.toml", /^version = ".*"$/m, `version = "${VERSION}"`);
+withVersion("ports/python/src/kashi_persian/__init__.py", /^__version__ = ".*"$/m, `__version__ = "${VERSION}"`);
 
 let stale = false;
 for (const [file, text] of Object.entries(outputs)) {
