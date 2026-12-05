@@ -1,0 +1,66 @@
+<?php
+/**
+ * Plugin bootstrap.
+ *
+ * @package Kashi
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Loads every part of the plugin and wires the hooks.
+ */
+final class Kashi_Plugin {
+
+	/**
+	 * Singleton.
+	 *
+	 * @var Kashi_Plugin|null
+	 */
+	private static $instance = null;
+
+	/**
+	 * The one instance.
+	 *
+	 * @return Kashi_Plugin
+	 */
+	public static function instance() {
+		if ( null === self::$instance ) {
+			self::$instance = new self();
+		}
+		return self::$instance;
+	}
+
+	/**
+	 * Loads the files and registers hooks.
+	 */
+	private function __construct() {
+		$dir = KASHI_DIR . 'includes/';
+		require_once $dir . 'class-kashi-registry.php';
+		require_once $dir . 'class-kashi-settings.php';
+		require_once $dir . 'class-kashi-assets.php';
+		require_once $dir . 'class-kashi-renderer.php';
+		require_once $dir . 'class-kashi-shortcodes.php';
+
+		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
+
+		Kashi_Settings::init();
+		Kashi_Assets::init();
+		Kashi_Shortcodes::init();
+
+		add_action( 'plugins_loaded', array( $this, 'integrations' ) );
+	}
+
+	/**
+	 * Loads translations shipped with the plugin (wordpress.org language packs win when present).
+	 */
+	public function load_textdomain() {
+		load_plugin_textdomain( 'kashi', false, dirname( plugin_basename( KASHI_FILE ) ) . '/languages' );
+	}
+
+	/**
+	 * Integrations with other plugins, loaded only when those plugins are active.
+	 */
+	public function integrations() {
+	}
+}
