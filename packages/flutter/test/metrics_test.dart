@@ -366,4 +366,185 @@ void main() {
       expect(panel.height, moreOrLessEquals(87, epsilon: 1)); // web 87
     });
   });
+
+  // Measured on kashi.sepantapouya.com with the same markup (see the "web vs Flutter" table in CHANGELOG.md).
+  group('display matches the web', () {
+    testWidgets('tabs: line 40 + 1px rule, tabs 16 apart; pill 4 apart; segmented rail 42 with 36px tabs', (tester) async {
+      for (final v in KashiTabsVariant.values) {
+        await tester.pumpWidget(app(KashiTabs(key: ValueKey(v), variant: v, index: 0, onChanged: (_) {}, tabs: const [KashiTab('نمای کلی'), KashiTab('گزارش')])));
+        await tester.pumpAndSettle();
+        final a = tester.getRect(find.ancestor(of: find.text('نمای کلی'), matching: find.byType(AnimatedContainer)).first);
+        final b = tester.getRect(find.ancestor(of: find.text('گزارش'), matching: find.byType(AnimatedContainer)).first);
+        switch (v) {
+          case KashiTabsVariant.line:
+            expect(a.height, 40); // web 40
+            expect(a.left - b.right, 16); // web 16
+            expect(a.width, moreOrLessEquals(59.58, epsilon: 1)); // web 59.58 (4px padding)
+          case KashiTabsVariant.pill:
+            expect(a.height, 40);
+            expect(a.left - b.right, 4); // web 4
+            expect(a.width, moreOrLessEquals(75.58, epsilon: 1)); // web 75.58 (12px padding)
+          case KashiTabsVariant.segmented:
+            expect(a.height, 36); // web 36
+            final rail = tester.getRect(find.ancestor(of: find.text('نمای کلی'), matching: find.byType(Container)).last);
+            expect(rail.height, 42); // web 42
+            expect(a.top - rail.top, 3); // web 3
+        }
+      }
+    });
+
+    testWidgets('segmented control: 34px items on a 40px rail, 2px apart', (tester) async {
+      await tester.pumpWidget(app(KashiSegmentedControl<int>(value: 0, onChanged: (_) {}, options: const [KashiSegment(0, 'روز'), KashiSegment(1, 'هفته')])));
+      await tester.pumpAndSettle();
+      final a = tester.getRect(find.ancestor(of: find.text('روز'), matching: find.byType(AnimatedContainer)).first);
+      final b = tester.getRect(find.ancestor(of: find.text('هفته'), matching: find.byType(AnimatedContainer)).first);
+      expect(a.height, 34); // web 34
+      expect(a.left - b.right, 2); // web 2
+      expect(a.width, moreOrLessEquals(40.9, epsilon: 1)); // web 40.9
+    });
+
+    testWidgets('badge: 27 tall (sm 24, lg 31)', (tester) async {
+      for (final (s, h) in [(KashiBadgeSize.sm, 24.0), (KashiBadgeSize.md, 27.0), (KashiBadgeSize.lg, 31.0)]) {
+        await tester.pumpWidget(app(Row(children: [KashiBadge('جدید', key: ValueKey(s), size: s)])));
+        expect(tester.getSize(find.byType(KashiBadge)).height, h, reason: '$s'); // web 24 / 27 / 31
+      }
+      await tester.pumpWidget(app(const Row(children: [KashiBadge('جدید')])));
+      expect(tester.getSize(find.byType(KashiBadge)).width, moreOrLessEquals(52.1, epsilon: 1)); // web 52.1
+    });
+
+    testWidgets('alert: 16px padding, icon 23px in, title 19 down, 89 tall; sm 52.5', (tester) async {
+      await tester.pumpWidget(app(const SizedBox(width: 400, child: KashiAlert(tone: KashiTone.info, title: 'به‌روزرسانی', description: 'نسخهٔ تازه آماده است.'))));
+      final r = tester.getRect(find.byType(KashiAlert));
+      final icon = tester.getRect(find.byType(KashiGlyph));
+      expect(icon.size, const Size(20, 20));
+      expect(icon.top - r.top, 23); // web 23
+      expect(r.right - icon.right, 23); // web 23
+      expect(tester.getRect(find.text('به‌روزرسانی')).top - r.top, 19); // web 19
+      expect(r.right - tester.getRect(find.text('به‌روزرسانی')).right, 65); // web 65
+      expect(r.height, moreOrLessEquals(89, epsilon: 1)); // web 89
+      await tester.pumpWidget(app(const SizedBox(width: 400, child: KashiAlert(small: true, title: 'به‌روزرسانی'))));
+      final s = tester.getRect(find.byType(KashiAlert));
+      expect(tester.getRect(find.byType(KashiGlyph)).top - s.top, 17); // web 17
+      expect(tester.getRect(find.byType(KashiGlyph)).size, const Size(16, 16));
+      expect(s.height, moreOrLessEquals(52.5, epsilon: 0.5)); // web 52.5
+    });
+
+    testWidgets('banner: 58 tall with a 32px icon tile 13px down', (tester) async {
+      await tester.pumpWidget(app(const SizedBox(width: 500, child: KashiBanner(title: 'تازه:', text: 'متن'))));
+      final r = tester.getRect(find.byType(KashiBanner));
+      expect(r.height, 58); // web 58
+      final tile = tester.getRect(find.ancestor(of: find.byType(KashiGlyph), matching: find.byType(Container)).first);
+      expect(tile.size, const Size(32, 32));
+      expect(tile.top - r.top, 13); // web 13
+      expect(r.right - tile.right, 17); // web 17
+    });
+
+    testWidgets('avatar: 40px, initials at 13.6px, an 11.2px status dot in the end corner', (tester) async {
+      await tester.pumpWidget(app(const Row(children: [KashiAvatar(name: 'سارا احمدی', status: KashiAvatarStatus.online)])));
+      final r = tester.getRect(find.byType(KashiAvatar));
+      expect(r.size, const Size(40, 40));
+      expect(tester.widget<Text>(find.text('س‌ا')).style!.fontSize, moreOrLessEquals(13.6));
+      final dot = tester.getRect(find.ancestor(of: find.byType(Container), matching: find.byType(PositionedDirectional)).first);
+      expect(dot.width, moreOrLessEquals(11.2)); // web 11.2
+      expect(dot.bottom, r.bottom);
+      expect(dot.left, r.left); // the end corner is on the left in RTL
+    });
+
+    testWidgets('divider: 16px margins, a 24.5px label row', (tester) async {
+      await tester.pumpWidget(app(const Column(mainAxisSize: MainAxisSize.min, children: [KashiDivider(label: 'یا')])));
+      expect(tester.getSize(find.byType(KashiDivider)).height, moreOrLessEquals(16 + 24.5 + 16, epsilon: 0.5)); // web 24.5 + 2 × 16
+      await tester.pumpWidget(app(const Column(mainAxisSize: MainAxisSize.min, children: [KashiDivider()])));
+      expect(tester.getSize(find.byType(KashiDivider)).height, 33); // web 1 + 2 × 16
+    });
+
+    testWidgets('progress field: head, 8px, an 8px bar filled to the value', (tester) async {
+      await tester.pumpWidget(app(const KashiProgress(value: 0.4, label: 'بارگذاری')));
+      await tester.pumpAndSettle();
+      final f = tester.getRect(find.byType(KashiProgress));
+      final bar = tester.getRect(find.byType(ClipRRect));
+      expect(bar.height, 8); // web 8
+      expect(bar.top - f.top, moreOrLessEquals(32.5, epsilon: 0.5)); // web 32.5
+      expect(tester.getSize(find.descendant(of: find.byType(FractionallySizedBox), matching: find.byType(DecoratedBox))).width, moreOrLessEquals(bar.width * 0.4)); // web 120 of 300
+      expect(find.text('۴۰٪'), findsOneWidget);
+    });
+
+    testWidgets('empty state: icon tile 48 at 48px, title at 116, 280.75 tall', (tester) async {
+      await tester.pumpWidget(app(SizedBox(width: 500, child: KashiEmptyState(title: 'هنوز چیزی نیست', description: 'اولین مورد را بسازید.', actions: [KashiButton(label: 'ساختن', onPressed: () {})]))));
+      await tester.pumpAndSettle();
+      final r = tester.getRect(find.byType(KashiEmptyState));
+      final tile = tester.getRect(find.ancestor(of: find.byType(Icon), matching: find.byType(Container)).first);
+      expect(tile.size, const Size(48, 48)); // web 48
+      expect(tile.top - r.top, 48); // web 48
+      expect(tester.getRect(find.text('هنوز چیزی نیست')).top - r.top, moreOrLessEquals(116, epsilon: 0.5)); // web 116
+      expect(r.height, moreOrLessEquals(280.75, epsilon: 1.5)); // web 280.75
+      for (final (s, h) in [(KashiEmptySize.sm, 191.9), (KashiEmptySize.lg, 325.2)]) {
+        await tester.pumpWidget(app(SizedBox(width: 500, child: KashiEmptyState(key: ValueKey(s), size: s, title: 'هنوز چیزی نیست', description: 'اولین مورد را بسازید.', actions: [KashiButton(label: 'ساختن', onPressed: () {})]))));
+        await tester.pumpAndSettle();
+        expect(tester.getSize(find.byType(KashiEmptyState)).height, moreOrLessEquals(h, epsilon: 1.5), reason: '$s'); // web
+      }
+    });
+
+    testWidgets('accordion: 66.25 trigger, 50 content, 12 apart; sm 48.5 / 40 / 8', (tester) async {
+      for (final (small, trig, body, gap) in [(false, 66.25, 50.0, 12.0), (true, 48.5, 40.0, 8.0)]) {
+        await tester.pumpWidget(app(SizedBox(
+          width: 500,
+          child: KashiAccordion(key: ValueKey(small), small: small, items: const [
+            KashiAccordionItem(title: 'ارسال چقدر طول می‌کشد؟', initiallyExpanded: true, child: Text('دو تا سه روز کاری.')),
+            KashiAccordionItem(title: 'مرجوعی', child: Text('x')),
+          ]),
+        )));
+        await tester.pumpAndSettle();
+        final first = tester.getRect(find.byType(AnimatedContainer).first);
+        final second = tester.getRect(find.byType(AnimatedContainer).last);
+        expect(first.height, moreOrLessEquals(trig + body, epsilon: 1), reason: 'small $small'); // web 116.25 / 88.5
+        expect(second.top - first.bottom, gap); // web 12 / 8
+        expect(second.height, moreOrLessEquals(trig, epsilon: 0.5)); // web 66.25 / 48.5
+      }
+    });
+  });
+
+  group('data matches the web', () {
+    testWidgets('table: caption 94.25, the checkbox column 42 wide, rows grow around the checkbox like the web', (tester) async {
+      final rows = [
+        {'id': '1', 'name': 'سارا', 'amount': 120000},
+        {'id': '2', 'name': 'علی', 'amount': 90000},
+      ];
+      await tester.pumpWidget(app(SizedBox(
+        width: 600,
+        child: KashiDataTable<Map<String, Object>>(
+          caption: 'سفارش‌ها',
+          description: '۳ سفارش',
+          selectable: true,
+          rows: rows,
+          rowId: (r) => r['id']! as String,
+          columns: [
+            KashiColumn(key: 'name', header: 'نام', value: (r) => r['name'], sortable: true),
+            KashiColumn(key: 'amount', header: 'مبلغ', value: (r) => r['amount'], numeric: true),
+          ],
+        ),
+      )));
+      final t = tester.getRect(find.byType(KashiDataTable<Map<String, Object>>));
+      expect(tester.getRect(find.text('سفارش‌ها')).top - t.top, moreOrLessEquals(21, epsilon: 0.5)); // web 21
+      expect(tester.getRect(find.text('۳ سفارش')).top - t.top, moreOrLessEquals(54.75, epsilon: 1)); // web 54.75
+      final box = tester.getRect(find.byType(KashiCheckbox).at(1));
+      expect(t.right - box.right, 25); // web 25: 1 + 24, the check column has no end padding
+      expect(find.text('۱۲۰٬۰۰۰'), findsOneWidget);
+      // web 253.36: caption 94.25, then rows that grow around the checkbox sitting on the text baseline
+      // Chrome puts the baseline by the font's hhea metrics and Flutter by its OS/2 typo metrics, so a checkbox
+      // standing on the baseline lifts a row ~0.4px less here; with the rounded caption lines that is ~2.4 in all.
+      expect(t.height, moreOrLessEquals(253.36, epsilon: 2.5));
+      expect(tester.getCenter(find.text('سارا')).dy - t.top, moreOrLessEquals(173.55, epsilon: 1.5)); // web 173.55
+      expect(t.bottom - tester.getCenter(find.text('علی')).dy, moreOrLessEquals(27.1, epsilon: 1)); // web 27.1
+    });
+
+    testWidgets('pagination: 40px pages 2px apart, sm buttons 36 tall', (tester) async {
+      await tester.pumpWidget(app(SizedBox(width: 600, child: KashiPagination(page: 5, total: 10, onChanged: (_) {}))));
+      final cur = tester.getRect(find.ancestor(of: find.text('۵'), matching: find.byType(AnimatedContainer)).first);
+      expect(cur.size, const Size(40, 40)); // web 40 × 40
+      final four = tester.getRect(find.ancestor(of: find.text('۴'), matching: find.byType(AnimatedContainer)).first);
+      expect(four.left - cur.right, 2); // web 2
+      expect(tester.getSize(find.ancestor(of: find.text('قبلی'), matching: find.byType(KashiButton))).height, 36); // web 36
+      expect(find.text('…'), findsNWidgets(2));
+    });
+  });
 }

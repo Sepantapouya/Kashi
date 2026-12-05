@@ -205,6 +205,8 @@ export const component = {
   dialog: { width: { md: "30rem", lg: "40rem" }, size: { sm: "24rem", lg: "42rem" }, icon: "3rem" },
   // پهنای کشو: پیش‌فرض و اندازه‌های k-drawer--sm و --lg
   drawer: { width: "26rem", size: { sm: "20rem", lg: "36rem" } },
+  // حالت خالی: کاشی آیکون، بیشینهٔ پهنای توضیح، قطر دایره‌های پشت آیکون و فاصلهٔ آن‌ها
+  empty: { icon: { sm: "2.25rem", md: "3rem", lg: "3.5rem" }, "max-width": { md: "22rem", lg: "26rem" }, rings: "20rem", "ring-gap": "2.4rem" },
   // پهنای هر روز، ارتفاع هر ردیف و پهنای ستون نام کارها در گانت
   gantt: { day: "2.5rem", row: "2.75rem", "label-width": "11rem" },
   heatmap: { cell: "0.75rem" },
@@ -222,6 +224,8 @@ export const component = {
   radio: { size: "1.125rem" },
   rating: { size: { sm: "1.125rem", md: "1.5rem", lg: "2rem" } },
   rte: { "max-height": "28rem" },
+  // فاصلهٔ ریل کنترل بخش‌بندی و زبانه‌های segmented تا گزینه‌ها
+  segmented: { inset: "3px" },
   sched: { height: "36rem" },
   sheet: { height: "50dvh" },
   // ارتفاع کادر امضا

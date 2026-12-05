@@ -373,6 +373,141 @@ void main() {
       expect(tester.getSemantics(find.byType(KashiTooltip)), containsSemantics(tooltip: 'کپی'));
     });
   });
+
+  group('display', () {
+    testWidgets('tabs: tap and arrow keys (mirrored in RTL) change the panel', (tester) async {
+      var index = 0;
+      await tester.pumpWidget(app(StatefulBuilder(
+        builder: (ctx, set) => KashiTabs(
+          index: index,
+          onChanged: (i) => set(() => index = i),
+          tabs: const [KashiTab('یک'), KashiTab('دو'), KashiTab('سه', disabled: true)],
+          children: const [Text('پنل ۱'), Text('پنل ۲'), Text('پنل ۳')],
+        ),
+      )));
+      expect(find.text('پنل ۱'), findsOneWidget);
+      await tester.tap(find.text('دو'));
+      await tester.pumpAndSettle();
+      expect(find.text('پنل ۲'), findsOneWidget);
+      // ← is the next tab in RTL; the disabled one is skipped
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+      await tester.pumpAndSettle();
+      expect(index, 0);
+      await tester.sendKeyEvent(LogicalKeyboardKey.end);
+      await tester.pumpAndSettle();
+      expect(index, 1);
+      expect(tester.getSemantics(find.text('دو')), containsSemantics(isSelected: true));
+    });
+
+    testWidgets('segmented control picks with taps and keys', (tester) async {
+      var v = 'day';
+      await tester.pumpWidget(app(StatefulBuilder(
+        builder: (ctx, set) => KashiSegmentedControl<String>(value: v, onChanged: (x) => set(() => v = x), options: const [KashiSegment('day', 'روز'), KashiSegment('week', 'هفته')]),
+      )));
+      await tester.tap(find.text('هفته'));
+      await tester.pumpAndSettle();
+      expect(v, 'week');
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight); // previous in RTL
+      await tester.pumpAndSettle();
+      expect(v, 'day');
+    });
+
+    testWidgets('accordion opens one section at a time when single', (tester) async {
+      await tester.pumpWidget(app(const KashiAccordion(single: true, items: [
+        KashiAccordionItem(title: 'الف', child: Text('متن الف')),
+        KashiAccordionItem(title: 'ب', child: Text('متن ب')),
+      ])));
+      expect(find.text('متن الف'), findsNothing);
+      await tester.tap(find.text('الف'));
+      await tester.pumpAndSettle();
+      expect(find.text('متن الف'), findsOneWidget);
+      expect(tester.getSemantics(find.text('الف')), containsSemantics(isExpanded: true));
+      await tester.tap(find.text('ب'));
+      await tester.pumpAndSettle();
+      expect(find.text('متن الف'), findsNothing);
+      expect(find.text('متن ب'), findsOneWidget);
+    });
+
+    testWidgets('badge remove, alert close, banner close', (tester) async {
+      final h = tester.ensureSemantics();
+      var removed = false, closed = 0;
+      await tester.pumpWidget(app(Column(children: [
+        KashiBadge('تهران', onRemove: () => removed = true),
+        KashiAlert(title: 'خطا', tone: KashiTone.error, onClose: () => closed++),
+        KashiBanner(text: 'اطلاعیه', onClose: () => closed++),
+      ])));
+      await tester.tap(find.bySemanticsLabel('حذف تهران'));
+      await tester.tap(find.byType(KashiCloseButton).first);
+      await tester.tap(find.byType(KashiCloseButton).last);
+      expect(removed, isTrue);
+      expect(closed, 2);
+      h.dispose();
+    });
+
+    testWidgets('progress semantics, avatar group overflow, empty presets, skeleton', (tester) async {
+      await tester.pumpWidget(app(const Column(children: [
+        KashiProgress(value: 0.25, label: 'آپلود'),
+        KashiProgress(),
+        KashiAvatarGroup(names: ['سارا احمدی', 'علی رضایی', 'مینا', 'رضا', 'نگار', 'حسین'], max: 4),
+        KashiEmptyState(preset: KashiEmptyPreset.noResults, size: KashiEmptySize.sm),
+        KashiSkeleton.text(lines: 2),
+        KashiSpinner(),
+        KashiProgressRing(value: 0.5),
+      ])));
+      await tester.pump(const Duration(seconds: 1));
+      expect(tester.getSemantics(find.bySemanticsLabel('آپلود')), containsSemantics(label: 'آپلود', value: '۲۵٪'));
+      expect(find.text('+۳'), findsOneWidget);
+      expect(find.text('نتیجه‌ای پیدا نشد'), findsOneWidget);
+      expect(find.text('۵۰٪'), findsOneWidget);
+    });
+  });
+
+  group('data', () {
+    final rows = [for (var i = 1; i <= 12; i++) (id: '$i', name: 'ردیف $i', n: 13 - i)];
+    List<KashiColumn<({String id, String name, int n})>> cols() => [
+          KashiColumn(key: 'name', header: 'نام', value: (r) => r.name),
+          KashiColumn(key: 'n', header: 'عدد', value: (r) => r.n, numeric: true, sortable: true),
+        ];
+
+    testWidgets('sorting cycles ascending, descending, none', (tester) async {
+      await tester.pumpWidget(app(SingleChildScrollView(child: KashiDataTable(columns: cols(), rows: rows.take(3).toList(), rowId: (r) => r.id))));
+      double y(String s) => tester.getRect(find.text(s)).top;
+      expect(y('ردیف 1'), lessThan(y('ردیف 3')));
+      await tester.tap(find.text('عدد'));
+      await tester.pumpAndSettle();
+      expect(y('ردیف 3'), lessThan(y('ردیف 1'))); // ascending by n: 10, 11, 12
+      await tester.tap(find.text('عدد'));
+      await tester.pumpAndSettle();
+      expect(y('ردیف 1'), lessThan(y('ردیف 3')));
+      await tester.tap(find.text('عدد'));
+      await tester.pumpAndSettle();
+      expect(y('ردیف 1'), lessThan(y('ردیف 2')));
+    });
+
+    testWidgets('selection: rows and select-all with a mixed state', (tester) async {
+      Set<String> sel = {};
+      await tester.pumpWidget(app(SingleChildScrollView(child: KashiDataTable(columns: cols(), rows: rows.take(3).toList(), rowId: (r) => r.id, selectable: true, onSelectedChanged: (s) => sel = s))));
+      await tester.tap(find.byType(KashiCheckbox).at(1));
+      await tester.pumpAndSettle();
+      expect(sel, {'1'});
+      expect(tester.getSemantics(find.byType(KashiCheckbox).first), containsSemantics(isCheckStateMixed: true));
+      await tester.tap(find.byType(KashiCheckbox).first);
+      await tester.pumpAndSettle();
+      expect(sel, {'1', '2', '3'});
+    });
+
+    testWidgets('pages: 5 rows a page, Persian page numbers, next', (tester) async {
+      await tester.pumpWidget(app(SingleChildScrollView(child: KashiDataTable(columns: cols(), rows: rows, rowId: (r) => r.id, pageSize: 5))));
+      expect(find.text('ردیف 6'), findsNothing);
+      expect(find.text('۳'), findsOneWidget);
+      await tester.tap(find.text('بعدی'));
+      await tester.pumpAndSettle();
+      expect(find.text('ردیف 6'), findsOneWidget);
+      expect(find.text('ردیف 1'), findsNothing);
+      expect(kashiPageRange(5, 10), [1, null, 4, 5, 6, null, 10]);
+      expect(kashiPageRange(3, 10), [1, 2, 3, 4, null, 10]);
+    });
+  });
 }
 
 List<int> ymd(DateTime d) => [d.year, d.month, d.day];

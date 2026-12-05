@@ -472,6 +472,13 @@ abstract final class KashiComponent {
   static const drawerWidth = 416.0;
   static const drawerSizeSm = 320.0;
   static const drawerSizeLg = 576.0;
+  static const emptyIconSm = 36.0;
+  static const emptyIconMd = 48.0;
+  static const emptyIconLg = 56.0;
+  static const emptyMaxWidthMd = 352.0;
+  static const emptyMaxWidthLg = 416.0;
+  static const emptyRings = 320.0;
+  static const emptyRingGap = 38.4;
   static const ganttDay = 40.0;
   static const ganttRow = 44.0;
   static const ganttLabelWidth = 176.0;
@@ -499,6 +506,7 @@ abstract final class KashiComponent {
   static const ratingSizeMd = 24.0;
   static const ratingSizeLg = 32.0;
   static const rteMaxHeight = 448.0;
+  static const segmentedInset = 3.0;
   static const schedHeight = 576.0;
   static const signatureHeight = 176.0;
   static const sidenavWidth = 272.0;

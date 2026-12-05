@@ -20,4 +20,6 @@ export 'src/widgets/inputs.dart';
 export 'src/widgets/jalali.dart';
 export 'src/widgets/time.dart';
 export 'src/widgets/overlays.dart';
+export 'src/widgets/display.dart';
+export 'src/widgets/data.dart';
 export 'src/widgets/surfaces.dart';

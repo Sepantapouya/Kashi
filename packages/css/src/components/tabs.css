@@ -74,7 +74,7 @@
   inline-size: fit-content;
   /* در ظرف باریک از کادر بیرون نزند؛ زبانه‌ها اسکرول می‌شوند */
   max-inline-size: 100%;
-  padding: 3px;
+  padding: var(--k-segmented-inset, var(--k-segmented-inset-default));
   border: 0;
   border-radius: var(--k-radius-control);
   background: var(--k-bg-muted);

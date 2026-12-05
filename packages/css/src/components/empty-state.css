@@ -13,8 +13,9 @@
   position: relative;
   display: grid;
   place-items: center;
-  inline-size: 3rem;
-  block-size: 3rem;
+  --_i: var(--k-empty-icon, var(--k-empty-icon-md));
+  inline-size: var(--_i);
+  block-size: var(--_i);
   margin-block-end: var(--k-space-3);
   border: 1px solid var(--k-border-primary);
   border-radius: var(--k-radius-lg);
@@ -28,30 +29,31 @@
   content: "";
   position: absolute;
   z-index: -1;
-  inline-size: 20rem;
-  block-size: 20rem;
+  --_g: var(--k-empty-ring-gap, var(--k-empty-ring-gap-default));
+  inline-size: var(--k-empty-rings, var(--k-empty-rings-default));
+  block-size: var(--k-empty-rings, var(--k-empty-rings-default));
   border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 2.4rem, var(--k-empty-pattern, var(--k-border-secondary)) 2.4rem calc(2.4rem + 1px));
+  background: repeating-radial-gradient(circle, transparent 0 var(--_g), var(--k-empty-pattern, var(--k-border-secondary)) var(--_g) calc(var(--_g) + 1px));
   mask-image: radial-gradient(circle, #000 15%, transparent 65%);
   pointer-events: none;
 }
 .k-empty__title { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-md); font-weight: var(--k-weight-semibold); }
-.k-empty__description { margin: 0; max-inline-size: 22rem; color: var(--k-text-tertiary); font-size: var(--k-type-body-sm-size); line-height: var(--k-type-body-sm-leading); }
+.k-empty__description { margin: 0; max-inline-size: var(--k-empty-max-width, var(--k-empty-max-width-md)); color: var(--k-text-tertiary); font-size: var(--k-type-body-sm-size); line-height: var(--k-type-body-sm-leading); }
 .k-empty__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--k-space-3); margin-block-start: var(--k-space-4); }
 
 /* اندازه‌ها: k-empty--sm داخل جدول و منو، k-empty--lg صفحهٔ کامل */
 .k-empty--sm { --k-empty-padding: var(--k-space-6) var(--k-space-4); gap: var(--k-space-1); }
-.k-empty--sm .k-empty__icon { inline-size: 2.25rem; block-size: 2.25rem; margin-block-end: var(--k-space-2); border-radius: var(--k-radius-md); }
+.k-empty--sm .k-empty__icon { --_i: var(--k-empty-icon, var(--k-empty-icon-sm)); margin-block-end: var(--k-space-2); border-radius: var(--k-radius-md); }
 .k-empty--sm .k-empty__icon svg { inline-size: 1.125rem; block-size: 1.125rem; }
 .k-empty--sm .k-empty__icon::before { display: none; }
 .k-empty--sm .k-empty__title { font-size: var(--k-text-sm); }
 .k-empty--sm .k-empty__description { font-size: var(--k-text-xs); }
 .k-empty--sm .k-empty__actions { margin-block-start: var(--k-space-2); }
 .k-empty--lg { --k-empty-padding: var(--k-space-16) var(--k-space-6); }
-.k-empty--lg .k-empty__icon { inline-size: 3.5rem; block-size: 3.5rem; border-radius: var(--k-radius-xl); }
+.k-empty--lg .k-empty__icon { --_i: var(--k-empty-icon, var(--k-empty-icon-lg)); border-radius: var(--k-radius-xl); }
 .k-empty--lg .k-empty__icon svg { inline-size: 1.75rem; block-size: 1.75rem; }
 .k-empty--lg .k-empty__title { font-size: var(--k-text-lg); }
-.k-empty--lg .k-empty__description { max-inline-size: 26rem; font-size: var(--k-text-md); }
+.k-empty--lg .k-empty__description { max-inline-size: var(--k-empty-max-width, var(--k-empty-max-width-lg)); font-size: var(--k-text-md); }
 
 /* قاب خط‌چین */
 .k-empty--bordered { border: 1px dashed var(--k-border-primary); border-radius: var(--k-radius-xl); background: var(--k-bg-secondary); overflow: hidden; }

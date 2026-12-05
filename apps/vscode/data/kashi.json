@@ -12683,6 +12683,34 @@
    "value": "36rem"
   },
   {
+   "name": "--k-empty-icon-sm",
+   "value": "2.25rem"
+  },
+  {
+   "name": "--k-empty-icon-md",
+   "value": "3rem"
+  },
+  {
+   "name": "--k-empty-icon-lg",
+   "value": "3.5rem"
+  },
+  {
+   "name": "--k-empty-max-width-md",
+   "value": "22rem"
+  },
+  {
+   "name": "--k-empty-max-width-lg",
+   "value": "26rem"
+  },
+  {
+   "name": "--k-empty-rings-default",
+   "value": "20rem"
+  },
+  {
+   "name": "--k-empty-ring-gap-default",
+   "value": "2.4rem"
+  },
+  {
    "name": "--k-gantt-day-default",
    "value": "2.5rem"
   },
@@ -12789,6 +12817,10 @@
   {
    "name": "--k-rte-max-height-default",
    "value": "28rem"
+  },
+  {
+   "name": "--k-segmented-inset-default",
+   "value": "3px"
   },
   {
    "name": "--k-sched-height-default",
