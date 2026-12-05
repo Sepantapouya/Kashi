@@ -6,8 +6,11 @@
          failOnWarning="true"
          failOnRisky="true">
     <testsuites>
-        <testsuite name="kashi">
-            <directory>tests</directory>
+        <testsuite name="core">
+            <file>tests/VectorsTest.php</file>
+        </testsuite>
+        <testsuite name="laravel">
+            <file>tests/LaravelTest.php</file>
         </testsuite>
     </testsuites>
     <source>

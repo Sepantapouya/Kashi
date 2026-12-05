@@ -38,7 +38,7 @@ Persian::formatJalali(new DateTime('2024-08-02'), 'full'); // "جمعه ۱۲ م�
 Persian::numberToWords(1250000);                    // "یک میلیون و دویست و پنجاه هزار"
 ```
 
-در Laravel (۱۰ به بالا) service provider خودکار ثبت می‌شود. قانون‌ها هم به شکل رشته و هم Rule class هستند:
+در Laravel (تست‌شده روی ۱۲ و ۱۳) service provider خودکار ثبت می‌شود. قانون‌ها هم به شکل رشته و هم Rule class هستند:
 
 ```php
 use Kashi\Persian\Laravel\Rules\{NationalId, IranMobile, PaymentId};

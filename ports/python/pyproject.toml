@@ -9,7 +9,7 @@ description = "Persian/Iranian validators for the server, identical to the Kashi
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Sepanta Pouya" }]
 keywords = ["persian", "farsi", "iran", "jalali", "shamsi", "national-id", "iban", "sheba", "django", "validators"]
 classifiers = [

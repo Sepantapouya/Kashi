@@ -20,7 +20,7 @@ Persian::numberToWords(1250000);                            // "یک میلیو�
 
 ## Laravel
 
-service provider خودکار ثبت می‌شود (Laravel 10 به بالا):
+service provider خودکار ثبت می‌شود (روی Laravel 12 و 13 تست می‌شود؛ خود کلاس `Persian` بدون لاراول روی PHP 8.1 به بالا کار می‌کند):
 
 ```php
 use Kashi\Persian\Laravel\Rules\{IranMobile, PaymentId, Plate};
