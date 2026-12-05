@@ -79,6 +79,7 @@ require KASHI_DIR . 'includes/class-kashi-renderer.php';
 require KASHI_DIR . 'includes/class-kashi-validation.php';
 require KASHI_DIR . 'includes/class-kashi-fields.php';
 require KASHI_DIR . 'includes/class-kashi-shortcodes.php';
+require KASHI_DIR . 'includes/class-kashi-blocks.php';
 require KASHI_DIR . 'includes/class-kashi-jalali.php';
 require KASHI_DIR . 'includes/integrations/class-kashi-elementor-widget.php';
 require KASHI_DIR . 'includes/integrations/class-kashi-woocommerce.php';
