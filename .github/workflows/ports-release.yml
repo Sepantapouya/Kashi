@@ -90,6 +90,8 @@ jobs:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          # بدون این، توکن خود Actions در git می‌ماند و جای PHP_SPLIT_TOKEN استفاده می‌شود (403)
+          persist-credentials: false
       - uses: shivammathur/setup-php@v2
         with:
           php-version: "8.4"
