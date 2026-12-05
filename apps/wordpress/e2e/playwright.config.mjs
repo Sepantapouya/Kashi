@@ -14,7 +14,7 @@ export default defineConfig({
   webServer: {
     command: "npm run playground",
     cwd: "..",
-    url: `http://127.0.0.1:${PORT}/plain/`,
+    url: `http://127.0.0.1:${PORT}/`,
     timeout: 300_000,
     // CI starts Playground in its own step (to keep its log); locally Playwright starts it
     reuseExistingServer: true,
