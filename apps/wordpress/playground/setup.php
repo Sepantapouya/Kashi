@@ -41,7 +41,8 @@ function kashi_demo_page( $slug, $title, $content, $meta = array() ) {
 			'post_status'  => 'publish',
 			'post_name'    => $slug,
 			'post_title'   => $title,
-			'post_content' => $content,
+			// wp_insert_post() unslashes its input; without this the \u0022 in block attributes would lose its backslash.
+			'post_content' => wp_slash( $content ),
 		)
 	);
 	foreach ( $meta as $key => $value ) {
@@ -50,7 +51,7 @@ function kashi_demo_page( $slug, $title, $content, $meta = array() ) {
 	return $id;
 }
 
-// Blocks: attributes as the block editor saves them.
+// Blocks: attributes as the block editor saves them (it writes " inside attribute strings as \u0022).
 kashi_demo_page(
 	'kashi-blocks',
 	'بلوک‌های کاشی',
@@ -58,7 +59,7 @@ kashi_demo_page(
 	'<!-- wp:kashi/national-id {"label":"کد ملی","name":"national_id"} /-->' . "\n" .
 	'<!-- wp:kashi/tabs /-->' . "\n" .
 	'<!-- wp:kashi/button {"variant":"primary","kashiContent":"ثبت سفارش"} /-->' . "\n" .
-	'<!-- wp:kashi/data-table {"caption":"سفارش‌ها","kashiProps":"{\"columns\":[{\"key\":\"name\",\"label\":\"نام\"},{\"key\":\"city\",\"label\":\"شهر\"}],\"rows\":[{\"name\":\"سارا\",\"city\":\"تبریز\"},{\"name\":\"رضا\",\"city\":\"شیراز\"}]}"} /-->'
+	'<!-- wp:kashi/data-table {"caption":"سفارش‌ها","kashiProps":"' . str_replace( '"', '"', '{"columns":[{"key":"name","label":"نام"},{"key":"city","label":"شهر"}],"rows":[{"name":"سارا","city":"تبریز"},{"name":"رضا","city":"شیراز"}]}' ) . '"} /-->'
 );
 
 // Shortcodes.
