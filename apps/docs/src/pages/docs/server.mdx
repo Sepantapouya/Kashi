@@ -1,0 +1,147 @@
+---
+layout: ../../layouts/Docs.astro
+title: سرور (PHP، Python، Go)
+description: اعتبارسنجی کد ملی، کارت، شبا، موبایل، کد پستی، قبض و تاریخ شمسی در بک‌اند؛ قوانین Laravel، validator و field های Django و پکیج Go، با همان نتیجهٔ فرانت کاشی.
+---
+
+فرم کاشی در مرورگر کد ملی، کارت، شبا و موبایل را بررسی می‌کند، ولی سرور نباید به مرورگر اعتماد کند. این سه پکیج همان ابزارهای [`@kashi-ui/persian`](/docs/persian/utilities/) را به بک‌اند می‌آورند تا لازم نباشد این الگوریتم‌ها را از صفر بنویسید، و مهم‌تر، تا جواب سرور همیشه همان جواب فرانت باشد: چیزی که فیلد کاشی قبول کرده، سرور رد نمی‌کند و برعکس.
+
+| زبان | پکیج | چه دارد |
+|---|---|---|
+| PHP | `kashi-ui/persian` | کلاس `Persian`، قانون‌های Laravel (رشته‌ای و Rule class) با پیام فارسی و انگلیسی |
+| Python | `kashi-persian` | تابع‌ها با type hint، validator و form/model field برای Django با پیام قابل ترجمه |
+| Go | `github.com/Sepantapouya/Kashi/ports/go/persian` | تابع‌ها بدون وابستگی |
+
+## چطور مطمئن می‌شویم نتیجه یکی است؟
+
+هر سه پورت با یک فایل مشترک تست می‌شوند: [`packages/persian/test/vectors.json`](https://github.com/Sepantapouya/Kashi/blob/main/packages/persian/test/vectors.json). این فایل را اسکریپتی از **خود کد TypeScript** می‌سازد، نه با دست: حدود ۲۰٬۶۰۰ ورودی و خروجی، شامل حالت‌های لبه (ارقام فارسی و عربی، فاصلهٔ غیرشکستنی، ‎+98، شبای حروف کوچک، `ß` و `ı` که در جاوااسکریپت به حروف لاتین تبدیل می‌شوند)، همهٔ پیشوندهای بانک و اپراتور، ۳۰۰۰ روز تصادفی و جدول کبیسه و ۱ فروردینِ همهٔ سال‌های ‎-61 تا 3177. تست هر پورت علاوه بر این، تک‌تک روزهای ۱۳۰۰ تا ۱۵۰۰ را رفت و برگشت تبدیل می‌کند.
+
+در CI یک تست مطمئن می‌شود این فایل با کد TS فعلی یکی است، و سه job جدا (PHPUnit، pytest، go test) هر پورت را با آن اجرا می‌کنند. پس اگر رفتار TS عوض شود و پورتی جا بماند، CI قرمز می‌شود.
+
+## PHP و Laravel
+
+```bash
+composer require kashi-ui/persian
+```
+
+```php
+use Kashi\Persian\Persian;
+
+Persian::isValidNationalId('۰۰۱-۳۵۴۲۴۱-۹');        // true
+Persian::normalizeMobile('+98 912 345 6789');       // "09123456789"
+Persian::getMobileOperator('0935')?->slug;          // "irancell"
+Persian::getBankByCard('6037 9912 3456 7890')?->name; // "بانک ملی"
+Persian::isValidIban('IR11 0170 0000 0012 3456 7890 01'); // true
+Persian::getBankByIban('IR11 0170 0000 0012 3456 7890 01')?->slug; // "melli"
+Persian::parseJalali('۱۴۰۳/۵/۱۲');                  // DateTimeImmutable 2024-08-02
+Persian::formatJalali(new DateTime('2024-08-02'), 'full'); // "جمعه ۱۲ مرداد ۱۴۰۳"
+Persian::numberToWords(1250000);                    // "یک میلیون و دویست و پنجاه هزار"
+```
+
+در Laravel (تست‌شده روی ۱۲ و ۱۳) service provider خودکار ثبت می‌شود. قانون‌ها هم به شکل رشته و هم Rule class هستند:
+
+```php
+use Kashi\Persian\Laravel\Rules\{NationalId, IranMobile, PaymentId};
+
+$request->validate([
+    'national_id' => ['required', 'national_id'],
+    'mobile'      => ['required', new IranMobile],
+    'card'        => ['nullable', 'card_number'],
+    'iban'        => ['nullable', 'iban'],
+    'postal_code' => ['nullable', 'postal_code'],
+    'birth_date'  => ['nullable', 'jalali_date'],
+    'bill_id'     => ['nullable', 'bill_id'],
+    'payment_id'  => ['nullable', 'payment_id:bill_id'],  // کنار شناسهٔ قبض همان فرم
+]);
+```
+
+قانون‌ها: `national_id`، `legal_id`، `economic_code`، `tax_id`، `card_number`، `iban`، `iran_mobile`، `landline`، `postal_code`، `bill_id`، `payment_id:field`، `sayad`، `jalali_date` و Rule class `Plate` برای پلاک. پیام خطا همان متن کاشی به زبان فعلی اپ است («کد ملی معتبر نیست.» یا «Invalid national ID.»). برای متن دیگر، کلید همنام را در `lang/fa/validation.php` پروژه بگذارید، یا فایل‌ها را منتشر کنید:
+
+```bash
+php artisan vendor:publish --tag=kashi-lang
+```
+
+## Python و Django
+
+```bash
+pip install kashi-persian
+```
+
+```python
+import kashi_persian as kp
+
+kp.is_valid_national_id("۰۰۱-۳۵۴۲۴۱-۹")     # True
+kp.normalize_mobile("+98 912 345 6789")      # "09123456789"
+kp.get_bank_by_iban("IR11 0170 0000 0012 3456 7890 01")  # Bank(name="بانک ملی", slug="melli")
+kp.parse_jalali("۱۴۰۳/۵/۱۲")                # datetime.date(2024, 8, 2)
+kp.format_jalali(date(2024, 8, 2), style="full")  # "جمعه ۱۲ مرداد ۱۴۰۳"
+kp.number_to_words(1250000)                  # "یک میلیون و دویست و پنجاه هزار"
+```
+
+برای Django، `"kashi_persian.django"` را به `INSTALLED_APPS` اضافه کنید تا ترجمهٔ فارسی پیام‌ها بارگذاری شود:
+
+```python
+from kashi_persian.django import forms as kf, models as km
+from kashi_persian.django.validators import validate_national_id, validate_payment_id
+
+class Customer(models.Model):
+    national_id = km.NationalIdField()        # ذخیره: ۱۰ رقم لاتین
+    mobile = km.IranMobileField()             # ذخیره: 09123456789
+    iban = km.IbanField(blank=True)           # ذخیره: IR + ۲۴ رقم
+    birth_date = km.JalaliDateField(null=True)  # date میلادی؛ در فرم شمسی
+
+class PayBillForm(forms.Form):
+    bill_id = kf.BillIdField()
+    payment_id = forms.CharField()
+
+    def clean(self):
+        data = super().clean()
+        validate_payment_id(data.get("bill_id", ""), data.get("payment_id", ""))
+        return data
+```
+
+فیلدها ورودی خام کاربر را (ارقام فارسی، فاصله، ‎+98) **اول با منطق کاشی بررسی** می‌کنند و بعد یکدست ذخیره می‌کنند. validatorها با Django REST framework هم کار می‌کنند: `serializers.CharField(validators=[validate_national_id])`.
+
+## Go
+
+```bash
+go get github.com/Sepantapouya/Kashi/ports/go
+```
+
+```go
+import "github.com/Sepantapouya/Kashi/ports/go/persian"
+
+persian.IsValidNationalID("۰۰۱-۳۵۴۲۴۱-۹")   // true
+persian.NormalizeMobile("+98 912 345 6789")  // "09123456789"
+bank, ok := persian.BankByIBAN("IR11 0170 0000 0012 3456 7890 01") // بانک ملی، true
+t, ok := persian.ParseJalali("۱۴۰۳/۵/۱۲")    // 2024-08-02 UTC
+s, err := persian.FormatJalali(t, persian.FormatOptions{Style: "full"})
+words, err := persian.NumberToWords(1250000, "fa")
+```
+
+## فهرست ابزارها
+
+| ابزار | TS | PHP | Python | Go |
+|---|---|---|---|---|
+| کد ملی | `isValidNationalId` | `isValidNationalId` | `is_valid_national_id` | `IsValidNationalID` |
+| شناسهٔ ملی شرکت | `isValidLegalId` | `isValidLegalId` | `is_valid_legal_id` | `IsValidLegalID` |
+| کد اقتصادی | `isValidEconomicCode`، `economicCodeType` | همان | `is_valid_economic_code` | `IsValidEconomicCode` |
+| شمارهٔ مالیاتی فاکتور | `isValidTaxId`، `normalizeTaxId` | همان | `is_valid_tax_id` | `IsValidTaxID` |
+| کارت (Luhn) و بانک | `isValidCardNumber`، `getBankByCard` | همان | `is_valid_card_number`، `get_bank_by_card` | `IsValidCardNumber`، `BankByCard` |
+| شبا (mod 97) و بانک | `isValidIban`، `getBankByIban` | همان | `is_valid_iban`، `get_bank_by_iban` | `IsValidIBAN`، `BankByIBAN` |
+| موبایل و اپراتور | `normalizeMobile`، `isValidMobile`، `getMobileOperator` | همان | `normalize_mobile`… | `NormalizeMobile`… |
+| تلفن ثابت و استان | `isValidLandline`، `getLandlineProvince` | همان | `is_valid_landline`… | `IsValidLandline`… |
+| کد پستی | `isValidPostalCode` | همان | `is_valid_postal_code` | `IsValidPostalCode` |
+| قبض و پرداخت | `isValidBillId`، `isValidPaymentId`، `parseBill` | همان | `parse_bill`… | `ParseBill`… |
+| شناسهٔ صیادی، پلاک | `isValidSayad`، `isValidPlate` | همان | `is_valid_sayad`… | `IsValidSayad`… |
+| تاریخ شمسی | `toJalali`، `toGregorian`، `parseJalali`، `formatJalali`، `isValidJalaliDate` | همان | `to_jalali`… | `ToJalali`… |
+| ارقام و عدد | `toFaDigits`، `toEnDigits`، `onlyDigits`، `formatNumber`، `numberToWords` | همان | `to_fa_digits`… | `ToFaDigits`… |
+| متن | `normalizePersian` | همان | `normalize_persian` | `NormalizePersian` |
+
+قالب‌بندی‌ها (`formatCardNumber`، `formatIban`، `formatMobile`، `formatPostalCode`…) هم در هر سه هست. ابزارهایی که فقط به رابط کاربری مربوط‌اند (جستجوی فازی، تاریخ نسبی، ساعت کاری، فایل Excel) پورت نشده‌اند.
+
+## تفاوت‌های کوچک
+
+- `formatNumber` و `numberToWords` در پورت‌ها فقط عدد صحیح می‌گیرند (TS عدد اعشاری را هم قبول می‌کند). رشتهٔ رقمی بلندتر از ۱۶ رقم در TS دقتش را از دست می‌دهد ولی در PHP و Python دقیق می‌ماند.
+- سال خارج از ‎-61 تا 3177 در TS خطای `RangeError` می‌دهد؛ در PHP `OutOfRangeException`، در Python `JalaliRangeError` (زیرکلاس `ValueError`) و در Go `ErrOutOfRange`. فقط `IsLeapJalaliYear` در Go به‌جای خطا `false` برمی‌گرداند.
+- تاریخ‌ها در TS به وقت محلی‌اند؛ در پورت‌ها همان سال و ماه و روزِ تاریخ داده‌شده خوانده می‌شود (Python `date`، PHP منطقهٔ زمانی خود شیء، Go منطقهٔ زمانی خود `time.Time`) و `toGregorian` نیمه‌شب برمی‌گرداند.

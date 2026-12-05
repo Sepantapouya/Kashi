@@ -1,0 +1,42 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kashi-persian"
+version = "0.1.0"
+description = "Persian/Iranian validators for the server, identical to the Kashi design system front end: national ID, card (Luhn + bank), IBAN/Sheba, mobile, postal code, bills, Jalali dates, number to words. Django validators and fields included."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Sepanta Pouya" }]
+keywords = ["persian", "farsi", "iran", "jalali", "shamsi", "national-id", "iban", "sheba", "django", "validators"]
+classifiers = [
+  "Framework :: Django",
+  "Natural Language :: Persian",
+  "Programming Language :: Python :: 3",
+  "Typing :: Typed",
+  "License :: OSI Approved :: MIT License",
+]
+dependencies = []
+
+[project.optional-dependencies]
+django = ["Django>=4.2"]
+test = ["pytest>=7", "pytest-django>=4.5", "Django>=4.2"]
+
+[project.urls]
+Homepage = "https://kashi.sepantapouya.com/docs/server/"
+Source = "https://github.com/Sepantapouya/Kashi/tree/main/ports/python"
+Issues = "https://github.com/Sepantapouya/Kashi/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/kashi_persian"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+DJANGO_SETTINGS_MODULE = "django_settings"

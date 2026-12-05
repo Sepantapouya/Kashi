@@ -1,0 +1,62 @@
+name: Release server ports
+
+# انتشار پورت‌های سرور با تگ (جزئیات و کارهایی که باید یک بار انجام شود: ports/README.md)
+#   php-v0.1.0      → ports/php با git subtree split به مخزن Sepantapouya/kashi-persian-php و تگ v0.1.0 (Packagist آن را می‌خواند)
+#   py-v0.1.0       → ports/python به PyPI با Trusted Publishing
+#   ports/go/v0.1.0 → نیازی به این گردش کار نیست؛ proxy.golang.org خودش تگ را می‌خواند
+
+on:
+  push:
+    tags: ["php-v*", "py-v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  php:
+    if: startsWith(github.ref_name, 'php-v')
+    name: Split ports/php for Packagist
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Push subtree to the split repository
+        env:
+          TOKEN: ${{ secrets.PHP_SPLIT_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "::error::secret PHP_SPLIT_TOKEN تعریف نشده؛ ports/README.md را ببینید"
+            exit 1
+          fi
+          version="${GITHUB_REF_NAME#php-}"
+          git subtree split --prefix ports/php -b php-split
+          remote="https://x-access-token:${TOKEN}@github.com/Sepantapouya/kashi-persian-php.git"
+          git push "$remote" php-split:main
+          git push "$remote" "php-split:refs/tags/${version}"
+
+  python:
+    if: startsWith(github.ref_name, 'py-v')
+    name: Publish ports/python to PyPI
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    defaults:
+      run:
+        working-directory: ports/python
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Tag matches pyproject version
+        run: |
+          want="${GITHUB_REF_NAME#py-v}"
+          have="$(python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
+          test "$want" = "$have" || (echo "::error::tag $want != pyproject $have" && exit 1)
+      - run: pip install build "Django>=5" pytest pytest-django && pip install -e . && pytest -q
+      - run: python -m build
+      - uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: ports/python/dist
