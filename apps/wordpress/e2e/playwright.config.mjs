@@ -8,7 +8,7 @@ export default defineConfig({
   timeout: 90_000,
   retries: process.env.CI ? 1 : 0,
   workers: 1,
-  reporter: process.env.CI ? [["list"], ["html", { open: "never", outputFolder: "../playwright-report" }]] : "list",
+  reporter: process.env.CI ? [["list"], ["github"], ["html", { open: "never", outputFolder: "../playwright-report" }]] : "list",
   outputDir: "../test-results",
   use: { baseURL: `http://127.0.0.1:${PORT}`, locale: "fa-IR", ...devices["Desktop Chrome"] },
   webServer: {
@@ -16,6 +16,7 @@ export default defineConfig({
     cwd: "..",
     url: `http://127.0.0.1:${PORT}/plain/`,
     timeout: 300_000,
-    reuseExistingServer: !process.env.CI,
+    // CI starts Playground in its own step (to keep its log); locally Playwright starts it
+    reuseExistingServer: true,
   },
 });
