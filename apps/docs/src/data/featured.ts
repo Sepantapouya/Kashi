@@ -14,7 +14,7 @@ export const featured: {
   /** پیش‌نمایش کوچک داخل کارت */
   art: FeaturedArt;
 } = {
-  since: "2.26",
+  since: "2.27",
   href: "/docs/vscode/",
   title: "افزونهٔ کاشی برای Cursor و VS Code",
   text: "پیشنهاد کلاس‌ها و توکن‌ها، راهنمای کامپوننت‌ها و snippet همه، در ویرایشگر خودتان.",
