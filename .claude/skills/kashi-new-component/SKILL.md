@@ -64,6 +64,7 @@ Every interactive component gets a web component. Mirror the React behavior and 
 7. `apps/docs/src/pages/docs/web-components.mdx`: add a table row **and** bump the element count (`۷۱ عنصر`; the docs test checks it).
 8. `apps/docs/src/data/elements.ts`: entry keyed by the docs path with `tags`, `module`, `html`, `attrs`, `api`.
 9. Tests: `test/locale.test.mjs` `ATTRS` sample (it loops over `KASHI_ELEMENTS` and fails on any Persian in English mode) and a behavior test file (`test/<module>.test.mjs`) using `mount`/`type` from `setup.mjs`. happy-dom has no layout, so test keyboard and clicks, not pointer geometry.
+10. Vue, Svelte and the **WordPress plugin** (`apps/wordpress`: block, shortcode and Elementor widget) are generated from `dist/manifest.json` on `npm run build`; nothing to write by hand. The plugin takes each attribute's control type (text, number, toggle, select) from the `attrs` value column in `elements.ts` (`بولی` → toggle, `a | b` → select, `عدد` → number) and the new block's starting state from the `html` example, so write those carefully. Check: `node --test apps/wordpress/test/*.test.mjs` passes (it fails if an element is missing or a new hand-written string has no Persian in `apps/wordpress/i18n/fa_IR.json`), and the block looks right in `npm run wordpress:playground`.
 
 ## 4. Figma kit (`apps/figma-plugin`)
 

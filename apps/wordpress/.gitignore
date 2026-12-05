@@ -1,0 +1,12 @@
+# ساختگی با scripts/build.mjs از @kashi-ui/elements و @kashi-ui/css و ports/php (npm run build)
+kashi/generated/
+kashi/assets/vendor/
+kashi/lib/
+kashi/languages/
+build-report.json
+dist/
+vendor/
+node_modules/
+.phpunit.cache/
+test-results/
+playwright-report/
