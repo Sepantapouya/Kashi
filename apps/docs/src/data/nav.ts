@@ -13,6 +13,7 @@ const RAW: NavGroup[] = [
       { title: "Svelte", href: "/docs/svelte/" },
       { title: "Flutter", href: "/docs/flutter/" },
       { title: "سرور (PHP، Python، Go)", href: "/docs/server/", badge: "جدید" },
+      { title: "افزونهٔ وردپرس", href: "/docs/wordpress/", badge: "جدید" },
       { title: "دوزبانه، فارسی و انگلیسی", href: "/docs/i18n/" },
       { title: "پلاگین‌های فیگما", href: "/docs/figma/" },
       { title: "استفاده با هوش مصنوعی", href: "/docs/ai/" },

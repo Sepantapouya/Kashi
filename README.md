@@ -91,7 +91,7 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 <kashi-date-picker label="تاریخ تولد" name="birth"></kashi-date-picker>
 ```
 
-راهنماها: [نصب](https://kashi.sepantapouya.com/docs/installation/) · [shadcn](https://kashi.sepantapouya.com/docs/installation/#رجیستری-shadcn) · [Vue](https://kashi.sepantapouya.com/docs/vue/) · [Svelte](https://kashi.sepantapouya.com/docs/svelte/) · [Flutter](https://kashi.sepantapouya.com/docs/flutter/) · [وب کامپوننت‌ها](https://kashi.sepantapouya.com/docs/web-components/) · [Tailwind](https://kashi.sepantapouya.com/docs/tailwind/) · [سرور: PHP، Python، Go](https://kashi.sepantapouya.com/docs/server/)
+راهنماها: [نصب](https://kashi.sepantapouya.com/docs/installation/) · [shadcn](https://kashi.sepantapouya.com/docs/installation/#رجیستری-shadcn) · [Vue](https://kashi.sepantapouya.com/docs/vue/) · [Svelte](https://kashi.sepantapouya.com/docs/svelte/) · [Flutter](https://kashi.sepantapouya.com/docs/flutter/) · [وب کامپوننت‌ها](https://kashi.sepantapouya.com/docs/web-components/) · [Tailwind](https://kashi.sepantapouya.com/docs/tailwind/) · [سرور: PHP، Python، Go](https://kashi.sepantapouya.com/docs/server/) · [وردپرس، المنتور و ووکامرس](https://kashi.sepantapouya.com/docs/wordpress/)
 
 <a id="packages"></a>
 ## پکیج‌ها
@@ -112,6 +112,7 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 | [`kashi-ui/persian`](ports/php) (PHP) | | | همان اعتبارسنجی‌های `@kashi-ui/persian` در سرور، با قوانین Laravel (`national_id`، `iran_mobile`، `iban`…) و پیام فارسی |
 | [`kashi-persian`](ports/python) (Python) | | | همان اعتبارسنجی‌ها در پایتون، با validator و form/model field برای Django |
 | [`ports/go/persian`](ports/go) (Go) | | | همان اعتبارسنجی‌ها در Go، بدون وابستگی |
+| [افزونهٔ وردپرس `kashi`](apps/wordpress) | | | همهٔ کامپوننت‌ها به‌شکل بلوک گوتنبرگ، شورت‌کد و ویجت المنتور؛ فیلدهای فارسی Contact Form 7، فرم المنتور پرو و ووکامرس با اعتبارسنجی سرور ([دانلود zip](https://kashi.sepantapouya.com/downloads/kashi-wordpress.zip)) |
 | [`@kashi-ui/icons`](https://www.npmjs.com/package/@kashi-ui/icons) | [![](https://img.shields.io/npm/v/@kashi-ui/icons?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/icons) | ![](https://img.shields.io/npm/dm/@kashi-ui/icons?label=&color=3d5ef8&cacheSeconds=3600) | ۱۵٬۰۰۰ آیکون کاشی در شش سبک؛ React، SVG و اسپرایت |
 | [`@kashi-ui/bank-logos`](https://www.npmjs.com/package/@kashi-ui/bank-logos) | [![](https://img.shields.io/npm/v/@kashi-ui/bank-logos?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/bank-logos) | ![](https://img.shields.io/npm/dm/@kashi-ui/bank-logos?label=&color=3d5ef8&cacheSeconds=3600) | لوگوی SVG ۴۰ بانک و ۱۰ درگاه پرداخت ایران (CC0) |
 | [`@kashi-ui/tailwind`](https://www.npmjs.com/package/@kashi-ui/tailwind) | [![](https://img.shields.io/npm/v/@kashi-ui/tailwind?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/tailwind) | ![](https://img.shields.io/npm/dm/@kashi-ui/tailwind?label=&color=3d5ef8&cacheSeconds=3600) | پریست Tailwind 3 و 4: توکن‌های کاشی به‌شکل کلاس‌های Tailwind، همگام با تم |
