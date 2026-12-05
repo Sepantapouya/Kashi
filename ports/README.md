@@ -19,15 +19,17 @@
 
 ## انتشار (خودکار)
 
-نسخهٔ هر سه پورت در [`VERSION`](VERSION) است، جدا از نسخهٔ پکیج‌های npm. برای انتشار فقط همین عدد را در یک PR بالا ببرید (مثلاً `0.1.0` → `0.2.0`) و بعد `node ports/build-data.mjs` را اجرا کنید تا نسخهٔ پایتون هم به‌روز شود (CI اگر جا مانده باشد خطا می‌دهد). بعد از ادغام در main، گردش کار [`ports-release.yml`](../.github/workflows/ports-release.yml) خودش:
+کاری لازم نیست. هر بار که تغییری در کد پورت‌ها (یا `packages/persian/test/vectors.json`) در main ادغام شود، گردش کار [`ports-release.yml`](../.github/workflows/ports-release.yml) خودش نسخهٔ تازه را حساب می‌کند و هر سه زبان را منتشر می‌کند. تغییر فقط در فایل‌های `.md` انتشار نمی‌سازد.
+
+**نسخه:** patch آخرین نسخهٔ منتشرشده یکی بالا می‌رود (`0.1.3` → `0.1.4`). برای جهش بزرگ‌تر (تغییر ناسازگار یا ویژگی تازه) عدد [`VERSION`](VERSION) را بالا ببرید (مثلاً `0.2.0`) و `node ports/build-data.mjs` را اجرا کنید؛ وقتی `VERSION` از آخرین نسخه بزرگ‌تر باشد، همان منتشر می‌شود.
 
 - **Go:** تست می‌کند و تگ `ports/go/vX.Y.Z` می‌زند؛ proxy.golang.org و pkg.go.dev آن را می‌خوانند.
 - **PHP:** تست می‌کند، `ports/php` را با `git subtree split` به مخزن فقط‌خواندنی [`Sepantapouya/kashi-persian-php`](https://github.com/Sepantapouya/kashi-persian-php) می‌فرستد و تگ `vX.Y.Z` می‌زند؛ Packagist فقط `composer.json` در ریشهٔ یک مخزن را می‌خواند و با hook گیت‌هاب خودش به‌روز می‌شود.
-- **Python:** تست می‌کند و با Trusted Publishing (بدون توکن) در PyPI منتشر می‌کند.
+- **Python:** تست می‌کند، نسخه را در بستهٔ ساخته‌شده می‌نشاند و با Trusted Publishing (بدون توکن) در PyPI منتشر می‌کند.
 
-هر بخش اگر آن نسخه قبلاً منتشر شده باشد رد می‌شود، پس اگر یکی شکست خورد، بعد از رفع مشکل از تب Actions → Release server ports → Run workflow دوباره اجرایش کنید.
+هر بخش اگر آن نسخه قبلاً منتشر شده باشد رد می‌شود و اجرای دوباره روی همان commit همان نسخه را می‌گیرد، پس اگر یکی شکست خورد، بعد از رفع مشکل از تب Actions → Release server ports → Re-run دوباره اجرایش کنید.
 
-### تنظیمات یک‌باره (انجام شده یا باید انجام شود)
+### تنظیمات یک‌باره
 
 1. مخزن خالی `Sepantapouya/kashi-persian-php`.
 2. secret ‏`PHP_SPLIT_TOKEN` در مخزن Kashi: یک fine-grained token فقط روی `kashi-persian-php` با Contents: Read and write.
