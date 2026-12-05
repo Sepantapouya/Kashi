@@ -33,6 +33,20 @@ final class GenerationTest extends TestCase {
 		}
 	}
 
+	public function test_every_element_has_an_elementor_widget_with_a_control_per_attribute(): void {
+		$classes = self::widgets();
+		$this->assertSame( array_keys( Kashi_Registry::all() ), array_keys( $classes ) );
+		foreach ( $classes as $tag => $class ) {
+			$widget = new $class();
+			$this->assertSame( $tag, $widget->get_name() );
+			$this->assertSame( array( 'kashi' ), $widget->get_categories() );
+			$controls = $widget->test_register();
+			foreach ( array_keys( Kashi_Registry::get( $tag )['attributes'] ) as $name ) {
+				$this->assertArrayHasKey( Kashi_Elementor_Widget::control_id( $name ), $controls, "$tag: no control for $name" );
+			}
+		}
+	}
+
 	public function test_control_types_come_from_the_docs(): void {
 		$picker = Kashi_Registry::get( 'kashi-date-picker' );
 		$this->assertSame( 'boolean', $picker['attributes']['holidays']['type'] );
@@ -49,6 +63,20 @@ final class GenerationTest extends TestCase {
 		$table = Kashi_Registry::get( 'kashi-data-table' );
 		$this->assertContains( 'columns', $table['properties'] );
 		$this->assertContains( 'rows', $table['properties'] );
+	}
+
+	public function test_widget_renders_through_the_shared_renderer(): void {
+		$classes = self::widgets();
+		$widget  = new $classes['kashi-mobile']();
+		$html    = $widget->test_render(
+			array(
+				'kashi_label'    => 'موبایل',
+				'kashi_required' => 'yes',
+				'kashi_disabled' => '',
+				'kashi_content'  => '',
+			)
+		);
+		$this->assertSame( '<kashi-mobile label="موبایل" required data-theme="light"></kashi-mobile>', $html );
 	}
 
 }

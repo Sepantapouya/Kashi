@@ -64,5 +64,10 @@ final class Kashi_Plugin {
 	 * Integrations with other plugins, loaded only when those plugins are active.
 	 */
 	public function integrations() {
+		$dir = KASHI_DIR . 'includes/integrations/';
+		if ( did_action( 'elementor/loaded' ) ) {
+			require_once $dir . 'class-kashi-elementor.php';
+			Kashi_Elementor::init();
+		}
 	}
 }

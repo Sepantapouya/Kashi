@@ -69,9 +69,12 @@ function wp_kses( $html, $allowed ) {
 function shortcode_unautop( $text ) { return $text; }
 function do_shortcode( $text ) { return $text; }
 
+// Elementor stand-ins, enough to load the generated widget classes.
+require __DIR__ . '/stubs-elementor.php';
 
 require KASHI_DIR . 'includes/class-kashi-registry.php';
 require KASHI_DIR . 'includes/class-kashi-settings.php';
 require KASHI_DIR . 'includes/class-kashi-assets.php';
 require KASHI_DIR . 'includes/class-kashi-renderer.php';
 require KASHI_DIR . 'includes/class-kashi-shortcodes.php';
+require KASHI_DIR . 'includes/integrations/class-kashi-elementor-widget.php';
