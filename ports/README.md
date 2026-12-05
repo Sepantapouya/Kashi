@@ -17,27 +17,20 @@
 
 اگر رفتار TS را عوض کردید: `npm run build -w @kashi-ui/persian`، بعد دو اسکریپت بالا، بعد تست هر سه پورت.
 
-## انتشار
+## انتشار (خودکار)
 
-نسخهٔ پورت‌ها جدا از پکیج‌های npm است (از 0.1.0 شروع می‌شود).
+نسخهٔ هر سه پورت در [`VERSION`](VERSION) است، جدا از نسخهٔ پکیج‌های npm. برای انتشار فقط همین عدد را در یک PR بالا ببرید (مثلاً `0.1.0` → `0.2.0`) و بعد `node ports/build-data.mjs` را اجرا کنید تا نسخهٔ پایتون هم به‌روز شود (CI اگر جا مانده باشد خطا می‌دهد). بعد از ادغام در main، گردش کار [`ports-release.yml`](../.github/workflows/ports-release.yml) خودش:
 
-### Go
+- **Go:** تست می‌کند و تگ `ports/go/vX.Y.Z` می‌زند؛ proxy.golang.org و pkg.go.dev آن را می‌خوانند.
+- **PHP:** تست می‌کند، `ports/php` را با `git subtree split` به مخزن فقط‌خواندنی [`Sepantapouya/kashi-persian-php`](https://github.com/Sepantapouya/kashi-persian-php) می‌فرستد و تگ `vX.Y.Z` می‌زند؛ Packagist فقط `composer.json` در ریشهٔ یک مخزن را می‌خواند و با hook گیت‌هاب خودش به‌روز می‌شود.
+- **Python:** تست می‌کند و با Trusted Publishing (بدون توکن) در PyPI منتشر می‌کند.
 
-کاری لازم نیست جز تگ: `git tag ports/go/v0.1.0 && git push origin ports/go/v0.1.0`. ‏proxy.golang.org و pkg.go.dev ماژول زیرپوشه را با همین شکل تگ می‌شناسند.
+هر بخش اگر آن نسخه قبلاً منتشر شده باشد رد می‌شود، پس اگر یکی شکست خورد، بعد از رفع مشکل از تب Actions → Release server ports → Run workflow دوباره اجرایش کنید.
 
-### PHP (Packagist)
+### تنظیمات یک‌باره (انجام شده یا باید انجام شود)
 
-Packagist فقط `composer.json` در ریشهٔ یک مخزن را می‌خواند، پس `ports/php` با `git subtree split` به یک مخزن فقط‌خواندنی جدا کپی می‌شود (همان کاری که Laravel و Symfony برای پکیج‌هایشان می‌کنند). کارهای یک‌باره:
-
-1. مخزن خالی `Sepantapouya/kashi-persian-php` بسازید (در توضیحش بنویسید «فقط‌خواندنی؛ کد در Sepantapouya/Kashi/ports/php»).
-2. یک fine-grained token با دسترسی Contents: Read and write فقط روی همان مخزن بسازید و در مخزن Kashi به اسم secret ‏`PHP_SPLIT_TOKEN` بگذارید.
-3. یک بار تگ `php-v0.1.0` را push کنید تا گردش کار `Release server ports` مخزن جدا را پر کند.
-4. در packagist.org با حساب GitHub وارد شوید، Submit → آدرس مخزن جدا. vendor ‏`kashi-ui` را اگر آزاد بود بگیرید؛ اگر نه، `name` در `composer.json` را عوض کنید. GitHub hook خودکار Packagist را هم روشن کنید.
-
-بعد از آن هر نسخه: `version` لازم نیست (Packagist از تگ می‌خواند)، فقط `git tag php-v0.2.0 && git push origin php-v0.2.0`.
-
-### Python (PyPI)
-
-1. در pypi.org حساب بسازید (با 2FA) و در Account → Publishing یک «pending publisher» اضافه کنید: project ‏`kashi-persian`، owner ‏`Sepantapouya`، repository ‏`Kashi`، workflow ‏`ports-release.yml`، environment ‏`pypi`. توکنی لازم نیست.
-2. در تنظیمات مخزن GitHub یک environment به اسم `pypi` بسازید (بهتر است Required reviewers را روشن کنید).
-3. `version` را در `python/pyproject.toml` و `__version__` را بالا ببرید، بعد `git tag py-v0.1.0 && git push origin py-v0.1.0`.
+1. مخزن خالی `Sepantapouya/kashi-persian-php`.
+2. secret ‏`PHP_SPLIT_TOKEN` در مخزن Kashi: یک fine-grained token فقط روی `kashi-persian-php` با Contents: Read and write.
+3. ثبت `https://github.com/Sepantapouya/kashi-persian-php` در packagist.org (vendor ‏`kashi-ui`).
+4. PyPI → Account → Publishing → pending publisher: project ‏`kashi-persian`، owner ‏`Sepantapouya`، repository ‏`Kashi`، workflow ‏`ports-release.yml`، environment ‏`pypi`.
+5. environment ‏`pypi` در تنظیمات مخزن Kashi.
