@@ -46,10 +46,14 @@ function kashi_demo_page( $slug, $title, $content, $meta = array() ) {
 			'post_status'  => 'publish',
 			'post_name'    => $slug,
 			'post_title'   => $title,
-			// wp_insert_post() unslashes its input; without this the \u0022 in block attributes would lose its backslash.
 			'post_content' => wp_slash( $content ),
 		)
 	);
+	// Block attributes must reach the database byte for byte; the slashing in wp_insert_post() ate the backslash of
+	// \u0022 and WordPress then dropped the block's attributes as invalid JSON.
+	global $wpdb;
+	$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) );
+	clean_post_cache( $id );
 	foreach ( $meta as $key => $value ) {
 		update_post_meta( $id, $key, $value );
 	}
