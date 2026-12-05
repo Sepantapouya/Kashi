@@ -6,17 +6,29 @@ description: اعتبارسنجی کد ملی، کارت، شبا، موبایل
 
 فرم کاشی در مرورگر کد ملی، کارت، شبا و موبایل را بررسی می‌کند، ولی سرور نباید به مرورگر اعتماد کند. این سه پکیج همان ابزارهای [`@kashi-ui/persian`](/docs/persian/utilities/) را به بک‌اند می‌آورند تا لازم نباشد این الگوریتم‌ها را از صفر بنویسید، و مهم‌تر، تا جواب سرور همیشه همان جواب فرانت باشد: چیزی که فیلد کاشی قبول کرده، سرور رد نمی‌کند و برعکس.
 
+<figure style="margin:1.5rem 0 2rem">
+  <video src="/videos/kashi-server-ports.mp4" poster="/videos/kashi-server-ports-poster.jpg" controls playsinline preload="metadata" width="1920" height="1080" style="display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:var(--k-radius-xl);background:#04100f;box-shadow:var(--k-shadow-lg)" aria-label="ویدیوی معرفی پورت‌های سرور کاشی، ۱ دقیقه و ۴۳ ثانیه، بدون گفتار"></video>
+  <figcaption style="margin-top:.6rem;font-size:.875rem;color:var(--k-text-tertiary)">پورت‌های سرور در کمتر از دو دقیقه: مشکل، راه‌حل، نحوهٔ استفاده در هر زبان، تست‌ها و انتشار خودکار.</figcaption>
+</figure>
+
 | زبان | پکیج | چه دارد |
 |---|---|---|
-| PHP | `kashi-ui/persian` | کلاس `Persian`، قانون‌های Laravel (رشته‌ای و Rule class) با پیام فارسی و انگلیسی |
-| Python | `kashi-persian` | تابع‌ها با type hint، validator و form/model field برای Django با پیام قابل ترجمه |
-| Go | `github.com/Sepantapouya/Kashi/ports/go/persian` | تابع‌ها بدون وابستگی |
+| PHP | [`kashi-ui/persian`](https://packagist.org/packages/kashi-ui/persian) | کلاس `Persian`، قانون‌های Laravel (رشته‌ای و Rule class) با پیام فارسی و انگلیسی |
+| Python | [`kashi-persian`](https://pypi.org/project/kashi-persian/) | تابع‌ها با type hint، validator و form/model field برای Django با پیام قابل ترجمه |
+| Go | [`github.com/Sepantapouya/Kashi/ports/go/persian`](https://pkg.go.dev/github.com/Sepantapouya/Kashi/ports/go/persian) | تابع‌ها بدون وابستگی |
 
 ## چطور مطمئن می‌شویم نتیجه یکی است؟
 
 هر سه پورت با یک فایل مشترک تست می‌شوند: [`packages/persian/test/vectors.json`](https://github.com/Sepantapouya/Kashi/blob/main/packages/persian/test/vectors.json). این فایل را اسکریپتی از **خود کد TypeScript** می‌سازد، نه با دست: حدود ۲۰٬۶۰۰ ورودی و خروجی، شامل حالت‌های لبه (ارقام فارسی و عربی، فاصلهٔ غیرشکستنی، ‎+98، شبای حروف کوچک، `ß` و `ı` که در جاوااسکریپت به حروف لاتین تبدیل می‌شوند)، همهٔ پیشوندهای بانک و اپراتور، ۳۰۰۰ روز تصادفی و جدول کبیسه و ۱ فروردینِ همهٔ سال‌های ‎-61 تا 3177. تست هر پورت علاوه بر این، تک‌تک روزهای ۱۳۰۰ تا ۱۵۰۰ را رفت و برگشت تبدیل می‌کند.
 
 در CI یک تست مطمئن می‌شود این فایل با کد TS فعلی یکی است، و سه job جدا (PHPUnit، pytest، go test) هر پورت را با آن اجرا می‌کنند. پس اگر رفتار TS عوض شود و پورتی جا بماند، CI قرمز می‌شود.
+
+## نسخه‌ها و انتشار
+
+هر سه پکیج همیشه با هم و با **یک شمارهٔ نسخه** منتشر می‌شوند. هر تغییری که به کد پورت‌ها اضافه شود، بعد از گذشتن از همهٔ تست‌ها، خودکار نسخهٔ تازه‌ای در Packagist، PyPI و Go modules می‌گیرد. پس نسخهٔ یکسان در هر سه زبان دقیقاً یک رفتار دارد.
+
+- نسخه‌ها هنوز زیر `1.0` هستند و نسخهٔ minor ممکن است تغییر ناسازگار داشته باشد؛ آن را قفل کنید: `"kashi-ui/persian": "^0.1"` در Composer و `kashi-persian~=0.1.0` در pip.
+- شمارهٔ نسخهٔ پورت‌ها جدا از پکیج‌های npm است. چیزی که تضمین می‌شود یکی بودن **رفتار** است: آخرین نسخهٔ هر پورت همان جواب آخرین `@kashi-ui/persian` را می‌دهد.
 
 ## PHP و Laravel
 
