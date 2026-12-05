@@ -1,0 +1,214 @@
+---
+layout: ../../layouts/Docs.astro
+title: اسکیماهای Zod و Yup
+seoTitle: "اسکیمای Zod و Yup برای کد ملی، موبایل، شبا و تاریخ شمسی"
+description: اسکیماهای آمادهٔ Zod و Yup برای کد ملی، موبایل، شماره کارت، شبا، کد پستی، تاریخ شمسی، مبلغ، قبض و پلاک؛ با پیام خطای فارسی و مقدار یکدست‌شده.
+---
+import Install from "../../components/Install.astro";
+
+به‌جای نوشتن دستی `refine` برای هر کد ملی و شماره موبایل، از `@kashi-ui/schemas` اسکیمای آماده بگیرید. منطق اعتبارسنجی همان [ابزارهای فارسی](/docs/persian/utilities/) است که فیلدهای فارسی کاشی هم از آن استفاده می‌کنند، پس فرم، سرور و کامپوننت‌ها همیشه یک جواب می‌دهند.
+
+<Install command="npm i @kashi-ui/schemas zod" />
+
+برای Yup به‌جای `zod` بنویسید `yup`. هر دو وابستگی اختیاری (peer) هستند و فقط همانی که استفاده می‌کنید لازم است. Zod 4 و Zod 3 (از 3.23) و Yup 1 پشتیبانی می‌شوند.
+
+```ts
+import { z } from "zod";
+import { nationalId, iranMobile, cardNumber, iban, postalCode, jalaliDate, price } from "@kashi-ui/schemas/zod";
+
+const Order = z.object({
+  nationalId: nationalId(),
+  mobile: iranMobile(),
+  card: cardNumber(),
+  iban: iban(),
+  postal: postalCode(),
+  birth: jalaliDate(),
+  amount: price({ min: 10_000 }),
+});
+
+Order.parse({
+  nationalId: "۰۰۱۳۵۴۲۴۱۹",
+  mobile: "+98 912 345 6789",
+  card: "۶۰۳۷-۹۹۱۲-۳۴۵۶-۷۸۹۳",
+  iban: "ir11 0170 0000 0012 3456 7890 01",
+  postal: "۱۱۹۳۶-۵۳۴۷۱",
+  birth: "۱۳۷۰/۶/۳۱",
+  amount: "۱٬۲۵۰٬۰۰۰",
+});
+// { nationalId: "0013542419", mobile: "09123456789", card: "6037991234567893",
+//   iban: "IR110170000000123456789001", postal: "1193653471", birth: Date, amount: 1250000 }
+```
+
+ورودی با ارقام فارسی و عربی، فاصله و خط تیره پذیرفته می‌شود، ولی حرف و نشانهٔ بی‌ربط نه. خروجی همیشه **یکدست** است: ارقام لاتین، بدون فاصله، موبایل همیشه `09…` و شبا همیشه `IR` + ۲۴ رقم. همین مقدار را بی‌دغدغه در پایگاه داده ذخیره کنید.
+
+## اسکیماها
+
+| اسکیما | ورودی نمونه | خروجی |
+|---|---|---|
+| `nationalId()` | `۰۰۱-۳۵۴۲۴۱-۹` | `"0013542419"` |
+| `legalId()` | شناسهٔ ملی ۱۱ رقمی شرکت | `"10380284790"` |
+| `iranMobile()` | `+98 912…`، `0098…`، `912…` | `"09123456789"` |
+| `landline()` | `+98 21 8877 6655` | `"02188776655"` |
+| `cardNumber()` | `۶۰۳۷ ۹۹۱۲ …` (Luhn) | ۱۶ رقم |
+| `iban()` | `ir11 0170 …` یا ۲۴ رقم بدون IR | `"IR11…"` |
+| `postalCode()` | `۱۱۹۳۶-۵۳۴۷۱` | `"1193653471"` |
+| `sayad()` | شناسهٔ صیادی چک | ۱۶ رقم |
+| `economicCode()` | کد اقتصادی ۱۰، ۱۱ یا ۱۲ رقمی | فقط ارقام |
+| `taxId()` | شمارهٔ مالیاتی ۲۲ نویسه‌ای فاکتور | حروف بزرگ لاتین |
+| `billId()` | شناسهٔ قبض | بدون صفرهای ابتدایی |
+| `bill()` | `{ billId, paymentId }` | دو شناسه + `service`، `amount`، `year`، `period` |
+| `jalaliDate()` | `۱۴۰۳/۵/۱۲`، `1403-05-12` یا `Date` | `Date` |
+| `jalaliDate({ output: "iso" })` | همان | `"2024-08-02"` (میلادی، بدون خطای منطقهٔ زمانی) |
+| `jalaliDate({ output: "jalali" })` | همان | `"1403/05/12"` |
+| `time()` | `۹:۳۰`، `0930` | `"09:30"` |
+| `price({ min, max, unit })` | `۱٬۲۵۰٬۰۰۰` یا عدد | `1250000` |
+| `plate()` | `{ first, letter, middle, region }` | همان با ارقام لاتین |
+| `persianText({ min, max })` | `علي  كريمي` | `"علی کریمی"` (ی و ک فارسی، بدون فاصلهٔ اضافه) |
+
+همه به‌طور پیش‌فرض **اجباری‌اند** و برای مقدار خالی پیام «این بخش را پر کنید.» می‌دهند.
+
+`bill()` شناسهٔ پرداخت را کنار شناسهٔ قبض خودش می‌سنجد و خطا را روی همان فیلد (`bill.paymentId`) می‌گذارد تا زیر فیلد درست نشان داده شود:
+
+```ts
+const Pay = z.object({ bill: bill() });
+Pay.parse({ bill: { billId: "7748317800142", paymentId: "1770160" } }).bill;
+// { billId: "7748317800142", paymentId: "1770160", service: "landline", amount: 17000, year: 7, period: 1 }
+```
+
+## فیلد اختیاری
+
+فرم‌ها برای فیلد خالی رشتهٔ خالی می‌فرستند، نه `undefined`. در Zod با `optional()` رشتهٔ خالی `undefined` می‌شود و مقدار پرشده همچنان سنجیده می‌شود:
+
+```ts
+import { optional, landline } from "@kashi-ui/schemas/zod";
+
+z.object({ phone: optional(landline()) }); // "" ← undefined، «۰۲۱…» ← "021…"، «123» ← خطا
+```
+
+در Yup همان `.optional()` همیشگی کافی است: `landline().optional()`.
+
+## پیام‌ها و زبان
+
+پیام‌ها همان متن‌های کاشی‌اند (همان که `NationalIdInput` و بقیهٔ فیلدهای فارسی نشان می‌دهند). برای انگلیسی یا عوض کردن هر پیام، سازنده‌ها را با `createSchemas` بسازید:
+
+```ts
+import { createSchemas } from "@kashi-ui/schemas/zod";
+
+const s = createSchemas({ locale: "en" });
+s.nationalId(); // "Invalid national ID." / "Fill in this field."
+
+const t = createSchemas({ messages: { required: "پر کردن این فیلد لازم است.", mobile: "شمارهٔ همراه درست نیست." } });
+```
+
+پیام یک فیلد را هم می‌شود همان‌جا داد:
+
+```ts
+nationalId({ message: "کد ملی را دوباره بررسی کنید.", requiredMessage: "کد ملی لازم است." });
+price({ min: 50_000, unit: "toman", locale: "en" }); // "Amount must be at least 50,000 Toman."
+```
+
+| گزینه | کاربرد |
+|---|---|
+| `locale` | `"fa"` (پیش‌فرض) یا `"en"` |
+| `messages` | هر پیام از `SchemaMessages`؛ مثلاً `required`، `nationalId`، `mobile`، `card`، `iban`، `postal`، `date`، `priceMin` |
+| `message` | پیام «نامعتبر» همین فیلد |
+| `requiredMessage` | پیام «خالی» همین فیلد |
+
+`schemaMessages(locale, overrides)` از `@kashi-ui/schemas` همهٔ پیام‌ها را برمی‌گرداند، اگر بخواهید جای دیگری هم از همان متن‌ها استفاده کنید.
+
+## با react-hook-form
+
+```tsx
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
+import { nationalId, iranMobile, jalaliDate, price } from "@kashi-ui/schemas/zod";
+import { NationalIdInput, MobileInput, DatePicker, PriceInput, Button } from "@kashi-ui/react";
+
+const Schema = z.object({
+  nationalId: nationalId(),
+  mobile: iranMobile(),
+  birth: jalaliDate(),
+  amount: price({ min: 10_000 }),
+});
+type Values = z.infer<typeof Schema>; // { nationalId: string; mobile: string; birth: Date; amount: number }
+
+export function SignUp() {
+  const { control, handleSubmit } = useForm({ resolver: zodResolver(Schema) });
+  return (
+    <form noValidate onSubmit={handleSubmit((v: Values) => save(v))}>
+      <Controller name="nationalId" control={control} render={({ field, fieldState }) => (
+        <NationalIdInput label="کد ملی" value={field.value ?? ""} onValueChange={field.onChange} onBlur={field.onBlur} error={fieldState.error?.message} />
+      )} />
+      <Controller name="mobile" control={control} render={({ field, fieldState }) => (
+        <MobileInput label="موبایل" value={field.value ?? ""} onValueChange={field.onChange} onBlur={field.onBlur} error={fieldState.error?.message} />
+      )} />
+      <Controller name="birth" control={control} render={({ field, fieldState }) => (
+        <DatePicker label="تاریخ تولد" value={field.value ?? null} onChange={field.onChange} error={fieldState.error?.message} />
+      )} />
+      <Controller name="amount" control={control} render={({ field, fieldState }) => (
+        <PriceInput label="مبلغ" value={field.value ?? null} onValueChange={field.onChange} error={fieldState.error?.message} />
+      )} />
+      <Button type="submit">ثبت</Button>
+    </form>
+  );
+}
+```
+
+`jalaliDate()` هم متن شمسی و هم `Date` (مقدار `DatePicker`) را می‌پذیرد، پس با فیلد متنی ساده هم کار می‌کند.
+
+## با Formik و Yup
+
+```tsx
+import { Formik, Form, Field } from "formik";
+import * as yup from "yup";
+import { nationalId, iranMobile, postalCode, iban } from "@kashi-ui/schemas/yup";
+import { Input, Button } from "@kashi-ui/react";
+
+const Schema = yup.object({
+  nationalId: nationalId(),
+  mobile: iranMobile(),
+  postal: postalCode(),
+  iban: iban().optional(),
+});
+
+export function Profile() {
+  return (
+    <Formik
+      initialValues={{ nationalId: "", mobile: "", postal: "", iban: "" }}
+      validationSchema={Schema}
+      onSubmit={(values) => save(Schema.cast(values))} // cast مقدار یکدست‌شده را می‌دهد: "09…"، "IR…"
+    >
+      {({ errors, touched }) => (
+        <Form noValidate>
+          <Field as={Input} name="nationalId" label="کد ملی" inputMode="numeric" error={touched.nationalId && errors.nationalId} />
+          <Field as={Input} name="mobile" label="موبایل" inputMode="tel" error={touched.mobile && errors.mobile} />
+          <Field as={Input} name="postal" label="کد پستی" inputMode="numeric" error={touched.postal && errors.postal} />
+          <Field as={Input} name="iban" label="شبا (اختیاری)" dir="ltr" error={touched.iban && errors.iban} />
+          <Button type="submit">ذخیره</Button>
+        </Form>
+      )}
+    </Formik>
+  );
+}
+```
+
+Formik مقدار خام فرم را به `onSubmit` می‌دهد؛ برای مقدار یکدست‌شده `Schema.cast(values)` یا `await Schema.validate(values)` بزنید.
+
+## روی سرور
+
+همین اسکیماها در Node.js، Next.js (Server Action و Route Handler)، tRPC و هر جای دیگری که Zod یا Yup کار می‌کند اجرا می‌شوند. ورودی کاربر را یک‌بار با همان اسکیمای فرم بسنجید و خروجی یکدست را ذخیره کنید:
+
+```ts
+"use server";
+export async function createOrder(input: unknown) {
+  const order = Order.parse(input); // خطای فارسی، یا داده‌ای که ارقامش لاتین و موبایلش 09… است
+  await db.order.create({ data: order });
+}
+```
+
+## چرا پکیج جدا؟
+
+- `@kashi-ui/persian` بدون وابستگی می‌ماند و Zod یا Yup به پروژه‌هایی که لازمشان ندارند اضافه نمی‌شود.
+- زیرمسیرهای `/zod` و `/yup` جدا بارگذاری می‌شوند؛ با Zod فقط بخش Zod در باندل می‌آید.
+- منطق در یک هستهٔ مشترک است، پس Zod و Yup دقیقاً یک رفتار و یک پیام دارند.

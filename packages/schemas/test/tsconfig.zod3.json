@@ -1,0 +1,4 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "baseUrl": ".", "paths": { "zod": ["../../../node_modules/zod-v3/index.d.cts"] } }
+}

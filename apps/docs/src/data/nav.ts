@@ -67,6 +67,7 @@ const RAW: NavGroup[] = [
       { title: "برگ تقویم", href: "/docs/persian/date-tile/" },
       { title: "لوگوی بانک‌ها", href: "/docs/persian/bank-logos/" },
       { title: "ابزارهای فارسی", href: "/docs/persian/utilities/" },
+      { title: "اسکیماهای Zod و Yup", href: "/docs/schemas/", badge: "جدید" },
     ],
   },
   {

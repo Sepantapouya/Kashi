@@ -84,6 +84,7 @@ const server = new McpServer(
       "Setup: `npm i @kashi-ui/react @kashi-ui/css`, import \"@kashi-ui/css\" once at the app root, and set <html lang=\"fa\" dir=\"rtl\">. Without React, use the k-* CSS classes shown in each component's HTML example.",
       "In Tailwind projects add @kashi-ui/tailwind (import it before tailwindcss) and use Kashi's token classes such as bg-secondary, text-tertiary, border-brand, rounded-lg and shadow-md instead of arbitrary values; see kashi_get_docs(\"tailwind\").",
       "Labels, messages and digits in examples should be Persian. Prefer the built-in Persian inputs (DatePicker, NationalIdInput, IbanInput, CardNumberInput, MobileInput, PriceInput, PlateInput) over custom validation.",
+      "For form validation with Zod or Yup, use @kashi-ui/schemas (import from @kashi-ui/schemas/zod or @kashi-ui/schemas/yup): nationalId(), iranMobile(), cardNumber(), iban(), postalCode(), jalaliDate(), price(), bill(), plate(); they accept Persian digits and return normalized values with Persian error messages. See kashi_get_docs(\"schemas\").",
       "Find icons with kashi_search_icons (Persian or English queries) and import them from @kashi-ui/icons/react.",
     ].join("\n"),
   },
