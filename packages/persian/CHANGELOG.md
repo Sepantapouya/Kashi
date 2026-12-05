@@ -1,5 +1,9 @@
 # @kashi-ui/persian
 
+## 2.27.0
+
+No changes in this release.
+
 ## 2.26.0
 
 ### Minor Changes
