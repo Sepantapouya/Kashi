@@ -1,43 +1,124 @@
 name: Release server ports
 
-# انتشار پورت‌های سرور با تگ (جزئیات و کارهایی که باید یک بار انجام شود: ports/README.md)
-#   php-v0.1.0      → ports/php با git subtree split به مخزن Sepantapouya/kashi-persian-php و تگ v0.1.0 (Packagist آن را می‌خواند)
-#   py-v0.1.0       → ports/python به PyPI با Trusted Publishing
-#   ports/go/v0.1.0 → نیازی به این گردش کار نیست؛ proxy.golang.org خودش تگ را می‌خواند
+# انتشار کاملاً خودکار پورت‌های سرور (ports/php، ports/python، ports/go).
+# هر push به main که کد پورت‌ها یا vectors.json را عوض کند، خودش نسخهٔ تازه می‌سازد:
+#   - اگر ports/VERSION از آخرین نسخهٔ منتشرشده بزرگ‌تر باشد، همان (برای جهش minor/major)
+#   - وگرنه patch آخرین نسخه یکی بالا می‌رود (0.1.0 → 0.1.1)
+# و همان نسخه را برای هر سه زبان منتشر می‌کند:
+#   Go     → تگ ports/go/vX.Y.Z (proxy.golang.org و pkg.go.dev خودشان می‌خوانند)
+#   PHP    → ports/php با git subtree split به Sepantapouya/kashi-persian-php و تگ vX.Y.Z (Packagist از روی hook می‌خواند)
+#   Python → ساخت و انتشار kashi-persian در PyPI با Trusted Publishing (بدون توکن)
+# هر بخش اگر قبلاً منتشر شده باشد رد می‌شود و اجرای دوباره روی همان commit همان نسخه را می‌گیرد،
+# پس Run workflow بی‌خطر است. کارهای یک‌باره و جزئیات: ports/README.md
 
 on:
   push:
-    tags: ["php-v*", "py-v*"]
+    branches: [main]
+    paths:
+      - "ports/**"
+      - "packages/persian/test/vectors.json"
+      - ".github/workflows/ports-release.yml"
+      - "!ports/**/*.md"
+  workflow_dispatch:
+
+concurrency: ports-release
 
 permissions:
   contents: read
 
 jobs:
+  check:
+    name: Version and tests
+    runs-on: ubuntu-latest
+    outputs:
+      version: ${{ steps.v.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: v
+        run: |
+          base="$(tr -d '[:space:]' < ports/VERSION)"
+          echo "$base" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || { echo "::error::ports/VERSION is not x.y.z: $base"; exit 1; }
+          tags="$(git ls-remote --tags origin 'refs/tags/ports/go/v*' | grep -v '\^{}$' || true)"
+          # اجرای دوباره روی همان commit: همان نسخه
+          v="$(echo "$tags" | awk -v sha="$GITHUB_SHA" '$1 == sha { sub("refs/tags/ports/go/v", "", $2); print $2 }' | sort -V | tail -1)"
+          if [ -z "$v" ]; then
+            last="$(echo "$tags" | sed -n 's|.*refs/tags/ports/go/v||p' | grep -E '^[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)"
+            if [ -z "$last" ] || [ "$(printf '%s\n%s\n' "$last" "$base" | sort -V | tail -1)" != "$last" ]; then
+              v="$base"
+            else
+              IFS=. read -r a b c <<< "$last"
+              v="$a.$b.$((c + 1))"
+            fi
+          fi
+          echo "version=$v" >> "$GITHUB_OUTPUT"
+          echo "Releasing server ports $v (ports/VERSION=$base, last tag=${last:-none})"
+      # نسخهٔ پایتون و جدول‌های داده باید با ports/VERSION و vectors.json یکی باشند
+      - run: node ports/build-data.mjs --check
+
+  go:
+    name: Go tag
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: ports/go/go.mod
+          cache: false
+      - run: go test ./...
+        working-directory: ports/go
+      - name: Tag ports/go/v${{ needs.check.outputs.version }}
+        env:
+          TAG: ports/go/v${{ needs.check.outputs.version }}
+        run: |
+          if git ls-remote --exit-code --tags origin "refs/tags/$TAG" > /dev/null; then
+            echo "$TAG already exists"
+            exit 0
+          fi
+          git tag "$TAG"
+          git push origin "refs/tags/$TAG"
+          # pkg.go.dev را از نسخهٔ تازه باخبر می‌کند
+          curl -fsS "https://proxy.golang.org/github.com/!sepantapouya/!kashi/ports/go/@v/v${{ needs.check.outputs.version }}.info" || true
+
   php:
-    if: startsWith(github.ref_name, 'php-v')
-    name: Split ports/php for Packagist
+    name: PHP split for Packagist
+    needs: check
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - name: Push subtree to the split repository
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: "8.4"
+          tools: composer:v2
+          coverage: none
+      - name: Tests
+        working-directory: ports/php
+        run: composer update --no-interaction --no-progress --prefer-dist && vendor/bin/phpunit
+      - name: Push ports/php to Sepantapouya/kashi-persian-php
         env:
           TOKEN: ${{ secrets.PHP_SPLIT_TOKEN }}
+          VERSION: ${{ needs.check.outputs.version }}
         run: |
           if [ -z "$TOKEN" ]; then
             echo "::error::secret PHP_SPLIT_TOKEN تعریف نشده؛ ports/README.md را ببینید"
             exit 1
           fi
-          version="${GITHUB_REF_NAME#php-}"
-          git subtree split --prefix ports/php -b php-split
           remote="https://x-access-token:${TOKEN}@github.com/Sepantapouya/kashi-persian-php.git"
-          git push "$remote" php-split:main
-          git push "$remote" "php-split:refs/tags/${version}"
+          if git ls-remote --exit-code --tags "$remote" "refs/tags/v$VERSION" > /dev/null; then
+            echo "v$VERSION already on kashi-persian-php"
+            exit 0
+          fi
+          git subtree split --prefix ports/php -b php-split
+          git push --force "$remote" php-split:refs/heads/main
+          git push "$remote" "php-split:refs/tags/v$VERSION"
 
   python:
-    if: startsWith(github.ref_name, 'py-v')
-    name: Publish ports/python to PyPI
+    name: Python to PyPI
+    needs: check
     runs-on: ubuntu-latest
     environment: pypi
     permissions:
@@ -49,14 +130,23 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.13"
-      - name: Tag matches pyproject version
+          python-version: "3.14"
+      - name: Already on PyPI?
+        id: exists
         run: |
-          want="${GITHUB_REF_NAME#py-v}"
-          have="$(python -c 'import tomllib;print(tomllib.load(open("pyproject.toml","rb"))["project"]["version"])')"
-          test "$want" = "$have" || (echo "::error::tag $want != pyproject $have" && exit 1)
-      - run: pip install build "Django>=5" pytest pytest-django && pip install -e . && pytest -q
-      - run: python -m build
-      - uses: pypa/gh-action-pypi-publish@release/v1
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://pypi.org/pypi/kashi-persian/${{ needs.check.outputs.version }}/json")
+          echo "published=$([ "$code" = 200 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.exists.outputs.published == 'false'
+        run: pip install build "Django>=5" pytest pytest-django && pip install -e . && pytest -q
+      - if: steps.exists.outputs.published == 'false'
+        env:
+          V: ${{ needs.check.outputs.version }}
+        run: |
+          sed -i "s/^version = \".*\"$/version = \"$V\"/" pyproject.toml
+          sed -i "s/^__version__ = \".*\"$/__version__ = \"$V\"/" src/kashi_persian/__init__.py
+          grep -q "^version = \"$V\"$" pyproject.toml
+          python -m build
+      - if: steps.exists.outputs.published == 'false'
+        uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: ports/python/dist
