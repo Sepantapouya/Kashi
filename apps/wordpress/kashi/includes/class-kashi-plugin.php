@@ -41,12 +41,14 @@ final class Kashi_Plugin {
 		require_once $dir . 'class-kashi-assets.php';
 		require_once $dir . 'class-kashi-renderer.php';
 		require_once $dir . 'class-kashi-shortcodes.php';
+		require_once $dir . 'class-kashi-blocks.php';
 
 		add_action( 'init', array( $this, 'load_textdomain' ), 0 );
 
 		Kashi_Settings::init();
 		Kashi_Assets::init();
 		Kashi_Shortcodes::init();
+		Kashi_Blocks::init();
 
 		add_action( 'plugins_loaded', array( $this, 'integrations' ) );
 	}
