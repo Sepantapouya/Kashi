@@ -49,8 +49,7 @@ function kashi_demo_page( $slug, $title, $content, $meta = array() ) {
 			'post_content' => wp_slash( $content ),
 		)
 	);
-	// Block attributes must reach the database byte for byte; the slashing in wp_insert_post() ate the backslash of
-	// \u0022 and WordPress then dropped the block's attributes as invalid JSON.
+	// Block attributes reach the database byte for byte, without the (un)slashing of wp_insert_post().
 	global $wpdb;
 	$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) );
 	clean_post_cache( $id );
@@ -60,7 +59,7 @@ function kashi_demo_page( $slug, $title, $content, $meta = array() ) {
 	return $id;
 }
 
-// Blocks: attributes as the block editor saves them (it writes " inside attribute strings as \u0022).
+// Blocks: attributes serialized the way the block editor saves them.
 kashi_demo_page(
 	'kashi-blocks',
 	'بلوک‌های کاشی',
@@ -68,7 +67,18 @@ kashi_demo_page(
 	'<!-- wp:kashi/national-id {"label":"کد ملی","name":"national_id"} /-->' . "\n" .
 	'<!-- wp:kashi/tabs /-->' . "\n" .
 	'<!-- wp:kashi/button {"variant":"primary","kashiContent":"ثبت سفارش"} /-->' . "\n" .
-	'<!-- wp:kashi/data-table {"caption":"سفارش‌ها","kashiProps":"' . str_replace( '"', '"', '{"columns":[{"key":"name","label":"نام"},{"key":"city","label":"شهر"}],"rows":[{"name":"سارا","city":"تبریز"},{"name":"رضا","city":"شیراز"}]}' ) . '"} /-->'
+	'<!-- wp:kashi/data-table ' . serialize_block_attributes(
+		array(
+			'caption'    => 'سفارش‌ها',
+			'kashiProps' => wp_json_encode(
+				array(
+					'columns' => array( array( 'key' => 'name', 'label' => 'نام' ), array( 'key' => 'city', 'label' => 'شهر' ) ),
+					'rows'    => array( array( 'name' => 'سارا', 'city' => 'تبریز' ), array( 'name' => 'رضا', 'city' => 'شیراز' ) ),
+				),
+				JSON_UNESCAPED_UNICODE
+			),
+		)
+	) . ' /-->'
 );
 
 // For CI diagnostics: the saved content and the attributes WordPress parses from it.
