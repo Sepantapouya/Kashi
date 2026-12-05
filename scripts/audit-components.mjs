@@ -19,7 +19,17 @@ const figma = readdirSync("apps/figma-plugin/src").filter((f) => f.endsWith(".js
 const vue = existsSync("packages/vue/src/index.ts") ? read("packages/vue/src/index.ts") : "";
 const flutterDoc = existsSync(`${docs}/pages/docs/flutter.mdx`) ? read(`${docs}/pages/docs/flutter.mdx`) : "";
 // Persian pages the Flutter package covers today
-const FLUTTER = { "persian/input": "NationalIdField…PriceField", "persian/date-picker": "showJalaliDatePicker, JalaliDateField", "persian/utilities": "persian.dart" };
+const FLUTTER = {
+  "persian/input": "NationalIdField…PriceField", "persian/date-picker": "showJalaliDatePicker, JalaliDateField", "persian/utilities": "persian.dart",
+  "persian/otp": "KashiOtp", "persian/price-range": "KashiPriceRange", "persian/time-picker": "KashiTimeField, showKashiTimePicker", "persian/date-range": "JalaliDateRangeField, showJalaliDateRangePicker",
+  "components/button": "KashiButton", "components/card": "KashiCard", "components/input": "KashiField", "components/select": "KashiSelect", "components/checkbox": "KashiCheckbox",
+  "components/radio": "KashiRadioGroup", "components/switch": "KashiSwitch", "components/number-input": "KashiNumberInput", "components/slider": "KashiRangeSlider",
+  "components/dialog": "showKashiDialog, KashiDialog", "components/drawer": "showKashiDrawer", "components/bottom-sheet": "showKashiBottomSheet", "components/toast": "KashiToaster, showKashiToast",
+  "components/tooltip": "KashiTooltip", "components/popover": "KashiPopover", "components/dropdown-menu": "KashiMenu",
+  "components/tabs": "KashiTabs", "components/segmented-control": "KashiSegmentedControl", "components/badge": "KashiBadge", "components/alert": "KashiAlert", "components/banner": "KashiBanner",
+  "components/avatar": "KashiAvatar, KashiAvatarGroup", "components/divider": "KashiDivider", "components/skeleton": "KashiSkeleton", "components/progress": "KashiProgress, KashiProgressRing, KashiSpinner",
+  "components/empty-state": "KashiEmptyState", "components/accordion": "KashiAccordion", "components/table": "KashiDataTable", "components/pagination": "KashiPagination",
+};
 
 const pascal = (t) => t.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());
 const q = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
