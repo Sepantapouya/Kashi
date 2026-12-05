@@ -3,7 +3,7 @@
 // مثل کامپوننتی که در صفحهٔ سرور App Router خراب می‌شود یا آیتم رجیستری shadcn که وابستگی‌اش جا افتاده است.
 //
 // مراحل:
-//   ۱. یک رجیستری npm موقت (verdaccio) روی localhost؛ هر ۸ پکیج @kashi-ui در آن منتشر می‌شوند تا نسخهٔ منتشرنشده هم نصب شود
+//   ۱. یک رجیستری npm موقت (verdaccio) روی localhost؛ هر ۹ پکیج @kashi-ui در آن منتشر می‌شوند تا نسخهٔ منتشرنشده هم نصب شود
 //   ۲. سایت مستندات با رجیستری shadcn روی localhost بیلد و سرو می‌شود
 //   ۳. tests/consumer در پوشهٔ موقت کپی و از همان رجیستری npm نصب می‌شود
 //   ۴. همهٔ آیتم‌های رجیستری با `shadcn add …/r/all.json` اضافه می‌شوند
@@ -17,7 +17,7 @@ import { tmpdir } from "node:os";
 import { extname, join, resolve } from "node:path";
 
 const root = resolve(import.meta.dirname, "..");
-const PACKAGES = ["tokens", "persian", "bank-logos", "icons", "css", "react", "tailwind", "mcp"];
+const PACKAGES = ["tokens", "persian", "schemas", "bank-logos", "icons", "css", "react", "tailwind", "mcp"];
 const NPM_PORT = 4873;
 const SITE_PORT = 4401;
 const NPM = `http://localhost:${NPM_PORT}`;

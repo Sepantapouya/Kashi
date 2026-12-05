@@ -1,0 +1,27 @@
+---
+// ویدیوی معرفی در صفحه‌های مستندات (فایل‌ها در public/videos). در llms.txt و سرور MCP دیده نمی‌شود،
+// چون مبدل مستندات تگ‌های کامپوننت را کنار می‌گذارد.
+interface Props {
+  src: string;
+  poster: string;
+  label: string;
+  caption?: string;
+  /** نام لاتین موسیقی؛ جدا و چپ‌به‌راست تا با متن فارسی درهم نشود */
+  credit?: string;
+}
+const { src, poster, label, caption, credit } = Astro.props;
+---
+<figure class="doc-video">
+  <video src={src} poster={poster} controls playsinline preload="metadata" width="1920" height="1080" aria-label={label}></video>
+  {(caption || credit) && <figcaption>{caption}{credit && <> موسیقی: <bdi dir="ltr">{credit}</bdi></>}</figcaption>}
+</figure>
+
+<style>
+  .doc-video { margin: 1.5rem 0; }
+  .doc-video video {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    border-radius: var(--k-radius-xl); background: #0b100f;
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--k-text-primary) 8%, transparent);
+  }
+  .doc-video figcaption { margin-top: .5rem; font-size: .875rem; color: var(--k-text-tertiary); }
+</style>

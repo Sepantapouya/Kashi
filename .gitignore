@@ -26,3 +26,5 @@ packages/svelte/src/components
 packages/svelte/src/index.js
 packages/svelte/src/index.d.ts
 
+# نسخهٔ موقت Zod 3 در تست @kashi-ui/schemas
+packages/schemas/test/.zod3/

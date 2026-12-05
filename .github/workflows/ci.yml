@@ -50,7 +50,7 @@ jobs:
       - name: Check package contents
         run: |
           npm run check:icon-package
-          for p in tokens persian bank-logos css react elements vue svelte; do
+          for p in tokens persian schemas bank-logos css react elements vue svelte; do
             (cd packages/$p && npm pack --dry-run --json > /dev/null)
           done
 

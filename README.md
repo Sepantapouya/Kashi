@@ -91,7 +91,7 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 <kashi-date-picker label="تاریخ تولد" name="birth"></kashi-date-picker>
 ```
 
-راهنماها: [نصب](https://kashi.sepantapouya.com/docs/installation/) · [shadcn](https://kashi.sepantapouya.com/docs/installation/#رجیستری-shadcn) · [Vue](https://kashi.sepantapouya.com/docs/vue/) · [Svelte](https://kashi.sepantapouya.com/docs/svelte/) · [Flutter](https://kashi.sepantapouya.com/docs/flutter/) · [وب کامپوننت‌ها](https://kashi.sepantapouya.com/docs/web-components/) · [Tailwind](https://kashi.sepantapouya.com/docs/tailwind/) · [سرور: PHP، Python، Go](https://kashi.sepantapouya.com/docs/server/) · [وردپرس، المنتور و ووکامرس](https://kashi.sepantapouya.com/docs/wordpress/)
+راهنماها: [نصب](https://kashi.sepantapouya.com/docs/installation/) · [shadcn](https://kashi.sepantapouya.com/docs/installation/#رجیستری-shadcn) · [Vue](https://kashi.sepantapouya.com/docs/vue/) · [Svelte](https://kashi.sepantapouya.com/docs/svelte/) · [Flutter](https://kashi.sepantapouya.com/docs/flutter/) · [وب کامپوننت‌ها](https://kashi.sepantapouya.com/docs/web-components/) · [Tailwind](https://kashi.sepantapouya.com/docs/tailwind/) · [سرور: PHP، Python، Go](https://kashi.sepantapouya.com/docs/server/) · [وردپرس، المنتور و ووکامرس](https://kashi.sepantapouya.com/docs/wordpress/) · [Zod و Yup](https://kashi.sepantapouya.com/docs/schemas/)
 
 <a id="packages"></a>
 ## پکیج‌ها
@@ -109,6 +109,7 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 | [`@kashi-ui/svelte`](https://www.npmjs.com/package/@kashi-ui/svelte) | [![](https://img.shields.io/npm/v/@kashi-ui/svelte?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/svelte) | ![](https://img.shields.io/npm/dm/@kashi-ui/svelte?label=&color=3d5ef8&cacheSeconds=3600) | کامپوننت‌های Svelte 5 و SvelteKit با bind:value، روی همان وب کامپوننت‌ها |
 | [`kashi`](https://pub.dev/packages/kashi) (Flutter) | [![](https://img.shields.io/pub/v/kashi?label=&color=0b8077&cacheSeconds=3600)](https://pub.dev/packages/kashi) | | تم Material از توکن‌های کاشی، فونت کاشی، دیت‌پیکر شمسی و فیلدهای فارسی برای اپ‌های Flutter |
 | [`@kashi-ui/persian`](https://www.npmjs.com/package/@kashi-ui/persian) | [![](https://img.shields.io/npm/v/@kashi-ui/persian?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/persian) | ![](https://img.shields.io/npm/dm/@kashi-ui/persian?label=&color=3d5ef8&cacheSeconds=3600) | تاریخ شمسی، ارقام فارسی، اعتبارسنجی کد ملی و کارت؛ بدون وابستگی |
+| [`@kashi-ui/schemas`](https://www.npmjs.com/package/@kashi-ui/schemas) | [![](https://img.shields.io/npm/v/@kashi-ui/schemas?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/schemas) | ![](https://img.shields.io/npm/dm/@kashi-ui/schemas?label=&color=3d5ef8&cacheSeconds=3600) | اسکیماهای آمادهٔ Zod و Yup: کد ملی، موبایل، کارت، شبا، کد پستی، تاریخ شمسی، مبلغ، قبض و پلاک با پیام فارسی |
 | [`kashi-ui/persian`](ports/php) (PHP) | | | همان اعتبارسنجی‌های `@kashi-ui/persian` در سرور، با قوانین Laravel (`national_id`، `iran_mobile`، `iban`…) و پیام فارسی |
 | [`kashi-persian`](ports/python) (Python) | | | همان اعتبارسنجی‌ها در پایتون، با validator و form/model field برای Django |
 | [`ports/go/persian`](ports/go) (Go) | | | همان اعتبارسنجی‌ها در Go، بدون وابستگی |
