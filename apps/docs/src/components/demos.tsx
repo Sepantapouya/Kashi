@@ -17,7 +17,7 @@ import { AddressForm, CitySelect, IranMap } from "@kashi-ui/react";
 import { AppointmentPicker, type AppointmentValue } from "@kashi-ui/react";
 import { EMPTY_ADDRESS, formatAddress, type IranAddress } from "@kashi-ui/persian";
 import { getIranHoliday } from "@kashi-ui/persian";
-import { Icon as KashiIcon } from "@kashi-ui/icons/react";
+import { Icon as KashiIcon } from "./LiteIcon";
 import type { IconName } from "@kashi-ui/icons";
 
 export const ButtonIcons = () => (

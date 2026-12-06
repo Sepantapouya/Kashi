@@ -1,7 +1,7 @@
 // جستجوی سایت با CommandPalette خود کاشی (Ctrl+K / ⌘K)
 import { useState } from "react";
 import { CommandPalette, type CommandItem } from "@kashi-ui/react";
-import { Icon } from "@kashi-ui/icons/react";
+import { Icon } from "./LiteIcon";
 import { nav } from "../data/nav";
 
 const items: CommandItem[] = nav.flatMap((g) =>

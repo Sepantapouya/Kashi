@@ -1,6 +1,6 @@
 // پیش‌نمایش کوچک هر کامپوننت در صفحهٔ فهرست؛ فقط نمایشی (inert)، بدون hydrate
 import type { CSSProperties, ReactNode } from "react";
-import { Icon } from "@kashi-ui/icons/react";
+import { Icon } from "./LiteIcon";
 import type { IconName } from "@kashi-ui/icons";
 import {
   Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Button, ButtonGroup, Calendar, Card, CardBody, CardDescription,
