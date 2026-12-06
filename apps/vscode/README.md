@@ -22,6 +22,8 @@ Cursor, Windsurf, VSCodium: search for **Kashi** in the Extensions panel ([Open 
   snippet همهٔ کامپوننت‌ها: `k-` و نام کامپوننت.
 - **Hard-coded Persian text warning** (off by default): flags Persian strings and JSX text in component code that should come from `faMessages` / `enMessages`, with quick fixes to ignore a line (`// kashi-ignore-persian`) or a file (`/* kashi-ignore-persian-file */`).
   هشدار متن فارسی سخت‌کدشده؛ پیش‌فرض خاموش.
+- **Persian text and RTL lint** (Arabic ي/ك, ZWNJ, digits, `margin-left`, physical Tailwind classes) comes from [`@kashi-ui/eslint-plugin`](https://www.npmjs.com/package/@kashi-ui/eslint-plugin) and [`@kashi-ui/stylelint-plugin`](https://www.npmjs.com/package/@kashi-ui/stylelint-plugin); install them and the official ESLint and Stylelint extensions show the warnings as you type, with quick fixes. [Setup](https://kashi.sepantapouya.com/docs/lint/)
+  هشدارهای نگارش فارسی و RTL از پلاگین‌های ESLint و Stylelint کاشی می‌آیند.
 
 ## Settings · تنظیمات
 
