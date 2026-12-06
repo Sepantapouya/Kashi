@@ -1,0 +1,95 @@
+---
+// بخش «پلتفرم‌ها» در تب «استفاده»: این کامپوننت در کدام نسخه‌های کاشی هست، با چه نامی و راهنمای نصب هر کدام.
+// همه از data/platforms.ts می‌آید که از خود منبع هر نسخه ساخته می‌شود؛ کامپوننت تازه بی کار دستی اینجا می‌آید.
+import { iconSvg } from "@kashi-ui/icons";
+import { platformsFor } from "../data/platforms";
+
+const pagePath = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const rows = platformsFor(pagePath);
+const fa = (n: number) => n.toLocaleString("fa-IR");
+const have = rows?.filter((r) => r.names.length).length ?? 0;
+// صفحه‌های کتابخانه (ابزارهای فارسی، لوگوی بانک‌ها) کامپوننت نیستند
+const what = rows?.some((r) => r.key === "js") ? "این ابزار" : "این کامپوننت";
+// نام‌های زیاد (مثلاً ۱۵ فیلد فارسی) در یک خط جا نمی‌شوند: چند تای اول و بقیه با «و N تای دیگر»
+const SHOW = 4;
+---
+{rows && (
+  <section class="platforms" aria-labelledby="پلتفرم‌ها">
+    <h2 id="پلتفرم‌ها">پلتفرم‌ها</h2>
+    <p class="platforms__lead">
+      {what} در <strong>{fa(have)}</strong> نسخه{have < rows.length ? ` از ${fa(rows.length)} نسخهٔ کاشی` : " از کاشی"} هست. هر خانه از خود کد آن نسخه خوانده می‌شود، پس با هر نسخهٔ تازه به‌روز است.
+    </p>
+    <ul class="platforms__grid" role="list">
+      {rows.map((r) => {
+        const on = r.names.length > 0;
+        return (
+          <li><a class="platform" href={r.href} data-on={on ? "" : undefined} data-platform={r.key}>
+            <span class="platform__state" aria-hidden="true" set:html={iconSvg(on ? "check" : "minus", { size: 16 })} />
+            <span class="platform__body">
+              <span class="platform__name">
+                {r.label}
+                {on && <span class="k-sr-only">، دارد</span>}
+              </span>
+              {on ? (
+                <span class="platform__code" dir="ltr">
+                  {r.names.slice(0, SHOW).map((n) => <code>{n}</code>)}
+                  {r.names.length > SHOW && <span class="platform__more" dir="rtl">و {fa(r.names.length - SHOW)} تای دیگر</span>}
+                </span>
+              ) : (
+                <span class="platform__missing">هنوز نیست</span>
+              )}
+              <span class="platform__note">{r.note}</span>
+            </span>
+          </a></li>
+        );
+      })}
+    </ul>
+  </section>
+)}
+
+<style>
+  .platforms__lead { color: var(--k-text-secondary); }
+  .platforms__grid {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+    gap: var(--k-space-3);
+    margin-block: var(--k-space-4) var(--k-space-8);
+  }
+  .platforms__grid > li { margin: 0; }
+  .platform {
+    block-size: 100%;
+    box-sizing: border-box;
+    display: flex;
+    gap: var(--k-space-3);
+    align-items: flex-start;
+    padding: var(--k-space-4);
+    border: 1px solid var(--k-border-secondary);
+    border-radius: var(--k-radius-control);
+    background: var(--k-bg-elevated);
+    color: inherit;
+    text-decoration: none;
+    transition: border-color var(--k-duration-fast) var(--k-ease-standard), background-color var(--k-duration-fast) var(--k-ease-standard);
+  }
+  .platform:hover { border-color: var(--k-border-primary); background: var(--k-bg-hover); }
+  .platform:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+  .platform__state {
+    display: grid;
+    place-items: center;
+    flex: none;
+    inline-size: var(--k-space-6);
+    block-size: var(--k-space-6);
+    border-radius: var(--k-radius-full);
+    background: var(--k-bg-tertiary);
+    color: var(--k-text-quaternary);
+  }
+  .platform[data-on] .platform__state { background: var(--k-bg-success-subtle); color: var(--k-text-success); }
+  .platform__body { display: grid; gap: var(--k-space-1); min-inline-size: 0; }
+  .platform__name { font-weight: var(--k-weight-semibold); color: var(--k-text-primary); }
+  .platform:not([data-on]) .platform__name { color: var(--k-text-tertiary); }
+  .platform__code { display: flex; flex-wrap: wrap; gap: var(--k-space-1); justify-content: flex-end; }
+  .platform__code code { font-size: var(--k-text-xs); overflow-wrap: anywhere; }
+  .platform__more, .platform__missing, .platform__note { font-size: var(--k-text-xs); color: var(--k-text-tertiary); }
+  .platform__note { line-height: var(--k-leading-normal); }
+</style>

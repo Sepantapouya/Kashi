@@ -150,6 +150,9 @@ jobs:
         run: |
           node tool/generate_tokens.mjs
           git diff --exit-code lib/src/tokens.g.dart || (echo "tokens.g.dart is stale: run node tool/generate_tokens.mjs in packages/flutter" && exit 1)
+      # coverage.json (تب «استفاده» در مستندات) فقط نام‌هایی را بگوید که واقعاً در lib/ هستند
+      - name: Docs coverage list matches the code
+        run: node tool/check_coverage.mjs
       - uses: subosito/flutter-action@v2
         with:
           channel: stable

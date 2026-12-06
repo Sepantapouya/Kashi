@@ -9,14 +9,17 @@ import PageInstall from "../components/PageInstall.astro";
 import ElementSection from "../components/ElementSection.astro";
 import UsageSection from "../components/UsageSection.astro";
 import SpecSections from "../components/SpecSections.astro";
+import PlatformSection from "../components/PlatformSection.astro";
+import { platformsFor } from "../data/platforms";
 import { SPECS } from "../data/specs";
 
-// تب‌های صفحه‌های کامپوننتی که مشخصات دارند (مثل Material): نمای کلی، مشخصات، دسترس‌پذیری
-const DOC_TABS = [["overview", "نمای کلی"], ["spec", "مشخصات"], ["a11y", "دسترس‌پذیری"]] as const;
+// تب‌های صفحهٔ کامپوننت (مثل Material): نمای کلی، مشخصات، دسترس‌پذیری، و «استفاده» (کدام نسخه‌های کاشی، راهنمای استفاده، وب کامپوننت)
+const DOC_TABS = [["overview", "نمای کلی"], ["spec", "مشخصات"], ["a11y", "دسترس‌پذیری"], ["usage", "استفاده"]] as const;
 // عنوان‌های h2 هر تب؛ بقیه در «نمای کلی»
 const DOC_TAB_IDS: Record<string, string> = {
   "آناتومی": "spec", "مشخصات": "spec", "حالت‌های-تعامل": "spec", "حرکت-و-تعامل": "spec", "متغیرهای-css": "spec",
   "مشخصات-دسترس‌پذیری": "a11y", "دسترس‌پذیری": "a11y", "کیبورد": "a11y", "صفحه‌کلید": "a11y",
+  "پلتفرم‌ها": "usage", "راهنمای-استفاده": "usage", "وب-کامپوننت": "usage",
 };
 import { GUIDELINES } from "../data/guidelines";
 import { ELEMENT_DOCS } from "../data/elements";
@@ -36,12 +39,19 @@ const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.ur
 // نسخهٔ انگلیسی صفحه‌هایی که ترجمه دارند (hreflang)
 const EN_ALT: Record<string, string> = { "/docs/": "/en/docs/", "/docs/installation/": "/en/docs/installation/", "/docs/i18n/": "/en/docs/localization/", "/docs/persian/utilities/": "/en/docs/persian/" };
 // بخش «وب کامپوننت» که ElementSection در پایان صفحه می‌سازد در فهرست «در این صفحه» هم بیاید
+const platforms = platformsFor(path);
 const headings = [
   ...(Astro.props.headings ?? []),
+  ...(platforms ? [{ depth: 2, slug: "پلتفرم‌ها", text: "پلتفرم‌ها" }] : []),
   ...(SPECS[path] ? [["آناتومی", "آناتومی"], ["مشخصات", "مشخصات"], ["حالت‌های-تعامل", "حالت‌های تعامل"], ["حرکت-و-تعامل", "حرکت و تعامل"], ["مشخصات-دسترس‌پذیری", "مشخصات دسترس‌پذیری"]].map(([slug, text]) => ({ depth: 2, slug, text })) : []),
   ...(GUIDELINES[path] ? [{ depth: 2, slug: "راهنمای-استفاده", text: "راهنمای استفاده" }] : []),
   ...(ELEMENT_DOCS[path] ? [{ depth: 2, slug: "وب-کامپوننت", text: "وب کامپوننت" }] : []),
 ];
+// فقط تب‌هایی که این صفحه برایشان محتوا دارد؛ بی مشخصات، «مشخصات» نمی‌آید و…
+const tabOfHeading = (slug: string) => DOC_TAB_IDS[slug.toLowerCase()];
+const pageTabs = DOC_TABS.filter(([key]) =>
+  key === "overview" || (key === "usage" ? !!platforms : !!SPECS[path] || headings.some((h) => h.depth === 2 && tabOfHeading(h.slug) === key)));
+const showTabs = pageTabs.length > 1;
 const { prev, next } = siblings(Astro.url.pathname);
 const group = nav.find((g) => g.items.some((i) => i.href === (Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/")))?.title;
 // عنوان جستجو: نام کوتاه کامپوننت («دکمه») در گوگل معنایی ندارد؛ نوعش را کنارش می‌گوییم
@@ -93,10 +103,14 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
           {fm.description && <p class="page-head__lead">{fm.description}</p>}
           <PageInstall />
         </header>
-        {SPECS[path] && (
+        {showTabs && (
+          // هر تب بخش‌های تب‌های دیگر را پنهان می‌کند؛ از همان DOC_TABS ساخته می‌شود تا تب تازه فراموش نشود
+          <style is:inline set:html={DOC_TABS.map(([k]) => `.prose[data-tab="${k}"] > [data-doc-tab]:not([data-doc-tab="${k}"])`).join(",\n") + " { display: none; }"} />
+        )}
+        {showTabs && (
           <nav class="k-tabs k-tabs--line doc-tabs" aria-label="بخش‌های صفحه">
             <div class="k-tabs__list">
-              {DOC_TABS.map(([key, label], i) => (
+              {pageTabs.map(([key, label], i) => (
                 <a class="k-tabs__tab" href={i === 0 ? "?" : `?tab=${key}`} data-doc-tab-link={key} aria-current={i === 0 ? "true" : undefined}>{label}</a>
               ))}
             </div>
@@ -104,19 +118,21 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
         )}
         <slot />
         <SpecSections />
+        <PlatformSection />
         <UsageSection />
         <ElementSection />
-        {SPECS[path] && (
+        {showTabs && (
           // هر فرزند prose به یکی از تب‌ها نسبت داده می‌شود (با h2 خودش یا h2 قبلی)؛ فرزندها مستقیم زیر prose می‌مانند
           // تا سبک‌های `.prose > h2` و … دست نخورند. بی JavaScript همه‌چیز در یک صفحه دیده می‌شود.
-          <script is:inline define:vars={{ tabIds: DOC_TAB_IDS }}>
+          <script is:inline define:vars={{ tabIds: DOC_TAB_IDS, valid: pageTabs.map(([key]) => key) }}>
             (() => {
               const prose = document.currentScript.closest(".prose");
               let cur = "overview";
               for (const el of prose.children) {
                 if (el.matches(".page-head, .doc-tabs, script")) continue;
                 const id = el.matches("h2[id]") ? el.id : el.querySelector("h2[id]")?.id;
-                if (id) cur = tabIds[id.toLowerCase()] ?? "overview";
+                // بخشی که تبش در این صفحه نیست (مثلاً «متغیرهای CSS» بی تب مشخصات) در «نمای کلی» می‌ماند
+                if (id) cur = valid.includes(tabIds[id.toLowerCase()]) ? tabIds[id.toLowerCase()] : "overview";
                 el.dataset.docTab = cur;
               }
               // بخش‌های «مشخصات» خود صفحه (مثل متغیرهای CSS) بعد از آناتومی و spec اندازه‌گیری‌شده بیایند
@@ -129,7 +145,6 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
                 last.after(...early);
               }
               const tabOf = (el) => el?.closest("[data-doc-tab]")?.dataset.docTab;
-              const valid = ["overview", "spec", "a11y"];
               const show = (tab, push) => {
                 if (!valid.includes(tab)) tab = "overview";
                 prose.dataset.tab = tab;
@@ -166,7 +181,8 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
                 // ترتیب فهرست «در این صفحه» همان ترتیب تازهٔ عنوان‌ها
                 const ul = document.querySelector(".toc ul");
                 if (ul) {
-                  const at = (li) => document.getElementById(decodeURIComponent(li.querySelector("a").hash.slice(1)));
+                  // ردیفی بی پیوند (عنوانِ فهرست) هم در فهرست هست؛ بدون این بررسی خطا می‌داد و بقیهٔ این تابع اجرا نمی‌شد
+                  const at = (li) => { const a = li.querySelector("a[href^='#']"); return a ? document.getElementById(decodeURIComponent(a.hash.slice(1))) : null; };
                   const lis = [...ul.children].filter((li) => at(li));
                   lis.sort((a, b) => (at(a).compareDocumentPosition(at(b)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
                   ul.append(...lis);

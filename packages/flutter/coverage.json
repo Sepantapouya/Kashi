@@ -1,0 +1,133 @@
+{
+  "$comment": "Which docs pages packages/flutter covers, and the Dart API for each. Read by the docs site (usage tab) and scripts/audit-components.mjs; tool/check_coverage.mjs checks every name exists in lib/.",
+  "pages": {
+    "persian/input": [
+      "NationalIdField",
+      "CardNumberField",
+      "IbanField",
+      "MobileField",
+      "PostalCodeField",
+      "PriceField"
+    ],
+    "persian/date-picker": [
+      "showJalaliDatePicker",
+      "JalaliDateField"
+    ],
+    "persian/utilities": [
+      "toJalali",
+      "formatJalali",
+      "parseJalali",
+      "isValidNationalId",
+      "isValidCardNumber",
+      "isValidIban",
+      "normalizeMobile",
+      "numberToWords"
+    ],
+    "persian/otp": [
+      "KashiOtp"
+    ],
+    "persian/price-range": [
+      "KashiPriceRange"
+    ],
+    "persian/time-picker": [
+      "KashiTimeField",
+      "showKashiTimePicker"
+    ],
+    "persian/date-range": [
+      "JalaliDateRangeField",
+      "showJalaliDateRangePicker"
+    ],
+    "components/button": [
+      "KashiButton"
+    ],
+    "components/card": [
+      "KashiCard"
+    ],
+    "components/input": [
+      "KashiField"
+    ],
+    "components/select": [
+      "KashiSelect"
+    ],
+    "components/checkbox": [
+      "KashiCheckbox"
+    ],
+    "components/radio": [
+      "KashiRadioGroup"
+    ],
+    "components/switch": [
+      "KashiSwitch"
+    ],
+    "components/number-input": [
+      "KashiNumberInput"
+    ],
+    "components/slider": [
+      "KashiRangeSlider"
+    ],
+    "components/dialog": [
+      "showKashiDialog",
+      "KashiDialog"
+    ],
+    "components/drawer": [
+      "showKashiDrawer"
+    ],
+    "components/bottom-sheet": [
+      "showKashiBottomSheet"
+    ],
+    "components/toast": [
+      "KashiToaster",
+      "showKashiToast"
+    ],
+    "components/tooltip": [
+      "KashiTooltip"
+    ],
+    "components/popover": [
+      "KashiPopover"
+    ],
+    "components/dropdown-menu": [
+      "KashiMenu"
+    ],
+    "components/tabs": [
+      "KashiTabs"
+    ],
+    "components/segmented-control": [
+      "KashiSegmentedControl"
+    ],
+    "components/badge": [
+      "KashiBadge"
+    ],
+    "components/alert": [
+      "KashiAlert"
+    ],
+    "components/banner": [
+      "KashiBanner"
+    ],
+    "components/avatar": [
+      "KashiAvatar",
+      "KashiAvatarGroup"
+    ],
+    "components/divider": [
+      "KashiDivider"
+    ],
+    "components/skeleton": [
+      "KashiSkeleton"
+    ],
+    "components/progress": [
+      "KashiProgress",
+      "KashiProgressRing",
+      "KashiSpinner"
+    ],
+    "components/empty-state": [
+      "KashiEmptyState"
+    ],
+    "components/accordion": [
+      "KashiAccordion"
+    ],
+    "components/table": [
+      "KashiDataTable"
+    ],
+    "components/pagination": [
+      "KashiPagination"
+    ]
+  }
+}

@@ -460,8 +460,6 @@ code, pre, kbd {
 .doc-tabs .k-tabs__tab:hover { color: var(--k-text-primary); }
 .doc-tabs .k-tabs__tab[aria-current="true"] { color: var(--k-text-primary); }
 .doc-tabs .k-tabs__tab[aria-current="true"]::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: -1px; block-size: 2px; border-radius: 2px; background: var(--k-tabs-indicator, var(--k-border-brand)); }
-.prose[data-tab="overview"] > [data-doc-tab]:not([data-doc-tab="overview"]),
-.prose[data-tab="spec"] > [data-doc-tab]:not([data-doc-tab="spec"]),
-.prose[data-tab="a11y"] > [data-doc-tab]:not([data-doc-tab="a11y"]) { display: none; }
+/* پنهان کردن بخش‌های تب‌های دیگر در layouts/Docs.astro از روی همان فهرست DOC_TABS ساخته می‌شود */
 .prose[data-tab]:not([data-tab="overview"]) > .doc-tabs + [data-doc-tab] { margin-block-start: var(--k-space-6); }
 .toc li[hidden] { display: none; }

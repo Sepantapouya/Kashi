@@ -105,7 +105,8 @@ function build(): RegistryItem[] {
       deps.add(`@kashi-ui/css@${RANGE}`);
     } else if (!helper) internal.add("cx");
 
-    const exports = [...code.matchAll(/^export (?:const|function) ([A-Z][a-z]\w*)/gm)].map((m) => m[1]).filter((e) => !e.endsWith("Ctx"));
+    // QRCode هم کامپوننت است (حرف دوم بزرگ)؛ فقط ثابت‌های تمام‌بزرگ (CSS_VARS) کنار می‌روند
+    const exports = [...code.matchAll(/^export (?:const|function) ([A-Z]\w*[a-z]\w*)/gm)].map((m) => m[1]).filter((e) => !e.endsWith("Ctx"));
     // صفحه‌ای که نامش با فایل یکی است مقدم است (Button در صفحهٔ ButtonGroup هم import شده)
     const href = [...titles.keys()].filter((h) => h.endsWith(`/${name}/`)).sort((a) => (a.startsWith("/docs/components/") ? -1 : 1))[0] ?? PAGE[name] ?? exports.map((e) => pages.get(e)).find(Boolean);
     const page = href ? titles.get(href.replace(/#.*$/, "")) : undefined;

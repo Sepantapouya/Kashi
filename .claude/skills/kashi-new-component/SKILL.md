@@ -90,6 +90,8 @@ Don't commit generated files that a build touches: `apps/docs/src/data/sizes.jso
 
 Only for Persian fields, pickers and utilities so far. Colors, sizes and motion come from `lib/src/tokens.g.dart`, which `npm run build -w @kashi-ui/tokens` regenerates; never hard-code a number a token has. Text styles come from the text roles (`Theme.of(context).textTheme` slots, or `KashiMetrics.of(context).text(KashiText.label)`), shadows from `KashiShadows.of(context)`, and control sizes and radii from `KashiMetrics.of(context)` (so `KashiTheme.light(density:, radiusFactor:, textScale:)` reaches the widget), never from the `KashiControl`/`KashiRadius` constants directly in a build method. Match the web exactly (label above, `KashiField`, `KashiInputBorder` ring, the React placeholders and messages), add a measurement to `test/metrics_test.dart`, and run `flutter analyze && flutter test` in `packages/flutter`.
 
+Every docs page has a **«استفاده» tab** with a card per platform (React, shadcn, web component, Vue, Svelte, WordPress, Flutter, Figma; for library pages also JavaScript, Zod/Yup, PHP, Python, Go). It is computed by `apps/docs/src/data/platforms.ts` from the real sources, so a new component appears there by itself. The only manual step: when Flutter gains a component, add its docs page and Dart names to `packages/flutter/coverage.json` (`node tool/check_coverage.mjs` in CI checks every name exists in `lib/`).
+
 `node scripts/audit-components.mjs --missing` lists every docs page that is missing from the nav, gallery, English data, guidelines, web components or Flutter.
 
 ## 6. Verify before you push
