@@ -44,6 +44,67 @@ test("findFiles: بیرون از git هم .gitignore رعایت می‌شود", 
   assert.deepEqual(rel(findFiles(["."], { cwd: dir, useGitignore: false })), ["generated/c.tsx", "src/a.tsx", "src/b.gen.tsx"]);
 });
 
+test("CLI: git نا‌تمیز بی --force نمی‌نویسد", (t) => {
+  const dir = tmp(t, { "package.json": '{"dependencies":{"antd":"^5.0.0"}}', "src/a.tsx": ANTD });
+  const git = (...a) => execFileSync("git", ["-c", "user.email=t@t", "-c", "user.name=t", ...a], { cwd: dir, stdio: "pipe" });
+  git("init", "-q"); git("add", "."); git("commit", "-qm", "init");
+  writeFileSync(join(dir, "src/b.tsx"), ANTD); // ثبت‌نشده
+  const r = run(dir, "--from", "antd");
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /git تمیز نیست/);
+  assert.equal(readFileSync(join(dir, "src/a.tsx"), "utf8"), ANTD);
+  // dry-run اشکالی ندارد؛ --force می‌نویسد
+  assert.equal(run(dir, "--from", "antd", "--dry-run").status, 0);
+  const f = run(dir, "--from", "antd", "--force");
+  assert.equal(f.status, 0, f.stderr);
+  assert.match(readFileSync(join(dir, "src/a.tsx"), "utf8"), /@kashi-ui\/react/);
+});
+
+test("CLI: monorepo؛ هر بسته پیشنهاد package.json خودش را دارد و --update-package-json اعمالش می‌کند", (t) => {
+  const dir = tmp(t, {
+    "package.json": '{"private":true,"workspaces":["packages/*"]}',
+    "packages/web/package.json": '{"name":"web","dependencies":{"antd":"^5.1.0","react":"^19.0.0"}}\n',
+    "packages/web/src/a.tsx": ANTD,
+    "packages/admin/package.json": '{"name":"admin","dependencies":{"antd":"^5.1.0"}}\n',
+    "packages/admin/src/b.tsx": `import { Button, Form } from "antd";\nexport const B = () => <Form><Button>ok</Button></Form>;\n`,
+  });
+  const r = run(dir, "--from", "antd", "--json", "--update-package-json");
+  assert.equal(r.status, 0, r.stderr);
+  const report = JSON.parse(r.stdout);
+  assert.deepEqual(report.workspaces.sort(), ["packages/admin", "packages/web"]);
+  const web = JSON.parse(readFileSync(join(dir, "packages/web/package.json"), "utf8"));
+  assert.equal(web.dependencies.antd, undefined);
+  assert.ok(web.dependencies["@kashi-ui/react"].startsWith("^"));
+  assert.ok(web.dependencies["@kashi-ui/css"]);
+  // admin هنوز Form از antd دارد: antd می‌ماند
+  const admin = JSON.parse(readFileSync(join(dir, "packages/admin/package.json"), "utf8"));
+  assert.equal(admin.dependencies.antd, "^5.1.0");
+  assert.ok(report.packages.find((p) => p.path === "packages/admin/package.json").keep.some((k) => k.name === "antd"));
+});
+
+test("CLI: فایل با خطای نحوی دست نمی‌خورد و در گزارش می‌آید", (t) => {
+  const bad = `import { Button } from "antd";\nexport const A = () => <Button>;\n`;
+  const dir = tmp(t, { "package.json": "{}", "src/bad.tsx": bad, "src/ok.tsx": ANTD });
+  const r = run(dir, "--from", "antd", "--json");
+  assert.equal(r.status, 1);
+  assert.equal(readFileSync(join(dir, "src/bad.tsx"), "utf8"), bad);
+  assert.equal(JSON.parse(r.stdout).summary.parseErrors, 1);
+  assert.match(readFileSync(join(dir, "src/ok.tsx"), "utf8"), /@kashi-ui\/react/);
+});
+
+test("CLI: --report فایل‌های JSON و HTML می‌سازد؛ گزینهٔ نامعتبر کد ۲", (t) => {
+  const dir = tmp(t, { "package.json": "{}", "src/a.tsx": ANTD, "src/a.css": ".ant-btn { color: red }\n" });
+  const r = run(dir, "--from", "antd", "--dry-run", "--report=out/r");
+  assert.equal(r.status, 0, r.stderr);
+  const json = JSON.parse(readFileSync(join(dir, "out/r.json"), "utf8"));
+  assert.equal(json.summary.coverage, 100);
+  assert.equal(json.styles.length, 1);
+  assert.match(readFileSync(join(dir, "out/r.html"), "utf8"), /<html lang="fa" dir="rtl">/);
+  assert.equal(readFileSync(join(dir, "src/a.tsx"), "utf8"), ANTD); // dry-run
+  assert.equal(run(dir, "--from", "vuetify").status, 2);
+  assert.equal(run(dir, "--from", "antd", "--nope").status, 2);
+});
+
 test("گزارش HTML متن کاربر را escape می‌کند", () => {
   const r = buildReport({ from: "mui", root: "/x", version: "1", dryRun: true, files: [{ path: "a<b>.tsx", stats: { total: 1, converted: 0 }, changes: [], manual: [{ line: 1, column: 1, rule: "X", message: "<script>", severity: "todo" }] }], packages: [], styleFindings: [] });
   const html = reportHtml(r);

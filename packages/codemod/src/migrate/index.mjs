@@ -5,6 +5,7 @@ import { libName } from "./helpers.mjs";
 import { sxToStyle } from "./sx.mjs";
 import { muiMatch, antdMatch } from "./sources.mjs";
 import { muiSpecs, MUI_GUIDES } from "./mui.mjs";
+import { antdSpecs, ANTD_GUIDES } from "./antd.mjs";
 
 const EXTRA_MUI = /^(@emotion\/(react|cache|styled)|stylis|stylis-plugin-rtl|@mui\/stylis-plugin-rtl)$/;
 
@@ -22,8 +23,8 @@ export const LIBRARIES = {
     label: "Ant Design",
     quick: /["']antd(\/[^"']*)?["']|@ant-design\//,
     match: antdMatch,
-    specs: () => ({}),
-    guides: {},
+    specs: () => antdSpecs(),
+    guides: ANTD_GUIDES,
     packages: /^(antd|@ant-design\/(cssinjs|pro-components|compatible))$/,
     types: { CheckboxChangeEvent: "ChangeEvent<HTMLInputElement>" },
   },
@@ -53,6 +54,9 @@ const VALUE_GUIDES = {
   SxProps: "نوع style: CSSProperties از react.",
   Theme: "تم کاشی متغیر CSS است، نه شیء JS.",
   useToken: "theme.useToken ← متغیرهای CSS ‏--k-*.",
+  "Form.useForm": ANTD_GUIDES.Form,
+  "Modal.confirm": ANTD_GUIDES["Modal.confirm"],
+  "App.useApp": ANTD_GUIDES.App,
 };
 
 const STALE_LINE = /^[ \t]*(?:\/\/ TODO\(kashi-migrate\): (.*)|\{\/\* TODO\(kashi-migrate\): (.*) \*\/\})[ \t]*$/;
