@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 // npx @kashi-ui/codemod <transform|v3> [paths...] [--dry] [--print]
+//   npx @kashi-ui/codemod migrate --from mui|antd [paths] مهاجرت از MUI یا Ant Design به کاشی
 //   npx @kashi-ui/codemod list                       فهرست تبدیل‌ها
 //   npx @kashi-ui/codemod v3 src                     همهٔ تبدیل‌های لازم برای نسخهٔ ۳
 //   npx @kashi-ui/codemod toaster-position src --dry فقط گزارش، بدون نوشتن
@@ -13,22 +14,31 @@ const DESCRIPTIONS = {
 const SKIP = new Set(["node_modules", "dist", "build", ".next", ".git", ".astro", "coverage", "out"]);
 
 const args = process.argv.slice(2);
+
+// مهاجرت از کتابخانهٔ دیگر: دستور جدا با گزینه‌های خودش
+if (args[0] === "migrate") {
+  const { runMigrate } = await import("./migrate/cli.mjs");
+  process.exit(await runMigrate(args.slice(1)));
+}
+
 const flags = new Set(args.filter((a) => a.startsWith("--")));
 const [name, ...paths] = args.filter((a) => !a.startsWith("--"));
 
 if (!name || flags.has("--help") || name === "help") {
   console.log(`Usage: kashi-codemod <transform|preset> [paths...] [--dry] [--print]
+       kashi-codemod migrate --from <mui|antd> [paths...] [--dry-run] [--report] [--interactive]
 
   --dry     report what would change, write nothing
   --print   print changed files to stdout instead of writing
 
-Run "kashi-codemod list" for the available transforms.`);
+Run "kashi-codemod list" for the available transforms, "kashi-codemod migrate --help" for migrating from MUI or Ant Design.`);
   process.exit(name ? 0 : 1);
 }
 
 if (name === "list") {
   for (const [t, d] of Object.entries(DESCRIPTIONS)) console.log(`  ${t.padEnd(20)} ${d}`);
   for (const [p, list] of Object.entries(presets)) console.log(`  ${p.padEnd(20)} preset: ${list.join(", ")}`);
+  console.log(`  ${"migrate".padEnd(20)} --from mui|antd: move a project from MUI or Ant Design to Kashi`);
   process.exit(0);
 }
 
