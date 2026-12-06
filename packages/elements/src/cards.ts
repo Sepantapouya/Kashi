@@ -5,6 +5,7 @@ import {
 } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
 import { copyText, cx, hasContent, icon, jsonAttr, toDate, unslotted } from "./parts.js";
+import { toEnDigits } from "@kashi-ui/persian";
 
 /** لوگوی بانک فقط هنگام نیاز بارگذاری می‌شود */
 function loadLogo(bank: Bank | null | undefined, cb: (uri: string) => void) {
@@ -166,7 +167,7 @@ export class KashiDateTile extends HTMLBase {
     const size = this.getAttribute("size") ?? "md";
     const greg = this.getAttribute("gregorian") !== "false";
     let gtext = (locale === "en" ? gregEn : gregFa).format(date);
-    if (locale !== "en" && digitsOf(this) === "latin") gtext = gtext.replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x6f0));
+    if (locale !== "en" && digitsOf(this) === "latin") gtext = toEnDigits(gtext);
     this.innerHTML = `<time datetime="${toISODate(date)}" class="${cx("k-datetile", `k-datetile--${size}`)}"${holiday ? " data-holiday" : ""}><span class="k-datetile__head">${esc(months[jm - 1])} ${num(this, jy)}</span><span class="k-datetile__day">${num(this, jd)}</span><span class="k-datetile__weekday">${esc(weekdays[jalaliWeekday(date)])}</span>${occasion ? `<span class="k-datetile__occasion">${esc(occasion)}</span>` : ""}${greg ? `<span class="k-datetile__greg">${esc(gtext)}</span>` : ""}</time>`;
   }
 }

@@ -7,6 +7,7 @@ import {
   type KanbanColumn, type NotificationItem, type SchedulerEvent, type WeekHours,
 } from "@kashi-ui/react";
 import { summarizeHours } from "@kashi-ui/persian";
+import { toFaDigits } from "@kashi-ui/persian";
 
 const ago = (min: number) => new Date(Date.now() - min * 60_000);
 // در تست تصویری (مرورگر خودکار) متن‌های زنده یک‌جا کامل نشان داده می‌شوند تا عکس به زمان وابسته نباشد
@@ -168,9 +169,9 @@ export function SortableCustomDemo() {
         renderItem={(t, { handle, index }) => (
           <>
             {handle}
-            <span style={{ color: "var(--k-text-quaternary)", fontVariantNumeric: "tabular-nums" }}>{String(index + 1).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])}</span>
+            <span style={{ color: "var(--k-text-quaternary)", fontVariantNumeric: "tabular-nums" }}>{toFaDigits(index + 1)}</span>
             <span style={{ flex: 1 }}>{t.title}</span>
-            <Badge>{`${String(t.n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])} سفارش`}</Badge>
+            <Badge>{`${toFaDigits(t.n)} سفارش`}</Badge>
           </>
         )}
       />
@@ -232,7 +233,7 @@ export function RichTextDemo() {
         onChange={(h) => setHtml(h)}
         hint="متن چسبانده‌شده پاک‌سازی می‌شود."
       />
-      {html && <code style={{ fontSize: "var(--k-text-xs)", color: "var(--k-text-tertiary)", direction: "ltr", textAlign: "left", overflowWrap: "anywhere" }}>{html.slice(0, 140)}{html.length > 140 ? "…" : ""}</code>}
+      {html && <code dir="ltr" style={{ fontSize: "var(--k-text-xs)", color: "var(--k-text-tertiary)", textAlign: "start", overflowWrap: "anywhere" }}>{html.slice(0, 140)}{html.length > 140 ? "…" : ""}</code>}
     </div>
   );
 }

@@ -77,11 +77,11 @@
 
 /* license */
 .kf-license{margin-top:var(--kf-gap);display:flex;gap:32px;padding:36px;border-radius:var(--k-radius-2xl);background:var(--k-bg-secondary);border:1px solid var(--k-border-secondary)}
-.kf-license__badge{flex:none;width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;background:var(--kf-ink);color:var(--kf-teal);font-weight:900;font-size:26px;letter-spacing:.04em}
+.kf-license__badge{flex:none;width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;background:var(--kf-ink);color:var(--kf-teal);font-weight:900;font-size:26px;letter-spacing:.04em} /* stylelint-disable-line kashi/persian-typography -- نشان لاتین «OFL» */
 .kf-license h2{font-size:var(--k-text-xl);line-height:1.7}
 .kf-license ul{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:var(--k-text-sm)}
 .kf-license li{display:flex;gap:10px;line-height:1.9;color:var(--k-text-secondary)}.kf-license li:before{flex:none;font-weight:800}
-.kf-license li.ok:before{content:"✓";color:var(--k-text-brand)}.kf-license li.no:before{content:"✕";color:var(--k-text-danger,#f83b47)}
+.kf-license li.ok:before{content:"✓";color:var(--k-text-brand)}.kf-license li.no:before{content:"✕";color:var(--k-text-error)}
 .kf-license p{font-size:var(--k-text-sm);line-height:2;color:var(--k-text-tertiary)}.kf-license a{color:var(--k-text-brand)}
 
 /* faq and cta */

@@ -28,3 +28,5 @@ packages/svelte/src/index.d.ts
 
 # نسخهٔ موقت Zod 3 در تست @kashi-ui/schemas
 packages/schemas/test/.zod3/
+packages/eslint-plugin/src/generated/
+packages/stylelint-plugin/src/generated/

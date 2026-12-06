@@ -1,0 +1,379 @@
+---
+layout: ../../layouts/Docs.astro
+title: لینت فارسی و RTL
+seoTitle: "لینتر فارسی و RTL برای ESLint و Stylelint: «ي/ك» عربی، نیم‌فاصله، ارقام و margin-left"
+description: دو پلاگین ESLint و Stylelint که اشتباه‌های رایج پروژه‌های فارسی را همان موقع تایپ نشان می‌دهند و درست می‌کنند؛ «ي/ك» عربی، نیم‌فاصله، ارقام، علامت‌ها، نویسه‌های جهت، خاصیت‌های فیزیکی CSS، کلاس‌های Tailwind و آیکون‌های جهت‌دار. برای هر پروژهٔ فارسی، با کاشی یا بدون آن.
+---
+import Install from "../../components/Install.astro";
+import DocVideo from "../../components/DocVideo.astro";
+
+دو پلاگین کاشی اشتباه‌هایی را می‌گیرند که در تقریباً هر پروژهٔ فارسی پیدا می‌شود: «ي» و «ك» عربی که جستجو را خراب می‌کنند، «کتاب ها» به‌جای «کتاب‌ها»، ارقام لاتین وسط متن فارسی، `margin-left` که در صفحهٔ راست‌به‌چپ سمت اشتباه می‌نشیند و فلش «بعدی» که به عقب اشاره می‌کند. هر قانون می‌گوید مشکل چیست و چرا مهم است، و هرجا امن باشد با یک ذخیره درستش می‌کند.
+
+لازم نیست از کاشی استفاده کنید. فقط پیکربندی اختیاری `kashi` مخصوص پروژه‌های کاشی است.
+
+<DocVideo src="/videos/kashi-lint.mp4" poster="/videos/kashi-lint-poster.jpg" label="ویدیوی معرفی لینت فارسی و راست‌به‌چپ کاشی" caption="معرفی در ۶۱ ثانیه." credit="ROY KNOX & LINKER – Fell For A Demon [NCS Release]" />
+
+## نصب در یک دقیقه
+
+<Install command="npm i -D @kashi-ui/eslint-plugin @kashi-ui/stylelint-plugin" />
+
+**ESLint** (نسخهٔ ۹ یا ۱۰، flat config). در `eslint.config.mjs`:
+
+```js
+import kashi from "@kashi-ui/eslint-plugin";
+
+export default [
+  // ...پیکربندی‌های فعلی پروژه
+  kashi.configs.react, // پروژهٔ بدون React یا Tailwind: kashi.configs.recommended
+];
+```
+
+**Stylelint** (نسخهٔ ۱۶ تا ۱۸). در `stylelint.config.mjs`:
+
+```js
+export default {
+  extends: ["@kashi-ui/stylelint-plugin/config"],
+};
+```
+
+حالا `npx eslint . --fix` و `npx stylelint "**/*.css" --fix` بیشتر موارد را خودشان درست می‌کنند. برای دیدن هشدارها همان موقع تایپ، [ویرایشگر را هم آماده کنید](#ویرایشگر).
+
+## پیکربندی‌های آماده
+
+| پیکربندی | چه دارد |
+| --- | --- |
+| `kashi.configs.recommended` | قانون‌های متن فارسی (هشدار)، نویسه‌های جهت و `<html dir lang>` (خطا)، style درون‌خطی فیزیکی (هشدار) |
+| `kashi.configs.react` | همهٔ recommended، به‌اضافهٔ کلاس‌های Tailwind و آیکون‌های جهت‌دار |
+| `kashi.configs.strict` | همهٔ قانون‌های متن و RTL به‌صورت خطا؛ اعراب هم فقط تنوین، تشدید و همزه مجاز است |
+| `kashi.configs.kashi` | برای پروژه‌های کاشی، کنار یکی از بالایی‌ها: توکن ناشناخته، توکن به‌جای مقدار ثابت، ابزارهای `@kashi-ui/persian` به‌جای regex دستی |
+| `@kashi-ui/stylelint-plugin/config` | RTL در CSS، `@apply` تیلویند و متن فارسی در `content` |
+| `@kashi-ui/stylelint-plugin/strict` | همه به‌صورت خطا، به‌اضافهٔ letter-spacing و ایتالیک روی متن فارسی |
+| `@kashi-ui/stylelint-plugin/kashi` | توکن ناشناخته و توکن به‌جای رنگ و اندازهٔ ثابت |
+
+```js
+// eslint.config.mjs در پروژهٔ کاشی
+import kashi from "@kashi-ui/eslint-plugin";
+
+export default [kashi.configs.react, kashi.configs.kashi];
+```
+
+```js
+// stylelint.config.mjs در پروژهٔ کاشی
+export default {
+  extends: ["@kashi-ui/stylelint-plugin/config", "@kashi-ui/stylelint-plugin/kashi"],
+};
+```
+
+شدت هر قانون مثل هر قانون دیگری قابل تغییر است: `"kashi/persian-digits": "off"` یا `"error"` در ESLint، و `null` یا `[true, { severity: "warning" }]` در Stylelint.
+
+## تنظیم‌های مشترک
+
+```js
+export default [
+  kashi.configs.react,
+  {
+    settings: {
+      kashi: {
+        direction: "rtl", // جهت اصلی پروژه؛ پیش‌فرض rtl
+        locale: "fa", // زبان پیام‌ها: "fa"، "en" یا "both" (پیش‌فرض)
+        tailwind: { version: "4.3", prefix: "tw-" }, // معمولاً لازم نیست؛ نسخه از tailwindcss نصب‌شده خوانده می‌شود
+      },
+    },
+  },
+];
+```
+
+در Stylelint همین‌ها گزینهٔ هر قانون‌اند: `"kashi/use-logical-properties": [true, { direction: "ltr", locale: "en" }]`.
+
+**`direction` چرا مهم است؟** اصلاح خودکار ظاهر فعلی را در جهت اصلی پروژه نگه می‌دارد. در پروژهٔ راست‌به‌چپ، `margin-left` (فاصله از سمت چپ) همان «انتهای» سطر است، پس به `margin-inline-end` تبدیل می‌شود، نه `margin-inline-start`. ابزارهای مشابه فرض می‌کنند پروژه چپ‌به‌راست است و ظاهر صفحهٔ فارسی را برعکس می‌کنند. اگر پروژهٔ شما چپ‌به‌راست است و فارسی زبان دوم آن است، `direction: "ltr"` بگذارید.
+
+## قانون‌های متن فارسی
+
+این قانون‌ها متن رشته‌ها، template literalها، متن JSX و attributeهای متنی مثل `placeholder`، `title`، `alt` و `aria-label` را بررسی می‌کنند؛ در قالب Vue و Svelte هم. فقط متنی که دست‌کم یک کلمهٔ فارسی دارد بررسی می‌شود. این‌ها دست نمی‌خورند: نشانی وب و ایمیل، مسیر فایل، جای‌نگهدارها (`{name}`، `{{count}}`، `%s`)، تگ HTML، `کد` بین backtick، نقل‌قول لاتین مثل «Ctrl+S»، کلید شیء و مقایسه‌ها، `import`، آرگومان `RegExp` و `replace`، تگ‌های `css` و `sql`، و متن داخل `<code>`، `<pre>` و `<kbd>` یا عنصری با `lang` غیرفارسی یا `translate="no"`.
+
+### kashi/no-arabic-chars
+
+«ي» و «ك» عربی به‌جای «ی» و «ک» فارسی. در صفحه تقریباً یکی دیده می‌شوند، ولی کد متفاوتی دارند: کاربری که «علی» را جستجو کند «علي» را پیدا نمی‌کند، مرتب‌سازی به‌هم می‌ریزد و دو رکورد تکراری ساخته می‌شود. «ى» (الف مقصوره) و شکل‌های نمایشی عربی که از PDF کپی می‌شوند (ﻛﺘﺎﺏ) هم گرفته می‌شوند. **اصلاح خودکار.**
+
+```jsx
+// ❌
+<p>كتاب علي</p>
+// ✅
+<p>کتاب علی</p>
+```
+
+### kashi/persian-digits
+
+ارقام لاتین یا عربی (`٤٥٦`) کنار متن فارسی. متن فارسی با ارقام فارسی خواناتر است و ترکیب دو خط در یک جمله نامرتب به نظر می‌رسد. عددهای بی‌متن، نسخه‌ها (`1.4.11`)، تاریخ ISO و هر عددی که کنار کلمهٔ لاتین یا کد آمده دست نمی‌خورد. با `prefer: "latin"` برعکس عمل می‌کند. **اصلاح خودکار.**
+
+```jsx
+// ❌
+<p>20 درصد تخفیف</p>
+// ✅
+<p>۲۰ درصد تخفیف</p>
+```
+
+```js
+"kashi/persian-digits": ["warn", { prefer: "latin" }] // پروژه‌ای که ارقام لاتین می‌خواهد
+```
+
+### kashi/zwnj
+
+نیم‌فاصلهٔ جاافتاده: «می شود»، «کتاب ها»، «بزرگ تر» و «خسته ام». فاصلهٔ کامل این کلمه‌ها را دو تکه می‌کند و سر سطر ممکن است از وسط کلمه بشکنند؛ نیم‌فاصله آن‌ها را یک کلمه نگه می‌دارد. فقط پیشوندها و پسوندهایی که با اطمینان شناخته می‌شوند (می/نمی، ها/های، تر/ترین پس از صفت‌های رایج، ام/ای/ایم پس از «ه») گزارش می‌شوند. فاصلهٔ صفر-پهنا (ZWSP) که به‌اشتباه جای نیم‌فاصله نشسته هم گرفته می‌شود. **اصلاح خودکار.**
+
+```jsx
+// ❌
+<p>این کتاب ها را می خوانم</p>
+// ✅
+<p>این کتاب‌ها را می‌خوانم</p>
+```
+
+### kashi/no-invalid-zwnj
+
+نیم‌فاصلهٔ بی‌جا: دو نیم‌فاصلهٔ پشت‌سرهم، یا نیم‌فاصله کنار فاصله، علامت، رقم یا حرف لاتین. در صفحه دیده نمی‌شوند ولی جستجو، شمارش نویسه و مقایسهٔ متن را خراب می‌کنند. **اصلاح خودکار.**
+
+### kashi/punctuation-spacing
+
+فاصله پیش از «،» «؛» «؟» «!» «:» و «.»، یا نبودن فاصله بعد از آن‌ها. علامت باید به کلمهٔ قبل بچسبد؛ وگرنه ممکن است تنها به سر سطر بعد برود. `!important` و نام‌های کد دست نمی‌خورند. **اصلاح خودکار.**
+
+```jsx
+// ❌
+<p>سلام ، خوش آمدید !</p>
+// ✅
+<p>سلام، خوش آمدید!</p>
+```
+
+### kashi/persian-punctuation
+
+«?»، «,» و «;» لاتین در متن فارسی. شکل لاتین در قلم فارسی کوچک‌تر و برعکس است و در متن راست‌به‌چپ گاهی سمت اشتباه جمله می‌نشیند. **اصلاح خودکار.**
+
+```jsx
+// ❌
+<p>آماده‌اید?</p>
+// ✅
+<p>آماده‌اید؟</p>
+```
+
+### kashi/no-kashida
+
+کشیده (ـ) برای کشیدن کلمه‌ها: «سـلام». کلمه را برای جستجو و صفحه‌خوان ناشناس می‌کند و در هر قلم و اندازه‌ای جور دیگری دیده می‌شود. برای تأکید از وزن یا رنگ استفاده کنید. **اصلاح خودکار.**
+
+### kashi/no-extra-diacritics
+
+اعراب تکراری یا بی‌پایه (اعرابی که روی حرف ننشسته). در `mode: "all"` (پیکربندی strict) هر اعرابی جز تنوین «ً»، تشدید «ّ» و همزه «ٔ» گزارش می‌شود؛ برای متن رابط معمولاً اعراب لازم نیست و جستجو را خراب می‌کند. **اصلاح خودکار.**
+
+```js
+"kashi/no-extra-diacritics": ["warn", { mode: "all", allow: "ًّٔ" }]
+```
+
+### kashi/no-bidi-control
+
+نویسه‌های نامرئی کنترل جهت در کد. دو دسته‌اند:
+
+- **override و isolate** (`U+202A` تا `U+202E` و `U+2066` تا `U+2069`) که ترتیب نمایش کد را عوض می‌کنند و می‌توانند کد مخرب را پنهان کنند (حملهٔ Trojan Source). هر جای فایل گزارش می‌شوند و داخل رشته به `‮` یا در JSX به `&#x202E;` تبدیل می‌شوند تا دیده شوند.
+- **LRM و RLM** که داخل متن مفیدند ولی وقتی تکراری‌اند، بین دو حرف هم‌جهت آمده‌اند یا بیرون متن نشسته‌اند، فقط اشکال پنهان می‌سازند. **اصلاح خودکار.**
+
+## قانون‌های RTL
+
+### kashi/html-dir-lang
+
+`<html>` بی `dir` یا `lang`. بدون `dir="rtl"` مرورگر جهت صفحه را چپ‌به‌راست می‌گیرد، و بدون `lang="fa"` صفحه‌خوان متن را با تلفظ انگلیسی می‌خواند و موتور جستجو زبان صفحه را نمی‌شناسد. ناهماهنگی هم گرفته می‌شود (`lang="fa"` با `dir="ltr"`). با گزینهٔ `lang` و `dir` مقدار پیش‌فرض را عوض کنید. **اصلاح خودکار.**
+
+```jsx
+// ❌
+<html>
+// ✅
+<html lang="fa" dir="rtl">
+```
+
+### kashi/no-physical-style
+
+style درون‌خطی با خاصیت فیزیکی: `marginLeft`، `paddingRight`، `left`، `borderTopLeftRadius`، `textAlign: "left"` و `float`. این‌ها با عوض شدن جهت صفحه جابه‌جا نمی‌شوند؛ معادل منطقی (`marginInlineEnd`، `textAlign: "start"`) خودش جابه‌جا می‌شود. `direction` در style هم گزارش می‌شود، چون attribute `dir` را صفحه‌خوان و مرورگر هم می‌فهمند. وسط‌چینی (`left: "50%"` با `translateX(-50%)`) و مختصاتی که با JS اندازه گرفته شده (`left: x`) دست نمی‌خورند؛ عنصری که `dir="ltr"` دارد با جهت خودش سنجیده می‌شود. **اصلاح خودکار.**
+
+```jsx
+// ❌
+<div style={{ marginLeft: 8, textAlign: "right" }} />
+// ✅
+<div style={{ marginInlineEnd: 8, textAlign: "start" }} />
+```
+
+### kashi/tailwind-logical
+
+کلاس‌های فیزیکی Tailwind: `ml-*`، `pr-*`، `left-*`، `right-*`، `rounded-l-*`، `rounded-tr-*`، `border-l-*`، `text-left`، `float-right` و `scroll-ml-*`، با همهٔ variantها (`md:hover:-ml-4`). داخل `className`، `class` و `cn()`، `clsx()`، `cva()`، `tv()`، `twMerge()` و مانند آن‌ها. نسخهٔ Tailwind از پکیج نصب‌شده خوانده می‌شود: در ۴٫۲ به بعد `left-0` به `inset-s-0` یا `inset-e-0` تبدیل می‌شود و `start-0` که در ۴٫۳ حذف شده گزارش می‌شود؛ در ۳٫۳ تا ۴٫۱ به `start-0` و `end-0`. `translate-x-*` بی قرینهٔ `rtl:` و در Tailwind 3، `space-x-*` بی `rtl:space-x-reverse` هم گزارش می‌شوند. کلاسی که خودتان با `rtl:` و `ltr:` مدیریت کرده‌اید و وسط‌چینی `left-1/2 -translate-x-1/2` دست نمی‌خورند. **اصلاح خودکار.**
+
+```jsx
+// ❌
+<div className="ml-4 pr-2 text-right rounded-l-lg" />
+// ✅
+<div className="me-4 ps-2 text-start rounded-e-lg" />
+```
+
+### kashi/directional-icon
+
+آیکون فلش، شورون یا کرت چپ و راست که با جهت صفحه قرینه نمی‌شود: فلش «بعدی» در یکی از دو جهت به عقب اشاره می‌کند. آیکون‌های کاشی (`IconArrowLeft`، `<Icon name="arrow-left">`)، lucide، heroicons، tabler، MUI، react-icons و Phosphor شناخته می‌شوند. با prop `mirror`، attribute `data-k-mirror`، کلاس `rtl:-scale-x-100` یا قرار گرفتن داخل عنصری با `dir` مشخص، هشدار برطرف می‌شود. سایتی که فقط راست‌به‌چپ است و فلش چپ را عمداً برای «بعدی» گذاشته، می‌تواند این قانون را خاموش کند.
+
+```jsx
+// ❌
+<Button>بعدی <ChevronRight /></Button>
+// ✅
+<Button>بعدی <ChevronRight className="rtl:-scale-x-100" /></Button>
+```
+
+## قانون‌های کاشی
+
+### kashi/no-unknown-token
+
+`var(--k-…)` با نامی که در کاشی نیست، مثلاً غلط تایپی یا توکنی که حذف شده. چنین `var()` خالی می‌ماند و مرورگر کل declaration را بی‌صدا نادیده می‌گیرد. نزدیک‌ترین نام درست پیشنهاد می‌شود. فهرست نام‌ها هنگام build از خود توکن‌ها، CSS کامپوننت‌ها و متغیرهایی که کامپوننت‌ها از JS می‌گذارند ساخته می‌شود؛ پس با هر توکن تازهٔ کاشی به‌روز است. متغیری که خود فایل تعریف می‌کند و نام‌های پویا (`` `var(--k-chart-${i})` ``) مجازند.
+
+```css
+/* ❌ */
+.a { color: var(--k-text-danger); }
+/* ✅ */
+.a { color: var(--k-text-error); }
+```
+
+### kashi/prefer-tokens
+
+رنگ hex یا اندازهٔ ثابت در style درون‌خطی که دقیقاً یک توکن کاشی است. مقدار ثابت با تم تیره، رنگ برند و تراکم (density) عوض نمی‌شود. سفید و سیاه خالص و اندازه‌های کمتر از ۴px دست نمی‌خورند. پیشنهاد جایگزینی دارد.
+
+```jsx
+// ❌
+<p style={{ padding: "1rem", color: "#0fa89b" }} />
+// ✅
+<p style={{ padding: "var(--k-space-4)", color: "var(--k-firoozeh-500)" }} />
+```
+
+### kashi/prefer-kashi-validators
+
+regex دستی برای کد ملی، موبایل، شمارهٔ کارت، شبا، کد پستی، تلفن ثابت، شناسهٔ ملی و شناسهٔ صیادی، و تبدیل دستی ارقام یا «ي/ك». regex رقم کنترل را نمی‌سنجد و معمولاً ارقام فارسی را رد می‌کند؛ ابزارهای [`@kashi-ui/persian`](/docs/persian/utilities/) و [`@kashi-ui/schemas`](/docs/schemas/) هر دو را درست انجام می‌دهند.
+
+```js
+// ❌
+const ok = /^09\d{9}$/.test(mobile);
+const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+// ✅
+import { isValidMobile, toFaDigits } from "@kashi-ui/persian";
+const ok = isValidMobile(mobile);
+```
+
+## قانون‌های Stylelint
+
+### kashi/use-logical-properties
+
+خاصیت‌های فیزیکی CSS: `margin-left`، `padding-right`، `left`، `border-top-left-radius`، `scroll-margin-left` و نسخه‌های `-webkit-`. shorthandهای چهارمقداری نامتقارن (`padding: 0 1rem 0 2rem`) به `padding-block` و `padding-inline` و `border-radius` نامتقارن به چهار گوشهٔ منطقی باز می‌شوند. وسط‌چینی، قاعده‌های `:dir()` و `[dir]`، selectorی که خودش سمت را نام می‌برد (`[data-side="left"]`)، بلوک کد، `left: auto` و مختصات JS (`left: var(--_x)`) دست نمی‌خورند. **اصلاح خودکار.**
+
+```css
+/* ❌ */
+.card { margin-left: 1rem; padding: 0 1rem 0 2rem; }
+/* ✅ (پروژهٔ راست‌به‌چپ) */
+.card { margin-inline-end: 1rem; padding-block: 0; padding-inline: 1rem 2rem; }
+```
+
+### kashi/use-logical-values
+
+`text-align: left/right`، `float` و `clear` فیزیکی ← `start`/`end` و `inline-start`/`inline-end`. **اصلاح خودکار.**
+
+### kashi/no-physical-transform
+
+`translateX()` و `translate` افقی که با جهت صفحه قرینه نمی‌شوند؛ مثلاً حرکت hover «به جلو» که در جهت دیگر به عقب می‌رود. وسط‌چینی (`-50%`)، لرزش دوطرفه در `@keyframes` و قاعده‌ای که نسخهٔ `[dir="ltr"]` یا `:dir()` آن در همان فایل آمده دست نمی‌خورند.
+
+```css
+/* ❌ */
+.next:hover svg { translate: -3px 0; }
+/* ✅ */
+.next:hover svg { translate: -3px 0; }
+.next:hover svg:dir(ltr) { translate: 3px 0; }
+```
+
+### kashi/no-root-direction
+
+`direction: rtl` روی `html`، `body` یا `:root` در CSS. جهت را attribute `dir` روی `<html>` بدهید: CSS دیر بار می‌شود، صفحه‌خوان و ترجمهٔ مرورگر آن را نمی‌بینند و `:dir()` با آن کار نمی‌کند.
+
+### kashi/tailwind-logical
+
+همان قانون ESLint برای کلاس‌های داخل `@apply`. **اصلاح خودکار.**
+
+### kashi/persian-text
+
+متن فارسی در `content`، `quotes` و متغیرهای CSS: همان بررسی‌های قانون‌های متنی ESLint. **اصلاح خودکار.**
+
+### kashi/persian-typography
+
+`letter-spacing` مثبت که بین حروف پیوستهٔ فارسی فاصله می‌اندازد، و `font-style: italic` که چون فارسی ایتالیک ندارد، حروف را مصنوعی کج می‌کند. selectorهای کد و لاتین، فونت mono، `text-transform: uppercase`، ورودی‌های عددی و عنصری با `direction` ثابت دست نمی‌خورند. فشرده‌سازی کم (منفی) اتصال را نمی‌شکند و فقط با `negativeLetterSpacing: true` گزارش می‌شود.
+
+### kashi/use-tokens
+
+همان `kashi/prefer-tokens` برای فایل‌های CSS.
+
+### kashi/no-unknown-token
+
+همان قانون ESLint برای فایل‌های CSS.
+
+## با Next.js
+
+```js
+// eslint.config.mjs
+import { defineConfig } from "eslint/config";
+import nextVitals from "eslint-config-next/core-web-vitals";
+import kashi from "@kashi-ui/eslint-plugin";
+
+export default defineConfig([...nextVitals, kashi.configs.react]);
+```
+
+`kashi/html-dir-lang` تگ `<html>` را در `app/layout.tsx` بررسی می‌کند. اگر سایت دوزبانه است و `dir` را از متغیر می‌گیرید (`dir={dir}`)، قانون آن را می‌پذیرد.
+
+## با Vite
+
+```js
+// eslint.config.js
+import { defineConfig } from "eslint/config";
+import js from "@eslint/js";
+import tseslint from "typescript-eslint";
+import kashi from "@kashi-ui/eslint-plugin";
+
+export default defineConfig([js.configs.recommended, ...tseslint.configs.recommended, kashi.configs.react]);
+```
+
+برای Vue و Svelte همان `vue-eslint-parser` یا `svelte-eslint-parser` پروژه کافی است؛ قانون‌های متن، قالب `.vue` و `.svelte` را هم بررسی می‌کنند.
+
+## ویرایشگر
+
+هشدارها با افزونه‌های رسمی ESLint و Stylelint همان موقع تایپ زیر کد دیده می‌شوند و با **Quick Fix** (`Ctrl+.`) یا هنگام ذخیره درست می‌شوند. در VS Code، Cursor و هر ویرایشگر بر پایهٔ VS Code:
+
+1. افزونه‌های **ESLint** (`dbaeumer.vscode-eslint`) و **Stylelint** (`stylelint.vscode-stylelint`) را نصب کنید.
+2. در `.vscode/settings.json`:
+
+```json
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit",
+    "source.fixAll.stylelint": "explicit"
+  },
+  "eslint.validate": ["javascript", "javascriptreact", "typescript", "typescriptreact", "vue", "svelte", "astro"],
+  "stylelint.validate": ["css", "scss", "postcss"]
+}
+```
+
+[افزونهٔ کاشی برای VS Code](/docs/vscode/) هم کنار این‌ها کار می‌کند: پیشنهاد کلاس‌ها و توکن‌ها از افزونهٔ کاشی می‌آید و هشدارهای نگارش و RTL از این پلاگین‌ها.
+
+## غیرفعال کردن برای یک خط
+
+نمونهٔ عمداً غلط (مثلاً دموی اصلاح متن) را با توضیح علت مستثنا کنید:
+
+```jsx
+{/* eslint-disable-next-line kashi/no-arabic-chars -- نمونهٔ عمداً غلط */}
+<Textarea defaultValue="كتاب" />
+```
+
+```css
+/* stylelint-disable-next-line kashi/use-logical-properties -- مثلث «پخش» همیشه به راست اشاره می‌کند */
+.play { border-left: 6px solid; }
+```
+
+## مقایسه با ابزارهای دیگر
+
+- **stylelint-use-logical** فقط خاصیت‌های CSS را می‌بیند و فرض می‌کند پروژه چپ‌به‌راست است؛ اصلاحش در صفحهٔ فارسی `margin-left` را به `margin-inline-start` می‌برد و ظاهر را برعکس می‌کند. `kashi/use-logical-properties` جهت پروژه را در نظر می‌گیرد و shorthandهای نامتقارن، `translate` و `@apply` را هم پوشش می‌دهد.
+- **eslint-plugin-tailwindcss** و **prettier-plugin-tailwindcss** ترتیب و تکرار کلاس‌ها را مرتب می‌کنند و کاری به جهت ندارند؛ کنار `kashi/tailwind-logical` بی‌تداخل کار می‌کنند.
+- **eslint-plugin-jsx-a11y** نبودن `lang` را می‌گیرد ولی `dir` را نه؛ `kashi/html-dir-lang` هر دو و ناهماهنگی‌شان را می‌گیرد.
+- قانون `no-irregular-whitespace` خود ESLint نویسه‌های کنترل جهت را نمی‌شناسد؛ `kashi/no-bidi-control` آن‌ها را همه‌جا، حتی داخل رشته و توضیح، می‌گیرد و امن اصلاح می‌کند.
+- برای نگارش فارسی (ي/ك، نیم‌فاصله، ارقام، علامت‌ها) ابزار لینت دیگری نیست؛ ویرایشگرهای متن مثل ویراستیار متن نهایی را درست می‌کنند، نه کد را.

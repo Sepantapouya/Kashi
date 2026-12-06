@@ -653,6 +653,7 @@ function dateRangePicker(open) {
 
 /** k-textfix: زیر متن تعداد مشکل‌ها (هشدار) و دکمهٔ «اصلاح نگارش»، یا پیام درست بودن (موفق) */
 function persianTextarea(fix) {
+  // eslint-disable-next-line kashi/no-arabic-chars, kashi/zwnj, kashi/punctuation-spacing -- متن عمداً غلط: پیش از اصلاح
   const box = inputBox({ text: fix ? "اين كتاب ها را مي خوانم ." : "این کتاب‌ها را می‌خوانم.", h: 104 });
   box.counterAxisAlignItems = "MIN";
   box.paddingTop = box.paddingBottom = 10;

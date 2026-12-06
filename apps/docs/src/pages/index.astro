@@ -1,4 +1,5 @@
 ---
+import { toFaDigits } from "@kashi-ui/persian";
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Install from "../components/Install.astro";
@@ -15,7 +16,7 @@ import pkg from "@kashi-ui/react/package.json";
 import releases from "../data/releases.json";
 import { fetchStats, clonesChart, faNum } from "../data/github-stats";
 
-const fa = (n: number | string) => (typeof n === "number" ? n.toLocaleString("fa-IR") : String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]));
+const fa = (n: number | string) => (typeof n === "number" ? n.toLocaleString("fa-IR") : toFaDigits(n));
 const count = (o: object): number => Object.values(o).reduce((n: number, v) => n + (typeof v === "object" ? count(v) : 1), 0);
 const { themes, ...primitives } = tokens as Record<string, any>;
 delete primitives.createTheme;

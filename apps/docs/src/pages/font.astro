@@ -1,4 +1,5 @@
 ---
+import { toFaDigits } from "@kashi-ui/persian";
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
@@ -8,7 +9,7 @@ import { iconSvg } from "@kashi-ui/icons";
 import "@kashi-ui/font";
 import "../styles/font.css";
 
-const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const fa = (n: number | string) => toFaDigits(n);
 const weights: [number, string, string][] = [
   [100, "Thin", "نازک"], [200, "ExtraLight", "خیلی سبک"], [300, "Light", "سبک"],
   [400, "Regular", "معمولی"], [500, "Medium", "متوسط"], [600, "SemiBold", "نیمه‌پررنگ"],
@@ -145,7 +146,7 @@ const jsonLd = [{
     </div>
     <label class="kf-check"><input type="checkbox" id="kf-ss02" /> نشانهٔ تومان (ss02)</label>
    </div>
-   <div class="kf-tester__text" id="kf-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="متن آزمایشی؛ قابل ویرایش">نقش کاشی، رنگ آسمان. قیمت: 250,000 تومان</div>
+   <div class="kf-tester__text" id="kf-text" contenteditable="true" spellcheck="false" role="textbox" aria-multiline="true" aria-label="متن آزمایشی؛ قابل ویرایش">نقش کاشی، رنگ آسمان. قیمت: ۲۵۰٬۰۰۰ تومان</div>
   </div>
  </section>
 
@@ -229,7 +230,8 @@ const jsonLd = [{
 </Base>
 
 <script>
-  const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+  import { toFaDigits } from "@kashi-ui/persian";
+  const fa = (n: number | string) => toFaDigits(n);
   const text = document.getElementById("kf-text") as HTMLElement;
   const w = document.getElementById("kf-w") as HTMLInputElement;
   const s = document.getElementById("kf-s") as HTMLInputElement;
