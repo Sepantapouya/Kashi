@@ -22,7 +22,15 @@ description: پروژهٔ React ساخته‌شده با Ant Design را با ی
    npx @kashi-ui/codemod migrate --from antd src --report
    ```
 
-   `--interactive` برای تأیید فایل‌به‌فایل، `--update-package-json` برای افزودن `@kashi-ui/react` و `@kashi-ui/css` و برداشتن `antd` از هر `package.json` که دیگر import ندارد. گزینه‌ها همان‌هایی‌اند که در [مهاجرت از MUI](/docs/migrate-from-mui/#گزینه‌ها) آمده.
+   برای بازبینی فایل‌به‌فایل در مرورگر (diff کنارهم، کارهای دستی، پذیرفتن یا رد هر فایل):
+
+   ```bash
+   npx @kashi-ui/codemod migrate --from antd src --ui
+   ```
+
+   برای امتحان یک کامپوننت بدون نصب: [زمین بازی مهاجرت](/docs/migrate-playground/).
+
+   `--interactive` برای تأیید فایل‌به‌فایل در ترمینال، `--update-package-json` برای افزودن `@kashi-ui/react` و `@kashi-ui/css` و برداشتن `antd` از هر `package.json` که دیگر import ندارد. گزینه‌ها همان‌هایی‌اند که در [مهاجرت از MUI](/docs/migrate-from-mui/#گزینه‌ها) آمده.
 4. **کارهای دستی** را با جستجوی `TODO(kashi-migrate)` یا از گزارش HTML انجام دهید. بزرگ‌ترینشان معمولاً `Form` است (پایین‌تر).
 5. **دوباره اجرا کنید.** `ConfigProvider`، `App` و `StyleProvider` فقط وقتی به `KashiProvider` تبدیل می‌شوند که در کل پروژه کامپوننت antd نمانده باشد. اجرای دوباره روی کد تبدیل‌شده چیزی را عوض نمی‌کند.
 6. **تایپ‌چک و build بگیرید.**

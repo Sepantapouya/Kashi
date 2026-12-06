@@ -43,6 +43,7 @@ const RAW: NavGroup[] = [
       { title: "مهاجرت به ۲.۰", href: "/docs/migration/" },
       { title: "مهاجرت از MUI", href: "/docs/migrate-from-mui/" },
       { title: "مهاجرت از Ant Design", href: "/docs/migrate-from-antd/" },
+      { title: "زمین بازی مهاجرت", href: "/docs/migrate-playground/" },
       { title: "امنیت", href: "/docs/security/" },
       { title: "حجم کامپوننت‌ها", href: "/docs/sizes/" },
     ],
