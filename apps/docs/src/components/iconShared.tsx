@@ -1,7 +1,8 @@
 // ابزارهای مشترک صفحه‌های آیکون: انتخاب سبک (که در ?v= نشانی می‌ماند)، میانبر «/» و ارقام فارسی
 import { useEffect, useState, type RefObject } from "react";
 import { SegmentedControl } from "@kashi-ui/react";
-import { variants, type IconVariant } from "@kashi-ui/icons";
+import type { IconVariant } from "@kashi-ui/icons";
+import { variants } from "../lib/iconRender";
 import { toFaDigits } from "@kashi-ui/persian";
 
 export const fa = (n: number) => toFaDigits(String(n).replace(".", "٫"));

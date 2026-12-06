@@ -1,5 +1,5 @@
 // آیکون‌های نمونه برای مستندات؛ همه از @kashi-ui/icons تا با پکیج هم‌شکل بمانند
-import { Icon } from "@kashi-ui/icons/react";
+import { Icon } from "./LiteIcon";
 
 export const MailIcon = () => <Icon name="mail" />;
 export const SearchIcon = () => <Icon name="search" />;
