@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/schemas",
-  "version": "2.29.0",
+  "version": "2.30.0",
   "description": "اسکیماهای آمادهٔ Zod و Yup کاشی: کد ملی، موبایل، شماره کارت، شبا، کد پستی، تاریخ شمسی، مبلغ، قبض و پلاک با پیام خطای فارسی و مقدار یکدست‌شده",
   "type": "module",
   "main": "./dist/index.js",
@@ -18,7 +18,7 @@
     "test": "tsc -p test/tsconfig.json && tsc -p test/tsconfig.zod3.json && node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@kashi-ui/persian": "^2.29.0"
+    "@kashi-ui/persian": "^2.30.0"
   },
   "peerDependencies": {
     "yup": "^1.0.0",
