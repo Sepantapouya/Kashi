@@ -229,7 +229,10 @@ export const enMessages: KashiMessages = {
     fix: "Fix writing", clean: "The text looks right.", count: (n, summary) => `${n} fixable: ${summary}`,
     arabic: "Arabic letters", zwnj: "half-spaces", punctuation: "punctuation", digits: "digits", spacing: "spacing",
   },
-  plate: { label: "License plate", first: "First two digits", letter: "Plate letter", middle: "Three digits", region: "Region code", iran: "ایران" },
+  plate: {
+    label: "License plate", first: "First two digits", letter: "Plate letter", middle: "Three digits", region: "Region code", iran: "ایران",
+    colors: { white: "", yellow: "yellow plate", red: "red plate", green: "green plate", khaki: "khaki plate", blue: "blue plate" },
+  },
   rating: { label: "Rating" },
   sideNav: { label: "Main" },
   priceRange: { from: "From", to: "To", min: "Lowest", max: "Highest", range: "Price range" },

@@ -1,4 +1,5 @@
 import { onlyDigits, toFaDigits } from "./digits.js";
+import { fixKeyboardLayout } from "./keyboard.js";
 
 /** حروف مجاز پلاک خودروی شخصی و عمومی ایران */
 export const PLATE_LETTERS = ["الف", "ب", "پ", "ت", "ث", "ج", "د", "ز", "س", "ش", "ص", "ط", "ع", "ف", "ق", "ک", "گ", "ل", "م", "ن", "و", "ه", "ی", "ژ"] as const;
@@ -35,4 +36,32 @@ export function isValidPlate(p: Partial<Plate>): boolean {
 export function formatPlate(p: Plate, { digits = "fa" }: { digits?: "fa" | "latin" } = {}): string {
   const d = (s: string) => (digits === "fa" ? toFaDigits(onlyDigits(s)) : onlyDigits(s));
   return `${d(p.first)} ${p.letter} ${d(p.middle)} ایران ${d(p.region)}`;
+}
+
+/** رنگ زمینهٔ پلاک هر نوع، همان رنگ‌های plate.css (برای نشانهٔ رنگی کنار حرف در انتخابگر) */
+export type PlateColor = "white" | "yellow" | "red" | "green" | "khaki" | "blue";
+const COLOR_BY_TYPE: Record<PlateType, PlateColor> = {
+  private: "white", disabled: "white", taxi: "yellow", public: "yellow", agricultural: "yellow",
+  government: "red", police: "green", army: "khaki", defense: "blue",
+};
+/** رنگ پلاکی که این حرف دارد: «ت» زرد، «الف» قرمز، «ب» سفید */
+export function plateColor(letter: string): PlateColor {
+  return COLOR_BY_TYPE[plateType(letter)];
+}
+
+/** نمایش حرف روی پلاک: «ه» جدا «هـ» نوشته می‌شود */
+export function plateLetterLabel(letter: string): string {
+  return letter === "ه" ? "هـ" : letter;
+}
+
+const LETTER_ALIASES: Record<string, string> = { "ا": "الف", "آ": "الف", "أ": "الف", "ي": "ی", "ى": "ی", "ك": "ک", "ة": "ه" };
+/**
+ * حرف پلاک از یک کلید صفحه‌کلید: «ب» یا «f» (همان کلید در چیدمان انگلیسی) ← «ب»؛ «ا» و «آ» ← «الف»؛
+ * «ي» و «ك» عربی ← «ی» و «ک». اگر حرف پلاک نباشد null.
+ */
+export function plateLetterFromKey(key: string): string | null {
+  if ([...key].length !== 1) return null;
+  const fa = /[a-z;'\[\],.`]/i.test(key) ? fixKeyboardLayout(key) : key;
+  const letter = LETTER_ALIASES[fa] ?? fa;
+  return (PLATE_LETTERS as readonly string[]).includes(letter) ? letter : null;
 }

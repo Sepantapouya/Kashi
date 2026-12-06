@@ -1,5 +1,5 @@
 import {
-  PLATE_LETTERS, fixKeyboardLayout, fixPersianText, formatNumber, formatPlate, formatTime, isValidPlate, looksLikeWrongLayout,
+  PLATE_LETTERS, plateColor, plateLetterFromKey, plateLetterLabel, fixKeyboardLayout, fixPersianText, formatNumber, formatPlate, formatTime, isValidPlate, looksLikeWrongLayout,
   onlyDigits, parseTime, plateType, toFaDigits, type Plate, type Time, type KashiMessages } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, fieldHTML, HTMLBase, lang, localeDigits, msg, num, setMessages, syncHidden, uid } from "./base.js";
 import { searchText, type ComboboxOption } from "./combobox.js";
@@ -701,36 +701,52 @@ export class KashiPlateInput extends HTMLBase {
       `<input${first ? ` id="${k}-first"` : ""} class="k-plate__seg ${cls}" data-key="${key}" data-len="${len}" inputmode="numeric" autocomplete="off" aria-label="${aria}" placeholder="${toFaDigits("0".repeat(len))}" value="${toFaDigits(p[key])}"${off}>`;
     const PL = msg().plate;
     const label = this.getAttribute("label") ?? PL.label;
-    const control = `<div class="k-plate" role="group" aria-label="${esc(label)}" data-type="${plateType(p.letter)}"><span class="k-plate__flag" aria-hidden="true"><span class="k-plate__flag-colors"></span>I.R.<br>IRAN</span>${seg("first", 2, PL.first, "", true)}<select class="k-plate__letter" data-key="letter" aria-label="${esc(PL.letter)}"${off}><option value="">–</option>${PLATE_LETTERS.map((l) => `<option value="${l}"${l === p.letter ? " selected" : ""}>${l === "ه" ? "هـ" : l}</option>`).join("")}</select>${seg("middle", 3, PL.middle, "k-plate__seg--3")}<span class="k-plate__region"><span class="k-plate__region-label" aria-hidden="true">ایران</span>${seg("region", 2, PL.region)}</span></div><span class="k-sr-only" aria-live="polite"></span>`;
+    const control = `<div class="k-plate-picker"><div class="k-plate" role="group" aria-label="${esc(label)}" data-type="${plateType(p.letter)}"><span class="k-plate__flag" aria-hidden="true"><span class="k-plate__flag-colors"></span>I.R.<br>IRAN</span>${seg("first", 2, PL.first, "", true)}<button type="button" class="k-plate__letter" data-key="letter" aria-haspopup="listbox" aria-expanded="false"${off}></button>${seg("middle", 3, PL.middle, "k-plate__seg--3")}<span class="k-plate__region"><span class="k-plate__region-label" aria-hidden="true">ایران</span>${seg("region", 2, PL.region)}</span></div></div><span class="k-sr-only" aria-live="polite"></span>`;
     this.querySelector(":scope > .k-field")?.remove();
     this.insertAdjacentHTML("afterbegin", fieldHTML({ id: `${k}-first`, label, control }));
-    const parts = [...this.querySelectorAll<HTMLInputElement | HTMLSelectElement>("[data-key]")];
+    const parts = [...this.querySelectorAll<HTMLInputElement | HTMLButtonElement>("[data-key]")];
+    const letterBtn = parts[1] as HTMLButtonElement;
     parts.forEach((el, i) => {
-      el.addEventListener(el instanceof HTMLSelectElement ? "change" : "input", () => {
-        const key = el.dataset.key as keyof Plate;
-        if (el instanceof HTMLSelectElement) {
-          this.plate.letter = el.value;
-          if (el.value) parts[i + 1]?.focus();
-        } else {
-          const len = Number(el.dataset.len);
-          const all = onlyDigits(el.value);
-          // تایپ سریع یا چسباندن: رقم‌های اضافهٔ بخش سه‌رقمی به کد استان می‌روند
-          if (key === "middle" && all.length > len) this.plate.region = (this.plate.region + all.slice(len)).slice(0, 2);
-          this.plate[key] = all.slice(0, len);
-          el.value = toFaDigits(this.plate[key]);
-          if (this.plate[key].length === len) parts[i + 1]?.focus();
-        }
-        this.paint();
-        emit(this, "kashi-change", { value: this.value, valid: this.valid });
+      if (el === letterBtn) return;
+      const input = el as HTMLInputElement;
+      input.addEventListener("input", () => {
+        const key = input.dataset.key as keyof Plate;
+        const len = Number(input.dataset.len);
+        const all = onlyDigits(input.value);
+        // تایپ سریع یا چسباندن: رقم‌های اضافهٔ بخش سه‌رقمی به کد استان می‌روند
+        if (key === "middle" && all.length > len) this.plate.region = (this.plate.region + all.slice(len)).slice(0, 2);
+        this.plate[key] = all.slice(0, len);
+        input.value = toFaDigits(this.plate[key]);
+        if (this.plate[key].length === len) parts[i + 1]?.focus();
+        this.changed();
       });
-      el.addEventListener("keydown", (e) => {
-        if ((e as KeyboardEvent).key === "Backspace" && !(el as HTMLInputElement).value) parts[i - 1]?.focus();
+      input.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !input.value) parts[i - 1]?.focus();
       });
     });
-    const group = this.querySelector(".k-plate")!;
-    group.addEventListener("focusout", (e) => {
-      if (!group.contains((e as FocusEvent).relatedTarget as Node)) {
+    // حرف: دکمه + فهرست شبکه‌ای (listbox)، یا تایپ مستقیم حرف روی دکمه
+    letterBtn.addEventListener("click", () => (this.list ? this.closeList() : this.openList()));
+    letterBtn.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        this.openList();
+      } else if (e.key === "Backspace" || e.key === "Delete") {
+        e.preventDefault();
+        if (this.plate.letter) this.setLetter("", false);
+        else if (e.key === "Backspace") parts[0].focus();
+      } else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+        const l = plateLetterFromKey(e.key);
+        if (l) {
+          e.preventDefault();
+          this.setLetter(l, true);
+        }
+      }
+    });
+    const picker = this.querySelector(".k-plate-picker")!;
+    picker.addEventListener("focusout", (e) => {
+      if (!picker.contains((e as FocusEvent).relatedTarget as Node)) {
         this.touched = true;
+        this.closeList(false);
         this.paint();
       }
     });
@@ -738,9 +754,131 @@ export class KashiPlateInput extends HTMLBase {
     this.paint();
   }
 
+  private list: HTMLElement | null = null;
+  private active = 0;
+  private onOutside = (e: PointerEvent) => {
+    if (!this.querySelector(".k-plate-picker")?.contains(e.target as Node)) this.closeList(false);
+  };
+
+  private changed() {
+    this.paint();
+    emit(this, "kashi-change", { value: this.value, valid: this.valid });
+  }
+
+  private describe(l: string) {
+    const c = msg().plate.colors[plateColor(l)];
+    return c ? `${plateLetterLabel(l)}، ${c}` : plateLetterLabel(l);
+  }
+
+  private setLetter(l: string, next: boolean) {
+    this.plate.letter = l;
+    this.closeList(false);
+    this.changed();
+    if (next) this.querySelector<HTMLInputElement>('[data-key="middle"]')?.focus();
+  }
+
+  private openList() {
+    const btn = this.querySelector<HTMLButtonElement>(".k-plate__letter")!;
+    if (btn.disabled || this.list) return;
+    const id = `${this.key}-letters`;
+    this.active = Math.max(0, (PLATE_LETTERS as readonly string[]).indexOf(this.plate.letter));
+    const list = document.createElement("div");
+    list.className = "k-plate__letters";
+    list.id = id;
+    list.setAttribute("role", "listbox");
+    list.setAttribute("aria-label", msg().plate.letter);
+    list.tabIndex = -1;
+    list.innerHTML =
+      PLATE_LETTERS.map((l, i) => {
+        const c = plateColor(l);
+        return `<div class="k-plate__option" role="option" id="${id}-${i}" data-i="${i}" aria-selected="${l === this.plate.letter}" aria-label="${esc(this.describe(l))}"${c === "white" ? "" : ` data-color="${c}"`}>${plateLetterLabel(l)}</div>`;
+      }).join("") + `<div class="k-plate__letters-hint" aria-hidden="true"></div>`;
+    list.addEventListener("pointerdown", (e) => e.preventDefault());
+    list.addEventListener("click", (e) => {
+      const o = (e.target as Element).closest<HTMLElement>(".k-plate__option");
+      if (o) this.setLetter(PLATE_LETTERS[Number(o.dataset.i)], true);
+    });
+    list.addEventListener("pointerover", (e) => {
+      const o = (e.target as Element).closest<HTMLElement>(".k-plate__option");
+      if (o) this.setActive(Number(o.dataset.i));
+    });
+    list.addEventListener("keydown", (e) => {
+      const n = PLATE_LETTERS.length, cols = 6;
+      const rtl = getComputedStyle(list).direction === "rtl";
+      const move = (to: number) => {
+        e.preventDefault();
+        this.setActive(Math.min(n - 1, Math.max(0, to)));
+      };
+      switch (e.key) {
+        case "ArrowRight": return move(this.active + (rtl ? -1 : 1));
+        case "ArrowLeft": return move(this.active + (rtl ? 1 : -1));
+        case "ArrowDown": return move(this.active + cols);
+        case "ArrowUp": return move(this.active - cols);
+        case "Home": return move(0);
+        case "End": return move(n - 1);
+        case "Enter":
+        case " ":
+          e.preventDefault();
+          return this.setLetter(PLATE_LETTERS[this.active], true);
+        case "Escape":
+          e.preventDefault();
+          e.stopPropagation();
+          this.closeList(false);
+          return btn.focus();
+        case "Tab":
+          return this.closeList(false);
+        default: {
+          const l = !e.ctrlKey && !e.metaKey && !e.altKey ? plateLetterFromKey(e.key) : null;
+          if (l) {
+            e.preventDefault();
+            this.setLetter(l, true);
+          }
+        }
+      }
+    });
+    this.querySelector(".k-plate-picker")!.append(list);
+    this.list = list;
+    btn.setAttribute("aria-expanded", "true");
+    btn.setAttribute("aria-controls", id);
+    document.addEventListener("pointerdown", this.onOutside);
+    this.setActive(this.active);
+    list.focus();
+  }
+
+  private setActive(i: number) {
+    const list = this.list;
+    if (!list) return;
+    this.active = i;
+    list.querySelectorAll("[data-active]").forEach((o) => o.removeAttribute("data-active"));
+    const o = list.querySelector<HTMLElement>(`[data-i="${i}"]`)!;
+    o.setAttribute("data-active", "");
+    o.scrollIntoView?.({ block: "nearest" });
+    list.setAttribute("aria-activedescendant", o.id);
+    list.querySelector(".k-plate__letters-hint")!.textContent = this.describe(PLATE_LETTERS[i]).replace("،", " ·");
+  }
+
+  private closeList(focusButton = true) {
+    if (!this.list) return;
+    this.list.remove();
+    this.list = null;
+    document.removeEventListener("pointerdown", this.onOutside);
+    const btn = this.querySelector<HTMLButtonElement>(".k-plate__letter");
+    btn?.setAttribute("aria-expanded", "false");
+    btn?.removeAttribute("aria-controls");
+    if (focusButton) btn?.focus();
+  }
+
+  disconnectedCallback() {
+    document.removeEventListener("pointerdown", this.onOutside);
+  }
+
   private paint() {
     const p = this.plate;
     const group = this.querySelector<HTMLElement>(".k-plate")!;
+    const btn = this.querySelector<HTMLButtonElement>(".k-plate__letter")!;
+    btn.textContent = p.letter ? plateLetterLabel(p.letter) : "ب";
+    btn.toggleAttribute("data-empty", !p.letter);
+    btn.setAttribute("aria-label", p.letter ? `${msg().plate.letter}: ${this.describe(p.letter)}` : msg().plate.letter);
     const region = this.querySelector<HTMLInputElement>('[data-key="region"]')!;
     if (region.value !== toFaDigits(p.region)) region.value = toFaDigits(p.region);
     group.dataset.type = plateType(p.letter);

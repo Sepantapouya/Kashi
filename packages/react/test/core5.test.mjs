@@ -57,7 +57,7 @@ test("PlateInput: گروه با نام، چهار بخش و متن کامل بر
   assert.match(html, /role="group"[^>]*aria-label="پلاک"/);
   assert.match(html, /<label class="k-label" for="[^"]+-first">پلاک/);
   assert.match(html, /aria-label="دو رقم اول پلاک"[^>]*value="۱۲"/);
-  assert.match(html, /<option value="ب" selected="">ب<\/option>/);
+  assert.match(html, /<button type="button" class="k-plate__letter" aria-label="حرف پلاک: ب" aria-haspopup="listbox"[^>]*>ب<\/button>/);
   assert.match(html, /۱۲ ب ۳۴۵ ایران ۶۷/);
   assert.equal((html.match(/type="hidden" name="car_/g) || []).length, 4);
   assert.match(html, /data-type="private"/);
