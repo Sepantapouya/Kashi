@@ -6,6 +6,7 @@ import { sxToStyle } from "./sx.mjs";
 import { muiMatch, antdMatch } from "./sources.mjs";
 import { muiSpecs, MUI_GUIDES } from "./mui.mjs";
 import { antdSpecs, ANTD_GUIDES } from "./antd.mjs";
+import { providerSpecs, convertToastCalls } from "./providers.mjs";
 
 const EXTRA_MUI = /^(@emotion\/(react|cache|styled)|stylis|stylis-plugin-rtl|@mui\/stylis-plugin-rtl)$/;
 
@@ -14,7 +15,7 @@ export const LIBRARIES = {
     label: "MUI",
     quick: /@mui\/|@material-ui\//,
     match: { test: (s) => muiMatch.test(s) || EXTRA_MUI.test(s), defaultName: muiMatch.defaultName },
-    specs: () => muiSpecs(sxToStyle),
+    specs: () => ({ ...muiSpecs(sxToStyle), ...providerSpecs("mui") }),
     guides: MUI_GUIDES,
     packages: /^(@mui\/|@material-ui\/|@emotion\/(react|styled|cache)$|stylis-plugin-rtl$|@mui\/stylis-plugin-rtl$)/,
     types: { SelectChangeEvent: "ChangeEvent<HTMLSelectElement>" },
@@ -23,7 +24,7 @@ export const LIBRARIES = {
     label: "Ant Design",
     quick: /["']antd(\/[^"']*)?["']|@ant-design\//,
     match: antdMatch,
-    specs: () => antdSpecs(),
+    specs: () => ({ ...antdSpecs(), ...providerSpecs("antd") }),
     guides: ANTD_GUIDES,
     packages: /^(antd|@ant-design\/(cssinjs|pro-components|compatible))$/,
     types: { CheckboxChangeEvent: "ChangeEvent<HTMLInputElement>" },
@@ -118,6 +119,7 @@ function migrateFile(code, filename, { from, facts = {} } = {}) {
   if (!fm.bindings.size) return empty;
 
   // فراخوانی‌ها و نوع‌ها پیش از JSX: عنصر بیرونی متن تبدیل‌شدهٔ درونش را با rendered() برمی‌دارد
+  if (from === "antd") convertToastCalls(fm);
   convertTypes(fm, lib);
 
   const specs = lib.specs();
