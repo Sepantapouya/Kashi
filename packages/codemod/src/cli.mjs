@@ -26,7 +26,7 @@ const [name, ...paths] = args.filter((a) => !a.startsWith("--"));
 
 if (!name || flags.has("--help") || name === "help") {
   console.log(`Usage: kashi-codemod <transform|preset> [paths...] [--dry] [--print]
-       kashi-codemod migrate --from <mui|antd> [paths...] [--dry-run] [--report] [--interactive]
+       kashi-codemod migrate --from <mui|antd> [paths...] [--dry-run] [--report] [--ui] [--interactive]
 
   --dry     report what would change, write nothing
   --print   print changed files to stdout instead of writing
