@@ -4,8 +4,9 @@
 import { iconSvg } from "@kashi-ui/icons";
 import { toFaDigits } from "@kashi-ui/persian";
 import { registryItems, REGISTRY_VERSION } from "../data/registry";
+import { shadcnItems } from "../data/shadcn-registry";
 
-interface Props { part: "hero" | "registry" | "packages" }
+interface Props { part: "hero" | "registry" | "shadcn" | "shadcn-figure" | "packages" }
 const { part } = Astro.props;
 const fa = (n: number) => toFaDigits(String(n));
 const ic = (name: string, size = 16) => iconSvg(name, { size }) ?? "";
@@ -23,42 +24,93 @@ const FA_NAME: Record<string, string> = {
 const faName = (it: (typeof components)[number]) =>
   FA_NAME[it.name] ?? (it.meta!.href && !it.meta!.href.includes("#") && it.meta!.fa ? it.meta!.fa : it.description.split(/[:؛،(]/)[0].trim());
 
-const PATHS = [
+// «پروژه‌تان با چه ساخته شده؟» هر فریم‌ورک دو یا سه قدم دارد؛ توضیح کامل هر کدام پایین همین صفحه است.
+// نشانه‌ها حرف یا شکل ساده‌اند (نه لوگوی رسمی) تا همه یک‌دست و هم‌وزن بمانند.
+const RTL = { title: "صفحه را راست‌به‌چپ کنید", code: `<html lang="fa" dir="rtl">` };
+const FRAMEWORKS = [
   {
-    key: "npm", label: "پکیج npm", icon: "package", note: "پیشنهادی",
-    lead: "کامپوننت‌ها از پکیج می‌آیند و با هر نسخه به‌روز می‌شوند. مناسب بیشتر پروژه‌ها.",
+    key: "next", label: "Next.js", mark: "N", tone: "#a3a3a3", more: "#nextjs-و-vite-react",
+    lead: "کامپوننت‌های React از پکیج npm. در App Router صفحه‌های سرور هم مستقیم از آن‌ها استفاده می‌کنند.",
     steps: [
       { title: "نصب", code: "npm i @kashi-ui/react @kashi-ui/css", pm: true },
-      { title: "CSS را یک بار در ریشهٔ برنامه وارد کنید", code: `import "@kashi-ui/css";` },
-      { title: "صفحه را راست‌به‌چپ کنید", code: `<html lang="fa" dir="rtl">` },
+      { title: "CSS را در app/layout.tsx وارد کنید و صفحه را راست‌به‌چپ کنید", code: `import "@kashi-ui/css";\n\n<html lang="fa" dir="rtl">` },
+      { title: "استفاده", code: `import { Button } from "@kashi-ui/react";\n\n<Button variant="primary">ثبت‌نام</Button>` },
     ],
   },
   {
-    key: "shadcn", label: "shadcn", icon: "terminal", note: "کد در پروژهٔ شما",
-    lead: "کد خودِ کامپوننت در پروژه کپی می‌شود تا هر تغییری بخواهید در آن بدهید.",
+    key: "vite", label: "Vite و React", mark: "R", tone: "#61dafb", more: "#nextjs-و-vite-react",
+    lead: "برای Vite، React Router و Remix؛ همان پکیج npm.",
     steps: [
-      { title: "کامپوننت را اضافه کنید", code: add("button"), pm: true },
-      { title: "از پوشهٔ components/kashi وارد کنید", code: `import { Button } from "@/components/kashi/Button";` },
-      { title: "صفحه را راست‌به‌چپ کنید", code: `<html lang="fa" dir="rtl">` },
+      { title: "نصب", code: "npm i @kashi-ui/react @kashi-ui/css", pm: true },
+      { title: "CSS را در main.tsx وارد کنید", code: `import "@kashi-ui/css";` },
+      { title: "در index.html صفحه را راست‌به‌چپ کنید", code: RTL.code },
     ],
   },
   {
-    key: "tailwind", label: "Tailwind", icon: "palette", note: "کنار کامپوننت‌ها",
-    lead: "رنگ‌ها، فونت و گردی کاشی به‌شکل کلاس‌های Tailwind؛ همراه یکی از دو روش بالا.",
+    key: "shadcn", label: "shadcn/ui", mark: "//", tone: "#9ca3af", note: "جدید", more: "#رجیستری-shadcn",
+    lead: "فقط کامپوننت‌های فارسی، ساخته‌شده روی Input و Button و Popover خود shadcn و با تم خود پروژه. بدون CSS اضافه.",
     steps: [
-      { title: "نصب پریست", code: "npm i @kashi-ui/tailwind", pm: true },
-      { title: "به همین ترتیب در CSS اصلی وارد کنید", code: `@import "@kashi-ui/tailwind";\n@import "tailwindcss";\n@import "@kashi-ui/css";` },
+      { title: "رجیستری را یک بار به components.json اضافه کنید", code: `"registries": {\n  "@kashi-shadcn": "https://kashi.sepantapouya.com/r/shadcn/{name}.json"\n}` },
+      { title: "هر کامپوننتی لازم دارید اضافه کنید", code: "npx shadcn@latest add @kashi-shadcn/national-id-input", pm: true },
+      { title: "مثل بقیهٔ کامپوننت‌های shadcn وارد کنید", code: `import { NationalIdInput } from "@/components/ui/national-id-input";` },
     ],
   },
   {
-    key: "html", label: "HTML و وب کامپوننت", icon: "code", note: "بدون React",
-    lead: "برای Vue، Svelte، Angular، وردپرس یا HTML ساده؛ بدون نصب. فیلدهای فارسی، تقویم شمسی، فرم نشانی، جدول داده و پنجره‌ها به‌شکل وب کامپوننت.",
+    key: "vue", label: "Vue و Nuxt", mark: "V", tone: "#42b883", more: "#vue-svelte-و-angular",
+    lead: "کامپوننت‌های Vue 3 با v-model.",
+    steps: [
+      { title: "نصب", code: "npm i @kashi-ui/vue @kashi-ui/css", pm: true },
+      { title: "CSS را در main.ts وارد کنید (در Nuxt: css در nuxt.config)", code: `import "@kashi-ui/css";` },
+      { title: "استفاده", code: `<KashiMobile v-model="mobile" label="موبایل" />` },
+    ],
+  },
+  {
+    key: "svelte", label: "Svelte", mark: "S", tone: "#ff3e00", more: "#vue-svelte-و-angular",
+    lead: "کامپوننت‌های Svelte 5 و SvelteKit با bind:value.",
+    steps: [
+      { title: "نصب", code: "npm i @kashi-ui/svelte @kashi-ui/css", pm: true },
+      { title: "CSS را در +layout.svelte وارد کنید", code: `import "@kashi-ui/css";` },
+      { title: "استفاده", code: `<KashiMobile bind:value={mobile} label="موبایل" />` },
+    ],
+  },
+  {
+    key: "angular", label: "Angular", mark: "A", tone: "#f0506e", more: "#vue-svelte-و-angular",
+    lead: "وب کامپوننت‌های کاشی مثل هر تگ HTML دیگری کار می‌کنند.",
+    steps: [
+      { title: "نصب", code: "npm i @kashi-ui/elements @kashi-ui/css", pm: true },
+      { title: "در main.ts وارد کنید", code: `import "@kashi-ui/css";\nimport "@kashi-ui/elements";` },
+      { title: "CUSTOM_ELEMENTS_SCHEMA را به کامپوننت بدهید و تگ‌ها را بنویسید", code: `<kashi-mobile (kashi-change)="mobile = $event.detail.value"></kashi-mobile>` },
+    ],
+  },
+  {
+    key: "html", label: "HTML ساده", mark: "</>", tone: "#e8a33d", more: "#html-و-cdn",
+    lead: "بدون نصب و ابزار ساخت؛ دو خط در head صفحه.",
     steps: [
       { title: "CSS و وب کامپوننت‌ها را از CDN بیاورید", code: `<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@kashi-ui/css/dist/kashi.css">\n<script type="module" src="https://cdn.jsdelivr.net/npm/@kashi-ui/elements/dist/cdn/kashi-elements.js"></script>` },
       { title: "از تگ‌ها و کلاس‌ها استفاده کنید", code: `<kashi-national-id name="national_id"></kashi-national-id>\n<button class="k-btn k-btn--primary">ثبت‌نام</button>` },
     ],
   },
+  {
+    key: "wordpress", label: "وردپرس", mark: "W", tone: "#3a9bd9", more: "#وردپرس",
+    lead: "افزونه با بلوک گوتنبرگ، ویجت المنتور و شورت‌کد؛ بدون کدنویسی.",
+    steps: [
+      { title: "افزونه را دانلود کنید", code: "kashi-wordpress.zip", href: "/downloads/kashi-wordpress.zip" },
+      { title: "پیشخوان ← افزونه‌ها ← افزودن ← بارگذاری افزونه، و فعال‌سازی", code: "" },
+      { title: "در ویرایشگر، دستهٔ «کاشی» را باز کنید یا شورت‌کد بنویسید", code: `[kashi-date-picker label="تاریخ تحویل"]` },
+    ],
+  },
+  {
+    key: "flutter", label: "Flutter", mark: "F", tone: "#54c5f8", more: "#flutter",
+    lead: "تم Material از توکن‌های کاشی، فونت کاشی و فیلدهای فارسی.",
+    steps: [
+      { title: "نصب", code: "flutter pub add kashi" },
+      { title: "تم کاشی را به MaterialApp بدهید", code: `MaterialApp(\n  theme: KashiTheme.light(),\n  darkTheme: KashiTheme.dark(),\n  locale: const Locale('fa'),\n)` },
+    ],
+  },
 ];
+
+const shadcnComponents = shadcnItems(SITE).filter((it) => !it.meta.helper);
+const addShadcn = (name: string) => `npx shadcn@latest add @kashi-shadcn/${name}`;
 
 const PACKAGES = [
   { name: "react", fa: "کامپوننت‌های React", when: "پروژهٔ React" },
@@ -77,48 +129,79 @@ const PACKAGES = [
   <section class="ik-hero" aria-label="شروع سریع">
     <div class="ik-hero__head">
       <span class="ik-eyebrow">نسخهٔ <bdi dir="ltr">v{REGISTRY_VERSION}</bdi></span>
-      <p class="ik-hero__title">کاشی را در <span>چند دقیقه</span> به پروژه‌تان بیاورید</p>
-      <p class="ik-hero__text">یک راه را انتخاب کنید؛ هر راه دو یا سه قدم است.</p>
+      <p class="ik-hero__title">پروژه‌تان با <span>چه</span> ساخته شده؟</p>
+      <p class="ik-hero__text">فریم‌ورک خودتان را انتخاب کنید؛ نصب دو یا سه قدم است.</p>
     </div>
 
-    <div class="ik-pick">
-      <div class="ik-paths" role="radiogroup" aria-label="روش نصب">
-        {PATHS.map((p, i) => (
-          <label class="ik-path">
-            <input type="radio" name="ik-path" value={p.key} class="k-sr-only" checked={i === 0} />
-            <span class="ik-path__icon" set:html={ic(p.icon, 18)} />
-            <span class="ik-path__text"><b>{p.label}</b><small>{p.note}</small></span>
-          </label>
-        ))}
-      </div>
-
-      <div class="ik-pm" role="radiogroup" aria-label="مدیر پکیج">
-        {["npm", "pnpm", "yarn", "bun"].map((pm, i) => (
-          <label><input type="radio" name="ik-pm" value={pm} class="k-sr-only" checked={i === 0} /><span>{pm}</span></label>
-        ))}
-      </div>
+    <div class="ik-fws" role="radiogroup" aria-label="فریم‌ورک">
+      {FRAMEWORKS.map((f, i) => (
+        <label class="ik-fw" style={`--tone: ${f.tone}`}>
+          <input type="radio" name="ik-fw" value={f.key} class="k-sr-only" checked={i === 0} />
+          <span class="ik-fw__mark" dir="ltr" aria-hidden="true">{f.mark}</span>
+          <span class="ik-fw__label">{f.label}</span>
+          {f.note && <span class="ik-fw__note">{f.note}</span>}
+        </label>
+      ))}
     </div>
 
-    {PATHS.map((p) => (
-      <div class="ik-panel" data-path={p.key}>
-        <p class="ik-panel__lead">{p.lead}</p>
+    {FRAMEWORKS.map((f) => (
+      <div class="ik-panel" data-fw={f.key}>
+        <div class="ik-panel__head">
+          <p class="ik-panel__lead">{f.lead}</p>
+          {f.steps.some((s) => s.pm) && (
+            <div class="ik-pm" role="radiogroup" aria-label="مدیر پکیج">
+              {["npm", "pnpm", "yarn", "bun"].map((pm) => (
+                <label><input type="radio" name={`ik-pm-${f.key}`} data-pm value={pm} class="k-sr-only" checked={pm === "npm"} /><span>{pm}</span></label>
+              ))}
+            </div>
+          )}
+        </div>
         <ol class="ik-steps" role="list">
-          {p.steps.map((s, i) => (
+          {f.steps.map((s, i) => (
             <li>
               <span class="ik-steps__n" aria-hidden="true">{fa(i + 1)}</span>
               <div class="ik-steps__body">
                 <span class="ik-steps__title">{s.title}</span>
-                <div class="ik-code" dir="ltr">
-                  <code data-pm-cmd={s.pm ? s.code : undefined}>{s.code}</code>
-                  <button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm ik-copy" aria-label={`کپی: ${s.title}`} data-copy={s.code} set:html={ic("copy", 16)} />
-                </div>
+                {"href" in s && s.href ? (
+                  <a class="k-btn k-btn--secondary k-btn--sm ik-dl" href={s.href} download><span set:html={ic("download", 16)} />{s.code}</a>
+                ) : s.code && (
+                  <div class="ik-code" dir="ltr">
+                    <code data-pm-cmd={s.pm ? s.code : undefined}>{s.code}</code>
+                    <button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm ik-copy" aria-label={`کپی: ${s.title}`} data-copy={s.code} set:html={ic("copy", 16)} />
+                  </div>
+                )}
               </div>
             </li>
           ))}
         </ol>
+        <a class="ik-more" href={f.more}>راهنمای کامل {f.label}<span set:html={ic("arrow-left", 14)} /></a>
       </div>
     ))}
   </section>
+)}
+
+{part === "shadcn" && (
+  <ul class="ik-reg__list ik-sc" role="list">
+    {shadcnComponents.map((it) => (
+      <li>
+        <button type="button" class="ik-reg__item" data-copy={addShadcn(it.name)} data-pm-copy={addShadcn(it.name)} aria-label={`کپی دستور نصب ${it.meta.fa}`}>
+          <span class="ik-reg__name">
+            <b>{it.meta.fa}</b>
+            <code dir="ltr">{it.name}</code>
+          </span>
+          <span class="ik-reg__copy" aria-hidden="true" set:html={ic("copy", 15)} />
+        </button>
+      </li>
+    ))}
+  </ul>
+)}
+
+{part === "shadcn-figure" && (
+  <figure class="ik-shot">
+    <img class="ik-shot__dark" src="/images/shadcn-native-dark.png" width="1634" height="1236" loading="lazy" decoding="async" alt="فرم حساب تسویه با فیلدهای کد ملی، موبایل، شماره کارت با نام بانک و شبا، کنار تقویم شمسی با بازهٔ انتخاب‌شده، فیلد مبلغ با حروف و پلاک خودرو؛ همه با ظاهر shadcn/ui" />
+    <img class="ik-shot__light" src="/images/shadcn-native-light.png" width="1634" height="1236" loading="lazy" decoding="async" alt="" />
+    <figcaption>همهٔ این‌ها کامپوننت‌های <bdi>shadcn/ui</bdi> پروژهٔ خودتان‌اند، با تم پیش‌فرض و فونت فارسی.</figcaption>
+  </figure>
 )}
 
 {part === "registry" && (
@@ -194,17 +277,26 @@ const PACKAGES = [
     const text = el.textContent!.trim();
     if (/^(npm i|npx) /.test(text) && !text.includes("\n")) el.dataset.pmCmd = text;
   });
-  const radios = document.querySelectorAll<HTMLInputElement>('input[name="ik-pm"]');
+  // هر پنل فریم‌ورک انتخابگر مدیر پکیج خودش را دارد؛ همه با هم عوض می‌شوند
+  const radios = [...document.querySelectorAll<HTMLInputElement>("input[data-pm]")];
+  const sync = (pm: string) => radios.forEach((r) => (r.checked = r.value === pm));
   let saved = "npm";
   try { saved = localStorage.getItem("kashi-pm") ?? "npm"; } catch {}
-  radios.forEach((r) => {
-    if (r.value === saved) r.checked = true;
-    r.addEventListener("change", () => {
-      apply(r.value);
-      try { localStorage.setItem("kashi-pm", r.value); } catch {}
-    });
-  });
-  if (saved !== "npm") apply(saved);
+  radios.forEach((r) => r.addEventListener("change", () => {
+    sync(r.value);
+    apply(r.value);
+    try { localStorage.setItem("kashi-pm", r.value); } catch {}
+  }));
+  if (saved !== "npm") { sync(saved); apply(saved); }
+
+  // فریم‌ورک انتخاب‌شده برای بازدید بعدی می‌ماند
+  const fws = [...document.querySelectorAll<HTMLInputElement>('input[name="ik-fw"]')];
+  try {
+    const fw = localStorage.getItem("kashi-fw");
+    const hit = fws.find((r) => r.value === fw);
+    if (hit) hit.checked = true;
+  } catch {}
+  fws.forEach((r) => r.addEventListener("change", () => { try { localStorage.setItem("kashi-fw", r.value); } catch {} }));
 
   // جستجو و «نمایش همه» در فهرست رجیستری
   const list = document.querySelector<HTMLElement>("[data-reg-list]");
@@ -258,17 +350,33 @@ const PACKAGES = [
   .ik-hero__title span { color: var(--k-text-brand); }
   .ik-hero__text { margin: 0; color: var(--k-text-tertiary); }
 
-  .ik-pick { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--k-space-3); }
-  .ik-paths { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--k-space-2); flex: 1 1 34rem; }
-  .ik-path { display: flex; align-items: center; gap: var(--k-space-2_5, 10px); padding: var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); cursor: pointer; transition: border-color var(--k-duration-fast), box-shadow var(--k-duration-fast); }
-  .ik-path:hover { border-color: var(--k-border-primary); }
-  .ik-path:has(:checked) { border-color: var(--k-border-brand); box-shadow: 0 0 0 1px var(--k-border-brand), var(--k-shadow-sm); }
-  .ik-path:has(:focus-visible) { box-shadow: var(--k-ring-brand); }
-  .ik-path__icon { display: grid; place-items: center; flex: none; inline-size: 2.25rem; block-size: 2.25rem; border-radius: var(--k-radius-md); background: var(--k-bg-tertiary); color: var(--k-text-tertiary); }
-  .ik-path:has(:checked) .ik-path__icon { background: var(--k-bg-brand-subtle); color: var(--k-text-brand); }
-  .ik-path__text { display: grid; min-inline-size: 0; }
-  .ik-path__text b { color: var(--k-text-primary); font-size: var(--k-text-sm); }
-  .ik-path__text small { color: var(--k-text-quaternary); font-size: var(--k-text-xs); }
+  .ik-fws { display: flex; flex-wrap: wrap; gap: var(--k-space-2); }
+  .ik-fw { position: relative; display: inline-flex; align-items: center; gap: var(--k-space-2); padding: 0.375rem var(--k-space-3) 0.375rem 0.375rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-full); background: var(--k-bg-primary); color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); cursor: pointer; transition: border-color var(--k-duration-fast), color var(--k-duration-fast), box-shadow var(--k-duration-fast), transform var(--k-duration-fast); }
+  .ik-fw { padding-inline: 0.375rem var(--k-space-3); }
+  .ik-fw:hover { border-color: var(--k-border-primary); color: var(--k-text-primary); }
+  .ik-fw:active { transform: scale(0.97); }
+  .ik-fw:has(:checked) { border-color: color-mix(in srgb, var(--tone) 55%, var(--k-border-primary)); color: var(--k-text-primary); box-shadow: 0 0 0 1px color-mix(in srgb, var(--tone) 55%, transparent), 0 4px 14px -6px color-mix(in srgb, var(--tone) 45%, transparent); }
+  .ik-fw:has(:focus-visible) { box-shadow: var(--k-ring-brand); }
+  .ik-fw__mark { display: grid; place-items: center; flex: none; min-inline-size: 1.75rem; block-size: 1.75rem; padding-inline: 0.25rem; border-radius: var(--k-radius-full); background: var(--k-bg-tertiary); color: var(--k-text-tertiary); font: 700 0.75rem/1 var(--k-font-mono); transition: background-color var(--k-duration-fast), color var(--k-duration-fast); }
+  .ik-fw:has(:checked) .ik-fw__mark { background: color-mix(in srgb, var(--tone) 18%, transparent); color: var(--tone); }
+  :global([data-theme="light"]) .ik-fw:has(:checked) .ik-fw__mark { color: color-mix(in srgb, var(--tone) 70%, #000); }
+  .ik-fw__note { padding: 0 0.4rem; border-radius: var(--k-radius-full); background: var(--k-bg-brand-subtle); color: var(--k-text-brand); font-size: 0.625rem; line-height: 1.6; }
+
+  .ik-panel__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-3); }
+  .ik-more { display: inline-flex; align-items: center; gap: var(--k-space-1); justify-self: start; color: var(--k-text-brand); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); text-decoration: none; }
+  .ik-more:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .ik-more span { display: grid; transition: transform var(--k-duration-fast); }
+  .ik-more:hover span { transform: translateX(-3px); }
+  .ik-dl { justify-self: start; gap: var(--k-space-2); font-family: var(--k-font-mono); }
+  .ik-dl span { display: grid; }
+
+  .ik-shot { margin: var(--k-space-6) 0; }
+  .ik-shot img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); }
+  .ik-shot__light { display: none !important; }
+  :global([data-theme="light"]) .ik-shot__light { display: block !important; }
+  :global([data-theme="light"]) .ik-shot__dark { display: none !important; }
+  .ik-shot figcaption { margin-block-start: var(--k-space-2); color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+  .ik-sc { margin: var(--k-space-4) 0 var(--k-space-6); }
 
   .ik-pm { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-md); background: var(--k-bg-primary); direction: ltr; }
   .ik-pm label { cursor: pointer; }
@@ -278,10 +386,17 @@ const PACKAGES = [
   .ik-pm :focus-visible + span { box-shadow: var(--k-ring-brand); }
 
   .ik-panel { display: none; }
-  .ik-hero:has(input[value="npm"]:checked) .ik-panel[data-path="npm"],
-  .ik-hero:has(input[value="shadcn"]:checked) .ik-panel[data-path="shadcn"],
-  .ik-hero:has(input[value="tailwind"]:checked) .ik-panel[data-path="tailwind"],
-  .ik-hero:has(input[value="html"]:checked) .ik-panel[data-path="html"] { display: grid; gap: var(--k-space-4); }
+  .ik-hero:has(input[name="ik-fw"][value="next"]:checked) .ik-panel[data-fw="next"],
+  .ik-hero:has(input[name="ik-fw"][value="vite"]:checked) .ik-panel[data-fw="vite"],
+  .ik-hero:has(input[name="ik-fw"][value="shadcn"]:checked) .ik-panel[data-fw="shadcn"],
+  .ik-hero:has(input[name="ik-fw"][value="vue"]:checked) .ik-panel[data-fw="vue"],
+  .ik-hero:has(input[name="ik-fw"][value="svelte"]:checked) .ik-panel[data-fw="svelte"],
+  .ik-hero:has(input[name="ik-fw"][value="angular"]:checked) .ik-panel[data-fw="angular"],
+  .ik-hero:has(input[name="ik-fw"][value="html"]:checked) .ik-panel[data-fw="html"],
+  .ik-hero:has(input[name="ik-fw"][value="wordpress"]:checked) .ik-panel[data-fw="wordpress"],
+  .ik-hero:has(input[name="ik-fw"][value="flutter"]:checked) .ik-panel[data-fw="flutter"] { display: grid; gap: var(--k-space-4); animation: ik-in var(--k-duration-normal, 200ms) var(--k-ease-out, ease-out); }
+  @keyframes ik-in { from { opacity: 0; transform: translateY(4px); } }
+  @media (prefers-reduced-motion: reduce) { .ik-panel { animation: none !important; } .ik-fw:active { transform: none; } }
   .ik-panel__lead { margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-sm); }
   .ik-steps { display: grid; gap: var(--k-space-3); margin: 0; padding: 0; list-style: none; }
   .ik-steps li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--k-space-3); margin: 0; }
@@ -329,12 +444,9 @@ const PACKAGES = [
   .ik-pkg small { justify-self: start; align-self: start; padding: 0.0625rem var(--k-space-2); border-radius: var(--k-radius-full); background: var(--k-bg-tertiary); color: var(--k-text-tertiary); font-size: 0.6875rem; line-height: 1.5; }
 
   @media (max-width: 52rem) {
-    .ik-paths { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .ik-reg__all { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 30rem) {
-    .ik-path { padding: var(--k-space-2_5, 10px); }
-    .ik-path__icon { display: none; }
     .ik-reg__bar { flex-wrap: wrap; }
     .ik-reg__search { flex-basis: 100%; }
   }
