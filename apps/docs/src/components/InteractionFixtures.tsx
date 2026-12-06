@@ -5,6 +5,8 @@ import {
   Accordion, AccordionItem, Button, Combobox, Dialog, Drawer, DropdownMenu, Input, MenuItem,
   Radio, RadioGroup, Select, Tab, TabList, TabPanel, Tabs,
   ChatComposer, Gallery, Kanban, Scheduler, SortableList, type KanbanColumn,
+  CardNumberInput, CommandPalette, DatePicker, NationalIdInput, NumberInput, OtpInput, Popover, Rating,
+  Slider, TagInput, Tooltip, TreeView,
 } from "@kashi-ui/react";
 
 const CITIES = [
@@ -26,6 +28,18 @@ export default function InteractionFixtures() {
   ]);
   const [sent, setSent] = useState("");
   const [slot, setSlot] = useState("");
+  const [date, setDate] = useState<Date | null>(new Date(2026, 10, 7));
+  const [range, setRange] = useState<[number, number]>([20, 30]);
+  const [otp, setOtp] = useState("");
+  const [otpDone, setOtpDone] = useState(0);
+  const [nid, setNid] = useState("");
+  const [card, setCard] = useState("");
+  const [qty, setQty] = useState<number | null>(5);
+  const [tags, setTags] = useState<string[]>(["تهران"]);
+  const [node, setNode] = useState("");
+  const [palette, setPalette] = useState(false);
+  const [command, setCommand] = useState("");
+  const [stars, setStars] = useState(0);
 
   return (
     <main style={{ display: "grid", gap: "32px", padding: "24px", maxInlineSize: "40rem" }}>
@@ -113,6 +127,81 @@ export default function InteractionFixtures() {
           <AccordionItem title="ارسال چقدر طول می‌کشد؟">دو تا چهار روز کاری.</AccordionItem>
           <AccordionItem title="امکان مرجوعی هست؟">تا هفت روز.</AccordionItem>
         </Accordion>
+      </section>
+      <section data-fixture="datepicker">
+        <DatePicker label="تاریخ تحویل" name="delivery" value={date} onChange={setDate} />
+        <output id="datepicker-value">{date ? `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}` : ""}</output>
+      </section>
+
+      <section data-fixture="slider">
+        <Slider label="بازهٔ قیمت" value={range} onChange={setRange} min={0} max={100} />
+        <output id="slider-value">{range.join("-")}</output>
+      </section>
+
+      <section data-fixture="otp">
+        <OtpInput label="کد تأیید" value={otp} onChange={setOtp} onComplete={() => setOtpDone((n) => n + 1)} />
+        <output id="otp-value">{otp}</output>
+        <output id="otp-done">{otpDone}</output>
+      </section>
+
+      <section data-fixture="digits">
+        <NationalIdInput label="کد ملی" onValueChange={(v, ok) => setNid(`${v}:${ok}`)} />
+        <output id="nid-value">{nid}</output>
+        <CardNumberInput label="شماره کارت" onValueChange={(v, ok, bank) => setCard(`${v}:${ok}:${bank ?? ""}`)} />
+        <output id="card-value">{card}</output>
+      </section>
+
+      <section data-fixture="number">
+        <NumberInput label="تعداد" value={qty} onChange={setQty} min={1} max={20} />
+        <output id="number-value">{qty ?? ""}</output>
+      </section>
+
+      <section data-fixture="tags">
+        <TagInput label="شهرها" value={tags} onChange={setTags} />
+        <output id="tags-value">{tags.join("|")}</output>
+      </section>
+
+      <section data-fixture="tree">
+        <TreeView
+          aria-label="پوشه‌ها"
+          onSelect={(id) => setNode(id)}
+          items={[
+            { id: "docs", label: "اسناد", children: [{ id: "cv", label: "رزومه" }, { id: "tax", label: "مالیات" }] },
+            { id: "pics", label: "تصاویر" },
+          ]}
+        />
+        <output id="tree-value">{node}</output>
+      </section>
+
+      <section data-fixture="rating">
+        <Rating label="امتیاز" value={stars} onChange={setStars} />
+        <output id="rating-value">{stars}</output>
+      </section>
+
+      <section data-fixture="tooltip">
+        <Tooltip content="ذخیرهٔ پیش‌نویس" delay={0}>
+          <Button id="tooltip-trigger">ذخیره</Button>
+        </Tooltip>
+      </section>
+
+      <section data-fixture="popover">
+        <Popover trigger={<Button id="popover-trigger">فیلتر</Button>} title="فیلتر قیمت">
+          <Input label="حداکثر" />
+        </Popover>
+      </section>
+
+      <section data-fixture="command">
+        <Button id="command-trigger" onClick={() => setPalette(true)}>جستجوی فرمان</Button>
+        <CommandPalette
+          open={palette}
+          onOpenChange={setPalette}
+          items={[
+            { id: "new", label: "سفارش تازه", onSelect: () => setCommand("new") },
+            { id: "report", label: "گزارش فروش", onSelect: () => setCommand("report") },
+            { id: "settings", label: "تنظیمات", onSelect: () => setCommand("settings") },
+          ]}
+        />
+        <output id="command-value">{command}</output>
       </section>
     </main>
   );
