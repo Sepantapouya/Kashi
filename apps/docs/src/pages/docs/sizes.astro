@@ -1,11 +1,12 @@
 ---
+import { toFaDigits } from "@kashi-ui/persian";
 // حجم هر کامپوننت از scripts/sizes.mjs (npm run size)؛ همان عدد که سقفش در scripts/size-budget.json است
 import Docs from "../../layouts/Docs.astro";
 import SIZES from "../../data/sizes.json";
 import BUDGET from "../../../../../scripts/size-budget.json";
 import { registryItems } from "../../data/registry";
 
-const fa = (s: string | number) => String(s).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const fa = (s: string | number) => toFaDigits(s);
 const kb = (b: number) => `${fa((b / 1024).toFixed(1)).replace(".", "٫")} کیلوبایت`;
 const items = new Map(registryItems("https://kashi.sepantapouya.com").map((it) => [it.name, it]));
 const own = SIZES.own as Record<string, number>;

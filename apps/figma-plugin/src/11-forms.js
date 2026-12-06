@@ -296,6 +296,7 @@ function buildForms() {
     });
   }));
 
+  // eslint-disable-next-line kashi/no-arabic-chars -- «ي» عربی عمداً: نمونهٔ یکسان‌سازی جستجو
   safe("Combobox", () => section(root, "Combobox · کامبوباکس", "جستجو «علي» و «علی» را یکی می‌داند و بخش منطبق را برجسته می‌کند.", (h) => {
     componentSet(h, "Combobox", {
       axes: { State: ["Default", "Typing", "Empty"] },

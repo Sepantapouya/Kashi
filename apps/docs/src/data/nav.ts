@@ -18,6 +18,7 @@ const RAW: NavGroup[] = [
       { title: "پلاگین‌های فیگما", href: "/docs/figma/" },
       { title: "استفاده با هوش مصنوعی", href: "/docs/ai/" },
       { title: "افزونهٔ VS Code", href: "/docs/vscode/", badge: "جدید" },
+      { title: "لینت فارسی و RTL", href: "/docs/lint/", badge: "جدید" },
       { title: "آیکون‌ها", href: "/docs/icons/" },
       { title: "آیکون‌های تازه", href: "/docs/icons/new/" },
       { title: "آیکون‌های متحرک", href: "/docs/icons/animated/" },

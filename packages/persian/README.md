@@ -22,4 +22,13 @@ parseTime("۹۳۰");                                     // { hours: 9, minutes:
 
 تبدیل تاریخ برای همهٔ روزهای سال‌های ۱۳۰۰ تا ۱۵۰۰ با تقویم persian کتابخانهٔ ICU تست شده است.
 
+برای ابزارهای لینت و ویرایشگر، همان منطقی که [`@kashi-ui/eslint-plugin`](https://www.npmjs.com/package/@kashi-ui/eslint-plugin) و [`@kashi-ui/stylelint-plugin`](https://www.npmjs.com/package/@kashi-ui/stylelint-plugin) استفاده می‌کنند:
+
+```js
+lintPersianText("كتاب ها");        // [{ type: "arabic-char", … }, { type: "missing-zwnj", replacement: "‌", … }]
+logicalProperty("margin-left");     // "margin-inline-end" (در پروژهٔ راست‌به‌چپ)
+logicalTailwindClass("ml-4");       // "me-4"
+findBidiControls(source);           // نویسه‌های نامرئی کنترل جهت
+```
+
 مستندات کامل: [kashi.sepantapouya.com](https://kashi.sepantapouya.com/docs/persian/utilities/) · کد: [GitHub](https://github.com/Sepantapouya/Kashi) · لایسنس MIT

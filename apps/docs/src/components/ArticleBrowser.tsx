@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Button, ChipGroup, EmptyState, Input, Select } from "@kashi-ui/react";
 import { Icon } from "./LiteIcon";
+import { normalizePersian, toEnDigits } from "@kashi-ui/persian";
 
 export interface ArticleCard {
   slug: string;
@@ -29,10 +30,9 @@ const fa = (n: number) => n.toLocaleString("fa-IR");
 
 /** یکسان‌سازی برای جستجو: ی/ک عربی، نیم‌فاصله، اعراب، ارقام و حروف کوچک */
 export function normalize(s: string) {
-  return s
-    .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ۀة]/g, "ه").replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و")
-    .replace(/[ً-ٰٟ]/g, "")
-    .replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/[٠-٩]/g, (d) => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+  // ي/ك، ة، اعراب و کشیده با normalizePersian؛ ارقام فارسی و عربی با toEnDigits
+  return toEnDigits(normalizePersian(s))
+    .replace(/ۀ/g, "ه").replace(/[أإآ]/g, "ا").replace(/ؤ/g, "و")
     .replace(/[‌‏‎\s\-_]+/g, " ")
     .toLowerCase().trim();
 }

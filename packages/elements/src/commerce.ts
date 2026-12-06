@@ -1,8 +1,8 @@
 // نسخهٔ ۲: کامپوننت‌های فروشگاهی — جستجو با پیشنهاد، بازهٔ قیمت و نمونهٔ رنگ؛ همان کلاس‌ها و رفتار نسخهٔ React
-import { formatNumber, persianFilter, toEnDigits } from "@kashi-ui/persian";
+import { formatNumber, normalizePersian, persianFilter, toEnDigits } from "@kashi-ui/persian";
 import { define, digitsOf, emit, esc, HTMLBase, lang, msg, uid } from "./base.js";
 
-const norm = (s: string) => s.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[‌\s]+/g, " ").trim().toLowerCase();
+const norm = (s: string) => normalizePersian(s).replace(/[‌\s]+/g, " ").trim().toLowerCase();
 const list = (v: string | null) => (v ?? "").split(/[,،]/).map((s) => s.trim()).filter(Boolean);
 const SEARCH = '<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9.1" cy="9.1" r="6.2"/><path d="m14 14 3.3 3.3"/></svg>';
 const TREND = '<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2.75 13.5 4.6-4.6 3.2 3.2 6.2-6.2M12.75 5.9h4v4"/></svg>';

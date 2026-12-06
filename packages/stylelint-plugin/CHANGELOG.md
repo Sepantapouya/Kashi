@@ -1,0 +1,20 @@
+# @kashi-ui/stylelint-plugin
+
+## 2.29.0
+
+### Minor Changes
+
+- bfb3472: دو پکیج تازه برای لینت نگارش فارسی و راست‌به‌چپ: `@kashi-ui/eslint-plugin` و `@kashi-ui/stylelint-plugin`. اشتباه‌های رایج پروژه‌های فارسی را همان موقع تایپ نشان می‌دهند و هرجا امن است خودشان درست می‌کنند. برای هر پروژهٔ فارسی کار می‌کنند، چه کاشی داشته باشد چه نه.
+  
+  - **متن فارسی** در رشته‌ها، template literalها، متن JSX و attributeهای متنی (و قالب Vue و Svelte): «ي/ك» عربی، ارقام لاتین یا عربی کنار متن فارسی (قابل تنظیم)، نیم‌فاصلهٔ جاافتاده یا بی‌جا، فاصلهٔ پیش از «،؛؟!»، «?» و «,» لاتین، کشیده، اعراب اضافه، و نویسه‌های کنترل جهت (LRM/RLM بی‌جا و نویسه‌های override که کد را وارونه نشان می‌دهند).
+  - **RTL در CSS**: خاصیت‌ها و مقدارهای فیزیکی (حتی `padding: 1px 2px 3px 4px` و `border-radius` نامتقارن)، `translateX`، و `direction: rtl` در CSS به‌جای attribute `dir`. اصلاح خودکار ظاهر فعلی را در جهت اصلی پروژه نگه می‌دارد (`margin-left` در پروژهٔ راست‌به‌چپ ← `margin-inline-end`).
+  - **RTL در JSX**: `<html>` بی `dir` یا `lang`، style درون‌خطی فیزیکی، کلاس‌های فیزیکی Tailwind (`ml-4`، `left-0`، `text-right`… با تشخیص نسخهٔ Tailwind، از جمله `inset-s-*` در ۴٫۲ به بعد)، و آیکون فلش و شورونی که با جهت صفحه قرینه نمی‌شود.
+  - **پیکربندی `kashi`** (اختیاری): `var(--k-…)` با نام اشتباه، رنگ و اندازهٔ ثابتی که توکن کاشی دارد، و regexهای دستی کد ملی، موبایل، کارت و شبا به‌جای `@kashi-ui/persian`. فهرست توکن‌ها هنگام build از خود کاشی ساخته می‌شود و با هر توکن تازه به‌روز است.
+  - پیکربندی‌های آماده: `recommended`، `react`، `strict` و `kashi` برای ESLint 9 و 10 (flat config)؛ `config`، `strict` و `kashi` برای Stylelint 16 تا 18. پیام‌ها فارسی، انگلیسی یا هر دو.
+  - `@kashi-ui/persian`: تابع‌های تازهٔ `lintPersianText`، `hasPersianText`، `findBidiControls`، `logicalProperty`، `logicalValue` و `logicalTailwindClass`؛ رفتار تابع‌های قبلی تغییری نکرده است.
+  - خود کاشی هم با همین قانون‌ها لینت می‌شود و چند اشکال واقعی درست شد: عقربهٔ ساعت TimePicker در راست‌به‌چپ ۱px کج می‌نشست، `padding` نامتقارن Stat در چپ‌به‌راست برعکس بود، و جستجوی Select و SearchSuggest حالا اعراب و «ة» را هم یکسان می‌کند.
+
+### Patch Changes
+
+- Updated dependencies [bfb3472]
+  - @kashi-ui/persian@2.29.0

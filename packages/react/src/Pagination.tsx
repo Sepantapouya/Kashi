@@ -5,6 +5,7 @@ import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faPagination } from "@kashi-ui/persian";
+import { toEnDigits } from "@kashi-ui/persian";
 
 /** صفحه‌هایی که نمایش داده می‌شوند؛ null یعنی «…» */
 export function pageRange(page: number, total: number, siblings = 1): (number | null)[] {
@@ -98,7 +99,7 @@ export function Pagination({
               className="k-pagination__tool"
               onSubmit={(e) => {
                 e.preventDefault();
-                const to = Number(jumpText.replace(/[۰-۹]/g, (d) => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d))).replace(/\D/g, ""));
+                const to = Number(toEnDigits(jumpText).replace(/\D/g, ""));
                 if (to >= 1 && to <= total) onChange(to);
                 setJumpText("");
               }}
