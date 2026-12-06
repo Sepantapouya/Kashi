@@ -1,0 +1,111 @@
+---
+layout: ../../layouts/Docs.astro
+title: مهاجرت از MUI
+seoTitle: "مهاجرت از MUI (Material UI) به کاشی با ابزار خودکار"
+description: پروژهٔ React ساخته‌شده با MUI را با یک دستور به کاشی ببرید. ابزار فقط جاهایی را عوض می‌کند که از درستی‌اش مطمئن است و برای بقیه کامنت TODO و گزارش با فایل و خط می‌دهد.
+---
+
+`@kashi-ui/codemod` کد MUI را می‌خواند و هر جا معادل دقیق در کاشی هست، همان را می‌نویسد: کامپوننت، prop، امضای handlerها، `sx`، تم و Providerها. قالب‌بندی کد شما دست نمی‌خورد؛ فقط بازهٔ دقیق هر تغییر بازنویسی می‌شود. جایی که مطمئن نیست، **کد را دست نمی‌زند**، یک کامنت `TODO(kashi-migrate)` با توضیح دقیق می‌گذارد و آن را در گزارش می‌آورد.
+
+## گام‌به‌گام
+
+1. **همه‌چیز را commit کنید.** ابزار روی شاخهٔ git نا‌تمیز نمی‌نویسد (مگر با `--force`) تا تغییرهایش جدا دیده شوند.
+2. **پیش‌نمایش بگیرید:**
+
+   ```bash
+   npx @kashi-ui/codemod migrate --from mui src --dry-run --report
+   ```
+
+   diff همهٔ فایل‌ها چاپ می‌شود و `kashi-migration-report.html` درصد پوشش، تغییرها و کارهای دستی را با فایل و خط نشان می‌دهد. چیزی نوشته نمی‌شود.
+3. **اجرا کنید:**
+
+   ```bash
+   npx @kashi-ui/codemod migrate --from mui src --report
+   ```
+
+   با `--interactive` (یا `-i`) diff هر فایل را می‌بینید و تک‌تک تأیید یا رد می‌کنید.
+4. **بسته‌ها را عوض کنید.** ابزار در پایان دستور دقیق را برای هر `package.json` می‌گوید (مثلاً `npm i @kashi-ui/react @kashi-ui/css` و `npm rm @mui/material @emotion/react @emotion/styled`). با `--update-package-json` خودش اعمال می‌کند. بسته‌ای که هنوز import دارد پیشنهاد حذف نمی‌شود.
+5. **کارهای دستی را انجام دهید.** `TODO(kashi-migrate)` را در کد جستجو کنید یا از گزارش HTML بروید. هر مورد می‌گوید چرا خودکار نشد و چه باید کرد.
+6. **دوباره اجرا کنید.** ThemeProvider، CssBaseline و LocalizationProvider فقط وقتی برداشته می‌شوند که در کل پروژه دیگر کامپوننت MUI نمانده باشد. پس از کارهای دستی یک بار دیگر اجرا کنید تا ریشهٔ برنامه هم کاشی شود. اجرای دوباره روی کد تبدیل‌شده چیزی را عوض نمی‌کند.
+7. **تایپ‌چک و build بگیرید** (`tsc --noEmit` و build پروژه).
+
+## گزینه‌ها
+
+| گزینه | کار |
+| --- | --- |
+| `--from mui` | کتابخانهٔ مبدأ (لازم) |
+| `[paths…]` | پوشه‌ها یا فایل‌ها؛ پیش‌فرض `.` |
+| `--dry-run` | فقط diff؛ چیزی نوشته نمی‌شود |
+| `--report[=مسیر]` | گزارش `‎.json` و `‎.html`؛ پیش‌فرض `kashi-migration-report` |
+| `--interactive`، `-i` | تأیید فایل‌به‌فایل |
+| `--update-package-json` | افزودن کاشی و حذف بسته‌های بی‌استفاده در هر `package.json` |
+| `--no-gitignore` | فایل‌هایی را که `.gitignore` کنار گذاشته هم بخوان |
+| `--force` | نوشتن حتی وقتی git تمیز نیست |
+| `--json` | گزارش JSON در خروجی استاندارد (برای CI) |
+
+فایل‌ها با git پیدا می‌شوند و `.gitignore` رعایت می‌شود؛ بیرون از git هم `.gitignore`ها خوانده می‌شوند. در monorepo (npm، yarn، pnpm و lerna) هر بسته پیشنهاد `package.json` خودش را می‌گیرد. اگر فایلی خطای نحوی داشته باشد، دست نمی‌خورد و در گزارش می‌آید (کد خروج ۱).
+
+## کامپوننت‌ها و propها
+
+| MUI | کاشی | propها |
+| --- | --- | --- |
+| `Button`، `LoadingButton` | `Button` | `variant`×`color`: contained ← `primary`، outlined ← `outline`، text ← `tertiary`، رنگ error ← `danger` / `danger-secondary`؛ `size` small/medium/large ← `sm`/`md`/`lg`؛ `fullWidth` ← `block`؛ `startIcon`/`endIcon` ← `iconStart`/`iconEnd`؛ `loading`، `href` |
+| `IconButton` | `Button iconOnly` | `size`؛ `aria-label` می‌ماند |
+| `TextField` | `Input`، `Textarea` یا `Select` | `helperText` ← `hint`؛ `error` + `helperText` ← `error` (پیام) و `hint`؛ `multiline`/`minRows`/`maxRows` ← `Textarea rows autoResize maxRows`؛ `select` ← `Select`؛ `InputProps.startAdornment`/`endAdornment` ← `addonStart`/`addonEnd`؛ `inputProps` (pattern، maxLength، …) روی خود فیلد |
+| `TextField` با الگوی کد ملی، موبایل، کارت یا شبا | `NationalIdInput`، `MobileInput`، `CardNumberInput`، `IbanInput`، `PostalCodeInput` | `onChange(e)` ← `onValueChange(value)`؛ اعتبارسنجی و ارقام فارسی را خود فیلد دارد |
+| `FormControl` + `InputLabel` + `Select` + `FormHelperText` | `Select` | `InputLabel` ← `label`؛ `MenuItem` ← `<option>`؛ `SelectChangeEvent` ← `ChangeEvent<HTMLSelectElement>` |
+| `Autocomplete` | `Combobox` | گزینه‌های رشته‌ای ← `{ value, label }`؛ `onChange(e, v)` ← `onChange(value)`؛ `label`/`placeholder` از `renderInput` |
+| `FormControlLabel` + `Checkbox`/`Switch` | `Checkbox`/`Switch` | `label`؛ `labelPlacement="start"` ← `labelPosition="start"`؛ `onChange(e, checked)` ← `onChange(event)` با `event.target.checked` |
+| `FormControl` + `FormLabel` + `RadioGroup` | `RadioGroup` + `Radio` | `FormLabel` ← `label`؛ `row` ← `variant="inline"`؛ `onChange(e, v)` ← `onChange(value)` |
+| `Slider`، `Rating` | `Slider`، `Rating` | `onChange(e, v)` ← `onChange(value)`؛ `aria-label` ← `label` |
+| `Dialog` + `DialogTitle`/`DialogContent`/`DialogActions` | `Dialog` | `DialogTitle` ← `title`؛ `DialogActions` ← `footer`؛ `onClose` ← `onOpenChange`؛ `maxWidth` xs/sm ← `size="sm"`، lg/xl ← `lg`؛ `fullScreen` ← `size="full"` |
+| `Drawer` | `Drawer` | `anchor` left/right ← `side` start/end؛ عنوان از اولین سرتیتر؛ `onClose` ← `onOpenChange` |
+| `Tooltip` | `Tooltip` | `title` ← `content`؛ `placement` left/right ← start/end؛ `enterDelay`/`leaveDelay` ← `delay`/`closeDelay` |
+| `Tabs` + `Tab` | `Tabs` + `TabList` + `Tab` | `value` رشته‌ای لازم است؛ `onChange(e, v)` ← `onChange(value)`؛ `aria-label` روی `TabList` |
+| `Accordion` + `AccordionSummary`/`AccordionDetails` | `Accordion` + `AccordionItem` | `AccordionSummary` ← `title`؛ `defaultExpanded` ← `defaultOpen` |
+| `Table` و خانواده | `<table className="k-table">` | `TableContainer` ← `k-table-wrap`؛ `size="small"` ← `k-table--compact` |
+| `DataGrid` (`@mui/x-data-grid`) | `DataTable` | `field` ← `key`، `headerName` ← `header`، `type: "number"` ← `numeric`؛ `checkboxSelection` ← `selectable`؛ `density="compact"` ← `compact`؛ `aria-label` ← `caption`؛ `GridColDef<Row>[]` ← `Column<Row>[]` |
+| `Pagination` | `Pagination` | `count` ← `total`؛ `onChange(e, p)` ← `onChange(page)`؛ `siblingCount` ← `siblings` |
+| `Avatar` | `Avatar` | `alt` ← `name`؛ `variant="square"`/`rounded` ← `square` |
+| `Chip` | `Badge` | `label` ← فرزند؛ `color` ← `tone`؛ `onDelete` ← `onRemove` |
+| `Alert` + `AlertTitle` | `Alert` | `severity` ← `tone`؛ `AlertTitle` ← `title`؛ `action` ← `actions`؛ `icon` |
+| `Card`، `Paper` + `CardHeader`/`CardContent`/`CardActions`/`CardMedia` | `Card` + `CardHeader`/`CardBody`/`CardFooter`/`CardMedia` | `title`/`subheader` ← `CardTitle`/`CardDescription`؛ `action` ← `actions` |
+| `Skeleton` | `Skeleton` | `variant="circular"` ← `circle` |
+| `LinearProgress`، `CircularProgress` | `Progress`، `Spinner` | `value`؛ `color` ← `tone`؛ با `value` ← `Progress variant="circular"` |
+| `Stepper` + `Step`/`StepLabel` | `Stepper` | `activeStep` ← `current`؛ برچسب‌ها ← `steps` |
+| `Breadcrumbs` + `Link` | `Breadcrumb` | ← `items={[{ label, href }]}`؛ `maxItems` |
+| `Divider` | `Divider` | فرزند ← `label` |
+| `Box`، `Stack`، `Container`، `Typography`، `Link` | HTML ساده با `style` | `Stack direction/spacing` ← flex و `gap`؛ `Typography variant` ← تگ (`h1`…`p`)؛ `Container maxWidth` ← `maxWidth` |
+| `DatePicker` (`@mui/x-date-pickers`) | `DatePicker` (شمسی) | با Date مستقیم؛ با dayjs/moment مرز `‎.toDate()` و `dayjs(date)` ساخته می‌شود تا state شما همان نوع بماند؛ `minDate`/`maxDate` ← `min`/`max`؛ `disableFuture` ← `max={new Date()}`؛ `shouldDisableDate` ← `isDateDisabled` |
+
+propهای ظاهری بی‌معادل (ripple، elevation، `disableGutters`، …) حذف می‌شوند چون اثری در کاشی ندارند. هر prop دیگری که معادل مطمئن ندارد، آن عنصر را دست‌نخورده نگه می‌دارد.
+
+## تم و Providerها
+
+- `ThemeProvider` + `createTheme` ← `KashiProvider` و `createTheme` از `@kashi-ui/tokens`: `palette.primary.main` ← `brand`، `shape.borderRadius` ← `radius` (ضریب: `px / 4`)، `typography.fontFamily` ← `fontFamily`. تم در `<style>` ریشه می‌نشیند. کلیدهای بی‌معادل (مثل `palette.mode` یا `components`) در گزارش برای بازبینی می‌آیند.
+- `CssBaseline` برداشته و `import "@kashi-ui/css"` اضافه می‌شود.
+- `CacheProvider` با `stylis-plugin-rtl` و تعریف cache برداشته می‌شود؛ کاشی ذاتاً RTL است.
+- `LocalizationProvider` و Adapterها وقتی برداشته می‌شوند که دیگر DatePicker از MUI نمانده باشد.
+
+## sx و استایل‌ها
+
+`sx` ساده به `style` تبدیل می‌شود: فاصله‌ها (`p`، `m`، `gap`، …) با ضرب ۸ پیکسل به توکن‌های `var(--k-space-*)`، `ml`/`mr` در پروژهٔ RTL به `marginInlineStart`/`End`، `borderRadius` با ضرب ۴، اعداد ۰ تا ۱ در `width`/`height` به درصد، و رنگ‌های تم (`text.secondary`، `background.paper`، `primary.main`، …) به متغیرهای `--k-*`. selector (`&:hover`)، مقدار واکنش‌گرا (`{ xs, md }`)، تابع تم و `styled()`/`makeStyles` خودکار نمی‌شوند و TODO می‌گیرند. کلاس‌های `Mui*` در `className` و فایل‌های CSS در گزارش می‌آیند.
+
+## کار دستی
+
+این‌ها معادل یک‌به‌یک ندارند و TODO با راهنمای دقیق می‌گیرند:
+
+- `Snackbar` ← یک `<Toaster />` در ریشه و `toast({ title, tone })`.
+- `Menu` با `anchorEl` ← `DropdownMenu` با `trigger`.
+- `Grid`، `List`، `AppBar`، `Popover`، `Badge` روی عنصر، `ToggleButtonGroup`، `TablePagination`، `TimePicker`، `DateRangePicker` و…
+- `styled()`، `makeStyles`، `useTheme` و `sx` پویا.
+- `Tabs` با اندیس عددی (Tab بدون `value`)؛ `Tab` کاشی `value` رشته‌ای لازم دارد.
+- `DataGrid` با `renderCell`/`valueGetter` یا صفحه‌بندی داخلی.
+- آیکون‌های `@mui/icons-material` می‌مانند (و تا وقتی هستند `@mui/material` و emotion هم)؛ می‌توانید با [`@kashi-ui/icons`](/docs/icons/) عوضشان کنید.
+- `DataTable` و `TabList` عنوان دسترس‌پذیر لازم دارند؛ اگر MUI نداشت، `caption="جدول"` و `aria-label="زبانه‌ها"` با TODO گذاشته می‌شود تا با عنوان واقعی عوض کنید.
+
+## چرا مطمئن است
+
+هر تبدیل یا کامل انجام می‌شود یا اصلاً انجام نمی‌شود. handlerها فقط وقتی عوض می‌شوند که امضای تازه همهٔ چیزی را که خوانده می‌شود بدهد (`(e, checked) => setOk(checked)` ← `(event) => setOk(event.target.checked)`). import کتابخانه فقط وقتی برداشته می‌شود که هیچ استفادهٔ دیگری نمانده باشد و نام‌های هم‌نام (`Button` از MUI و کاشی) با `KashiButton` جدا می‌شوند. برای هر تبدیل یک تست ورودی‌خروجی و یک تست «اجرای دوباره = یک بار» هست و یک پروژهٔ نمونهٔ MUI پس از مهاجرت با `tsc --strict` و `vite build` آزموده می‌شود.
+
+از Ant Design می‌آیید؟ [مهاجرت از Ant Design](/docs/migrate-from-antd/).

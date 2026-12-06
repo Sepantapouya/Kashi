@@ -40,6 +40,8 @@ const RAW: NavGroup[] = [
     items: [
       { title: "سیاست تغییرات", href: "/docs/versioning/" },
       { title: "مهاجرت به ۲.۰", href: "/docs/migration/" },
+      { title: "مهاجرت از MUI", href: "/docs/migrate-from-mui/" },
+      { title: "مهاجرت از Ant Design", href: "/docs/migrate-from-antd/" },
       { title: "امنیت", href: "/docs/security/" },
       { title: "حجم کامپوننت‌ها", href: "/docs/sizes/" },
     ],
