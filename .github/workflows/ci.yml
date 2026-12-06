@@ -95,9 +95,39 @@ jobs:
           path: apps/wordpress/dist/kashi.zip
           retention-days: 30
       - run: npx playwright install --with-deps chromium
+      # Playground جدا اجرا می‌شود تا لاگش در صورت خطا در annotation بیاید (لاگ job بدون ورود دیده نمی‌شود)
+      - name: Start WordPress Playground (Elementor, CF7, WooCommerce, demo pages)
+        working-directory: apps/wordpress
+        run: |
+          (npm run playground > playground.log 2>&1 &)
+          for i in $(seq 1 120); do
+            grep -q "Ready!" playground.log && break
+            sleep 5
+          done
+          # Playground اول کوکی می‌گذارد و به همان نشانی 302 می‌دهد؛ curl باید کوکی نگه دارد
+          C="curl -s -L -c jar.txt -b jar.txt"
+          for u in / /plain/ /kashi-blocks/ /kashi-elementor/ /kashi-cf7/; do
+            echo "$u -> $($C -o /dev/null -w '%{http_code}' "http://127.0.0.1:9400$u")" >> diag.log
+          done
+          # برای عیب‌یابی: بلوک‌ها همان‌طور که در پایگاه داده ذخیره شده‌اند و تگ‌هایی که وردپرس از آن‌ها ساخته
+          cat playground/blocks-saved.txt >> diag.log 2>/dev/null || echo "no blocks-saved.txt" >> diag.log
+          $C http://127.0.0.1:9400/kashi-blocks/ | grep -o '<kashi-[a-z-]*[^>]*>' >> diag.log || true
+          code=$($C -o /dev/null -w '%{http_code}' http://127.0.0.1:9400/plain/ || true)
+          [ "$code" = "200" ] || { echo "/plain/ answered $code"; exit 1; }
       - name: e2e in WordPress Playground (blocks, shortcodes, Elementor, Contact Form 7)
         working-directory: apps/wordpress
-        run: npm run test:e2e
+        run: |
+          cat diag.log
+          npm run test:e2e 2>&1 | tee e2e.log; exit ${PIPESTATUS[0]}
+      - name: Show Playground and e2e logs
+        if: failure()
+        working-directory: apps/wordpress
+        run: |
+          for f in diag.log playground.log e2e.log; do
+            [ -f "$f" ] || continue
+            body=$(tail -c 3500 "$f" | sed -e 's/%/%25/g' -e 's/\r//g' | awk '{printf "%s%%0A", $0}')
+            echo "::error title=$f::$body"
+          done
       - name: Upload e2e report
         if: failure()
         uses: actions/upload-artifact@v4

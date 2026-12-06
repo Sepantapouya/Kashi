@@ -12,6 +12,11 @@
 
 require_once '/wordpress/wp-load.php';
 
+// Save the pages as an administrator does from the editor: without a user, kses filters post content and the
+// unslashing on that path breaks the JSON attributes of blocks, so WordPress saved them without attributes.
+wp_set_current_user( 1 );
+kses_remove_filters();
+
 update_option(
 	'kashi_settings',
 	array(
@@ -41,16 +46,20 @@ function kashi_demo_page( $slug, $title, $content, $meta = array() ) {
 			'post_status'  => 'publish',
 			'post_name'    => $slug,
 			'post_title'   => $title,
-			'post_content' => $content,
+			'post_content' => wp_slash( $content ),
 		)
 	);
+	// Block attributes reach the database byte for byte, without the (un)slashing of wp_insert_post().
+	global $wpdb;
+	$wpdb->update( $wpdb->posts, array( 'post_content' => $content ), array( 'ID' => $id ) );
+	clean_post_cache( $id );
 	foreach ( $meta as $key => $value ) {
 		update_post_meta( $id, $key, $value );
 	}
 	return $id;
 }
 
-// Blocks: attributes as the block editor saves them.
+// Blocks: attributes serialized the way the block editor saves them.
 kashi_demo_page(
 	'kashi-blocks',
 	'بلوک‌های کاشی',
@@ -58,8 +67,31 @@ kashi_demo_page(
 	'<!-- wp:kashi/national-id {"label":"کد ملی","name":"national_id"} /-->' . "\n" .
 	'<!-- wp:kashi/tabs /-->' . "\n" .
 	'<!-- wp:kashi/button {"variant":"primary","kashiContent":"ثبت سفارش"} /-->' . "\n" .
-	'<!-- wp:kashi/data-table {"caption":"سفارش‌ها","kashiProps":"{\"columns\":[{\"key\":\"name\",\"label\":\"نام\"},{\"key\":\"city\",\"label\":\"شهر\"}],\"rows\":[{\"name\":\"سارا\",\"city\":\"تبریز\"},{\"name\":\"رضا\",\"city\":\"شیراز\"}]}"} /-->'
+	'<!-- wp:kashi/data-table ' . serialize_block_attributes(
+		array(
+			'caption'    => 'سفارش‌ها',
+			'kashiProps' => wp_json_encode(
+				array(
+					'columns' => array( array( 'key' => 'name', 'label' => 'نام' ), array( 'key' => 'city', 'label' => 'شهر' ) ),
+					'rows'    => array( array( 'name' => 'سارا', 'city' => 'تبریز' ), array( 'name' => 'رضا', 'city' => 'شیراز' ) ),
+				),
+				JSON_UNESCAPED_UNICODE
+			),
+		)
+	) . ' /-->'
 );
+
+// For CI diagnostics: the saved content and the attributes WordPress parses from it.
+$kashi_blocks_page = get_page_by_path( 'kashi-blocks' );
+if ( $kashi_blocks_page && is_writable( __DIR__ ) ) {
+	$parsed = array_map(
+		static function ( $b ) {
+			return $b['blockName'] . ' ' . wp_json_encode( $b['attrs'], JSON_UNESCAPED_UNICODE );
+		},
+		array_filter( parse_blocks( $kashi_blocks_page->post_content ), static fn( $b ) => null !== $b['blockName'] )
+	);
+	file_put_contents( __DIR__ . '/blocks-saved.txt', $kashi_blocks_page->post_content . "\n--- parsed:\n" . implode( "\n", $parsed ) . "\n" );
+}
 
 // Shortcodes.
 kashi_demo_page(
