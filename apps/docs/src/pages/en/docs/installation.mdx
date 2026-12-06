@@ -28,7 +28,19 @@ Kashi works with React 18 and 19 and with Next.js, Vite and Remix. In the Next.j
 
 ## shadcn registry
 
-If you want the component code inside your project so you can change anything, use Kashi's registry with the [shadcn CLI](https://ui.shadcn.com/docs/cli). Files are copied to `components/kashi`, and dependent components, Kashi CSS and the Persian utilities are installed automatically. Kashi is listed in the official shadcn registry directory as `@kashi`:
+**Persian components only, built on shadcn.** If your project already uses shadcn/ui and you only need what shadcn lacks (national ID, mobile, card number, IBAN, postal code, price, bill, car plate, Jalali calendar, date and date-range pickers), use the `@kashi-shadcn` registry. These components are built on your own `Input`, `Button` and `Popover`, use shadcn's variables and add no CSS. They work in Radix, Base UI and UI SDK projects and with shadcn's `--rtl` mode.
+
+```json
+{ "registries": { "@kashi-shadcn": "https://kashi.sepantapouya.com/r/shadcn/{name}.json" } }
+```
+
+```bash
+npx shadcn@latest add @kashi-shadcn/national-id-input @kashi-shadcn/jalali-date-picker
+```
+
+The full list is in [registry.json](/r/shadcn/registry.json); usage and props are in the [Persian installation guide](/docs/installation/#رجیستری-shadcn).
+
+**All of Kashi, copied into your project.** If you want the component code inside your project so you can change anything, use Kashi's registry with the [shadcn CLI](https://ui.shadcn.com/docs/cli). Files are copied to `components/kashi`, and dependent components, Kashi CSS and the Persian utilities are installed automatically. Kashi is listed in the official shadcn registry directory as `@kashi`:
 
 ```bash
 npx shadcn@latest add @kashi/date-picker @kashi/iran-map

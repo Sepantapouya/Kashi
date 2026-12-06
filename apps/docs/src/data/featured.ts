@@ -15,7 +15,7 @@ export const featured: {
   art: FeaturedArt;
 } = {
   since: "2.28",
-  href: "/docs/shadcn/",
+  href: "/docs/installation/#رجیستری-shadcn",
   title: "کاشی برای shadcn/ui",
   text: "کد ملی، شماره کارت، شبا، قبض، مبلغ، پلاک و تقویم شمسی روی Input و Popover خود shadcn",
   art: "sheet",

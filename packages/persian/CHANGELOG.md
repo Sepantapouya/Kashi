@@ -15,7 +15,7 @@
   - یک فایل در پروژه‌های Radix، Base UI و UI SDK و با حالت `--rtl` خود shadcn کار می‌کند؛ تست مصرف‌کننده هر سه را پیش از انتشار نصب و بیلد می‌کند.
   - منطق فارسی همان `@kashi-ui/persian` است.
   
-  <!-- featured: /docs/shadcn/ | کاشی برای shadcn/ui | کد ملی، شماره کارت، شبا، قبض، مبلغ، پلاک و تقویم شمسی روی Input و Popover خود shadcn | sheet -->
+  <!-- featured: /docs/installation/#رجیستری-shadcn | کاشی برای shadcn/ui | کد ملی، شماره کارت، شبا، قبض، مبلغ، پلاک و تقویم شمسی روی Input و Popover خود shadcn | sheet -->
 
 ## 2.27.0
 
