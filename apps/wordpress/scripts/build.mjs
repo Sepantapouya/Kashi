@@ -265,6 +265,12 @@ const genFa = Object.fromEntries(defs.map((d) => [d.titleEn, d.titleFa]));
 const fa = { ...genFa, ...handFa };
 const missing = [...strings.keys()].filter((s) => !fa[s]);
 
+// عنوان بلوک و ویجت باید نام کوتاه کامپوننت باشد، نه تکه‌ای از توضیح مستندات (مثل «۳۱ استان» یا «فیلد متنی که…»).
+// اگر عنوانی که از elements.ts درآمده این شکلی است، نام درستش را در i18n/fa_IR.json بنویسید.
+const titles = Object.fromEntries(defs.map((d) => [d.tag, fa[d.titleEn]]));
+const badTitles = Object.entries(titles).filter(([, t]) => /^[0-9۰-۹]|[«»"“”'<]|(^|\s)که(\s|$)/.test(t) || t.split(/\s+/).length > 4);
+if (badTitles.length) throw new Error(`عنوان فارسی این‌ها شبیه توضیح است؛ در apps/wordpress/i18n/fa_IR.json نام کوتاه بدهید:\n${badTitles.map(([tag, t]) => `  ${tag}: ${t}`).join("\n")}`);
+
 const po = (s) => `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').replace(/\n/g, "\\n")}"`;
 const POT_HEAD = `msgid ""\nmsgstr ""\n"Project-Id-Version: Kashi ${manifest.version}\\n"\n"Report-Msgid-Bugs-To: https://github.com/Sepantapouya/Kashi/issues\\n"\n"MIME-Version: 1.0\\n"\n"Content-Type: text/plain; charset=UTF-8\\n"\n"Content-Transfer-Encoding: 8bit\\n"\n"X-Domain: kashi\\n"\n`;
 const entries = [...strings].sort(([a], [b]) => a.localeCompare(b));
@@ -321,6 +327,6 @@ writeFileSync(join(lang, "kashi-fa_IR.mo"), mo(used));
 
 writeFileSync(
   here("build-report.json"),
-  JSON.stringify({ version: manifest.version, elements: defs.length, strings: strings.size, untranslated: missing }, null, 2) + "\n",
+  JSON.stringify({ version: manifest.version, elements: defs.length, strings: strings.size, untranslated: missing, titles }, null, 2) + "\n",
 );
 console.log(`wordpress: ${defs.length} elements → blocks, shortcodes and Elementor widgets; ${strings.size} strings${missing.length ? `, ${missing.length} without Persian (see build-report.json)` : ", all translated to Persian"}`);

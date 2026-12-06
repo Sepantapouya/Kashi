@@ -8,6 +8,7 @@ const RAW: NavGroup[] = [
       { title: "معرفی", href: "/docs/" },
       { title: "نصب", href: "/docs/installation/" },
       { title: "Tailwind", href: "/docs/tailwind/" },
+      { title: "کاشی برای shadcn/ui", href: "/docs/shadcn/", badge: "جدید" },
       { title: "وب کامپوننت‌ها (بدون React)", href: "/docs/web-components/" },
       { title: "Vue", href: "/docs/vue/" },
       { title: "Svelte", href: "/docs/svelte/" },

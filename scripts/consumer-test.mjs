@@ -8,6 +8,7 @@
 //   ۳. tests/consumer در پوشهٔ موقت کپی و از همان رجیستری npm نصب می‌شود
 //   ۴. همهٔ آیتم‌های رجیستری با `shadcn add …/r/all.json` اضافه می‌شوند
 //   ۵. `next build` (با بررسی TypeScript): صفحهٔ سرور با import از پکیج و صفحهٔ کلاینت با کدهای کپی‌شده
+//   ۶. کاشی برای shadcn/ui (/r/shadcn/) در سه اپ Vite تازه با پایهٔ Radix، Base UI و UI SDK
 //
 // پیش‌نیاز: `npm run build`. اجرا: `npm run test:consumer` (KEEP=1 پوشهٔ موقت را نگه می‌دارد)
 import { spawn } from "node:child_process";
@@ -183,6 +184,21 @@ try {
 
   step("next build: صفحهٔ سرور با @kashi-ui/react و صفحهٔ کلاینت با کدهای کپی‌شده");
   await run("npx", ["next", "build"], { cwd: app });
+
+  // کاشی برای shadcn/ui (registry/shadcn): همان فایل‌ها باید در پروژه‌های Radix، Base UI و UI SDK بدون تغییر کار کنند.
+  // هر پایه یک اپ Vite تازه با shadcn init (راست‌به‌چپ) می‌شود؛ همهٔ آیتم‌ها اضافه و با یک صفحهٔ نمونه tsc و vite build می‌شوند.
+  // یک بار Input در Base UI و UI SDK خودش onValueChange داشت و با onValueChange ما تداخل کرد؛ همین تست آن را می‌گیرد.
+  const native = JSON.parse(readFileSync(join(root, "apps/docs/dist/r/shadcn/registry.json"), "utf8")).items.filter((it) => it.type === "registry:ui");
+  for (const base of ["radix", "base", "ui-sdk"]) {
+    step(`کاشی برای shadcn/ui در پروژهٔ ${base}: ${native.length} کامپوننت`);
+    const name = `native-${base}`;
+    await run("npx", ["-y", "shadcn@4", "init", "-t", "vite", "-b", base, "-p", "nova", "--rtl", "-n", name, "-y", "--no-monorepo"], { cwd: work });
+    const dir = join(work, name);
+    await run("npx", ["-y", "shadcn@4", "add", "-y", "--overwrite", ...native.map((it) => `${SITE}/r/shadcn/${it.name}.json`)], { cwd: dir });
+    cpSync(join(root, "tests/shadcn-native/App.tsx"), join(dir, "src/App.tsx"));
+    await run("npx", ["tsc", "-b"], { cwd: dir });
+    await run("npx", ["vite", "build"], { cwd: dir });
+  }
 
   console.log(`\n✓ تست مصرف‌کننده رد شد (${Math.round((Date.now() - t0) / 1000)} ثانیه)`);
   cleanup();

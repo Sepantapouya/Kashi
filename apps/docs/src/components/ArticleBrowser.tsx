@@ -2,7 +2,7 @@
 // فهرست کامل روی سرور رندر می‌شود (برای موتور جستجو)؛ فیلترها در نشانی صفحه (?q=&c=&tag=&sort=) می‌مانند تا قابل اشتراک باشند.
 import { useEffect, useMemo, useState } from "react";
 import { Button, ChipGroup, EmptyState, Input, Select } from "@kashi-ui/react";
-import { Icon } from "@kashi-ui/icons/react";
+import { Icon } from "./LiteIcon";
 import { normalizePersian, toEnDigits } from "@kashi-ui/persian";
 
 export interface ArticleCard {

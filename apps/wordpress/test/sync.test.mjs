@@ -58,6 +58,24 @@ test("every translatable string has a Persian translation", () => {
   assert.ok(!/^msgstr ""\n\n/m.test(po.split("\n\n").slice(1).join("\n\n") + "\n\n"), "empty msgstr in kashi-fa_IR.po");
 });
 
+test("every Persian block/widget title is a short component name, not a piece of a description", () => {
+  const titles = report.titles ?? {};
+  assert.deepEqual(Object.keys(titles).sort(), manifest.elements.map((e) => e.tag).sort());
+  const bad = Object.entries(titles).filter(([, t]) => {
+    if (!t || /^[0-9۰-۹]/.test(t)) return true; // «۳۱ استان»، «۱۲۷۸ شهر»
+    if (/(^|\s)که(\s|$)/.test(t)) return true; // «فیلد متنی که…»
+    if (/[«»"“”'<]/.test(t)) return true; // «در حال نوشتن…»، «تاریخ شمسی در یک <time>»
+    return t.trim().split(/\s+/).length > 4;
+  });
+  assert.deepEqual(bad, [], "give these a short Persian name in apps/wordpress/i18n/fa_IR.json");
+  const seen = {};
+  for (const [tag, t] of Object.entries(titles)) (seen[t] ??= []).push(tag);
+  const dup = Object.entries(seen).filter(([, tags]) => tags.length > 1);
+  assert.deepEqual(dup, [], "two components share one Persian title");
+  const po = readFileSync(here("kashi/languages/kashi-fa_IR.po"), "utf8");
+  for (const t of Object.values(titles)) assert.ok(po.includes(`msgstr "${t}"`), `not in kashi-fa_IR.po: ${t}`);
+});
+
 test("Kashi CSS for WordPress never styles the theme (body, headings, buttons) outside Kashi elements", () => {
   const css = readFileSync(here("kashi/assets/vendor/css/kashi-wp.css"), "utf8");
   const base = css.slice(css.indexOf("@layer kashi.base {") + "@layer kashi.base {".length, css.indexOf("@layer kashi.components {")).replace(/\/\*[\s\S]*?\*\//g, "");
