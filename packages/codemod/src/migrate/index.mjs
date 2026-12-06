@@ -2,7 +2,9 @@
 import { FileMigration, Unsupported, walkAll, TODO_TAG } from "./engine.mjs";
 import { buildElement, commitBuilt, jsxName } from "./jsx.mjs";
 import { libName } from "./helpers.mjs";
+import { sxToStyle } from "./sx.mjs";
 import { muiMatch, antdMatch } from "./sources.mjs";
+import { muiSpecs, MUI_GUIDES } from "./mui.mjs";
 
 const EXTRA_MUI = /^(@emotion\/(react|cache|styled)|stylis|stylis-plugin-rtl|@mui\/stylis-plugin-rtl)$/;
 
@@ -11,8 +13,8 @@ export const LIBRARIES = {
     label: "MUI",
     quick: /@mui\/|@material-ui\//,
     match: { test: (s) => muiMatch.test(s) || EXTRA_MUI.test(s), defaultName: muiMatch.defaultName },
-    specs: () => ({}),
-    guides: {},
+    specs: () => muiSpecs(sxToStyle),
+    guides: MUI_GUIDES,
     packages: /^(@mui\/|@material-ui\/|@emotion\/(react|styled|cache)$|stylis-plugin-rtl$|@mui\/stylis-plugin-rtl$)/,
     types: { SelectChangeEvent: "ChangeEvent<HTMLSelectElement>" },
   },
@@ -137,7 +139,7 @@ function migrateFile(code, filename, { from, facts = {} } = {}) {
     }
     if (s.defer?.(fm, el)) continue;
     try {
-      const opts = { rule: name };
+      const opts = { rule: name, sxToStyle };
       const built = s.convert ? s.convert(fm, el, opts) : buildElement(fm, el, s.spec ?? s, opts);
       if (s.provider) commitProvider(fm, el, built);
       else commitBuilt(fm, el, built);
