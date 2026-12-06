@@ -8,6 +8,7 @@
   },
   "exports": {
     ".": "./src/index.mjs",
+    "./browser": "./src/browser.mjs",
     "./package.json": "./package.json"
   },
   "files": [

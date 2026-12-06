@@ -1,50 +1,19 @@
 // اجرای مهاجرت روی یک پروژه: دو گذر (اول برای فهمیدن اینکه چه می‌ماند، بعد برای Providerها)، گزارش و package.json
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, realpathSync } from "node:fs";
 import { relative, dirname, join, extname, resolve } from "node:path";
-import { migrateSource, LIBRARIES } from "./index.mjs";
+import { LIBRARIES } from "./index.mjs";
+import { migrateSources as migrateSourcesPure, projectFacts } from "./batch.mjs";
 import { findFiles, gitRoot, gitDirty, packageOf, packageSuggestions, antdMajor, workspaces, CODE_EXT, STYLE_EXT } from "./project.mjs";
 import { buildReport } from "./report.mjs";
 
 const VERSION = JSON.parse(readFileSync(new URL("../../package.json", import.meta.url), "utf8")).version;
 export { VERSION };
 
-/** حقایق پروژه که روی تبدیل اثر دارند */
-export function projectFacts(from, sources, { pkg } = {}) {
-  const all = sources.map((s) => s.code).join("\n");
-  const facts = {};
-  if (from === "mui") {
-    facts.rtlFlip = /stylis-plugin-rtl|direction\s*:\s*["']rtl["']/.test(all);
-    if (/AdapterDateFns/.test(all)) facts.muiDateAdapter = { kind: "date" };
-    else if (/AdapterMomentJalaali/.test(all)) facts.muiDateAdapter = { kind: "moment", source: "moment-jalaali" };
-    else if (/AdapterMoment/.test(all)) facts.muiDateAdapter = { kind: "moment", source: "moment" };
-    else if (/AdapterDayjs/.test(all)) facts.muiDateAdapter = { kind: "dayjs", source: "dayjs" };
-  } else {
-    facts.antdRtl = /direction=\{?\s*["']rtl["']/.test(all);
-    if (pkg) facts.antdMajor = antdMajor(pkg);
-  }
-  facts.hasToaster = /\bToaster\b[^;]*from\s*["']@kashi-ui\/react["']|import\s*\{[^}]*\bToaster\b[^}]*\}\s*from\s*["']@kashi-ui\/react["']/.test(all);
-  return facts;
-}
-
-/**
- * مهاجرت چند فایل در حافظه با دو گذر: گذر اول می‌فهمد چه از کتابخانه می‌ماند،
- * گذر دوم با این حقایق (مثلاً «Provider را بردار چون دیگر کامپوننتی نمانده») اجرا می‌شود.
- * @param {"mui"|"antd"} from
- * @param {{ file: string, code: string }[]} sources
- */
+/** همان migrateSources خالص، با خواندن نسخهٔ antd از package.json */
 export function migrateSources(from, sources, { pkg } = {}) {
-  const facts0 = projectFacts(from, sources, { pkg });
-  const pass1 = sources.map((s) => migrateSource(s.code, s.file, { from, facts: facts0 }));
-  const left = pass1.flatMap((r) => r.libraryRefs ?? []);
-  const facts = {
-    ...facts0,
-    libGone: left.every((x) => x.infra),
-    pickersGone: !left.some((x) => x.picker && !/LocalizationProvider|^Adapter/.test(x.name)),
-    usedToast: pass1.some((r) => r.changes.some((c) => c.rule === "message" || c.rule === "notification")),
-  };
-  const outputs = sources.map((s) => migrateSource(s.code, s.file, { from, facts }));
-  return { facts, outputs };
+  return migrateSourcesPure(from, sources, { antdMajor: from === "antd" && pkg ? antdMajor(pkg) : null });
 }
+export { projectFacts };
 
 /**
  * @param {object} o
@@ -57,6 +26,8 @@ export function migrateSources(from, sources, { pkg } = {}) {
 export function migrateProject({ from, paths = ["."], cwd = process.cwd(), useGitignore = true, dryRun = true }) {
   const lib = LIBRARIES[from];
   if (!lib) throw new Error(`--from باید mui یا antd باشد`);
+  // git مسیر واقعی را می‌دهد (مثلاً /private/var به‌جای /var در macOS)؛ cwd هم واقعی تا مسیرهای نسبی درست باشند
+  try { cwd = realpathSync(cwd); } catch { /* پوشه نیست؛ findFiles خطای روشن می‌دهد */ }
   const files = findFiles(paths, { cwd, useGitignore });
   const root = gitRoot(cwd) ?? resolve(cwd);
   const code = files.filter((f) => CODE_EXT.has(extname(f))).map((f) => ({ file: f, code: readFileSync(f, "utf8") }));
