@@ -103,7 +103,10 @@
 .pm-lesson > table th, .pm-lesson > table td { min-inline-size: 7rem; vertical-align: top; }
 .pm-lesson > blockquote {
   margin: var(--k-space-6) 0; padding: var(--k-space-5) var(--k-space-6); border: 0; border-inline-start: 3px solid var(--k-text-brand);
-  border-radius: 0 var(--k-radius-lg) var(--k-radius-lg) 0; background: var(--k-bg-secondary); color: var(--k-text-primary); font-size: var(--k-text-lg); line-height: 1.9;
+  border-end-end-radius: 0;
+  border-end-start-radius: var(--k-radius-lg);
+  border-start-end-radius: 0;
+  border-start-start-radius: var(--k-radius-lg); background: var(--k-bg-secondary); color: var(--k-text-primary); font-size: var(--k-text-lg); line-height: 1.9;
 }
 .pm-lesson > blockquote:dir(rtl) { border-radius: var(--k-radius-lg) 0 0 var(--k-radius-lg); }
 .pm-lesson > blockquote p { margin: 0; }
@@ -116,7 +119,7 @@
   border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl);
   background: linear-gradient(180deg, var(--k-bg-secondary), transparent 140%);
 }
-.pm-def__label { margin: 0; color: var(--k-text-brand); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); letter-spacing: 0.02em; }
+.pm-def__label { margin: 0; color: var(--k-text-brand); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
 .pm-def__term { margin: var(--k-space-1) 0 var(--k-space-2); color: var(--k-text-primary); font-size: var(--k-text-lg); font-weight: var(--k-weight-semibold); line-height: 1.6; }
 .pm-def__body { color: var(--k-text-secondary); }
 .pm-def__body > :first-child { margin-block-start: 0; }
@@ -296,7 +299,7 @@
 .pm-login__back:hover { color: var(--k-text-primary); }
 .pm-login .k-input__action svg { inline-size: 18px; block-size: 18px; }
 .pm-login [data-reveal][aria-pressed="false"] .pm-eye-off, .pm-login [data-reveal][aria-pressed="true"] .pm-eye { display: none; }
-.pm-login [data-shake] { animation: pm-shake 360ms var(--k-ease-out, ease-out); }
+.pm-login [data-shake] { animation: pm-shake 360ms ease-out; }
 
 @keyframes pm-pop { 0% { scale: 1; } 40% { scale: 1.3; } 100% { scale: 1; } }
 @keyframes pm-shake { 0%, 100% { translate: 0; } 25% { translate: 5px; } 50% { translate: -4px; } 75% { translate: 2px; } }

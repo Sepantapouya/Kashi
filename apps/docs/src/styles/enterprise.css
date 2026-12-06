@@ -193,7 +193,8 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
   display: inline-flex;
   align-items: center;
   gap: var(--k-space-2);
-  padding: 0.2rem 0.7rem 0.2rem 0.6rem;
+  padding-block: 0.2rem;
+  padding-inline: 0.7rem 0.6rem;
   border: 1px solid color-mix(in srgb, var(--k-text-brand) 28%, transparent);
   border-radius: var(--k-radius-full);
   background: color-mix(in srgb, var(--k-text-brand) 8%, transparent);
@@ -231,7 +232,7 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
 [dir="ltr"] .prose a:not([class]) { background-position: 0 100%; }
 .prose a:not([class]):hover { background-size: 100% 1px; }
 .prose > h2 { font-weight: var(--k-weight-bold); letter-spacing: -0.005em; }
-.prose > blockquote { border-inline-start: 2px solid var(--k-text-brand); border-radius: 0 var(--k-radius-lg) var(--k-radius-lg) 0; background: linear-gradient(to left, color-mix(in srgb, var(--k-text-brand) 7%, transparent), transparent); }
+.prose > blockquote { border-inline-start: 2px solid var(--k-text-brand); border-end-end-radius: 0; border-end-start-radius: var(--k-radius-lg); border-start-end-radius: 0; border-start-start-radius: var(--k-radius-lg); background: linear-gradient(to left, color-mix(in srgb, var(--k-text-brand) 7%, transparent), transparent); }
 .h-anchor[data-copied] { color: var(--k-text-success); opacity: 1; }
 .h-anchor[data-copied] svg { animation: k-check-pop 320ms var(--k-ease-spring); }
 
@@ -311,7 +312,7 @@ main.home .band { position: relative; }
 main.home .band::before { content: ""; position: absolute; inset-inline: 0; inset-block-start: 0; block-size: 1px; background: var(--site-line); }
 main.home .band--alt { background: linear-gradient(180deg, rgb(255 255 255 / 0.018), transparent 60%); }
 [data-theme="light"] main.home .band--alt { background: var(--k-bg-secondary); }
-main.home .kicker { display: inline-flex; align-items: center; gap: var(--k-space-2); padding: 0.2rem 0.75rem 0.2rem 0.3rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-full); background: rgb(255 255 255 / 0.02); }
+main.home .kicker { display: inline-flex; align-items: center; gap: var(--k-space-2); padding-block: 0.2rem; padding-inline: 0.75rem 0.3rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-full); background: rgb(255 255 255 / 0.02); }
 main.home .band__head h2 { background: var(--site-title); -webkit-background-clip: text; background-clip: text; color: transparent; }
 main.home :is(.pkg, .ent__item, .quality__item) { transition: border-color var(--k-duration-normal), background-color var(--k-duration-normal); }
 
@@ -408,7 +409,7 @@ main.home .hero__bg::after { inset-block-start: 21rem; }
   main.home .hero__bg::before { animation: beam 7s 1s linear infinite; }
   main.home .hero__bg::after { animation: beam 9s 4s linear infinite reverse; }
 }
-@keyframes beam { 0% { left: -10rem; opacity: 0; } 8% { opacity: 1; } 60% { opacity: 1; } 75%, 100% { left: 100%; opacity: 0; } }
+@keyframes beam { 0% { inset-inline-end: -10rem; opacity: 0; } 8% { opacity: 1; } 60% { opacity: 1; } 75%, 100% { inset-inline-end: 100%; opacity: 0; } }
 /* نور دنبال‌کنندهٔ ماوس در هیرو */
 main.home .hero::after {
   content: "";

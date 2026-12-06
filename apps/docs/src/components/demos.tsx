@@ -649,7 +649,7 @@ export const ComboboxDemo = () => {
       <Combobox
         label="استان"
         placeholder="جستجو کنید…"
-        hint="«علي» و «علی» یکی حساب می‌شوند."
+        hint="«علي» و «علی» یکی حساب می‌شوند." // eslint-disable-line kashi/no-arabic-chars -- «ي» عربی عمداً: نمونهٔ یکسان‌سازی جستجو
         options={provinces.map((p) => ({ value: p, label: p }))}
         value={v}
         onChange={setV}
@@ -862,7 +862,7 @@ export const SegmentedDemo = () => {
       <SegmentedControl aria-label="بازهٔ زمانی" size="sm" value={range} onChange={setRange} options={[
         { value: "1", label: "امروز" }, { value: "7", label: "۷ روز" }, { value: "30", label: "۳۰ روز" }, { value: "365", label: "یک سال" },
       ]} />
-      <Out>{`نمایش: ${view === "list" ? "فهرست" : "کارت"} — بازه: ${range.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])} روز`}</Out>
+      <Out>{`نمایش: ${view === "list" ? "فهرست" : "کارت"} — بازه: ${toFaDigits(range)} روز`}</Out>
     </div>
   );
 };
@@ -1357,6 +1357,7 @@ export const KeyboardFixDemo = () => {
 };
 
 export const TextFixDemo = () => (
+  // eslint-disable-next-line kashi/no-arabic-chars, kashi/zwnj, kashi/persian-digits, kashi/persian-punctuation -- متن عمداً غلط: دموی اصلاح خودکار
   <PersianTextarea label="توضیحات محصول" defaultValue={"اين كتاب ها را مي توانيد با 20 درصد تخفيف بخريد , چرا منتظر بمانيد ?"} rows={3} />
 );
 
@@ -1690,6 +1691,7 @@ export const SwatchSingleDemo = () => {
 
 // ---- ۲.۸: کشو، برگهٔ پایین، نوار ناوبری، حالت خالی آماده، جدول مجازی و useForm
 import { BottomSheet, Drawer, Navbar, useForm, rules, type EmptyStatePreset } from "@kashi-ui/react";
+import { toFaDigits } from "@kashi-ui/persian";
 
 export const DrawerSizesDemo = () => {
   const [open, setOpen] = useState<null | { side: "start" | "end"; size: "sm" | "md" | "lg" }>(null);
@@ -1814,7 +1816,7 @@ export const VirtualTableDemo = () => (
       compact
       striped
       columns={[
-        { key: "order", header: "سفارش", width: "8rem", render: (r) => <bdi dir="ltr">{r.order.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])}</bdi> },
+        { key: "order", header: "سفارش", width: "8rem", render: (r) => <bdi dir="ltr">{toFaDigits(r.order)}</bdi> },
         { key: "customer", header: "مشتری", sortable: true },
         { key: "city", header: "شهر", sortable: true, hideBelow: "sm" },
         { key: "amount", header: "مبلغ (تومان)", numeric: true, sortable: true, render: (r) => formatNumber(r.amount) },

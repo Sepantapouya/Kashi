@@ -204,6 +204,7 @@ function buildFeedback() {
         // ارتفاع راهنمای کوتاه در CSS دقیقاً ۳۱ است (خط ۱٫۶)
         const bubble = F({ name: "Bubble", dir: kbd ? "H" : "V", gap: kbd ? "space/2" : 2, px: "space/3", py: rich ? "space/2" : undefined, h: rich ? undefined : 31, align: "center", cross: "center", radius: "radius/md", fill: "text-primary", shadow: "Shadow/lg", w: rich ? 240 : undefined }, [
           T(rich ? "میانبرهای کیبورد" : kbd ? "ذخیره" : "کپی لینک", { style: rich ? "Text xs/Semibold" : "Text xs/Medium", color: "bg-primary", name: "Text" }),
+          // eslint-disable-next-line kashi/persian-punctuation -- «?» نام کلید است، نه علامت پرسش
           rich && T("برای دیدن همهٔ میانبرها کلید ? را بزنید.", { style: "Text xs/Regular", color: "bg-tertiary", w: "fill", name: "Description" }),
           kbd,
         ]);

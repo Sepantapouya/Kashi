@@ -291,4 +291,5 @@
 @media (prefers-reduced-motion: reduce) { .ft__channel-dot { animation: none; } }
 
 /* پیوند مستندات انگلیسی در سربرگ */
+/* stylelint-disable-next-line kashi/persian-typography -- برچسب لاتین «EN» */
 .hd__lang { font: 700 0.75rem/1 var(--k-font-sans); letter-spacing: 0.04em; }

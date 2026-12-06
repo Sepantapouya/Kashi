@@ -34,6 +34,9 @@ jobs:
       - name: GitHub release notes (dry run)
         run: node scripts/github-release.mjs --dry-run > /dev/null
       - run: npm test
+      # نگارش فارسی و RTL خود کاشی با @kashi-ui/eslint-plugin و @kashi-ui/stylelint-plugin (همان قانون‌هایی که به کاربران پیشنهاد می‌دهیم)
+      - name: Lint (Persian & RTL)
+        run: npm run lint
       # جدول‌های داده و پیام‌های پورت‌های سرور (ports/) از vectors.json ساخته می‌شوند و باید به‌روز باشند
       - name: Server ports data is up to date
         run: node ports/build-data.mjs --check
@@ -50,7 +53,7 @@ jobs:
       - name: Check package contents
         run: |
           npm run check:icon-package
-          for p in tokens persian schemas bank-logos css react elements vue svelte; do
+          for p in tokens persian schemas bank-logos css react elements vue svelte eslint-plugin stylelint-plugin; do
             (cd packages/$p && npm pack --dry-run --json > /dev/null)
           done
 

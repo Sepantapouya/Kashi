@@ -8,6 +8,7 @@ import { fa, useScope, useSlash, useVariant, variantLabels, withVariant, type Ic
 import { author } from "../data/author";
 import { MOTION_ICONS } from "../data/motionIcons";
 import "../styles/icons.css";
+import { toFaDigits } from "@kashi-ui/persian";
 
 type Category = keyof typeof categories;
 const all = Object.keys(icons) as IconName[];
@@ -76,7 +77,7 @@ function Specimen({ variant, onPick }: { variant: IconVariant; onPick: (v: IconV
 
 /** آیکون‌های تازهٔ آخرین نسخه‌ای که آیکون اضافه کرده؛ از صفحهٔ astro می‌آید */
 export interface FreshIcons { version: string; count: number; names: IconName[] }
-const faVer = (v: string) => v.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const faVer = (v: string) => toFaDigits(v);
 
 export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
   const [query, setQuery] = useState("");
