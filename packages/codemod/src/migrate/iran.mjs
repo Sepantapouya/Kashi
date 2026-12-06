@@ -18,6 +18,8 @@ const KINDS = {
 export function classifyRegex(src) {
   const s = src.replace(/\[0-9\]|\\d|\[۰-۹0-9\]|\[0-9۰-۹\]/g, "D");
   if (/IR/i.test(src) && /D\{24\}|D\{22\}/.test(s)) return "iban";
+  // این regex الگوی regex کاربر را دسته‌بندی می‌کند، نه شمارهٔ موبایل را؛ اعتبارسنجی با فیلد کاشی است
+  // eslint-disable-next-line kashi/prefer-kashi-validators
   if (/(09|\(\\\+98\|0\)\??9|\(\?:\\\+98\|0\)\??9|\+?98|0\?9)/.test(src) && /D\{9\}|D\{8,9\}/.test(s)) return "mobile";
   if (/^\^?9D\{9\}\$?$/.test(s)) return "mobile";
   if (/D\{16\}/.test(s) || /(D\{4\}[- ]?\??){3}D\{4\}/.test(s) || /\(D\{4\}\[- \]\?\)\{3\}D\{4\}/.test(s)) return "card";

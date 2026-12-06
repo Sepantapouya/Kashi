@@ -1,6 +1,7 @@
 // گزارش مهاجرت: JSON (برای CI و ابزار) و HTML (برای آدم): درصد پوشش، تغییرها، کارهای دستی با فایل و خط
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
-const fa = (n) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+// عدد با ارقام فارسی (Intl؛ codemod به @kashi-ui/persian وابسته نیست)
+const fa = (n) => Number(n).toLocaleString("fa-IR", { useGrouping: false, maximumFractionDigits: 1 });
 
 export function buildReport({ from, root, files, packages, styleFindings, dryRun, gitDirty, version, workspaces }) {
   const usages = files.reduce((s, f) => s + f.stats.total, 0);
