@@ -2544,6 +2544,7 @@ function buildForms() {
     });
   }));
 
+  // eslint-disable-next-line kashi/no-arabic-chars -- «ي» عربی عمداً: نمونهٔ یکسان‌سازی جستجو
   safe("Combobox", () => section(root, "Combobox · کامبوباکس", "جستجو «علي» و «علی» را یکی می‌داند و بخش منطبق را برجسته می‌کند.", (h) => {
     componentSet(h, "Combobox", {
       axes: { State: ["Default", "Typing", "Empty"] },
@@ -3685,6 +3686,7 @@ function dateRangePicker(open) {
 
 /** k-textfix: زیر متن تعداد مشکل‌ها (هشدار) و دکمهٔ «اصلاح نگارش»، یا پیام درست بودن (موفق) */
 function persianTextarea(fix) {
+  // eslint-disable-next-line kashi/no-arabic-chars, kashi/zwnj, kashi/punctuation-spacing -- متن عمداً غلط: پیش از اصلاح
   const box = inputBox({ text: fix ? "اين كتاب ها را مي خوانم ." : "این کتاب‌ها را می‌خوانم.", h: 104 });
   box.counterAxisAlignItems = "MIN";
   box.paddingTop = box.paddingBottom = 10;
@@ -3903,6 +3905,7 @@ function buildFeedback() {
         // ارتفاع راهنمای کوتاه در CSS دقیقاً ۳۱ است (خط ۱٫۶)
         const bubble = F({ name: "Bubble", dir: kbd ? "H" : "V", gap: kbd ? "space/2" : 2, px: "space/3", py: rich ? "space/2" : undefined, h: rich ? undefined : 31, align: "center", cross: "center", radius: "radius/md", fill: "text-primary", shadow: "Shadow/lg", w: rich ? 240 : undefined }, [
           T(rich ? "میانبرهای کیبورد" : kbd ? "ذخیره" : "کپی لینک", { style: rich ? "Text xs/Semibold" : "Text xs/Medium", color: "bg-primary", name: "Text" }),
+          // eslint-disable-next-line kashi/persian-punctuation -- «?» نام کلید است، نه علامت پرسش
           rich && T("برای دیدن همهٔ میانبرها کلید ? را بزنید.", { style: "Text xs/Regular", color: "bg-tertiary", w: "fill", name: "Description" }),
           kbd,
         ]);
