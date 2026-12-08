@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faBusinessHours, faCommon } from "@kashi-ui/persian";
 import { TimeInput } from "./TimeInput.js";
+import { toFaDigits } from "@kashi-ui/persian";
 
 export interface WeekdayPickerProps {
   /** روزهای انتخاب‌شده؛ ۰ شنبه … ۶ جمعه */
@@ -111,7 +112,7 @@ export function BusinessHours({
                     <>
                       {day.ranges.map((r, j) => {
                         const n = String(j + 1);
-                        const group = B.rangeOf(weekdays[i], digits === "fa" ? n.replace(/\d/g, (x) => "۰۱۲۳۴۵۶۷۸۹"[+x]) : n);
+                        const group = B.rangeOf(weekdays[i], digits === "fa" ? toFaDigits(n) : n);
                         return (
                           <div key={j} className="k-hours__range" role="group" aria-label={group} data-invalid={bad.includes(j) ? "" : undefined}>
                             <TimeInput

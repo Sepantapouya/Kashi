@@ -60,7 +60,8 @@
   left: 50%;
   bottom: 50%;
   inline-size: 2px;
-  margin-inline-start: -1px;
+  /* وسط‌چین روی left: 50%؛ margin-inline-start در راست‌به‌چپ سمت راست را جابه‌جا می‌کرد و عقربه ۱px کج می‌نشست */
+  translate: -50% 0;
   background: var(--k-bg-brand);
   transform-origin: 50% 100%;
   transition: rotate var(--k-duration-fast) var(--k-ease-standard), height var(--k-duration-fast) var(--k-ease-standard);

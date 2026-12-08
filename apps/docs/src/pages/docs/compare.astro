@@ -1,4 +1,5 @@
 ---
+import { toFaDigits } from "@kashi-ui/persian";
 import Docs from "../../layouts/Docs.astro";
 
 // ارزیابی بر اساس مستندات عمومی هر پروژه در آبان ۱۴۰۵. «اعلام نشده» یعنی در مستندات پیدا نشد، نه اینکه حتماً ندارد.
@@ -44,7 +45,7 @@ const rows: { group: string; label: string; cells: Cell[] }[] = [
 ];
 const groups = [...new Set(rows.map((r) => r.group))];
 // امتیاز هر سامانه از همین جدول: «دارد» یک، «بخشی» نیم؛ «اعلام نشده» صفر
-const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]).replace(".", "٫");
+const fa = (n: number | string) => toFaDigits(n).replace(".", "٫");
 const scoreOf = (i: number) => rows.reduce((n, r) => n + (r.cells[i].m === "yes" ? 1 : r.cells[i].m === "part" ? 0.5 : 0), 0);
 const scores = systems.map((sys, i) => ({ ...sys, score: scoreOf(i), persian: rows.filter((r) => r.group === "فارسی و راست‌به‌چپ").reduce((n, r) => n + (r.cells[i].m === "yes" ? 1 : r.cells[i].m === "part" ? 0.5 : 0), 0) }));
 const persianTotal = rows.filter((r) => r.group === "فارسی و راست‌به‌چپ").length;

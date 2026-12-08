@@ -213,7 +213,7 @@
 .ix-chip { padding: 0.25rem 0.625rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-full); background: var(--k-bg-primary); color: var(--k-text-secondary); font: inherit; cursor: pointer; transition: border-color var(--k-duration-fast), color var(--k-duration-fast), background-color var(--k-duration-fast); }
 .ix-chip:hover { border-color: var(--k-border-brand); color: var(--k-text-primary); }
 .ix-chip:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; }
-.ix-cmd { display: inline-flex; align-items: center; gap: var(--k-space-2); padding: 0.25rem 0.25rem 0.25rem 0.75rem; padding-inline: 0.75rem 0.25rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-md); background: var(--k-bg-primary); }
+.ix-cmd { display: inline-flex; align-items: center; gap: var(--k-space-2); padding-block: 0.25rem; padding-inline: 0.75rem 0.25rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-md); background: var(--k-bg-primary); }
 .ix-cmd code { padding: 0; border: 0; background: none; color: var(--k-text-primary); font-family: var(--k-font-mono); font-size: var(--k-text-xs); }
 
 .ix-spec { display: grid; gap: var(--k-space-3); min-inline-size: 0; }
@@ -447,6 +447,7 @@
 /* موشن: نشانهٔ کوچک روی کارت آیکون‌هایی که حرکتشان ساخته شده، و ردیف «موشن» در صفحهٔ هر آیکون */
 .ib-cell__motion {
   position: absolute; inset-block-start: 7px; inset-inline-end: 7px;
+  /* stylelint-disable-next-line kashi/use-logical-properties -- مثلث «پخش» در هر جهتی به راست اشاره می‌کند */
   inline-size: 0; block-size: 0; border-block: 3.5px solid transparent; border-left: 6px solid var(--k-text-brand);
 }
 .ix-jump__chip--motion { color: var(--k-text-brand); }

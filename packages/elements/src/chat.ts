@@ -2,6 +2,7 @@
 import { formatRelative } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, lang, localeDigits, msg, num, uid } from "./base.js";
 import { copyText, icon, numAttr, reduced, takeSlot, toDate, unslotted } from "./parts.js";
+import { toFaDigits } from "@kashi-ui/persian";
 
 const ARROW_DOWN = icon('<path d="M10 4v12m0 0-4.5-4.5M10 16l4.5-4.5"/>', 1.9);
 
@@ -246,7 +247,7 @@ export function formatBytes(bytes: number): string {
     i++;
   }
   const n = i === 0 ? String(v) : v.toFixed(v < 10 ? 1 : 0).replace(/\.0$/, "");
-  return `${localeDigits() === "fa" ? n.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]).replace(".", "٫") : n} ${units[i]}`;
+  return `${localeDigits() === "fa" ? toFaDigits(n).replace(".", "٫") : n} ${units[i]}`;
 }
 
 /**

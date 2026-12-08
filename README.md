@@ -118,7 +118,9 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 | [`@kashi-ui/bank-logos`](https://www.npmjs.com/package/@kashi-ui/bank-logos) | [![](https://img.shields.io/npm/v/@kashi-ui/bank-logos?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/bank-logos) | ![](https://img.shields.io/npm/dm/@kashi-ui/bank-logos?label=&color=3d5ef8&cacheSeconds=3600) | لوگوی SVG ۴۰ بانک و ۱۰ درگاه پرداخت ایران (CC0) |
 | [`@kashi-ui/tailwind`](https://www.npmjs.com/package/@kashi-ui/tailwind) | [![](https://img.shields.io/npm/v/@kashi-ui/tailwind?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/tailwind) | ![](https://img.shields.io/npm/dm/@kashi-ui/tailwind?label=&color=3d5ef8&cacheSeconds=3600) | پریست Tailwind 3 و 4: توکن‌های کاشی به‌شکل کلاس‌های Tailwind، همگام با تم |
 | [`@kashi-ui/mcp`](https://www.npmjs.com/package/@kashi-ui/mcp) | [![](https://img.shields.io/npm/v/@kashi-ui/mcp?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/mcp) | ![](https://img.shields.io/npm/dm/@kashi-ui/mcp?label=&color=3d5ef8&cacheSeconds=3600) | سرور MCP برای Claude، Cursor و دیگر دستیارهای هوش مصنوعی |
-| [`@kashi-ui/codemod`](https://www.npmjs.com/package/@kashi-ui/codemod) | [![](https://img.shields.io/npm/v/@kashi-ui/codemod?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/codemod) | ![](https://img.shields.io/npm/dm/@kashi-ui/codemod?label=&color=3d5ef8&cacheSeconds=3600) | مهاجرت خودکار: کد منسوخ را پیش از حذف با جایگزینش عوض می‌کند |
+| [`@kashi-ui/codemod`](https://www.npmjs.com/package/@kashi-ui/codemod) | [![](https://img.shields.io/npm/v/@kashi-ui/codemod?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/codemod) | ![](https://img.shields.io/npm/dm/@kashi-ui/codemod?label=&color=3d5ef8&cacheSeconds=3600) | مهاجرت خودکار: کد منسوخ را پیش از حذف با جایگزینش عوض می‌کند، و پروژهٔ MUI یا Ant Design را به کاشی می‌برد (`migrate --from mui\|antd`) |
+| [`@kashi-ui/eslint-plugin`](https://www.npmjs.com/package/@kashi-ui/eslint-plugin) | [![](https://img.shields.io/npm/v/@kashi-ui/eslint-plugin?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/eslint-plugin) | ![](https://img.shields.io/npm/dm/@kashi-ui/eslint-plugin?label=&color=3d5ef8&cacheSeconds=3600) | لینت نگارش فارسی و RTL در JS، JSX، Vue و Svelte: «ي/ك» عربی، نیم‌فاصله، ارقام، کلاس‌های فیزیکی Tailwind؛ با اصلاح خودکار، برای هر پروژهٔ فارسی |
+| [`@kashi-ui/stylelint-plugin`](https://www.npmjs.com/package/@kashi-ui/stylelint-plugin) | [![](https://img.shields.io/npm/v/@kashi-ui/stylelint-plugin?label=&color=0b8077&cacheSeconds=3600)](https://www.npmjs.com/package/@kashi-ui/stylelint-plugin) | ![](https://img.shields.io/npm/dm/@kashi-ui/stylelint-plugin?label=&color=3d5ef8&cacheSeconds=3600) | لینت RTL در CSS: خاصیت‌ها و مقدارهای فیزیکی، translateX و متن فارسی در content؛ با اصلاح خودکار |
 
 <a id="components"></a>
 ## کامپوننت‌ها
@@ -158,6 +160,16 @@ fiscalYearRange(1405, 4);                                // سال مالی تی
 ```
 
 `fixKeyboardLayout` متنی را درست می‌کند که با کیبورد انگلیسی تایپ شده است. `persianFilter` همان جستجوی فارسی Combobox است (فینگلیش، «ي/ی» و نیم‌فاصله) و `toXlsx` بدون کتابخانه فایل اکسل راست‌به‌چپ با تاریخ شمسی می‌سازد. بیش از ۵۰ تابع دیگر (اپراتور موبایل، شبا، پلاک، کد پستی، ساعت کاری و…) به‌همراه دادهٔ استان‌ها، شهرها و تعطیلات رسمی. [فهرست کامل](https://kashi.sepantapouya.com/docs/persian/utilities/)
+
+### لینت فارسی و RTL
+
+`@kashi-ui/eslint-plugin` و `@kashi-ui/stylelint-plugin` اشتباه‌های رایج پروژه‌های فارسی را همان موقع تایپ نشان می‌دهند و درست می‌کنند: «ي/ك» عربی، «کتاب ها» به‌جای «کتاب‌ها»، ارقام لاتین در متن فارسی، `margin-left` و `ml-4` که در صفحهٔ راست‌به‌چپ سمت اشتباه می‌نشینند، و فلش «بعدی» که به عقب اشاره می‌کند. اصلاح خودکار ظاهر فعلی را در جهت پروژه نگه می‌دارد. با کاشی یا بدون آن. [راهنما](https://kashi.sepantapouya.com/docs/lint/)
+
+```js
+// eslint.config.mjs
+import kashi from "@kashi-ui/eslint-plugin";
+export default [kashi.configs.react];
+```
 
 <a id="theming"></a>
 ## تم و سفارشی‌سازی
@@ -262,7 +274,7 @@ npm run test:visual      # تست تصویری (پس از npm run docs:build)
 
 Kashi (کاشی) is an open-source design system built for Persian products from the start, not an English interface flipped to right-to-left. Its Persian-first components cover the details that ordinary UI kits leave to each product team: Jalali dates and times with official holidays, national IDs, bank cards with bank logos, IBANs, licence plates, postal codes, cheque (Sayad) IDs, tax IDs, Iranian addresses and an Iran map.
 
-It ships React components, 115 framework-free Web Components with Vue 3 and Svelte 5 bindings, a shadcn registry (`@kashi`), pure-CSS styles, design tokens with a contrast-checking theme builder, a Tailwind preset, the Kashi typeface, 15,000 icons, a code-generated Figma kit and an MCP server for AI assistants. Kashi targets WCAG 2.2 AA and includes an English locale for all built-in strings.
+It ships React components, 115 framework-free Web Components with Vue 3 and Svelte 5 bindings, a shadcn registry (`@kashi`), pure-CSS styles, design tokens with a contrast-checking theme builder, a Tailwind preset, the Kashi typeface, 15,000 icons, a code-generated Figma kit and an MCP server for AI assistants. Kashi targets WCAG 2.2 AA and includes an English locale for all built-in strings. `@kashi-ui/eslint-plugin` and `@kashi-ui/stylelint-plugin` lint Persian text and right-to-left CSS in any project, with autofix.
 
 ```bash
 npm i @kashi-ui/react @kashi-ui/css

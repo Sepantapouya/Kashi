@@ -293,6 +293,7 @@ export function DataTable<T extends Record<string, unknown>>({
             <tr className="k-table__empty"><td colSpan={colCount}>{
               // متن ساده همان فاصله و ترازِ پیام پیش‌فرض را می‌گیرد؛ EmptyState یا عنصر دیگر خودش فاصله دارد
               empty == null || typeof empty === "string" || typeof empty === "number"
+                // eslint-disable-next-line kashi/prefer-tokens -- فاصلهٔ ثابت عمدی است و نباید با تراکم (density) عوض شود
                 ? <p style={{ padding: "2rem", margin: 0, textAlign: "center" }}>{empty ?? M.table.empty}</p>
                 : empty
             }</td></tr>

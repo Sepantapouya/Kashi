@@ -14,6 +14,11 @@ export const presets = {
 };
 
 export { parseSource, walk, localNames } from "./ast.mjs";
+// مهاجرت از MUI و Ant Design
+export { migrateSource, LIBRARIES } from "./migrate/index.mjs";
+export { migrateProject } from "./migrate/run.mjs";
+export { buildReport, reportHtml } from "./migrate/report.mjs";
+export { unifiedDiff } from "./migrate/diff.mjs";
 
 export const EXTENSIONS = [".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"];
 
