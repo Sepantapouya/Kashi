@@ -1,5 +1,9 @@
 # @kashi-ui/codemod
 
+## 2.31.0
+
+No changes in this release.
+
 ## 2.30.0
 
 ### Minor Changes
