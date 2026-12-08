@@ -135,3 +135,42 @@ test("واژهٔ فارسی در جملهٔ لاتین", () => {
   // جملهٔ فارسی همچنان
   assert.deepEqual(types("سلام, خوبی?"), ["latin-punctuation", "latin-punctuation"]);
 });
+
+test("lintPersianText: موارد مرزی (کشیده و اعراب کنار حرف عربی، ارقام، «تر» و پسوندها، علامت‌ها)", () => {
+  const got = (s, o) => lintPersianText(s, o).map((i) => [i.type, i.replacement]);
+  // حرف عربی چسبیده به کشیده یا اعراب هم حرف است
+  assert.deepEqual(got("كـتاب"), [["arabic-char", "ک"], ["kashida", ""]]);
+  assert.deepEqual(got("يَک"), [["arabic-char", "ی"]]);
+  // ارقام عربی به ارقام خواسته‌شده؛ ارقام فارسی وقتی لاتین خواسته شده
+  assert.deepEqual(got("عدد ٢٣", { digits: "latin" }), [["digit", "23"]]);
+  assert.deepEqual(got("عدد ٢٣", { digits: "fa" }), [["digit", "۲۳"]]);
+  assert.deepEqual(got("عدد ۲۳", { digits: "latin" }), [["digit", "23"]]);
+  // «تر» فقط پس از صفت‌های رایج پسوند است («پسماند تر» یعنی خیس)؛ «ای» پس از «نه» پسوند نیست
+  assert.deepEqual(got("پسماند تر"), []);
+  assert.deepEqual(got("بزرگ تر"), [["missing-zwnj", Z]]);
+  assert.deepEqual(got("نه ای"), []);
+  assert.deepEqual(got("خانه ای"), [["missing-zwnj", Z]]);
+  // نیم‌فاصله پس از اعراب یا کشیده بی‌جا نیست
+  assert.deepEqual(got(`کتابِ${Z}ها`), []);
+  assert.deepEqual(got(`ـ${Z}ها`), []);
+  // نقطه و دونقطه داخل عدد و متن لاتین دست نمی‌خورند؛ ویرگول لاتین پیش از حرف فارسی، و فاصلهٔ پیش از «،»
+  assert.deepEqual(got("نسخهٔ 1.2 و a:b"), []);
+  assert.deepEqual(got("سلام ,دنیا"), [["latin-punctuation", "،"]]);
+  assert.deepEqual(got("سلام ، دنیا"), [["space-before-punctuation", ""]]);
+  // متن بدون فارسی بررسی نمی‌شود
+  assert.deepEqual(got(`x${Z}${Z}y`), []);
+});
+
+test("lintPersianText: کد کنار متن فارسی دست نمی‌خورد، علامت‌های اشتباه اصلاح می‌شوند", () => {
+  const got = (s, o) => lintPersianText(s, o).map((i) => [i.type, i.replacement]);
+  // رقم لاتین چسبیده یا کنار کلمهٔ فارسی
+  assert.deepEqual(got("سال1403 خوب بود", { digits: "fa" }), [["digit", "۱۴۰۳"]]);
+  assert.deepEqual(got("سال 1403"), [["digit", "۱۴۰۳"]]);
+  // نام فایل، نسبت، سه‌نقطه، !important و پارامتر نشانی کد یا داده‌اند
+  for (const s of ["فایل .gitignore را ببین", "نسبت :1 است", "پایان ..", "قانون !important را نگذار", "خب ,۱۲ تا", "بیا ?x=1 را", "color: red; رنگ", "یک ;۱"]) {
+    assert.deepEqual(got(s), [], s);
+  }
+  assert.deepEqual(got("رنگ; آبی"), [["latin-punctuation", "؛"]]);
+  assert.deepEqual(got("سلام،دنیا"), [["missing-space-after-punctuation", " "]]);
+  assert.deepEqual(got("سلام ( دنیا )"), [["space-before-punctuation", ""], ["space-before-punctuation", ""]]);
+});
