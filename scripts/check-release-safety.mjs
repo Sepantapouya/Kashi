@@ -12,7 +12,7 @@ const release = readFileSync(".github/workflows/release.yml", "utf8");
 if (!/^\s*push-with-git-cli:\s*true\s*$/m.test(release)) problems.push("release.yml: changesets/action needs `push-with-git-cli: true`");
 
 const LIMIT = 50 * 1024 * 1024;
-for (const f of execSync("git ls-files -z").toString().split("\0").filter(Boolean)) {
+for (const f of execSync("git ls-files -z", { maxBuffer: 256 * 1024 * 1024 }).toString().split("\0").filter(Boolean)) {
   let size = 0;
   try { size = statSync(f).size; } catch { continue; }
   if (size > LIMIT) problems.push(`${f}: ${(size / 1048576).toFixed(1)} MB (limit 50 MB)`);
@@ -20,7 +20,7 @@ for (const f of execSync("git ls-files -z").toString().split("\0").filter(Boolea
 
 const names = readdirSync("packages").filter((p) => existsSync(`packages/${p}/package.json`)).map((p) => JSON.parse(readFileSync(`packages/${p}/package.json`, "utf8")).name).filter((n) => n?.startsWith("@kashi-ui/"));
 const pinned = new RegExp(`(${names.map((n) => n.replace(/[/@-]/g, "\\$&")).join("|")})@\\d+\\.\\d+\\.\\d+`);
-for (const f of execSync("git ls-files -z").toString().split("\0").filter(Boolean)) {
+for (const f of execSync("git ls-files -z", { maxBuffer: 256 * 1024 * 1024 }).toString().split("\0").filter(Boolean)) {
   if (/(^|\/)CHANGELOG\.md$/.test(f) || /\.(png|jpe?g|webp|gif|mp4|webm|ttf|otf|woff2?|zip|glif)$/.test(f)) continue;
   let text;
   try { if (statSync(f).size > 20 * 1024 * 1024) continue; text = readFileSync(f, "utf8"); } catch { continue; }
