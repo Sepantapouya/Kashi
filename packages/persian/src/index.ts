@@ -52,3 +52,7 @@ export {
   faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList,
 } from "./messages-fa.js";
 export type { KashiMessages, KashiMessagesInput, KashiLocale } from "./messages.js";
+export { lintPersianText, hasPersianText, findBidiControls } from "./lint.js";
+export type { PersianTextIssue, PersianTextIssueType, LintPersianTextOptions, BidiControl, BidiControlKind } from "./lint.js";
+export { logicalProperty, logicalValue, logicalTailwindClass, splitTailwindClass, LOGICAL_VALUE_PROPERTIES } from "./rtl.js";
+export type { InlineDirection, LogicalClassOptions } from "./rtl.js";

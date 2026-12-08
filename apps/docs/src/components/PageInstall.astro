@@ -1,4 +1,5 @@
 ---
+import { toFaDigits } from "@kashi-ui/persian";
 // کارت نصب زیر عنوان صفحه‌های کامپوننت: سه راه (React، shadcn، وب کامپوننت) در زبانه‌ها، هر کدام با دستور و دکمهٔ کپی.
 // زبانه و مدیر پکیج انتخاب‌شده برای همهٔ صفحه‌ها نگه داشته می‌شوند. import خود صفحه (اولین بلوک کد) به زبانهٔ React می‌آید.
 import { iconSvg } from "@kashi-ui/icons";
@@ -19,7 +20,7 @@ const copy = iconSvg("copy", { size: 15 });
 type Line = { code: string; pm?: boolean; react?: boolean };
 const tabs: { key: string; label: string; lines: Line[]; note: string; href: string; more: string; size?: string }[] = [];
 // حجم gzip، با ارقام فارسی (scripts/sizes.mjs)
-const kb = (b?: number) => (b ? `${(b / 1024).toFixed(1).replace(".", "٫").replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])} کیلوبایت` : undefined);
+const kb = (b?: number) => (b ? `${toFaDigits((b / 1024).toFixed(1).replace(".", "٫"))} کیلوبایت` : undefined);
 const own = SIZES.own as Record<string, number>;
 if (item) {
   tabs.push({

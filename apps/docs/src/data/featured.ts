@@ -14,9 +14,9 @@ export const featured: {
   /** پیش‌نمایش کوچک داخل کارت */
   art: FeaturedArt;
 } = {
-  since: "2.27",
-  href: "/docs/vscode/",
-  title: "افزونهٔ کاشی برای Cursor و VS Code",
-  text: "پیشنهاد کلاس‌ها و توکن‌ها، راهنمای کامپوننت‌ها و snippet همه، در ویرایشگر خودتان.",
+  since: "2.30",
+  href: "/docs/installation/#رجیستری-shadcn",
+  title: "کاشی برای shadcn/ui",
+  text: "کد ملی، شماره کارت، شبا، قبض، مبلغ، پلاک و تقویم شمسی روی Input و Popover خود shadcn",
   art: "sheet",
 };

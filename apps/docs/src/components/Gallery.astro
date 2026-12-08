@@ -1,4 +1,5 @@
 ---
+import { toFaDigits } from "@kashi-ui/persian";
 import { iconSvg } from "@kashi-ui/icons";
 // فهرست کامپوننت‌ها با پیش‌نمایش زنده؛ کلیک روی هر کارت صفحهٔ آن را باز می‌کند
 import Base from "../layouts/Base.astro";
@@ -9,7 +10,7 @@ import { nav } from "../data/nav";
 
 interface Props { mode?: "components" | "persian" }
 const { mode = "components" } = Astro.props;
-const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+const fa = (n: number | string) => toFaDigits(n);
 const slugOf = (href: string) => href.split("/").filter(Boolean).pop()!;
 
 // دسته‌بندی بر اساس کاربرد
@@ -308,13 +309,14 @@ numberToWords(<span class="t-n">2500000</span>);                     <span class
 </style>
 
 <script>
+  import { toFaDigits } from "@kashi-ui/persian";
   const root = document.querySelector<HTMLElement>(".gallery")!;
   const cards = [...root.querySelectorAll<HTMLElement>(".gcard")];
   const search = root.querySelector<HTMLInputElement>("[data-gallery-search]");
   const chips = [...root.querySelectorAll<HTMLButtonElement>("[data-gallery-filter]")];
   const status = root.querySelector<HTMLElement>("[data-gallery-status]")!;
   const empty = root.querySelector<HTMLElement>("[data-gallery-empty]")!;
-  const fa = (n: number | string) => String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+  const fa = (n: number | string) => toFaDigits(n);
   const norm = (s: string) => s.replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/‌/g, " ").toLowerCase().trim();
   let group = "all";
 

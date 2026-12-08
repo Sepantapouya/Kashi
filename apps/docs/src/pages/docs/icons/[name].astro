@@ -2,7 +2,7 @@
 // یک صفحه برای هر آیکون: /docs/icons/<name>/
 import Docs from "../../../layouts/Docs.astro";
 import { IconDetail } from "../../../components/IconDetail";
-import { categories, icons, iconSvg, type IconName } from "@kashi-ui/icons";
+import { categories, icons, iconSvg, isCoreIcon, type IconName } from "@kashi-ui/icons";
 import motionCatalog from "../../../../public/motion-icons/catalog.json";
 
 export function getStaticPaths() {
@@ -20,6 +20,8 @@ const category = categories[icon.category as keyof typeof categories];
 // موشن این آیکون اگر ساخته شده باشد؛ وگرنه صفحه «به زودی» نشان می‌دهد
 const m = motionCatalog.find((x) => x.n === name);
 const motion = m ? { svg: m.s, description: m.d } : null;
+// فقط دادهٔ همین آیکون به کلاینت می‌رود، نه کل کاتالوگ
+const iconData = { body: icon.body, title: icon.title, component: icon.component, keywords: icon.keywords, directional: !!icon.directional, category, core: isCoreIcon(name) };
 // عنوان جستجو زیر ۶۲ نویسه می‌ماند تا در نتایج گوگل بریده نشود
 const seoTitle = [`آیکون ${icon.title} · ${name} · کاشی`, `آیکون ${icon.title} · کاشی`, `آیکون ${icon.title}`].find((t) => t.length <= 62) ?? `آیکون ${icon.title}`;
 ---
@@ -28,7 +30,7 @@ const seoTitle = [`آیکون ${icon.title} · ${name} · کاشی`, `آیکون
 
   {icon.brand && <p>شکل و جزئیات رسمی این نشان در همهٔ سبک‌ها حفظ می‌شود.</p>}
 
-  <IconDetail client:load name={name} motion={motion} />
+  <IconDetail client:load name={name} icon={iconData} motion={motion} />
 
   {related.length > 0 && (
     <section class="ip-related">

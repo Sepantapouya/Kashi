@@ -19,7 +19,9 @@
       "@kashi-ui/svelte",
       "@kashi-ui/mcp",
       "@kashi-ui/codemod",
-      "@kashi-ui/tailwind"
+      "@kashi-ui/tailwind",
+      "@kashi-ui/eslint-plugin",
+      "@kashi-ui/stylelint-plugin"
     ]
   ],
   "ignore": [

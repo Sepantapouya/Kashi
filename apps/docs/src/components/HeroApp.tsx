@@ -2,7 +2,7 @@
 import { useState } from "react";
 import { Avatar, Badge, Button, ChipGroup, SegmentedControl, SideNav, StatCard, StatGrid } from "@kashi-ui/react";
 import { formatNumber } from "@kashi-ui/persian";
-import { Icon } from "@kashi-ui/icons/react";
+import { Icon } from "./LiteIcon";
 import type { IconName } from "@kashi-ui/icons";
 
 const I = ({ d }: { d: IconName }) => <Icon name={d} />;

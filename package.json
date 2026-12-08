@@ -17,13 +17,18 @@
     "packages/tailwind",
     "packages/mcp",
     "packages/codemod",
+    "packages/eslint-plugin",
+    "packages/stylelint-plugin",
     "apps/docs",
     "apps/sanje",
     "apps/vscode"
   ],
   "scripts": {
-    "build": "npm run build -w @kashi-ui/tokens && npm run build -w @kashi-ui/persian && npm run build -w @kashi-ui/schemas && npm run build -w @kashi-ui/bank-logos && npm run build -w @kashi-ui/icons && npm run build -w @kashi-ui/css && npm run build -w @kashi-ui/react && npm run build -w @kashi-ui/elements && npm run build -w @kashi-ui/vue && npm run build -w @kashi-ui/svelte && npm run build -w @kashi-ui/tailwind && npm run build -w @kashi-ui/mcp && node apps/wordpress/scripts/build.mjs",
-    "test": "npm test -w @kashi-ui/tokens && npm test -w @kashi-ui/persian && npm test -w @kashi-ui/schemas && npm test -w @kashi-ui/icons && npm test -w @kashi-ui/react && npm test -w @kashi-ui/elements && npm test -w @kashi-ui/vue && npm test -w @kashi-ui/svelte && npm test -w @kashi-ui/tailwind && npm test -w @kashi-ui/mcp && npm test -w @kashi-ui/codemod && npm test -w @kashi-ui/font && npm run build -w kashi-vscode && npm test -w kashi-vscode && node --test apps/wordpress/test/*.test.mjs && npm run size",
+    "build": "npm run build -w @kashi-ui/tokens && npm run build -w @kashi-ui/persian && npm run build -w @kashi-ui/schemas && npm run build -w @kashi-ui/bank-logos && npm run build -w @kashi-ui/icons && npm run build -w @kashi-ui/css && npm run build -w @kashi-ui/react && npm run build -w @kashi-ui/elements && npm run build -w @kashi-ui/vue && npm run build -w @kashi-ui/svelte && npm run build -w @kashi-ui/tailwind && npm run build -w @kashi-ui/mcp && npm run build -w @kashi-ui/eslint-plugin && npm run build -w @kashi-ui/stylelint-plugin && node apps/wordpress/scripts/build.mjs",
+    "test": "npm test -w @kashi-ui/tokens && npm test -w @kashi-ui/persian && npm test -w @kashi-ui/schemas && npm test -w @kashi-ui/icons && npm test -w @kashi-ui/react && npm test -w @kashi-ui/elements && npm test -w @kashi-ui/vue && npm test -w @kashi-ui/svelte && npm test -w @kashi-ui/tailwind && npm test -w @kashi-ui/mcp && npm test -w @kashi-ui/codemod && npm test -w @kashi-ui/eslint-plugin && npm test -w @kashi-ui/stylelint-plugin && npm test -w @kashi-ui/font && npm run build -w kashi-vscode && npm test -w kashi-vscode && node --test apps/wordpress/test/*.test.mjs && npm run size",
+    "lint": "npm run lint:js && npm run lint:css",
+    "lint:js": "eslint --max-warnings=0 \"packages/*/src/**/*.{js,mjs,ts,tsx,vue,svelte,astro}\" \"apps/*/src/**/*.{js,mjs,ts,tsx,vue,svelte,astro}\"",
+    "lint:css": "stylelint \"packages/css/src/**/*.css\" \"apps/*/src/**/*.css\"",
     "size": "node scripts/sizes.mjs",
     "size:update": "node scripts/sizes.mjs --update",
     "test:visual": "playwright test --project=light --project=dark",
@@ -58,7 +63,14 @@
     "@changesets/changelog-git": "^1.0.0",
     "@changesets/cli": "^3.0.3",
     "@fontsource-variable/inter": "^5.3.0",
-    "@playwright/test": "^1.64.1"
+    "@playwright/test": "^1.64.1",
+    "@typescript-eslint/parser": "^8.74.0",
+    "astro-eslint-parser": "^3.2.0",
+    "eslint": "^10.16.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "stylelint": "^18.2.0",
+    "svelte-eslint-parser": "^1.13.0",
+    "vue-eslint-parser": "^10.5.1"
   },
   "engines": {
     "node": ">=22.23.4"

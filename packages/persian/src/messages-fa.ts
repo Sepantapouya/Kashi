@@ -158,7 +158,7 @@ export const faPagination = { nav: "صفحه‌بندی", page: (n: string) => `
 
 export const faPassword = {
     title: "قدرت رمز", strength: (level: string) => `قدرت رمز: ${level}`, levels: ["ضعیف", "متوسط", "خوب", "قوی"], persian: "رمز حروف فارسی دارد؛ شاید صفحه‌کلید روی فارسی مانده است.",
-    length: (n: string) => `حداقل ${n} نویسه`, cases: "حروف بزرگ و کوچک انگلیسی", digit: "دست‌کم یک عدد", symbol: "دست‌کم یک نماد، مثل ! یا @", // fa-lint-ignore: «!» نمونهٔ نماد است، نه نشانهٔ تعجب
+    length: (n: string) => `حداقل ${n} نویسه`, cases: "حروف بزرگ و کوچک انگلیسی", digit: "دست‌کم یک عدد", symbol: "دست‌کم یک نماد، مثل ! یا @", // eslint-disable-line kashi/punctuation-spacing -- «!» نمونهٔ نماد است، نه نشانهٔ تعجب
     met: "، رعایت شده", unmet: "، رعایت نشده",
   };
 

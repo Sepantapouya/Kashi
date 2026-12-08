@@ -1,7 +1,8 @@
 // پیش‌نمایش کوچک هر کامپوننت در صفحهٔ فهرست؛ فقط نمایشی (inert)، بدون hydrate
 import type { CSSProperties, ReactNode } from "react";
-import { Icon } from "@kashi-ui/icons/react";
+import { Icon } from "./LiteIcon";
 import type { IconName } from "@kashi-ui/icons";
+import { toFaDigits } from "@kashi-ui/persian";
 import {
   Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, Breadcrumb, Button, ButtonGroup, Calendar, Card, CardBody, CardDescription,
   CardHeader, CardTitle, CardNumberInput, BarChart, ActivityHeatmap, IranMap, Meter, Checkbox, ChipGroup, Countdown, Divider, EmptyState, IbanInput, Input, Kbd, MobileInput, NationalIdInput,
@@ -60,7 +61,7 @@ export const previews: Record<string, ReactNode> = {
   kanban: (
     <Box cls="pv-kanban">
       {[["برای انجام", 2], ["در حال انجام", 1]].map(([t, n]) => (
-        <div key={t as string} className="k-kanban__col"><div className="k-kanban__head"><span className="k-kanban__title">{t}</span><span className="k-kanban__count">{String(n).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d])}</span></div>
+        <div key={t as string} className="k-kanban__col"><div className="k-kanban__head"><span className="k-kanban__title">{t}</span><span className="k-kanban__count">{toFaDigits(n)}</span></div>
           {Array.from({ length: n as number }, (_, i) => <div key={i} className="k-kanban__card"><span className="k-kanban__label">{["طراحی", "پرداخت", "ترجمه"][i + (n === 1 ? 2 : 0)]}</span></div>)}
         </div>
       ))}
@@ -211,6 +212,7 @@ export const previews: Record<string, ReactNode> = {
   input: <Box cls="pv--col"><PersianInput kind="iban" aria-label="شبا" defaultValue="IR820540102680020817909002" /><PersianInput kind="price" aria-label="مبلغ" defaultValue={2500000} showWords={false} /></Box>,
   "legal-id": <Box cls="pv--field"><LegalIdInput aria-label="شناسهٔ ملی" defaultValue="10380284790" /></Box>,
   "keyboard-fix": <Box cls="pv--field"><KeyboardFixInput aria-label="جستجو" defaultValue="sghl o,fd" /></Box>,
+  // eslint-disable-next-line kashi/no-arabic-chars, kashi/zwnj -- متن عمداً غلط: پیش‌نمایش اصلاح خودکار
   "text-fix": <Box cls="pv--field"><PersianTextarea aria-label="متن" defaultValue="كتاب ها را مي خوانم" rows={1} /></Box>,
   money: <Box cls="pv--col"><Money value={1250000} size="lg" /><Money value={3_400_000_000} compact /><Money value={-85000} signed size="sm" /></Box>,
   "bank-card": <Box><BankCard number="6104337712345678" holder="سپنتا پویا" expiry="08/05" masked style={{ ["--k-bankcard-width" as string]: "15rem" }} /></Box>,

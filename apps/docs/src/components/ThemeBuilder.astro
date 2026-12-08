@@ -1,4 +1,5 @@
 ---
+import { toFaDigits } from "@kashi-ui/persian";
 // تم‌ساز زنده: تغییرات فوراً روی کل صفحه اعمال می‌شود، طیف برند و کنتراست هر دو تم را نشان می‌دهد و کد آماده تولید می‌کند
 import CodeBlock from "./CodeBlock.astro";
 
@@ -15,7 +16,7 @@ const ROWS = [
 const MIN: Record<string, number> = { "border-brand|bg-primary": 3 };
 for (const [fg, bg] of ROWS) MIN[fg + "|" + bg] ??= 4.5;
 const STEPS = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900", "950"];
-const fa = (s: string) => s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]).replace(".", "٫");
+const fa = (s: string) => toFaDigits(s).replace(".", "٫");
 ---
 <div class="builder">
   <div class="builder__controls">
@@ -174,6 +175,7 @@ const fa = (s: string) => s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]).re
 </style>
 
 <script>
+  import { toFaDigits } from "@kashi-ui/persian";
   import { createTheme, brandHexScale, checkContrast, suggestBrand, palette } from "@kashi-ui/tokens";
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -185,7 +187,7 @@ const fa = (s: string) => s.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]).re
   const copy = $("tb-code").querySelector<HTMLButtonElement>("[data-copy]")!;
   const style = document.createElement("style");
   document.head.append(style);
-  const fa = (v: string | number) => String(v).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]).replace(".", "٫");
+  const fa = (v: string | number) => toFaDigits(v).replace(".", "٫");
   const DEFAULT = "#0fa89b";
   const HINT: Record<string, string> = {
     css: "طیف با color-mix در خود مرورگر ساخته می‌شود.",
