@@ -48,6 +48,80 @@ const button = {
   },
 };
 
+// ---------- آیکون‌ها (@mui/icons-material ← @kashi-ui/icons/react) ----------
+// فقط آیکون‌هایی که معنایشان یکی است؛ فلش چپ و راست عمداً نیست (در راست‌به‌چپ جهتشان معنا دارد)
+const MUI_ICONS = {
+  Visibility: "IconEye", VisibilityOff: "IconEyeOff", Person: "IconUser", Email: "IconMail", Mail: "IconMail", Phone: "IconPhone",
+  Lock: "IconLock", Search: "IconSearch", Close: "IconClose", Check: "IconCheck", Add: "IconPlus", Delete: "IconTrash", Edit: "IconEdit",
+  Menu: "IconMenu", Home: "IconHome", Settings: "IconSettings", Info: "IconInfo", Warning: "IconWarning", Error: "IconError",
+  ExpandMore: "IconChevronDown", ExpandLess: "IconChevronUp", KeyboardArrowDown: "IconChevronDown", KeyboardArrowUp: "IconChevronUp",
+  CalendarToday: "IconCalendar", CalendarMonth: "IconCalendar", Event: "IconCalendar", Download: "IconDownload", FileDownload: "IconDownload",
+  Upload: "IconUpload", FileUpload: "IconUpload", Logout: "IconLogout", Star: "IconStar", Favorite: "IconHeart", Share: "IconShare",
+  FilterList: "IconFilter", Refresh: "IconRefresh", ContentCopy: "IconCopy", Notifications: "IconBell", ShoppingCart: "IconShoppingCart",
+  MoreVert: "IconMoreVertical", MoreHoriz: "IconMore", Link: "IconLink", Send: "IconSend", Save: "IconSave", LocationOn: "IconMapPin",
+  Place: "IconMapPin", CreditCard: "IconCreditCard", AccountBalanceWallet: "IconWallet", AccessTime: "IconClock", Schedule: "IconClock",
+  Folder: "IconFolder", InsertDriveFile: "IconFile", Description: "IconFile", Image: "IconImage", PhotoCamera: "IconCamera", CameraAlt: "IconCamera",
+  LightMode: "IconSun", DarkMode: "IconMoon", Language: "IconGlobe", Public: "IconGlobe", Remove: "IconMinus", People: "IconUsers", Group: "IconUsers",
+};
+const ICON_COLOR = {
+  inherit: null, action: "var(--k-text-tertiary)", disabled: "var(--k-text-quaternary)", primary: "var(--k-text-brand)",
+  error: "var(--k-text-error)", success: "var(--k-text-success)", warning: "var(--k-text-warning)", info: "var(--k-text-info)",
+};
+// اندازهٔ آیکون MUI: small ۲۰، medium ۲۴، large ۳۵ پیکسل؛ آیکون کاشی پیش‌فرض ۲۰ است
+const ICON_SIZE = { small: null, medium: "{24}", large: "{35}", inherit: '"1em"' };
+
+/** نام کاشی برای آیکون MUI (PersonOutline، MailOutlined، EditRounded ← نام پایه) یا null */
+export function muiIconName(imported) {
+  const base = imported.replace(/Icon$/, "").replace(/(Outlined|Rounded|Sharp|TwoTone)$/, "");
+  return MUI_ICONS[base] ?? MUI_ICONS[base.replace(/Outline$/, "")] ?? null;
+}
+
+export function muiIconSpec(imported) {
+  const to = muiIconName(imported);
+  if (!to) return null;
+  return {
+    to, module: "@kashi-ui/icons/react", spread: false, style: true,
+    pass: (n) => DOM_PASS(n) || n === "onClick" || n === "width" || n === "height",
+    props: {
+      fontSize: (ctx, a) => { const v = staticValue(a); if (!(v in ICON_SIZE)) ctx.fail(`fontSize="${v ?? "پویا"}"`); if (ICON_SIZE[v]) ctx.set("size", ICON_SIZE[v]); },
+      color: (ctx, a) => { const v = staticValue(a); if (!(v in ICON_COLOR)) ctx.fail(`رنگ آیکون «${v ?? "پویا"}» معادل روشن ندارد`); if (ICON_COLOR[v]) ctx.sxExtra.push(`color: ${JSON.stringify(ICON_COLOR[v])}`); },
+      htmlColor: (ctx, a) => ctx.sxExtra.push(`color: ${ctx.exprText(a)}`),
+      titleAccess: renameTo("title"),
+      inheritViewBox: null, shapeRendering: null,
+    },
+    // sx={{ fontSize: 32 }} ← size={32}؛ بقیهٔ کلیدها مثل همیشه به style
+    sx(ctx, a) {
+      const e = exprOf(a);
+      if (e?.type !== "ObjectExpression") ctx.fail("sx آیکون شیء ثابت نیست");
+      const rest = [];
+      for (const p of e.properties) {
+        const k = p.type === "ObjectProperty" && !p.computed ? (p.key.name ?? p.key.value) : null;
+        const v = k === "fontSize" ? literalOf(p.value) : undefined;
+        if (k === "fontSize" && (typeof v === "number" || typeof v === "string")) ctx.set("size", typeof v === "number" ? `{${v}}` : JSON.stringify(v));
+        else rest.push(p);
+      }
+      if (rest.length) ctx.fail("sx آیکون جز fontSize");
+    },
+  };
+}
+
+/** فرزند تنهای دکمه: cond ? <VisibilityOff /> : <Visibility /> (هر دو آیکون چشم MUI) ← { test } */
+function visibilityToggle(fm, el) {
+  const kids = meaningfulChildren(el);
+  if (kids.length !== 1 || kids[0].type !== "JSXExpressionContainer" || kids[0].expression.type !== "ConditionalExpression") return null;
+  const c = kids[0].expression;
+  const icon = (n) => {
+    const e = asElement(n);
+    const b = e && e.openingElement.name.type === "JSXIdentifier" ? fm.bindings.get(e.openingElement.name.name) : null;
+    return b && /icons-material|material-ui\/icons/.test(b.source) ? b.imported.replace(/(Outlined|Rounded|Sharp|TwoTone)$/, "") : null;
+  };
+  const pair = [icon(c.consequent), icon(c.alternate)];
+  if (!pair.every((x) => x === "Visibility" || x === "VisibilityOff") || pair[0] === pair[1]) return null;
+  // test درست وقتی رمز دیده می‌شود: شاخهٔ «VisibilityOff» (دکمهٔ پنهان کردن)
+  const test = fm.renderedNode(c.test);
+  return { test: pair[0] === "VisibilityOff" ? test : `!(${test})` };
+}
+
 const iconButton = {
   to: "Button",
   pass: NATIVE_BUTTON,
@@ -60,7 +134,15 @@ const iconButton = {
     if (c === undefined || !(c in table)) ctx.fail(`color="${c ?? "پویا"}" برای دکمهٔ آیکونی`);
     ctx.set("iconOnly", true);
     ctx.str("variant", table[c]);
-    if (!ctx.has("aria-label") && !ctx.has("aria-labelledby")) ctx.todo("دکمهٔ فقط‌آیکون aria-label ندارد؛ برای صفحه‌خوان نام بدهید");
+    if (!ctx.has("aria-label") && !ctx.has("aria-labelledby")) {
+      // {show ? <VisibilityOff /> : <Visibility />}: دکمهٔ نمایش رمز؛ همان برچسب‌های Input کاشی
+      const toggle = visibilityToggle(ctx.fm, ctx.el);
+      if (toggle) {
+        ctx.set("aria-label", `{${toggle.test} ? "پنهان کردن رمز" : "نمایش رمز"}`);
+        ctx.set("aria-pressed", `{${toggle.test}}`);
+        ctx.note("برچسب صفحه‌خوان دکمهٔ نمایش رمز اضافه شد");
+      } else ctx.todo("دکمهٔ فقط‌آیکون aria-label ندارد؛ برای صفحه‌خوان نام بدهید");
+    }
   },
 };
 
@@ -119,10 +201,21 @@ function helperAndError(ctx) {
     if (ev === true) { ctx.expr("error", h ?? "true"); return; }
     // helperText={invalid ? "پیام خطا" : "راهنما"} با همان شرط error: هر شاخه به جای خودش
     const he = exprOf(helperText);
-    if (h && he?.type === "ConditionalExpression" && ctx.fm.src(he.test).replace(/\s+/g, "") === ctx.fm.src(exprOf(error)).replace(/\s+/g, "")) {
+    const ee = exprOf(error);
+    const norm = (n) => ctx.fm.src(n).replace(/\s+/g, "");
+    const emptyText = (n) => (n.type === "StringLiteral" && n.value === "") || n.type === "NullLiteral" || (n.type === "Identifier" && n.name === "undefined");
+    const unBang = (n) => (n.type === "UnaryExpression" && n.operator === "!" && n.argument.type === "UnaryExpression" && n.argument.operator === "!" ? n.argument.argument
+      : n.type === "CallExpression" && n.callee.type === "Identifier" && n.callee.name === "Boolean" && n.arguments.length === 1 ? n.arguments[0] : n);
+    // error={A && !!B} و helperText={A ? B : Y}: پیام خطا خودش B است (رشتهٔ خالی در کاشی یعنی بی‌خطا)
+    if (h && he?.type === "ConditionalExpression" && ee?.type === "LogicalExpression" && ee.operator === "&&"
+      && norm(ee.left) === norm(he.test) && norm(unBang(ee.right)) === norm(he.consequent)) {
+      const t = ctx.fm.renderedNode(he.test);
+      ctx.expr("error", `${paren(t)} ? ${ctx.fm.renderedNode(he.consequent)} : undefined`);
+      if (!emptyText(he.alternate)) ctx.expr("hint", `${paren(t)} ? undefined : ${ctx.fm.renderedNode(he.alternate)}`);
+    } else if (h && he?.type === "ConditionalExpression" && norm(he.test) === norm(ee)) {
       const [c, a] = [ctx.fm.renderedNode(he.consequent), ctx.fm.renderedNode(he.alternate)];
       ctx.expr("error", `${paren(cond)} ? ${c} : undefined`);
-      ctx.expr("hint", `${paren(cond)} ? undefined : ${a}`);
+      if (!emptyText(he.alternate)) ctx.expr("hint", `${paren(cond)} ? undefined : ${a}`);
     } else if (h) { ctx.expr("error", `${paren(cond)} ? ${h} : undefined`); ctx.expr("hint", `${paren(cond)} ? undefined : ${h}`); }
     else ctx.expr("error", cond);
     return;
@@ -175,6 +268,12 @@ function textField(fm, el, opts) {
         ctx.removeOut("type");
         if (ctx.out.some((o) => /^(addonStart|addonEnd|size)=/.test(o))) ctx.fail("Textarea کاشی addon و size ندارد");
       } else if (ctx.state.rows || ctx.state.maxRows) ctx.fail("rows بدون multiline");
+      // type={show ? "text" : "password"}: برنامه خودش نمایش رمز را می‌گرداند؛ دکمهٔ داخلی کاشی دومی می‌شد
+      const t = attr(el, "type");
+      if (!multiline && t && staticValue(t) === undefined) {
+        ctx.set("revealable", "{false}");
+        ctx.note("type پویا است؛ دکمهٔ نمایش رمز خود کاشی خاموش شد (revealable={false}) تا با دکمهٔ شما دوتا نشود");
+      }
     },
   }, opts);
 }

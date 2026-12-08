@@ -23,7 +23,7 @@ npx @kashi-ui/codemod migrate --from antd src --report
 npx @kashi-ui/codemod migrate --from mui src --ui
 ```
 
-کامپوننت‌ها، propها و امضای handlerها را به معادل دقیق کاشی می‌برد؛ همچنین `sx` ساده، تم و Providerها (`ThemeProvider`، `ConfigProvider` فارسی و RTL)، `message`/`notification` ← `toast`، DatePicker میلادی یا جلالی ← DatePicker شمسی کاشی، و فیلدهایی که با الگوی کد ملی، موبایل، کارت یا شبا اعتبارسنجی می‌شوند ← فیلدهای فارسی کاشی. هر جا مطمئن نباشد، کد را دست نمی‌زند، کامنت `TODO(kashi-migrate)` می‌گذارد و در گزارش با فایل و خط می‌آورد.
+کامپوننت‌ها، propها و امضای handlerها را به معادل دقیق کاشی می‌برد؛ همچنین `sx` (و بخش قابل‌تبدیل `sx` پیچیده)، آیکن‌های `@mui/icons-material` ← `@kashi-ui/icons/react`، تم و Providerها (`ThemeProvider`، `ConfigProvider` فارسی و RTL)، `message`/`notification` ← `toast`، DatePicker میلادی یا جلالی ← DatePicker شمسی کاشی، و فیلدهایی که با الگوی کد ملی، موبایل، کارت یا شبا اعتبارسنجی می‌شوند ← فیلدهای فارسی کاشی. هر جا مطمئن نباشد، کد را دست نمی‌زند، کامنت `TODO(kashi-migrate)` می‌گذارد و در گزارش با فایل و خط می‌آورد.
 
 | گزینه | کار |
 | --- | --- |

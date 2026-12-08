@@ -1,5 +1,6 @@
 // ابزار بازنویسی عنصرهای JSX: هر prop یا شناخته و تبدیل می‌شود یا کل عنصر دست‌نخورده می‌ماند (با TODO و گزارش)
 import { Unsupported, walkAll } from "./engine.mjs";
+import { sxToStyleParts, droppableSx, resolveSxObject } from "./sx.mjs";
 
 /** نام کامل عنصر: "Button"، "Form.Item"، "Input.Password" */
 export function jsxName(n) {
@@ -121,8 +122,17 @@ export function buildElement(fm, el, spec, { rule, sxToStyle, extraAttrs = [], e
       continue;
     }
     const pname = a.name.type === "JSXNamespacedName" ? `${a.name.namespace.name}:${a.name.name.name}` : a.name.name;
+    if (pname === "sx" && spec.sx) { spec.sx(ctx, a); continue; }
     if (pname === "sx") {
-      if (!spec.style || !sxToStyle) throw new Unsupported(`sx روی این کامپوننت جای معادلی در کاشی ندارد`);
+      if (!spec.style || !sxToStyle) {
+        // فقط ظاهر داخلی MUI یا رنگ و گوشه: کاشی خودش می‌دهد، کنار می‌رود (با گزارش بازبینی)
+        const d = droppableSx(fm, exprOf(a));
+        if (!d) throw new Unsupported(`sx روی این کامپوننت جای معادلی در کاشی ندارد`);
+        // sx={متغیر}: یک بار برای خود متغیر گزارش می‌شود (removeDroppedSxVars)، نه برای هر فیلد
+        if (d.name) ctx.sxVar = d;
+        else ctx.todo(`sx کنار رفت (${d.keys.map((k) => `«${k}»`).join("، ")}): ظاهر داخلی MUI است و کاشی رنگ و گوشه را از تم خودش (createTheme) می‌گیرد`, { severity: "review", comment: false });
+        continue;
+      }
       ctx.sx = a;
       continue;
     }
@@ -137,7 +147,20 @@ export function buildElement(fm, el, spec, { rule, sxToStyle, extraAttrs = [], e
   for (const [k, v] of extraAttrs) ctx.set(k, v);
   spec.finalize?.(ctx);
   if (ctx.sx || ctx.sxExtra.length) {
-    let styleText = ctx.sx ? sxToStyle(fm, exprOf(ctx.sx), { existing: map.get("style") }) : null;
+    let styleText = null;
+    if (ctx.sx) {
+      const sxExpr = exprOf(ctx.sx);
+      const parts = sxToStyleParts(fm, sxExpr, { existing: map.get("style") });
+      const block = parts.skipped.find((x) => x.kind === "block");
+      if (block) throw new Unsupported(block.reason);
+      for (const x of parts.skipped) {
+        if (x.kind === "skin") ctx.todo(`sx ${x.src} کنار رفت: ظاهر داخلی MUI است و در کاشی معنایی ندارد`, { severity: "review", comment: false });
+        else ctx.todo(`${x.reason}: ${x.src}`);
+      }
+      const r = resolveSxObject(fm, sxExpr);
+      if (r?.name) ctx.sxVar = r;
+      styleText = parts.text === "{}" && !map.get("style") ? null : parts.text;
+    }
     if (ctx.sxExtra.length) {
       const extra = ctx.sxExtra.join(", ");
       if (styleText) styleText = styleText === "{}" ? `{ ${extra} }` : styleText.replace(/^\{ /, `{ ${extra}, `);
@@ -152,7 +175,7 @@ export function buildElement(fm, el, spec, { rule, sxToStyle, extraAttrs = [], e
       }
     }
     ctx.removeOut("style");
-    ctx.out.push(`style={${styleText}}`);
+    if (styleText) ctx.out.push(`style={${styleText}}`);
   }
   const children = spec.children ? spec.children(ctx) : el.closingElement ? fm.rendered(opening.end, el.closingElement.start) : "";
   const consumes = [...extraConsumes, ...ctx.consumed];
@@ -171,7 +194,9 @@ export function buildElement(fm, el, spec, { rule, sxToStyle, extraAttrs = [], e
   if (ctx.wrap) text = ctx.wrap(text);
   const logs = [[el, rule ?? name, `<${name}> → <${target}>${ctx.notes.length ? ` (${ctx.notes.join("؛ ")})` : ""}`], ...ctx.childLogs];
   const follows = [...ctx.childFollows, ...ctx.follow.map((f) => [el, rule ?? name, f.message, f.opts])];
-  return { text, consumes, logs, follows, ctx, extraEdits: ctx.extraEdits };
+  // sx={متغیر}: پس از ثبت، شمرده می‌شود تا اگر همهٔ ارجاع‌ها رفتند، خود const هم برداشته شود
+  const after = ctx.sxVar ? [() => { (fm.sxVarDrops ??= new Map()).set(ctx.sxVar.name, { ...ctx.sxVar, n: (fm.sxVarDrops.get(ctx.sxVar.name)?.n ?? 0) + 1 }); }] : [];
+  return { text, consumes, logs, follows, ctx, extraEdits: ctx.extraEdits, after };
 }
 
 /** نتیجهٔ نگاشت مقدار پویا (عبارت) */

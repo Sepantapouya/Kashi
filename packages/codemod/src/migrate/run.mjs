@@ -65,7 +65,7 @@ export function migrateProject({ from, paths = ["."], cwd = process.cwd(), useGi
       for (const m of r.code.matchAll(/(?:from\s*|import\s*\(?\s*|require\(\s*)["']([^"']+)["']/g)) {
         const name = m[1].startsWith("@") ? m[1].split("/").slice(0, 2).join("/") : m[1].split("/")[0];
         if (lib.packages.test(name) || /^@mui\/|^@ant-design\//.test(name)) still.set(name, (still.get(name) ?? 0) + 1);
-        if (name === "@kashi-ui/tokens" || ((name === "dayjs" || name === "moment" || name === "moment-jalaali") && !r.original.includes(`"${m[1]}"`) && !r.original.includes(`'${m[1]}'`))) needs.add(name);
+        if (name === "@kashi-ui/tokens" || name === "@kashi-ui/icons" || ((name === "dayjs" || name === "moment" || name === "moment-jalaali") && !r.original.includes(`"${m[1]}"`) && !r.original.includes(`'${m[1]}'`))) needs.add(name);
       }
     }
     const s = packageSuggestions(p, { from, libPackagesRe: lib.packages, stillImported: still, needs: [...needs], kashiVersion: VERSION });

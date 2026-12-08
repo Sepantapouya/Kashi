@@ -1,4 +1,4 @@
-import { Box, Stack } from "@mui/material";
+import { Box } from "@mui/material";
 
 export function Layout() {
   return (
@@ -7,11 +7,11 @@ export function Layout() {
         <h1 style={{ marginBottom: "0.35em" }}>عنوان</h1>
         <p style={{ fontSize: "var(--k-text-sm)", color: "var(--k-text-secondary)" }}>متن</p>
       </div>
-      {/* TODO(kashi-migrate): <Stack> تبدیل نشد: sx: selector یا media «&:hover» در style درون‌خطی ممکن نیست؛ به CSS ببرید */}
-      <Stack spacing={1} sx={{ "&:hover": { opacity: 0.8 } }}>
+      {/* TODO(kashi-migrate): sx: حالت «&:hover» در style درون‌خطی ممکن نیست؛ با className و CSS بنویسید: "&:hover": { opacity: 0.8 } */}
+      <div style={{ display: "flex", flexDirection: "column", gap: "var(--k-space-2)" }}>
         {/* TODO(kashi-migrate): <Box> تبدیل نشد: sx.display: مقدار واکنش‌گرا (breakpoint) را با media query در CSS بنویسید */}
         <Box component="span" sx={{ display: { xs: "none", md: "block" } }}>پاسخ‌گرا</Box>
-      </Stack>
+      </div>
     </div>
   );
 }

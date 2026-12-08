@@ -353,9 +353,14 @@ export class FileMigration {
       lines.push(`import ${allType ? "type " : ""}${parts.join(", ")} from ${quote}${module}${quote}${semi}`);
     }
     if (lines.length) {
-      const at = lastImport ? lastImport.end : directive ? directive.end : 0;
-      const text = lastImport || directive ? `\n${lines.join("\n")}` : `${lines.join("\n")}\n`;
-      allEdits.push({ start: at, end: at, text });
+      // اگر آخرین import خودش برداشته می‌شود، importهای تازه جای همان می‌نشینند (درج درون بازهٔ حذف، متن را می‌بُرید)
+      const removedLast = lastImport && importEdits.find((e) => e.text === "" && e.start <= lastImport.start && e.end >= lastImport.end);
+      if (removedLast) removedLast.text = `${lines.join("\n")}\n`;
+      else {
+        const at = lastImport ? lastImport.end : directive ? directive.end : 0;
+        const text = lastImport || directive ? `\n${lines.join("\n")}` : `${lines.join("\n")}\n`;
+        allEdits.push({ start: at, end: at, text });
+      }
     }
     // ساخت خروجی
     const resolve = (t) => t.replace(/\u0000K:([^:\u0000]+(?::[^:\u0000]+)*?):([A-Za-z0-9_$]+)\u0000/g, (_, module, name) => resolved.get(`${module}:${name}`) ?? name);
@@ -388,6 +393,9 @@ export class FileMigration {
     this.changes.forEach(place);
     return { code: out, removedImports: [...removedLocals].map((l) => ({ local: l, source: this.bindings.get(l).source, imported: this.bindings.get(l).imported })) };
   }
+
+  /** ویرایش حذف یک دستور کامل (با خط خالی اضافه) */
+  removeStatementEdit(node) { return this.#removeStatement(node); }
 
   #removeStatement(node) {
     let end = node.end;

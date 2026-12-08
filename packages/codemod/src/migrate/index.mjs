@@ -4,7 +4,7 @@ import { buildElement, commitBuilt, jsxName } from "./jsx.mjs";
 import { libName } from "./helpers.mjs";
 import { sxToStyle } from "./sx.mjs";
 import { muiMatch, antdMatch } from "./sources.mjs";
-import { muiSpecs, MUI_GUIDES } from "./mui.mjs";
+import { muiSpecs, MUI_GUIDES, muiIconSpec } from "./mui.mjs";
 import { antdSpecs, ANTD_GUIDES } from "./antd.mjs";
 import { providerSpecs, convertToastCalls } from "./providers.mjs";
 
@@ -129,8 +129,17 @@ function migrateFile(code, filename, { from, facts = {} } = {}) {
     if (!name) continue;
     const root = el.openingElement.name;
     const b = fm.bindings.get((root.type === "JSXMemberExpression" ? rootOf(root) : root).name);
-    if (ICONS[from].test(b.source)) continue; // آیکون‌ها جدا گزارش می‌شوند
     if (fm.covered(el)) continue;
+    if (ICONS[from].test(b.source)) {
+      // آیکون با معادل یکسان در @kashi-ui/icons؛ بقیه جدا گزارش می‌شوند
+      const spec = from === "mui" && !b.shadowed ? muiIconSpec(b.imported) : null;
+      if (!spec) continue;
+      try {
+        const built = buildElement(fm, el, spec, { rule: "icon", sxToStyle });
+        commitBuilt(fm, el, built);
+      } catch (e) { if (!(e instanceof Unsupported)) throw e; }
+      continue;
+    }
     if (b.shadowed) { fm.report(el, name, `نام «${b.local}» در این فایل دوباره تعریف شده؛ دست نزدیم`); continue; }
     const s = specs[name];
     if (!s) {
@@ -156,6 +165,7 @@ function migrateFile(code, filename, { from, facts = {} } = {}) {
       fm.todo(el, name, `<${name}> تبدیل نشد: ${e.message}`, g ? { guide: g } : {});
     }
   }
+  removeDroppedSxVars(fm);
   reportLeftovers(fm, from);
   scanClassNames(fm, from);
 
@@ -174,9 +184,31 @@ function migrateFile(code, filename, { from, facts = {} } = {}) {
       else libraryRefs.push({ name: b.imported, infra: INFRA[from].test(b.imported.split(".")[0]) || INFRA[from].test(b.imported), picker: /x-date-pickers|@mui\/lab\/(DatePicker|LocalizationProvider)/.test(b.source), source: b.source, line: fm.pos(r.start).line });
     }
   }
-  const icons = [...fm.bindings.values()].filter((b) => ICONS[from].test(b.source)).map((b) => b.source);
+  const icons = [...fm.bindings.values()].filter((b) => ICONS[from].test(b.source) && !(b.refs.length && b.refs.every((r) => b.consumed.has(r)))).map((b) => b.source);
   if (icons.length) fm.report(fm.ast.program.body.find((d) => d.type === "ImportDeclaration" && ICONS[from].test(d.source.value)), "icons", `${icons.length} آیکون از ${from === "mui" ? "@mui/icons-material (که به @mui/material و emotion وابسته است)" : "@ant-design/icons"}؛ می‌توانید با @kashi-ui/icons عوض کنید`, { severity: "review" });
   return { code: out, changes: fm.changes, manual: fm.manual.sort((a, b) => a.line - b.line), stats: { total, converted }, removedImports, libraryRefs, iconImports: icons.length };
+}
+
+/** const fieldStyles = {…} که همهٔ ارجاع‌هایش sx کنار‌رفته بودند: خودش هم برود تا متغیر بی‌استفاده نماند */
+function removeDroppedSxVars(fm) {
+  for (const [name, d] of fm.sxVarDrops ?? []) {
+    let refs = 0;
+    walkAll(fm.ast.program, (n, parent, key) => {
+      if (n.type !== "Identifier" || n.name !== name) return;
+      if (parent?.type === "VariableDeclarator" && key === "id") return;
+      if ((parent?.type === "MemberExpression" || parent?.type === "OptionalMemberExpression") && key === "property" && !parent.computed) return;
+      if (parent?.type === "ObjectProperty" && key === "key" && !parent.computed && !parent.shorthand) return;
+      refs++;
+    });
+    const keys = d.keys ? `${d.keys.map((k) => `«${k}»`).join("، ")}` : "";
+    const msg = `sx={${name}} در ${d.n.toLocaleString("fa-IR")} جا کنار رفت${keys ? ` (${keys})` : ""}: ظاهر داخلی MUI است و کاشی رنگ و گوشه را از تم خودش (createTheme) می‌گیرد`;
+    if (d.keys) fm.report(d.decl, "sx", msg, { severity: "review" });
+    if (refs !== d.n) continue;
+    try {
+      const e = fm.removeStatementEdit(d.decl);
+      fm.tx().replace(e.start, e.end, "").log(d.decl, "sx", `const ${name} برداشته شد: دیگر استفاده نمی‌شود`).commit();
+    } catch (e) { if (!(e instanceof Unsupported)) throw e; }
+  }
 }
 
 function rootOf(n) { while (n.type === "JSXMemberExpression") n = n.object; return n; }
@@ -262,6 +294,8 @@ function scanClassNames(fm, from) {
     if (!m) return;
     const attrName = parent?.type === "JSXAttribute" ? parent.name.name : null;
     if (n.type === "StringLiteral" && parent?.type === "ImportDeclaration") return;
+    // در بازه‌ای که کامل برداشته شد (مثل const fieldStyles)؛ className درون عنصر بازنویسی‌شده هنوز گزارش می‌شود
+    if (fm.edits.some((e) => e.text === "" && e.start <= n.start && e.end >= n.end)) return;
     fm.report(n, "className", `کلاس «${m[0]}» به CSS ${from === "mui" ? "MUI" : "antd"} وابسته است${attrName ? ` (${attrName})` : ""}؛ پس از مهاجرت بی‌اثر می‌شود. کلاس کاشی (k-*) یا متغیر --k-* بگذارید.`, { severity: "review" });
   });
 }

@@ -9,6 +9,7 @@ import { unifiedDiff } from "../src/migrate/diff.mjs";
 import { gitignoreToRegExp, findFiles } from "../src/migrate/project.mjs";
 import { buildReport, reportHtml } from "../src/migrate/report.mjs";
 import { migrateSource } from "../src/migrate/index.mjs";
+import { muiIconName } from "../src/migrate/mui.mjs";
 
 const cli = new URL("../src/cli.mjs", import.meta.url).pathname;
 const run = (cwd, ...args) => spawnSync(process.execPath, [cli, "migrate", ...args], { cwd, encoding: "utf8", env: { ...process.env, GIT_CONFIG_NOSYSTEM: "1" } });
@@ -117,4 +118,27 @@ test("فایل بی ارتباط با کتابخانه دست نمی‌خورد"
   const code = `import { Button } from "@kashi-ui/react";\nexport const A = () => <Button>ok</Button>;\n`;
   assert.equal(migrateSource(code, "a.tsx", { from: "mui" }).code, code);
   assert.equal(migrateSource(code, "a.tsx", { from: "antd" }).code, code);
+});
+
+test("import تازه وقتی آخرین import خودش حذف می‌شود، متن را نمی‌بُرد", () => {
+  const code = `import { useState } from "react";\nimport {\n  Button,\n} from "@mui/material";\n\nimport {\n  Visibility,\n} from "@mui/icons-material";\n\nexport const A = () => <Button><Visibility /></Button>;\n`;
+  const out = migrateSource(code, "a.tsx", { from: "mui" }).code;
+  assert.match(out, /^import \{ IconEye \} from "@kashi-ui\/icons\/react";$/m);
+  assert.match(out, /^import \{ Button \} from "@kashi-ui\/react";$/m);
+  assert.ok(!/^mport/m.test(out), out);
+});
+
+test("آیکن‌های MUI: پسوندها برداشته می‌شوند و نام‌های بی‌معادل تبدیل نمی‌شوند", () => {
+  assert.equal(muiIconName("VisibilityOffOutlined"), "IconEyeOff");
+  assert.equal(muiIconName("LockRounded"), "IconLock");
+  assert.equal(muiIconName("EmailIcon"), "IconMail");
+  assert.equal(muiIconName("ArrowBack"), null);
+});
+
+test("sx جزئی: hover کار دستی می‌شود و display واکنش‌گرا عنصر را دست‌نخورده می‌گذارد", () => {
+  const code = `import { Button, Box } from "@mui/material";\nexport const A = () => <><Button sx={{ borderRadius: 2, "&:hover": { opacity: 0.8 } }}>a</Button><Box sx={{ display: { xs: "none", md: "block" } }}>b</Box></>;\n`;
+  const r = migrateSource(code, "a.tsx", { from: "mui" });
+  assert.match(r.code, /<Button variant="tertiary" style=\{\{ borderRadius: /);
+  assert.match(r.code, /TODO\(kashi-migrate\): sx: حالت «&:hover»/);
+  assert.match(r.code, /<Box sx=\{\{ display: \{ xs: "none", md: "block" \} \}\}>/);
 });
