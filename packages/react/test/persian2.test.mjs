@@ -77,4 +77,11 @@ test("PersianInput: یک فیلد برای همهٔ نوع‌ها با برچس�
   assert.match(render(h(K.PersianInput, { kind: "tax-id", defaultValue: "a11-23" })), /value="A1123"/);
   assert.match(render(h(K.PersianInput, { kind: "time", defaultValue: "09:30" })), /value="۰۹:۳۰"/);
   assert.match(render(h(K.PersianInput, { kind: "plate", defaultValue: { first: "12", letter: "ب", middle: "345", region: "67" } })), /پلاک خودرو/);
+  // حرف پلاک: دکمهٔ کاشی با listbox، نه <select> مرورگر (که در مک و iOS منوی خاکستری بزرگ نشان می‌داد)
+  const plateHtml = render(h(K.PlateInput, { defaultValue: { letter: "ت" } }));
+  assert.doesNotMatch(plateHtml, /<select/);
+  assert.match(plateHtml, /<button[^>]*class="k-plate__letter"[^>]*aria-haspopup="listbox"[^>]*aria-expanded="false"/);
+  assert.match(plateHtml, /aria-label="حرف پلاک: ت، پلاک زرد"/);
+  assert.match(plateHtml, /data-type="taxi"/);
+  assert.match(render(h(K.PlateInput, { defaultValue: { letter: "ه" } })), />هـ<\/button>/);
 });

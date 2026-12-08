@@ -112,7 +112,7 @@ const PERSIAN = /[؀-ۿ]/;
 /** متن‌ها و ویژگی‌های دیدنی یا خواندنی، بدون داده‌های فارسی ذاتی: نام استان و شهر، و پلاک که روی خودروی واقعی هم حروف و ارقام فارسی دارد */
 function visible(el) {
   const clone = el.cloneNode(true);
-  clone.querySelectorAll(".k-iran-map__svg, .k-listbox, select.k-plate__letter, .k-plate__region-label, template, script").forEach((n) => n.remove());
+  clone.querySelectorAll(".k-iran-map__svg, .k-listbox, .k-plate__letter, .k-plate__region-label, template, script").forEach((n) => n.remove());
   clone.querySelectorAll(".k-plate__seg").forEach((n) => n.removeAttribute("placeholder"));
   const parts = [clone.textContent];
   for (const n of [clone, ...clone.querySelectorAll("*")]) for (const a of ["aria-label", "placeholder", "title", "aria-valuetext", "aria-roledescription"]) {
