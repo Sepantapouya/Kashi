@@ -153,6 +153,8 @@ export const VIEW_CSS = `
 @media (prefers-color-scheme: dark) { .kmv-root.kmv-auto { --kmv-fg: #f4f4f5; --kmv-muted: #a1a1aa; --kmv-line: #2a2a2e; --kmv-soft: #18181b; --kmv-bg: #0e0e10;
   --kmv-add: #10291b; --kmv-del: #331417; --kmv-warn-bg: #2d2210; --kmv-todo: #f87171; --kmv-review: #fbbf24; } }
 .kmv-root code { font-family: var(--kmv-mono); font-size: .82em; unicode-bidi: isolate; }
+/* فونت mono حرف فارسی ندارد و جایگزینش حرف‌ها را جدا از هم می‌کشد؛ متن فارسی درون کد با فونت متن */
+.kmv-root bdi[dir="rtl"] { font-family: var(--k-font-sans, system-ui, Tahoma, sans-serif); }
 .kmv-empty { color: var(--kmv-muted); margin: .75rem 0; }
 .kmv-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: .6rem; }
 .kmv-card { border: 1px solid var(--kmv-line); border-radius: 12px; padding: .7rem .9rem; background: var(--kmv-bg); }
