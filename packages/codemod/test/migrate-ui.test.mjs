@@ -6,7 +6,7 @@ import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { execFileSync } from "node:child_process";
 import { request } from "node:http";
-import { splitDiff, diffHtml, manualHtml, codeHtml, summaryHtml } from "../src/migrate/view.mjs";
+import { splitDiff, diffStat, diffHtml, manualHtml, codeHtml, summaryHtml } from "../src/migrate/view.mjs";
 import { migrateInMemory } from "../src/browser.mjs";
 import { migrateProject } from "../src/migrate/run.mjs";
 import { startUi } from "../src/migrate/ui.mjs";
@@ -24,6 +24,7 @@ test("splitDiff: حذف و افزوده کنار هم جفت و زمینهٔ د�
   assert.deepEqual([row.l.n, row.l.t, row.r.n, row.r.t, row.r.k], [11, "l10", 11, "L10", "+"]);
   assert.equal(blocks[0].count, 7);
   assert.equal(splitDiff("a\nb", "a\nc", { context: Infinity }).length, 1);
+  assert.deepEqual(diffStat("a\nb\nc", "a\nB\nc\nd"), { add: 2, del: 1 });
 });
 
 test("diffHtml: escape، برجسته‌کردن درون خط، TODO و جدا کردن متن فارسی", () => {
@@ -33,6 +34,8 @@ test("diffHtml: escape، برجسته‌کردن درون خط، TODO و جدا 
   assert.match(html, /<bdi dir="rtl">سلام<\/bdi>/);
   assert.match(html, /class="n add todo"/);
   assert.match(diffHtml("a\n", "b\n", { mode: "unified" }), /<table class="unified">/);
+  assert.match(diffHtml("a\n", "b\n", { labels: ["MUI · a.tsx", "<کاشی>"] }), /<th colspan="2" class="del">MUI · a.tsx<\/th><th colspan="2" class="add">&lt;کاشی&gt;<\/th>/);
+  assert.match(diffHtml("a\nb\n", "a\nc\nd\n"), /td class="c empty"/);
   assert.match(diffHtml("same", "same"), /تغییری نیست/);
   assert.equal(codeHtml(`t("در انتظار") <x>`), `t(&quot;<bdi dir="rtl">در انتظار</bdi>&quot;) &lt;x&gt;`);
 });

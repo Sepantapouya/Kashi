@@ -45,7 +45,8 @@ export function migrateInMemory(
   options?: { antdMajor?: number | null },
 ): { facts: Record<string, unknown>; results: FileResult[]; report: Report };
 
-export function diffHtml(oldText: string, newText: string, options?: { mode?: "split" | "unified"; context?: number }): string;
+export function diffHtml(oldText: string, newText: string, options?: { mode?: "split" | "unified"; context?: number; labels?: [string, string] }): string;
+export function diffStat(oldText: string, newText: string): { add: number; del: number };
 export function manualHtml(items: ManualItem[], options?: { showFile?: boolean; href?: (m: ManualItem) => string | null }): string;
 export function summaryHtml(summary: ReportSummary, options?: { label?: string }): string;
 export function unifiedDiff(oldText: string, newText: string, path: string, options?: { context?: number; color?: boolean }): string;

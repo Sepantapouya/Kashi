@@ -3,17 +3,16 @@
 .mpg__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); }
 .mpg__spacer { flex: 1; }
 .mpg__sample { display: inline-flex; align-items: center; gap: var(--k-space-2); font-size: var(--k-text-sm); color: var(--k-text-secondary); }
-.mpg__select { font: inherit; color: var(--k-text-primary); background: var(--k-bg-primary); border: 1px solid var(--k-border-primary); border-radius: var(--k-radius-md); padding: 0.25rem 0.6rem; min-block-size: 2rem; }
-.mpg__select:focus-visible { outline: none; box-shadow: var(--k-ring-brand); border-color: var(--k-border-brand); }
-.mpg__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: var(--k-space-3); }
+.mpg__select { min-inline-size: 10rem; }
 .mpg__pane { display: flex; flex-direction: column; min-inline-size: 0; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); overflow: hidden; }
 .mpg__head { display: flex; align-items: center; gap: var(--k-space-2); flex-wrap: wrap; padding: var(--k-space-2) var(--k-space-3); border-block-end: 1px solid var(--k-border-secondary); background: var(--k-bg-secondary); min-block-size: 2.75rem; font-size: var(--k-text-sm); }
-.mpg__head > .k-segmented, .mpg__head > .k-btn { margin-inline-start: auto; }
 .mpg__hint { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
-.mpg__code { flex: 1; min-block-size: 26rem; resize: vertical; border: 0; padding: var(--k-space-3); background: transparent; color: var(--k-text-primary); font: 12.5px/1.65 var(--k-font-mono); tab-size: 2; white-space: pre; overflow: auto; text-align: start; }
+.mpg__code { flex: 1; min-block-size: 14rem; block-size: 18rem; resize: vertical; border: 0; padding: var(--k-space-3); background: transparent; color: var(--k-text-primary); font: 12.5px/1.65 var(--k-font-mono); tab-size: 2; white-space: pre; overflow: auto; text-align: start; }
 .mpg__code:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--k-border-brand); }
-.mpg__out { flex: 1; min-block-size: 26rem; max-block-size: 40rem; overflow: auto; padding: var(--k-space-3); }
-.mpg__out .kmv-diff { border: 0; border-radius: 0; margin: calc(-1 * var(--k-space-3)); }
+.mpg__out { flex: 1; min-block-size: 12rem; max-block-size: 75vh; overflow: auto; padding: var(--k-space-3); }
+.mpg__out--split, .mpg__out--unified { padding: 0; }
+.mpg__out--split > p, .mpg__out--unified > p { padding: var(--k-space-3); margin: 0; }
+.mpg__out .kmv-diff { border: 0; border-radius: 0; overflow: visible; }
 .mpg__result { margin: 0; font: 12.5px/1.65 var(--k-font-mono); white-space: pre; text-align: start; background: none; border: 0; padding: 0; color: var(--k-text-primary); }
 .mpg__result code { font: inherit; background: none; padding: 0; }
 .mpg__err { color: var(--k-text-error); font-size: var(--k-text-sm); margin-block-start: 0; }
@@ -27,3 +26,10 @@
 .mpg__link { border: 0; background: none; padding: 0; font: inherit; color: var(--k-text-brand); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
 .mpg__cta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); font-size: var(--k-text-sm); color: var(--k-text-secondary); border: 1px dashed var(--k-border-secondary); border-radius: var(--k-radius-lg); padding: var(--k-space-2) var(--k-space-3); }
 .mpg__cta code { font: 12.5px var(--k-font-mono); color: var(--k-text-primary); }
+.mpg__stat { font: 600 12px var(--k-font-mono); }
+.mpg__stat .add { color: var(--k-text-success); } .mpg__stat .del { color: var(--k-text-error); }
+.mpg__toggle { display: inline-flex; align-items: center; gap: 0.35rem; font-size: var(--k-text-sm); color: var(--k-text-secondary); cursor: pointer; }
+.mpg__toggle input { accent-color: var(--k-bg-brand); margin: 0; }
+/* کد طولانی در نمای کنارهم مثل GitHub شکسته می‌شود تا دو طرف همیشه روبه‌روی هم بمانند */
+.mpg__pane--result .kmv-diff table { font-size: 12.5px; }
+

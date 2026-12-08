@@ -55,6 +55,13 @@ export function splitDiff(oldText, newText, { context = 3 } = {}) {
   return blocks;
 }
 
+/** شمار خط‌های افزوده و حذف‌شده (مثل +۱۲ −۸ در GitHub) */
+export function diffStat(oldText, newText) {
+  let add = 0, del = 0;
+  for (const [t] of lineDiff(oldText.split("\n"), newText.split("\n"))) { if (t === "+") add++; else if (t === "-") del++; }
+  return { add, del };
+}
+
 /** بخش عوض‌شدهٔ یک خط (پیشوند و پسوند مشترک بیرون) برای برجسته‌کردن درون خط */
 function inline(t, other) {
   if (other == null) return codeHtml(t);
@@ -73,9 +80,10 @@ const cellClass = (c) => (c ? (c.k === "+" ? "add" : c.k === "-" ? "del" : "ctx"
 /**
  * HTML جدول diff.
  * @param {string} oldText @param {string} newText
- * @param {{ mode?: "split"|"unified", context?: number }} [o]
+ * @param {{ mode?: "split"|"unified", context?: number, labels?: [string, string] }} [o]
+ *   labels: عنوان ستون قبل و بعد (مثلاً نام فایل یا کتابخانه)، در سر جدول و چسبان
  */
-export function diffHtml(oldText, newText, { mode = "split", context = 3 } = {}) {
+export function diffHtml(oldText, newText, { mode = "split", context = 3, labels } = {}) {
   if (oldText === newText) return `<p class="kmv-empty">تغییری نیست.</p>`;
   const blocks = splitDiff(oldText, newText, { context });
   const gap = (n, cols) => `<tr class="kmv-gap"><td colspan="${cols}">⋯ ${fa(n)} خط بدون تغییر</td></tr>`;
@@ -92,7 +100,8 @@ export function diffHtml(oldText, newText, { mode = "split", context = 3 } = {})
       }
       flush();
     }
-    return `<div class="kmv-diff" dir="ltr"><table class="unified"><tbody>${body.join("")}</tbody></table></div>`;
+    const head = labels ? `<thead><tr><th colspan="3"><span class="del">${esc(labels[0])}</span> → <span class="add">${esc(labels[1])}</span></th></tr></thead>` : "";
+    return `<div class="kmv-diff" dir="ltr"><table class="unified">${head}<tbody>${body.join("")}</tbody></table></div>`;
   }
   for (const b of blocks) {
     if (b.kind === "gap") { body.push(gap(b.count, 4)); continue; }
@@ -101,7 +110,8 @@ export function diffHtml(oldText, newText, { mode = "split", context = 3 } = {})
       body.push(`<tr${r ? ` data-line="${r.n}"` : ""}><td class="n ${lc}">${l ? l.n : ""}</td><td class="c ${lc}">${l ? (l.k === " " ? codeHtml(l.t) : inline(l.t, r?.t)) : ""}</td><td class="n ${rc}">${r ? r.n : ""}</td><td class="c ${rc}">${r ? (r.k === " " ? codeHtml(r.t) : inline(r.t, l?.t)) : ""}</td></tr>`);
     }
   }
-  return `<div class="kmv-diff" dir="ltr"><table class="split"><colgroup><col class="cn"><col><col class="cn"><col></colgroup><tbody>${body.join("")}</tbody></table></div>`;
+  const head = labels ? `<thead><tr><th colspan="2" class="del">${esc(labels[0])}</th><th colspan="2" class="add">${esc(labels[1])}</th></tr></thead>` : "";
+  return `<div class="kmv-diff" dir="ltr"><table class="split"><colgroup><col class="cn"><col><col class="cn"><col></colgroup>${head}<tbody>${body.join("")}</tbody></table></div>`;
 }
 
 /**
@@ -164,6 +174,13 @@ export const VIEW_CSS = `
 .kmv-diff .s { display: inline-block; width: 1.1em; color: var(--kmv-muted); user-select: none; }
 .kmv-diff mark { background: var(--kmv-add-strong); color: inherit; border-radius: 3px; }
 .kmv-diff td.del mark, .kmv-diff tr.del mark { background: var(--kmv-del-strong); }
+.kmv-diff table.split td.c.empty, .kmv-diff table.split td.n.empty { background: repeating-linear-gradient(135deg, var(--kmv-soft) 0 6px, transparent 6px 12px); }
+.kmv-diff table.split tr > td:nth-child(3) { border-left: 1px solid var(--kmv-line); }
+.kmv-diff thead th { position: sticky; top: 0; z-index: 1; background: var(--kmv-soft); color: var(--kmv-fg); font: 600 12px/2.2 var(--kmv-mono); text-align: left; padding: 0 .75em; border-bottom: 1px solid var(--kmv-line); }
+.kmv-diff thead th.del::before, .kmv-diff thead span.del::before { content: "− "; color: var(--kmv-todo); }
+.kmv-diff thead th.add::before, .kmv-diff thead span.add::before { content: "+ "; color: var(--k-text-success, #15803d); }
+.kmv-diff table.split thead th.add { border-left: 1px solid var(--kmv-line); }
+.kmv-diff tr:hover td.n { color: var(--kmv-fg); opacity: 1; }
 .kmv-diff tr.kmv-gap td { background: var(--kmv-soft); color: var(--kmv-muted); text-align: center; font-size: 11.5px; padding: .15em; }
 .kmv-diff tr.flash td { animation: kmv-flash 1.4s ease-out; }
 @keyframes kmv-flash { from { box-shadow: inset 0 0 0 2px var(--kmv-brand); } to { box-shadow: inset 0 0 0 2px transparent; } }

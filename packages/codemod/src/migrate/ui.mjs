@@ -92,7 +92,7 @@ export async function startUi({ run, from, dryRun = false, force = false, port =
         const ctx = url.searchParams.get("context") === "all" ? Infinity : 3;
         return json(200, {
           ...fileJson(f),
-          diffHtml: f.r.changed ? diffHtml(f.r.original, f.r.code, { mode, context: ctx }) : `<p class="kmv-empty">این فایل تغییر خودکار ندارد؛ فقط کار دستی دارد.</p>`,
+          diffHtml: f.r.changed ? diffHtml(f.r.original, f.r.code, { mode, context: ctx, labels: [`${f.r.path} · ${label}`, `${f.r.path} · کاشی`] }) : `<p class="kmv-empty">این فایل تغییر خودکار ندارد؛ فقط کار دستی دارد.</p>`,
           manualHtml: manualHtml(f.r.manual, { showFile: false, href: (m) => editorHref(f.r.file, m.line) }),
           changeList: f.r.changes.map((c) => ({ line: c.line, message: c.message, rule: c.rule })),
         });

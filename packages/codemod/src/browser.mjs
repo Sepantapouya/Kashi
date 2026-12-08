@@ -6,7 +6,7 @@ export { migrateSource, LIBRARIES } from "./migrate/index.mjs";
 export { migrateSources, projectFacts } from "./migrate/batch.mjs";
 export { buildReport } from "./migrate/report.mjs";
 export { unifiedDiff } from "./migrate/diff.mjs";
-export { splitDiff, diffHtml, manualHtml, summaryHtml, codeHtml, VIEW_CSS, esc, fa } from "./migrate/view.mjs";
+export { splitDiff, diffStat, diffHtml, manualHtml, summaryHtml, codeHtml, VIEW_CSS, esc, fa } from "./migrate/view.mjs";
 
 /**
  * مهاجرت یک تکه کد (یا چند فایل) در حافظه با همان دو گذر CLI، به‌همراه گزارش.
