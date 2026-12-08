@@ -886,10 +886,6 @@ const cardMedia = {
   finalize(ctx) { if (!ctx.has("alt")) ctx.todo("تصویر کارت alt ندارد"); },
 };
 
-function avatarSize(px) {
-  if (typeof px !== "number") return null;
-  return px <= 24 ? "xs" : px <= 32 ? "sm" : px <= 40 ? "md" : px <= 48 ? "lg" : px <= 64 ? "xl" : "2xl";
-}
 const avatar = {
   to: "Avatar",
   pass: (n) => DOM_PASS(n) && n !== "style",

@@ -66,17 +66,7 @@ export async function runMigrate(argv) {
   if (opts.interactive && writing) {
     if (!process.stdin.isTTY) { console.error("✗ --interactive ترمینال تعاملی می‌خواهد"); return 2; }
     const rl = createInterface({ input: process.stdin, output: process.stderr });
-    accepted = [];
-    let all = false;
-    for (const r of changed) {
-      if (all) { accepted.push(r); continue; }
-      process.stderr.write("\n" + unifiedDiff(r.original, r.code, r.path, { color: true }));
-      const manual = r.manual.filter((m) => m.severity !== "review").length;
-      const ans = (await rl.question(`${r.path}: ${r.changes.length} تبدیل${manual ? `، ${manual} کار دستی` : ""}. بنویسم؟ [y]es / [n]o / [a]ll / [q]uit `)).trim().toLowerCase();
-      if (ans === "q") break;
-      if (ans === "a") { all = true; accepted.push(r); }
-      else if (ans === "y" || ans === "yes" || ans === "") accepted.push(r);
-    }
+    accepted = await pickInteractive(changed, ...terminalIO(rl, process.stderr));
     rl.close();
   }
 
@@ -106,4 +96,28 @@ export async function runMigrate(argv) {
   log(`\n@kashi-ui/codemod ${VERSION} · ${opts.from === "mui" ? "MUI" : "Ant Design"} ← کاشی${opts.dryRun ? " (اجرای آزمایشی، چیزی نوشته نشد)" : `، ${accepted.length} فایل نوشته شد`}`);
   log(reportText(report));
   return results.some((r) => r.error) ? 1 : 0;
+}
+
+/**
+ * پرسش فایل‌به‌فایل در --interactive: diff رنگی، تعداد تبدیل و کار دستی، و پاسخ y / n / a / q.
+ * ask(question) پاسخ کاربر را برمی‌گرداند و write(text) diff را چاپ می‌کند؛ جدا تا بی‌ترمینال هم تست شود.
+ */
+export async function pickInteractive(changed, ask, write) {
+  const accepted = [];
+  let all = false;
+  for (const r of changed) {
+    if (all) { accepted.push(r); continue; }
+    write("\n" + unifiedDiff(r.original, r.code, r.path, { color: true }));
+    const manual = r.manual.filter((m) => m.severity !== "review").length;
+    const ans = (await ask(`${r.path}: ${r.changes.length} تبدیل${manual ? `، ${manual} کار دستی` : ""}. بنویسم؟ [y]es / [n]o / [a]ll / [q]uit `)).trim().toLowerCase();
+    if (ans === "q") break;
+    if (ans === "a") { all = true; accepted.push(r); }
+    else if (ans === "y" || ans === "yes" || ans === "") accepted.push(r);
+  }
+  return accepted;
+}
+
+/** پرسش و چاپ برای pickInteractive روی یک readline و یک جریان خروجی */
+export function terminalIO(rl, out) {
+  return [(q) => rl.question(q), (t) => out.write(t)];
 }

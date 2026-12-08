@@ -54,7 +54,6 @@ export function literalOf(e) {
     default: return undefined;
   }
 }
-export const isDynamic = (attr) => attr && staticValue(attr) === undefined;
 /** عبارت درون prop (گره)؛ برای رشتهٔ ساده خود StringLiteral */
 export function exprOf(attr) {
   const v = attr?.value;
@@ -75,27 +74,6 @@ export const DOM_PASS = (name) =>
 export const KEY_ONLY = (name) => name === "key";
 export const KEY_CLASS = (name) => name === "key" || name === "className";
 
-/**
- * تبدیل یک عنصر بر پایهٔ spec:
- *   to: نام کامپوننت کاشی (یا تگ HTML با html: true)
- *   pass(name): propهایی که بی‌تغییر می‌مانند
- *   props: { name: (ctx, attr) => void }  تبدیل هر prop؛ Unsupported یعنی «مطمئن نیستم»
- *   finalize(ctx): ترکیب‌ها و propهای اجباری
- *   children(ctx): بازنویسی فرزندان (اختیاری)
- *   style: true اگر sx/style روی ریشهٔ DOM می‌نشیند
- * خروجی: true اگر تبدیل شد؛ وگرنه دلیل (رشته)
- */
-export function convertElement(fm, el, spec, opts = {}) {
-  try {
-    const b = buildElement(fm, el, spec, opts);
-    commitBuilt(fm, el, b);
-    return true;
-  } catch (e) {
-    if (e instanceof Unsupported) return e.message;
-    throw e;
-  }
-}
-
 /** ثبت نتیجهٔ buildElement روی کل بازهٔ عنصر (یا بازهٔ دلخواه) */
 export function commitBuilt(fm, el, b, range = el) {
   const tx = fm.tx();
@@ -107,7 +85,16 @@ export function commitBuilt(fm, el, b, range = el) {
   tx.commit();
 }
 
-/** همهٔ propها و فرزندان را بررسی و متن تازهٔ عنصر را می‌سازد؛ Unsupported اگر جایی مطمئن نیست */
+/**
+ * همهٔ propها و فرزندان را بررسی و متن تازهٔ عنصر را می‌سازد؛ Unsupported اگر جایی مطمئن نیست.
+ * spec:
+ *   to: نام کامپوننت کاشی (یا تگ HTML با html: true)
+ *   pass(name): propهایی که بی‌تغییر می‌مانند
+ *   props: { name: (ctx, attr) => void }  تبدیل هر prop؛ Unsupported یعنی «مطمئن نیستم»
+ *   finalize(ctx): ترکیب‌ها و propهای اجباری
+ *   children(ctx): بازنویسی فرزندان (اختیاری)
+ *   style: true اگر sx/style روی ریشهٔ DOM می‌نشیند
+ */
 export function buildElement(fm, el, spec, { rule, sxToStyle, extraAttrs = [], extraConsumes = [] } = {}) {
   const opening = el.openingElement;
   const name = jsxName(opening.name);
@@ -195,7 +182,6 @@ export class ElementCtx {
   rename(attr, newName) { this.out.push(attr.value ? `${newName}=${this.fm.renderedNode(attr.value)}` : newName); }
   removeOut(name) { this.out = this.out.filter((x) => !(x === name || x.startsWith(name + "="))); }
   has(name) { return this.attrs.has(name); }
-  value(name) { return staticValue(this.attrs.get(name)); }
   /** متن عبارت prop (رندرشده)؛ برای رشته "\"…\"" */
   exprText(attr) {
     const e = exprOf(attr);
@@ -243,11 +229,6 @@ export class ElementCtx {
     const r = rootIdent(child.openingElement.name);
     if (r) this.consumed.push(r);
     if (child.closingElement) { const c = rootIdent(child.closingElement.name); if (c) this.consumed.push(c); }
-  }
-  childrenText() {
-    const el = this.el;
-    if (!el.closingElement) return "";
-    return this.fm.rendered(el.openingElement.end, el.closingElement.start);
   }
 }
 

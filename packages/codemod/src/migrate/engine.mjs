@@ -469,8 +469,6 @@ function isReference(n, parent, key) {
 class Tx {
   constructor(fm) { this.fm = fm; this.edits = []; this.consumes = []; this.logs = []; this.followUps = []; }
   replace(start, end, text) { this.edits.push({ start, end, text }); return this; }
-  replaceNode(node, text) { return this.replace(node.start, node.end, text); }
-  insert(at, text) { this.edits.push({ start: at, end: at, text }); return this; }
   consume(identNode) {
     const b = this.fm.bindings.get(identNode.name);
     if (b) this.consumes.push([b, identNode]);

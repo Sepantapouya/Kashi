@@ -19,6 +19,8 @@ function sweep(from, specs, importFor) {
     test(`${from} ${name}: ${props.length} prop × ${VALUES.length} مقدار بدون شکستن`, () => {
       const root = name.split(".")[0];
       const els = props.flatMap((p) => VALUES.map((v) => `      <${name} ${p}=${v}>متن</${name}>`));
+      // propهای DOM معمولی (بدون نگاشت) از pass هر کامپوننت رد می‌شوند
+      els.push(`      <${name} id="x" data-testid="t" className="c" aria-describedby="d">متن</${name}>`);
       const code = `import { useState } from "react";\n${importFor(root)}\n\nexport function Sweep() {\n  const [dyn] = useState(1);\n  return (\n    <>\n${els.join("\n")}\n    </>\n  );\n}\n`;
       const { outputs } = migrateSources(from, [{ file: `${root}.tsx`, code }]);
       const [r] = outputs;

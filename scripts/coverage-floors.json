@@ -2,7 +2,7 @@
   "persian": {
     "lines": 99,
     "branches": 93,
-    "functions": 55
+    "functions": 58
   },
   "schemas": {
     "lines": 100,
@@ -40,8 +40,8 @@
     "functions": 100
   },
   "codemod": {
-    "lines": 89,
-    "branches": 75,
+    "lines": 97,
+    "branches": 80,
     "functions": 100
   },
   "mcp": {
