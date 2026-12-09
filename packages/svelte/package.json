@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/svelte",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "description": "کامپوننت‌های Svelte 5 کاشی با bind:value: فیلدهای فارسی، تقویم شمسی، فرم نشانی، نقشهٔ ایران و بیشتر، روی وب کامپوننت‌های @kashi-ui/elements",
   "type": "module",
   "svelte": "./src/index.js",
@@ -23,10 +23,10 @@
     "test": "node --conditions=browser --test test/*.test.mjs"
   },
   "dependencies": {
-    "@kashi-ui/elements": "^2.31.0"
+    "@kashi-ui/elements": "^2.32.0"
   },
   "peerDependencies": {
-    "@kashi-ui/css": "^2.31.0",
+    "@kashi-ui/css": "^2.32.0",
     "svelte": "^5.0.0"
   },
   "devDependencies": {
