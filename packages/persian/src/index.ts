@@ -1,4 +1,4 @@
-export { toFaDigits, toEnDigits, onlyDigits, formatNumber } from "./digits.js";
+export { toFaDigits, toEnDigits, onlyDigits, formatNumber, parseNumber } from "./digits.js";
 export type { FormatNumberOptions } from "./digits.js";
 export {
   JALALI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT, JALALI_MONTHS_EN, WEEKDAYS_EN, WEEKDAYS_SHORT_EN,

@@ -34,15 +34,17 @@ export function formatRelative(date: Date, { now = new Date(), locale = "fa", di
   };
 
   if (abs < 45_000) return en ? "just now" : "همین الان";
-  if (abs < HOUR) return say(Math.max(1, Math.round(abs / MIN)), "دقیقه");
+  const mins = Math.max(1, Math.round(abs / MIN));
+  if (abs < HOUR && mins < 60) return say(mins, "دقیقه");
 
   const days = Math.round((startOfDay(date) - startOfDay(now)) / DAY);
-  if (abs < 6 * HOUR || days === 0) return say(Math.round(abs / HOUR), "ساعت");
+  if (abs < 6 * HOUR || days === 0) return say(Math.max(1, Math.round(abs / HOUR)), "ساعت");
   if (days === -1) return en ? "yesterday" : "دیروز";
   if (days === 1) return en ? "tomorrow" : "فردا";
   const d = Math.abs(days);
   if (d < 7) return say(d, "روز");
   if (d < 30) return say(Math.round(d / 7), "هفته");
-  if (d < 365) return say(Math.max(1, Math.round(d / 30.44)), "ماه");
-  return say(Math.round(d / 365.25), "سال");
+  const months = Math.max(1, Math.round(d / 30.44));
+  if (months < 12) return say(months, "ماه");
+  return say(Math.max(1, Math.round(d / 365.25)), "سال");
 }

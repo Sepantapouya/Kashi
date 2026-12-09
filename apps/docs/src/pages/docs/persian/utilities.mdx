@@ -57,12 +57,14 @@ formatRelative(date);   // «همین الان»، «۵ دقیقه پیش»، «
 ## ارقام و اعداد
 
 ```ts
-import { toFaDigits, toEnDigits, onlyDigits, formatNumber } from "@kashi-ui/persian";
+import { toFaDigits, toEnDigits, onlyDigits, formatNumber, parseNumber } from "@kashi-ui/persian";
 
 toFaDigits(1403);              // "۱۴۰۳"
 toEnDigits("۰۹۱۲ ٣٤٥");        // "0912 345"  (ارقام عربی هم)
 onlyDigits("۰۹۱۲-۳۴۵ 67");     // "091234567"
 formatNumber(1250000);         // "۱٬۲۵۰٬۰۰۰"
+formatNumber(1234.5);          // "۱٬۲۳۴٫۵"  (ممیز فارسی)
+parseNumber("−۱٬۲۵۰٫۵");       // -1250.5   (متن بدون رقم: null)
 ```
 
 `toEnDigits` را همیشه پیش از ذخیرهٔ ورودی کاربر استفاده کنید؛ کاربر ایرانی ممکن است با هر دو صفحه‌کلید تایپ کند.

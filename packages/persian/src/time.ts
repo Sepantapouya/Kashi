@@ -8,7 +8,8 @@ export interface Time {
 /** «۹:۵»، «0930» یا «21:45» → { hours, minutes }؛ نامعتبر → null */
 export function parseTime(value: string): Time | null {
   const s = value.trim();
-  if (!s) return null;
+  // متنی بدون هیچ رقمی (مثل «ساعت») زمان نیست؛ نباید «۰۰:۰۰» برگردد
+  if (!onlyDigits(s)) return null;
   const parts = s.split(/[:٫.،,\s]/).map(onlyDigits).filter(Boolean);
   let h: number, m: number;
   if (parts.length >= 2) [h, m] = [Number(parts[0]), Number(parts[1])];

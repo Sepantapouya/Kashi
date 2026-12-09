@@ -1,4 +1,4 @@
-import { formatNumber, normalizePersian, onlyDigits, toEnDigits, toFaDigits } from "@kashi-ui/persian";
+import { formatNumber, normalizePersian, parseNumber, toEnDigits, toFaDigits } from "@kashi-ui/persian";
 import { bool, define, digitsOf, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, uid } from "./base.js";
 
 const REMOVE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg>';
@@ -197,7 +197,7 @@ export class KashiNumberInput extends HTMLBase {
   private show(n: number | null) {
     if (n === null) return "";
     const s = this.hasAttribute("thousands") ? formatNumber(n, { digits: "latin" }) : String(n);
-    return digitsOf(this) === "latin" ? s : toFaDigits(s).replace(/,/g, "٬");
+    return digitsOf(this) === "latin" ? s : toFaDigits(s).replace(/,/g, "٬").replace(/\./g, "٫");
   }
 
   private render() {
@@ -212,10 +212,8 @@ export class KashiNumberInput extends HTMLBase {
     this.input = this.querySelector("input.k-input__control")!;
     this.querySelectorAll<HTMLButtonElement>(".k-number__step").forEach((b) => b.addEventListener("click", () => this.bump(Number(b.dataset.step))));
     this.input.addEventListener("input", () => {
-      const raw = this.input.value;
-      const d = onlyDigits(raw);
-      // هنگام تایپ محدود نمی‌شود تا عدد نیمه‌کاره پاک نشود؛ محدودسازی در blur و دکمه‌ها
-      this.set(d ? (/^\s*[-−]/.test(raw) ? -1 : 1) * Number(d) : null, false);
+      // هنگام تایپ محدود نمی‌شود تا عدد نیمه‌کاره پاک نشود؛ محدودسازی در blur و دکمه‌ها. «۱٫۵» اعشاری می‌ماند
+      this.set(parseNumber(this.input.value), false);
     });
     this.input.addEventListener("blur", () => {
       if (this.current !== null && this.current !== this.clamp(this.current)) this.set(this.clamp(this.current));
@@ -240,7 +238,9 @@ export class KashiNumberInput extends HTMLBase {
 
   private bump(k: number) {
     const step = this.num(this.getAttribute("step")) ?? 1;
-    this.set(this.clamp((this.current ?? this.min ?? 0) + k * step));
+    // گام اعشاری: ۰٫۱ + ۰٫۲ باید ۰٫۳ بماند
+    const places = Math.max(...[step, this.min ?? 0].map((x) => (Number.isInteger(x) ? 0 : (String(x).split(".")[1] ?? "").length)));
+    this.set(this.clamp(Number(((this.current ?? this.min ?? 0) + k * step).toFixed(places))));
   }
 
   private set(n: number | null, repaint = true) {
