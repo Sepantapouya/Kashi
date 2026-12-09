@@ -102,3 +102,10 @@ test("kashi-combobox: برجستهٔ جستجو روی همان کلمه، حت�
   type(c.querySelector('[role="combobox"]'), "رضا");
   assert.equal(c.querySelector('[role="option"] mark')?.textContent, "رضا");
 });
+
+test("kashi-slider: min برابر max نوار NaN ندارد و مقدار بیرون از بازه از ریل بیرون نمی‌زند", () => {
+  const s = mount('<kashi-slider label="s" min="5" max="5" value="5"></kashi-slider>');
+  assert.doesNotMatch(s.innerHTML, /NaN/);
+  const t = mount('<kashi-slider label="s" min="0" max="100" value="150"></kashi-slider>');
+  assert.doesNotMatch(t.innerHTML, /--_to:\s*1[1-9]\d%/);
+});

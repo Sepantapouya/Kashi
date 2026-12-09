@@ -46,7 +46,8 @@ export function Slider<V extends Val>({
   const [inner, setInner] = useState<Val>(defaultValue ?? (isRange ? [min, max] : min));
   const current = (value ?? inner) as Val;
   const [lo, hi] = Array.isArray(current) ? current : [min, current];
-  const pct = (n: number) => `${((n - min) / (max - min)) * 100}%`;
+  // min برابر max نوار را NaN می‌کرد و مقدار بیرون از بازه نوار را از ریل بیرون می‌برد
+  const pct = (n: number) => `${max > min ? Math.max(0, Math.min(100, ((n - min) / (max - min)) * 100)) : 0}%`;
   const M = useMessages({ common: faCommon, slider: faSlider });
   const { digits: D } = useKashiLocale();
   format ??= (x: number) => formatNumber(x, { digits: D });

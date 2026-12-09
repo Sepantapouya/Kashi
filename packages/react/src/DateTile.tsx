@@ -4,6 +4,7 @@ import { forwardRef, type HTMLAttributes } from "react";
 import { getIranHoliday, JALALI_MONTHS, jalaliWeekday, toFaDigits, toISODate, toJalali, WEEKDAYS, type HolidayOptions } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale } from "./KashiProvider.js";
+import { validDate } from "./utils.js";
 
 export interface DateTileProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   date: Date;
@@ -22,8 +23,10 @@ export const DateTile = forwardRef<HTMLTimeElement, DateTileProps>(function Date
   { date, holidays = true, gregorian = true, size = "md", className, ...rest },
   ref,
 ) {
-  const { jy, jm, jd } = toJalali(date);
   const { n, locale, months: MONTHS, weekdays: WD, friday: FRI } = useKashiLocale();
+  // تاریخ نامعتبر (مثلاً new Date("") از API) کل صفحه را نمی‌شکند؛ کاشی چیزی نشان نمی‌دهد
+  if (!validDate(date)) return null;
+  const { jy, jm, jd } = toJalali(date);
   const holiday = holidays ? getIranHoliday(date, holidays === true ? { locale } : { locale, ...holidays }) : null;
   const occasion = holiday && holiday !== FRI ? holiday : null;
   return (

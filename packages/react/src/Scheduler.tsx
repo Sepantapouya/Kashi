@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faScheduler } from "@kashi-ui/persian";
 import { SegmentedControl } from "./SegmentedControl.js";
+import { validDate } from "./utils.js";
 
 export interface SchedulerEvent {
   id: string;
@@ -94,7 +95,7 @@ export function Scheduler({
   const S = M.scheduler;
   const [innerDate, setInnerDate] = useState(() => day0(defaultDate ?? new Date()));
   const [innerView, setInnerView] = useState(defaultView);
-  const anchor = day0(date ?? innerDate);
+  const anchor = day0(validDate(date) ?? innerDate);
   const mode = view ?? innerView;
   const [now, setNow] = useState(() => nowProp ?? new Date());
   useEffect(() => {

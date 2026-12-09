@@ -43,6 +43,8 @@ export interface HolidayOptions {
 
 /** نام تعطیلی آن روز یا null؛ جمعه‌ها «جمعه» */
 export function getIranHoliday(date: Date, { extra = {}, friday = true, locale = "fa" }: HolidayOptions = {}): string | null {
+  // تاریخ نامعتبر تعطیلی ندارد؛ پرتاب خطا تقویم و برنامه‌ریز را از کار می‌انداخت
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return null;
   const { jm, jd } = toJalali(date);
   const iso = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
   const fixed = (locale === "en" ? IRAN_FIXED_HOLIDAYS_EN : IRAN_FIXED_HOLIDAYS)[`${jm}-${jd}`];

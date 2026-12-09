@@ -227,7 +227,8 @@ bool _luhn(String d) {
 /// A 16-digit card number with a valid Luhn checksum.
 bool isValidCardNumber(String value) {
   final n = onlyDigits(value);
-  return RegExp(r'^\d{16}$').hasMatch(n) && _luhn(n);
+  // 16 repeated digits (0000 0000 ...) pass Luhn but are not a real card
+  return RegExp(r'^\d{16}$').hasMatch(n) && !RegExp(r'^(\d)\1{15}$').hasMatch(n) && _luhn(n);
 }
 
 /// The bank from the first six digits, or null.

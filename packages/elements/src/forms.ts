@@ -279,7 +279,8 @@ export class KashiSlider extends HTMLBase {
     const range = this.isRange;
     const name = this.getAttribute("name");
     const off = this.hasAttribute("disabled");
-    const pct = (n: number) => `${((n - this.min) / (this.max - this.min)) * 100}%`;
+    // min برابر max نوار را NaN می‌کرد و مقدار بیرون از بازه نوار را از ریل بیرون می‌برد
+    const pct = (n: number) => `${this.max > this.min ? Math.max(0, Math.min(100, ((n - this.min) / (this.max - this.min)) * 100)) : 0}%`;
     const input = (which: "lo" | "hi") => {
       const v = which === "lo" ? this.lo : this.hi;
       const n = name ? (range ? `${name}_${which === "lo" ? "min" : "max"}` : name) : "";
