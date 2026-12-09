@@ -23,6 +23,7 @@ const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDat
  */
 export function formatRelative(date: Date, { now = new Date(), locale = "fa", digits = locale === "en" ? "latin" : "fa" }: RelativeOptions = {}): string {
   const en = locale === "en";
+  if (Number.isNaN(date.getTime()) || Number.isNaN(now.getTime())) return "";
   const diff = date.getTime() - now.getTime();
   const past = diff < 0;
   const abs = Math.abs(diff);

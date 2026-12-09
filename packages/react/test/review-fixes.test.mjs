@@ -78,3 +78,38 @@ test("DataTable: ویرایش عدد با ممیز فارسی عدد ذخیره 
   assert.deepEqual(edits, [1250.5]);
   await act(async () => root.unmount());
 });
+
+test("کامپوننت‌های تاریخ با Date نامعتبر خراب نمی‌شوند", () => {
+  const bad = new Date("");
+  assert.doesNotThrow(() => render(h(K.DatePicker, { label: "t", value: bad, name: "d" })));
+  assert.match(render(h(K.DatePicker, { label: "t", value: bad, name: "d" })), /<input type="hidden" name="d" value=""\/>/);
+  assert.doesNotThrow(() => render(h(K.Calendar, { value: bad })));
+  assert.doesNotThrow(() => render(h(K.Calendar, { range: { start: bad, end: null } })));
+  assert.doesNotThrow(() => render(h(K.DateRangePicker, { label: "t", value: { start: bad, end: bad } })));
+  assert.equal(render(h(K.RelativeTime, { date: bad })), "<time></time>");
+});
+
+test("OtpInput: چسباندن متن پیامک، کد را برمی‌دارد", async () => {
+  const done = [];
+  const { box, root } = await mount(h(K.OtpInput, { label: "کد", onComplete: (c) => done.push(c) }));
+  const input = box.querySelector("input");
+  const paste = new win.Event("paste", { bubbles: true, cancelable: true });
+  paste.clipboardData = { getData: () => "کد تأیید شما: ۴۸۲۹۱۵" };
+  await act(async () => input.dispatchEvent(paste));
+  assert.equal(paste.defaultPrevented, true);
+  assert.deepEqual(done, ["482915"]);
+  assert.equal(input.value, "482915");
+  await act(async () => root.unmount());
+});
+
+test("toast: نمایش دوباره با همان id پس از بستن، پاک نمی‌شود", async () => {
+  const { box, root } = await mount(h(K.Toaster));
+  await act(async () => { K.toast({ id: "save", title: "در حال ذخیره" }); });
+  await act(async () => { K.toast.dismiss("save"); K.toast({ id: "save", title: "ذخیره شد" }); });
+  await act(async () => new Promise((r) => setTimeout(r, 300)));
+  assert.match(box.textContent, /ذخیره شد/);
+  await act(async () => { K.toast.dismiss("save"); });
+  await act(async () => new Promise((r) => setTimeout(r, 300)));
+  assert.doesNotMatch(box.textContent, /ذخیره شد/);
+  await act(async () => root.unmount());
+});

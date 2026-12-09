@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, type HTMLAttributes } from "react";
+import { validDate } from "./utils.js";
 import { formatJalali, formatRelative } from "@kashi-ui/persian";
 import { useKashiLocale } from "./KashiProvider.js";
 
@@ -21,6 +22,7 @@ export function RelativeTime({ date, digits, refresh = 60_000, ...rest }: Relati
     const t = setInterval(() => setNow(new Date()), refresh);
     return () => clearInterval(t);
   }, [refresh]);
+  if (!validDate(date)) return <time {...rest} />;
   return (
     <time dateTime={date.toISOString()} title={formatJalali(date, { style: "full", digits, locale })} {...rest}>
       {formatRelative(date, { now, digits, locale })}

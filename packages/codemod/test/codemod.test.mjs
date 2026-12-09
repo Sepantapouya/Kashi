@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -66,4 +66,13 @@ test("CLI: --dry چیزی نمی‌نویسد و بدون آن فایل عوض �
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("cli: a missing path gives a short message and exit code 1, not a stack trace", () => {
+  const cli = fileURLToPath(new URL("../src/cli.mjs", import.meta.url));
+  const r = spawnSync(process.execPath, [cli, "v3", "/no/such/kashi-path"], { encoding: "utf8" });
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /no such file or directory/);
+  assert.match(r.stderr, /1 path\(s\) not found/);
+  assert.doesNotMatch(r.stderr, /at .*cli\.mjs/);
 });

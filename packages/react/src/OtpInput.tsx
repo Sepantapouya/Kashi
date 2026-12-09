@@ -53,6 +53,14 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
 
   const sync = () => setCaret(Math.min(inputRef.current?.selectionStart ?? code.length, length));
 
+  const apply = (raw: string) => {
+    const next = onlyDigits(raw).slice(0, length);
+    if (value === undefined) setInner(next);
+    onChange?.(next);
+    setCaret(next.length);
+    if (next.length === length && next !== code) onComplete?.(next);
+  };
+
   return (
     <Field id={inputId} label={label} hint={hint} error={error} className={className}>
       <div className={cx("k-otp", size === "sm" && "k-otp--sm", !!error && "k-otp--invalid")} onClick={() => inputRef.current?.focus()}>
@@ -71,12 +79,15 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
           autoFocus={autoFocus}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(inputId, hint, error)}
-          onChange={(e) => {
-            const next = onlyDigits(e.target.value).slice(0, length);
-            if (value === undefined) setInner(next);
-            onChange?.(next);
-            setCaret(next.length);
-            if (next.length === length && next !== code) onComplete?.(next);
+          onChange={(e) => apply(e.target.value)}
+          onPaste={(e) => {
+            // متن پیامک («کد تأیید شما: ۴۸۲۹۱۵») از maxLength بلندتر است و مرورگر پیش از onChange کوتاهش می‌کند؛
+            // پس ارقام را خودمان از متن کامل برمی‌داریم
+            if (readOnly || disabled) return;
+            const digits = onlyDigits(e.clipboardData.getData("text"));
+            if (!digits) return;
+            e.preventDefault();
+            apply(digits);
           }}
           onSelect={sync}
           onKeyUp={sync}

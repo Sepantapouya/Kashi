@@ -6,6 +6,7 @@ import {
   formatJalali, getIranHoliday, jalaliMonthLength, jalaliWeekday, toFaDigits, toGregorian, toJalali,
 } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { validDate } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCalendar, faCommon } from "@kashi-ui/persian";
 
@@ -83,9 +84,9 @@ export function Calendar({
   ariaLabel ??= M.calendar.label;
   const id = useId();
   const [inner, setInner] = useState<Date | null>(defaultValue);
-  const selected = value !== undefined ? value : inner;
+  const selected = validDate(value !== undefined ? value : inner);
   const [today] = useState(() => startOfDay(new Date()));
-  const [focused, setFocused] = useState<Date>(() => clamp(startOfDay(range?.start ?? selected ?? today), min, max));
+  const [focused, setFocused] = useState<Date>(() => clamp(startOfDay(validDate(range?.start) ?? selected ?? today), min, max));
   const [hover, setHover] = useState<Date | null>(null);
   const moveFocus = useRef(autoFocus);
   const grid = useRef<HTMLTableElement>(null);
@@ -216,8 +217,8 @@ export function Calendar({
                 if (!d) return <td key={di} role="gridcell" />;
                 const isDisabled = disabled(d);
                 // حالت بازه
-                const rs = range?.start ? startOfDay(range.start) : null;
-                const re = range?.end ? startOfDay(range.end) : null;
+                const rs = validDate(range?.start) ? startOfDay(range!.start!) : null;
+                const re = validDate(range?.end) ? startOfDay(range!.end!) : null;
                 const previewEnd = rs && !re && hover ? hover : null;
                 const [lo, hi] = rs && (re || previewEnd) ? [rs, (re ?? previewEnd)!].sort((a, b) => +a - +b) : [null, null];
                 const inRange = !!lo && !!hi && d >= lo && d <= hi;

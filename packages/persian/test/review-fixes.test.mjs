@@ -81,3 +81,22 @@ test("fromISODate: سال‌های زیر ۱۰۰ همان سال‌اند، نه
   assert.equal(P.fromISODate("0050-01-01").getFullYear(), 50);
   assert.equal(P.fromISODate("0050-02-30"), null);
 });
+
+test("تاریخ نامعتبر: formatJalali و formatRelative متن خالی، toJalali خطای روشن", () => {
+  const bad = new Date("");
+  assert.equal(P.formatJalali(bad), "");
+  assert.equal(P.formatJalali(bad, { style: "full" }), "");
+  assert.equal(P.formatRelative(bad), "");
+  assert.throws(() => P.toJalali(bad), /Invalid Date/);
+});
+
+test("fixPersianText: رقم داخل نشانی، ایمیل و کد لاتین دست نمی‌خورد", () => {
+  const fix = (t) => P.fixPersianText(t).text;
+  assert.equal(fix("سایت example.com/page2 را ببینید"), "سایت example.com/page2 را ببینید");
+  assert.equal(fix("ایمیل a1@b.ir را"), "ایمیل a1@b.ir را");
+  assert.equal(fix("کد SKU_12 موجود"), "کد SKU_12 موجود");
+  assert.equal(fix("از 2 تا 3 ساعت"), "از ۲ تا ۳ ساعت");
+  // تاریخ و ساعت یکجا تبدیل می‌شوند، نه تکه‌تکه
+  assert.equal(fix("تاریخ 1403/05/12 است"), "تاریخ ۱۴۰۳/۰۵/۱۲ است");
+  assert.equal(fix("ساعت 12:30 است"), "ساعت ۱۲:۳۰ است");
+});

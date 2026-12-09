@@ -114,6 +114,7 @@ export function isValidJalaliDate(jy: number, jm: number, jd: number): boolean {
 
 /** تاریخ میلادی (Date، به وقت محلی) → شمسی */
 export function toJalali(date: Date): JalaliDate {
+  if (Number.isNaN(date.getTime())) throw new RangeError("toJalali: Invalid Date");
   return d2j(g2d(date.getFullYear(), date.getMonth() + 1, date.getDate()));
 }
 
@@ -138,6 +139,8 @@ export interface FormatJalaliOptions {
 }
 
 export function formatJalali(date: Date, { style = "numeric", locale = "fa", digits = locale === "en" ? "latin" : "fa" }: FormatJalaliOptions = {}): string {
+  // تاریخ نامعتبر (مثلاً new Date("") از دادهٔ سرور) متن خالی می‌شود، نه خطا
+  if (Number.isNaN(date.getTime())) return "";
   const { jy, jm, jd } = toJalali(date);
   const pad = (n: number) => String(n).padStart(2, "0");
   const en = locale === "en";

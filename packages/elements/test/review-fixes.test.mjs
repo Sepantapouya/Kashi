@@ -52,3 +52,16 @@ test("kashi-data-table: ویرایش عدد با ممیز فارسی عدد ذخ
   assert.deepEqual(got, { id: "1", column: "total", value: 1250.5 });
   assert.equal(t.querySelector(".k-table__editable").textContent, "۱٬۲۵۰٫۵");
 });
+
+test("kashi-otp: چسباندن متن پیامک، کد را برمی‌دارد (maxlength کوتاهش نمی‌کند)", () => {
+  const el = mount('<kashi-otp length="6"></kashi-otp>');
+  const input = el.querySelector(".k-otp__input");
+  const done = [];
+  el.addEventListener("kashi-complete", (e) => done.push(e.detail.value));
+  const paste = new Event("paste", { bubbles: true, cancelable: true });
+  paste.clipboardData = { getData: () => "کد تأیید شما: ۴۸۲۹۱۵" };
+  input.dispatchEvent(paste);
+  assert.equal(paste.defaultPrevented, true);
+  assert.equal(input.value, "482915");
+  assert.deepEqual(done, ["482915"]);
+});

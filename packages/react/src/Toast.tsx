@@ -36,8 +36,10 @@ function dismiss(id: number | string) {
   items = items.map((t) => (t.id === id ? { ...t, closing: true } : t));
   emit();
   setTimeout(() => {
-    items = items.filter((t) => t.id !== id);
-    emit();
+    // اگر در این ۲۰۰ میلی‌ثانیه همان id دوباره نشان داده شد (closing: false)، اعلان تازه نباید پاک شود
+    const before = items.length;
+    items = items.filter((t) => t.id !== id || !t.closing);
+    if (items.length !== before) emit();
   }, 200);
 }
 
