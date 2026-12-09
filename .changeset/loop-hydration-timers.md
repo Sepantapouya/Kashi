@@ -1,0 +1,5 @@
+---
+"@kashi-ui/react": patch
+---
+
+`RelativeTime` and `Countdown` no longer cause hydration errors when the server's clock or time zone differs from the browser's (for example «۵ دقیقه پیش» on the server and «۶ دقیقه پیش» in the browser). `RelativeTime` re-renders with the browser's clock after hydration, and a `refresh` of `0`, a negative number, `Infinity` or a value above the `setInterval` limit no longer starts a busy loop (`0` now means "don't refresh").
