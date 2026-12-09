@@ -34,3 +34,11 @@ test("kashi-relative-time: بدون refresh هر دقیقه، و تغییر refr
   });
   assert.deepEqual(delays, [60_000, 5000]);
 });
+
+test("kashi-appointment-picker: step صفر یا منفی صفحه را قفل نمی‌کند و گام پیش‌فرض ۳۰ دقیقه می‌گیرد", () => {
+  for (const step of ["0", "-15", "-Infinity", "abc"]) {
+    const el = mount(`<kashi-appointment-picker start="2030-04-20" from="09:00" to="11:00" step="${step}"></kashi-appointment-picker>`);
+    assert.equal(el.querySelectorAll("[data-time]").length, 4, `step=${step}`);
+  }
+  document.body.replaceChildren();
+});
