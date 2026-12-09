@@ -19,8 +19,11 @@ String onlyDigits(String value) => toEnDigits(value).replaceAll(RegExp(r'\D'), '
 
 /// Thousands separators: `1250000` → `۱٬۲۵۰٬۰۰۰` (or `1,250,000` with `persianDigits: false`).
 String formatNumber(num value, {bool persianDigits = true}) {
-  final neg = value < 0;
-  final s = value.abs().round().toString();
+  // NaN and infinity have no digits (round() would throw); -0.4 rounds to 0, not "-0"
+  if (!value.isFinite) return '';
+  final rounded = value.round();
+  final neg = rounded < 0;
+  final s = rounded.abs().toString();
   final b = StringBuffer();
   for (var i = 0; i < s.length; i++) {
     if (i > 0 && (s.length - i) % 3 == 0) b.write(',');
@@ -375,8 +378,9 @@ String numberToWords(int value) {
 }
 
 /// `1250000` → `۱٬۲۵۰٬۰۰۰ تومان`.
-String formatMoney(num amount, {bool rial = false, bool showUnit = true, bool persianDigits = true}) =>
-    '${amount < 0 ? '−' : ''}${formatNumber(amount.abs(), persianDigits: persianDigits)}${showUnit ? (rial ? ' ریال' : ' تومان') : ''}';
+String formatMoney(num amount, {bool rial = false, bool showUnit = true, bool persianDigits = true}) => !amount.isFinite
+    ? '' // an empty field (NaN) is no text at all, not a lone «تومان»
+    : '${amount.round() < 0 ? '−' : ''}${formatNumber(amount.abs(), persianDigits: persianDigits)}${showUnit ? (rial ? ' ریال' : ' تومان') : ''}';
 
 // ---------- قبض: شناسهٔ قبض و شناسهٔ پرداخت (همان الگوی @kashi-ui/persian) ----------
 
