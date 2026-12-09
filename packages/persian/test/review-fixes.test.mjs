@@ -111,3 +111,26 @@ test("matchRange: اندیس روی متن اصلی، با اعراب، نیم�
   assert.equal(P.matchRange("تهران", "x"), null);
   assert.equal(P.matchRange("تهران", "  "), null);
 });
+
+// ── دور پنجم ─────────────────────────────────────────────────────────────────
+test("isValidCardNumber: ۱۶ رقم تکراری کارت نیست (۰۰۰۰ ۰۰۰۰ ۰۰۰۰ ۰۰۰۰ پذیرفته می‌شد)", () => {
+  assert.equal(P.isValidCardNumber("0000000000000000"), false);
+  assert.equal(P.isValidCardNumber("0000 0000 0000 0000"), false);
+  assert.equal(P.isValidCardNumber("6037991000000012"), true);
+});
+
+test("formatMoney: مبلغ نامعتبر متن خالی است، نه «تومان» تنها", () => {
+  assert.equal(P.formatMoney(NaN), "");
+  assert.equal(P.formatMoney(Infinity), "");
+  assert.equal(P.formatMoney(0), "۰ تومان");
+});
+
+test("getIranHoliday: تاریخ نامعتبر تعطیلی ندارد و خطا نمی‌دهد", () => {
+  assert.equal(P.getIranHoliday(new Date("x")), null);
+  assert.equal(P.getIranHoliday(new Date(2026, 2, 21)), "عید نوروز");
+});
+
+test("numberToWords: NaN خطای روشن می‌دهد، نه خطای داخلی BigInt", () => {
+  assert.throws(() => P.numberToWords(NaN), /numberToWords/);
+  assert.throws(() => P.numberToWords(Infinity), /numberToWords/);
+});

@@ -5,6 +5,7 @@ import { JALALI_MONTHS, WEEKDAYS, formatJalali, formatTime, getIranHoliday, pars
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faAppointment, faCommon } from "@kashi-ui/persian";
+import { validDate } from "./utils.js";
 
 export interface AppointmentSlot {
   /** ساعت به شکل HH:MM */
@@ -104,7 +105,7 @@ export function AppointmentPicker({
   digits ??= D;
   label ??= A.label;
   const n = (v: number | string) => (digits === "fa" ? toFaDigits(String(v)) : String(v));
-  const first = day(start ?? now);
+  const first = day(validDate(start) ?? now);
   const list = useMemo(() => Array.from({ length: days }, (_, i) => {
     const d = day(first, i);
     const isClosed = typeof closed === "function" ? closed(d) : closed ? !!getIranHoliday(d, { locale }) : false;
