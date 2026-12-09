@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/stylelint-plugin",
-  "version": "2.31.0",
+  "version": "2.32.0",
   "description": "لینتر RTL و فارسی برای Stylelint: خاصیت‌ها و مقدارهای منطقی به‌جای left/right با اصلاح خودکار، translateX، direction روی ریشه، متن فارسی در content، @apply کلاس‌های فیزیکی Tailwind و توکن‌های کاشی",
   "type": "module",
   "main": "./dist/index.js",
@@ -19,7 +19,7 @@
     "test": "node --test test/*.test.mjs && node --import ./test/use-stylelint-16.mjs test/rules.test.mjs"
   },
   "dependencies": {
-    "@kashi-ui/persian": "^2.31.0",
+    "@kashi-ui/persian": "^2.32.0",
     "postcss-value-parser": "^4.2.0"
   },
   "peerDependencies": {
