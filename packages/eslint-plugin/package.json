@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/eslint-plugin",
-  "version": "2.32.0",
+  "version": "2.32.1",
   "description": "لینتر فارسی و RTL برای ESLint: «ي/ك» عربی، نیم‌فاصله، ارقام و علامت‌های فارسی، Trojan Source، dir و lang، style و کلاس‌های Tailwind منطقی؛ با اصلاح خودکار",
   "type": "module",
   "main": "./dist/index.js",
@@ -26,7 +26,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@kashi-ui/persian": "^2.32.0"
+    "@kashi-ui/persian": "^2.32.1"
   },
   "peerDependencies": {
     "eslint": "^9.0.0 || ^10.0.0"
@@ -39,8 +39,8 @@
     "svelte-eslint-parser": "^1.0.0",
     "typescript": "^5.6.0",
     "tailwindcss": "^4.1.0",
-    "@kashi-ui/schemas": "^2.32.0",
-    "@kashi-ui/icons": "^2.32.0"
+    "@kashi-ui/schemas": "^2.32.1",
+    "@kashi-ui/icons": "^2.32.1"
   },
   "publishConfig": {
     "access": "public"
