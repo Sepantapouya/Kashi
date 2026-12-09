@@ -1,5 +1,11 @@
 # @kashi-ui/css
 
+## 2.32.0
+
+### Patch Changes
+
+- @kashi-ui/tokens@2.32.0
+
 ## 2.31.0
 
 ### Minor Changes
