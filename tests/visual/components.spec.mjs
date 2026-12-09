@@ -21,6 +21,19 @@ async function box(locator) {
   return { x: Math.round(r.x), y: Math.round(r.y), width: Math.round(r.width), height: Math.round(r.height) };
 }
 
+/**
+ * نمونه‌های client:visible تا دیده نشوند hydrate نمی‌شوند و عکس از HTML زمان build گرفته می‌شد؛
+ * یعنی «امروز» و نوبت‌های گذشتهٔ AppointmentPicker به ساعت ماشین build بسته بود و هر روز عکس فرق می‌کرد.
+ * نمونه دیده و منتظر hydrate همهٔ islandهایش می‌مانیم (Astro پس از hydrate ویژگی ssr را برمی‌دارد) تا تاریخ از ساعت ثابت تست بیاید.
+ */
+async function hydrated(locator) {
+  await locator.scrollIntoViewIfNeeded();
+  await locator.evaluate((el) => new Promise((done) => {
+    const check = () => (el.querySelector("astro-island[ssr]") ? requestAnimationFrame(check) : done());
+    check();
+  }));
+}
+
 test.beforeEach(async ({ page }, info) => {
   await page.clock.setFixedTime(new Date("2026-11-07T10:00:00+03:30"));
   const theme = info.project.name;
@@ -38,6 +51,7 @@ for (const path of pages) {
     const previews = page.locator(".demo__preview");
     const count = await previews.count();
     for (let i = 0; i < count; i++) {
+      await hydrated(previews.nth(i));
       await expect(page, `${path} نمونهٔ ${i + 1}`).toHaveScreenshot(`${path.replace("/", "-")}-${i + 1}.png`, { clip: await box(previews.nth(i)), fullPage: true });
     }
   });

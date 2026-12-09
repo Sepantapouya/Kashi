@@ -26,6 +26,10 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - name: Update Linux baselines
         run: npx playwright test --project=light --project=dark --update-snapshots=all || true
+      # عکس‌های تازه یک بار دیگر آزموده می‌شوند. «|| true» بالا تست‌هایی را که به عکس ربطی ندارند پنهان می‌کرد و
+      # عکس ناپایدار هم commit می‌شد و CI بعدی شکست می‌خورد. اگر این مرحله شکست بخورد هیچ عکسی commit نمی‌شود.
+      - name: Verify the new baselines
+        run: npx playwright test --project=light --project=dark
       - name: Commit
         run: |
           git config user.name "github-actions[bot]"
