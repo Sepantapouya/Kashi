@@ -658,7 +658,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     html: `<kashi-color-picker label="رنگ برند" value="#0b8077" name="brand"></kashi-color-picker>`,
     attrs: [
       ["value", "#0b8077", "#0b8077", "رنگ HEX"],
-      ["swatches", "«#0b8077 فیروزه‌ای, …»", "رنگ‌های کاشی", "رنگ‌های پیشنهادی؛ خالی برای هیچ"],
+      ["swatches", "«#0b8077 فیروزه‌ای, …»", "رنگ‌های کاشی", "رنگ‌های پیشنهادی؛ خالی برای هیچ"], // eslint-disable-line kashi/persian-punctuation -- قالب attribute: «,» جداکنندهٔ فهرست است
       ["show-contrast", "false", "", "بدون کنتراست با متن"],
       ["label / hint / name", "", "", "مثل بقیهٔ فیلدها"],
     ],
@@ -684,7 +684,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["data / labels / series", "JSON", "", "داده"],
       ["unit", "متن", "", "واحد کنار اعداد، مثل «سفارش»"],
       ["height", "طول CSS", "", "ارتفاع نمودار ستونی و خطی"],
-      ["variant / total-label / size", "pie / متن / پیکسل", "donut / جمع / 176", "نمودار دایره‌ای"],
+      ["variant / total-label / size", "pie / متن / پیکسل", "donut / جمع / 176", "نمودار دایره‌ای"], // eslint-disable-line kashi/persian-digits -- مقدار پیش‌فرض attribute، همان‌طور که در HTML نوشته می‌شود
       ["tone / area", "brand | success | error | neutral / false", "brand", "خط روند"],
     ],
     api: [["element.data / series / labels / values", "داده با JavaScript"], ["element.format", "قالب عدد: (n) => \"…\""]],
@@ -1501,7 +1501,7 @@ toFaDigits("1405"); // ۱۴۰۵</template>
 </kashi-gallery>`,
     note: "فرزندان `<img>` تصویرهای کوچک‌اند؛ `data-full` تصویر بزرگ و `data-caption` زیرنویس. در نمایش تمام‌صفحه کلیدهای جهت، Home و End، کشیدن انگشت و بزرگ‌نمایی کار می‌کنند.",
     attrs: [
-      ["columns / aspect", "عدد / نسبت", "خودکار / 1 / 1", "ستون‌ها و نسبت تصویرهای کوچک"],
+      ["columns / aspect", "عدد / نسبت", "خودکار / 1 / 1", "ستون‌ها و نسبت تصویرهای کوچک"], // eslint-disable-line kashi/persian-digits -- مقدار پیش‌فرض attribute، همان‌طور که در HTML نوشته می‌شود
       ["max", "عدد", "", "بقیه با «+n» روی آخری"],
       ["loop / thumbnails", "بولی / false", "", "از آخر به اول و بدون نوار تصویرهای کوچک"],
       ["images", "JSON", "", "به‌جای فرزندان: [{ src, alt, caption?, thumb? }]"],

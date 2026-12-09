@@ -53,6 +53,7 @@
 .k-navbar__pill {
   position: absolute;
   inset-block: 0.25rem;
+  /* stylelint-disable-next-line kashi/use-logical-properties -- --_pill-x با getBoundingClientRect از لبهٔ چپ اندازه گرفته می‌شود */
   left: 0;
   inline-size: var(--_pill-w);
   translate: var(--_pill-x) 0;

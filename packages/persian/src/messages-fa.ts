@@ -158,7 +158,7 @@ export const faPagination = { nav: "صفحه‌بندی", page: (n: string) => `
 
 export const faPassword = {
     title: "قدرت رمز", strength: (level: string) => `قدرت رمز: ${level}`, levels: ["ضعیف", "متوسط", "خوب", "قوی"], persian: "رمز حروف فارسی دارد؛ شاید صفحه‌کلید روی فارسی مانده است.",
-    length: (n: string) => `حداقل ${n} نویسه`, cases: "حروف بزرگ و کوچک انگلیسی", digit: "دست‌کم یک عدد", symbol: "دست‌کم یک نماد، مثل ! یا @", // fa-lint-ignore: «!» نمونهٔ نماد است، نه نشانهٔ تعجب
+    length: (n: string) => `حداقل ${n} نویسه`, cases: "حروف بزرگ و کوچک انگلیسی", digit: "دست‌کم یک عدد", symbol: "دست‌کم یک نماد، مثل ! یا @", // eslint-disable-line kashi/punctuation-spacing -- «!» نمونهٔ نماد است، نه نشانهٔ تعجب
     met: "، رعایت شده", unmet: "، رعایت نشده",
   };
 
@@ -180,7 +180,11 @@ export const faTextFix = {
     arabic: "حرف عربی", zwnj: "نیم‌فاصله", punctuation: "علامت", digits: "رقم", spacing: "فاصله",
   };
 
-export const faPlate = { label: "پلاک خودرو", first: "دو رقم اول پلاک", letter: "حرف پلاک", middle: "سه رقم پلاک", region: "کد استان", iran: "ایران" };
+export const faPlate = {
+  label: "پلاک خودرو", first: "دو رقم اول پلاک", letter: "حرف پلاک", middle: "سه رقم پلاک", region: "کد استان", iran: "ایران",
+  // انتخابگر حرف: نام رنگ پلاک‌های غیرسفید، برای صفحه‌خوان کنار هر حرف
+  colors: { white: "", yellow: "پلاک زرد", red: "پلاک قرمز", green: "پلاک سبز", khaki: "پلاک خاکی", blue: "پلاک آبی" },
+};
 
 export const faRating = { label: "امتیاز" };
 

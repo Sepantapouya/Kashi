@@ -2,6 +2,14 @@
  * ترتیب فیزیکی چپ‌به‌راست: نوار آبی (پرچم و I.R. IRAN) | دو رقم | حرف | سه رقم | «ایران» و کد استان
  * رنگ با data-type: private سفید، taxi/public/agricultural زرد، government قرمز، police سبز، army قهوه‌ای روشن، defense آبی روشن
  */
+/* رنگ زمینهٔ هر نوع پلاک، یک بار؛ پلاک و نقطهٔ رنگی فهرست حرف‌ها هر دو از این‌ها می‌خوانند */
+.k-plate, .k-plate__letters {
+  --_plate-yellow: #f7c600;
+  --_plate-red: #c8102e;
+  --_plate-green: #0b5d3b;
+  --_plate-khaki: #c9a46a;
+  --_plate-blue: #5aa7dc;
+}
 .k-plate {
   --_h: var(--k-plate-height, var(--k-plate-height-default));
   --_bg: #fff;
@@ -26,11 +34,11 @@
   overflow: hidden;
   transition: box-shadow var(--k-duration-fast);
 }
-.k-plate[data-type="taxi"], .k-plate[data-type="public"], .k-plate[data-type="agricultural"] { --_bg: #f7c600; }
-.k-plate[data-type="government"] { --_bg: #c8102e; --_ink: #fff; }
-.k-plate[data-type="police"] { --_bg: #0b5d3b; --_ink: #fff; }
-.k-plate[data-type="army"] { --_bg: #c9a46a; }
-.k-plate[data-type="defense"] { --_bg: #5aa7dc; --_ink: #fff; }
+.k-plate[data-type="taxi"], .k-plate[data-type="public"], .k-plate[data-type="agricultural"] { --_bg: var(--_plate-yellow); }
+.k-plate[data-type="government"] { --_bg: var(--_plate-red); --_ink: #fff; }
+.k-plate[data-type="police"] { --_bg: var(--_plate-green); --_ink: #fff; }
+.k-plate[data-type="army"] { --_bg: var(--_plate-khaki); }
+.k-plate[data-type="defense"] { --_bg: var(--_plate-blue); --_ink: #fff; }
 .k-plate:focus-within { box-shadow: var(--k-shadow-sm), var(--k-ring-brand); }
 .k-plate[data-invalid] { box-shadow: var(--k-shadow-sm), var(--k-ring-error); }
 
@@ -71,11 +79,13 @@
   text-align: center;
 }
 .k-plate__seg::placeholder { color: currentColor; opacity: 0.25; }
+/* حرف: دکمه‌ای که فهرست حرف‌ها را باز می‌کند (نه <select> مرورگر که در مک و iOS منوی خاکستری بزرگ خودش را نشان می‌داد) */
 .k-plate__letter {
-  appearance: none;
+  position: relative;
   box-sizing: border-box;
   block-size: 100%;
   min-block-size: 0;
+  min-inline-size: calc(var(--_h) * 0.7);
   /* حرف‌ها برعکسِ ارقام کمی پایین‌تر از وسط‌اند */
   padding: 0 calc(var(--_h) * 0.08) 0.16em;
   border: 0;
@@ -85,11 +95,98 @@
   font: inherit;
   font-size: calc(var(--_h) * 0.5);
   font-weight: var(--k-weight-bold);
+  line-height: 1;
   text-align: center;
-  text-align-last: center;
   cursor: pointer;
 }
-.k-plate__letter option { color: #111; background: #fff; }
+.k-plate__letter[data-empty] { color: color-mix(in srgb, currentColor 25%, transparent); }
+/* نشانهٔ کوچک «باز می‌شود» زیر حرف */
+.k-plate__letter::after {
+  content: "";
+  position: absolute;
+  inset-block-end: calc(var(--_h) * 0.07);
+  inset-inline-start: 50%;
+  translate: -50% 0;
+  border: calc(var(--_h) * 0.045) solid transparent;
+  border-block-start-color: currentColor;
+  border-block-end-width: 0;
+  opacity: 0.35;
+}
+.k-plate__letter[aria-expanded="true"] { background: rgb(0 0 0 / 0.07); }
+.k-plate__letter:disabled { cursor: not-allowed; }
+
+/* ظرف پلاک و فهرست حرف‌ها؛ پلاک overflow: hidden دارد، پس فهرست بیرون از آن است */
+.k-plate-picker {
+  position: relative;
+  display: inline-grid;
+  justify-self: start;
+  max-inline-size: 100%;
+}
+.k-plate__letters {
+  position: absolute;
+  inset-block-start: calc(100% + var(--k-space-1_5));
+  inset-inline: 0;
+  z-index: var(--k-z-dropdown);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--k-space-1);
+  margin: 0;
+  padding: var(--k-space-1_5);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-elevated);
+  color: var(--k-text-primary);
+  box-shadow: var(--k-shadow-lg);
+  outline: 0;
+  animation: k-pop-in var(--k-duration-fast) var(--k-ease-standard);
+}
+.k-plate__letters[hidden] { display: none; }
+.k-plate__letters:focus-visible { box-shadow: var(--k-shadow-lg), var(--k-ring-brand); }
+.k-plate__option {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 0;
+  block-size: var(--k-control-height-md);
+  border-radius: var(--k-radius-md);
+  font-size: var(--k-text-lg);
+  font-weight: var(--k-weight-semibold);
+  line-height: 1;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--k-duration-fast) var(--k-ease-standard);
+}
+.k-plate__option:hover, .k-plate__option[data-active] { background: var(--k-bg-hover); }
+.k-plate__option[data-active] { box-shadow: inset 0 0 0 2px var(--k-border-brand); }
+.k-plate__option[aria-selected="true"] { background: var(--k-bg-brand); color: var(--k-text-on-brand); }
+/* رنگ پلاک‌های غیرسفید: نقطهٔ کوچک گوشهٔ هر حرف (همان رنگ‌های بالای همین فایل) */
+.k-plate__option[data-color]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--k-space-1);
+  inset-inline-end: var(--k-space-1);
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  border-radius: var(--k-radius-full);
+  background: var(--_dot);
+  box-shadow: 0 0 0 1px var(--k-bg-elevated);
+}
+.k-plate__option[data-color="yellow"] { --_dot: var(--_plate-yellow); }
+.k-plate__option[data-color="red"] { --_dot: var(--_plate-red); }
+.k-plate__option[data-color="green"] { --_dot: var(--_plate-green); }
+.k-plate__option[data-color="khaki"] { --_dot: var(--_plate-khaki); }
+.k-plate__option[data-color="blue"] { --_dot: var(--_plate-blue); }
+/* زیر شبکه: حرف فعال و رنگ پلاکش، مثل «ت · پلاک زرد» */
+.k-plate__letters-hint {
+  grid-column: 1 / -1;
+  min-block-size: 1lh;
+  padding-inline: var(--k-space-1);
+  color: var(--k-text-tertiary);
+  font-size: var(--k-text-xs);
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-plate__letters { animation: none; }
+}
 .k-plate__seg:focus-visible, .k-plate__letter:focus-visible { background: rgb(0 0 0 / 0.07); }
 .k-plate[data-type="government"] :is(.k-plate__seg, .k-plate__letter):focus-visible,
 .k-plate[data-type="police"] :is(.k-plate__seg, .k-plate__letter):focus-visible,
@@ -111,4 +208,6 @@
 .k-plate__region .k-plate__seg { font-size: calc(var(--_h) * 0.48); padding-block-start: 0.1em; }
 @media (forced-colors: active) {
   .k-plate { border-color: CanvasText; }
+  .k-plate__option[data-active] { outline: 2px solid Highlight; }
+  .k-plate__option[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }

@@ -9,6 +9,7 @@ import { Field, describedBy } from "./Field.js";
 import { useIsomorphicLayoutEffect } from "./utils.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
+import { normalizePersian } from "@kashi-ui/persian";
 
 export interface SelectOption { value: string; label: ReactNode; disabled?: boolean }
 
@@ -40,7 +41,7 @@ const textOf = (node: ReactNode): string =>
   : Array.isArray(node) ? node.map(textOf).join("")
   : isValidElement(node) ? textOf((node.props as { children?: ReactNode }).children) : "";
 
-const norm = (s: string) => s.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/‌/g, " ").toLowerCase();
+const norm = (s: string) => normalizePersian(s).replace(/‌/g, " ").toLowerCase();
 
 /** گزینه‌ها از options یا از <option>/<optgroup> فرزند */
 function collect(options: SelectOption[] | undefined, children: ReactNode): Item[] {

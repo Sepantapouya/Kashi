@@ -1,0 +1,102 @@
+---
+layout: ../../layouts/Docs.astro
+title: مهاجرت از Ant Design
+seoTitle: "مهاجرت از Ant Design (antd) به کاشی با ابزار خودکار"
+description: پروژهٔ React ساخته‌شده با Ant Design را با یک دستور به کاشی ببرید؛ ConfigProvider فارسی و RTL، تم، message و notification، جدول، Modal و DatePicker هم تبدیل می‌شوند.
+---
+
+`@kashi-ui/codemod` کد antd (نسخهٔ ۴ و ۵) را می‌خواند و هر جا معادل دقیق در کاشی هست، همان را می‌نویسد. قالب‌بندی کد شما دست نمی‌خورد. جایی که مطمئن نیست، **کد را دست نمی‌زند**، کامنت `TODO(kashi-migrate)` با توضیح دقیق می‌گذارد و آن را با فایل و خط در گزارش می‌آورد.
+
+## گام‌به‌گام
+
+1. **همه‌چیز را commit کنید.** روی git نا‌تمیز چیزی نوشته نمی‌شود (مگر با `--force`).
+2. **پیش‌نمایش:**
+
+   ```bash
+   npx @kashi-ui/codemod migrate --from antd src --dry-run --report
+   ```
+
+3. **اجرا:**
+
+   ```bash
+   npx @kashi-ui/codemod migrate --from antd src --report
+   ```
+
+   `--interactive` برای تأیید فایل‌به‌فایل، `--update-package-json` برای افزودن `@kashi-ui/react` و `@kashi-ui/css` و برداشتن `antd` از هر `package.json` که دیگر import ندارد. گزینه‌ها همان‌هایی‌اند که در [مهاجرت از MUI](/docs/migrate-from-mui/#گزینه‌ها) آمده.
+4. **کارهای دستی** را با جستجوی `TODO(kashi-migrate)` یا از گزارش HTML انجام دهید. بزرگ‌ترینشان معمولاً `Form` است (پایین‌تر).
+5. **دوباره اجرا کنید.** `ConfigProvider`، `App` و `StyleProvider` فقط وقتی به `KashiProvider` تبدیل می‌شوند که در کل پروژه کامپوننت antd نمانده باشد. اجرای دوباره روی کد تبدیل‌شده چیزی را عوض نمی‌کند.
+6. **تایپ‌چک و build بگیرید.**
+
+## کامپوننت‌ها و propها
+
+| antd | کاشی | propها |
+| --- | --- | --- |
+| `Button` | `Button` | `type` primary ← `primary`، default/dashed ← `secondary`، text ← `tertiary`، link ← `link`؛ `danger` ← `danger` / `danger-secondary`؛ `variant`+`color` (antd ۵)؛ `size` small/large ← `sm`/`lg`؛ `shape` round/circle ← `pill`؛ `icon` ← `iconStart` (یا `iconEnd` با `iconPosition="end"`)؛ `htmlType` ← `type`؛ `block`، `loading`، `href` |
+| `Input` | `Input` | `allowClear` ← `clearable`؛ `prefix`/`addonBefore` ← `addonStart`، `suffix`/`addonAfter` ← `addonEnd`؛ `status="error"` ← `error`؛ `size` |
+| `Input` با الگوی کد ملی، موبایل، کارت یا شبا | `NationalIdInput`، `MobileInput`، `CardNumberInput`، `IbanInput`، `PostalCodeInput` | `onChange(e)` ← `onValueChange(value)`؛ درون `Form.Item` با `name` فقط پیشنهاد در گزارش می‌آید، چون Form.Item به `onChange` نیاز دارد |
+| `Input.Password` | `Input type="password"` | دکمهٔ نمایش گذرواژه پیش‌فرض کاشی است |
+| `Input.TextArea` | `Textarea` | `autoSize={{ minRows, maxRows }}` ← `autoResize rows maxRows`؛ `showCount`، `maxLength` |
+| `InputNumber` | `NumberInput` | `onChange(value)`؛ `addonAfter`/`suffix` ← `unit` |
+| `Select` | `Select`، `Combobox` یا `MultiSelect` | `options` و `Select.Option` ← گزینه‌های `{ value, label }`؛ `showSearch` ← `Combobox`؛ `mode="multiple"` ← `MultiSelect`؛ `onChange(value, option)` ← `onChange(event)` در Select و `onChange(value)` در Combobox/MultiSelect |
+| `Checkbox`، `Switch` | `Checkbox`، `Switch` | فرزند ← `label`؛ `onChange(checked)` در Switch ← `onChange(event)` با `event.target.checked`؛ `CheckboxChangeEvent` ← `ChangeEvent<HTMLInputElement>` |
+| `Radio.Group` + `Radio` | `RadioGroup` + `Radio` | `options` یا فرزندان ← `Radio`؛ `onChange(e)` ← `onChange(value)`؛ `label` گروه لازم است |
+| `Slider`، `Rate`، `Segmented` | `Slider`، `Rating`، `SegmentedControl` | `marks`، `count`؛ گزینه‌های رشته‌ای ← `{ value, label }` |
+| `DatePicker` | `DatePicker` (شمسی) | مرز dayjs/moment با `‎.toDate()` و `dayjs(date)`؛ `onChange(date, dateString)` با `format` بازسازی می‌شود؛ `disabledDate` ← `isDateDisabled` |
+| `Modal` | `Dialog` | `onCancel` ← `onOpenChange`؛ دکمه‌های پیش‌فرض («انصراف» و «تأیید») با `onOk`، `okText`، `cancelText`، `confirmLoading` و `okButtonProps`/`cancelButtonProps` (`danger`، `loading`، `disabled`) به `footer`؛ `footer={null}`؛ `width` ← `size` |
+| `Drawer` | `Drawer` | `placement` left/right ← `side` (با توجه به `direction="rtl"`)؛ `onClose` ← `onOpenChange`؛ `width` ← `size` |
+| `Tooltip`، `Popover` | `Tooltip`، `Popover` | `title` ← `content`؛ `placement`؛ Popover با کلیک (antd پیش‌فرض hover) |
+| `Dropdown` + `menu.items` | `DropdownMenu` + `MenuItem`/`MenuSeparator` | فرزند ← `trigger`؛ `menu.onClick({ key })` ← `onSelect` هر گزینه با همان key؛ `danger` ← `tone="danger"`؛ `type: "divider"` ← `MenuSeparator` |
+| `Tabs` (`items` یا `TabPane`) | `Tabs` + `TabList` + `Tab` + `TabPanel` | `activeKey`/`defaultActiveKey` ← `value`/`defaultValue`؛ `onChange(key)` |
+| `Collapse` (`items` یا `Panel`) | `Accordion` + `AccordionItem` | `accordion` ← `type="single"`؛ `label`/`header` ← `title` |
+| `Steps` | `Stepper` | `items`/`Steps.Step` ← `steps`؛ `current` |
+| `Tag` | `Badge` | `color` ← `tone` (حتی شرطی: `ok ? "green" : "red"`)؛ `closable` + `onClose` ← `onRemove` |
+| `Avatar`، `Skeleton`، `Progress`، `Spin` | `Avatar`، `Skeleton`، `Progress`، `Spinner` | `alt` ← `name`؛ `paragraph.rows` ← `lines`؛ `percent` ← `value`، `type="circle"` ← `variant="circular"`، `status="exception"` ← `tone="error"` |
+| `Alert` | `Alert` | `type` ← `tone`؛ `message`/`description` ← `title` و فرزند؛ `showIcon`؛ `closable` + `onClose`؛ `banner` ← `layout="banner"`؛ `action` ← `actions` |
+| `Empty`، `Result` | `EmptyState` | `description`؛ `status` ← `preset`؛ `subTitle` ← `description`؛ `extra` ← `actions` |
+| `Card` | `Card` + `CardHeader`/`CardBody`/`CardFooter` | `title` ← `CardTitle`؛ `extra` ← `actions`؛ `actions` ← `CardFooter`؛ `cover` بالای کارت؛ `hoverable` ← `interactive` |
+| `Descriptions` | `<dl>` با توکن‌های کاشی | `items` یا `Descriptions.Item` |
+| `Pagination` | `Pagination` | `current` ← `page`؛ `total/pageSize` ← تعداد صفحه (`total`)؛ `showQuickJumper` ← `jumper` |
+| `Breadcrumb` | `Breadcrumb` | `items` (`title` ← `label`) یا `Breadcrumb.Item` |
+| `Divider`، `Space`، `Typography` | `Divider`، `div` با flex، تگ HTML | `Title level` ← `h1`…`h5`؛ `type="secondary"` ← رنگ `--k-text-secondary`؛ `strong`، `code`، `mark`، … |
+| `Table` | `DataTable` | `dataSource` ← `rows`؛ `rowKey` ← `getRowId`؛ `columns`: `dataIndex` ← `key`، `title` ← `header`، `render(value, record)` ← `render(row)`، `sorter` ← `sortable`/`sortValue`، `align`، `width`، `fixed` ← `pin`؛ `rowSelection` ← `selectable`/`selected`/`onSelectedChange`؛ `size="small"` ← `compact`؛ `ColumnsType<Row>` ← `Column<Row>[]` |
+
+`Table` فقط با `pagination={false}` تبدیل می‌شود، چون `DataTable` صفحه‌بندی داخلی ندارد؛ وگرنه TODO می‌گیرد تا `Pagination` کاشی را کنارش بگذارید. اگر نوع ردیف `interface` باشد، به `type` هم‌ارز برمی‌گردد چون `DataTable` ردیف را `Record<string, unknown>` می‌خواهد.
+
+## ConfigProvider، فارسی و تم
+
+```tsx
+// پیش از مهاجرت
+<ConfigProvider direction="rtl" locale={fa_IR} theme={{ token: { colorPrimary: "#7c3aed", borderRadius: 8, fontFamily: "Vazirmatn" } }}>
+
+// پس از مهاجرت
+<KashiProvider>
+  <style>{createTheme({ brand: "#7c3aed", radius: 1.33, fontFamily: "Vazirmatn" })}</style>
+  <Toaster />
+```
+
+- `locale` فارسی پیش‌فرض کاشی است؛ `en_US` ← `locale="en"`. `direction="rtl"` لازم نیست.
+- `theme.token`: `colorPrimary` ← `brand`، `borderRadius` ← `radius` (ضریب: `px / 6`)، `fontFamily`. `darkAlgorithm` و توکن‌های بی‌معادل در گزارش برای بازبینی می‌آیند.
+- اگر جایی `message` یا `notification` بود، یک `<Toaster />` در ریشه گذاشته می‌شود.
+- `App` و `StyleProvider` برداشته می‌شوند و `import "@kashi-ui/css"` اضافه می‌شود.
+
+## message و notification
+
+```tsx
+message.success("ذخیره شد");                     // ← toast({ title: "ذخیره شد", tone: "success" })
+message.error({ content: "خطا", duration: 5 });  // ← toast({ title: "خطا", duration: 5000, tone: "error" })
+notification.info({ message: "…", description: "…" }); // ← toast({ title: "…", description: "…", tone: "info" })
+```
+
+`duration` از ثانیه به میلی‌ثانیه می‌رود؛ `key` ← `id`.
+
+## کار دستی
+
+- **`Form` و `Form.Item`.** فرم antd state خودش را دارد و معادل یک‌به‌یک ندارد. فیلدهای داخل آن (Input، Select، Checkbox، Switch، Radio) کاشی می‌شوند و با همان `Form.Item` کار می‌کنند؛ سپس فرم را با `useForm` کاشی و قاعده‌های آماده (`rules.nationalId`، `rules.mobile`، …) بازنویسی کنید.
+- `Upload` ← `FileUpload`، `Row`/`Col`/`Layout` ← CSS grid، `Menu` ← `SideNav` یا `DropdownMenu`، `Badge` روی عنصر، `RangePicker`، `TimePicker`، `Cascader`، `TreeSelect`، `Popconfirm`، `Modal.confirm` و…
+- `Select` با `style`، `Alert` بستنی بی `onClose`، `Switch` با `checkedChildren`، `Radio.Group` بی عنوان و هر prop دیگری که معادل مطمئن ندارد.
+- کلاس‌های `ant-*` در `className` و فایل‌های CSS/LESS در گزارش می‌آیند.
+- آیکون‌های `@ant-design/icons` می‌مانند؛ می‌توانید با [`@kashi-ui/icons`](/docs/icons/) عوضشان کنید.
+
+## چرا مطمئن است
+
+هر تبدیل یا کامل انجام می‌شود یا اصلاً. handlerها فقط وقتی عوض می‌شوند که امضای کاشی همهٔ چیزی را که handler می‌خواند بدهد (`(e) => setPlan(e.target.value)` ← `(value) => setPlan(value)`)؛ setterهای `useState` مستقیم می‌مانند. import antd فقط وقتی برداشته می‌شود که استفادهٔ دیگری نمانده باشد. برای هر تبدیل تست ورودی‌خروجی و تست «اجرای دوباره = یک بار» هست و یک پروژهٔ نمونهٔ antd پس از مهاجرت با `tsc --strict` و `vite build` آزموده می‌شود.

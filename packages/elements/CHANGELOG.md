@@ -1,5 +1,37 @@
 # @kashi-ui/elements
 
+## 2.31.0
+
+### Minor Changes
+
+- 2f85b00: حرف `PlateInput` و `kashi-plate-input` حالا با فهرست شبکه‌ای خود کاشی انتخاب می‌شود، نه `<select>` مرورگر که در مک و iOS منوی خاکستری بزرگ خودش را روی پلاک باز می‌کرد. ۲۴ حرف در شش ستون، با نقطهٔ رنگی برای پلاک‌های خاص («ت» زرد، «الف» قرمز، «پ» سبز…) و کیبورد کامل (فلش‌ها به جهت صفحه، Home و End، Enter و Esc). حرف را می‌شود مستقیم هم تایپ کرد: «ب» یا «f» روی صفحه‌کلید انگلیسی، و «ا» یا «آ» برای «الف»؛ Backspace حرف را پاک می‌کند.
+  
+  `@kashi-ui/persian`: `plateColor`، `plateLetterLabel` و `plateLetterFromKey` تازه‌اند، و پیام‌های `plate.colors` برای نام رنگ هر پلاک.
+
+### Patch Changes
+
+- Updated dependencies [2f85b00]
+  - @kashi-ui/persian@2.31.0
+  - @kashi-ui/css@2.31.0
+  - @kashi-ui/bank-logos@2.31.0
+
+## 2.30.0
+
+### Patch Changes
+
+- @kashi-ui/bank-logos@2.30.0
+  - @kashi-ui/css@2.30.0
+  - @kashi-ui/persian@2.30.0
+
+## 2.29.0
+
+### Patch Changes
+
+- Updated dependencies [bfb3472]
+  - @kashi-ui/persian@2.29.0
+  - @kashi-ui/bank-logos@2.29.0
+  - @kashi-ui/css@2.29.0
+
 ## 2.28.0
 
 ### Patch Changes

@@ -2,6 +2,7 @@
 // نام‌های منسوخ به نام فعلی برگردانده می‌شوند تا پیوندها کار کنند.
 import data from "../../../../packages/icons/releases.json";
 import { icons, aliases } from "@kashi-ui/icons";
+import { toFaDigits } from "@kashi-ui/persian";
 
 export interface IconRelease { version: string; date: string; total: number; added: string[] }
 
@@ -14,5 +15,5 @@ export const iconReleases: IconRelease[] = (data.releases as IconRelease[])
 
 export const latestIconRelease = iconReleases[0];
 
-export const faVersion = (v: string) => v.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[+d]);
+export const faVersion = (v: string) => toFaDigits(v);
 export const faDate = (d: string) => new Intl.DateTimeFormat("fa-IR-u-ca-persian", { dateStyle: "long" }).format(new Date(d + "T12:00:00Z"));

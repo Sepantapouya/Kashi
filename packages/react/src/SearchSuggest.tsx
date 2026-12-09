@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faSearchSuggest } from "@kashi-ui/persian";
 import { useIsomorphicLayoutEffect } from "./utils.js";
+import { normalizePersian } from "@kashi-ui/persian";
 
 export interface SearchSuggestProps {
   value?: string;
@@ -34,7 +35,7 @@ export interface SearchSuggestProps {
   emptyMessage?: ReactNode;
 }
 
-const norm = (s: string) => s.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[‌\s]+/g, " ").trim().toLowerCase();
+const norm = (s: string) => normalizePersian(s).replace(/[‌\s]+/g, " ").trim().toLowerCase();
 
 const SearchIcon = () => <svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="9.1" cy="9.1" r="6.2" /><path d="m14 14 3.3 3.3" /></svg>;
 const TrendIcon = () => <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m2.75 13.5 4.6-4.6 3.2 3.2 6.2-6.2M12.75 5.9h4v4" /></svg>;

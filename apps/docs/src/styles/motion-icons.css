@@ -131,7 +131,7 @@
   pointer-events: none;
 }
 .mi-timeline__playhead::before { content: ""; position: absolute; inset-block-start: -0.2rem; inset-inline-start: -0.25rem; inline-size: 0.625rem; block-size: 0.625rem; border-radius: 50%; background: var(--k-text-primary); }
-.mi-timeline__scrub { inline-size: calc(100% - var(--mi-label)); margin: var(--k-space-2) var(--mi-label) 0 0; accent-color: var(--k-brand-500); }
+.mi-timeline__scrub { inline-size: calc(100% - var(--mi-label)); margin-block: var(--k-space-2) 0; margin-inline: var(--mi-label) 0; accent-color: var(--k-brand-500); }
 :dir(ltr) .mi-timeline__scrub { margin: var(--k-space-2) 0 0 var(--mi-label); }
 
 .mi-actions { display: flex; flex-wrap: wrap; gap: var(--k-space-2); margin-block-start: auto; padding-block-start: var(--k-space-4); }

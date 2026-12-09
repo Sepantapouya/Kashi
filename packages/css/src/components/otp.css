@@ -18,6 +18,7 @@
   color: transparent;
   caret-color: transparent;
   font-size: 16px;
+  /* stylelint-disable-next-line kashi/persian-typography -- ورودی نامرئی ارقام: فاصله هر رقم را زیر خانهٔ خودش می‌برد */
   letter-spacing: 2em;
   cursor: text;
 }

@@ -34,6 +34,17 @@ npx @kashi-ui/codemod v3 src         # بعد اجرا کنید
 
 فهرست کامل: `npx @kashi-ui/codemod list`
 
+### از MUI یا Ant Design
+
+همین ابزار پروژهٔ ساخته‌شده با MUI یا Ant Design را هم به کاشی می‌برد: کامپوننت‌ها، propها، handlerها، `sx`، تم، ConfigProvider فارسی، DatePicker شمسی و فیلدهای کد ملی، موبایل، کارت و شبا. هر جا مطمئن نباشد، کد را دست نمی‌زند و در گزارش می‌گوید چه باید کرد.
+
+```bash
+npx @kashi-ui/codemod migrate --from mui src --dry-run --report
+npx @kashi-ui/codemod migrate --from antd src --dry-run --report
+```
+
+راهنمای کامل: [مهاجرت از MUI](/docs/migrate-from-mui/) و [مهاجرت از Ant Design](/docs/migrate-from-antd/).
+
 ## چه چیزی عوض شده
 
 - **کنترل‌ها تخت‌اند.** دکمه‌ها، فیلدها و انتخاب‌ها سایهٔ اسکئومورفیک و برق لبه ندارند. توکن‌های `--k-shadow-skeuomorphic`، `--k-highlight` و `--k-shadow-xs` هنوز هستند ولی مقدارشان خالی است.

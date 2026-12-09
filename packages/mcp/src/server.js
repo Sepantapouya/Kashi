@@ -13,8 +13,8 @@ import * as tokens from "@kashi-ui/tokens";
 const { version, docs } = JSON.parse(readFileSync(new URL("./docs.json", import.meta.url), "utf8"));
 
 // ---------- جستجو در مستندات
-const fold = (s) => String(s || "").toLowerCase()
-  .replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[ةۀ]/g, "ه").replace(/[آأإ]/g, "ا")
+const fold = (s) => persian.normalizePersian(String(s || "")).toLowerCase()
+  .replace(/ۀ/g, "ه").replace(/[آأإ]/g, "ا")
   .replace(/[ً-ْ]/g, "").replace(/[\s‌\-_]/g, "");
 
 /** صفحه با slug، نام کامپوننت (Button)، عنوان فارسی یا بخشی از slug */
@@ -85,6 +85,7 @@ const server = new McpServer(
       "In Tailwind projects add @kashi-ui/tailwind (import it before tailwindcss) and use Kashi's token classes such as bg-secondary, text-tertiary, border-brand, rounded-lg and shadow-md instead of arbitrary values; see kashi_get_docs(\"tailwind\").",
       "Labels, messages and digits in examples should be Persian. Prefer the built-in Persian inputs (DatePicker, NationalIdInput, IbanInput, CardNumberInput, MobileInput, PriceInput, PlateInput) over custom validation.",
       "For form validation with Zod or Yup, use @kashi-ui/schemas (import from @kashi-ui/schemas/zod or @kashi-ui/schemas/yup): nationalId(), iranMobile(), cardNumber(), iban(), postalCode(), jalaliDate(), price(), bill(), plate(); they accept Persian digits and return normalized values with Persian error messages. See kashi_get_docs(\"schemas\").",
+      "Write right-to-left-safe code: logical CSS (margin-inline-start, inset-inline-end, text-align: start; Tailwind ms-*/pe-*/text-start) instead of left/right, Persian ی/ک (not Arabic ي/ك), ZWNJ in words like «می‌شود» and «کتاب‌ها», and Persian digits in Persian text. In the user's project, suggest @kashi-ui/eslint-plugin and @kashi-ui/stylelint-plugin to catch these with autofix; see kashi_get_docs(\"lint\").",
       "Find icons with kashi_search_icons (Persian or English queries) and import them from @kashi-ui/icons/react.",
     ].join("\n"),
   },
