@@ -65,7 +65,8 @@ export const PaymentReceipt = forwardRef<HTMLElement, PaymentReceiptProps>(funct
         <h2 className="k-receipt__title" id={`${id}-t`}>{title ?? R[status]}</h2>
         {description && <p className="k-receipt__desc">{description}</p>}
         <Money className="k-receipt__amount" value={amount} unit={unit} from={unit} size="xl" words={false} />
-        <p className="k-receipt__words">{numberToWords(Math.round(amount), { locale })} {unit === "toman" ? M.money.toman : M.money.rial}</p>
+        {/* مبلغ نامعتبر یا بیرون از حد «به حروف» صفحه را نمی‌شکند؛ فقط آن خط نمایش داده نمی‌شود */}
+        {Number.isFinite(amount) && Math.abs(amount) < 1e15 && <p className="k-receipt__words">{numberToWords(Math.round(amount), { locale })} {unit === "toman" ? M.money.toman : M.money.rial}</p>}
       </div>
       {all.length > 0 && (
         <dl className="k-receipt__rows">

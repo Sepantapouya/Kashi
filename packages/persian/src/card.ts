@@ -91,7 +91,8 @@ function luhn(digits: string): boolean {
 /** اعتبارسنجی شماره کارت ۱۶ رقمی (الگوریتم Luhn) */
 export function isValidCardNumber(value: string): boolean {
   const n = onlyDigits(value);
-  return /^\d{16}$/.test(n) && luhn(n);
+  // ۱۶ رقم تکراری (۰۰۰۰ ۰۰۰۰ ...) از الگوریتم لون رد می‌شود ولی کارت واقعی نیست
+  return /^\d{16}$/.test(n) && !/^(\d)\1{15}$/.test(n) && luhn(n);
 }
 
 /** نام بانک از روی شش رقم اول؛ اگر شناخته نشود null */

@@ -75,9 +75,11 @@ export interface CalendarProps {
 
 /** تقویم شمسی با الگوی grid استاندارد WAI-ARIA و پیمایش کامل با کیبورد */
 export function Calendar({
-  value, defaultValue = null, onChange, min, max, isDateDisabled, holidays, digits, autoFocus = false,
+  value, defaultValue = null, onChange, min: minProp, max: maxProp, isDateDisabled, holidays, digits, autoFocus = false,
   yearRange, labels = {}, footer, range, className, "aria-label": ariaLabel,
 }: CalendarProps) {
+  // min/max نامعتبر نادیده گرفته می‌شود؛ وگرنه toJalali خطا می‌داد و تقویم کل صفحه را می‌شکست
+  const min = validDate(minProp) ?? undefined, max = validDate(maxProp) ?? undefined;
   const M = useMessages({ calendar: faCalendar, common: faCommon });
   const { digits: D, locale, months: MONTHS, weekdays: WD, weekdaysShort: WDS, friday: FRI } = useKashiLocale();
   digits ??= D;

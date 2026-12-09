@@ -29,6 +29,8 @@ export const tomanToRial = (toman: number) => toman * 10;
  */
 export function formatMoney(amount: number, { unit = "toman", from = "toman", compact = false, showUnit = true, locale = "fa", digits = locale === "en" ? "latin" : "fa" }: FormatMoneyOptions = {}): string {
   const en = locale === "en";
+  // مبلغ نامعتبر (فیلد خالی، NaN) هیچ متنی ندارد؛ نه «تومان» تنها
+  if (typeof amount !== "number" || !Number.isFinite(amount)) return "";
   let n = from === unit ? amount : from === "rial" ? rialToToman(amount) : tomanToRial(amount);
   // «−۰» نشان داده نمی‌شود: علامت فقط وقتی مبلغ گرد شده صفر نیست
   const sign = n < 0 && Math.round(-n) !== 0 ? "−" : "";

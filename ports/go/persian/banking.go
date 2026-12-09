@@ -39,7 +39,8 @@ func luhn(d string) bool {
 // IsValidCardNumber شماره کارت ۱۶ رقمی با الگوریتم Luhn.
 func IsValidCardNumber(value string) bool {
 	n := OnlyDigits(value)
-	return len(n) == 16 && luhn(n)
+	// ۱۶ رقم تکراری (۰۰۰۰ ۰۰۰۰ ...) از Luhn رد می‌شود ولی کارت واقعی نیست
+	return len(n) == 16 && strings.Count(n, n[:1]) != 16 && luhn(n)
 }
 
 // BankByCard بانک از روی شش رقم اول کارت.

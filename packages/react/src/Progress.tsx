@@ -25,7 +25,8 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
 export function Progress({ value, max = 100, label, showValue, size = "md", tone = "brand", variant = "linear", className, "aria-label": ariaLabel, ...rest }: ProgressProps) {
   const M = useMessages({ common: faCommon });
   const { n } = useKashiLocale();
-  const pct = value === undefined ? undefined : Math.max(0, Math.min(100, (value / max) * 100));
+  // max صفر (مثلاً «۰ از ۰ فایل») به‌جای «NaN٪» صفر درصد است
+  const pct = value === undefined ? undefined : max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
   const text = pct === undefined ? undefined : M.common.percent(n(Math.round(pct)));
   if (variant === "circular") {
     const r = 16;

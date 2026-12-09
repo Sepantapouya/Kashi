@@ -35,7 +35,8 @@ def _luhn(digits: str) -> bool:
 def is_valid_card_number(value: str) -> bool:
     """شماره کارت ۱۶ رقمی با الگوریتم Luhn."""
     n = only_digits(value)
-    return len(n) == 16 and _luhn(n)
+    # ۱۶ رقم تکراری (۰۰۰۰ ۰۰۰۰ ...) از Luhn رد می‌شود ولی کارت واقعی نیست
+    return len(n) == 16 and len(set(n)) > 1 and _luhn(n)
 
 
 def get_bank_by_card(value: str) -> Optional[Bank]:

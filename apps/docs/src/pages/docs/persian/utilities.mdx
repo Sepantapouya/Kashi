@@ -173,5 +173,6 @@ import { parseTime, formatTime } from "@kashi-ui/persian";
 parseTime("۹:۳۰");                       // { hours: 9, minutes: 30 }
 parseTime("2145");                       // { hours: 21, minutes: 45 }
 parseTime("25:00");                      // null
+parseTime("۲:۳۰ بعدازظهر");             // { hours: 14, minutes: 30 } (همچنین «ب.ظ»، «عصر»، «صبح»، «ق.ظ»، pm و am)
 formatTime({ hours: 9, minutes: 5 });    // "09:05"
 ```
