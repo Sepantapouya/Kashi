@@ -31,14 +31,16 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", digits, 
   digits ??= D;
   const { days = M.countdown.days, hours = M.countdown.hours, minutes = M.countdown.minutes, seconds: secLabel = M.countdown.seconds } = labels;
   const end = useRef(to?.getTime() ?? Date.now() + (seconds ?? 0) * 1000);
-  const [left, setLeft] = useState(() => Math.max(0, Math.ceil((end.current - Date.now()) / 1000)));
+  // تاریخ نامعتبر (NaN) صفر حساب می‌شود، نه «NaN» روی صفحه
+  const secondsLeft = () => Math.max(0, Math.ceil((end.current - Date.now()) / 1000)) || 0;
+  const [left, setLeft] = useState(secondsLeft);
   const done = useRef(false);
 
   useEffect(() => {
     end.current = to?.getTime() ?? Date.now() + (seconds ?? 0) * 1000;
     done.current = false;
     const tick = () => {
-      const s = Math.max(0, Math.ceil((end.current - Date.now()) / 1000));
+      const s = secondsLeft();
       setLeft(s);
       if (s === 0 && !done.current) {
         done.current = true;

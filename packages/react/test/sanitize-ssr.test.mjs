@@ -18,3 +18,12 @@ test("sanitizeRichText در سرور: تکه‌های کنار برچسب حذف
   // ویرایشگر همان خروجی را در HTML سرور می‌گذارد
   assert.doesNotMatch(render(h(K.RichTextEditor, { label: "متن", defaultValue: "<<img>img src=x onerror=alert(1)>" })), /<img/i);
 });
+
+test("highlight: برجسته روی همان کلمه، حتی با اعراب در متن", () => {
+  assert.equal(render(h("span", null, K.highlight("مُحَمَّد رضا", "رضا"))), "<span>مُحَمَّد <mark>رضا</mark></span>");
+  assert.equal(render(h("span", null, K.highlight("می‌خواهم", "میخوا"))), "<span><mark>می‌خوا</mark>هم</span>");
+});
+
+test("Countdown: تاریخ نامعتبر «NaN» نشان نمی‌دهد", () => {
+  assert.doesNotMatch(render(h(K.Countdown, { to: new Date("") })), /NaN/);
+});

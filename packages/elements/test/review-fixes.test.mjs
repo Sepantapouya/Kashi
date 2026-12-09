@@ -96,3 +96,9 @@ test("kashi-select: «ته» پس از «ت» روی «تهران» می‌ما�
   assert.equal(btn.getAttribute("aria-expanded"), "true", "فاصله فهرست را نمی‌بندد");
   assert.equal(btn.getAttribute("aria-activedescendant"), opts()[3].id);
 });
+
+test("kashi-combobox: برجستهٔ جستجو روی همان کلمه، حتی با اعراب در گزینه", () => {
+  const c = mount('<kashi-combobox label="نام"><option value="1">مُحَمَّد رضا</option></kashi-combobox>');
+  type(c.querySelector('[role="combobox"]'), "رضا");
+  assert.equal(c.querySelector('[role="option"] mark')?.textContent, "رضا");
+});

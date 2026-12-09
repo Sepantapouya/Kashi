@@ -1,4 +1,4 @@
-import { CITIES, PROVINCES, getCities, normalizePersian, persianMatch, toFaDigits } from "@kashi-ui/persian";
+import { CITIES, PROVINCES, getCities, normalizePersian, persianMatch, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { afterParse, define, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, syncHidden, uid } from "./base.js";
 
 export interface ComboboxOption {
@@ -247,8 +247,8 @@ export class KashiCombobox extends HTMLBase {
   private renderList() {
     const q = this.typing ? searchText(this.query.trim()) : "";
     const mark = (text: string) => {
-      const i = q ? searchText(text).indexOf(q) : -1;
-      return i < 0 ? esc(text) : `${esc(text.slice(0, i))}<mark>${esc(text.slice(i, i + q.length))}</mark>${esc(text.slice(i + q.length))}`;
+      const r = q ? matchRange(text, q) : null; // اندیس روی متن اصلی، نه متن یکدست‌شده
+      return !r ? esc(text) : `${esc(text.slice(0, r[0]))}<mark>${esc(text.slice(r[0], r[1]))}</mark>${esc(text.slice(r[1]))}`;
     };
     const listId = `${this.key}-list`;
     let last: string | undefined;

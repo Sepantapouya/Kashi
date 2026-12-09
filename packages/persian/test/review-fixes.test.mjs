@@ -100,3 +100,14 @@ test("fixPersianText: رقم داخل نشانی، ایمیل و کد لاتین
   assert.equal(fix("تاریخ 1403/05/12 است"), "تاریخ ۱۴۰۳/۰۵/۱۲ است");
   assert.equal(fix("ساعت 12:30 است"), "ساعت ۱۲:۳۰ است");
 });
+
+test("matchRange: اندیس روی متن اصلی، با اعراب، نیم‌فاصله و ي عربی", () => {
+  const cut = (t, q) => { const r = P.matchRange(t, q); return r && t.slice(r[0], r[1]); };
+  assert.equal(cut("مُحَمَّد رضا", "رضا"), "رضا");
+  assert.equal(cut("مُحَمَّد رضا", "محمد"), "مُحَمَّد");
+  assert.equal(cut("می‌خواهم", "میخوا"), "می‌خوا");
+  assert.equal(cut("  تهران", "تهر"), "تهر");
+  assert.equal(cut("كيك ۱۲", "کیک 12"), "كيك ۱۲");
+  assert.equal(P.matchRange("تهران", "x"), null);
+  assert.equal(P.matchRange("تهران", "  "), null);
+});
