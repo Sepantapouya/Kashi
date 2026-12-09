@@ -40,24 +40,37 @@ const BLOCKS = "p, li, h2, h3, blockquote, div";
 /** پاک‌سازی HTML: فقط برچسب‌های متنی مجاز، پیوندهای http، https و mailto، و ویژگی dir؛ بقیه حذف می‌شود */
 export function sanitizeRichText(html: string): string {
   if (typeof document === "undefined") {
-    // رندر سرور: همان قاعده‌ها با عبارت باقاعده؛ مرورگر دوباره با DOM پاک می‌کند
-    return html
+    // رندر سرور: همان قاعده‌ها بدون DOM. متن به برچسب‌های کامل و متن میانشان تکه می‌شود؛ برچسب مجاز از نو ساخته
+    // و هر «<» و «>» دیگر escape می‌شود. پیش‌تر حذف یک برچسب، دو تکهٔ کناری را به برچسب تازه می‌چسباند:
+    // «<<img>img src=x onerror=…>» ← «<img src=x onerror=…>»
+    const TAG = /<(\/?)([a-zA-Z][a-zA-Z0-9]*)((?:\s+[^\s"'>/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*\/?>/g;
+    const text = (t: string) => t.replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const src = html
       .replace(/<(script|style|iframe|object|embed|template|svg|math|head|title)\b[\s\S]*?<\/\1\s*>/gi, "")
-      .replace(/<!--[\s\S]*?-->/g, "")
-      .replace(/<\/?([a-z][a-z0-9]*)\b([^>]*)>/gi, (tag, name: string, attrs: string) => {
-        const t = name.toUpperCase();
-        if (!ALLOWED.has(t)) return "";
-        if (tag.startsWith("</")) return `</${name.toLowerCase()}>`;
-        const keep: string[] = [];
-        const dir = attrs.match(/\sdir\s*=\s*["']?(rtl|ltr|auto)\b/i);
-        if (dir) keep.push(`dir="${dir[1].toLowerCase()}"`);
-        if (t === "A") {
-          const href = attrs.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
-          const url = (href?.[1] ?? href?.[2] ?? href?.[3] ?? "").trim();
-          if (/^(https?:|mailto:)/i.test(url)) keep.push(`href="${url.replace(/"/g, "&quot;")}"`, 'rel="noopener noreferrer nofollow"');
-        }
-        return `<${name.toLowerCase()}${keep.length ? " " + keep.join(" ") : ""}>`;
-      });
+      .replace(/<!--[\s\S]*?-->/g, "");
+    let out = "";
+    let last = 0;
+    for (const m of src.matchAll(TAG)) {
+      out += text(src.slice(last, m.index));
+      last = m.index! + m[0].length;
+      const [, close, name, attrs] = m;
+      const t = name.toUpperCase();
+      if (!ALLOWED.has(t)) continue;
+      if (close) {
+        out += `</${name.toLowerCase()}>`;
+        continue;
+      }
+      const keep: string[] = [];
+      const dir = attrs.match(/\sdir\s*=\s*["']?(rtl|ltr|auto)\b/i);
+      if (dir) keep.push(`dir="${dir[1].toLowerCase()}"`);
+      if (t === "A") {
+        const href = attrs.match(/\shref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i);
+        const url = (href?.[1] ?? href?.[2] ?? href?.[3] ?? "").trim();
+        if (/^(https?:|mailto:)/i.test(url)) keep.push(`href="${url.replace(/"/g, "&quot;").replace(/</g, "&lt;")}"`, 'rel="noopener noreferrer nofollow"');
+      }
+      out += `<${name.toLowerCase()}${keep.length ? " " + keep.join(" ") : ""}>`;
+    }
+    return out + text(src.slice(last));
   }
   const tpl = document.createElement("template");
   tpl.innerHTML = html;

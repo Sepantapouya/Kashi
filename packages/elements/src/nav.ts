@@ -1,4 +1,4 @@
-import { normalizePersian, toFaDigits } from "@kashi-ui/persian";
+import { normalizePersian, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, uid } from "./base.js";
 
 const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCase();
@@ -142,8 +142,8 @@ export class KashiCommandPalette extends HTMLBase {
     const list = this.filtered();
     const q = search(this.query.trim());
     const mark = (t: string) => {
-      const i = q ? search(t).indexOf(q) : -1;
-      return i < 0 ? esc(t) : `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length))}`;
+      const r = q ? matchRange(t, q) : null; // اندیس روی متن اصلی، نه متن یکدست‌شده
+      return !r ? esc(t) : `${esc(t.slice(0, r[0]))}<mark>${esc(t.slice(r[0], r[1]))}</mark>${esc(t.slice(r[1]))}`;
     };
     let last: string | undefined;
     d.querySelector("ul")!.innerHTML = list.length

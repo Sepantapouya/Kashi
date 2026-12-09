@@ -5,6 +5,7 @@ import { faDateRange, fiscalYearOf, fiscalYearRange, formatJalali, jalaliSeason,
 import { Calendar, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
+import { validDate } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 
@@ -125,7 +126,8 @@ export function DateRangePicker({
     presets: presetsLabel = M.dateRange.presets, pickEnd = M.dateRange.pickEnd,
   } = labels;
   const [inner, setInner] = useState<DateRange>(defaultValue);
-  const current = value ?? inner;
+  const raw = value ?? inner;
+  const current = { start: validDate(raw.start), end: validDate(raw.end) };
   const [draft, setDraft] = useState<DateRange>(current);
   const [open, setOpen] = useState(false);
   // با انتخاب میان‌بر، تقویم دوباره ساخته می‌شود تا به ماه آن بازه برود

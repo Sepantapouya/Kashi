@@ -24,10 +24,25 @@ export interface FormatNumberOptions {
   digits?: "fa" | "latin";
 }
 
-/** عدد با جداکنندهٔ هزارگان فارسی (٬): 1250000 → ۱٬۲۵۰٬۰۰۰ */
+/**
+ * متن عددی را می‌خواند: ارقام فارسی و عربی، جداکنندهٔ هزارگان (٬ یا ,)، ممیز (٫ یا .) و علامت منفی (- یا −).
+ * «۱٬۲۵۰٫۵» → 1250.5؛ متن بدون رقم → null
+ */
+export function parseNumber(value: string): number | null {
+  const s = toEnDigits(value).replace(/٫/g, ".").replace(/−/g, "-");
+  const neg = /^\s*-/.test(s);
+  const parts = s.replace(/[^\d.]/g, "").split(".");
+  // بیش از یک نقطه یعنی نقطه جداکنندهٔ هزارگان است (1.250.000)
+  const [int, frac] = parts.length > 2 ? [parts.join(""), ""] : [parts[0], parts[1] ?? ""];
+  if (!int && !frac) return null;
+  const n = Number(`${int || "0"}.${frac || "0"}`);
+  return neg && n !== 0 ? -n : n;
+}
+
+/** عدد با جداکنندهٔ هزارگان فارسی (٬) و ممیز فارسی (٫): 1250000.5 → ۱٬۲۵۰٬۰۰۰٫۵ */
 export function formatNumber(value: number | string, { digits = "fa" }: FormatNumberOptions = {}): string {
-  const n = typeof value === "number" ? value : Number(onlyDigits(value));
-  if (!Number.isFinite(n)) return "";
-  const out = new Intl.NumberFormat("en-US").format(n);
-  return digits === "fa" ? toFaDigits(out).replace(/,/g, "٬") : out;
+  const n = typeof value === "number" ? value : parseNumber(value);
+  if (n === null || !Number.isFinite(n)) return "";
+  const out = new Intl.NumberFormat("en-US").format(n === 0 ? 0 : n);
+  return digits === "fa" ? toFaDigits(out).replace(/,/g, "٬").replace(/\./g, "٫") : out;
 }

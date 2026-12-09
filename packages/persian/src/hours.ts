@@ -27,18 +27,29 @@ export function defaultWeekHours(): WeekHours {
   );
 }
 
-/** بازهٔ نامعتبر (پایان پیش از شروع یا ساعت غلط) یا هم‌پوشان؛ اندیس بازه‌های مشکل‌دار را برمی‌گرداند */
+/**
+ * بازهٔ نامعتبر (ساعت غلط یا شروع و پایان یکسان) یا هم‌پوشان؛ اندیس بازه‌های مشکل‌دار را برمی‌گرداند.
+ * بازه‌ای که پایانش پیش از شروع است (۲۲:۰۰ تا ۰۲:۰۰) از نیمه‌شب می‌گذرد و معتبر است، مثل isOpenAt،
+ * به شرط این‌که حداکثر ۱۲ ساعت باشد؛ «۱۲:۰۰ تا ۱۰:۰۰» (۲۲ ساعت) به احتمال زیاد اشتباه تایپی است.
+ */
 export function invalidRanges(day: DayHours): number[] {
   if (!day.open) return [];
   const bad = new Set<number>();
-  day.ranges.forEach((r, i) => {
+  // هر بازه به دقیقه؛ بازهٔ شبانه تا روز بعد ادامه دارد
+  const span = day.ranges.map((r) => {
     const a = min(r.from), b = min(r.to);
-    if (!(a < b)) bad.add(i);
-    day.ranges.forEach((s, j) => {
-      if (j > i && min(s.from) < b && a < min(s.to)) bad.add(i).add(j);
+    return [a, b < a ? b + 24 * 60 : b] as const;
+  });
+  const overlap = ([a1, b1]: readonly [number, number], [a2, b2]: readonly [number, number]) =>
+    [-24 * 60, 0, 24 * 60].some((k) => a2 + k < b1 && a1 < b2 + k);
+  span.forEach(([a, b], i) => {
+    const overnight = b > 24 * 60;
+    if (!(a < b) || (overnight && b - a > 12 * 60)) bad.add(i);
+    span.forEach((s, j) => {
+      if (j > i && overlap([a, b], s)) bad.add(i).add(j);
     });
   });
-  return [...bad].sort();
+  return [...bad].sort((x, y) => x - y);
 }
 
 /** آیا در این لحظه باز است؟ بازهٔ «۲۲:۰۰ تا ۰۲:۰۰» از نیمه‌شب می‌گذرد و تا بامداد روز بعد حساب می‌شود */

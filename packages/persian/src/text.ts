@@ -59,7 +59,14 @@ export function fixPersianText(text: string, { digits = true }: { digits?: boole
   out = sub(out, new RegExp(`(${L}\\s*);`, "g"), "$1؛", "punctuation");
   out = sub(out, / +([،؛؟!.:])(?=\s|$)/g, "$1", "spacing");
   out = sub(out, / {2,}/g, " ", "spacing");
-  if (digits) out = sub(out, new RegExp(`(${L}[\\s\\u200c]*)(\\d+)|(\\d+)(?=[\\s\\u200c]*${L})`, "g"), (m: string, pre?: string, d1?: string, d2?: string) => (pre ? pre + toFaDigits(d1!) : toFaDigits(d2!)), "digits");
+  if (digits) {
+    // نشانی، ایمیل و کد لاتین («example.com/page2»، «a@b.ir»، «SKU_12») دست نمی‌خورد: موقتاً با یک نویسهٔ خصوصی جایگزین می‌شود
+    const kept: string[] = [];
+    out = out.replace(/\S*[A-Za-z@_#]\S*/g, (w) => (/\d/.test(w) ? String.fromCharCode(0xe000 + kept.push(w) - 1) : w));
+    // عدد با جداکننده (1403/05/12، 12:30) یکجا تبدیل می‌شود، نه تکه‌تکه
+    out = sub(out, new RegExp(`(${L}[\\s\\u200c]*)(\\d+(?:[/:.,٫٬-]\\d+)*)|(\\d+(?:[/:.,٫٬-]\\d+)*)(?=[\\s\\u200c]*${L})`, "g"), (m: string, pre?: string, d1?: string, d2?: string) => (pre ? pre + toFaDigits(d1!) : toFaDigits(d2!)), "digits");
+    out = out.replace(/[\ue000-\uf8ff]/g, (c) => kept[c.charCodeAt(0) - 0xe000] ?? c);
+  }
   const count = Object.values(fixes).reduce((a, b) => a + b, 0);
   return { text: out, fixes, count };
 }

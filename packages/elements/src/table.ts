@@ -1,4 +1,4 @@
-import { formatNumber, normalizePersian, toEnDigits, toFaDigits, toXlsx, type XlsxCell } from "@kashi-ui/persian";
+import { formatNumber, normalizePersian, parseNumber, toFaDigits, toXlsx, type XlsxCell } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, msg, num, uid } from "./base.js";
 import { cellNumber } from "./controls.js";
 
@@ -185,8 +185,8 @@ export class KashiDataTable extends HTMLBase {
       input.remove();
       box.hidden = false;
       if (save) {
-        const raw = numeric ? toEnDigits(input.value).replace(/[٬,\s]/g, "") : input.value;
-        const value: string | number = numeric && raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : raw;
+        const n = numeric && /^[\s\d۰-۹٠-٩٬,٫.\-−]+$/.test(input.value) ? parseNumber(input.value) : null;
+        const value: string | number = n !== null && Number.isFinite(n) ? n : numeric ? input.value.trim() : input.value;
         td.dataset.value = String(value);
         box.textContent = numeric && typeof value === "number" ? formatNumber(value, { digits: digitsOf(this) }) : String(value);
         if (this.live) this.live.textContent = msg().table.saved;
@@ -408,7 +408,10 @@ export class KashiDataTable extends HTMLBase {
       const k = dir === "ascending" ? 1 : -1;
       ordered = [...ordered].sort((a, b) => {
         const x = val(a), y = val(b);
-        return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "fa")) * k;
+        // خانهٔ خالی یا بی‌عدد در هر دو جهت آخر؛ متن با ارقام به‌صورت عدد («ردیف ۲» پیش از «ردیف ۱۰»)
+        const ex = x === "" || (typeof x === "number" && Number.isNaN(x)), ey = y === "" || (typeof y === "number" && Number.isNaN(y));
+        if (ex || ey) return ex ? (ey ? 0 : 1) : -1;
+        return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "fa", { numeric: true })) * k;
       });
     }
     const q = search(this.query.trim());

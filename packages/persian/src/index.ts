@@ -1,4 +1,4 @@
-export { toFaDigits, toEnDigits, onlyDigits, formatNumber } from "./digits.js";
+export { toFaDigits, toEnDigits, onlyDigits, formatNumber, parseNumber } from "./digits.js";
 export type { FormatNumberOptions } from "./digits.js";
 export {
   JALALI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT, JALALI_MONTHS_EN, WEEKDAYS_EN, WEEKDAYS_SHORT_EN,
@@ -43,7 +43,7 @@ export { isValidBillId, isValidPaymentId, billService, parseBill, BILL_SERVICE_N
 export type { BillService, BillInfo } from "./bill.js";
 export { jalaliSeason, seasonRange, jalaliMonthRange, fiscalYearRange, fiscalYearOf, jalaliRangePresets } from "./fiscal.js";
 export type { DateRange, JalaliRangePreset, JalaliRangePresetId } from "./fiscal.js";
-export { normalizeForSearch, searchSkeleton, persianMatch, persianFilter } from "./search.js";
+export { normalizeForSearch, searchSkeleton, persianMatch, persianFilter, matchRange } from "./search.js";
 export { toXlsx } from "./xlsx.js";
 export type { XlsxCell, XlsxOptions } from "./xlsx.js";
 export { faMessages, enMessages, getMessages } from "./messages.js";

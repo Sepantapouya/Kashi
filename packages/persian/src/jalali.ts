@@ -114,6 +114,7 @@ export function isValidJalaliDate(jy: number, jm: number, jd: number): boolean {
 
 /** تاریخ میلادی (Date، به وقت محلی) → شمسی */
 export function toJalali(date: Date): JalaliDate {
+  if (Number.isNaN(date.getTime())) throw new RangeError("toJalali: Invalid Date");
   return d2j(g2d(date.getFullYear(), date.getMonth() + 1, date.getDate()));
 }
 
@@ -138,6 +139,8 @@ export interface FormatJalaliOptions {
 }
 
 export function formatJalali(date: Date, { style = "numeric", locale = "fa", digits = locale === "en" ? "latin" : "fa" }: FormatJalaliOptions = {}): string {
+  // تاریخ نامعتبر (مثلاً new Date("") از دادهٔ سرور) متن خالی می‌شود، نه خطا
+  if (Number.isNaN(date.getTime())) return "";
   const { jy, jm, jd } = toJalali(date);
   const pad = (n: number) => String(n).padStart(2, "0");
   const en = locale === "en";
@@ -163,7 +166,9 @@ export function toISODate(date: Date): string {
 export function fromISODate(text: string): Date | null {
   const m = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return null;
-  const d = new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  // setFullYear: new Date(50, …) سال ۱۹۵۰ را می‌سازد، نه ۵۰
+  const d = new Date(2000, 0, 1);
+  d.setFullYear(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
   return d.getMonth() === Number(m[2]) - 1 ? d : null;
 }
 

@@ -1,4 +1,4 @@
-import { formatJalali } from "./jalali.js";
+import { formatJalali, toISODate } from "./jalali.js";
 
 export type XlsxCell = string | number | boolean | Date | null | undefined;
 
@@ -81,7 +81,7 @@ export function toXlsx(header: string[], rows: XlsxCell[][], { sheetName = "Shee
     if (v == null || v === "") return "";
     if (typeof v === "number" && Number.isFinite(v)) return `<c r="${ref}"${s}><v>${v}</v></c>`;
     if (typeof v === "boolean") return `<c r="${ref}" t="b"${s}><v>${v ? 1 : 0}</v></c>`;
-    const text = v instanceof Date ? (jalali ? formatJalali(v, { digits }) : v.toISOString().slice(0, 10)) : String(v);
+    const text = v instanceof Date ? (jalali ? formatJalali(v, { digits }) : toISODate(v)) : String(v);
     return `<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${esc(text)}</t></is></c>`;
   };
   const all = [header, ...rows];

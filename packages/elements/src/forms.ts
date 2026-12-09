@@ -1,6 +1,6 @@
 import {
   PLATE_LETTERS, plateColor, plateLetterFromKey, plateLetterLabel, fixKeyboardLayout, fixPersianText, formatNumber, formatPlate, formatTime, isValidPlate, looksLikeWrongLayout,
-  onlyDigits, parseTime, plateType, toFaDigits, type Plate, type Time, type KashiMessages } from "@kashi-ui/persian";
+  onlyDigits, parseTime, plateType, toFaDigits, type Plate, type Time, type KashiMessages, matchRange } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, fieldHTML, HTMLBase, lang, localeDigits, msg, num, setMessages, syncHidden, uid } from "./base.js";
 import { searchText, type ComboboxOption } from "./combobox.js";
 
@@ -206,8 +206,8 @@ export class KashiMultiSelect extends HTMLBase {
     const q = searchText(this.query.trim());
     const full = this.full;
     const mark = (t: string) => {
-      const i = q ? searchText(t).indexOf(q) : -1;
-      return i < 0 ? esc(t) : `${esc(t.slice(0, i))}<mark>${esc(t.slice(i, i + q.length))}</mark>${esc(t.slice(i + q.length))}`;
+      const r = q ? matchRange(t, q) : null; // اندیس روی متن اصلی، نه متن یکدست‌شده
+      return !r ? esc(t) : `${esc(t.slice(0, r[0]))}<mark>${esc(t.slice(r[0], r[1]))}</mark>${esc(t.slice(r[1]))}`;
     };
     this.listbox.innerHTML = list.length
       ? list.map((o, i) => {

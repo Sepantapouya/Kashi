@@ -76,3 +76,6 @@ export function unplaceTip(tip: HTMLElement) {
     if (pop.hidePopover && tip.matches(":popover-open")) pop.hidePopover();
   } catch { /* */ }
 }
+
+/** Date نامعتبر (new Date("")) را null می‌کند تا کامپوننت‌های تاریخ به‌جای خطا، خالی نشان داده شوند */
+export const validDate = (d: Date | null | undefined): Date | null => (d instanceof Date && !Number.isNaN(d.getTime()) ? d : null);

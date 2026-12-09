@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useRef, useState, type ReactNode } from "
 import { formatJalali, parseJalali, toISODate } from "@kashi-ui/persian";
 import { Calendar, sameDay, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Input, type InputProps } from "./Input.js";
-import { mergeRefs, useIsomorphicLayoutEffect } from "./utils.js";
+import { mergeRefs, useIsomorphicLayoutEffect, validDate } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faDatePicker } from "@kashi-ui/persian";
 
@@ -52,7 +52,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   const id = useId();
   const popoverId = `${id}-calendar`;
   const [inner, setInner] = useState<Date | null>(defaultValue);
-  const selected = value !== undefined ? value : inner;
+  const selected = validDate(value !== undefined ? value : inner);
   const fmt = (d: Date | null) => (d ? formatJalali(d, { digits }) : "");
   const [text, setText] = useState(() => fmt(selected));
   const [invalid, setInvalid] = useState(false);

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { toEnDigits } from "@kashi-ui/persian";
+import { parseNumber } from "@kashi-ui/persian";
 import type { XlsxCell } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
@@ -82,6 +82,20 @@ export interface DataTableProps<T> {
   className?: string;
 }
 
+const empty = (v: unknown) => v == null || v === "" || (typeof v === "number" && Number.isNaN(v));
+
+/**
+ * مقایسهٔ دو خانه برای مرتب‌سازی: تاریخ با زمانش، عدد با عدد، متن با ترتیب فارسی و ارقام به‌صورت عدد
+ * («ردیف ۲» پیش از «ردیف ۱۰»)؛ خانهٔ خالی در هر دو جهت آخر می‌آید.
+ */
+function compareCells(x: unknown, y: unknown, dir: 1 | -1 = 1): number {
+  if (empty(x) || empty(y)) return empty(x) ? (empty(y) ? 0 : 1) : -1;
+  const a = x instanceof Date ? x.getTime() : x;
+  const b = y instanceof Date ? y.getTime() : y;
+  if (typeof a === "number" && typeof b === "number") return (a - b) * dir;
+  return String(a).localeCompare(String(b), "fa", { numeric: true }) * dir;
+}
+
 /** جدول داده با مرتب‌سازی (aria-sort)، انتخاب ردیف‌ها و حالت خالی */
 export function DataTable<T extends Record<string, unknown>>({
   columns, rows, getRowId, caption, description, hideCaption, selectable, selected, onSelectedChange,
@@ -98,13 +112,9 @@ export function DataTable<T extends Record<string, unknown>>({
   const sorted = useMemo(() => {
     if (!activeSort) return rows;
     const col = columns.find((c) => c.key === activeSort.key);
-    const val = (r: T) => (col?.sortValue ? col.sortValue(r) : (r[activeSort.key] as string | number));
+    const val = (r: T) => (col?.sortValue ? col.sortValue(r) : (r[activeSort.key] as unknown));
     const dir = activeSort.direction === "ascending" ? 1 : -1;
-    return [...rows].sort((a, b) => {
-      const x = val(a);
-      const y = val(b);
-      return (typeof x === "number" && typeof y === "number" ? x - y : String(x).localeCompare(String(y), "fa")) * dir;
-    });
+    return [...rows].sort((a, b) => compareCells(val(a), val(b), dir));
   }, [rows, activeSort, columns]);
 
   const setSort = (key: string) => {
@@ -170,8 +180,9 @@ export function DataTable<T extends Record<string, unknown>>({
     setEditing(null);
     if (!save) return;
     const type = c.editType ?? (c.numeric ? "number" : "text");
-    const raw = type === "number" ? toEnDigits(draft).replace(/[٬,\s]/g, "") : draft;
-    const value = type === "number" && raw !== "" && Number.isFinite(Number(raw)) ? Number(raw) : raw;
+    // «۱٬۲۵۰٫۵» و «-۳» عدد می‌شوند؛ متنی که جز رقم و جداکننده چیزی دارد همان متن می‌ماند
+    const n = type === "number" && /^[\s\d۰-۹٠-٩٬,٫.\-−]+$/.test(draft) ? parseNumber(draft) : null;
+    const value = n !== null && Number.isFinite(n) ? n : type === "number" ? draft.trim() : draft;
     onCellEdit?.(r, c.key, value);
     setLive(M.table.saved);
   };

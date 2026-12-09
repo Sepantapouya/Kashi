@@ -193,7 +193,9 @@ function CustomSelect({
     typed.current.at = now;
     const q = norm(typed.current.text);
     const start = open ? active : opts.findIndex((o) => o.value === current);
-    const order = [...opts.keys()].map((k) => (k + start + 1) % opts.length);
+    // حرف اول از گزینهٔ بعدی می‌گردد (برای چرخیدن)، ولی «ته» پس از «ت» از همان گزینهٔ فعلی؛ وگرنه از «تهران» رد می‌شد
+    const from = typed.current.text.length > 1 ? start : start + 1;
+    const order = [...opts.keys()].map((k) => (((k + from) % opts.length) + opts.length) % opts.length);
     const hit = order.find((i) => !opts[i].disabled && norm(opts[i].text).startsWith(q));
     if (hit === undefined) return;
     if (open) setActive(hit); else choose(opts[hit].value);
@@ -213,6 +215,8 @@ function CustomSelect({
     else if (k === "ArrowUp") { e.preventDefault(); setActive((a) => step(a, -1)); }
     else if (k === "Home" || k === "PageUp") { e.preventDefault(); setActive(first()); }
     else if (k === "End" || k === "PageDown") { e.preventDefault(); setActive(last()); }
+    // فاصله وسط تایپ («سه شنبه») بخشی از جستجوست، نه انتخاب
+    else if (k === " " && typed.current.text && Date.now() - typed.current.at <= 700) { e.preventDefault(); typeahead(k); }
     else if (k === "Enter" || k === " ") { e.preventDefault(); if (opts[active] && !opts[active].disabled) choose(opts[active].value); close(); }
     else if (k === "Escape") { e.preventDefault(); close(); }
     else if (k === "Tab") setOpen(false);
