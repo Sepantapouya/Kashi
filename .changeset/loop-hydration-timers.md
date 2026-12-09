@@ -8,3 +8,5 @@
 `<kashi-relative-time>` gets the same `refresh` guard, and changing its `refresh` attribute now reschedules the update.
 
 `AppointmentPicker` and `<kashi-appointment-picker>` no longer freeze the page when `step` is `0`, negative or infinite (the slot loop never advanced); they fall back to 30 minutes.
+
+`Slider` with a `NaN` value (for example from `parseFloat("")`) no longer renders a `NaN%` track; it falls back to `min` (or `max` for the end of a range).

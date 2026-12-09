@@ -13,3 +13,13 @@ test("appointmentSlots: step صفر، منفی یا نامتناهی حلقهٔ 
   }
   assert.equal(K.appointmentSlots(date, { from: "09:00", to: "11:00", step: 60, now }).length, 2);
 });
+
+test("Slider: مقدار NaN نوار «NaN%» و ورودی خراب نمی‌سازد و از min شروع می‌شود", async () => {
+  const { createElement: h } = await import("react");
+  const { renderToStaticMarkup: render } = await import("react-dom/server");
+  for (const props of [{ value: NaN }, { defaultValue: NaN }, { value: [NaN, 40] }]) {
+    const html = render(h(K.Slider, { label: "حجم", ...props }));
+    assert.doesNotMatch(html, /NaN|Infinity/, JSON.stringify(props));
+  }
+  assert.match(render(h(K.Slider, { label: "حجم", value: NaN, min: 10 })), / value="10"/);
+});

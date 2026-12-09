@@ -45,9 +45,14 @@ export function Slider<V extends Val>({
   const isRange = Array.isArray(value ?? defaultValue);
   const [inner, setInner] = useState<Val>(defaultValue ?? (isRange ? [min, max] : min));
   const current = (value ?? inner) as Val;
-  const [lo, hi] = Array.isArray(current) ? current : [min, current];
+  // مقدار NaN (مثلاً از parseFloat روی رشتهٔ خالی) نوار را «NaN%» و ورودی را خالی می‌کرد
+  const fin = (n: number, fallback: number) => (Number.isFinite(n) ? n : fallback);
+  const [lo, hi] = Array.isArray(current) ? [fin(current[0], min), fin(current[1], max)] : [min, fin(current, min)];
   // min برابر max نوار را NaN می‌کرد و مقدار بیرون از بازه نوار را از ریل بیرون می‌برد
-  const pct = (n: number) => `${max > min ? Math.max(0, Math.min(100, ((n - min) / (max - min)) * 100)) : 0}%`;
+  const pct = (n: number) => {
+    const p = ((n - min) / (max - min)) * 100;
+    return `${max > min && Number.isFinite(p) ? Math.max(0, Math.min(100, p)) : 0}%`;
+  };
   const M = useMessages({ common: faCommon, slider: faSlider });
   const { digits: D } = useKashiLocale();
   format ??= (x: number) => formatNumber(x, { digits: D });
