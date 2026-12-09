@@ -335,6 +335,8 @@ export class KashiRating extends HTMLBase {
 /** شماره‌های صفحه: ۱ … ۴ ۵ ۶ … ۲۰ */
 export function pageRange(page: number, total: number, siblings = 1): (number | null)[] {
   const out: (number | null)[] = [1];
+  // صفحهٔ بیرون از محدوده به نزدیک‌ترین صفحه می‌چسبد
+  page = Math.min(Math.max(1, page), Math.max(1, total));
   const from = Math.max(2, page - siblings);
   const to = Math.min(total - 1, page + siblings);
   if (from > 2) out.push(from === 3 ? 2 : null);

@@ -482,7 +482,9 @@ export class KashiSelect extends HTMLBase {
     this.typed.at = now;
     const q = norm(this.typed.text);
     const start = this.isOpen ? this.active : opts.findIndex((o) => o.value === this.current);
-    const order = [...opts.keys()].map((k) => (k + start + 1 + opts.length) % opts.length);
+    // حرف اول از گزینهٔ بعدی می‌گردد، ولی «ته» پس از «ت» از همان گزینهٔ فعلی
+    const from = this.typed.text.length > 1 ? start : start + 1;
+    const order = [...opts.keys()].map((k) => (((k + from) % opts.length) + opts.length) % opts.length);
     const hit = order.find((i) => !opts[i].disabled && norm(opts[i].label).startsWith(q));
     if (hit === undefined) return;
     if (this.isOpen) this.setActive(hit);
@@ -513,6 +515,10 @@ export class KashiSelect extends HTMLBase {
     } else if (k === "End" || k === "PageDown") {
       e.preventDefault();
       this.setActive(this.step(opts.length, -1));
+    } else if (k === " " && this.typed.text && Date.now() - this.typed.at <= 700) {
+      // فاصله وسط تایپ («سه شنبه») بخشی از جستجوست، نه انتخاب
+      e.preventDefault();
+      this.typeahead(k);
     } else if (k === "Enter" || k === " ") {
       e.preventDefault();
       const o = opts[this.active];

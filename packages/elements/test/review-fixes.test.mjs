@@ -65,3 +65,34 @@ test("kashi-otp: چسباندن متن پیامک، کد را برمی‌دار�
   assert.equal(input.value, "482915");
   assert.deepEqual(done, ["482915"]);
 });
+
+test("kashi-file-upload: سقف تعداد با فایل‌های پذیرفته‌شده شمرده می‌شود", () => {
+  const f = mount('<kashi-file-upload multiple accept="image/*" max-files="2" preview="false"></kashi-file-upload>');
+  const input = f.querySelector("input[type=file]");
+  const files = [new window.File(["x"], "bad.exe", { type: "application/x-msdownload" }), new window.File(["x"], "a.png", { type: "image/png" }), new window.File(["x"], "b.png", { type: "image/png" })];
+  Object.defineProperty(input, "files", { value: files, configurable: true });
+  input.dispatchEvent(new Event("change"));
+  // bad.exe رد می‌شود؛ a.png و b.png هر دو جا دارند
+  assert.deepEqual(f.files.map((x) => x.name), ["a.png", "b.png"]);
+});
+
+test("kashi-pagination: صفحهٔ بیرون از محدوده صفحه‌ای را پنهان نمی‌کند", () => {
+  const pg = mount('<kashi-pagination page="5" total="3"></kashi-pagination>');
+  assert.deepEqual([...pg.querySelectorAll(".k-pagination__pages li")].map((li) => li.textContent), ["۱", "۲", "۳"]);
+});
+
+test("kashi-select: «ته» پس از «ت» روی «تهران» می‌ماند و فاصله بخشی از جستجوست", async () => {
+  const s = mount('<kashi-select label="روز"><option value="a">تبریز</option><option value="b">تهران</option><option value="c">تهرانسر</option><option value="d">سه شنبه</option><option value="e">سهند</option></kashi-select>');
+  const btn = s.querySelector('button[role="combobox"]');
+  const opts = () => s.querySelectorAll('[role="option"]');
+  key(btn, "ArrowDown");
+  key(btn, "ت");
+  key(btn, "ه");
+  assert.equal(btn.getAttribute("aria-activedescendant"), opts()[1].id, "تهران، نه تهرانسر");
+  key(btn, "Escape");
+  await new Promise((r) => setTimeout(r, 750)); // جستجوی تازه پس از ۷۰۰ میلی‌ثانیه
+  key(btn, "ArrowDown");
+  for (const k of ["س", "ه", " ", "ش"]) key(btn, k);
+  assert.equal(btn.getAttribute("aria-expanded"), "true", "فاصله فهرست را نمی‌بندد");
+  assert.equal(btn.getAttribute("aria-activedescendant"), opts()[3].id);
+});

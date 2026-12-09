@@ -9,6 +9,8 @@ import { faCommon, faPagination } from "@kashi-ui/persian";
 /** صفحه‌هایی که نمایش داده می‌شوند؛ null یعنی «…» */
 export function pageRange(page: number, total: number, siblings = 1): (number | null)[] {
   const out: (number | null)[] = [];
+  // صفحهٔ بیرون از محدوده (مثلاً پس از فیلتر که تعداد صفحه‌ها کم شده) به نزدیک‌ترین صفحه می‌چسبد
+  page = Math.min(Math.max(1, page), Math.max(1, total));
   const from = Math.max(2, page - siblings);
   const to = Math.min(total - 1, page + siblings);
   out.push(1);

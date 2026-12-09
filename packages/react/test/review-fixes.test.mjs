@@ -7,9 +7,10 @@ import { renderToStaticMarkup as render } from "react-dom/server";
 
 // DOM برای تست تعاملی؛ پیش از react-dom/client
 const win = new Window({ url: "http://localhost/" });
-for (const k of ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "Node", "Event", "KeyboardEvent", "FocusEvent", "getComputedStyle"]) {
+for (const k of ["window", "document", "navigator", "HTMLElement", "HTMLInputElement", "Node", "Event", "KeyboardEvent", "FocusEvent", "getComputedStyle", "innerWidth", "innerHeight", "requestAnimationFrame", "cancelAnimationFrame"]) {
   Object.defineProperty(globalThis, k, { value: k === "window" ? win : win[k], configurable: true, writable: true });
 }
+for (const fn of ["addEventListener", "removeEventListener"]) globalThis[fn] = win[fn].bind(win);
 globalThis.IS_REACT_ACT_ENVIRONMENT = true;
 const { createRoot } = await import("react-dom/client");
 const K = await import("../dist/index.js");
@@ -111,5 +112,42 @@ test("toast: نمایش دوباره با همان id پس از بستن، پا�
   await act(async () => { K.toast.dismiss("save"); });
   await act(async () => new Promise((r) => setTimeout(r, 300)));
   assert.doesNotMatch(box.textContent, /ذخیره شد/);
+  await act(async () => root.unmount());
+});
+
+test("pageRange: صفحهٔ بیرون از محدوده به نزدیک‌ترین صفحه می‌چسبد", () => {
+  assert.deepEqual(K.pageRange(5, 3), [1, 2, 3]);
+  assert.deepEqual(K.pageRange(0, 5), [1, 2, null, 5]);
+  assert.deepEqual(K.pageRange(4, 7), [1, 2, 3, 4, 5, 6, 7]);
+});
+
+test("Select: «ته» پس از «ت» روی «تهران» می‌ماند و فاصله بخشی از جستجوست", async () => {
+  const options = ["تبریز", "تهران", "تهرانسر", "سه شنبه", "سهند"].map((label, i) => ({ value: String(i), label }));
+  const { box, root } = await mount(h(K.Select, { label: "روز", options }));
+  const btn = box.querySelector('button[role="combobox"]');
+  const press = (k) => act(async () => btn.dispatchEvent(new win.KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true })));
+  const activeText = () => document.getElementById(btn.getAttribute("aria-activedescendant"))?.textContent.trim();
+  await press("ArrowDown");
+  await press("ت");
+  await press("ه");
+  assert.equal(activeText(), "تهران");
+  await press("Escape");
+  await act(async () => new Promise((r) => setTimeout(r, 750))); // جستجوی تازه پس از ۷۰۰ میلی‌ثانیه
+  await press("ArrowDown");
+  for (const k of ["س", "ه", " ", "ش"]) await press(k);
+  assert.equal(btn.getAttribute("aria-expanded"), "true");
+  assert.equal(activeText(), "سه شنبه");
+  await act(async () => root.unmount());
+});
+
+test("FileUpload: سقف تعداد با فایل‌های پذیرفته‌شده شمرده می‌شود", async () => {
+  const seen = [];
+  const { box, root } = await mount(h(K.FileUpload, { multiple: true, accept: "image/*", maxFiles: 2, preview: false, onFilesChange: (l) => seen.push(l) }));
+  const input = box.querySelector("input[type=file]");
+  const files = [new win.File(["x"], "bad.exe", { type: "application/x-msdownload" }), new win.File(["x"], "a.png", { type: "image/png" }), new win.File(["x"], "b.png", { type: "image/png" })];
+  Object.defineProperty(input, "files", { value: files, configurable: true });
+  await act(async () => input.dispatchEvent(new win.Event("change", { bubbles: true })));
+  const last = seen.at(-1);
+  assert.deepEqual(last.filter((x) => x.status !== "error").map((x) => x.file.name), ["a.png", "b.png"]);
   await act(async () => root.unmount());
 });

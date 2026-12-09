@@ -186,13 +186,15 @@ export function FileUpload({
   };
 
   const accept_ = (list: { file: File; note?: string }[]) => {
-    const kept = multiple ? itemsRef.current.filter((x) => x.status !== "error").length : 0;
+    // سقف تعداد با فایل‌های پذیرفته‌شده شمرده می‌شود، نه با جای فایل در فهرست (فایل ردشده جا نمی‌گیرد)
+    let kept = multiple ? itemsRef.current.filter((x) => x.status !== "error").length : 0;
     const added: FileItem[] = list.map(({ file, note }, i) => {
       const fid = `${Date.now()}-${i}-${file.name}`;
       let err: string | undefined;
       if (!accepts(file, accept)) err = wrongType;
       else if (maxSize && file.size > maxSize) err = tooBig(bytes(maxSize));
-      else if (maxFiles && kept + i >= maxFiles) err = tooMany(maxFiles);
+      else if (maxFiles && kept >= maxFiles) err = tooMany(maxFiles);
+      if (!err) kept++;
       const previewUrl = preview && !err && file.type.startsWith("image/") && typeof URL.createObjectURL === "function" ? URL.createObjectURL(file) : undefined;
       return { id: fid, file, status: err ? "error" : uploader ? "uploading" : "done", progress: err ? 0 : uploader ? 0 : 100, error: err, previewUrl, note };
     });

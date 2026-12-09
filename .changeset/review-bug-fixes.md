@@ -5,8 +5,9 @@
 "@kashi-ui/codemod": patch
 ---
 
-Fix sixteen bugs found in two rounds of code review, and add `parseNumber`.
+Fix twenty bugs found in three rounds of code review (one of them a security fix), and add `parseNumber`.
 
+- **Security:** `sanitizeRichText` on the server (and so `RichTextEditor`'s server HTML) could be tricked into rebuilding a tag it had just removed: `<<img>img src=x onerror=…>` came out as a working `<img onerror>`. Allowed tags are now rebuilt and every other `<` and `>` is escaped.
 - `parseTime` returns `null` for text with no digits. It used to return midnight, so `TimeInput` saved «۰۰:۰۰» for any typo.
 - `toXlsx` with `jalali: false` writes the local date. It used UTC, which moved dates back a day in Iran.
 - `formatMoney` compact moves up a scale after rounding (999,999 is «۱ میلیون», not «۱۰۰۰ هزار») and no longer shows «−۰».
@@ -22,3 +23,6 @@ Fix sixteen bugs found in two rounds of code review, and add `parseNumber`.
 - `fixPersianText` leaves links, emails and Latin codes alone (`example.com/page2` no longer becomes `page۲`), and converts dates and times in one piece («۱۴۰۳/۰۵/۱۲», «۱۲:۳۰»).
 - `toast`: showing a toast again with the same `id` right after closing it no longer makes the new one vanish 200 ms later.
 - Codemod: a path that doesn't exist prints a short message and exits with code 1, instead of a stack trace.
+- FileUpload (React and `<kashi-file-upload>`): `maxFiles` counts accepted files only. A rejected file used to take up a place, so a valid file could be refused as "too many".
+- `pageRange` and `<kashi-pagination>`: a page past the end (after a filter shrinks the list) no longer hides pages behind «…».
+- Select (React and `<kashi-select>`): typing «ته» after «ت» stays on «تهران» instead of jumping to the next match, and a space typed mid-search («سه شنبه») is part of the search instead of choosing the option.
