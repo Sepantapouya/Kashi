@@ -42,3 +42,12 @@ test("kashi-appointment-picker: step صفر یا منفی صفحه را قفل �
   }
   document.body.replaceChildren();
 });
+
+test("kashi-price-range: value با ارقام فارسی خوانده می‌شود و متن نامعتبر «NaN» نمی‌سازد", () => {
+  const fa = mount(`<kashi-price-range min="0" max="25000000" value="۱۵۰۰۰۰۰,۱۸۰۰۰۰۰۰"></kashi-price-range>`);
+  assert.deepEqual(fa.value, [1_500_000, 18_000_000]);
+  const bad = mount(`<kashi-price-range min="0" max="1000" value="abc,xyz"></kashi-price-range>`);
+  assert.deepEqual(bad.value, [0, 1000]);
+  assert.doesNotMatch(bad.innerHTML, /NaN/);
+  document.body.replaceChildren();
+});

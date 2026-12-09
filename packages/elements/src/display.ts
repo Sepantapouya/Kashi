@@ -14,7 +14,7 @@ abstract class Display extends HTMLBase {
   connectedCallback() {
     this.render();
   }
-  attributeChangedCallback() {
+  attributeChangedCallback(_name?: string, _old?: string | null, _value?: string | null) {
     if (this.isConnected) this.render();
   }
 }
@@ -70,7 +70,7 @@ export class KashiRelativeTime extends Display {
     this.schedule();
   }
   attributeChangedCallback(name: string, old: string | null, value: string | null) {
-    super.attributeChangedCallback();
+    super.attributeChangedCallback(name, old, value);
     if (name === "refresh" && old !== value && this.isConnected) this.schedule();
   }
   disconnectedCallback() {

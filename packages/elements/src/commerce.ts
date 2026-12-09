@@ -37,8 +37,10 @@ export class KashiPriceRange extends HTMLBase {
   private get max() { return this.n("max", 100_000_000); }
   private get step() { return this.n("step", 1000); }
   private read(v: string | null) {
-    const p = list(v).map(Number);
-    [this.lo, this.hi] = [p[0] ?? this.min, p[1] ?? this.max];
+    // value="۱۵۰۰۰۰۰,۱۸۰۰۰۰۰۰" یا متن نامعتبر NaN می‌شد و نوار و فیلدها «NaN» نشان می‌دادند
+    const p = list(v).map((s) => Number(toEnDigits(s).replace(/[٬\s_]/g, "")));
+    const at = (i: number, fallback: number) => (Number.isFinite(p[i]) ? p[i] : fallback);
+    [this.lo, this.hi] = [at(0, this.min), at(1, this.max)];
   }
   get value(): [number, number] { return [this.lo, this.hi]; }
   set value(v: [number, number]) { [this.lo, this.hi] = v; if (this.ready) this.render(); }
