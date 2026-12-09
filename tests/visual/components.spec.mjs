@@ -32,6 +32,18 @@ async function hydrated(locator) {
     const check = () => (el.querySelector("astro-island[ssr]") ? requestAnimationFrame(check) : done());
     check();
   }));
+  // پس از hydrate هم چیدمان ممکن است چند فریم جابه‌جا شود (در CI فیلدهای استان و شهرِ فرم نشانی با نقشه گاهی دیرتر جا می‌گرفتند
+  // و عکس ۱۶۲ پیکسل کوتاه‌تر می‌شد)؛ تا اندازهٔ نمونه ۱۰ فریم پشت‌سرهم ثابت نماند عکس نمی‌گیریم.
+  await locator.evaluate((el) => new Promise((done) => {
+    let last = "", same = 0;
+    const tick = () => {
+      const r = el.getBoundingClientRect(), now = `${r.width}x${r.height}`;
+      same = now === last ? same + 1 : 0;
+      last = now;
+      same >= 10 ? done() : requestAnimationFrame(tick);
+    };
+    tick();
+  }));
 }
 
 test.beforeEach(async ({ page }, info) => {
