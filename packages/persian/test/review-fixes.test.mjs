@@ -134,3 +134,31 @@ test("numberToWords: NaN خطای روشن می‌دهد، نه خطای داخ�
   assert.throws(() => P.numberToWords(NaN), /numberToWords/);
   assert.throws(() => P.numberToWords(Infinity), /numberToWords/);
 });
+
+// ── دور ششم ──────────────────────────────────────────────────────────────────
+test("parseTime: «بعدازظهر» و «صبح» حساب می‌شوند (پیش‌تر «۲:۳۰ بعدازظهر» ۰۲:۳۰ می‌شد)", () => {
+  assert.deepEqual(P.parseTime("۲:۳۰ بعدازظهر"), { hours: 14, minutes: 30 });
+  assert.deepEqual(P.parseTime("۲:۳۰ بعد از ظهر"), { hours: 14, minutes: 30 });
+  assert.deepEqual(P.parseTime("۵ ب.ظ"), { hours: 17, minutes: 0 });
+  assert.deepEqual(P.parseTime("۴ عصر"), { hours: 16, minutes: 0 });
+  assert.deepEqual(P.parseTime("9:30pm"), { hours: 21, minutes: 30 });
+  assert.deepEqual(P.parseTime("12 pm"), { hours: 12, minutes: 0 });
+  assert.deepEqual(P.parseTime("۹ صبح"), { hours: 9, minutes: 0 });
+  assert.deepEqual(P.parseTime("۱۲ ق.ظ"), { hours: 0, minutes: 0 });
+  assert.equal(P.parseTime("۱۵ بعدازظهر"), null);
+  assert.deepEqual(P.parseTime("14:30"), { hours: 14, minutes: 30 });
+});
+
+test("fixPersianText: ویرگول بی‌فاصله بین دو واژهٔ فارسی هم «،» می‌شود", () => {
+  assert.equal(P.fixPersianText("تهران,اصفهان,شیراز").text, "تهران، اصفهان، شیراز");
+  assert.equal(P.fixPersianText("a,b").text, "a,b");
+});
+
+test("fixPersianText: عدد لاتین با جداکنندهٔ فارسی تبدیل می‌شود (پیش‌تر «۱,۵۰۰,۰۰۰»)", () => {
+  assert.equal(P.fixPersianText("قیمت 1,500,000 تومان").text, "قیمت ۱٬۵۰۰٬۰۰۰ تومان");
+  assert.equal(P.fixPersianText("وزن 2.5 کیلو").text, "وزن ۲٫۵ کیلو");
+  // معنای دوپهلو دست نمی‌خورد
+  assert.equal(P.fixPersianText("آی‌پی 192.168.1.1").text, "آی‌پی ۱۹۲.۱۶۸.۱.۱");
+  assert.equal(P.fixPersianText("کد 12,34").text, "کد ۱۲,۳۴");
+  assert.equal(P.fixPersianText("تاریخ 1403/05/12").text, "تاریخ ۱۴۰۳/۰۵/۱۲");
+});
