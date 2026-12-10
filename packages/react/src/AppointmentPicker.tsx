@@ -70,7 +70,9 @@ export function appointmentSlots(
   else {
     const taken = new Set(booked[toISODate(date)] ?? []);
     list = [];
-    for (let m = minutes(from); m + step <= minutes(to); m += step) {
+    // گام صفر، منفی یا نامتناهی حلقه را بی‌پایان می‌کرد و صفحه را قفل می‌کرد
+    const gap = Number.isFinite(step) && step > 0 ? step : 30;
+    for (let m = minutes(from); m + gap <= minutes(to); m += gap) {
       const time = formatTime({ hours: Math.floor(m / 60), minutes: m % 60 });
       list.push({ time, available: !taken.has(time) });
     }

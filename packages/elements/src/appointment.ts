@@ -74,7 +74,9 @@ export class KashiAppointmentPicker extends HTMLBase {
       booked = JSON.parse(this.getAttribute("booked") ?? "{}");
     } catch { /* قالب نادرست نادیده گرفته می‌شود */ }
     const from = this.getAttribute("from") ?? "09:00", to = this.getAttribute("to") ?? "17:00";
-    const step = Number(this.getAttribute("step")) || 30;
+    // گام صفر، منفی یا نامتناهی حلقه را بی‌پایان می‌کرد و صفحه را قفل می‌کرد
+    const rawStep = Number(this.getAttribute("step"));
+    const step = Number.isFinite(rawStep) && rawStep > 0 ? rawStep : 30;
     const closedAttr = this.getAttribute("closed") !== "false";
     return Array.from({ length: count }, (_, i) => {
       const d = day(start, i);

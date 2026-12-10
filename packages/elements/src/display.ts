@@ -14,7 +14,7 @@ abstract class Display extends HTMLBase {
   connectedCallback() {
     this.render();
   }
-  attributeChangedCallback() {
+  attributeChangedCallback(_name?: string, _old?: string | null, _value?: string | null) {
     if (this.isConnected) this.render();
   }
 }
@@ -67,11 +67,22 @@ export class KashiRelativeTime extends Display {
   private timer: ReturnType<typeof setInterval> | undefined;
   connectedCallback() {
     super.connectedCallback();
-    clearInterval(this.timer);
-    this.timer = setInterval(() => this.render(), Number(this.getAttribute("refresh")) || 60_000);
+    this.schedule();
+  }
+  attributeChangedCallback(name: string, old: string | null, value: string | null) {
+    super.attributeChangedCallback(name, old, value);
+    if (name === "refresh" && old !== value && this.isConnected) this.schedule();
   }
   disconnectedCallback() {
     clearInterval(this.timer);
+  }
+  /** refresh="0" به‌روز نمی‌کند؛ منفی، Infinity یا بیش از سقف setInterval (~۲۴٫۸ روز) حلقهٔ بی‌وقفه می‌ساخت */
+  private schedule() {
+    clearInterval(this.timer);
+    this.timer = undefined;
+    const raw = this.getAttribute("refresh");
+    const ms = raw === null || raw.trim() === "" ? 60_000 : Number(raw);
+    if (Number.isFinite(ms) && ms > 0) this.timer = setInterval(() => this.render(), Math.min(ms, 2 ** 31 - 1));
   }
   protected render() {
     const d = parseDateTime(this.getAttribute("datetime"));
