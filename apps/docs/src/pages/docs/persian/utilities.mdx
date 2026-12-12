@@ -57,12 +57,14 @@ formatRelative(date);   // «همین الان»، «۵ دقیقه پیش»، «
 ## ارقام و اعداد
 
 ```ts
-import { toFaDigits, toEnDigits, onlyDigits, formatNumber } from "@kashi-ui/persian";
+import { toFaDigits, toEnDigits, onlyDigits, formatNumber, parseNumber } from "@kashi-ui/persian";
 
 toFaDigits(1403);              // "۱۴۰۳"
 toEnDigits("۰۹۱۲ ٣٤٥");        // "0912 345"  (ارقام عربی هم)
 onlyDigits("۰۹۱۲-۳۴۵ 67");     // "091234567"
 formatNumber(1250000);         // "۱٬۲۵۰٬۰۰۰"
+formatNumber(1234.5);          // "۱٬۲۳۴٫۵"  (ممیز فارسی)
+parseNumber("−۱٬۲۵۰٫۵");       // -1250.5   (متن بدون رقم: null)
 ```
 
 `toEnDigits` را همیشه پیش از ذخیرهٔ ورودی کاربر استفاده کنید؛ کاربر ایرانی ممکن است با هر دو صفحه‌کلید تایپ کند.
@@ -171,5 +173,6 @@ import { parseTime, formatTime } from "@kashi-ui/persian";
 parseTime("۹:۳۰");                       // { hours: 9, minutes: 30 }
 parseTime("2145");                       // { hours: 21, minutes: 45 }
 parseTime("25:00");                      // null
+parseTime("۲:۳۰ بعدازظهر");             // { hours: 14, minutes: 30 } (همچنین «ب.ظ»، «عصر»، «صبح»، «ق.ظ»، pm و am)
 formatTime({ hours: 9, minutes: 5 });    // "09:05"
 ```

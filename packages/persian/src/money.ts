@@ -29,13 +29,20 @@ export const tomanToRial = (toman: number) => toman * 10;
  */
 export function formatMoney(amount: number, { unit = "toman", from = "toman", compact = false, showUnit = true, locale = "fa", digits = locale === "en" ? "latin" : "fa" }: FormatMoneyOptions = {}): string {
   const en = locale === "en";
+  // مبلغ نامعتبر (فیلد خالی، NaN) هیچ متنی ندارد؛ نه «تومان» تنها
+  if (typeof amount !== "number" || !Number.isFinite(amount)) return "";
   let n = from === unit ? amount : from === "rial" ? rialToToman(amount) : tomanToRial(amount);
-  const sign = n < 0 ? "−" : "";
+  // «−۰» نشان داده نمی‌شود: علامت فقط وقتی مبلغ گرد شده صفر نیست
+  const sign = n < 0 && Math.round(-n) !== 0 ? "−" : "";
   n = Math.abs(n);
   let body = formatNumber(Math.round(n), { digits });
   let unitText = en ? (unit === "toman" ? "Toman" : "Rial") : unit === "toman" ? "تومان" : "ریال";
   if (compact) {
-    const scale = SCALES.find(([v, name]) => n >= v && (name !== "همت" || (unit === "toman" && !en)));
+    const allowed = SCALES.filter(([, name]) => name !== "همت" || (unit === "toman" && !en));
+    let i = allowed.findIndex(([v]) => n >= v);
+    // ۹۹۹٬۹۹۹ با گرد کردن «۱۰۰۰ هزار» می‌شود؛ پس به مقیاس بزرگ‌تر می‌رود: «۱ میلیون»
+    if (i > 0 && Math.round((n / allowed[i][0]) * 100) / 100 >= 1000) i--;
+    const scale = allowed[i];
     if (scale) {
       const v = Math.round((n / scale[0]) * 100) / 100;
       const text = String(v).replace(".", digits === "fa" ? "٫" : ".");

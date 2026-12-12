@@ -6,6 +6,7 @@ import {
   formatJalali, getIranHoliday, jalaliMonthLength, jalaliWeekday, toFaDigits, toGregorian, toJalali,
 } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { validDate } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCalendar, faCommon } from "@kashi-ui/persian";
 
@@ -74,18 +75,20 @@ export interface CalendarProps {
 
 /** تقویم شمسی با الگوی grid استاندارد WAI-ARIA و پیمایش کامل با کیبورد */
 export function Calendar({
-  value, defaultValue = null, onChange, min, max, isDateDisabled, holidays, digits, autoFocus = false,
+  value, defaultValue = null, onChange, min: minProp, max: maxProp, isDateDisabled, holidays, digits, autoFocus = false,
   yearRange, labels = {}, footer, range, className, "aria-label": ariaLabel,
 }: CalendarProps) {
+  // min/max نامعتبر نادیده گرفته می‌شود؛ وگرنه toJalali خطا می‌داد و تقویم کل صفحه را می‌شکست
+  const min = validDate(minProp) ?? undefined, max = validDate(maxProp) ?? undefined;
   const M = useMessages({ calendar: faCalendar, common: faCommon });
   const { digits: D, locale, months: MONTHS, weekdays: WD, weekdaysShort: WDS, friday: FRI } = useKashiLocale();
   digits ??= D;
   ariaLabel ??= M.calendar.label;
   const id = useId();
   const [inner, setInner] = useState<Date | null>(defaultValue);
-  const selected = value !== undefined ? value : inner;
+  const selected = validDate(value !== undefined ? value : inner);
   const [today] = useState(() => startOfDay(new Date()));
-  const [focused, setFocused] = useState<Date>(() => clamp(startOfDay(range?.start ?? selected ?? today), min, max));
+  const [focused, setFocused] = useState<Date>(() => clamp(startOfDay(validDate(range?.start) ?? selected ?? today), min, max));
   const [hover, setHover] = useState<Date | null>(null);
   const moveFocus = useRef(autoFocus);
   const grid = useRef<HTMLTableElement>(null);
@@ -216,8 +219,8 @@ export function Calendar({
                 if (!d) return <td key={di} role="gridcell" />;
                 const isDisabled = disabled(d);
                 // حالت بازه
-                const rs = range?.start ? startOfDay(range.start) : null;
-                const re = range?.end ? startOfDay(range.end) : null;
+                const rs = validDate(range?.start) ? startOfDay(range!.start!) : null;
+                const re = validDate(range?.end) ? startOfDay(range!.end!) : null;
                 const previewEnd = rs && !re && hover ? hover : null;
                 const [lo, hi] = rs && (re || previewEnd) ? [rs, (re ?? previewEnd)!].sort((a, b) => +a - +b) : [null, null];
                 const inRange = !!lo && !!hi && d >= lo && d <= hi;

@@ -56,14 +56,14 @@ export class KashiOtp extends HTMLBase {
     this.insertAdjacentHTML("afterbegin", fieldHTML({ id, label, control }));
     this.input = this.querySelector(".k-otp__input")!;
     this.querySelector(".k-otp")!.addEventListener("click", () => this.input.focus());
-    this.input.addEventListener("input", () => {
-      const next = onlyDigits(this.input.value).slice(0, this.length);
-      const prev = this.code;
-      this.code = next;
-      this.caret = next.length;
-      this.paint();
-      if (next !== prev) emit(this, "kashi-change", { value: next });
-      if (next.length === this.length && next !== prev) emit(this, "kashi-complete", { value: next });
+    this.input.addEventListener("input", () => this.apply(this.input.value));
+    // متن پیامک از maxlength بلندتر است و مرورگر پیش از input کوتاهش می‌کند؛ ارقام از متن کامل برداشته می‌شوند
+    this.input.addEventListener("paste", (e) => {
+      if (this.input.disabled || this.input.readOnly) return;
+      const digits = onlyDigits(e.clipboardData?.getData("text") ?? "");
+      if (!digits) return;
+      e.preventDefault();
+      this.apply(digits);
     });
     const sync = () => {
       this.caret = Math.min(this.input.selectionStart ?? this.code.length, this.length);
@@ -73,6 +73,16 @@ export class KashiOtp extends HTMLBase {
     this.input.addEventListener("blur", () => this.paintSlots());
     this.rendered = true;
     this.paint();
+  }
+
+  private apply(raw: string) {
+    const next = onlyDigits(raw).slice(0, this.length);
+    const prev = this.code;
+    this.code = next;
+    this.caret = next.length;
+    this.paint();
+    if (next !== prev) emit(this, "kashi-change", { value: next });
+    if (next.length === this.length && next !== prev) emit(this, "kashi-complete", { value: next });
   }
 
   private paint() {

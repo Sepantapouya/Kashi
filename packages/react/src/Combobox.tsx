@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
-import { normalizePersian, persianMatch, toFaDigits } from "@kashi-ui/persian";
+import { normalizePersian, persianMatch, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { mergeRefs } from "./utils.js";
@@ -34,15 +34,14 @@ export function defaultFilter(option: ComboboxOption, query: string): boolean {
 
 /** بخش منطبق با جستجو را با <mark> برجسته می‌کند */
 export function highlight(text: string, query: string): ReactNode {
-  const q = searchText(query.trim());
-  if (!q) return text;
-  const i = searchText(text).indexOf(q);
-  if (i < 0) return text;
+  // اندیس روی متن اصلی؛ با اعراب یا نیم‌فاصله در متن، برجسته جابه‌جا نمی‌شود
+  const r = matchRange(text, query);
+  if (!r) return text;
   return (
     <>
-      {text.slice(0, i)}
-      <mark>{text.slice(i, i + q.length)}</mark>
-      {text.slice(i + q.length)}
+      {text.slice(0, r[0])}
+      <mark>{text.slice(r[0], r[1])}</mark>
+      {text.slice(r[1])}
     </>
   );
 }

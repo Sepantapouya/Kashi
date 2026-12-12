@@ -1,0 +1,111 @@
+// باگ‌های بازبینی دسامبر ۲۰۲۶: ورودی عدد اعشاری و مرتب‌سازی و ویرایش جدول
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mount, type } from "./setup.mjs";
+import "../dist/index.js";
+
+const key = (el, k) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true }));
+
+test("kashi-number-input: «۱٫۵» اعشاری می‌ماند (پیش‌تر ۱۵ می‌شد)", () => {
+  const num = mount('<kashi-number-input step="0.5"></kashi-number-input>');
+  const n = num.querySelector("input.k-input__control");
+  type(n, "۱٫۵");
+  assert.equal(num.value, 1.5);
+  type(n, "2.25");
+  assert.equal(num.value, 2.25);
+  type(n, "-۳");
+  assert.equal(num.value, -3);
+  type(n, "");
+  assert.equal(num.value, null);
+});
+
+test("kashi-number-input: گام ۰٫۱ خطای ممیز شناور ندارد", () => {
+  const num = mount('<kashi-number-input value="0.2" step="0.1"></kashi-number-input>');
+  const n = num.querySelector("input.k-input__control");
+  key(n, "ArrowUp");
+  assert.equal(num.value, 0.3);
+  assert.equal(n.value, "۰٫۳");
+});
+
+test("kashi-data-table: متن با ارقام به ترتیب عددی و خانهٔ خالی آخر", () => {
+  const el = mount(`<kashi-data-table><table><thead><tr><th data-sort>ردیف</th><th data-sort data-numeric>مبلغ</th></tr></thead><tbody>
+    <tr data-id="a"><td>ردیف ۱۰</td><td>۳۰</td></tr><tr data-id="b"><td>ردیف ۲</td><td></td></tr><tr data-id="c"><td>ردیف ۱</td><td>۵</td></tr></tbody></table></kashi-data-table>`);
+  const [byName, byAmount] = el.querySelectorAll(".k-table__sort");
+  const ids = () => [...el.querySelectorAll("tbody tr")].map((tr) => tr.dataset.id);
+  byName.click();
+  assert.deepEqual(ids(), ["c", "b", "a"]);
+  byAmount.click();
+  assert.deepEqual(ids(), ["c", "a", "b"]);
+  byAmount.click();
+  assert.deepEqual(ids(), ["a", "c", "b"], "خانهٔ خالی در ترتیب نزولی هم آخر است");
+});
+
+test("kashi-data-table: ویرایش عدد با ممیز فارسی عدد ذخیره می‌کند", () => {
+  const t = mount('<kashi-data-table><table><thead><tr><th data-key="name">نام</th><th data-numeric data-editable data-key="total">مبلغ</th></tr></thead><tbody><tr data-id="1"><td>الف</td><td>۱۰</td></tr></tbody></table></kashi-data-table>');
+  let got;
+  t.addEventListener("kashi-cell-edit", (e) => (got = e.detail));
+  const cell = t.querySelector(".k-table__editable");
+  cell.focus();
+  key(cell, "Enter");
+  t.querySelector(".k-table__editor").value = "۱٬۲۵۰٫۵";
+  key(t.querySelector(".k-table__editor"), "Enter");
+  assert.deepEqual(got, { id: "1", column: "total", value: 1250.5 });
+  assert.equal(t.querySelector(".k-table__editable").textContent, "۱٬۲۵۰٫۵");
+});
+
+test("kashi-otp: چسباندن متن پیامک، کد را برمی‌دارد (maxlength کوتاهش نمی‌کند)", () => {
+  const el = mount('<kashi-otp length="6"></kashi-otp>');
+  const input = el.querySelector(".k-otp__input");
+  const done = [];
+  el.addEventListener("kashi-complete", (e) => done.push(e.detail.value));
+  const paste = new Event("paste", { bubbles: true, cancelable: true });
+  paste.clipboardData = { getData: () => "کد تأیید شما: ۴۸۲۹۱۵" };
+  input.dispatchEvent(paste);
+  assert.equal(paste.defaultPrevented, true);
+  assert.equal(input.value, "482915");
+  assert.deepEqual(done, ["482915"]);
+});
+
+test("kashi-file-upload: سقف تعداد با فایل‌های پذیرفته‌شده شمرده می‌شود", () => {
+  const f = mount('<kashi-file-upload multiple accept="image/*" max-files="2" preview="false"></kashi-file-upload>');
+  const input = f.querySelector("input[type=file]");
+  const files = [new window.File(["x"], "bad.exe", { type: "application/x-msdownload" }), new window.File(["x"], "a.png", { type: "image/png" }), new window.File(["x"], "b.png", { type: "image/png" })];
+  Object.defineProperty(input, "files", { value: files, configurable: true });
+  input.dispatchEvent(new Event("change"));
+  // bad.exe رد می‌شود؛ a.png و b.png هر دو جا دارند
+  assert.deepEqual(f.files.map((x) => x.name), ["a.png", "b.png"]);
+});
+
+test("kashi-pagination: صفحهٔ بیرون از محدوده صفحه‌ای را پنهان نمی‌کند", () => {
+  const pg = mount('<kashi-pagination page="5" total="3"></kashi-pagination>');
+  assert.deepEqual([...pg.querySelectorAll(".k-pagination__pages li")].map((li) => li.textContent), ["۱", "۲", "۳"]);
+});
+
+test("kashi-select: «ته» پس از «ت» روی «تهران» می‌ماند و فاصله بخشی از جستجوست", async () => {
+  const s = mount('<kashi-select label="روز"><option value="a">تبریز</option><option value="b">تهران</option><option value="c">تهرانسر</option><option value="d">سه شنبه</option><option value="e">سهند</option></kashi-select>');
+  const btn = s.querySelector('button[role="combobox"]');
+  const opts = () => s.querySelectorAll('[role="option"]');
+  key(btn, "ArrowDown");
+  key(btn, "ت");
+  key(btn, "ه");
+  assert.equal(btn.getAttribute("aria-activedescendant"), opts()[1].id, "تهران، نه تهرانسر");
+  key(btn, "Escape");
+  await new Promise((r) => setTimeout(r, 750)); // جستجوی تازه پس از ۷۰۰ میلی‌ثانیه
+  key(btn, "ArrowDown");
+  for (const k of ["س", "ه", " ", "ش"]) key(btn, k);
+  assert.equal(btn.getAttribute("aria-expanded"), "true", "فاصله فهرست را نمی‌بندد");
+  assert.equal(btn.getAttribute("aria-activedescendant"), opts()[3].id);
+});
+
+test("kashi-combobox: برجستهٔ جستجو روی همان کلمه، حتی با اعراب در گزینه", () => {
+  const c = mount('<kashi-combobox label="نام"><option value="1">مُحَمَّد رضا</option></kashi-combobox>');
+  type(c.querySelector('[role="combobox"]'), "رضا");
+  assert.equal(c.querySelector('[role="option"] mark')?.textContent, "رضا");
+});
+
+test("kashi-slider: min برابر max نوار NaN ندارد و مقدار بیرون از بازه از ریل بیرون نمی‌زند", () => {
+  const s = mount('<kashi-slider label="s" min="5" max="5" value="5"></kashi-slider>');
+  assert.doesNotMatch(s.innerHTML, /NaN/);
+  const t = mount('<kashi-slider label="s" min="0" max="100" value="150"></kashi-slider>');
+  assert.doesNotMatch(t.innerHTML, /--_to:\s*1[1-9]\d%/);
+});

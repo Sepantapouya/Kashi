@@ -144,6 +144,13 @@ void main() {
     expect(numberToWords(123456789012345).startsWith('صد و بیست و سه تریلیون'), true);
     expect(() => numberToWords(1000000000000000), throwsRangeError);
     expect(formatMoney(1250000), '۱٬۲۵۰٬۰۰۰ تومان');
+    // no "−۰" for a negative amount that rounds to zero, and NaN/infinity give '' instead of throwing
+    expect(formatMoney(-0.4), '۰ تومان');
+    expect(formatNumber(-0.4), '۰');
+    expect(formatMoney(-1500), '−۱٬۵۰۰ تومان');
+    expect(formatMoney(double.nan), '');
+    expect(formatNumber(double.infinity), '');
+    expect(isValidCardNumber('0000000000000000'), false);
   });
 
   group('bill, fiscal year and search', () {

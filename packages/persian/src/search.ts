@@ -123,3 +123,29 @@ export function persianFilter<T>(items: readonly T[], query: string, toText: (it
     .sort((a, b) => b.s - a.s || a.i - b.i)
     .map((x) => x.item);
 }
+
+/**
+ * جای پرسش در متن اصلی، برای برجسته کردن: [شروع، پایان) یا null.
+ * مقایسه مثل normalizeForSearch است (اعراب، کشیده و نیم‌فاصله نادیده، ي/ی و ارقام یکی)،
+ * ولی اندیس‌ها مال متن اصلی‌اند؛ پس در «مُحَمَّد رضا» برجستهٔ «رضا» روی خود «رضا» می‌افتد.
+ */
+export function matchRange(text: string, query: string): [number, number] | null {
+  const q = normalizeForSearch(query);
+  if (!q) return null;
+  let norm = "";
+  const from: number[] = [];
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    const n = /\s/.test(c) ? (norm === "" || norm.endsWith(" ") ? "" : " ") : normalizeForSearch(c);
+    for (const ch of n) {
+      norm += ch;
+      from.push(i);
+    }
+  }
+  const at = norm.indexOf(q);
+  if (at < 0) return null;
+  let end = from[at + q.length - 1] + 1;
+  // اعراب و کشیدهٔ پس از حرف آخر هم جزو همان حرف‌اند
+  while (end < text.length && !/[\s‌]/.test(text[end]) && normalizeForSearch(text[end]) === "") end++;
+  return [from[at], end];
+}

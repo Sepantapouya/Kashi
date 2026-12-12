@@ -4,7 +4,7 @@
 //   npx @kashi-ui/codemod list                       فهرست تبدیل‌ها
 //   npx @kashi-ui/codemod v3 src                     همهٔ تبدیل‌های لازم برای نسخهٔ ۳
 //   npx @kashi-ui/codemod toaster-position src --dry فقط گزارش، بدون نوشتن
-import { readFileSync, writeFileSync, statSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, statSync, readdirSync } from "node:fs";
 import { join, extname, relative } from "node:path";
 import { transforms, presets, applyTransform, EXTENSIONS } from "./index.mjs";
 
@@ -62,9 +62,14 @@ function* files(p) {
 
 const dry = flags.has("--dry") || flags.has("--dry-run");
 const print = flags.has("--print");
-let changedFiles = 0, totalChanges = 0, warnings = 0, failed = 0;
+let changedFiles = 0, totalChanges = 0, warnings = 0, failed = 0, missing = 0;
 
 for (const root of paths.length ? paths : ["."]) {
+  if (!existsSync(root)) {
+    console.error(`  ✗ ${root}: no such file or directory`);
+    missing++;
+    continue;
+  }
   for (const file of files(root)) {
     const original = readFileSync(file, "utf8");
     let code = original, changes = 0;
@@ -92,5 +97,5 @@ for (const root of paths.length ? paths : ["."]) {
   }
 }
 
-console.error(`\n${names.join(", ")}: ${totalChanges} change(s) in ${changedFiles} file(s)${dry ? " (dry run)" : ""}${warnings ? `, ${warnings} warning(s) to fix by hand` : ""}${failed ? `, ${failed} file(s) could not be parsed` : ""}`);
-process.exit(failed ? 1 : 0);
+console.error(`\n${names.join(", ")}: ${totalChanges} change(s) in ${changedFiles} file(s)${dry ? " (dry run)" : ""}${warnings ? `, ${warnings} warning(s) to fix by hand` : ""}${failed ? `, ${failed} file(s) could not be parsed` : ""}${missing ? `, ${missing} path(s) not found` : ""}`);
+process.exit(failed || missing ? 1 : 0);

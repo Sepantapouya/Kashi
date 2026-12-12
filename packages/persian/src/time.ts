@@ -5,10 +5,15 @@ export interface Time {
   minutes: number;
 }
 
-/** «۹:۵»، «0930» یا «21:45» → { hours, minutes }؛ نامعتبر → null */
+// «۲:۳۰ بعدازظهر»، «۵ ب.ظ» و «9 pm» ← بعد از ظهر؛ «۹ صبح» و «ق.ظ» ← پیش از ظهر. «شب» دوپهلوست (۲ شب، ۱۱ شب) و حساب نمی‌شود.
+const PM = /ب[\s.\u200c]*ظ|بعد[\s\u200c]*از[\s\u200c]*ظهر|عصر|(?<![a-z])p\.?\s?m(?![a-z])\.?/i;
+const AM = /ق[\s.\u200c]*ظ|قبل[\s\u200c]*از[\s\u200c]*ظهر|صبح|(?<![a-z])a\.?\s?m(?![a-z])\.?/i;
+
+/** «۹:۵»، «0930»، «21:45» یا «۲:۳۰ بعدازظهر» → { hours, minutes }؛ نامعتبر → null */
 export function parseTime(value: string): Time | null {
   const s = value.trim();
-  if (!s) return null;
+  // متنی بدون هیچ رقمی (مثل «ساعت») زمان نیست؛ نباید «۰۰:۰۰» برگردد
+  if (!onlyDigits(s)) return null;
   const parts = s.split(/[:٫.،,\s]/).map(onlyDigits).filter(Boolean);
   let h: number, m: number;
   if (parts.length >= 2) [h, m] = [Number(parts[0]), Number(parts[1])];
@@ -16,6 +21,12 @@ export function parseTime(value: string): Time | null {
     const d = onlyDigits(s);
     if (d.length <= 2) [h, m] = [Number(d), 0];
     else [h, m] = [Number(d.slice(0, -2)), Number(d.slice(-2))];
+  }
+  // پیش‌تر «۲:۳۰ بعدازظهر» بی‌صدا ۰۲:۳۰ می‌شد: دوازده ساعت اشتباه
+  const pm = PM.test(s), am = !pm && AM.test(s);
+  if (pm || am) {
+    if (h < 1 || h > 12) return null; // «۱۵ بعدازظهر» یا «۰ صبح» معنا ندارد
+    h = pm ? (h % 12) + 12 : h % 12;
   }
   return h >= 0 && h < 24 && m >= 0 && m < 60 ? { hours: h, minutes: m } : null;
 }

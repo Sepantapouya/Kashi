@@ -458,12 +458,14 @@ export class KashiFileUpload extends HTMLBase {
     if (!this.multiple) this.items.forEach((x) => x.previewUrl && URL.revokeObjectURL(x.previewUrl));
     const maxSize = Number(this.getAttribute("max-size")) || 0;
     const maxFiles = Number(this.getAttribute("max-files")) || 0;
-    const kept = this.multiple ? this.items.filter((i) => i.status !== "error").length : 0;
-    const added: FileItem[] = list.map((file, i) => {
+    // سقف تعداد با فایل‌های پذیرفته‌شده شمرده می‌شود؛ فایل ردشده جا نمی‌گیرد
+    let kept = this.multiple ? this.items.filter((i) => i.status !== "error").length : 0;
+    const added: FileItem[] = list.map((file) => {
       let error: string | undefined;
       if (!this.accepts(file)) error = msg().fileUpload.wrongType;
       else if (maxSize && file.size > maxSize) error = msg().fileUpload.tooBig(formatBytes(maxSize));
-      else if (maxFiles && kept + i >= maxFiles) error = msg().fileUpload.tooMany(num(this, maxFiles));
+      else if (maxFiles && kept >= maxFiles) error = msg().fileUpload.tooMany(num(this, maxFiles));
+      if (!error) kept++;
       const up = !error && !!this.uploader;
       const previewUrl = preview && !error && file.type.startsWith("image/") && typeof URL.createObjectURL === "function" ? URL.createObjectURL(file) : undefined;
       return { id: uid("f"), file, status: error ? "error" : up ? "uploading" : "done", progress: error ? 0 : up ? 0 : 100, error, previewUrl, note: notes.get(file) };

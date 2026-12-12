@@ -160,7 +160,8 @@ final class Persian
     public static function isValidCardNumber(string $value): bool
     {
         $n = self::onlyDigits($value);
-        if (strlen($n) !== 16) {
+        // ۱۶ رقم تکراری (۰۰۰۰ ۰۰۰۰ ...) از Luhn رد می‌شود ولی کارت واقعی نیست
+        if (strlen($n) !== 16 || count_chars($n, 3) === $n[0]) {
             return false;
         }
         $sum = 0;

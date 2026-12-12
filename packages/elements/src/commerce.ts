@@ -37,8 +37,10 @@ export class KashiPriceRange extends HTMLBase {
   private get max() { return this.n("max", 100_000_000); }
   private get step() { return this.n("step", 1000); }
   private read(v: string | null) {
-    const p = list(v).map(Number);
-    [this.lo, this.hi] = [p[0] ?? this.min, p[1] ?? this.max];
+    // value="۱۵۰۰۰۰۰,۱۸۰۰۰۰۰۰" یا متن نامعتبر NaN می‌شد و نوار و فیلدها «NaN» نشان می‌دادند
+    const p = list(v).map((s) => Number(toEnDigits(s).replace(/[٬\s_]/g, "")));
+    const at = (i: number, fallback: number) => (Number.isFinite(p[i]) ? p[i] : fallback);
+    [this.lo, this.hi] = [at(0, this.min), at(1, this.max)];
   }
   get value(): [number, number] { return [this.lo, this.hi]; }
   set value(v: [number, number]) { [this.lo, this.hi] = v; if (this.ready) this.render(); }
@@ -51,7 +53,8 @@ export class KashiPriceRange extends HTMLBase {
     const unit = this.getAttribute("unit") ?? (lang() === "en" ? "Toman" : "تومان");
     const name = this.getAttribute("name");
     const off = this.hasAttribute("disabled") ? " disabled" : "";
-    const pct = (n: number) => `${((n - this.min) / (this.max - this.min)) * 100}%`;
+    // min برابر max نوار را NaN می‌کرد و مقدار بیرون از بازه نوار را از ریل بیرون می‌برد
+    const pct = (n: number) => `${this.max > this.min ? Math.max(0, Math.min(100, ((n - this.min) / (this.max - this.min)) * 100)) : 0}%`;
     const field = (i: 0 | 1) => `<label class="k-price-range__field"><span class="k-price-range__edge">${esc(i ? M.to : M.from)}</span><input class="k-price-range__input" data-i="${i}" inputmode="numeric" dir="ltr" autocomplete="off" value="${esc(this.fmt(i ? this.hi : this.lo))}" aria-label="${esc(`${i ? M.to : M.from}${label ? ` ${label}` : ""}`)}"${off}><span class="k-price-range__unit">${esc(unit)}</span></label>`;
     const range = (w: "lo" | "hi") => `<input type="range" class="k-slider__input" data-w="${w}" min="${this.min}" max="${this.max}" step="${this.step}" value="${w === "lo" ? this.lo : this.hi}"${name ? ` name="${esc(`${name}_${w === "lo" ? "min" : "max"}`)}"` : ""} aria-label="${esc(`${w === "lo" ? M.from : M.to}${label ? ` ${label}` : ""}`)}" aria-valuetext="${esc(`${this.fmt(w === "lo" ? this.lo : this.hi)} ${unit}`)}"${off}>`;
     this.innerHTML = `<div class="k-price-range" role="group" ${label ? `aria-labelledby="${this.key}"` : `aria-label="${esc(M.range)}"`}>${label ? `<span class="k-label k-price-range__label" id="${this.key}">${esc(label)}</span>` : ""}<div class="k-price-range__fields">${field(0)}${field(1)}</div><div class="k-slider k-price-range__slider" data-range=""><div class="k-slider__track" style="--_from: ${pct(this.lo)}; --_to: ${pct(this.hi)}"><span class="k-slider__fill" aria-hidden="true"></span>${range("lo")}${range("hi")}</div></div><div class="k-price-range__ends" aria-hidden="true"><span>${esc(M.min)}</span><span>${esc(M.max)}</span></div></div>`;

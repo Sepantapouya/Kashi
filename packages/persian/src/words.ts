@@ -37,6 +37,7 @@ export interface NumberToWordsOptions {
  * برای اعداد صحیح تا ۹۹۹ تریلیون. «هزار» بدون «یک» خوانده می‌شود (۱۰۰۰ → هزار).
  */
 export function numberToWords(value: number | bigint, { locale = "fa" }: NumberToWordsOptions = {}): string {
+  if (typeof value === "number" && !Number.isFinite(value)) throw new RangeError("numberToWords: عدد معتبر نیست");
   let n = typeof value === "bigint" ? value : BigInt(Math.trunc(value));
   const en = locale === "en";
   if (n === 0n) return en ? "zero" : "صفر";

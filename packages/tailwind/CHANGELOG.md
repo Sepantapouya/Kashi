@@ -1,5 +1,23 @@
 # @kashi-ui/tailwind
 
+## 2.32.2
+
+### Patch Changes
+
+- @kashi-ui/css@2.32.2
+
+## 2.32.1
+
+### Patch Changes
+
+- @kashi-ui/css@2.32.1
+
+## 2.32.0
+
+### Patch Changes
+
+- @kashi-ui/css@2.32.0
+
 ## 2.31.0
 
 ### Patch Changes

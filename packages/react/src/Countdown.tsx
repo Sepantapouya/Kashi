@@ -30,15 +30,18 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", digits, 
   const { digits: D } = useKashiLocale();
   digits ??= D;
   const { days = M.countdown.days, hours = M.countdown.hours, minutes = M.countdown.minutes, seconds: secLabel = M.countdown.seconds } = labels;
+  // سرور با ساعت خودش می‌شمارد؛ اختلاف چند ثانیه‌ای با مرورگر خطای hydrate نیست و تیک بعدی درستش می‌کند
   const end = useRef(to?.getTime() ?? Date.now() + (seconds ?? 0) * 1000);
-  const [left, setLeft] = useState(() => Math.max(0, Math.ceil((end.current - Date.now()) / 1000)));
+  // تاریخ نامعتبر (NaN) صفر حساب می‌شود، نه «NaN» روی صفحه
+  const secondsLeft = () => Math.max(0, Math.ceil((end.current - Date.now()) / 1000)) || 0;
+  const [left, setLeft] = useState(secondsLeft);
   const done = useRef(false);
 
   useEffect(() => {
     end.current = to?.getTime() ?? Date.now() + (seconds ?? 0) * 1000;
     done.current = false;
     const tick = () => {
-      const s = Math.max(0, Math.ceil((end.current - Date.now()) / 1000));
+      const s = secondsLeft();
       setLeft(s);
       if (s === 0 && !done.current) {
         done.current = true;
@@ -58,10 +61,10 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", digits, 
   if (variant === "blocks") {
     const units: [number, string][] = [...(d ? [[d, days] as [number, string]] : []), [h, hours], [m, minutes], [s, secLabel]];
     return (
-      <div role="timer" aria-label={ariaLabel ? `${ariaLabel}: ${spoken}` : spoken} className={cx("k-countdown k-countdown--blocks", className)} data-done={left === 0 ? "" : undefined}>
+      <div suppressHydrationWarning role="timer" aria-label={ariaLabel ? `${ariaLabel}: ${spoken}` : spoken} className={cx("k-countdown k-countdown--blocks", className)} data-done={left === 0 ? "" : undefined}>
         {units.map(([v, name]) => (
           <span key={name} className="k-countdown__unit" aria-hidden="true">
-            <span className="k-countdown__num">{f(pad(v))}</span>
+            <span className="k-countdown__num" suppressHydrationWarning>{f(pad(v))}</span>
             <span className="k-countdown__name">{name}</span>
           </span>
         ))}
@@ -70,8 +73,8 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", digits, 
   }
   const clock = (d ? `${d}:` : "") + (h || d ? `${pad(h)}:` : "") + `${pad(m)}:${pad(s)}`;
   return (
-    <span role="timer" aria-label={ariaLabel ? `${ariaLabel}: ${spoken}` : spoken} className={cx("k-countdown", className)} data-done={left === 0 ? "" : undefined} dir="ltr">
-      <span aria-hidden="true">{f(clock)}</span>
+    <span suppressHydrationWarning role="timer" aria-label={ariaLabel ? `${ariaLabel}: ${spoken}` : spoken} className={cx("k-countdown", className)} data-done={left === 0 ? "" : undefined} dir="ltr">
+      <span aria-hidden="true" suppressHydrationWarning>{f(clock)}</span>
     </span>
   );
 }

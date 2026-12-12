@@ -37,6 +37,17 @@ export interface FixPersianResult {
 const FA_LETTER = "[\\u0621-\\u063A\\u0641-\\u064A\\u067E\\u0686\\u0698\\u06A9\\u06AF\\u06CC]";
 
 /**
+ * عدد لاتین داخل متن فارسی با جداکنندهٔ فارسی: «1,500,000» ← «۱٬۵۰۰٬۰۰۰» و «2.5» ← «۲٫۵».
+ * پیش‌تر «۱,۵۰۰,۰۰۰» با ویرگول انگلیسی می‌ماند. فقط وقتی معنا روشن است: گروه‌های سه‌رقمی یا یک ممیز؛
+ * نشانی IP، «12,34»، تاریخ و ساعت دست نمی‌خورند.
+ */
+function faNumber(d: string): string {
+  if (/^\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(d)) d = d.replace(/,/g, "٬").replace(".", "٫");
+  else if (/^\d+\.\d+$/.test(d)) d = d.replace(".", "٫");
+  return toFaDigits(d);
+}
+
+/**
  * ویرایش نگارشی متن فارسی و گزارش تعداد اصلاح‌ها:
  * «ي/ك» عربی، نیم‌فاصلهٔ «می/نمی» و «ها/های/تر/ترین»، ویرگول و علامت سؤال فارسی،
  * ارقام لاتین داخل متن فارسی و فاصلهٔ اضافهٔ پیش از علامت‌ها.
@@ -55,11 +66,20 @@ export function fixPersianText(text: string, { digits = true }: { digits?: boole
   out = sub(out, new RegExp(`(^|[\\s(«])(ن?می) (?=${L})`, "g"), "$1$2\u200c", "zwnj");
   out = sub(out, new RegExp(`(${L}) (ها|های|هایی|هایم|هایت|هایش|تر|ترین)(?=$|[\\s.،؛؟!»)])`, "g"), "$1\u200c$2", "zwnj");
   out = sub(out, new RegExp(`(${L}\\s*),(?=\\s)`, "g"), "$1،", "punctuation");
+  // «سلام,دنیا» (بی‌فاصله) هم ویرگول فارسی و یک فاصله می‌گیرد؛ پیش‌تر فقط با فاصلهٔ بعدش درست می‌شد
+  out = sub(out, new RegExp(`(${L}),(?=${L})`, "g"), "$1، ", "punctuation");
   out = sub(out, new RegExp(`(${L}\\s*)\\?`, "g"), "$1؟", "punctuation");
   out = sub(out, new RegExp(`(${L}\\s*);`, "g"), "$1؛", "punctuation");
   out = sub(out, / +([،؛؟!.:])(?=\s|$)/g, "$1", "spacing");
   out = sub(out, / {2,}/g, " ", "spacing");
-  if (digits) out = sub(out, new RegExp(`(${L}[\\s\\u200c]*)(\\d+)|(\\d+)(?=[\\s\\u200c]*${L})`, "g"), (m: string, pre?: string, d1?: string, d2?: string) => (pre ? pre + toFaDigits(d1!) : toFaDigits(d2!)), "digits");
+  if (digits) {
+    // نشانی، ایمیل و کد لاتین («example.com/page2»، «a@b.ir»، «SKU_12») دست نمی‌خورد: موقتاً با یک نویسهٔ خصوصی جایگزین می‌شود
+    const kept: string[] = [];
+    out = out.replace(/\S*[A-Za-z@_#]\S*/g, (w) => (/\d/.test(w) ? String.fromCharCode(0xe000 + kept.push(w) - 1) : w));
+    // عدد با جداکننده (1403/05/12، 12:30) یکجا تبدیل می‌شود، نه تکه‌تکه
+    out = sub(out, new RegExp(`(${L}[\\s\\u200c]*)(\\d+(?:[/:.,٫٬-]\\d+)*)|(\\d+(?:[/:.,٫٬-]\\d+)*)(?=[\\s\\u200c]*${L})`, "g"), (m: string, pre?: string, d1?: string, d2?: string) => (pre ? pre + faNumber(d1!) : faNumber(d2!)), "digits");
+    out = out.replace(/[\ue000-\uf8ff]/g, (c) => kept[c.charCodeAt(0) - 0xe000] ?? c);
+  }
   const count = Object.values(fixes).reduce((a, b) => a + b, 0);
   return { text: out, fixes, count };
 }
