@@ -1,0 +1,52 @@
+{
+  "persian": {
+    "lines": 99,
+    "branches": 93,
+    "functions": 58
+  },
+  "schemas": {
+    "lines": 100,
+    "branches": 88,
+    "functions": 100
+  },
+  "tokens": {
+    "lines": 98,
+    "branches": 88,
+    "functions": 96
+  },
+  "react": {
+    "lines": 62,
+    "branches": 76,
+    "functions": 48
+  },
+  "elements": {
+    "lines": 82,
+    "branches": 70,
+    "functions": 77
+  },
+  "vue": {
+    "lines": 100,
+    "branches": 97,
+    "functions": 88
+  },
+  "svelte": {
+    "lines": 100,
+    "branches": 100,
+    "functions": 100
+  },
+  "tailwind": {
+    "lines": 100,
+    "branches": 100,
+    "functions": 100
+  },
+  "codemod": {
+    "lines": 97,
+    "branches": 80,
+    "functions": 100
+  },
+  "mcp": {
+    "lines": 98,
+    "branches": 77,
+    "functions": 83
+  }
+}

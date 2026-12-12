@@ -372,3 +372,30 @@ test("جستجوی فارسی: تطبیق داخل واژه فقط با صامت
   assert.ok(P.persianMatch("mamad", "محمد") > 0);
   assert.equal(P.persianMatch("mamad", "خسرو احمدی"), 0);
 });
+
+test("پلاک: رنگ، نمایش حرف و حرف از کلید صفحه‌کلید", () => {
+  assert.equal(P.plateColor("ت"), "yellow");
+  assert.equal(P.plateColor("الف"), "red");
+  assert.equal(P.plateColor("پ"), "green");
+  assert.equal(P.plateColor("ش"), "khaki");
+  assert.equal(P.plateColor("ز"), "blue");
+  assert.equal(P.plateColor("ب"), "white");
+  assert.equal(P.plateColor("ژ"), "white");
+  assert.equal(P.plateLetterLabel("ه"), "هـ");
+  assert.equal(P.plateLetterLabel("ب"), "ب");
+  // فارسی، هم‌ارزهای عربی، و همان کلید روی صفحه‌کلید انگلیسی
+  for (const [key, letter] of [["ب", "ب"], ["f", "ب"], ["F", "ب"], ["x", "ط"], ["ا", "الف"], ["آ", "الف"], ["ي", "ی"], ["ك", "ک"], ["ة", "ه"]]) {
+    assert.equal(P.plateLetterFromKey(key), letter, key);
+  }
+  for (const key of ["1", "Enter", "ab", "؟", "ح"]) assert.equal(P.plateLetterFromKey(key), null, key);
+});
+
+test("نام بانک و اپراتور به فارسی و انگلیسی", () => {
+  const bank = P.getBankByCard("603799");
+  assert.equal(P.bankName(bank), "بانک ملی");
+  assert.equal(P.bankName(bank, "en"), P.BANK_NAMES_EN[bank.slug]);
+  assert.doesNotMatch(P.bankName(bank, "en"), /[\u0600-\u06FF]/);
+  const op = P.getMobileOperator("0912");
+  assert.equal(P.operatorName(op), "همراه اول");
+  assert.equal(P.operatorName(op, "en"), "Hamrah-e Aval");
+});

@@ -12,6 +12,9 @@ test('icon categories, Iranian search and SVG code hydrate without errors', asyn
   await page.goto('/docs/icons/');
   await page.locator('astro-island[component-export="IconCatalog"]:not([ssr])').waitFor();
   const search = page.getByRole('textbox', { name: 'جستجوی آیکون' });
+  // پیش‌فرض «پرکاربرد» است و دسته‌های بی‌پرکاربرد را پنهان می‌کند؛ با «همه» هر ۱۵ هزار آیکون در دسته‌ای دیده می‌شوند
+  await page.getByRole('radiogroup', { name: 'کدام آیکون‌ها' }).getByText(/^همه/).click();
+  await expect(page.locator('.ix-cat__of')).toHaveCount(0);
   const counts = await page.locator('.ix-cat__count').allTextContents();
   const total = counts.reduce((sum, text) => sum + number(text), 0);
   expect(total).toBe(iconNames.length);

@@ -41,6 +41,7 @@
     "changeset": "changeset",
     "version-packages": "node scripts/featured.mjs prepare && changeset version && node scripts/featured.mjs apply && node packages/icons/scripts/releases.mjs && npm install --package-lock-only && npm run build && npm run figma:build",
     "test:consumer": "node scripts/consumer-test.mjs",
+    "test:coverage": "node scripts/coverage.mjs",
     "release": "npm run build && npm test && npm run check:icon-package && npm run test:consumer && changeset publish",
     "check:icon-package": "node scripts/check-icon-package.mjs",
     "figma:build": "node apps/figma-plugin/build.mjs",

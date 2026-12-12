@@ -34,6 +34,9 @@ jobs:
       - name: GitHub release notes (dry run)
         run: node scripts/github-release.mjs --dry-run > /dev/null
       - run: npm test
+      # پوشش تست واحد هر پکیج نباید از حداقلش (scripts/coverage-floors.json) پایین‌تر بیاید
+      - name: Unit test coverage
+        run: npm run test:coverage
       # نگارش فارسی و RTL خود کاشی با @kashi-ui/eslint-plugin و @kashi-ui/stylelint-plugin (همان قانون‌هایی که به کاربران پیشنهاد می‌دهیم)
       - name: Lint (Persian & RTL)
         run: npm run lint
@@ -261,14 +264,14 @@ jobs:
       - run: npm run test:a11y
       - run: npm run test:interaction
       # تست تصویری با عکس‌های مرجع لینوکس (tests/visual/__screenshots__/linux). عکس مرجع را فقط گردش کار
-      # «Visual baselines» می‌سازد؛ تا وقتی ساخته نشده، این قدم فقط هشدار می‌دهد.
+      # «Visual baselines» می‌سازد. بدون عکس مرجع شکست می‌خورد تا تست تصویری بی‌صدا خاموش نماند.
       - name: Visual tests
         run: |
-          if [ -d tests/visual/__screenshots__/linux ]; then
-            npm run test:visual
-          else
-            echo "::warning::عکس مرجع لینوکس نیست؛ گردش کار Visual baselines را یک بار روی main اجرا کنید."
+          if [ ! -d tests/visual/__screenshots__/linux ]; then
+            echo "::error::عکس مرجع لینوکس نیست. از تب Actions گردش کار «Visual baselines» را روی همین شاخه اجرا کنید."
+            exit 1
           fi
+          npm run test:visual
       - name: Upload report
         if: failure()
         uses: actions/upload-artifact@v4
