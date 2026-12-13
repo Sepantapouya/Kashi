@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/v*"]
   pull_request:
   workflow_dispatch:
 
@@ -28,7 +28,14 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       # بیلد توکن‌ها شامل بررسی کنتراست WCAG است و در صورت رد شدن شکست می‌خورد
       - run: npm run build
-      - run: node --test scripts/status/model.test.mjs
+      - run: node --test scripts/status/model.test.mjs scripts/api-surface.test.mjs
+      # API عمومی (export ها، propها، کلاس‌های k-*، متغیرهای --k-*، تگ‌ها و ویژگی‌های وب کامپوننت، توکن‌ها) با آخرین
+      # نسخهٔ منتشرشده روی npm مقایسه می‌شود: حذف یا تغییر نام بدون changeset از نوع major و منسوخ‌کردن قبلی شکست می‌خورد
+      - name: Public API (no unannounced breaking change)
+        run: node scripts/api-surface.mjs
+      # dist-tag و قانون‌های شاخه: روی release/vN فقط وصله، با baseBranch درست
+      - name: Release channel
+        run: node scripts/release-channel.mjs
       # اسکریپت Release گیت‌هاب فقط بعد از ادغام در main اجرا می‌شود؛ اجرای آزمایشی‌اش اینجا
       # خطاهایی مثل پکیج تازه‌ای که package.json ندارد را پیش از ادغام نشان می‌دهد
       - name: GitHub release notes (dry run)

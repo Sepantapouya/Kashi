@@ -10,6 +10,13 @@ import { execSync } from "node:child_process";
 const problems = [];
 const release = readFileSync(".github/workflows/release.yml", "utf8");
 if (!/^\s*push-with-git-cli:\s*true\s*$/m.test(release)) problems.push("release.yml: changesets/action needs `push-with-git-cli: true`");
+// ۴. dist-tag از scripts/release-channel.mjs می‌آید (main ← latest، release/vN ← vN-lts) و به changeset publish می‌رسد؛
+//    بدون آن، وصلهٔ نسخهٔ اصلی قدیمی روی latest می‌نشیند و نصب پیش‌فرض همه را به عقب برمی‌گرداند.
+if (!/^\s*publish-script:\s*npm run release -- --tag \$\{\{\s*steps\.channel\.outputs\.tag\s*\}\}\s*$/m.test(release) || !/release-channel\.mjs --branch/.test(release)) {
+  problems.push("release.yml: publish needs the dist-tag from scripts/release-channel.mjs (`publish-script: npm run release -- --tag ${{ steps.channel.outputs.tag }}`)");
+}
+const releaseScript = JSON.parse(readFileSync("package.json", "utf8")).scripts?.release || "";
+if (!/changeset publish$/.test(releaseScript.trim())) problems.push("package.json: the release script must end with `changeset publish`, so the --tag from release.yml reaches it");
 
 const LIMIT = 50 * 1024 * 1024;
 for (const f of execSync("git ls-files -z", { maxBuffer: 256 * 1024 * 1024 }).toString().split("\0").filter(Boolean)) {
@@ -32,4 +39,4 @@ if (problems.length) {
   console.error("release safety:\n  " + problems.join("\n  "));
   process.exit(1);
 }
-console.log("release safety: git push mode on, no file over 50 MB, no pinned package versions");
+console.log("release safety: git push mode on, dist-tag from the release channel, no file over 50 MB, no pinned package versions");

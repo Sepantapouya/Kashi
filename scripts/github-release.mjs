@@ -24,6 +24,9 @@ const REPO = process.env.GITHUB_REPOSITORY || "Sepantapouya/Kashi";
 const TOKEN = process.env.GITHUB_TOKEN;
 const PKG_DIR = "packages";
 const DOCS = "https://kashi.sepantapouya.com";
+// release/vN: وصله‌های پشتیبانی بلندمدت. Release آن‌ها هرگز «latest» گیت‌هاب نمی‌شود (همان‌طور که در npm با dist-tag ‏vN-lts
+// منتشر می‌شوند، نه latest) تا صفحهٔ اصلی مخزن همیشه نسخهٔ اصلی فعلی را نشان دهد.
+const LTS = /^release\/v(\d+)$/.exec(process.env.GITHUB_REF_NAME || "")?.[1] ?? null;
 
 const cmp = (a, b) => {
   const pa = a.split(".").map(Number), pb = b.split(".").map(Number);
@@ -98,9 +101,10 @@ function notes(ver) {
     body += "\n";
   }
   if (!body) body = "Maintenance release: dependency updates only, no API changes.\n\n";
+  if (LTS) body += `---\n\nLong-term support release for Kashi ${LTS}.x, published on npm with the \`v${LTS}-lts\` dist-tag ([support policy](${DOCS}/docs/versioning/#پشتیبانی-بلندمدت)).\n\n`;
   body += `---\n\n\`\`\`bash\nnpm i @kashi-ui/react@${ver} @kashi-ui/css@${ver}\n\`\`\`\n\n`;
   body += `Every \`@kashi-ui/*\` package is published at **${ver}** with npm provenance. `;
-  body += `[Docs](${DOCS}) · [Migration guides](${DOCS}/docs/versioning/) · [Full changelogs](https://github.com/${REPO}/tree/main/packages)\n`;
+  body += `[Docs](${DOCS}) · [Migration guides](${DOCS}/docs/migration/) · [Full changelogs](https://github.com/${REPO}/tree/main/packages)\n`;
   return body;
 }
 
@@ -136,7 +140,7 @@ const failed = [];
 for (const ver of versions) {
   const tag = `v${ver}`;
   const sha = targetSha(ver);
-  if (DRY) { console.log(`\n===== Kashi ${ver}  (${tag} → ${sha.slice(0, 7) || "?"})\n${notes(ver)}`); continue; }
+  if (DRY) { console.log(`\n===== Kashi ${ver}  (${tag} → ${sha.slice(0, 7) || "?"}, GitHub latest: ${!LTS && ver === latest ? "yes" : "no"})\n${notes(ver)}`); continue; }
   if (await gh("GET", `/releases/tags/${tag}`)) { console.log(`skip ${tag}: release exists`); continue; }
   // If the tag already exists, attach the release to it and send no target:
   // the workflow token may not create or point refs at old commits whose
@@ -146,7 +150,7 @@ for (const ver of versions) {
   try {
     await gh("POST", "/releases", {
       tag_name: tag, ...(tagExists ? {} : { target_commitish: sha }), name: `Kashi ${ver}`, body: notes(ver),
-      make_latest: ver === latest ? "true" : "false",
+      make_latest: !LTS && ver === latest ? "true" : "false",
     });
     console.log(`created ${tag}`);
   } catch (e) {
