@@ -57,4 +57,5 @@
 .k-otp__sep { align-self: center; inline-size: 0.75rem; block-size: 2px; background: var(--k-border-primary); }
 .k-otp--sm { --_s: var(--k-otp-size, var(--k-otp-size-sm)); }
 @media (prefers-reduced-motion: reduce) { .k-otp__slot::after { animation: none !important; } }
-@media (forced-colors: active) { .k-otp__slot { border-color: CanvasText; } .k-otp__slot[data-active] { outline: 2px solid Highlight; } }
+/* خانهٔ فعال فقط وقتی فوکوس هست حاشیه می‌گیرد، تا فوکوس دیده شود (حلقهٔ سایه‌ای در این حالت حذف می‌شود) */
+@media (forced-colors: active) { .k-otp__slot { border-color: CanvasText; } .k-otp:has(.k-otp__input:focus) .k-otp__slot[data-active] { outline: 2px solid Highlight; } }

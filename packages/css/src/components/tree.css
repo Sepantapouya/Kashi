@@ -35,4 +35,6 @@
 .k-tree__item[aria-disabled="true"] > .k-tree__row { color: var(--k-text-quaternary); cursor: not-allowed; }
 @media (forced-colors: active) {
   .k-tree__item[aria-selected="true"] > .k-tree__row { outline: 2px solid Highlight; }
+  /* فوکوس جدا از انتخاب: حاشیهٔ خط‌چین بیرونی */
+  .k-tree__item:focus-visible > .k-tree__row { outline: 2px dashed CanvasText; outline-offset: 2px; }
 }

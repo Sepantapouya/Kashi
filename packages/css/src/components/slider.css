@@ -52,5 +52,7 @@
 .k-slider__marks { display: flex; justify-content: space-between; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 @media (forced-colors: active) {
   .k-slider__input { appearance: auto; pointer-events: auto; }
+  /* حلقهٔ thumb سایه است و در این حالت حذف می‌شود */
+  .k-slider__input:focus-visible { outline: 2px solid Highlight; outline-offset: 2px; }
   .k-slider__track::before, .k-slider__fill { display: none; }
 }
