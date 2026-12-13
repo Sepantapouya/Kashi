@@ -1,0 +1,54 @@
+{
+  "version": "2.32.2",
+  "evaluated": "2026-12-13",
+  "reportDate": "13 December 2026",
+  "commit": "332694da",
+  "contrastPairs": 82,
+  "highPairs": 120,
+  "chartPairs": 8,
+  "axe": {
+    "version": "4.14.1",
+    "pages": 106,
+    "themes": 3,
+    "passed": 318,
+    "failed": 0
+  },
+  "keyboard": {
+    "passed": 33,
+    "failed": 0
+  },
+  "playwright": "1.64.1",
+  "evaluate": {
+    "pages": 106,
+    "controls": 1738,
+    "reflow": [
+      "components/charts",
+      "persian/bank-card",
+      "persian/date-picker",
+      "persian/invoice",
+      "persian/month-picker",
+      "persian/receipt"
+    ],
+    "scrollers": [
+      "components/carousel",
+      "components/code-block",
+      "components/empty-state",
+      "components/gantt",
+      "components/kanban",
+      "components/scheduler",
+      "components/segmented-control",
+      "components/splitter",
+      "components/table",
+      "components/tabs",
+      "persian/activity-heatmap",
+      "persian/appointment",
+      "persian/invoice"
+    ],
+    "textSpacing": [],
+    "target": [],
+    "focus": [],
+    "obscured": [],
+    "forcedFocus": [],
+    "errors": []
+  }
+}

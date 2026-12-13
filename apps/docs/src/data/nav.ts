@@ -29,6 +29,7 @@ const RAW: NavGroup[] = [
       { title: "حالت‌های کامپوننت‌ها", href: "/docs/states/" },
       { title: "فونت و تایپوگرافی", href: "/docs/typography/" },
       { title: "دسترس‌پذیری", href: "/docs/accessibility/" },
+      { title: "گزارش رسمی دسترس‌پذیری (ACR)", href: "/docs/accessibility-report/", badge: "جدید" },
       { title: "نوشتن متن رابط", href: "/docs/writing/" },
       { title: "رنگ‌ها", href: "/docs/colors/" },
       { title: "برند کاشی", href: "/docs/brand/" },

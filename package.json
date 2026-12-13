@@ -51,7 +51,9 @@
     "wordpress:zip": "node apps/wordpress/scripts/zip.mjs",
     "wordpress:playground": "npm --prefix apps/wordpress run playground",
     "sanje": "npm run dev -w @kashi-ui/sanje",
-    "sanje:build": "npm run build -w @kashi-ui/sanje"
+    "sanje:build": "npm run build -w @kashi-ui/sanje",
+    "acr": "node scripts/acr/refresh.mjs",
+    "acr:pdf": "node scripts/acr/refresh.mjs --pdf"
   },
   "license": "MIT",
   "repository": {

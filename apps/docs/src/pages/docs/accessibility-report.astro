@@ -1,0 +1,82 @@
+---
+// خلاصهٔ فارسی گزارش رسمی دسترس‌پذیری (ACR). سند کامل انگلیسی: /en/docs/accessibility-report/ و PDF.
+// همهٔ عددها و سطح‌ها از data/acr.mjs و data/acr-results.json می‌آیند؛ دستی چیزی ننویسید.
+import Docs from "../../layouts/Docs.astro";
+import { CRITERIA, results as r } from "../../data/acr.mjs";
+import { FA, GAPS, summarize } from "../../data/acr-text.mjs";
+import { toFaDigits } from "@kashi-ui/persian";
+
+const fa = (x: number | string) => toFaDigits(String(x));
+const md = (s: string) => s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>").replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>');
+const sum = summarize(CRITERIA);
+const LEVELS: [string, string][] = [
+  ["Supports", "پشتیبانی کامل"],
+  ["Partially Supports", "پشتیبانی بخشی"],
+  ["Does Not Support", "پشتیبانی نمی‌شود"],
+  ["Not Applicable", "مرتبط نیست"],
+  ["Not Evaluated", "ارزیابی نشده"],
+];
+const partial = CRITERIA.filter((c) => c.c === "Partially Supports" && c.level !== "AAA");
+const headings = [
+  { depth: 2, slug: "glance", text: "نتیجه در یک نگاه" },
+  { depth: 2, slug: "evidence", text: "شواهد" },
+  { depth: 2, slug: "partial", text: "پشتیبانی بخشی" },
+  { depth: 2, slug: "fixed", text: "رفع‌شده در همین بررسی" },
+  { depth: 2, slug: "gaps", text: "کمبودهای شناخته‌شده" },
+  { depth: 2, slug: "scope", text: "خارج از دامنه" },
+  { depth: 2, slug: "refresh", text: "به‌روز ماندن گزارش" },
+];
+---
+<Docs title="گزارش رسمی دسترس‌پذیری (ACR)" description="کاشی کدام معیارهای WCAG 2.2 را برآورده می‌کند؛ خلاصهٔ فارسی گزارش بر پایهٔ قالب VPAT®، با نسخهٔ کامل انگلیسی و PDF برای خرید سازمانی." headings={headings}>
+  {FA.intro(r).map((p) => <p set:html={md(p)} />)}
+
+  <div class="acrfa__actions">
+    <a class="k-btn k-btn--primary k-btn--md" href="/accessibility/kashi-acr.pdf" download>دریافت PDF (انگلیسی)</a>
+    <a class="k-btn k-btn--secondary k-btn--md" href="/en/docs/accessibility-report/" hreflang="en">گزارش کامل در سایت</a>
+  </div>
+
+  <h2 id="glance">نتیجه در یک نگاه</h2>
+  <p>تعداد معیارهای WCAG 2.2 در هر سطح پشتیبانی. معیاری که کامپوننت به آن ربطی ندارد (مثل زیرنویس ویدیو، چون کاشی ویدیو پخش نمی‌کند) «مرتبط نیست» است.</p>
+  <div class="acrfa__scroll" tabindex="0" role="region" aria-label="جدول خلاصه">
+    <table class="acrfa__table">
+      <thead><tr><th scope="col">سطح</th>{LEVELS.map(([, l]) => <th scope="col">{l}</th>)}</tr></thead>
+      <tbody>
+        {(["A", "AA", "AAA"] as const).map((lvl) => (
+          <tr><th scope="row" dir="ltr">{lvl}</th>{LEVELS.map(([k]) => <td>{fa(sum[lvl][k as keyof (typeof sum)["A"]])}</td>)}</tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p>هیچ معیاری در سطح A و AA «پشتیبانی نمی‌شود» نیست. سطح AAA هدف کاشی نیست و فقط برای اطلاع آمده است.</p>
+
+  <h2 id="evidence">شواهد</h2>
+  <ul>{FA.evidence(r).map((e) => <li set:html={md(e)} />)}</ul>
+
+  <h2 id="partial">کجا «پشتیبانی بخشی» است و چرا</h2>
+  <p>در سطح A و AA، {fa(partial.length)} معیار «پشتیبانی بخشی» دارند: <span dir="ltr">{partial.map((c) => c.id).join("، ")}</span>. بیشترشان یعنی کامپوننت ابزار لازم را دارد، ولی نتیجه به ورودی شما بستگی دارد:</p>
+  <ul>{FA.partial.map((p) => <li set:html={md(p)} />)}</ul>
+
+  <h2 id="fixed">رفع‌شده در همین بررسی</h2>
+  <p>این اشکال‌ها در همین بررسی پیدا و درست شدند و برای هر کدام تستی نوشته شد که نگذارد برگردند. در انتشار بعد از {fa(r.version)} می‌آیند:</p>
+  <ul>{FA.fixed.map((f) => <li>{f}</li>)}</ul>
+
+  <h2 id="gaps">کمبودهای شناخته‌شده</h2>
+  <p>اشکال‌هایی که در این بررسی پیدا شدند و در نسخهٔ {fa(r.version)} هنوز رفع نشده‌اند:</p>
+  <ul>{GAPS.map((g) => <li><strong dir="ltr">{g.sc}</strong> {g.fa}</li>)}</ul>
+
+  <h2 id="scope">خارج از دامنه</h2>
+  <ul>{FA.scope.map((p) => <li set:html={md(p)} />)}</ul>
+
+  <h2 id="refresh">به‌روز ماندن گزارش</h2>
+  <p>در هر نسخهٔ اصلی، <code dir="ltr">npm run acr</code> تست‌ها را دوباره اجرا می‌کند و نسخه، تاریخ و نتیجه‌ها را در گزارش می‌نویسد. اگر نتیجه‌ای عوض شده باشد هشدار می‌دهد تا سطح معیارها دوباره خوانده شود. راهنما در <code dir="ltr">docs/accessibility/README.md</code> است.</p>
+  <p class="acrfa__mark">VPAT® علامت خدماتی ثبت‌شدهٔ Information Technology Industry Council (ITI) است. این گزارش بر پایهٔ قالب VPAT® 2.5Rev نسخهٔ WCAG نوشته شده و ITI آن را بررسی یا تأیید نمی‌کند.</p>
+</Docs>
+
+<style>
+  .acrfa__actions { display: flex; flex-wrap: wrap; gap: var(--k-space-3); margin-block: var(--k-space-4) var(--k-space-6); }
+  .acrfa__scroll { overflow-x: auto; }
+  .acrfa__table { inline-size: 100%; border-collapse: collapse; font-size: var(--k-text-sm); }
+  .acrfa__table th, .acrfa__table td { padding: var(--k-space-3); border: 1px solid var(--k-border-secondary); text-align: center; }
+  .acrfa__table thead th { background: var(--k-bg-secondary); }
+  .acrfa__mark { color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+</style>

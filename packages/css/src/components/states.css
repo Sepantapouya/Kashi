@@ -23,9 +23,11 @@
   cursor: default;
 }
 .k-input:has(> .k-input__control:read-only:not(:disabled)):hover { --_border: var(--k-border-secondary); }
+/* فیلد فقط‌خواندنی هم با Tab فوکوس می‌گیرد؛ بی‌حلقه، کاربر کیبورد جایش را گم می‌کرد (WCAG 2.4.7) */
 .k-input:has(> .k-input__control:read-only:not(:disabled)):focus-within {
-  --_border: var(--k-border-primary);
-  box-shadow: none;
+  --_border: var(--k-border-brand);
+  border-color: var(--k-border-brand);
+  box-shadow: var(--k-ring-brand);
   outline: 2px solid transparent;
 }
 .k-input__control:read-only:not(:disabled) { cursor: text; }

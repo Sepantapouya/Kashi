@@ -1848,7 +1848,7 @@ export const FormDemo = () => {
         <NationalIdInput label="کد ملی" {...form.field("nationalId", { type: "value" })} />
         <MobileInput label="موبایل" {...form.field("mobile", { type: "value" })} />
       </div>
-      <Input label="ایمیل" type="email" optional dir="ltr" placeholder="name@example.com" {...form.field("email")} />
+      <Input label="ایمیل" type="email" optional dir="ltr" placeholder="name@example.com" autoComplete="email" {...form.field("email")} />
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(12rem, 1fr))", gap: 16 }}>
         <Input label="رمز عبور" type="password" autoComplete="new-password" {...form.field("password")} />
         <Input label="تکرار رمز عبور" type="password" autoComplete="new-password" {...form.field("repeat")} />

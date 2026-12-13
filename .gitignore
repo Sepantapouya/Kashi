@@ -30,3 +30,6 @@ packages/svelte/src/index.d.ts
 packages/schemas/test/.zod3/
 packages/eslint-plugin/src/generated/
 packages/stylelint-plugin/src/generated/
+
+# خروجی خام بررسی‌های گزارش دسترس‌پذیری؛ خلاصه‌اش در apps/docs/src/data/acr-results.json است
+scripts/acr/results/
