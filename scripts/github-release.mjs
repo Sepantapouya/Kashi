@@ -150,6 +150,8 @@ for (const ver of versions) {
     });
     console.log(`created ${tag}`);
   } catch (e) {
+    // Release و گردش کار Release (پیوست SBOM) هر دو این اسکریپت را اجرا می‌کنند؛ اگر دیگری زودتر ساخت، خطا نیست
+    if (/already_exists/.test(e.message)) { console.log(`skip ${tag}: release was just created by another run`); continue; }
     console.error(`failed ${tag}: ${e.message}`);
     failed.push(tag);
   }

@@ -53,6 +53,13 @@ jobs:
       # ریلیز: commit نسخه با git push (نه API) و هیچ فایل بالای ۵۰ مگابایت؛ ببینید scripts/check-release-safety.mjs
       - name: Release safety
         run: node scripts/check-release-safety.mjs
+      # SBOM هر پکیج (CycloneDX 1.6 و SPDX 2.3) با schema رسمی سنجیده و با node_modules واقعی مقایسه می‌شود تا
+      # وابستگی‌ای جا نیفتد؛ همان چیزی که npm run release پیش از انتشار داخل پکیج‌ها می‌گذارد
+      - name: SBOM (CycloneDX + SPDX)
+        run: |
+          node --test scripts/sbom.test.mjs
+          node scripts/sbom.mjs generate
+          (cd packages/react && npm pack --dry-run --json | node -e 'const f=JSON.parse(require("fs").readFileSync(0,"utf8"))[0].files.map((x)=>x.path);for(const n of ["sbom.cdx.json","sbom.spdx.json"])if(!f.includes(n)){console.error(n+" is not in the npm package");process.exit(1)}')
       - name: Check package contents
         run: |
           npm run check:icon-package

@@ -33,7 +33,8 @@ jobs:
       - run: npm ci
       # اگر changeset منتشرنشده وجود داشته باشد، PR «نسخهٔ جدید» ساخته می‌شود؛
       # با ادغام آن PR، پکیج‌ها روی npm منتشر می‌شوند.
-      - uses: changesets/action@v2.1.2
+      - id: changesets
+        uses: changesets/action@v2.1.2
         with:
           version-script: npm run version-packages
           publish-script: npm run release
@@ -49,3 +50,13 @@ jobs:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: true
+      # SBOMها (CycloneDX و SPDX) را `npm run release` پیش از changeset publish ساخت و داخل هر پکیج npm گذاشت؛
+      # همان فایل‌ها، بایت‌به‌بایت، به GitHub Release همان نسخه پیوست می‌شوند. اگر github-release.yml هنوز Release را
+      # نساخته باشد، اول ساخته می‌شود (اجرای هم‌زمان بی‌خطر است).
+      - name: Attach SBOMs to the GitHub Release
+        if: steps.changesets.outputs.published == 'true'
+        run: |
+          node scripts/github-release.mjs
+          node scripts/sbom.mjs attach
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

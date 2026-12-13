@@ -12,7 +12,7 @@
     "./kashi": { "types": "./dist/kashi.d.ts", "default": "./dist/kashi.js" },
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "files": ["sbom.cdx.json", "sbom.spdx.json", "dist", "README.md"],
   "sideEffects": false,
   "scripts": {
     "build": "node scripts/build.mjs && tsc -p tsconfig.json",

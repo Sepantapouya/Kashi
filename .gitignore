@@ -30,3 +30,7 @@ packages/svelte/src/index.d.ts
 packages/schemas/test/.zod3/
 packages/eslint-plugin/src/generated/
 packages/stylelint-plugin/src/generated/
+
+# SBOM (CycloneDX و SPDX) هنگام انتشار ساخته و داخل پکیج npm گذاشته می‌شود (scripts/sbom.mjs، RELEASING.md)
+packages/*/sbom.cdx.json
+packages/*/sbom.spdx.json

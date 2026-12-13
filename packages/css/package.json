@@ -11,6 +11,8 @@
     "./fonts/*": "./dist/fonts/*"
   },
   "files": [
+    "sbom.cdx.json",
+    "sbom.spdx.json",
     "dist",
     "README.md"
   ],

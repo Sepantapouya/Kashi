@@ -77,6 +77,23 @@ PR «نسخهٔ جدید کاشی» را گردش کار Release می‌سازد
 node scripts/github-release.mjs --dry-run
 ```
 
+### SBOM (فهرست وابستگی‌ها)
+
+`npm run release` پیش از `changeset publish` دستور `node scripts/sbom.mjs generate` را اجرا می‌کند: برای هر پکیج عمومی `@kashi-ui/*` دو فایل `sbom.cdx.json` (CycloneDX 1.6) و `sbom.spdx.json` (SPDX 2.3) کنار `package.json` ساخته می‌شود. این دو در `files` همهٔ پکیج‌ها هستند، پس داخل tarball npm می‌روند و provenance همان پکیج آن‌ها را هم امضا می‌کند. در git نمی‌آیند (`.gitignore`)، چون نسخهٔ پکیج‌ها در آن‌هاست.
+
+- **چه چیزی:** `dependencies` و `optionalDependencies` خود پکیج و زنجیرهٔ کامل آن‌ها (و peerهای اجباری وابستگی‌های بیرونی که npm خودش نصب می‌کند)، با نسخه‌های `package-lock.json`. بدون devDependencies و بدون peerهای خود پکیج.
+- **چرا اسکریپت خودمان و نه `npm sbom`:** `npm sbom -w` در این monorepo بدون `version` در `package.json` ریشه شکست می‌خورد (`EINVALIDPURLTYPE`) و با آن هم ریشهٔ سند را monorepo می‌گذارد، peerها و پکیج‌های نامربوط (`@kashi-ui/font` برای `css`) را می‌آورد و بخشی از وابستگی‌های `@kashi-ui/mcp` (مثل express) را جا می‌اندازد.
+- **بررسی:** هر SBOM با schema رسمی (پوشهٔ `scripts/sbom/schema/`، از مخزن‌های CycloneDX/specification 1.6.1 و spdx/spdx-spec v2.3) با ajv سنجیده می‌شود و فهرستش با پیمایش مستقل `node_modules` روی دیسک (الگوریتم یافتن پکیج خود Node) مقایسه می‌شود: هر وابستگیِ جاافتاده یا اضافه، با نامش، خطا می‌دهد. CI همین را در هر PR اجرا می‌کند (`node scripts/sbom.mjs check` و `scripts/sbom.test.mjs`) و بررسی می‌کند که `npm pack` فایل‌ها را در پکیج می‌گذارد.
+- **GitHub Release:** پس از انتشار، گردش کار Release (`release.yml`) همان فایل‌ها را با نام `kashi-ui-<پکیج>-<نسخه>.cdx.json` و `.spdx.json` به Release «Kashi X.Y.Z» پیوست می‌کند (`node scripts/sbom.mjs attach`) و یک بخش «SBOM» به یادداشت Release می‌افزاید. اگر Release هنوز ساخته نشده باشد، اول `github-release.mjs` آن را می‌سازد. پیوست تکراری رد می‌شود، پس اجرای دوباره بی‌خطر است.
+- **تکرارپذیر:** زمان سند زمان commit است و شناسه‌ها از نام و نسخه ساخته می‌شوند؛ دو بار ساختن یک نسخه یک فایل می‌دهد.
+
+پیش‌نمایش بدون انتشار:
+
+```bash
+node scripts/sbom.mjs check                      # ساختن در پوشهٔ موقت و همهٔ بررسی‌ها
+node scripts/sbom.mjs generate --out /tmp/sbom   # دیدن فایل‌ها
+```
+
 ### تست تصویری پیش از انتشار
 
 تست تصویری فعلاً روی سیستم خود نگهدارنده اجرا می‌شود (عکس‌های مرجع به سیستم‌عامل و فونت وابسته‌اند و برای macOS ذخیره شده‌اند). پیش از هر انتشار:

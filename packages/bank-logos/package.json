@@ -10,7 +10,7 @@
     "./svg/*": "./dist/svg/*",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE", "LOGOS-LICENSE.txt"],
+  "files": ["sbom.cdx.json", "sbom.spdx.json", "dist", "README.md", "LICENSE", "LOGOS-LICENSE.txt"],
   "sideEffects": false,
   "scripts": { "build": "node build.mjs" },
   "publishConfig": { "access": "public" },
