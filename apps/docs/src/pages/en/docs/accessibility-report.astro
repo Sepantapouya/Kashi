@@ -1,0 +1,25 @@
+---
+// Kashi Accessibility Conformance Report (English, full). Persian summary: /docs/accessibility-report/
+import DocsEn from "../../../layouts/DocsEn.astro";
+import AcrReport from "../../../components/AcrReport.astro";
+
+const headings = [
+  { depth: 2, slug: "summary", text: "Summary" },
+  { depth: 2, slug: "notes", text: "Notes" },
+  { depth: 2, slug: "methods", text: "Evaluation Methods Used" },
+  { depth: 2, slug: "standards", text: "Applicable Standards/Guidelines" },
+  { depth: 2, slug: "terms", text: "Terms" },
+  { depth: 2, slug: "wcag", text: "WCAG 2.x Report" },
+  { depth: 2, slug: "gaps", text: "Known gaps" },
+  { depth: 2, slug: "scope", text: "Out of scope" },
+  { depth: 2, slug: "disclaimer", text: "Legal Disclaimer" },
+];
+---
+<DocsEn
+  title="Kashi Accessibility Conformance Report"
+  description="WCAG 2.2 conformance of Kashi's web UI packages, based on the VPAT® 2.5Rev WCAG edition. Download as PDF for procurement."
+  fa="/docs/accessibility-report/"
+  headings={headings}
+>
+  <AcrReport />
+</DocsEn>

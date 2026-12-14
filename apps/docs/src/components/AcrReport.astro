@@ -1,0 +1,159 @@
+---
+// Kashi Accessibility Conformance Report (VPAT® 2.5Rev, WCAG edition), rendered from data/acr.mjs.
+// Used by /en/docs/accessibility-report/, which is also the source of the PDF (npm run acr:pdf).
+import { ACR, PRODUCT, CRITERIA, TERMS, EVIDENCE, results as r, fill } from "../data/acr.mjs";
+import { NOTES, METHODS, SCOPE_OUT, DISCLAIMER, GAPS, evidenceLine, summarize } from "../data/acr-text.mjs";
+
+const tables = [
+  { lvl: "A", id: "table-1", title: "Table 1: Success Criteria, Level A", note: "" },
+  { lvl: "AA", id: "table-2", title: "Table 2: Success Criteria, Level AA", note: "" },
+  { lvl: "AAA", id: "table-3", title: "Table 3: Success Criteria, Level AAA", note: "Kashi targets Level AA. Level AAA is reported for information; criteria that were not evaluated are marked Not Evaluated." },
+];
+const tag = (c: { level: string; since: string }) => (c.since === "2.0" ? `Level ${c.level}` : `Level ${c.level} ${c.since}`);
+const tone = (c: string) => ({ Supports: "ok", "Partially Supports": "part", "Does Not Support": "no", "Not Applicable": "na", "Not Evaluated": "ne" })[c] ?? "na";
+const sum = summarize(CRITERIA);
+const LEVELS = ["Supports", "Partially Supports", "Does Not Support", "Not Applicable", "Not Evaluated"] as const;
+const understanding = (name: string) => `https://www.w3.org/WAI/WCAG22/Understanding/${name.toLowerCase().replace(/\(|\)|,/g, "").replace(/\s+/g, "-")}`;
+---
+<div class="acr" lang="en" dir="ltr">
+  <p class="acr__edition"><strong>{ACR.edition}</strong> · Based on {ACR.template}</p>
+
+  <div class="acr__actions">
+    <a class="k-btn k-btn--primary k-btn--md" href="/accessibility/kashi-acr.pdf" download>Download PDF</a>
+    <a class="k-btn k-btn--secondary k-btn--md" href="/docs/accessibility-report/" hreflang="fa" lang="fa">خلاصهٔ فارسی</a>
+  </div>
+
+  <dl class="acr__meta">
+    <div><dt>Name of Product/Version</dt><dd>{PRODUCT.name}, version <strong>{r.version}</strong><br /><span class="acr__pkgs">{PRODUCT.packages.map((p, i) => <>{i > 0 && ", "}<code>{p}</code></>)}</span></dd></div>
+    <div><dt>Report Date</dt><dd>{r.reportDate}</dd></div>
+    <div><dt>Product Description</dt><dd>{PRODUCT.description}</dd></div>
+    <div><dt>Contact Information</dt><dd><a href={ACR.contact}>{ACR.contactLabel}</a></dd></div>
+  </dl>
+
+  <h2 id="summary">Summary</h2>
+  <table class="acr__sum">
+    <caption>Number of WCAG 2.2 success criteria by conformance level</caption>
+    <thead><tr><th scope="col">Level</th>{LEVELS.map((l) => <th scope="col">{l}</th>)}</tr></thead>
+    <tbody>
+      {(["A", "AA", "AAA"] as const).map((lvl) => (
+        <tr><th scope="row">{lvl}</th>{LEVELS.map((l) => <td>{sum[lvl][l]}</td>)}</tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="notes">Notes</h2>
+  <ul>{NOTES(r).map((x) => <li>{x}</li>)}</ul>
+
+  <h2 id="methods">Evaluation Methods Used</h2>
+  <ul>{METHODS(r).map((x) => <li>{x}</li>)}</ul>
+
+  <h2 id="standards">Applicable Standards/Guidelines</h2>
+  <p>This report covers the degree of conformance for the following accessibility standard/guidelines:</p>
+  <table class="acr__std">
+    <thead><tr><th scope="col">Standard/Guideline</th><th scope="col">Included In Report</th></tr></thead>
+    <tbody>
+      {["2.0", "2.1", "2.2"].map((v) => (
+        <tr><th scope="row">Web Content Accessibility Guidelines {v}</th><td>Level A (Yes)<br />Level AA (Yes)<br />Level AAA (Yes, partially evaluated)</td></tr>
+      ))}
+    </tbody>
+  </table>
+
+  <h2 id="terms">Terms</h2>
+  <p>The terms used in the Conformance Level information are defined as follows:</p>
+  <ul>{TERMS.map(([t, d]) => <li><strong>{t}:</strong> {d}</li>)}</ul>
+
+  <h2 id="wcag">WCAG 2.x Report</h2>
+  <p>Note: When reporting on conformance with the WCAG 2.x Success Criteria, they are scoped for full pages, complete processes, and accessibility-supported ways of using technology as documented in the WCAG 2.0 Conformance Requirements.</p>
+
+  {tables.map((t) => (
+    <section class="acr__table" aria-labelledby={t.id}>
+      <h3 id={t.id}>{t.title}</h3>
+      {t.note && <p>Notes: {t.note}</p>}
+      <div class="acr__scroll" tabindex="0" role="region" aria-labelledby={t.id}>
+        <table>
+          <thead><tr><th scope="col">Criteria</th><th scope="col">Conformance Level</th><th scope="col">Remarks and Explanations</th></tr></thead>
+          <tbody>
+            {CRITERIA.filter((c) => c.level === t.lvl).map((c) => (
+              <tr id={`sc-${c.id}`}>
+                <th scope="row"><a href={understanding(c.name)}>{c.id} {c.name}</a> <span class="acr__tag">({tag(c)})</span></th>
+                <td><span class={`acr__lvl acr__lvl--${tone(c.c)}`}>{c.c}</span></td>
+                <td>
+                  {fill(c.r) && <p>{fill(c.r)}</p>}
+                  {c.id === "4.1.1" && <p class="acr__ev">WCAG 2.0 and 2.1 – Always answer ‘Supports’. WCAG 2.2 (obsolete and removed) – Does not apply.</p>}
+                  {evidenceLine(c, EVIDENCE) && <p class="acr__ev">{evidenceLine(c, EVIDENCE)}</p>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  ))}
+
+  <h2 id="gaps">Known gaps</h2>
+  <p>Accessibility issues found during this evaluation that are not fixed in version {r.version}. They are tracked in <code>docs-plan/a11y-gaps.md</code> in the repository.</p>
+  <ul>{GAPS.map((g) => <li><strong><a href={`#sc-${g.sc}`}>{g.sc}</a></strong> {g.en}</li>)}</ul>
+
+  <h2 id="scope">Out of scope</h2>
+  <ul>{SCOPE_OUT.map((x) => <li>{x}</li>)}</ul>
+
+  <h2 id="disclaimer">Legal Disclaimer (Kashi)</h2>
+  <p>{DISCLAIMER}</p>
+  <p class="acr__mark">VPAT® is a registered service mark of the Information Technology Industry Council (ITI). This report follows the VPAT® 2.5Rev WCAG edition template; ITI does not review, approve or certify Accessibility Conformance Reports.</p>
+</div>
+
+<style is:global>
+  .acr { --_ok: var(--k-text-success, var(--k-text-primary)); }
+  .acr__edition { color: var(--k-text-secondary); }
+  .acr__actions { display: flex; flex-wrap: wrap; gap: var(--k-space-3); margin-block: var(--k-space-4) var(--k-space-6); }
+  .acr__meta { display: grid; gap: var(--k-space-3); margin: 0; padding: var(--k-space-5); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-secondary); }
+  .acr__meta div { display: grid; grid-template-columns: minmax(9rem, 13rem) 1fr; gap: var(--k-space-4); }
+  .acr__meta dt { color: var(--k-text-secondary); font-weight: var(--k-weight-semibold); }
+  .acr__meta dd { margin: 0; }
+  .acr__pkgs { color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+  @media (max-width: 40rem) { .acr__meta div { grid-template-columns: 1fr; gap: var(--k-space-1); } }
+  .acr table { inline-size: 100%; border-collapse: collapse; font-size: var(--k-text-sm); }
+  .acr th, .acr td { padding: var(--k-space-3); border: 1px solid var(--k-border-secondary); text-align: start; vertical-align: top; }
+  .acr thead th { background: var(--k-bg-secondary); }
+  .acr caption { caption-side: top; padding-block-end: var(--k-space-2); color: var(--k-text-secondary); text-align: start; }
+  .acr__sum td { text-align: center; font-variant-numeric: tabular-nums; }
+  .acr__scroll { overflow-x: auto; }
+  .acr__table table th[scope="row"] { inline-size: 14rem; font-weight: var(--k-weight-semibold); }
+  .acr__table td:nth-child(2) { inline-size: 9.5rem; }
+  .acr__table td p { margin: 0 0 var(--k-space-2); }
+  .acr__table td p:last-child { margin: 0; }
+  .acr__tag { display: block; color: var(--k-text-tertiary); font-weight: var(--k-weight-regular); font-size: var(--k-text-xs); }
+  .acr__ev { color: var(--k-text-secondary); font-size: var(--k-text-xs); }
+  .acr__lvl { display: inline-block; padding: 0.125rem 0.5rem; border: 1px solid currentColor; border-radius: var(--k-radius-full); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); white-space: nowrap; }
+  .acr__lvl--ok { color: var(--k-text-success); }
+  .acr__lvl--part { color: var(--k-text-warning); }
+  .acr__lvl--no { color: var(--k-text-error); }
+  .acr__lvl--na, .acr__lvl--ne { color: var(--k-text-secondary); }
+  .acr__mark { color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+
+  /* چاپ و PDF: فقط خود گزارش، بی منو و پانویس سایت */
+  @media print {
+    .en-nav, .docs__sidebar, .docs__toc, .pager, .en-foot, .acr__actions, .k-skip-link { display: none !important; }
+    .docs, .docs--en { display: block !important; }
+    .docs__main { padding: 0 !important; max-inline-size: none !important; }
+    .prose { animation: none !important; }
+    .prose > h2::before { display: none !important; }
+    /* فونت وب در PDF به‌صورت ده‌ها فونت Type3 جاسازی می‌شود و حجم را چند برابر می‌کند؛ فونت سیستم سبک‌تر و خواناست */
+    html, body, .acr, .acr :not(code) { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif !important; }
+    .acr code { font-family: Menlo, Consolas, monospace !important; }
+    html, body, .docs, .docs__main { background: #fff !important; background-image: none !important; }
+    body::before, body::after, .docs::before, .docs::after { display: none !important; }
+    .acr { font-size: 10pt; color: #000; }
+    .acr__meta { background: none; }
+    .acr__scroll { overflow: visible; }
+    .acr table { font-size: 8.5pt; }
+    .acr__table table { table-layout: fixed; }
+    .acr__table table th[scope="row"] { inline-size: 23%; }
+    .acr__table td:nth-child(2) { inline-size: 16%; }
+    .acr th, .acr td { padding: 4pt 6pt; }
+    .acr thead { display: table-header-group; }
+    .acr tr { break-inside: avoid; }
+    .acr h2, .acr h3 { break-after: avoid; }
+    .acr a { color: inherit; text-decoration: none; }
+  }
+</style>

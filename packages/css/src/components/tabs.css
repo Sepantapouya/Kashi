@@ -117,7 +117,9 @@
 /* قرصی و چندبخشی: پس‌زمینهٔ زبانهٔ فعال می‌لغزد */
 .k-tabs--pill .k-tabs__list[data-indicator] .k-tabs__tab[aria-selected="true"] { background: transparent; }
 .k-tabs--pill .k-tabs__indicator { border-radius: var(--k-tab-radius, var(--k-radius-md)); background: var(--k-bg-brand-subtle); }
-.k-tabs--segmented .k-tabs__list[data-indicator] .k-tabs__tab[aria-selected="true"] { background: transparent; box-shadow: none; }
+.k-tabs--segmented .k-tabs__list[data-indicator] .k-tabs__tab[aria-selected="true"] { background: transparent; }
+/* سایهٔ زبانهٔ انتخاب‌شده را نشانگر می‌کشد؛ ولی حلقهٔ فوکوس نباید پاک شود (WCAG 2.4.7) */
+.k-tabs--segmented .k-tabs__list[data-indicator] .k-tabs__tab[aria-selected="true"]:not(:focus-visible) { box-shadow: none; }
 .k-tabs--segmented .k-tabs__indicator { border-radius: var(--k-tab-radius, var(--k-tab-radius-default)); background: var(--k-bg-raised); }
 @media (prefers-reduced-motion: reduce) { .k-tabs__indicator { transition: none; } }
 @media (forced-colors: active) { .k-tabs__indicator { background: Highlight; } }

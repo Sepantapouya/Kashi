@@ -7,6 +7,7 @@ export const EN_NAV = [
   { title: "Using Kashi in English", href: "/en/docs/localization/" },
   { title: "Persian & Iranian features", href: "/en/docs/persian/" },
   { title: "Components", href: "/en/docs/components/" },
+  { title: "Accessibility report (ACR)", href: "/en/docs/accessibility-report/" },
   { title: "Contributing", href: "/en/docs/contributing/" },
 ];
 
