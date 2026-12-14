@@ -1,18 +1,26 @@
 /* فرم نشانی ایرانی — استان و شهر، نشانی، پلاک، واحد و کد پستی؛ با نقشه (k-address--map) استان روی نقشه هم انتخاب می‌شود
  * <fieldset class="k-address">
  *   <legend class="k-address__legend">نشانی</legend>
- *   <div class="k-address__fields">
- *     <div class="k-field k-address__province">…</div> … k-address__city | __street | __plaque | __unit | __postal
+ *   <div class="k-address__body">
+ *     <div class="k-address__fields">
+ *       <div class="k-field k-address__province">…</div> … k-address__city | __street | __plaque | __unit | __postal
+ *     </div>
+ *     (با نقشه) <figure class="k-iran-map k-address__map">…</figure>
  *   </div>
  * </fieldset>
+ * چیدمان ستونی روی k-address__body است، نه خود fieldset: کروم گاهی در grid دوستونهٔ fieldset فیلدهای استان و شهر را
+ * با اندازهٔ صفر جا می‌انداخت (فرم ۱۶۲ پیکسل کوتاه‌تر و بی استان و شهر). نشانه‌گذاری قدیمی بی k-address__body هنوز کار می‌کند.
  */
 .k-address {
-  display: grid;
-  gap: var(--k-space-4) var(--k-space-6);
   min-inline-size: 0;
   margin: 0;
   padding: 0;
   border: 0;
+}
+.k-address, .k-address__body {
+  display: grid;
+  gap: var(--k-space-4) var(--k-space-6);
+  min-inline-size: 0;
 }
 .k-address__legend {
   margin-block-end: var(--k-space-4);
@@ -33,7 +41,8 @@
 .k-address__plaque, .k-address__unit { grid-column: span 3; }
 
 /* نقشه کنار فیلدها؛ در عرض کم زیر آن‌ها */
-.k-address--map { grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 1fr); align-items: start; }
+.k-address--map > .k-address__body,
+.k-address--map:not(:has(> .k-address__body)) { grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 1fr); align-items: start; }
 .k-address--map > .k-address__legend { grid-column: 1 / -1; }
 .k-address__map { align-self: center; }
 
@@ -44,6 +53,7 @@
   .k-address__postal { grid-column: span 12; }
 }
 @media (max-width: 40rem) {
-  .k-address--map { grid-template-columns: minmax(0, 1fr); }
+  .k-address--map > .k-address__body,
+  .k-address--map:not(:has(> .k-address__body)) { grid-template-columns: minmax(0, 1fr); }
   .k-address__map { max-inline-size: 18rem; justify-self: center; }
 }

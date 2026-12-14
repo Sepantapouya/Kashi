@@ -11,7 +11,7 @@
     "./tokens.json": "./dist/tokens.json",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "files": ["sbom.cdx.json", "sbom.spdx.json", "dist", "README.md"],
   "sideEffects": ["*.css"],
   "scripts": {
     "build": "node build.mjs",

@@ -19,6 +19,8 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "sbom.cdx.json",
+    "sbom.spdx.json",
     "dist",
     "README.md"
   ],

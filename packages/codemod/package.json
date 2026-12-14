@@ -11,6 +11,8 @@
     "./package.json": "./package.json"
   },
   "files": [
+    "sbom.cdx.json",
+    "sbom.spdx.json",
     "src",
     "README.md"
   ],

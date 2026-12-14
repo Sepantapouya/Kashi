@@ -20122,6 +20122,8 @@
     "./svg/curved/yoga-01.svg": "./dist/svg/curved/yoga-seated.svg"
   },
   "files": [
+    "sbom.cdx.json",
+    "sbom.spdx.json",
     "dist",
     "README.md",
     "LICENSE",
