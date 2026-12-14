@@ -1,21 +1,60 @@
 name: Visual baselines
 
 # عکس‌های مرجع تست تصویری روی لینوکس (همان محیط CI) ساخته و روی همان شاخه commit می‌شوند.
-# وقتی تغییر ظاهری عمدی است، از تب Actions روی شاخهٔ PR اجرایش کنید؛ عکس‌های مک (darwin) را npm run test:visual:update می‌سازد.
+#
+# راه معمول: وقتی تغییر ظاهری یک PR عمدی است، برچسب «update-screenshots» را روی PR بگذارید.
+# راه دستی: از تب Actions، «Run workflow» روی شاخهٔ PR.
+#
+# پیش از عکس گرفتن، آخرین main در شاخه ادغام می‌شود: CI هر PR را «ادغام‌شده با main» تست می‌کند، پس عکس مرجع هم
+# باید از همان کد گرفته شود؛ وگرنه با هر تغییر ظاهری main عکس‌ها کهنه می‌شوند. اگر ادغام تداخل داشت، هیچ عکسی
+# ساخته نمی‌شود و روی PR توضیح می‌آید.
+#
+# به‌روزکردن خودکارِ هر شکست عمداً در کار نیست: برچسب یعنی «این تغییر ظاهری عمدی است»؛ تغییر ناخواسته را
+# تست تصویری باید بگیرد، نه این‌که بی‌صدا عکس تازه بسازد. عکس‌های مک (darwin) را npm run test:visual:update می‌سازد.
 on:
   workflow_dispatch:
+  pull_request:
+    types: [labeled]
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   baselines:
+    # فقط با برچسب درست، و فقط PRهای خود این مخزن (به شاخهٔ fork نمی‌شود push کرد)
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.label.name == 'update-screenshots' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 50
+    # در سطح job، نه کل گردش کار: برچسب دیگری روی PR (که این job را رد می‌کند) نباید اجرای در جریان را لغو کند
+    concurrency:
+      group: visual-baselines-${{ github.event.pull_request.number || github.ref }}
+      cancel-in-progress: true
+    env:
+      BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
+      BASE: ${{ github.event.pull_request.base.ref || github.event.repository.default_branch }}
+      PR: ${{ github.event.pull_request.number }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ env.BRANCH }}
+          fetch-depth: 0
+          # با RELEASE_TOKEN، push این گردش کار CI را دوباره راه می‌اندازد (push با GITHUB_TOKEN این کار را نمی‌کند)
           token: ${{ secrets.RELEASE_TOKEN || secrets.GITHUB_TOKEN }}
+      - name: Merge the latest base branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "$BRANCH" = "$BASE" ]; then echo "روی خود $BASE؛ ادغامی لازم نیست"; exit 0; fi
+          git fetch origin "$BASE"
+          if ! git merge --no-edit "origin/$BASE"; then
+            git merge --abort
+            echo "::error::ادغام $BASE در $BRANCH تداخل دارد. اول تداخل را حل کنید، بعد دوباره برچسب بگذارید."
+            exit 1
+          fi
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
@@ -36,10 +75,23 @@ jobs:
           npx playwright test --project=light --project=dark --last-failed --update-snapshots=all || true
           npx playwright test --project=light --project=dark --repeat-each=2
       - name: Commit
+        id: commit
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add tests/visual/__screenshots__/linux
-          if git diff --cached --quiet; then echo "بدون تغییر"; exit 0; fi
-          git commit -m "test(visual): Linux baselines"
-          git push
+          CHANGED=$(git diff --cached --name-only | wc -l | tr -d ' ')
+          echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          if [ "$CHANGED" != 0 ]; then git commit -m "test(visual): Linux baselines"; fi
+          # ادغام main هم push می‌شود، حتی اگر عکسی عوض نشده باشد
+          if [ "$(git rev-list --count "origin/$BRANCH..HEAD")" != 0 ]; then git push origin "HEAD:$BRANCH"; else echo "بدون تغییر"; fi
+      - name: Report on the PR
+        if: always() && env.PR != ''
+        run: |
+          gh pr edit "$PR" --remove-label update-screenshots || true
+          RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          if [ "${{ job.status }}" = "success" ]; then
+            if [ "${{ steps.commit.outputs.changed }}" = "0" ]; then MSG="عکس‌های مرجع تست تصویری از قبل با کد (ادغام‌شده با $BASE) یکی بودند؛ چیزی عوض نشد."
+            else MSG="عکس‌های مرجع تست تصویری از روی کد ادغام‌شده با $BASE دوباره ساخته شدند (${{ steps.commit.outputs.changed }} عکس). CI دوباره اجرا می‌شود."; fi
+          else
+            MSG="به‌روزکردن عکس‌های مرجع شکست خورد و چیزی commit نشد. جزئیات: $RUN"
+          fi
+          gh pr comment "$PR" --body "$MSG"

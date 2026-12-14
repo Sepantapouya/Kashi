@@ -64,7 +64,11 @@ for (const path of pages) {
     const count = await previews.count();
     for (let i = 0; i < count; i++) {
       await hydrated(previews.nth(i));
-      await expect(page, `${path} نمونهٔ ${i + 1}`).toHaveScreenshot(`${path.replace("/", "-")}-${i + 1}.png`, { clip: await box(previews.nth(i)), fullPage: true });
+      // قاب در هر تلاش دوباره اندازه گرفته می‌شود: در CI گاهی فیلدهای استان و شهرِ فرم نشانی با نقشه پس از ثابت ماندن اندازه هم
+      // دیرتر جا می‌گرفتند و قابِ یک‌بار اندازه‌گرفته (۱۶۲ پیکسل کوتاه‌تر) هرگز با عکس مرجع یکی نمی‌شد. تفاوت واقعی باز هم شکست می‌خورد.
+      await expect(async () => {
+        await expect(page, `${path} نمونهٔ ${i + 1}`).toHaveScreenshot(`${path.replace("/", "-")}-${i + 1}.png`, { clip: await box(previews.nth(i)), fullPage: true, timeout: 5_000 });
+      }).toPass({ timeout: 20_000 });
     }
   });
 }

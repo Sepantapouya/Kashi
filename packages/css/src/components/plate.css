@@ -208,6 +208,9 @@
 .k-plate__region .k-plate__seg { font-size: calc(var(--_h) * 0.48); padding-block-start: 0.1em; }
 @media (forced-colors: active) {
   .k-plate { border-color: CanvasText; }
+  /* حلقهٔ فوکوس پلاک سایه است و پس‌زمینهٔ بخش فوکوس‌خورده هم در این حالت حذف می‌شود */
+  .k-plate:focus-within { outline: 2px solid Highlight; outline-offset: 2px; }
+  :is(.k-plate__seg, .k-plate__letter):focus-visible { outline: 2px dashed CanvasText; outline-offset: -3px; }
   .k-plate__option[data-active] { outline: 2px solid Highlight; }
   .k-plate__option[aria-selected="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; }
 }

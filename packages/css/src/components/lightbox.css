@@ -1,7 +1,8 @@
 /* گالری و نمایش تمام‌صفحهٔ تصویر
  * <ul class="k-gallery"><li><button class="k-gallery__item"><img></button></li></ul>
  * <dialog class="k-lightbox">…</dialog> */
-.k-gallery { display: grid; grid-template-columns: repeat(var(--k-gallery-cols, auto-fill), minmax(min(100%, 7.5rem), 1fr)); gap: var(--k-space-2); margin: 0; padding: 0; list-style: none; }
+/* با ستون ثابت (--k-gallery-cols) کمینهٔ هر ستون سهمش از عرض است، نه ۷٫۵rem؛ وگرنه در عرض ۳۲۰ پیکسل گالری سه‌ستونه اسکرول افقی می‌ساخت (WCAG 1.4.10) */
+.k-gallery { display: grid; grid-template-columns: repeat(var(--k-gallery-cols, auto-fill), minmax(min(calc((100% - (var(--k-gallery-cols, 1) - 1) * var(--k-space-2)) / var(--k-gallery-cols, 1)), 7.5rem), 1fr)); gap: var(--k-space-2); margin: 0; padding: 0; list-style: none; }
 .k-gallery__item {
   position: relative;
   display: block;
