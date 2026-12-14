@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
-import { isDev } from "./utils.js";
+import { deprecate, isDev } from "./utils.js";
 import { cx } from "./cx.js";
 import { CloseIcon, ErrorIcon, InfoIcon, SuccessIcon, WarningIcon } from "./icons.js";
 import { useMessages } from "./KashiProvider.js";
@@ -146,7 +146,7 @@ export type ToastPlacement = "top-start" | "top-center" | "top-end" | "bottom-st
 export interface ToasterProps {
   /** جای اعلان‌ها؛ در RTL «end» سمت چپ است @default "bottom-end" */
   placement?: ToastPlacement;
-  /** @deprecated از placement استفاده کنید */
+  /** @deprecated از placement استفاده کنید؛ در ۳.۰ حذف می‌شود (تبدیل خودکار: npx @kashi-ui/codemod toaster-position) */
   position?: "top" | "bottom";
   /** بیشترین تعداد اعلان هم‌زمان؛ قدیمی‌ترها پنهان می‌شوند @default 5 */
   max?: number;
@@ -184,6 +184,7 @@ export function Toaster({ placement, position, max = 5, label, closeLabel }: Toa
   }, [id]);
   // تا وقتی Toasterی ثبت نشده (مثلاً رندر سرور) همین Toaster نشان می‌دهد
   const list = active === undefined || active === id ? all.slice(-max) : [];
+  if (position !== undefined) deprecate("Toaster.position", "prop ‏position در <Toaster> منسوخ است؛ از placement استفاده کنید (top ← top-end، bottom ← bottom-end). در ۳.۰ حذف می‌شود.");
   const place: ToastPlacement = placement ?? (position === "top" ? "top-end" : "bottom-end");
   return (
     <section aria-label={label}>

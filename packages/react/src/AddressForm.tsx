@@ -64,80 +64,83 @@ export function AddressForm({
   return (
     <fieldset className={cx("k-address", map && "k-address--map", className)} disabled={disabled}>
       {legend && <legend className="k-address__legend">{legend}</legend>}
-      <div className="k-address__fields">
-        <ProvinceSelect
-          className="k-address__province"
-          label={labels.province}
-          value={address.province}
-          onChange={setProvince}
-          error={errors.province}
-          required={required}
-          showCapital={false}
-          placeholder={A.provinceSearch}
-        />
-        <CitySelect
-          className="k-address__city"
-          label={labels.city}
-          province={address.province}
-          value={address.city}
-          onChange={(city, province) => update({ city, ...(province && !address.province ? { province } : {}) })}
-          error={errors.city}
-          required={required}
-        />
-        <Textarea
-          fieldClassName="k-address__street"
-          label={labels.street}
-          value={address.street}
-          onChange={(e) => update({ street: e.target.value })}
-          error={errors.street}
-          required={required}
-          name={field("street")}
-          autoComplete="street-address"
-          placeholder={A.streetHint}
-          rows={2}
-          autoResize
-        />
-        <Input
-          fieldClassName="k-address__plaque"
-          label={labels.plaque}
-          value={address.plaque}
-          onChange={(e) => update({ plaque: e.target.value })}
-          error={errors.plaque}
-          required={required}
-          name={field("plaque")}
-          inputMode="numeric"
-          autoComplete="address-line2"
-        />
-        <Input
-          fieldClassName="k-address__unit"
-          label={labels.unit}
-          value={address.unit}
-          onChange={(e) => update({ unit: e.target.value })}
-          error={errors.unit}
-          optional={required}
-          name={field("unit")}
-          inputMode="numeric"
-          autoComplete="address-line3"
-        />
-        <PostalCodeInput
-          fieldClassName="k-address__postal"
-          label={labels.postalCode}
-          value={address.postalCode}
-          onValueChange={(postalCode) => update({ postalCode })}
-          error={errors.postalCode}
-          required={required}
-          name={field("postalCode")}
-        />
-      </div>
+      {/* چیدمان روی این div است، نه fieldset (address.css) */}
+      <div className="k-address__body">
+        <div className="k-address__fields">
+          <ProvinceSelect
+            className="k-address__province"
+            label={labels.province}
+            value={address.province}
+            onChange={setProvince}
+            error={errors.province}
+            required={required}
+            showCapital={false}
+            placeholder={A.provinceSearch}
+          />
+          <CitySelect
+            className="k-address__city"
+            label={labels.city}
+            province={address.province}
+            value={address.city}
+            onChange={(city, province) => update({ city, ...(province && !address.province ? { province } : {}) })}
+            error={errors.city}
+            required={required}
+          />
+          <Textarea
+            fieldClassName="k-address__street"
+            label={labels.street}
+            value={address.street}
+            onChange={(e) => update({ street: e.target.value })}
+            error={errors.street}
+            required={required}
+            name={field("street")}
+            autoComplete="street-address"
+            placeholder={A.streetHint}
+            rows={2}
+            autoResize
+          />
+          <Input
+            fieldClassName="k-address__plaque"
+            label={labels.plaque}
+            value={address.plaque}
+            onChange={(e) => update({ plaque: e.target.value })}
+            error={errors.plaque}
+            required={required}
+            name={field("plaque")}
+            inputMode="numeric"
+            autoComplete="address-line2"
+          />
+          <Input
+            fieldClassName="k-address__unit"
+            label={labels.unit}
+            value={address.unit}
+            onChange={(e) => update({ unit: e.target.value })}
+            error={errors.unit}
+            optional={required}
+            name={field("unit")}
+            inputMode="numeric"
+            autoComplete="address-line3"
+          />
+          <PostalCodeInput
+            fieldClassName="k-address__postal"
+            label={labels.postalCode}
+            value={address.postalCode}
+            onValueChange={(postalCode) => update({ postalCode })}
+            error={errors.postalCode}
+            required={required}
+            name={field("postalCode")}
+          />
+        </div>
 
-      {map && (
-        <IranMap
-          className="k-address__map"
-          label={M.iranMap.onMap(labels.province)}
-          value={address.province}
-          onChange={setProvince}
-        />
-      )}
+        {map && (
+          <IranMap
+            className="k-address__map"
+            label={M.iranMap.onMap(labels.province)}
+            value={address.province}
+            onChange={setProvince}
+          />
+        )}
+      </div>
 
       {name && (
         <>

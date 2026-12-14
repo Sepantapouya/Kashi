@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "release/v*"]
   pull_request:
   workflow_dispatch:
 
@@ -28,7 +28,14 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       # بیلد توکن‌ها شامل بررسی کنتراست WCAG است و در صورت رد شدن شکست می‌خورد
       - run: npm run build
-      - run: node --test scripts/status/model.test.mjs
+      - run: node --test scripts/status/model.test.mjs scripts/api-surface.test.mjs
+      # API عمومی (export ها، propها، کلاس‌های k-*، متغیرهای --k-*، تگ‌ها و ویژگی‌های وب کامپوننت، توکن‌ها) با آخرین
+      # نسخهٔ منتشرشده روی npm مقایسه می‌شود: حذف یا تغییر نام بدون changeset از نوع major و منسوخ‌کردن قبلی شکست می‌خورد
+      - name: Public API (no unannounced breaking change)
+        run: node scripts/api-surface.mjs
+      # dist-tag و قانون‌های شاخه: روی release/vN فقط وصله، با baseBranch درست
+      - name: Release channel
+        run: node scripts/release-channel.mjs
       # اسکریپت Release گیت‌هاب فقط بعد از ادغام در main اجرا می‌شود؛ اجرای آزمایشی‌اش اینجا
       # خطاهایی مثل پکیج تازه‌ای که package.json ندارد را پیش از ادغام نشان می‌دهد
       - name: GitHub release notes (dry run)
@@ -53,6 +60,13 @@ jobs:
       # ریلیز: commit نسخه با git push (نه API) و هیچ فایل بالای ۵۰ مگابایت؛ ببینید scripts/check-release-safety.mjs
       - name: Release safety
         run: node scripts/check-release-safety.mjs
+      # SBOM هر پکیج (CycloneDX 1.6 و SPDX 2.3) با schema رسمی سنجیده و با node_modules واقعی مقایسه می‌شود تا
+      # وابستگی‌ای جا نیفتد؛ همان چیزی که npm run release پیش از انتشار داخل پکیج‌ها می‌گذارد
+      - name: SBOM (CycloneDX + SPDX)
+        run: |
+          node --test scripts/sbom.test.mjs
+          node scripts/sbom.mjs generate
+          (cd packages/react && npm pack --dry-run --json | node -e 'const f=JSON.parse(require("fs").readFileSync(0,"utf8"))[0].files.map((x)=>x.path);for(const n of ["sbom.cdx.json","sbom.spdx.json"])if(!f.includes(n)){console.error(n+" is not in the npm package");process.exit(1)}')
       - name: Check package contents
         run: |
           npm run check:icon-package
@@ -264,14 +278,18 @@ jobs:
       - run: npm run test:a11y
       - run: npm run test:interaction
       # تست تصویری با عکس‌های مرجع لینوکس (tests/visual/__screenshots__/linux). عکس مرجع را فقط گردش کار
-      # «Visual baselines» می‌سازد. بدون عکس مرجع شکست می‌خورد تا تست تصویری بی‌صدا خاموش نماند.
+      # «Visual baselines» می‌سازد (با برچسب update-screenshots روی PR). بدون عکس مرجع شکست می‌خورد تا تست تصویری بی‌صدا خاموش نماند.
       - name: Visual tests
+        id: visual
         run: |
           if [ ! -d tests/visual/__screenshots__/linux ]; then
-            echo "::error::عکس مرجع لینوکس نیست. از تب Actions گردش کار «Visual baselines» را روی همین شاخه اجرا کنید."
+            echo "::error::عکس مرجع لینوکس نیست. برچسب «update-screenshots» را روی PR بگذارید (یا «Visual baselines» را روی همین شاخه اجرا کنید)."
             exit 1
           fi
           npm run test:visual
+      - name: How to update screenshots
+        if: failure() && steps.visual.outcome == 'failure'
+        run: echo "::error::تست تصویری با عکس مرجع یکی نیست. اگر تغییر ظاهری عمدی است، برچسب «update-screenshots» را روی PR بگذارید تا عکس‌ها از روی کد ادغام‌شده با main دوباره ساخته شوند. اگر عمدی نیست، گزارش playwright-report را ببینید."
       - name: Upload report
         if: failure()
         uses: actions/upload-artifact@v4

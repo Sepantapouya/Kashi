@@ -8,7 +8,8 @@ name: GitHub Release
 
 on:
   push:
-    branches: [main]
+    # release/vN: نسخه‌های وصلهٔ پشتیبانی بلندمدت؛ Release آن‌ها «latest» گیت‌هاب نمی‌شود
+    branches: [main, "release/v*"]
     paths:
       - "packages/*/package.json"
       - "packages/*/CHANGELOG.md"

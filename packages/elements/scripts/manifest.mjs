@@ -43,6 +43,10 @@ const elements = KASHI_ELEMENTS.map((tag) => {
     attributes: [...(C.observedAttributes ?? [])],
     properties: [...props].sort(),
     model,
+    // منسوخ: static deprecated = "پیام" روی کلاس عنصر، static deprecatedAttributes = ["…"] برای ویژگی‌ها و propertyها.
+    // scripts/api-surface.mjs حذف این‌ها را در نسخهٔ اصلی بعدی مجاز می‌داند (/docs/versioning/)
+    ...(C.deprecated ? { deprecated: String(C.deprecated) } : {}),
+    ...(C.deprecatedAttributes?.length ? { deprecatedAttributes: [...C.deprecatedAttributes] } : {}),
   };
 });
 

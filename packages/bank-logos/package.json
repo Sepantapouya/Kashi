@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/bank-logos",
-  "version": "2.32.2",
+  "version": "2.32.3",
   "description": "لوگوی SVG بانک‌های ایران برای کاشی",
   "type": "module",
   "main": "./dist/index.js",
@@ -10,7 +10,7 @@
     "./svg/*": "./dist/svg/*",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md", "LICENSE", "LOGOS-LICENSE.txt"],
+  "files": ["sbom.cdx.json", "sbom.spdx.json", "dist", "README.md", "LICENSE", "LOGOS-LICENSE.txt"],
   "sideEffects": false,
   "scripts": { "build": "node build.mjs" },
   "publishConfig": { "access": "public" },

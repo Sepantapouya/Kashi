@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/tailwind",
-  "version": "2.32.2",
+  "version": "2.32.3",
   "description": "پریست Tailwind کاشی: رنگ‌ها، فونت، گردی گوشه و سایه‌های کاشی به‌شکل کلاس‌های Tailwind، همگام با تم تیره و روشن",
   "type": "module",
   "style": "./dist/theme.css",
@@ -11,14 +11,14 @@
     "./tokens.json": "./dist/tokens.json",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "README.md"],
+  "files": ["sbom.cdx.json", "sbom.spdx.json", "dist", "README.md"],
   "sideEffects": ["*.css"],
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "peerDependencies": {
-    "@kashi-ui/css": "^2.32.2",
+    "@kashi-ui/css": "^2.32.3",
     "tailwindcss": "^3.4.0 || ^4.0.0"
   },
   "devDependencies": {

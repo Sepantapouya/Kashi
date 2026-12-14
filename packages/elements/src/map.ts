@@ -306,6 +306,7 @@ export class KashiAddressForm extends HTMLBase {
     const legend = this.getAttribute("legend") ?? msg().address.legend;
     this.innerHTML = `<fieldset class="k-address${map ? " k-address--map" : ""}"${this.hasAttribute("disabled") ? " disabled" : ""}>
 ${legend ? `<legend class="k-address__legend">${esc(legend)}</legend>` : ""}
+<div class="k-address__body">
 <div class="k-address__fields">
 <kashi-province-select class="k-address__province" data-field="province" label="${esc(this.label("province"))}" show-capital="false" placeholder="${esc(msg().address.provinceSearch)}"${n("province")}${r}></kashi-province-select>
 <kashi-city-select class="k-address__city" data-field="city" label="${esc(this.label("city"))}"${n("city")}${r}></kashi-city-select>
@@ -315,6 +316,7 @@ ${legend ? `<legend class="k-address__legend">${esc(legend)}</legend>` : ""}
 <kashi-postal-code class="k-address__postal" data-field="postalCode" label="${esc(this.label("postalCode"))}"${n("postalCode")}${r}></kashi-postal-code>
 </div>
 ${map ? `<kashi-iran-map class="k-address__map" selectable label="${esc(msg().iranMap.onMap(this.label("province")))}"></kashi-iran-map>` : ""}
+</div>
 </fieldset>`;
     this.built = true;
     const province = this.querySelector<KashiProvinceSelect>("kashi-province-select")!;

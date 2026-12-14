@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/icons",
-  "version": "2.32.2",
+  "version": "2.32.3",
   "description": "آیکون‌های کاشی در شش سبک؛ SVG، اسپرایت و کامپوننت React، Vue و Svelte",
   "type": "module",
   "main": "./dist/index.js",
@@ -20122,6 +20122,8 @@
     "./svg/curved/yoga-01.svg": "./dist/svg/curved/yoga-seated.svg"
   },
   "files": [
+    "sbom.cdx.json",
+    "sbom.spdx.json",
     "dist",
     "README.md",
     "LICENSE",

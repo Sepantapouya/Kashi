@@ -1,5 +1,12 @@
 # @kashi-ui/tailwind
 
+## 2.32.3
+
+### Patch Changes
+
+- Updated dependencies [f3e4209]
+  - @kashi-ui/css@2.32.3
+
 ## 2.32.2
 
 ### Patch Changes
