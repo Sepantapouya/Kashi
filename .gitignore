@@ -31,6 +31,8 @@ packages/schemas/test/.zod3/
 packages/eslint-plugin/src/generated/
 packages/stylelint-plugin/src/generated/
 
+# خروجی خام بررسی‌های گزارش دسترس‌پذیری؛ خلاصه‌اش در apps/docs/src/data/acr-results.json است
+scripts/acr/results/
 
 # SBOM (CycloneDX و SPDX) هنگام انتشار ساخته و داخل پکیج npm گذاشته می‌شود (scripts/sbom.mjs، RELEASING.md)
 packages/*/sbom.cdx.json
