@@ -1,0 +1,4 @@
+# Cloudflare: همان redirects در apps/docs/vercel.json (Vercel این فایل را نادیده می‌گیرد)
+/pro / 301
+/pro/ / 301
+/templates/* / 301
