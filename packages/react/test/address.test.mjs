@@ -46,3 +46,11 @@ test("CitySelect: شهر خارج از فهرست هم در فیلد می‌ما
   assert.match(known, /value="ورامین"/);
   assert.match(render(h(K.CitySelect)), /placeholder="نام شهر، مثلاً کاشان"/);
 });
+
+// کروم گاهی در grid دوستونهٔ خود fieldset استان و شهر را با اندازهٔ صفر جا می‌انداخت؛ چیدمان باید روی div داخلی بماند
+test("AddressForm: فیلدها و نقشه داخل k-address__body هستند، نه مستقیم در fieldset", () => {
+  const html = render(h(K.AddressForm, { map: true, legend: "نشانی تحویل" }));
+  assert.match(html, /<fieldset class="k-address k-address--map"><legend class="k-address__legend">نشانی تحویل<\/legend><div class="k-address__body"><div class="k-address__fields">/);
+  const body = html.slice(html.indexOf('class="k-address__body"'));
+  assert.match(body, /k-iran-map[^"]*k-address__map/, "map is inside the body");
+});

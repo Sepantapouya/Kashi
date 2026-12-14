@@ -185,3 +185,12 @@ test("جدول داده: مرتب‌سازی عدد فارسی، انتخاب و
   js.querySelector(".k-table__sort").click();
   assert.equal(js.querySelector("tbody tr td").textContent, "الف");
 });
+
+// همان قاعدهٔ React: چیدمان دوستونه روی k-address__body است، نه خود fieldset (address.css)
+test("فرم نشانی: فیلدها و نقشه داخل k-address__body هستند", () => {
+  const el = mount('<kashi-address-form map legend="نشانی تحویل"></kashi-address-form>');
+  const body = el.querySelector("fieldset.k-address--map > .k-address__body");
+  assert.ok(body, "body is a direct child of the fieldset");
+  assert.ok(body.querySelector(":scope > .k-address__fields"));
+  assert.ok(body.querySelector(":scope > kashi-iran-map.k-address__map"));
+});

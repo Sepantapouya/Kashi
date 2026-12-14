@@ -86,6 +86,12 @@
    "href": "https://kashi.sepantapouya.com/docs/persian/address/"
   },
   {
+   "name": "k-address__body",
+   "kind": "part",
+   "doc": "فرم نشانی ایرانی — استان و شهر، نشانی، پلاک، واحد و کد پستی؛ با نقشه (k-address--map) استان روی نقشه هم انتخاب می‌شود",
+   "href": "https://kashi.sepantapouya.com/docs/persian/address/"
+  },
+  {
    "name": "k-address__city",
    "kind": "part",
    "doc": "فرم نشانی ایرانی — استان و شهر، نشانی، پلاک، واحد و کد پستی؛ با نقشه (k-address--map) استان روی نقشه هم انتخاب می‌شود",
