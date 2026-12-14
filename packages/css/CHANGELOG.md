@@ -1,5 +1,16 @@
 # @kashi-ui/css
 
+## 2.32.4
+
+### Patch Changes
+
+- 3f2f9a5: فرم نشانی با نقشه: در کروم گاهی فیلدهای استان و شهر با اندازهٔ صفر جا می‌افتادند (فرم ۱۶۲ پیکسل کوتاه‌تر). علت grid دوستونه روی خود `<fieldset>` بود؛ چیدمان حالا روی `div.k-address__body` داخل آن است و ظاهر فرم هیچ تغییری نکرده. HTML قدیمی بدون `k-address__body` هم مثل قبل کار می‌کند.
+  
+  AddressForm with a map: Chrome sometimes laid out the province and city fields at zero size. The two-column grid now lives on an inner `div.k-address__body` instead of the `<fieldset>`; the form looks exactly the same.
+- 8226680: هر پکیج فهرست وابستگی‌هایش (SBOM) را در دو قالب استاندارد همراه دارد: `sbom.cdx.json` (CycloneDX 1.6) و `sbom.spdx.json` (SPDX 2.3)، داخل پکیج npm (زیر امضای provenance همان پکیج) و پیوست GitHub Release همان نسخه. فقط وابستگی‌های زمان اجرا، با schema رسمی سنجیده و با node_modules واقعی مقایسه‌شده. راهنمای دانلود و بررسی: /docs/security/
+- Updated dependencies [8226680]
+  - @kashi-ui/tokens@2.32.4
+
 ## 2.32.3
 
 ### Patch Changes
