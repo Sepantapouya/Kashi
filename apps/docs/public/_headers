@@ -1,0 +1,4 @@
+# Cloudflare: همان headers در apps/docs/vercel.json (هدرهای /academy را apps/docs/worker.js می‌گذارد)
+/learn/*
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Cache-Control: private, no-store
