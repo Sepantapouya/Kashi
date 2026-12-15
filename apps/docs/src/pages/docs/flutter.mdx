@@ -108,7 +108,7 @@ KashiSegmentedControl<String>(value: range, onChanged: ..., options: const [Kash
 KashiBadge('جدید', tone: KashiTone.brand);
 KashiAlert(tone: KashiTone.error, title: 'پرداخت ناموفق بود', description: '...', onClose: close);
 KashiBanner(title: 'تازه:', text: 'گزارش‌های ماهانه اضافه شد.', tone: KashiTone.brand);
-KashiAvatar(name: 'سارا احمدی', status: KashiAvatarStatus.online);                // حروف اول «س‌ا»
+KashiAvatar(name: 'عطیه عبائیان', status: KashiAvatarStatus.online);                // حروف اول «س‌ا»
 KashiAvatarGroup(names: team, max: 4);                                             // «+۳»
 KashiDivider(label: 'یا');
 KashiSkeleton.text(lines: 3);
@@ -132,6 +132,24 @@ KashiDataTable<Order>(
   ],
 );
 KashiPagination(page: 5, total: 10, onChanged: (p) {});
+```
+
+## فهرست توضیحات
+
+جفت‌های «برچسب: مقدار» برای صفحهٔ جزئیات، مثل `DescriptionList` در React. زیر ۷۶۸ پیکسل عرض، یک‌ستونی می‌شود و در عرض خیلی کم برچسب بالای مقدار می‌آید. مقدار خالی «—» است و صفحه‌خوان «ثبت نشده» می‌خواند. دکمهٔ کپی، `copy` را در کلیپ‌بورد می‌گذارد و «کد رهگیری کپی شد» را اعلام می‌کند.
+
+```dart
+KashiDescriptionList(
+  title: 'سفارش ۱۴۰۵-۰۹۸۱',
+  bordered: true,
+  columns: 2,
+  items: const [
+    KashiDescriptionItem(label: 'مشتری', value: 'عطیه عبائیان'),
+    KashiDescriptionItem(label: 'کد رهگیری', value: '۵۸۳۹۲۰۱۷', copy: '58392017'),
+    KashiDescriptionItem(label: 'کد تخفیف'),                       // «—»
+    KashiDescriptionItem(label: 'نشانی', value: 'تهران، ولیعصر', span: 0),   // تمام‌عرض
+  ],
+);
 ```
 
 ## فیلدهای فارسی

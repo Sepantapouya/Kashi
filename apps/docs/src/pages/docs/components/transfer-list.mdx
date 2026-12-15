@@ -1,0 +1,104 @@
+---
+layout: ../../../layouts/Docs.astro
+title: فهرست انتقال
+description: دو فهرست کنار هم با دکمه‌های انتقال، جستجو در هر فهرست، انتخاب همه، موارد غیرفعال و شمارش؛ برای دسترسی‌ها، ستون‌های گزارش و اعضای گروه.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { TransferListDemo } from "../../../components/demos-data";
+
+```tsx
+import { TransferList, type TransferItem } from "@kashi-ui/react";
+```
+
+## نمونه: دسترسی‌های یک نقش
+
+فهرست راست همهٔ دسترسی‌هاست و فهرست چپ دسترسی‌های نقش (`value`). موردی را انتخاب کنید و با دکمهٔ پیکان، دوبار کلیک یا <kbd>Enter</kbd> منتقلش کنید. «مدیریت کاربران» قفل است و توضیحش دلیل را می‌گوید.
+
+<Demo html={false} code={`import { useState } from "react";
+import { TransferList, type TransferItem } from "@kashi-ui/react";
+
+const permissions: TransferItem[] = [
+  { key: "orders.read", label: "دیدن سفارش‌ها" },
+  { key: "orders.edit", label: "ویرایش سفارش‌ها" },
+  { key: "orders.refund", label: "بازپرداخت", description: "فقط با تأیید مدیر مالی" },
+  { key: "products.read", label: "دیدن کالاها" },
+  { key: "products.edit", label: "ویرایش کالاها" },
+  { key: "users.manage", label: "مدیریت کاربران", disabled: true, description: "فقط مدیر سیستم" },
+  { key: "reports.read", label: "گزارش‌های فروش" },
+  { key: "reports.export", label: "خروجی اکسل گزارش‌ها" },
+];
+
+export function RolePermissions() {
+  const [value, setValue] = useState<string[]>(["orders.read", "products.read"]);
+  return (
+    <TransferList
+      aria-label="دسترسی‌های نقش «پشتیبان»"
+      items={permissions}
+      value={value}
+      onChange={setValue}
+      titles={["همهٔ دسترسی‌ها", "دسترسی‌های نقش"]}
+      showMoveAll
+      name="permissions"
+    />
+  );
+}`}>
+  <TransferListDemo client:load />
+</Demo>
+
+`value` فقط کلیدهای فهرست دوم است و ترتیب موارد همیشه ترتیب `items` می‌ماند؛ برای فهرستی که ترتیبش مهم است، بعد از انتقال `SortableList` بگذارید. `onChange(value, moved, direction)` کلیدهای جابه‌جاشده و جهت (`"toTarget"` یا `"toSource"`) را هم می‌دهد تا بتوانید فقط تغییر را به سرور بفرستید.
+
+## انتخاب و شمارش
+
+- سرتیتر هر فهرست چک‌باکس «انتخاب همه» دارد که فقط موارد فعال و **دیده‌شده** (پس از جستجو) را انتخاب می‌کند و در انتخاب ناقص نیمه‌تیک است.
+- شمارش، تعداد کل («۶ مورد») و با انتخاب، «۲ از ۶» را نشان می‌دهد.
+- دکمه‌های انتقال بی‌انتخاب غیرفعال‌اند و با `showMoveAll` دو دکمهٔ «انتقال همه» هم اضافه می‌شود.
+- مورد غیرفعال در جای خودش می‌ماند؛ نه با «انتقال همه» جابه‌جا می‌شود و نه با «انتخاب همه» انتخاب.
+
+<Props rows={[
+  ["items", "TransferItem[]", "", "همهٔ موارد: { key, label, description?, disabled?, keywords? }"],
+  ["value / defaultValue", "string[]", "[]", "کلیدهای فهرست دوم"],
+  ["onChange", "(value, moved: string[], direction: \"toTarget\" | \"toSource\") => void", "", ""],
+  ["titles", "[string, string]", "[«موجود»، «انتخاب‌شده»]", "عنوان دو فهرست؛ نام listbox و متن دکمه‌ها از همین است"],
+  ["searchable", "boolean", "true", "جستجو در هر فهرست"],
+  ["showMoveAll", "boolean", "false", "دکمه‌های انتقال همه"],
+  ["height", "string", "17rem", "ارتفاع هر فهرست (طول CSS)"],
+  ["renderItem", "(item, query) => ReactNode", "", "محتوای سفارشی هر مورد؛ query برای برجسته کردن"],
+  ["emptyMessage", "ReactNode", "«موردی نیست.»", "متن فهرست خالی"],
+  ["name", "string", "", "یک فیلد پنهان برای هر کلید فهرست دوم"],
+  ["disabled", "boolean", "false", "همه‌چیز غیرفعال"],
+  ["aria-label", "string", "", "نام کل کامپوننت؛ با آن نقش group می‌گیرد"],
+  ["id / className", "string", "", ""],
+]} />
+
+<Vars rows={[
+  ["--k-transfer-height", "17rem", "ارتفاع هر فهرست؛ همان height"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>Tab</kbd> | جستجو، فهرست، دکمه‌های انتقال و فهرست دوم |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | مورد بعد و قبل (مورد غیرفعال هم پیمایش می‌شود) |
+| <kbd>Shift</kbd> + <kbd>↓</kbd> / <kbd>↑</kbd> | انتخاب بازه |
+| <kbd>Space</kbd> | انتخاب یا لغو انتخاب مورد فعال |
+| <kbd>Ctrl</kbd>/<kbd>⌘</kbd> + <kbd>A</kbd> | انتخاب همه؛ در صفحه‌کلید فارسی همان کلید «ش» |
+| <kbd>Enter</kbd> | انتقال انتخاب‌ها (یا مورد فعال) به فهرست دیگر |
+| <kbd>Home</kbd> / <kbd>End</kbd> | اولین و آخرین مورد |
+| <kbd>Shift</kbd> + کلیک | انتخاب بازه با ماوس |
+
+## دسترس‌پذیری
+
+- هر فهرست یک `listbox` با `aria-multiselectable` است که نامش را از عنوان سرتیتر می‌گیرد (`aria-labelledby`) و فقط خود فهرست در ترتیب Tab است؛ مورد فعال با `aria-activedescendant` خوانده می‌شود.
+- راهنمای کلیدها («با Space انتخاب کنید و با Enter منتقل کنید…») با `aria-describedby` به هر فهرست وصل است.
+- هر انتقال («۲ مورد به «دسترسی‌های نقش» منتقل شد.») با `aria-live` اعلام می‌شود. اگر دکمهٔ فوکوس‌شده بعد از انتقال غیرفعال شود، فوکوس به فهرست برمی‌گردد و گم نمی‌شود.
+- دکمه‌های پیکان نام کامل دارند («انتقال انتخاب‌ها به دسترسی‌های نقش»)، نه فقط آیکون.
+- «انتخاب همه» چک‌باکس بومی با حالت `indeterminate` است.
+
+## راست‌به‌چپ و فارسی
+
+- در RTL فهرست منبع سمت راست است و پیکان‌ها به چپ اشاره می‌کنند؛ در صفحهٔ چپ‌به‌راست هر دو خودبه‌خود برعکس می‌شوند.
+- در ظرف باریک‌تر از ۳۴rem دو فهرست زیر هم قرار می‌گیرند و پیکان‌ها رو به پایین و بالا می‌چرخند (container query، بدون وابستگی به پهنای پنجره).
+- جستجو «ي» و «ی» و نیم‌فاصله را یکی می‌گیرد و `keywords` نام‌های دیگر هر مورد است؛ شمارش‌ها با ارقام فارسی‌اند.

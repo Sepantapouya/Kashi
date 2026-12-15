@@ -242,8 +242,8 @@ export const RadioInlineDemo = () => (
 export const AvatarGroupDemo = () => (
   <AvatarGroup max={4} aria-label="اعضای تیم">
     <Avatar name="سپنتا پویا" src="/images/sepanta-pouya.jpg" />
-    <Avatar name="سارا احمدی" brand />
-    <Avatar name="علی رضایی" />
+    <Avatar name="عطیه عبائیان" brand />
+    <Avatar name="سپنتا پویا" />
     <Avatar name="مریم کریمی" brand />
     <Avatar name="رضا نوری" />
     <Avatar name="نگار صادقی" />
@@ -283,8 +283,8 @@ export const MenuDemo = () => (
 
 type Tx = { id: string; customer: string; date: string; status: "paid" | "pending" | "failed"; amount: number };
 const TX: Tx[] = [
-  { id: "1", customer: "سارا احمدی", date: "۱۴۰۵/۰۸/۰۴", status: "paid", amount: 1250000 },
-  { id: "2", customer: "علی رضایی", date: "۱۴۰۵/۰۸/۰۳", status: "pending", amount: 480000 },
+  { id: "1", customer: "عطیه عبائیان", date: "۱۴۰۵/۰۸/۰۴", status: "paid", amount: 1250000 },
+  { id: "2", customer: "سپنتا پویا", date: "۱۴۰۵/۰۸/۰۳", status: "pending", amount: 480000 },
   { id: "3", customer: "مریم کریمی", date: "۱۴۰۵/۰۸/۰۳", status: "paid", amount: 3900000 },
   { id: "4", customer: "رضا نوری", date: "۱۴۰۵/۰۸/۰۱", status: "failed", amount: 75000 },
   { id: "5", customer: "نگار صادقی", date: "۱۴۰۵/۰۷/۲۹", status: "paid", amount: 620000 },
@@ -416,7 +416,7 @@ export const InputExtrasDemo = () => (
   <div className="demo-stack">
     <Input label="رمز عبور" type="password" defaultValue="kashi-1405" labelEnd={<a href="#">فراموشی رمز؟</a>} />
     <Input aria-label="جستجو" placeholder="جستجو در پروژه‌ها…" addonStart={<SearchIcon />} clearable defaultValue="فروشگاه" />
-    <Input label="نام کاربری" defaultValue="sara" loading dir="ltr" hint="در حال بررسی در دسترس بودن…" />
+    <Input label="نام کاربری" defaultValue="atiyeh" loading dir="ltr" hint="در حال بررسی در دسترس بودن…" />
     <Input label="نام شرکت" optional placeholder="مثلاً کاشی" />
     <Textarea label="دربارهٔ شما" autoResize showCount maxLength={280} placeholder="بنویسید؛ فیلد با متن بزرگ می‌شود…" />
   </div>
@@ -442,7 +442,7 @@ export const BadgeExtrasDemo = () => {
 
 export const AvatarAutoDemo = () => (
   <div style={{ display: "flex", flexWrap: "wrap", gap: 12 }}>
-    {["سارا احمدی", "علی رضایی", "مریم کریمی", "رضا نوری", "نگار صادقی", "امیر حسینی", "زهرا موسوی"].map((n) => <Avatar key={n} name={n} color="auto" size="lg" />)}
+    {["عطیه عبائیان", "سپنتا پویا", "مریم کریمی", "رضا نوری", "نگار صادقی", "امیر حسینی", "زهرا موسوی"].map((n) => <Avatar key={n} name={n} color="auto" size="lg" />)}
   </div>
 );
 
@@ -664,9 +664,9 @@ export const ComboboxRichDemo = () => (
     label="مسئول"
     placeholder="نام همکار"
     options={[
-      { value: "sara", label: "سارا محمدی", description: "طراح محصول", group: "طراحی", icon: <Avatar name="سارا محمدی" size="xs" /> },
+      { value: "sara", label: "عطیه عبائیان", description: "طراح محصول", group: "طراحی", icon: <Avatar name="عطیه عبائیان" size="xs" /> },
       { value: "reza", label: "رضا کریمی", description: "طراح رابط", group: "طراحی", icon: <Avatar name="رضا کریمی" size="xs" /> },
-      { value: "ali", label: "علی رضایی", description: "برنامه‌نویس فرانت‌اند", group: "فنی", icon: <Avatar name="علی رضایی" size="xs" />, keywords: ["ali"] },
+      { value: "ali", label: "سپنتا پویا", description: "برنامه‌نویس فرانت‌اند", group: "فنی", icon: <Avatar name="سپنتا پویا" size="xs" />, keywords: ["sepanta"] },
       { value: "mina", label: "مینا احمدی", description: "مرخصی", group: "فنی", icon: <Avatar name="مینا احمدی" size="xs" />, disabled: true },
     ]}
   />
@@ -810,7 +810,7 @@ const ago = (m: number) => new Date(Date.now() - m * 60_000);
 export const TimelineDemo = () => (
   <Timeline
     items={[
-      { title: <><strong>سارا محمدی</strong> سفارش را تأیید کرد</>, time: ago(4), tone: "success", icon: <CheckIcon /> },
+      { title: <><strong>عطیه عبائیان</strong> سفارش را تأیید کرد</>, time: ago(4), tone: "success", icon: <CheckIcon /> },
       { title: <><strong>رضا کریمی</strong> نظر گذاشت</>, time: ago(52), icon: <Avatar name="رضا کریمی" size="sm" />, content: "بسته‌بندی را دوبل کنید؛ کالا شکستنی است." },
       { title: <>فاکتور <strong>#۱۲۸۴</strong> صادر شد</>, time: ago(60 * 26), tone: "brand", icon: <InboxIcon /> },
       { title: "سفارش ثبت شد", time: ago(60 * 30) },
@@ -1298,9 +1298,9 @@ export const HolidayDemo = () => (
 // ───── بهبودها ─────
 
 const team = [
-  { value: "sara", label: "سارا محمدی", description: "طراح محصول", icon: <Avatar name="سارا محمدی" size="xs" color="auto" /> },
+  { value: "sara", label: "عطیه عبائیان", description: "طراح محصول", icon: <Avatar name="عطیه عبائیان" size="xs" color="auto" /> },
   { value: "reza", label: "رضا کریمی", description: "طراح رابط", icon: <Avatar name="رضا کریمی" size="xs" color="auto" /> },
-  { value: "ali", label: "علی رضایی", description: "فرانت‌اند", icon: <Avatar name="علی رضایی" size="xs" color="auto" /> },
+  { value: "ali", label: "سپنتا پویا", description: "فرانت‌اند", icon: <Avatar name="سپنتا پویا" size="xs" color="auto" /> },
   { value: "mina", label: "مینا احمدی", description: "بک‌اند", icon: <Avatar name="مینا احمدی" size="xs" color="auto" /> },
   { value: "nima", label: "نیما صادقی", description: "تست", icon: <Avatar name="نیما صادقی" size="xs" color="auto" /> },
 ];
@@ -1800,7 +1800,7 @@ export const EmptySizesDemo = () => (
 const VROWS = Array.from({ length: 10000 }, (_, i) => ({
   id: String(i + 1),
   order: `#${(14050000 + i * 7).toString()}`,
-  customer: ["سارا محمدی", "علی رضایی", "مریم کریمی", "حسین احمدی", "نگار حسینی", "رضا موسوی"][i % 6],
+  customer: ["عطیه عبائیان", "سپنتا پویا", "مریم کریمی", "حسین احمدی", "نگار حسینی", "رضا موسوی"][i % 6],
   city: ["تهران", "اصفهان", "شیراز", "تبریز", "مشهد", "کاشان"][(i * 7) % 6],
   amount: ((i * 7919) % 9000 + 120) * 1000,
 }));

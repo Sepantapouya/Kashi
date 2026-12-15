@@ -415,8 +415,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     <caption>سفارش‌های امروز</caption>
     <thead><tr><th data-sort>مشتری</th><th data-sort>شهر</th><th data-sort data-numeric>مبلغ (تومان)</th></tr></thead>
     <tbody>
-      <tr data-id="1"><td>سارا احمدی</td><td>تهران</td><td>۱٬۲۰۰٬۰۰۰</td></tr>
-      <tr data-id="2"><td>علی رضایی</td><td>اصفهان</td><td>۹۸۰٬۰۰۰</td></tr>
+      <tr data-id="1"><td>عطیه عبائیان</td><td>تهران</td><td>۱٬۲۰۰٬۰۰۰</td></tr>
+      <tr data-id="2"><td>سپنتا پویا</td><td>اصفهان</td><td>۹۸۰٬۰۰۰</td></tr>
       <tr data-id="3"><td>مینا کریمی</td><td>شیراز</td><td>۳۵۰٬۰۰۰</td></tr>
     </tbody>
   </table>
@@ -770,6 +770,146 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     attrs: [["label", "متن", "", "نام درخت"], ["selected", "شناسه", "", "گرهٔ انتخاب‌شده"], ["expanded", "شناسه‌ها با «,»", "", "گره‌های باز"]],
     api: [["kashi-change", "detail: { value, node }"], ["kashi-expand", "detail: { expanded: [...] }"], ["element.items", "درخت با JavaScript: [{ id, label, children }]"]],
   },
+  "/docs/components/description-list/": {
+    tags: ["kashi-description-list"],
+    module: "description-list",
+    html: `<kashi-description-list heading="سفارش ۱۴۰۵-۰۹۸۱" columns="2" variant="bordered">
+  <div data-label="مشتری">عطیه عبائیان</div>
+  <div data-label="وضعیت"><span class="k-badge k-badge--success">پرداخت‌شده</span></div>
+  <div data-label="کد رهگیری" data-copyable>58392017</div>
+  <div data-label="کد تخفیف"></div>
+  <div data-label="نشانی" data-span="full">تهران، خیابان ولیعصر، پلاک ۱۲</div>
+</kashi-description-list>`,
+    note: "هر ردیف یک `<div data-label>` است؛ محتوای HTML (مثل نشان) حفظ می‌شود. مقدار خالی «—» نشان داده و برای صفحه‌خوان «ثبت نشده» خوانده می‌شود.",
+    attrs: [
+      ["heading / heading-level", "متن / ۲ تا ۶", "۳", "عنوان بخش و سطح آن"],
+      ["columns", "عدد", "2", "تعداد ستون‌ها"],
+      ["layout", "horizontal | vertical", "horizontal", "برچسب کنار یا بالای مقدار"],
+      ["variant", "plain | bordered", "plain", "با حاشیه و پس‌زمینهٔ برچسب"],
+      ["size", "sm | md | lg", "md", "فاصله‌ها و اندازهٔ متن"],
+      ["label-width", "طول CSS", "9rem", "پهنای برچسب در چینش افقی"],
+      ["collapse-below", "sm | md | lg | none", "md", "زیر این پهنای ظرف، تک‌ستونی می‌شود"],
+      ["empty", "متن", "—", "نشانهٔ مقدار خالی"],
+      ["data-span (روی ردیف)", "عدد یا full", "1", "چند ستون بگیرد"],
+      ["data-copyable / data-copy (روی ردیف)", "بولی / متن", "", "دکمهٔ کپی؛ data-copy متن کپی را جدا می‌کند"],
+      ["data-hint (روی ردیف)", "متن", "", "توضیح کوچک زیر مقدار"],
+    ],
+    api: [["element.items", "ردیف‌ها با JavaScript: [{ label, value?, html?, span?, copyable?, hint? }]"], ["kashi-copy", "detail: { text, label }"]],
+  },
+  "/docs/components/cascader/": {
+    tags: ["kashi-cascader"],
+    module: "cascader",
+    html: `<kashi-cascader label="محل تحویل" name="place" level-labels="استان، شهر، منطقه" value="tehran/tehran-city">
+  <ul>
+    <li data-value="tehran">تهران
+      <ul>
+        <li data-value="tehran-city">تهران
+          <ul>
+            <li data-value="d1">منطقهٔ ۱</li>
+            <li data-value="d2">منطقهٔ ۲</li>
+          </ul>
+        </li>
+        <li data-value="shemiranat">شمیرانات</li>
+      </ul>
+    </li>
+    <li data-value="isfahan">اصفهان
+      <ul><li data-value="kashan" data-keywords="kashan">کاشان</li></ul>
+    </li>
+  </ul>
+</kashi-cascader>`,
+    note: "گزینه‌ها فهرست تودرتوی `<ul>` و `<li data-value>` است (`data-disabled`، `data-leaf`، `data-keywords`) یا `element.options`. با `name`، مسیر با «/» جدا شده در فرم ارسال می‌شود.",
+    attrs: [
+      ["label / hint / error", "متن", "", "برچسب، راهنما و پیام خطا"],
+      ["value", "مسیر با «/»", "", "مسیر انتخاب‌شده، مثل tehran/tehran-city"],
+      ["level-labels", "نام‌ها با «،»", "سطح ۱، سطح ۲…", "نام ستون‌ها برای صفحه‌خوان"],
+      ["change-on-select", "بولی", "", "هر سطح قابل انتخاب است"],
+      ["searchable", "true | false", "true", "جستجو در همهٔ سطح‌ها با تایپ"],
+      ["placeholder / empty-message", "متن", "", ""],
+      ["name / required / disabled / readonly", "", "", "مثل فیلدهای فرم"],
+    ],
+    api: [
+      ["element.options", "گزینه‌ها: [{ value, label, children?, isLeaf?, disabled?, keywords? }]"],
+      ["element.loadChildren", "async (option, path) => [...]؛ زیرشاخه هنگام باز شدن"],
+      ["element.value", "آرایهٔ مسیر، مثل [\"tehran\", \"tehran-city\"]"],
+      ["element.selectedOptions", "گزینه‌های مسیر انتخاب‌شده"],
+      ["kashi-change", "detail: { value, path }"],
+    ],
+  },
+  "/docs/components/tree-select/": {
+    tags: ["kashi-tree-select"],
+    module: "tree-select",
+    html: `<kashi-tree-select label="دسترسی به واحدها" multiple name="units" expanded="sales" value="east,west">
+  <ul>
+    <li data-id="sales" data-meta="۴۲ نفر">فروش
+      <ul>
+        <li data-id="east">شرق کشور</li>
+        <li data-id="west">غرب کشور</li>
+        <li data-id="online" data-disabled>فروش آنلاین</li>
+      </ul>
+    </li>
+    <li data-id="hr">منابع انسانی</li>
+  </ul>
+</kashi-tree-select>`,
+    note: "درخت همان فهرست تودرتوی `<ul>` و `<li data-id>` است (`data-meta`، `data-disabled`، `data-leaf`، `data-keywords`) یا `element.items`. در چندتایی برای هر مقدار یک فیلد پنهان با `name` ساخته می‌شود.",
+    attrs: [
+      ["label / hint / error / placeholder", "متن", "", ""],
+      ["multiple", "بولی", "", "چند انتخاب با چک‌باکس والد و فرزند"],
+      ["value", "شناسه‌ها با «,»", "", "مقدار انتخاب‌شده"],
+      ["check-strategy", "child | parent | all", "child", "در چندتایی چه شناسه‌هایی در مقدار بیاید"],
+      ["selectable-parents", "true | false", "true", "در تک‌انتخابی، والد هم انتخاب‌شدنی باشد"],
+      ["expanded", "شناسه‌ها با «,»", "", "گره‌های باز در شروع"],
+      ["max-tags", "عدد", "", "بیشترین برچسب نمایش‌داده؛ بقیه «+۲»"],
+      ["searchable", "true | false", "true", ""],
+      ["name / required / disabled / readonly", "", "", ""],
+    ],
+    api: [
+      ["element.items", "درخت: [{ id, label, children?, isLeaf?, disabled?, meta?, keywords? }]"],
+      ["element.loadChildren", "async (node) => [...]؛ زیرشاخه هنگام باز شدن"],
+      ["element.value", "تک‌انتخابی: شناسه؛ چندتایی: آرایه"],
+      ["element.close()", "بستن درخت"],
+      ["kashi-change", "detail: { value, nodes }"],
+    ],
+  },
+  "/docs/components/transfer-list/": {
+    tags: ["kashi-transfer-list"],
+    module: "transfer",
+    html: `<kashi-transfer-list aria-label="دسترسی‌های نقش پشتیبان" name="permissions" source-title="همهٔ دسترسی‌ها" target-title="دسترسی‌های نقش" show-move-all>
+  <option value="orders.read" selected>دیدن سفارش‌ها</option>
+  <option value="orders.edit">ویرایش سفارش‌ها</option>
+  <option value="orders.refund" data-description="فقط با تأیید مدیر مالی">بازپرداخت</option>
+  <option value="users.manage" disabled>مدیریت کاربران</option>
+</kashi-transfer-list>`,
+    note: "هر مورد یک `<option>` است؛ `selected` یعنی در فهرست دوم، `disabled` یعنی جابه‌جا نمی‌شود. با `name` برای هر مورد فهرست دوم یک فیلد پنهان ساخته می‌شود.",
+    attrs: [
+      ["source-title / target-title", "متن", "موجود / انتخاب‌شده", "عنوان دو فهرست"],
+      ["value", "کلیدها با «,»", "", "موارد فهرست دوم"],
+      ["show-move-all", "بولی", "", "دکمه‌های انتقال همه"],
+      ["searchable", "true | false", "true", "جستجو در هر فهرست"],
+      ["height", "طول CSS", "17rem", "ارتفاع هر فهرست"],
+      ["empty-message", "متن", "", "متن فهرست خالی"],
+      ["name / disabled / aria-label", "", "", "aria-label نقش group می‌دهد"],
+    ],
+    api: [["element.items", "موارد: [{ key, label, description?, disabled?, keywords? }]"], ["element.value", "آرایهٔ کلیدهای فهرست دوم"], ["kashi-change", "detail: { value, moved, direction }"]],
+  },
+  "/docs/components/filter-builder/": {
+    tags: ["kashi-filter-builder"],
+    module: "filter-builder",
+    html: `<kashi-filter-builder aria-label="فیلتر سفارش‌ها" name="filter"
+  fields='[{"name":"status","label":"وضعیت","type":"select","options":[{"value":"active","label":"فعال"},{"value":"pending","label":"در انتظار"}]},{"name":"amount","label":"مبلغ","type":"money"},{"name":"date","label":"تاریخ","type":"date"},{"name":"customer","label":"مشتری","type":"text"}]'
+  value='{"combinator":"and","rules":[{"field":"status","operator":"eq","value":"active"},{"field":"amount","operator":"gt","value":10000000}]}'>
+</kashi-filter-builder>`,
+    note: "فیلدها و مقدار از نوع JSON هستند؛ مقدار همان ساختار `FilterGroup` در React است و با `matchFilter` از `@kashi-ui/persian` روی ردیف‌ها (در مرورگر یا سرور) اجرا می‌شود. تاریخ‌ها با `kashi-date-picker` انتخاب می‌شوند.",
+    attrs: [
+      ["fields", "JSON", "", "[{ name, label, type: text | number | money | date | select, options?, operators?, unit? }]"],
+      ["value", "JSON", "", "{ combinator: and | or, rules: [...] }"],
+      ["max-depth", "عدد", "2", "عمق گروه‌ها؛ ۱ یعنی بدون گروه تودرتو"],
+      ["summary", "true | false", "true", "خلاصهٔ فارسی زیر شرط‌ها"],
+      ["symbols", "بولی", "", "خلاصه با = و > به‌جای «برابر» و «بیشتر از»"],
+      ["name", "متن", "", "فیلد پنهان با مقدار JSON برای فرم"],
+      ["disabled / aria-label", "", "", ""],
+    ],
+    api: [["element.fields / element.value", "با JavaScript"], ["element.summary", "خلاصهٔ فارسی فیلتر فعلی"], ["kashi-change", "detail: { value, summary }"]],
+  },
   "/docs/components/tour/": {
     tags: ["kashi-tour"],
     module: "nav",
@@ -899,8 +1039,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
   "/docs/components/avatar/": {
     tags: ["kashi-avatar", "kashi-avatar-group"],
     module: "content",
-    html: `<kashi-avatar name="سارا محمدی" color="auto" status="online"></kashi-avatar>
-<kashi-avatar name="علی رضایی" size="lg" brand></kashi-avatar>
+    html: `<kashi-avatar name="عطیه عبائیان" color="auto" status="online"></kashi-avatar>
+<kashi-avatar name="سپنتا پویا" size="lg" brand></kashi-avatar>
 <kashi-avatar-group max="3">
   <kashi-avatar name="مریم کاظمی" color="auto"></kashi-avatar>
   <kashi-avatar name="رضا احمدی" color="auto"></kashi-avatar>
@@ -1560,7 +1700,7 @@ toFaDigits("1405"); // ۱۴۰۵</template>
   "/docs/persian/bank-card/": {
     tags: ["kashi-bank-card"],
     module: "cards",
-    html: `<kashi-bank-card number="6037991234567893" holder="سارا محمدی" expiry="08/05" style="max-width: 22rem"></kashi-bank-card>`,
+    html: `<kashi-bank-card number="6037991234567893" holder="عطیه عبائیان" expiry="08/05" style="max-width: 22rem"></kashi-bank-card>`,
     attrs: [
       ["number", "شمارهٔ کارت", "", "بانک از شش رقم اول تشخیص داده می‌شود"],
       ["holder / expiry", "متن", "", "نام دارنده و تاریخ انقضا"],

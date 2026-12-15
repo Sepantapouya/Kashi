@@ -25,7 +25,7 @@ const Spark = ({ points, tone = "brand" }: { points: number[]; tone?: "brand" | 
 
 const orders = [
   { name: "مریم کریمی", city: "تهران", amount: 3_900_000, status: "paid" },
-  { name: "علی رضایی", city: "اصفهان", amount: 1_250_000, status: "pending" },
+  { name: "سپنتا پویا", city: "اصفهان", amount: 1_250_000, status: "pending" },
   { name: "نگار صادقی", city: "شیراز", amount: 620_000, status: "paid" },
   { name: "رضا نوری", city: "تبریز", amount: 480_000, status: "failed" },
 ];

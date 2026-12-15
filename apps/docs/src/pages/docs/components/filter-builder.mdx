@@ -1,0 +1,148 @@
+---
+layout: ../../../layouts/Docs.astro
+title: سازندهٔ فیلتر
+description: ساختن شرط‌هایی مثل «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و» و «یا»؛ متن، عدد و مبلغ، تاریخ شمسی و گزینه، با مقدار JSON که جدول را فیلتر می‌کند.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { FilterBuilderDemo, FilterBuilderGroupsDemo } from "../../../components/demos-data";
+
+```tsx
+import { FilterBuilder, matchFilter, type FilterField, type FilterGroup } from "@kashi-ui/react";
+```
+
+## نمونه: فیلتر جدول سفارش‌ها
+
+سازنده فقط مقدار فیلتر را می‌سازد؛ همان مقدار با `matchFilter` روی ردیف‌های `DataTable` اجرا می‌شود. شرطی را عوض کنید تا جدول و شمارش عنوانش به‌روز شوند. شرط نیمه‌کاره (بدون مقدار) نادیده گرفته می‌شود تا جدول هنگام نوشتن خالی نشود.
+
+<Demo html={false} code={`const fields: FilterField[] = [
+  { name: "status", label: "وضعیت", type: "select", options: [
+    { value: "active", label: "فعال" }, { value: "pending", label: "در انتظار" }, { value: "cancelled", label: "لغوشده" },
+  ] },
+  { name: "amount", label: "مبلغ", type: "money" },
+  { name: "date", label: "تاریخ", type: "date" },
+  { name: "customer", label: "مشتری", type: "text" },
+];
+
+const [filter, setFilter] = useState<FilterGroup>({
+  combinator: "and",
+  rules: [
+    { field: "status", operator: "eq", value: "active" },
+    { field: "amount", operator: "gt", value: 10_000_000 },
+  ],
+});
+const rows = useMemo(() => orders.filter((o) => matchFilter(o, filter, fields)), [filter]);
+
+<FilterBuilder aria-label="فیلتر سفارش‌ها" fields={fields} value={filter} onChange={setFilter} />
+<DataTable caption={\`سفارش‌ها: \${rows.length} از \${orders.length}\`} rows={rows} columns={columns} getRowId={(r) => r.id} />`}>
+  <FilterBuilderDemo client:load />
+</Demo>
+
+## گروه‌های «و» و «یا»
+
+«افزودن گروه» یک گروه تودرتو با ترکیب جدا می‌سازد؛ مثلاً «تاریخ در آذر **و** (شهر تهران **یا** مبلغ دست‌کم ۵۰ میلیون)». عمق گروه‌ها با `maxDepth` محدود است (پیش‌فرض ۲: ریشه و یک سطح گروه). با `symbols` خلاصه به‌جای «برابر» و «بیشتر از» با `=` و `>` نوشته می‌شود. پایین نمونه، مقدار JSON همان لحظه را می‌بینید.
+
+<Demo html={false} code={`<FilterBuilder fields={fields} value={filter} onChange={setFilter} symbols />`}>
+  <FilterBuilderGroupsDemo client:load />
+</Demo>
+
+## نوع فیلدها و عملگرها
+
+| type | ورودی مقدار | عملگرها |
+|---|---|---|
+| `text` | فیلد متن | برابر، نابرابر، شامل، شامل نباشد، شروع با، پایان با، خالی، خالی نباشد |
+| `number` | عدد با ارقام فارسی یا لاتین | برابر، نابرابر، بیشتر از، دست‌کم، کمتر از، حداکثر، بین، خالی، خالی نباشد |
+| `money` | مبلغ با جداکنندهٔ هزارگان و واحد (تومان یا با `unit: "rial"` ریال) | بیشتر از، دست‌کم، کمتر از، حداکثر، بین، برابر، نابرابر، خالی، خالی نباشد |
+| `date` | انتخاب تاریخ شمسی (`DatePicker`)؛ مقدار `YYYY-MM-DD` میلادی | برابر، پیش از، پس از، بین، خالی، خالی نباشد |
+| `select` | فهرست گزینه‌ها؛ برای «یکی از» و «هیچ‌کدام از» تراشه‌های چندتایی | برابر، نابرابر، یکی از، هیچ‌کدام از، خالی، خالی نباشد |
+
+با `operators` روی هر فیلد زیرمجموعه‌ای از عملگرهای همان نوع را نگه دارید. عوض کردن عملگر مقدار را تا جای ممکن نگه می‌دارد (از «برابر» به «بین»، مقدار اول بازه می‌شود) و عوض کردن فیلد شرط را از نو می‌سازد. «بین» با یک سر خالی بازهٔ باز است («از ۵ میلیون»).
+
+## مقدار قابل ذخیره
+
+مقدار، JSON ساده است و با `JSON.stringify` در نشانی صفحه، نمای ذخیره‌شده یا درخواست سرور می‌رود:
+
+```json
+{
+  "combinator": "and",
+  "rules": [
+    { "field": "status", "operator": "eq", "value": "active" },
+    { "field": "amount", "operator": "gt", "value": 10000000 },
+    { "combinator": "or", "rules": [
+      { "field": "date", "operator": "between", "value": ["2026-11-22", "2026-12-21"] }
+    ] }
+  ]
+}
+```
+
+`id` شرط‌ها اختیاری است و اگر نباشد ساخته می‌شود. منطق فیلتر در `@kashi-ui/persian` است و به React وابسته نیست؛ همان `matchFilter` و `describeFilter` را در سرور Node هم اجرا کنید تا نتیجهٔ صفحه، خروجی اکسل و API یکی باشد:
+
+```ts
+import { matchFilter, describeFilter } from "@kashi-ui/persian";
+
+const rows = orders.filter((row) => matchFilter(row, filter, fields));
+describeFilter(filter, fields); // «وضعیت برابر فعال و مبلغ بیشتر از ۱۰ میلیون تومان»
+describeFilter(filter, fields, { symbols: true }); // «وضعیت = فعال و مبلغ > ۱۰ میلیون تومان»
+```
+
+`matchFilter` مقدار فیلد را از `row[name]` می‌خواند و مسیر نقطه‌دار مثل `"customer.city"` را هم می‌فهمد؛ برای ساختار دیگر `{ getValue: (row, name) => … }` بدهید. مقدارهای آرایه‌ای (مثل چند برچسب) وقتی جورند که یکی از اعضایشان جور باشد.
+
+<Props rows={[
+  ["fields", "FilterField[]", "", "{ name, label, type, options?, operators?, unit? }"],
+  ["value / defaultValue", "FilterGroup", "{ combinator: \"and\", rules: [] }", "مقدار فیلتر"],
+  ["onChange", "(value: FilterGroup) => void", "", "با هر تغییر؛ شرط نیمه‌کاره هم در مقدار هست"],
+  ["maxDepth", "number", "2", "عمق گروه‌ها؛ ۱ یعنی بدون گروه تودرتو"],
+  ["showSummary", "boolean", "true", "خلاصهٔ فارسی زیر شرط‌ها"],
+  ["symbols", "boolean", "false", "خلاصه با = و > و ≥"],
+  ["disabled", "boolean", "false", ""],
+  ["name", "string", "", "فیلد پنهان با مقدار JSON برای فرم"],
+  ["aria-label", "string", "«فیلتر»", "نام گروه ریشه"],
+  ["id / className", "string", "", ""],
+]} />
+
+### FilterField
+
+<Props rows={[
+  ["name", "string", "", "کلید ستون در ردیف؛ مسیر نقطه‌دار هم می‌شود"],
+  ["label", "string", "", "نام فیلد در فهرست و خلاصه"],
+  ["type", "\"text\" | \"number\" | \"money\" | \"date\" | \"select\"", "", ""],
+  ["options", "{ value, label }[]", "", "برای select"],
+  ["operators", "FilterOperator[]", "همهٔ عملگرهای نوع", "محدود کردن عملگرها"],
+  ["unit", "\"toman\" | \"rial\"", "\"toman\"", "برای money"],
+]} />
+
+<Vars rows={[
+  ["--k-filter-field-width", "10rem", "پهنای فهرست فیلد"],
+  ["--k-filter-operator-width", "9rem", "پهنای فهرست عملگر"],
+  ["--k-filter-indent", "1.25rem", "تورفتگی گروه تودرتو"],
+]} />
+
+## کیبورد
+
+همهٔ کنترل‌ها بومی‌اند و کیبورد استاندارد خودشان را دارند:
+
+| کلید | عمل |
+|---|---|
+| <kbd>Tab</kbd> | فیلد، عملگر، مقدار، دکمهٔ حذف و دکمه‌های افزودن |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | انتخاب در فهرست فیلد، عملگر و گزینه |
+| <kbd>←</kbd> / <kbd>→</kbd> | جابه‌جایی «همهٔ شرط‌ها» و «دست‌کم یک شرط» |
+| <kbd>Space</kbd> / <kbd>Enter</kbd> | تراشه‌های «یکی از» و دکمه‌ها |
+
+پس از افزودن شرط، فوکوس به فهرست فیلد آن می‌رود؛ پس از حذف، به دکمهٔ افزودن همان گروه.
+
+## دسترس‌پذیری
+
+- سازنده، هر گروه («گروه ۱») و هر شرط («شرط ۲») `role="group"` با نام دارند؛ فیلد، عملگر و مقدار هر کدام نام خودشان را دارند و مقدار بازه «مقدار از» و «مقدار تا» خوانده می‌شود.
+- «و» و «یا» بین ردیف‌ها فقط نمایشی‌اند (`aria-hidden`)؛ ترکیب یک بار در radiogroup گروه و در خلاصه خوانده می‌شود.
+- خلاصهٔ فارسی کل فیلتر با `aria-describedby` توضیح سازنده است، پس صفحه‌خوان با رسیدن به آن جملهٔ کامل را می‌شنود.
+- افزودن، حذف («شرط ۲ حذف شد.») و پاک کردن همه با `aria-live` اعلام می‌شود و فوکوس هیچ‌وقت به body نمی‌افتد.
+- دکمهٔ حذف هر شرط نام کامل دارد («حذف شرط ۲»).
+
+## راست‌به‌چپ و فارسی
+
+- ترتیب «فیلد، عملگر، مقدار» از راست است و تورفتگی گروه‌ها با `padding-inline-start`؛ در ظرف باریک‌تر از ۳۶rem کنترل‌های هر شرط زیر هم می‌شکنند.
+- تاریخ‌ها با تقویم شمسی انتخاب و در خلاصه شمسی نوشته می‌شوند («بین ۱۴۰۵/۰۹/۱۰ و ۱۴۰۵/۱۰/۱۰») ولی در مقدار به‌شکل ISO میلادی ذخیره می‌شوند تا سرور و پایگاه داده مستقیم بفهمند.
+- مبلغ در خلاصه فشرده نوشته می‌شود («۱۲٫۵ میلیون تومان») و ورودی ارقام فارسی، عربی و لاتین را می‌پذیرد.
+- مقایسهٔ متن «ي» و «ی»، «ك» و «ک»، نیم‌فاصله، ارقام و بزرگی و کوچکی حروف را یکی می‌گیرد.
+- با `KashiProvider locale="en"` نام عملگرها و خلاصه انگلیسی می‌شوند («Status is Active and Amount greater than 10 million Toman»).

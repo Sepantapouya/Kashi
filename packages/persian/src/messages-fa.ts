@@ -333,3 +333,94 @@ export const faInfinite = {
   };
 
 export const faVirtualList = { label: (n: string) => `فهرست ${n} موردی` };
+
+export const faDescriptionList = {
+  /** جای مقدار خالی */
+  empty: "—",
+  /** نام مقدار خالی برای صفحه‌خوان */
+  emptyLabel: "ثبت نشده",
+  copy: (label: string) => `کپی ${label}`,
+  copied: (label: string) => `${label} کپی شد`,
+};
+
+export const faCascader = {
+  placeholder: "انتخاب کنید",
+  toggle: "نمایش گزینه‌ها",
+  level: (n: string) => `سطح ${n}`,
+  loading: "در حال بارگذاری…",
+  loadError: "گزینه‌ها بارگذاری نشد؛ دوباره تلاش کنید.",
+  /** نام گزینه‌ای که زیرشاخه دارد، برای صفحه‌خوان */
+  hasChildren: "زیرشاخه دارد",
+  selected: (path: string) => `${path} انتخاب شد`,
+  separator: " / ",
+};
+
+export const faTreeSelect = {
+  placeholder: "انتخاب کنید",
+  toggle: "نمایش درخت",
+  selected: (n: string) => `${n} مورد انتخاب شده`,
+  more: (n: string) => `+${n}`,
+  loading: "در حال بارگذاری…",
+  loadError: "زیرشاخه‌ها بارگذاری نشد.",
+};
+
+export const faTransfer = {
+  source: "موجود",
+  target: "انتخاب‌شده",
+  search: (title: string) => `جستجو در ${title}`,
+  selectAll: (title: string) => `انتخاب همهٔ ${title}`,
+  count: (selected: string, total: string) => `${selected} از ${total}`,
+  total: (n: string) => `${n} مورد`,
+  moveTo: (title: string) => `انتقال انتخاب‌ها به ${title}`,
+  moveAllTo: (title: string) => `انتقال همه به ${title}`,
+  moved: (n: string, title: string) => `${n} مورد به «${title}» منتقل شد.`,
+  empty: "موردی نیست.",
+  instructions: "با Space انتخاب کنید و با Enter منتقل کنید؛ Shift و پیکان‌ها چند مورد را با هم انتخاب می‌کنند.",
+};
+
+export const faFilter = {
+  label: "فیلتر",
+  and: "و",
+  or: "یا",
+  combinator: "ترکیب شرط‌ها",
+  all: "همهٔ شرط‌ها",
+  any: "دست‌کم یک شرط",
+  addRule: "افزودن شرط",
+  addGroup: "افزودن گروه",
+  remove: (name: string) => `حذف ${name}`,
+  rule: (n: string) => `شرط ${n}`,
+  group: (n: string) => `گروه ${n}`,
+  field: "فیلد",
+  operator: "عملگر",
+  value: "مقدار",
+  from: "از",
+  to: "تا",
+  pick: "انتخاب کنید",
+  empty: "هنوز شرطی نیست؛ «افزودن شرط» را بزنید.",
+  clear: "پاک کردن همهٔ شرط‌ها",
+  /** خلاصهٔ فیلتر بدون شرط */
+  none: "بدون فیلتر",
+  added: "شرط تازه اضافه شد.",
+  cleared: "همهٔ شرط‌ها پاک شد.",
+  removed: (name: string) => `${name} حذف شد.`,
+  /** نام عملگرها */
+  ops: {
+    eq: "برابر",
+    neq: "نابرابر",
+    contains: "شامل",
+    notContains: "شامل نباشد",
+    startsWith: "شروع با",
+    endsWith: "پایان با",
+    gt: "بیشتر از",
+    gte: "دست‌کم",
+    lt: "کمتر از",
+    lte: "حداکثر",
+    between: "بین",
+    before: "پیش از",
+    after: "پس از",
+    in: "یکی از",
+    notIn: "هیچ‌کدام از",
+    empty: "خالی",
+    notEmpty: "خالی نباشد",
+  },
+};

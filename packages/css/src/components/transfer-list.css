@@ -1,0 +1,71 @@
+/* انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش
+ * <div class="k-transfer">
+ *   <section class="k-transfer__panel"><header class="k-transfer__header"><input type="checkbox" class="k-checkbox"><h3 class="k-transfer__title">…</h3><span class="k-transfer__count">…</span></header>
+ *     <div class="k-transfer__search"><div class="k-input k-input--sm">…</div></div>
+ *     <ul role="listbox" aria-multiselectable="true" class="k-transfer__list"><li role="option" class="k-option k-transfer__item">…</li></ul></section>
+ *   <div class="k-transfer__actions"><button class="k-btn k-btn--outline k-btn--sm k-btn--icon">…</button>…</div>
+ *   <section class="k-transfer__panel">…</section>
+ * </div>
+ * در ظرف باریک دو فهرست زیر هم می‌آیند و پیکان دکمه‌ها رو به پایین می‌چرخد.
+ * متغیر: --k-transfer-height (ارتفاع هر فهرست)
+ */
+/* ریشه container است و شبکه روی بدنهٔ داخلی، چون @container به خود عنصر container اعمال نمی‌شود */
+.k-transfer { inline-size: 100%; container-type: inline-size; }
+.k-transfer__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: stretch;
+  gap: var(--k-space-3);
+}
+.k-transfer__panel {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  overflow: hidden;
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-primary);
+}
+.k-transfer__header {
+  display: flex;
+  align-items: center;
+  gap: var(--k-space-2);
+  padding: var(--k-space-2_5) var(--k-space-3);
+  border-block-end: 1px solid var(--k-border-secondary);
+  background: var(--k-bg-secondary);
+}
+.k-transfer__title { flex: 1; min-inline-size: 0; margin: 0; overflow: hidden; color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }
+.k-transfer__count { flex-shrink: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-variant-numeric: tabular-nums; }
+.k-transfer__search { padding: var(--k-space-2) var(--k-space-2) 0; }
+.k-transfer__list {
+  flex: 1;
+  block-size: var(--k-transfer-height, var(--k-transfer-height-default));
+  margin: 0;
+  padding: var(--k-space-1_5);
+  overflow-y: auto;
+  list-style: none;
+  outline: 0;
+}
+.k-transfer__list:focus-visible { box-shadow: inset 0 0 0 2px var(--k-border-brand); }
+.k-transfer__item { user-select: none; }
+.k-transfer__item[aria-selected="true"] { color: var(--k-text-primary); font-weight: var(--k-weight-regular); }
+.k-transfer__item[aria-selected="true"] .k-multiselect__box { border-color: var(--k-bg-brand); background: var(--k-bg-brand); }
+.k-transfer__list:not(:focus-visible) .k-transfer__item[data-active]:not(:hover) { background: none; }
+.k-transfer__item:hover:not([aria-disabled="true"]) { background: var(--k-bg-hover); }
+.k-transfer__empty { display: grid; place-items: center; block-size: 100%; padding: var(--k-space-4); color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; }
+
+.k-transfer__actions { display: flex; flex-direction: column; justify-content: center; gap: var(--k-space-2); }
+/* پیکان «به فهرست دوم» به سمت انتهای خط اشاره می‌کند؛ در RTL به چپ */
+.k-transfer__actions svg:dir(rtl) { scale: -1 1; }
+
+@container (max-width: 34rem) {
+  .k-transfer__body { grid-template-columns: minmax(0, 1fr); }
+  .k-transfer__actions { flex-direction: row; }
+  .k-transfer__actions svg, .k-transfer__actions svg:dir(rtl) { rotate: 90deg; scale: 1; }
+}
+@media (forced-colors: active) {
+  .k-transfer__panel { border-color: CanvasText; }
+  .k-transfer__item[data-active] { outline: 2px dashed CanvasText; outline-offset: -2px; }
+  .k-transfer__item[aria-selected="true"] .k-multiselect__box { background: Highlight; border-color: Highlight; forced-color-adjust: none; }
+  .k-transfer__list:focus-visible { outline: 2px solid Highlight; }
+}

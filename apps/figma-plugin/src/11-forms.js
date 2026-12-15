@@ -311,6 +311,106 @@ function buildForms() {
     });
   }));
 
+  safe("Cascader", () => section(root, "Cascader · انتخاب سلسله‌مراتبی", "استان ← شهر ← منطقه در ستون‌های کنار هم؛ جستجو در همهٔ سطح‌ها و بارگذاری زیرشاخه.", (h) => {
+    // ستون k-cascader__column: پهنای ۱۹۲ (۱۲rem)، گزینه ۴۰ با پیکان در انتها
+    const column = (items, { active = -1, expanded = -1, selected = -1, loading } = {}) =>
+      F({ name: "Column", dir: "V", gap: 0, p: "space/1.5", w: 192, h: "fill", stroke: "border-secondary", sides: [0, 0, 0, 1] },
+        loading
+          ? [0, 1, 2].map(() => R({ w: 160, h: 12, radius: 6, fill: "bg-tertiary", name: "Skeleton" }))
+          : items.map(([label, parent], i) => F({ name: "Option", dir: "H", gap: "space/2", h: 40, px: 10, w: "fill", cross: "center", radius: "radius/md", fill: i === active ? "bg-hover" : i === expanded ? "bg-secondary" : undefined }, [
+            T(label, { style: i === selected || i === expanded ? "Text sm/Semibold" : "Text sm/Regular", color: i === active || i === expanded ? "text-primary" : "text-secondary", grow: true, w: "fill", name: "Label" }),
+            i === selected && I("check", 16, "text-brand"),
+            parent && I("chevron-left", 16, "text-quaternary"),
+          ])));
+    componentSet(h, "Cascader", {
+      axes: { State: ["Default", "Open", "Loading", "Search"] },
+      build: (p) => {
+        const open = p.State !== "Default";
+        const node = field({
+          label: "محل تحویل",
+          control: inputBox({ state: open ? "Focus" : "Default", text: p.State === "Search" ? "کاش" : "تهران / تهران / منطقهٔ ۳", placeholder: "انتخاب کنید", end: [I(open ? "chevron-up" : "chevron-down", 20, "text-tertiary")] }),
+          w: p.State === "Default" ? FIELD_W : 576,
+        });
+        if (p.State === "Open" || p.State === "Loading") {
+          add(node, F({ name: "Popup", dir: "H", gap: 0, h: 232, radius: "radius/lg", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover", clip: true }, [
+            column([["تهران", true], ["اصفهان", true], ["فارس", true], ["خراسان رضوی", true]], { expanded: 0 }),
+            column([["تهران", true], ["شمیرانات"], ["ری"]], { expanded: 0 }),
+            p.State === "Loading" ? column([], { loading: true }) : column([["منطقهٔ ۱"], ["منطقهٔ ۲"], ["منطقهٔ ۳"], ["منطقهٔ ۴"]], { active: 2, selected: 2 }),
+          ]));
+        }
+        if (p.State === "Search") add(node, listbox([{ label: "اصفهان / کاشان" }, { label: "اصفهان / کاشان / آران و بیدگل" }], { w: 576, selected: -1, active: 0, query: "کاش" }));
+        return node;
+      },
+      cols: 2,
+      docs: "cascader",
+    });
+  }));
+
+  safe("TreeSelect", () => section(root, "Tree select · انتخاب درختی", "درخت در فهرست بازشو؛ تک‌انتخابی یا چندتایی با چک‌باکس والد و فرزند (نیمه‌تیک).", (h) => {
+    const box = (state) => F({ name: "Checkbox", dir: "H", w: 16, h: 16, align: "center", cross: "center", radius: "radius/checkbox", fill: state ? "bg-brand" : "bg-elevated", stroke: state ? "bg-brand" : "border-input" }, [
+      state === "on" && I("check", 12, "text-on-brand"),
+      state === "mixed" && R({ w: 9, h: 2, radius: 1, fill: "text-on-brand", name: "Dash" }),
+    ]);
+    componentSet(h, "Tree select", {
+      axes: { Mode: ["Single", "Multiple"], State: ["Default", "Open"] },
+      build: (p) => {
+        const multi = p.Mode === "Multiple";
+        const open = p.State === "Open";
+        const control = multi
+          ? tagBox({ state: open ? "Focus" : "Default", tags: [tag("شرق کشور", { tone: "Brand" }), tag("غرب کشور", { tone: "Brand" })], end: [I("chevron-down", 20, "text-tertiary")] })
+          : inputBox({ state: open ? "Focus" : "Default", text: "وب", placeholder: "انتخاب کنید", end: [I(open ? "chevron-up" : "chevron-down", 20, "text-tertiary")] });
+        const node = field({ label: multi ? "دسترسی به واحدها" : "واحد سازمانی", control });
+        if (open) {
+          const rows = multi
+            ? [[0, "فروش", true, "mixed"], [1, "شرق کشور", false, "on"], [1, "غرب کشور", false, "on"], [1, "فروش آنلاین", false, null], [0, "فنی", false, null, true]]
+            : [[0, "فنی", true], [1, "وب", false, null, false, true], [1, "موبایل"], [0, "منابع انسانی"]];
+          add(node, F({ name: "Tree", dir: "V", gap: 2, p: "space/1.5", w: FIELD_W, radius: "radius/lg", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover" }, rows.map(([lvl, label, openNode, st, closed, sel]) =>
+            // k-tree__row: ارتفاع ۳۶ و تورفتگی هر سطح ۲۰
+            F({ name: "Node", dir: "H", gap: "space/1.5", h: 36, ps: 8 + lvl * 20, pe: 8, w: "fill", cross: "center", radius: "radius/md", fill: sel ? "bg-brand-subtle" : undefined }, [
+              F({ name: "Toggle", dir: "H", w: 20, h: 20, align: "center", cross: "center" }, [openNode ? I("chevron-down", 16, "text-tertiary") : closed ? I("chevron-left", 16, "text-tertiary") : null]),
+              multi && box(st),
+              T(label, { style: "Text sm/Medium", color: sel ? "text-brand" : "text-secondary", name: "Label" }),
+            ]))));
+        }
+        return node;
+      },
+      cols: 2,
+      docs: "tree-select",
+    });
+  }));
+
+  safe("TransferList", () => section(root, "Transfer list · فهرست انتقال", "دو فهرست با دکمه‌های انتقال، جستجو، انتخاب همه و شمارش؛ مثل دسترسی‌های یک نقش.", (h) => {
+    const panel = (title, count, items, { allState } = {}) => F({ name: "Panel", dir: "V", gap: 0, w: 248, radius: "radius/lg", fill: "bg-primary", stroke: "border-secondary", clip: true }, [
+      F({ name: "Header", dir: "H", gap: "space/2", py: "space/2.5", px: "space/3", w: "fill", cross: "center", fill: "bg-secondary", stroke: "border-secondary", sides: [0, 0, 1, 0] }, [
+        checkMark("checkbox", { checked: allState || "Off" }),
+        T(title, { style: "Text sm/Semibold", color: "text-primary", grow: true, w: "fill", name: "Title" }),
+        T(count, { style: "Text xs/Regular", color: "text-tertiary", name: "Count" }),
+      ]),
+      F({ name: "Search", dir: "H", p: "space/2", w: "fill" }, [inputBox({ size: "sm", placeholder: "جستجو", iconStart: "search" })]),
+      F({ name: "List", dir: "V", gap: 0, px: "space/1.5", pb: "space/1.5", w: "fill", h: 184 }, items.map(([label, on, disabled]) =>
+        F({ name: "Item", dir: "H", gap: "space/2", h: 36, px: 10, w: "fill", cross: "center", radius: "radius/md" }, [
+          checkMark("checkbox", { checked: on ? "On" : "Off", state: disabled ? "Disabled" : "Default" }),
+          T(label, { style: "Text sm/Regular", color: disabled ? "text-quaternary" : "text-secondary", name: "Label" }),
+        ]))),
+    ]);
+    componentSet(h, "Transfer list", {
+      axes: { State: ["Default", "Selected"] },
+      build: (p) => {
+        const sel = p.State === "Selected";
+        return F({ name: "Transfer list", dir: "H", gap: "space/3", cross: "center" }, [
+          panel("همهٔ دسترسی‌ها", sel ? "۲ از ۵" : "۵ مورد", [["ویرایش سفارش‌ها", sel], ["بازپرداخت", sel], ["دیدن کالاها"], ["ویرایش کالاها"], ["مدیریت کاربران", false, true]], { allState: sel ? "Indeterminate" : "Off" }),
+          F({ name: "Actions", dir: "V", gap: "space/2" }, [
+            button({ variant: "Secondary", size: "sm", iconOnly: "chevron-left", state: sel ? "Default" : "Disabled" }),
+            button({ variant: "Secondary", size: "sm", iconOnly: "chevron-right", state: "Disabled" }),
+          ]),
+          panel("دسترسی‌های نقش", "۲ مورد", [["دیدن سفارش‌ها"], ["گزارش‌های فروش"]]),
+        ]);
+      },
+      cols: 1,
+      docs: "transfer-list",
+    });
+  }));
+
   safe("MultiSelect", () => section(root, "Multi select · چندانتخابی", "انتخاب چند گزینه با برچسب‌های قابل حذف.", (h) => {
     componentSet(h, "Multi select", {
       axes: { State: ["Default", "Open"] },

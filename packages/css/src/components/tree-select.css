@@ -1,0 +1,57 @@
+/* انتخاب از درخت (TreeSelect) — درخت داخل فهرست کشویی؛ تک‌انتخابی یا چندانتخابی با چک‌باکس
+ * <div class="k-combobox k-tree-select"><div class="k-input | k-tag-input">…<input role="combobox" aria-haspopup="tree">…</div>
+ *   <ul role="tree" class="k-tree k-tree-select__tree"><li role="treeitem" class="k-tree__item">…</li></ul></div>
+ * ردیف‌ها همان k-tree__row نمای درختی‌اند؛ ردیف فعال: data-active روی k-tree__item
+ * چک‌باکس: k-tree-select__box با aria-checked روی treeitem (true | false | mixed)
+ */
+.k-tree-select__tree {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline: 0;
+  z-index: var(--k-z-dropdown);
+  max-block-size: var(--k-listbox-max-height, var(--k-listbox-max-height-default));
+  padding: var(--k-space-1_5);
+  overflow-y: auto;
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-elevated);
+  box-shadow: var(--k-shadow-lg);
+  animation: k-pop-in var(--k-duration-fast) var(--k-ease-standard);
+}
+.k-tree-select__tree[hidden] { display: none; }
+.k-tree-select__tree .k-tree__item[data-active] > .k-tree__row { background: var(--k-bg-hover); color: var(--k-text-primary); }
+.k-tree-select__tree .k-tree__item[aria-selected="true"] > .k-tree__row { background: var(--k-bg-brand-subtle); color: var(--k-text-brand); }
+.k-tree-select__tree .k-tree__item[aria-selected="true"][data-active] > .k-tree__row { box-shadow: inset 0 0 0 1px var(--k-border-brand); }
+.k-tree-select__tree .k-tree__label mark { background: none; color: var(--k-text-brand); font-weight: var(--k-weight-semibold); }
+.k-tree-select__tree .k-tree__toggle { cursor: pointer; border-radius: var(--k-radius-sm); }
+.k-tree-select__tree .k-tree__toggle:hover { background: var(--k-bg-active); }
+/* در حال بارگذاری فرزندان */
+.k-tree-select__tree .k-tree__item[aria-busy="true"] > .k-tree__row .k-tree__toggle svg { display: none; }
+
+.k-tree-select__box {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border: 1px solid var(--k-border-input);
+  border-radius: calc(0.3125rem * var(--k-radius-factor));
+  background: var(--k-bg-elevated);
+  color: var(--k-text-on-brand);
+  transition: background-color var(--k-duration-fast), border-color var(--k-duration-fast);
+}
+.k-tree-select__box svg { inline-size: 0.8rem; block-size: 0.8rem; }
+.k-tree__item:is([aria-checked="true"], [aria-checked="mixed"]) > .k-tree__row .k-tree-select__box { border-color: var(--k-bg-brand); background: var(--k-bg-brand); }
+.k-tree-select--multiple .k-tree__item[aria-checked] > .k-tree__row { background: none; color: var(--k-text-secondary); }
+.k-tree-select--multiple .k-tree__item[aria-checked][data-active] > .k-tree__row { background: var(--k-bg-hover); color: var(--k-text-primary); }
+.k-tree-select__empty { padding: var(--k-space-6) var(--k-space-3); color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; list-style: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .k-tree-select__tree { animation: none; }
+  .k-tree-select__box { transition: none; }
+}
+@media (forced-colors: active) {
+  .k-tree-select__tree { border-color: CanvasText; }
+  .k-tree-select__tree .k-tree__item[data-active] > .k-tree__row { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+  .k-tree__item:is([aria-checked="true"], [aria-checked="mixed"]) > .k-tree__row .k-tree-select__box { background: Highlight; border-color: Highlight; forced-color-adjust: none; }
+}

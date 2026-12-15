@@ -82,6 +82,11 @@ const ATTRS = {
   "kashi-receipt": 'amount="1250000" merchant="Shop" tracking-code="583920" reference-id="12" card-number="6037991234567893" date="2026-11-07T10:24:00"',
   "kashi-date-tile": 'date="2026-03-21"',
   "kashi-business-hours": 'now="2026-11-07T10:00:00"',
+  "kashi-description-list": 'heading="Order" columns="2" variant="bordered"',
+  "kashi-cascader": 'label="Place" value="a/a1"',
+  "kashi-tree-select": 'label="Units" multiple expanded="a" value="a1"',
+  "kashi-transfer-list": 'value="b"',
+  "kashi-filter-builder": `fields='[{"name":"status","label":"Status","type":"select","options":[{"value":"on","label":"On"}]},{"name":"amount","label":"Amount","type":"money"},{"name":"date","label":"Date","type":"date"}]' value='{"combinator":"and","rules":[{"field":"status","operator":"eq","value":"on"},{"field":"amount","operator":"between","value":[1000,null]},{"combinator":"or","rules":[{"field":"date","operator":"after","value":"2026-11-07"}]}]}'`,
 };
 const CHILDREN = {
   "kashi-multi-select": '<option value="a">A</option><option value="b">B</option>',
@@ -106,6 +111,10 @@ const CHILDREN = {
   "kashi-kanban": '<section data-column="a" data-title="Todo"><div data-id="1">Card</div></section><section data-column="b" data-title="Done"></section>',
   "kashi-gallery": '<img src="a.jpg" alt="A"><img src="b.jpg" alt="B">',
   "kashi-form": '<form><kashi-input name="n" data-rules="required"></kashi-input></form>',
+  "kashi-description-list": '<div data-label="Code" data-copyable>A-12</div><div data-label="Note"></div>',
+  "kashi-cascader": '<ul><li data-value="a">North<ul><li data-value="a1">Hill</li></ul></li></ul>',
+  "kashi-tree-select": '<ul><li data-value="a">Sales<ul><li data-value="a1">East</li><li data-value="a2">West</li></ul></li></ul>',
+  "kashi-transfer-list": '<option value="a">Alpha</option><option value="b">Beta</option><option value="c" disabled>Gamma</option>',
 };
 const PERSIAN = /[؀-ۿ]/;
 

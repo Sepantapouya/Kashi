@@ -38,6 +38,11 @@ const MODULES: [string[], () => Promise<unknown>][] = [
   [["kashi-gantt"], () => import("./gantt.js")],
   [["kashi-invoice"], () => import("./invoice.js")],
   [["kashi-virtual-list", "kashi-infinite-scroll"], () => import("./lists.js")],
+  [["kashi-description-list"], () => import("./description-list.js")],
+  [["kashi-cascader"], () => import("./cascader.js")],
+  [["kashi-tree-select"], () => import("./tree-select.js")],
+  [["kashi-transfer-list"], () => import("./transfer.js")],
+  [["kashi-filter-builder"], () => import("./filter-builder.js")],
 ];
 
 const pending = new Set(MODULES);
