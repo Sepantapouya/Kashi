@@ -190,7 +190,8 @@ export function FilterBuilderGroupsDemo() {
   return (
     <div style={{ ...stack, inlineSize: "100%" }}>
       <FilterBuilder fields={ORDER_FIELDS} value={filter} onChange={setFilter} symbols />
-      <pre dir="ltr" style={{ margin: 0, fontSize: "var(--k-text-xs)", maxBlockSize: "12rem", overflow: "auto" }}>{JSON.stringify(filter, (k, v) => (k === "id" ? undefined : v), 2)}</pre>
+      {/* جعبهٔ اسکرول‌شونده باید با صفحه‌کلید هم اسکرول شود (WCAG 2.1.1) */}
+      <pre dir="ltr" tabIndex={0} role="region" aria-label="مقدار فیلتر (JSON)" style={{ margin: 0, fontSize: "var(--k-text-xs)", maxBlockSize: "12rem", overflow: "auto" }}>{JSON.stringify(filter, (k, v) => (k === "id" ? undefined : v), 2)}</pre>
     </div>
   );
 }
