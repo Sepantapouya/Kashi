@@ -203,14 +203,26 @@ export const component = {
   cropper: { height: "20rem" },
   // md: دیالوگ وسط صفحه؛ lg: دیالوگ پایین و شیت
   dialog: { width: { md: "30rem", lg: "40rem" }, size: { sm: "24rem", lg: "42rem" }, icon: "3rem" },
+  // نمایش تفاوت: پهنای ستون شمارهٔ خط و بیشینهٔ ارتفاع
+  diff: { gutter: "3rem", "max-height": "32rem" },
   // پهنای کشو: پیش‌فرض و اندازه‌های k-drawer--sm و --lg
   drawer: { width: "26rem", size: { sm: "20rem", lg: "36rem" } },
+  // انتخاب اموجی: اندازهٔ هر خانه، پهنا و ارتفاع پنجره
+  emoji: { cell: "2.25rem", width: "20rem", height: "18rem" },
+  // تقویم رویدادها: کمینهٔ ارتفاع هر روز در نمای ماه و ارتفاع هر ساعت در نمای هفته
+  evcal: { "day-height": "7rem", hour: "3rem" },
   // حالت خالی: کاشی آیکون، بیشینهٔ پهنای توضیح، قطر دایره‌های پشت آیکون و فاصلهٔ آن‌ها
   empty: { icon: { sm: "2.25rem", md: "3rem", lg: "3.5rem" }, "max-width": { md: "22rem", lg: "26rem" }, rings: "20rem", "ring-gap": "2.4rem" },
   // پهنای هر روز، ارتفاع هر ردیف و پهنای ستون نام کارها در گانت
   gantt: { day: "2.5rem", row: "2.75rem", "label-width": "11rem" },
   heatmap: { cell: "0.75rem" },
+  // کارت پیش‌نمایش با hover
+  hovercard: { width: "20rem" },
+  // نمایش JSON: تورفتگی هر سطح
+  json: { indent: "1.25rem", "max-height": "28rem" },
   listbox: { "max-height": "18rem" },
+  // پیشنهادهای اشاره (@)
+  mention: { width: "18rem" },
   menu: { "min-width": "12rem", "max-height": "22rem" },
   monthpicker: { width: "18rem" },
   // md: نوار عادی؛ floating: نوار شناور
@@ -222,6 +234,8 @@ export const component = {
   popover: { width: "20rem" },
   progress: { height: "0.5rem", "ring-size": { sm: "2.5rem", md: "3.5rem", lg: "5rem" } },
   radio: { size: "1.125rem" },
+  // صفحهٔ نتیجه: اندازهٔ نشان وضعیت و بیشینهٔ پهنای متن
+  result: { icon: "4rem", "max-width": "32rem" },
   rating: { size: { sm: "1.125rem", md: "1.5rem", lg: "2rem" } },
   rte: { "max-height": "28rem" },
   // فاصلهٔ ریل کنترل بخش‌بندی و زبانه‌های segmented تا گزینه‌ها
@@ -237,6 +251,10 @@ export const component = {
   // دستگیرهٔ سگمنت: ۳px کوچک‌تر از گوشهٔ ریلش
   tab: { radius: "calc(var(--k-radius-control) - 3px)" },
   tabs: { "list-width": "13rem" },
+  // فهرست مطالب: پهنا و تورفتگی سطح دوم
+  toc: { width: "14rem", indent: "0.875rem" },
+  // دکمه‌های تغییر وضعیت (مثل پررنگ و کج) و نوار ابزار
+  toggle: { size: { sm: "2rem", md: "2.5rem" } },
   toast: { width: "24rem" },
   tooltip: { "max-width": "16rem" },
   tree: { indent: "1.25rem", "row-height": "2.25rem" },

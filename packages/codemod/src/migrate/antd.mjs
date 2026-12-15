@@ -845,14 +845,19 @@ const empty = {
   },
 };
 const result = {
-  to: "EmptyState",
+  to: "Result",
   pass: DOM_PASS,
   props: {
-    status: (ctx, a) => ctx.str("preset", ctx.mapValue(a, { success: "done", error: "error", 500: "error", 403: "noAccess" })),
-    title: keep, subTitle: renameTo("description"), extra: renameTo("actions"), icon: renameTo("icon"),
+    status: (ctx, a) => {
+      const v = staticValue(a);
+      if (v === undefined || !["success", "error", "info", "warning", "404", "403", "500", 404, 403, 500].includes(v)) return ctx.fail("status پویا یا ناشناخته");
+      ctx.str("status", String(v));
+    },
+    title: keep, subTitle: renameTo("description"), extra: renameTo("actions"), icon: keep,
   },
-  finalize(ctx) { if (!ctx.has("status")) ctx.fail("Result بدون status (پیش‌فرض info) معادل ندارد"); ctx.str("size", "lg"); },
-  children(ctx) { if (meaningfulChildren(ctx.el).length) ctx.fail("Result با فرزند"); return ""; },
+  // status پیش‌فرض antd هم info است
+  finalize(ctx) { if (!ctx.has("status")) ctx.str("status", "info"); },
+  children(ctx) { if (meaningfulChildren(ctx.el).length) ctx.fail("Result با فرزند (در کاشی details={…})"); return ""; },
 };
 const card = {
   to: "Card",
@@ -1226,7 +1231,7 @@ export const ANTD_GUIDES = {
   Cascader: "CitySelect/ProvinceSelect کاشی برای استان و شهر، یا دو Select وابسته.",
   Transfer: "دو فهرست با Checkbox کاشی.",
   AutoComplete: "Combobox یا SearchSuggest کاشی.",
-  Mentions: "Textarea کاشی.",
+  Mentions: "MentionInput کاشی: options={[{ id, label, description }]} یا تابع async برای جستجو از سرور، و onChange(text, mentions).",
   Image: "Lightbox یا Gallery کاشی.",
   Carousel: "Carousel کاشی.",
   Calendar: "Calendar کاشی (شمسی).",
@@ -1235,7 +1240,7 @@ export const ANTD_GUIDES = {
   Popconfirm: "Dialog کاشی با tone=\"danger\".",
   FloatButton: "Button کاشی با shape=\"pill\" و جای ثابت با CSS.",
   Affix: "position: sticky در CSS.",
-  Anchor: "فهرست لینک با SideNav کاشی.",
+  Anchor: "TableOfContents کاشی: items={[{ id, label, level }]} یا container برای خواندن خودکار headingها؛ offset همان targetOffset است.",
   BackTop: "Button کاشی و window.scrollTo.",
   Watermark: "CSS background.",
   Tour: "Tour کاشی.",

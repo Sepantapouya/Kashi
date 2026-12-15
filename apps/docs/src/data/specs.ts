@@ -967,6 +967,233 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-tag-input",
     },
   },
+  "/docs/components/toggle-group/": {
+    parts: [
+      { name: "گروه", sel: ".k-toggle-group", pin: { side: "bottom", at: 0.1 }, desc: "role=group با aria-label؛ یک توقف Tab.", css: [".k-toggle-group"], measure: ["gap"] },
+      { name: "دکمهٔ روشن", sel: ".k-toggle[aria-pressed=true]", pin: { side: "top" }, desc: "aria-pressed=true و زمینهٔ پررنگ‌تر.", css: [".k-toggle", ".k-toggle[aria-pressed=\"true\"]"], measure: ["height", "width", "radius", "bg", "color", "motion"], contrast: true },
+      { name: "دکمهٔ خاموش", sel: ".k-toggle[aria-pressed=false]", pin: { side: "bottom", at: 0.6 }, desc: "بی‌قاب؛ با hover زمینه می‌گیرد.", css: [".k-toggle"], measure: ["color"], contrast: true },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "یکی روشن، بقیه خاموش." },
+      HOVER,
+      FOCUS,
+      { key: "attached", label: "چسبیده", desc: "variant=\"attached\": دکمه‌ها در یک قاب." },
+    ],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "در RTL ← دکمهٔ بعدی، Space روشن و خاموش می‌کند.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 400], ["key", " "], ["wait", 500], ["key", "ArrowLeft"], ["wait", 400], ["key", " "], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "button با aria-pressed داخل group (الگوی Toggle Button در APG)",
+      keyboard: [["Tab", "ورود به گروه، روی دکمهٔ روشن"], ["← → (در RTL برعکس)", "دکمهٔ بعدی و قبلی"], ["Home / End", "اولین و آخرین"], ["Space / Enter", "روشن یا خاموش"]],
+      sr: ["«پررنگ، دکمهٔ تغییر وضعیت، فشرده» خوانده می‌شود.", "برچسب با وضعیت عوض نمی‌شود."],
+      target: ".k-toggle",
+    },
+  },
+  "/docs/components/toolbar/": {
+    parts: [
+      { name: "نوار ابزار", sel: ".k-toolbar", pin: { side: "bottom", at: 0.1 }, desc: "role=toolbar؛ قاب، فاصله و گوشه از توکن.", css: [".k-toolbar"], measure: ["padding-inline", "gap", "radius", "border", "bg"] },
+      { name: "جداکننده", sel: ".k-toolbar__separator", pin: { side: "top" }, desc: "role=separator بین گروه‌ها.", css: [".k-toolbar__separator"], measure: ["width", "height", "bg"] },
+      { name: "دکمهٔ تغییر وضعیت", sel: ".k-toggle", pin: { side: "top", at: 0.3 }, desc: "Toggle داخل نوار؛ پیمایش با نوار است.", css: [".k-toggle"], measure: ["height"] },
+    ],
+    states: [
+      { key: "default", label: "نوار ابزار", desc: "گروه‌ها با جداکننده." },
+      FOCUS,
+      { key: "menubar", label: "نوار منو", desc: "یک منوی باز با گزینهٔ غیرفعال و میان‌بر." },
+    ],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "کل نوار یک توقف Tab است؛ فلش‌ها بین کنترل‌ها.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 300], ["key", "ArrowLeft"], ["wait", 300], ["key", "ArrowLeft"], ["wait", 400], ["key", "End"], ["wait", 500], ["key", "Home"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "toolbar و menubar (الگوهای Toolbar و Menubar در APG)",
+      keyboard: [["Tab", "ورود و خروج از نوار"], ["← → (در RTL برعکس)", "کنترل یا منوی بعدی"], ["↓ / Enter", "باز کردن منو"], ["Esc", "بستن منو و برگشت به عنوان"], ["Home / End", "اولین و آخرین"]],
+      sr: ["نوار با aria-label نام دارد و aria-orientation جهت را می‌گوید.", "عنوان منو aria-haspopup و aria-expanded دارد؛ گزینهٔ غیرفعال aria-disabled."],
+      target: ".k-toggle",
+    },
+  },
+  "/docs/components/hover-card/": {
+    parts: [
+      { name: "کارت", sel: ".k-hovercard", pin: { side: "bottom", at: 0.2 }, desc: "در لایهٔ بالایی؛ پهنا از توکن.", css: [".k-hovercard"], measure: ["width", "padding-inline", "radius", "border", "bg", "motion"] },
+      { name: "عنوان", sel: ".k-hovercard__title", pin: { side: "top" }, desc: "نام شخص یا صفحه.", css: [".k-hovercard__title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "متن", sel: ".k-hovercard__body", pin: { side: "bottom", at: 0.7 }, desc: "خلاصه؛ فقط تکمیلی.", css: [".k-hovercard__body"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "open", label: "باز", desc: "کارت زیر پیوند." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "focus", label: "فوکوس و Esc", desc: "با Tab بی‌درنگ باز می‌شود و Esc آن را می‌بندد.", steps: [["wait", 300], ["key", "Tab"], ["wait", 900], ["key", "Escape"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "group با aria-describedby روی پیوند",
+      keyboard: [["Tab", "باز شدن کارت"], ["Esc", "بستن بدون جابه‌جایی فوکوس"]],
+      sr: ["محتوای کارت پس از نام پیوند خوانده می‌شود.", "با تأخیر باز و تا رفتن ماوس روی کارت باز می‌ماند (WCAG 1.4.13)."],
+      target: "a",
+    },
+  },
+  "/docs/components/result/": {
+    parts: [
+      { name: "آیکون", sel: ".k-result__icon", pin: { side: "top" }, desc: "دایرهٔ رنگی وضعیت؛ aria-hidden.", css: [".k-result__icon"], measure: ["width", "bg", "color"] },
+      { name: "عنوان", sel: ".k-result__title", pin: { side: "top", at: 0.8 }, desc: "heading واقعی داخل role=status.", css: [".k-result__title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "توضیح", sel: ".k-result__description", pin: { side: "bottom", at: 0.2 }, desc: "بعد چه می‌شود.", css: [".k-result__description"], measure: ["font-size", "color"], contrast: true },
+      { name: "دکمه‌ها", sel: ".k-result__actions", pin: { side: "bottom" }, desc: "مهم‌ترین اول.", css: [".k-result__actions"], measure: ["gap"] },
+    ],
+    states: [
+      { key: "paymentSuccess", label: "پرداخت موفق", desc: "پس از بازگشت از درگاه." },
+      { key: "paymentFailed", label: "پرداخت ناموفق", desc: "با اطمینان از برگشت پول؛ role=alert." },
+      { key: "notFound", label: "۴۰۴", desc: "کد بزرگ به‌جای آیکون." },
+    ],
+    motion: [],
+    a11y: {
+      role: "section با heading؛ status یا alert",
+      keyboard: [["Tab", "دکمه‌های نتیجه"]],
+      sr: ["عنوان و توضیح با role=status (خطا با alert) اعلام می‌شوند.", "کد ۴۰۴ برای صفحه‌خوان «خطای ۴۰۴» خوانده می‌شود."],
+      target: ".k-btn",
+    },
+  },
+  "/docs/components/table-of-contents/": {
+    parts: [
+      { name: "عنوان", sel: ".k-toc__title", pin: { side: "top" }, desc: "«در این صفحه»؛ nav با همین نام.", css: [".k-toc__title"], measure: ["font-size", "font-weight", "color"] },
+      { name: "بخش فعال", sel: ".k-toc__link[aria-current]", pin: { side: "top", at: 0.7 }, desc: "aria-current=location و خط کناری.", css: [".k-toc__link", ".k-toc__link[aria-current=\"location\"]"], measure: ["font-weight", "color"], contrast: true },
+      { name: "زیربخش", sel: ".k-toc__link[data-level='2']", pin: { side: "bottom" }, desc: "تورفتگی از توکن.", css: [".k-toc__link"], measure: ["padding-inline", "font-size", "color"] },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "بخش دوم فعال." },
+      FOCUS,
+    ],
+    motion: [],
+    a11y: {
+      role: "nav با پیوندهای واقعی",
+      keyboard: [["Tab", "پیوندها"], ["Enter", "پرش به بخش و فوکوس روی آن"]],
+      sr: ["بخش فعلی با aria-current=location.", "پرش نرم مگر کاهش حرکت روشن باشد."],
+      target: ".k-toc__link",
+    },
+  },
+  "/docs/components/mention-input/": {
+    parts: [
+      { name: "فیلد", sel: ".k-input--textarea", pin: { side: "top", at: 0.8 }, desc: "textarea با نقش combobox.", css: [".k-input"], measure: ["radius", "border", "bg"] },
+      { name: "فهرست پیشنهاد", sel: ".k-mention__list", pin: { side: "bottom", at: 0.3 }, desc: "listbox زیر فیلد؛ پهنا از توکن.", css: [".k-listbox", ".k-mention__list"], measure: ["width", "radius", "bg"] },
+      { name: "پیشنهاد فعال", sel: ".k-option[data-active]", pin: { side: "top", at: 0.2 }, desc: "aria-activedescendant به آن اشاره می‌کند.", css: [".k-option"], measure: ["height", "bg", "color"], contrast: true },
+    ],
+    states: [
+      { key: "open", label: "فهرست باز", desc: "پس از نوشتن @." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "mention", label: "اشاره", desc: "@ و چند حرف، ↓ و Enter.", steps: [["wait", 300], ["key", "Tab"], ["type", "سلام @س"], ["wait", 700], ["key", "ArrowDown"], ["wait", 400], ["key", "Enter"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "combobox روی textarea با listbox (الگوی Combobox در APG)",
+      keyboard: [["@", "باز کردن فهرست"], ["↓ ↑", "پیشنهاد بعدی و قبلی"], ["Enter / Tab", "درج"], ["Esc", "بستن"]],
+      sr: ["تعداد پیشنهادها و «… اشاره شد» با aria-live.", "فوکوس در متن می‌ماند (aria-activedescendant)."],
+      target: "textarea",
+    },
+  },
+  "/docs/components/emoji-picker/": {
+    parts: [
+      { name: "پنجره", sel: ".k-emoji", pin: { side: "bottom", at: 0.1 }, desc: "پهنا و ارتفاع از توکن.", css: [".k-emoji"], measure: ["width", "radius", "border", "bg"] },
+      { name: "دسته‌ها", sel: ".k-emoji__tabs", pin: { side: "top", at: 0.8 }, desc: "دکمه با نام کامل دسته؛ دستهٔ فعلی aria-current.", css: [".k-emoji__tab"], measure: ["height"] },
+      { name: "خانه", sel: ".k-emoji__cell", pin: { side: "top", at: 0.3 }, desc: "دکمه با نام فارسی اموجی.", css: [".k-emoji__cell"], measure: ["width", "height", "radius"] },
+      { name: "پیش‌نمایش", sel: ".k-emoji__preview", pin: { side: "bottom" }, desc: "اموجی فعلی و نام فارسی.", css: [".k-emoji__preview"], measure: ["font-size", "color"] },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "همهٔ دسته‌ها." },
+      { key: "search", label: "جستجو", desc: "«قلب»." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "search", label: "جستجوی فارسی", desc: "نوشتن «قلب»، ↓ و حرکت در نتیجه‌ها.", steps: [["wait", 300], ["key", "Tab"], ["type", "قلب"], ["wait", 600], ["key", "ArrowDown"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "group با دکمه‌های اموجی و بخش‌های دارای heading",
+      keyboard: [["↓ در جستجو", "اولین اموجی"], ["فلش‌ها", "حرکت در شبکه (RTL)"], ["Home / End", "اولین و آخرین"], ["Enter", "انتخاب"]],
+      sr: ["نام فارسی هر اموجی («قلب قرمز») خوانده می‌شود.", "تعداد نتیجه و «… انتخاب شد» با aria-live."],
+      target: ".k-emoji__cell",
+    },
+  },
+  "/docs/components/date-time-picker/": {
+    parts: [
+      { name: "عنوان", sel: ".k-datetime__legend", pin: { side: "top" }, desc: "legend گروه.", css: [".k-datetime__legend"], measure: ["font-size", "font-weight", "color"] },
+      { name: "تاریخ", sel: ".k-datetime__row > :first-child", pin: { side: "bottom", at: 0.3 }, desc: "DatePicker شمسی.", css: [".k-input"], measure: ["height"] },
+      { name: "ساعت", sel: ".k-datetime__row > :last-child", pin: { side: "bottom", at: 0.7 }, desc: "TimeInput با گام.", css: [".k-input"], measure: ["height"] },
+      { name: "خلاصه", sel: ".k-datetime__summary", pin: { side: "bottom" }, desc: "تاریخ و ساعت با هم؛ aria-live.", css: [".k-datetime__summary"], measure: ["font-size", "color"] },
+    ],
+    states: [
+      { key: "empty", label: "خالی", desc: "پیش از انتخاب." },
+      { key: "value", label: "با مقدار", desc: "تاریخ و ساعت و خلاصه." },
+      FOCUS,
+    ],
+    motion: [],
+    a11y: {
+      role: "fieldset با legend",
+      keyboard: [["Tab", "تاریخ، دکمهٔ تقویم، ساعت"], ["↑ ↓ در ساعت", "گام دقیقه"]],
+      sr: ["دو فیلد زیر یک legend گروه‌بندی شده‌اند.", "خلاصه با aria-live خوانده می‌شود."],
+      target: "input",
+    },
+  },
+  "/docs/components/event-calendar/": {
+    video: { width: 640, height: 520 },
+    parts: [
+      { name: "عنوان ماه", sel: ".k-evcal__title", pin: { side: "top" }, desc: "heading با aria-live.", css: [".k-evcal__title"], measure: ["font-size", "font-weight"] },
+      { name: "روز", sel: ".k-evcal__day", pin: { side: "bottom", at: 0.2 }, desc: "gridcell با نام کامل روز.", css: [".k-evcal__day"], measure: ["height", "padding-inline"] },
+      { name: "امروز", sel: ".k-evcal__day[data-today] .k-evcal__date", pin: { side: "top", at: 0.6 }, desc: "aria-current=date.", css: [".k-evcal__date"], measure: ["bg", "color"], contrast: true },
+      { name: "رویداد", sel: ".k-evcal__event", pin: { side: "bottom", at: 0.7 }, desc: "دکمه با عنوان و زمان؛ رنگ کمکی.", css: [".k-evcal__event"], measure: ["font-size", "radius", "bg"], contrast: true },
+    ],
+    states: [
+      { key: "month", label: "ماه", desc: "آذر ۱۴۰۵ با رویدادها." },
+      { key: "week", label: "هفته", desc: "ستون ساعت و هفت روز." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "فلش‌ها بین روزها (RTL) و PageDown ماه بعد.", steps: [["wait", 300], ["key", "Tab"], ["key", "Tab"], ["key", "Tab"], ["key", "Tab"], ["key", "Tab"], ["key", "Tab"], ["wait", 400], ["key", "ArrowLeft"], ["wait", 300], ["key", "ArrowDown"], ["wait", 400], ["key", "PageDown"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "grid با row و gridcell",
+      keyboard: [["فلش‌ها", "روز کناری و هفتهٔ قبل و بعد (RTL)"], ["Home / End", "شنبه و جمعه"], ["PageUp / PageDown", "ماه قبل و بعد"], ["Enter", "انتخاب روز"]],
+      sr: ["هر روز: «دوشنبه ۲۴ آذر ۱۴۰۵، ۳ رویداد» یا «…، تعطیل».", "هر رویداد دکمه‌ای با عنوان و زمان."],
+      target: ".k-evcal__day",
+    },
+  },
+  "/docs/components/diff-viewer/": {
+    parts: [
+      { name: "سرتیتر", sel: ".k-diff__header", pin: { side: "top", at: 0.2 }, desc: "عنوان و شمار تغییرها.", css: [".k-diff__header"], measure: ["padding-inline", "bg"] },
+      { name: "خط افزوده", sel: ".k-diff__line[data-kind=add]", pin: { side: "top", at: 0.8 }, desc: "+ و «افزوده» برای صفحه‌خوان.", css: [".k-diff__line[data-kind=\"add\"]"], measure: ["bg"] },
+      { name: "خط حذف‌شده", sel: ".k-diff__line[data-kind=del]", pin: { side: "bottom", at: 0.8 }, desc: "− و «حذف‌شده».", css: [".k-diff__line[data-kind=\"del\"]"], measure: ["bg"] },
+      { name: "شمارهٔ خط", sel: ".k-diff__no", pin: { side: "bottom", at: 0.1 }, desc: "aria-hidden؛ پهنا از توکن.", css: [".k-diff__no"], measure: ["width", "color"] },
+    ],
+    states: [
+      { key: "unified", label: "یکپارچه", desc: "پیش‌فرض." },
+      { key: "split", label: "کنار هم", desc: "قبل و بعد در دو نیمه." },
+    ],
+    motion: [],
+    a11y: {
+      role: "region قابل‌فوکوس با جدول",
+      keyboard: [["Tab", "بخش کد و دکمه‌های باز کردن خط‌های جمع‌شده"], ["فلش‌ها", "اسکرول بخش کد"]],
+      sr: ["پیش از هر خط تغییر «افزوده:» یا «حذف‌شده:» خوانده می‌شود.", "خلاصهٔ تعداد تغییرها در سرتیتر."],
+      target: ".k-diff__body",
+    },
+  },
+  "/docs/components/json-viewer/": {
+    parts: [
+      { name: "نوار بالا", sel: ".k-json__toolbar", pin: { side: "top", at: 0.2 }, desc: "عنوان و «باز کردن همه».", css: [".k-json__toolbar"], measure: ["bg"] },
+      { name: "گره باز", sel: "[role=treeitem][aria-expanded=true] > .k-json__row", pin: { side: "top", at: 0.8 }, desc: "treeitem با aria-expanded.", css: [".k-json__row"], measure: ["height", "padding-inline"] },
+      { name: "کلید", sel: ".k-json__key", pin: { side: "bottom", at: 0.3 }, desc: "رنگ برند.", css: [".k-json__key"], measure: ["color"], contrast: true },
+      { name: "رشته", sel: ".k-json__string", pin: { side: "bottom", at: 0.7 }, desc: "همیشه در گیومه.", css: [".k-json__string"], measure: ["color"], contrast: true },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "دو سطح باز." },
+      { key: "invalid", label: "نامعتبر", desc: "پیام خطا به‌جای درخت." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "keyboard", label: "کیبورد", desc: "↓ بین گره‌ها، → باز و ← بسته.", steps: [["wait", 300], ["key", "Tab"], ["key", "Tab"], ["key", "Tab"], ["wait", 400], ["key", "ArrowDown"], ["wait", 300], ["key", "ArrowDown"], ["wait", 300], ["key", "ArrowDown"], ["wait", 300], ["key", "ArrowRight"], ["wait", 500], ["key", "ArrowLeft"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "tree، treeitem و group (الگوی Tree View در APG)",
+      keyboard: [["↑ ↓", "گره قبلی و بعدی"], ["→ / ←", "باز و بسته (LTR)"], ["Home / End", "اولین و آخرین"], ["*", "باز کردن هم‌سطح‌ها"]],
+      sr: ["سطح و باز بودن با aria-level و aria-expanded.", "شاخهٔ بسته خلاصهٔ «۳ کلید» دارد."],
+      target: ".k-json__row",
+    },
+  },
   "/docs/components/tree-view/": {
     parts: [
       { name: "گره باز", sel: "[role=treeitem][aria-expanded=true] > .k-tree__row", pin: { side: "top", at: 0.8 }, desc: "treeitem با aria-expanded.", css: [".k-tree__row"], measure: ["height", "padding-inline", "gap", "radius", "font-size"] },

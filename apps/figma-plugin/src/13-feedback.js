@@ -317,4 +317,53 @@ function buildFeedback() {
       docs: "tour",
     });
   }));
+
+  safe("HoverCard", () => section(root, "Hover card · کارت شناور", "پیش‌نمایش پروفایل یا صفحه پس از مکث روی پیوند یا فوکوس؛ فقط اطلاعات تکمیلی.", (h) => {
+    componentSet(h, "Hover card", {
+      axes: { Content: ["Profile", "Page"] },
+      build: (p) => F({ name: "Hover card", dir: "V", gap: "space/2", cross: "center" }, [
+        T(p.Content === "Profile" ? "عطیه عبائیان" : "راهنمای نصب", { style: "Text sm/Medium", color: "text-brand", name: "Trigger" }),
+        F({ name: "Card", dir: "V", gap: "space/3", w: 288, p: "space/4", radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover" }, p.Content === "Profile" ? [
+          F({ name: "Header", dir: "H", gap: "space/3", cross: "center" }, [
+            avatar({ size: "lg", initials: "عع" }),
+            F({ name: "Name", dir: "V", gap: 2 }, [T("عطیه عبائیان", { style: "Text sm/Semibold", color: "text-primary" }), T("@atiyeh", { style: "Text xs/Regular", color: "text-tertiary", ltr: true })]),
+          ]),
+          T("طراح محصول. عضو تیم از مهر ۱۴۰۲.", { style: "Text sm/Regular", color: "text-secondary", w: "fill" }),
+        ] : [
+          T("راهنمای نصب", { style: "Text sm/Semibold", color: "text-primary" }),
+          T("نصب با npm یا CDN و افزودن CSS در ریشهٔ برنامه.", { style: "Text sm/Regular", color: "text-secondary", w: "fill" }),
+        ]),
+      ]),
+      cols: 2,
+      docs: "hover-card",
+    });
+  }));
+
+  safe("Result", () => section(root, "Result · صفحهٔ نتیجه", "پایان یک کار یا کل صفحه: پرداخت موفق و ناموفق، موفق، خطا، ۴۰۴، ۴۰۳ و ۵۰۰.", (h) => {
+    const S = {
+      "Payment success": ["Success", "credit-card", "پرداخت موفق", "مبلغ از حساب شما برداشت شد و سفارش ثبت شد.", "مشاهدهٔ سفارش"],
+      "Payment failed": ["Error", "credit-card", "پرداخت ناموفق", "اگر مبلغی کم شده، تا ۷۲ ساعت آینده به حسابتان برمی‌گردد.", "تلاش دوباره"],
+      Success: ["Success", "check", "انجام شد", "تغییرات ذخیره شد.", "بازگشت"],
+      Error: ["Error", "alert-circle", "خطایی رخ داد", "دوباره تلاش کنید.", "تلاش دوباره"],
+      404: [null, null, "صفحه پیدا نشد", "نشانی را بررسی کنید یا به صفحهٔ اصلی برگردید.", "صفحهٔ اصلی"],
+      403: [null, null, "دسترسی ندارید", "برای دیدن این صفحه با مدیر تماس بگیرید.", "صفحهٔ اصلی"],
+    };
+    componentSet(h, "Result", {
+      axes: { Status: Object.keys(S) },
+      build: (p) => {
+        const [tone, icon, title, desc, action] = S[p.Status];
+        const code = { 404: "۴۰۴", 403: "۴۰۳" }[p.Status];
+        return F({ name: "Result", dir: "V", gap: "space/4", w: 400, py: "space/8", px: "space/6", cross: "center" }, [
+          code ? T(code, { style: "Display md/Semibold", color: "text-brand", name: "Code" }) : featuredIcon(icon, tone, 56, 8),
+          F({ name: "Text", dir: "V", gap: "space/2", w: "fill", cross: "center" }, [
+            T(title, { style: "Text xl/Semibold", color: "text-primary", align: "center" }),
+            T(desc, { style: "Text sm/Regular", color: "text-tertiary", align: "center", w: "fill" }),
+          ]),
+          button({ variant: p.Status === "Payment success" ? "Primary" : "Secondary", label: action }),
+        ]);
+      },
+      cols: 3,
+      docs: "result",
+    });
+  }));
 }

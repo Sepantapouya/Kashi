@@ -5,7 +5,7 @@
  */
 
 import {
-  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList,
+  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faJson,
 } from "./messages-fa.js";
 
 export type KashiLocale = "fa" | "en";
@@ -89,6 +89,14 @@ export const faMessages = {
   gantt: faGantt,
   infinite: faInfinite,
   virtualList: faVirtualList,
+  result: faResult,
+  toc: faToc,
+  mention: faMention,
+  emoji: faEmoji,
+  dateTime: faDateTime,
+  eventCalendar: faEventCalendar,
+  diff: faDiff,
+  json: faJson,
 };
 
 export type KashiMessages = typeof faMessages;
@@ -347,6 +355,49 @@ export const enMessages: KashiMessages = {
     loadMore: "Show more", loaded: (n) => `${n} more ${n === "1" ? "item" : "items"} loaded.`,
   },
   virtualList: { label: (n) => `List of ${n} items` },
+  result: {
+    success: ["Done successfully", ""],
+    error: ["That didn't work", "Try again or contact support."],
+    info: ["Your request was received", "We'll let you know the result."],
+    warning: ["Done, with a warning", "Check the details."],
+    paymentSuccess: ["Payment successful", "The amount was charged and your order is placed."],
+    paymentFailed: ["Payment failed", "If you were charged, the amount returns to your account within 72 hours."],
+    notFound: ["Page not found", "Check the address or go back to the home page."],
+    forbidden: ["You don't have access to this page", "If this looks wrong, ask an admin for access."],
+    serverError: ["Something went wrong on our side", "We're looking into it; try again in a few minutes."],
+    code: (c) => `Error ${c}`,
+  },
+  toc: { label: "On this page", back: "Back to top" },
+  mention: {
+    suggestions: "Suggestions", noResults: "No one matches that name.", loading: "Searching…",
+    count: (n) => `${n} ${n === "1" ? "suggestion" : "suggestions"}; use up and down to choose and press Enter.`,
+    mentioned: (name) => `${name} mentioned.`,
+    hint: "Type @ to mention someone.",
+  },
+  emoji: {
+    label: "Choose an emoji", search: "Search emoji", noResults: "No emoji found.", recent: "Recent",
+    categories: { smileys: "Smileys", people: "People and hands", nature: "Nature", food: "Food", activity: "Activity", travel: "Travel and places", objects: "Objects", symbols: "Symbols", flags: "Flags" },
+    picked: (name) => `${name} chosen.`, results: (n) => `${n} ${n === "1" ? "emoji" : "emoji"} found.`,
+    open: "Add emoji",
+  },
+  dateTime: { date: "Date", time: "Time", label: "Date and time", needDate: "Choose a date first.", summary: (date, time) => `${date}, ${time}` },
+  eventCalendar: {
+    label: "Event calendar", today: "Today", prevMonth: "Previous month", nextMonth: "Next month", prevWeek: "Previous week", nextWeek: "Next week",
+    month: "Month", week: "Week", view: "Calendar view", allDay: "All day", more: (n) => `${n} more`,
+    events: (n) => `${n} ${n === "1" ? "event" : "events"}`, noEvents: "No events", holiday: "Holiday",
+    event: (title, when) => `${title}, ${when}`, range: (from, to) => `from ${from} to ${to}`,
+  },
+  diff: {
+    label: "Diff", added: "Added", removed: "Removed", unchanged: "Unchanged",
+    summary: (add, del) => `${add} ${add === "1" ? "line" : "lines"} added, ${del} ${del === "1" ? "line" : "lines"} removed`,
+    split: "Split", unified: "Unified", layout: "Diff view", before: "Before", after: "After",
+    expand: (n) => `Show ${n} unchanged ${n === "1" ? "line" : "lines"}`, noChanges: "The two texts are identical.",
+  },
+  json: {
+    label: "JSON viewer", expand: "Expand", collapse: "Collapse", expandAll: "Expand all", collapseAll: "Collapse all",
+    items: (n) => `${n} ${n === "1" ? "item" : "items"}`, keys: (n) => `${n} ${n === "1" ? "key" : "keys"}`, copy: "Copy", copyPath: (p) => `Copy path ${p}`,
+    copied: "Copied.", invalid: "Not valid JSON.",
+  },
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends (...a: never[]) => unknown ? T[K] : T[K] extends readonly unknown[] ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K] };

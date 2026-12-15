@@ -1,5 +1,5 @@
 import { Badge, Alert } from "antd";
-import { Badge as KashiBadge, Avatar, Skeleton, Progress, Spinner, EmptyState, Divider } from "@kashi-ui/react";
+import { Badge as KashiBadge, Avatar, Skeleton, Progress, Spinner, EmptyState, Result, Divider } from "@kashi-ui/react";
 
 export function Display({ loading }: { loading: boolean }) {
   return (
@@ -20,7 +20,7 @@ export function Display({ loading }: { loading: boolean }) {
       {/* TODO(kashi-migrate): <Alert> تبدیل نشد: Alert بستنی بدون onClose (antd خودش پنهانش می‌کرد) */}
       <Alert type="warning" message="توجه" description="اشتراک رو به پایان است" showIcon closable />
       <EmptyState description="داده‌ای نیست" />
-      <EmptyState preset="done" title="پرداخت شد" description="کد پیگیری ۱۲۳" size="lg" />
+      <Result status="success" title="پرداخت شد" description="کد پیگیری ۱۲۳" />
       <Divider label="یا" />
     </>
   );

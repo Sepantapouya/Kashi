@@ -1,0 +1,103 @@
+/* تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.
+ * فرقش با Scheduler: آنجا ساعت‌به‌ساعت برای برنامه‌ریزی است؛ اینجا دید کلی ماه، مثل تقویم تیم یا رویدادهای فروشگاه.
+ * نمای ماه role="grid" است و با کلیدهای جهت (RTL) بین روزها می‌رود؛ Enter روز را انتخاب می‌کند.
+ * رنگ رویداد با data-tone="brand|success|warning|error|info|neutral".
+ * متغیرها: --k-evcal-day-height  --k-evcal-hour
+ */
+.k-evcal { --_line: var(--k-border-secondary); container-type: inline-size; inline-size: 100%; color: var(--k-text-primary); font-size: var(--k-text-sm); }
+.k-evcal__header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); margin-block-end: var(--k-space-3); }
+.k-evcal__title { margin: 0; margin-inline-end: auto; font-size: var(--k-text-lg); font-weight: var(--k-weight-semibold); }
+.k-evcal__nav { display: inline-flex; gap: var(--k-space-1); }
+.k-evcal__nav svg:dir(rtl) { scale: -1 1; }
+
+.k-evcal__grid { border: 1px solid var(--_line); border-radius: var(--k-radius-lg); overflow: hidden; background: var(--k-bg-primary); }
+.k-evcal__weekdays, .k-evcal__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.k-evcal__weekday { padding: var(--k-space-2); border-block-end: 1px solid var(--_line); background: var(--k-bg-secondary); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); text-align: center; }
+.k-evcal__weekday:last-child { color: var(--k-text-error); }
+.k-evcal__day {
+  display: flex;
+  flex-direction: column;
+  gap: var(--k-space-0_5);
+  min-block-size: var(--k-evcal-day-height, var(--k-evcal-day-height-default));
+  min-inline-size: 0;
+  padding: var(--k-space-1);
+  border-block-end: 1px solid var(--_line);
+  border-inline-start: 1px solid var(--_line);
+  outline: none;
+  cursor: pointer;
+}
+.k-evcal__day:first-child { border-inline-start: 0; }
+.k-evcal__week:last-child .k-evcal__day { border-block-end: 0; }
+.k-evcal__day[data-outside] { background: var(--k-bg-secondary); }
+.k-evcal__day[data-outside] .k-evcal__date { color: var(--k-text-quaternary); }
+.k-evcal__day:hover { background: var(--k-bg-hover); }
+.k-evcal__day:focus-visible { box-shadow: inset var(--k-ring-brand); }
+.k-evcal__day[aria-selected="true"] { background: var(--k-bg-brand-subtle); }
+.k-evcal__date {
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+  min-inline-size: 1.75rem;
+  block-size: 1.75rem;
+  padding-inline: var(--k-space-1);
+  border-radius: var(--k-radius-full);
+  color: var(--k-text-secondary);
+  font-weight: var(--k-weight-medium);
+}
+.k-evcal__day[data-holiday] .k-evcal__date { color: var(--k-text-error); }
+.k-evcal__day[data-today] .k-evcal__date { background: var(--k-bg-brand); color: var(--k-text-on-brand); }
+
+.k-evcal__event {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  padding: 1px var(--k-space-1_5);
+  border: 0;
+  border-inline-start: 3px solid var(--_ev-fg, var(--k-text-brand));
+  border-radius: var(--k-radius-sm);
+  background: var(--_ev-bg, var(--k-bg-brand-subtle));
+  color: var(--k-text-primary);
+  font: inherit;
+  font-size: var(--k-text-xs);
+  line-height: var(--k-leading-snug);
+  text-align: start;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.k-evcal__event:hover { filter: brightness(0.97); }
+.k-evcal__event:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-evcal__event-time { color: var(--k-text-tertiary); margin-inline-end: var(--k-space-1); }
+.k-evcal__more { align-self: flex-start; padding: 0 var(--k-space-1); border: 0; border-radius: var(--k-radius-sm); background: transparent; color: var(--k-text-tertiary); font: inherit; font-size: var(--k-text-xs); font-weight: var(--k-weight-medium); cursor: pointer; }
+.k-evcal__more:hover { color: var(--k-text-primary); background: var(--k-bg-hover); }
+[data-tone="success"] { --_ev-bg: var(--k-bg-success-subtle); --_ev-fg: var(--k-text-success); }
+[data-tone="warning"] { --_ev-bg: var(--k-bg-warning-subtle); --_ev-fg: var(--k-text-warning); }
+[data-tone="error"] { --_ev-bg: var(--k-bg-error-subtle); --_ev-fg: var(--k-text-error); }
+[data-tone="info"] { --_ev-bg: var(--k-bg-info-subtle); --_ev-fg: var(--k-text-info); }
+[data-tone="neutral"] { --_ev-bg: var(--k-bg-tertiary); --_ev-fg: var(--k-text-tertiary); }
+
+/* نمای هفته: ستون ساعت و هفت ستون روز؛ رویدادهای ساعت‌دار با top و height جا می‌گیرند */
+.k-evcal__wk { display: grid; grid-template-columns: 3.5rem repeat(7, minmax(0, 1fr)); }
+.k-evcal__wk-head { padding: var(--k-space-2) var(--k-space-1); border-block-end: 1px solid var(--_line); border-inline-start: 1px solid var(--_line); background: var(--k-bg-secondary); text-align: center; }
+.k-evcal__wk-head:first-child { border-inline-start: 0; }
+.k-evcal__wk-head[data-today] { color: var(--k-text-brand); font-weight: var(--k-weight-semibold); }
+.k-evcal__wk-allday { display: grid; gap: var(--k-space-0_5); align-content: start; min-block-size: 2rem; padding: var(--k-space-1); border-block-end: 1px solid var(--_line); border-inline-start: 1px solid var(--_line); }
+.k-evcal__wk-label { padding: var(--k-space-1); border-block-end: 1px solid var(--_line); color: var(--k-text-tertiary); font-size: var(--k-text-xs); text-align: center; }
+.k-evcal__wk-body { position: relative; display: contents; }
+.k-evcal__hours { display: grid; grid-auto-rows: var(--k-evcal-hour, var(--k-evcal-hour-default)); }
+.k-evcal__hour { padding-inline: var(--k-space-1); color: var(--k-text-quaternary); font-size: var(--k-text-xs); translate: 0 -0.6em; text-align: center; }
+.k-evcal__col { position: relative; border-inline-start: 1px solid var(--_line); background-image: repeating-linear-gradient(to bottom, var(--_line) 0 1px, transparent 1px var(--k-evcal-hour, var(--k-evcal-hour-default))); }
+.k-evcal__col .k-evcal__event { position: absolute; inset-inline: 2px; inline-size: auto; white-space: normal; }
+
+@container (max-width: 40rem) {
+  .k-evcal__day { min-block-size: 4rem; }
+  .k-evcal__event-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+  .k-evcal__event { block-size: 6px; padding: 0; border-inline-start-width: 0; background: var(--_ev-fg, var(--k-text-brand)); }
+}
+
+@media (forced-colors: active) {
+  .k-evcal__grid, .k-evcal__day, .k-evcal__weekday { border-color: CanvasText; }
+  .k-evcal__day[data-today] .k-evcal__date { outline: 2px solid Highlight; }
+  .k-evcal__event { border: 1px solid CanvasText; }
+}

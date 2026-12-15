@@ -37,14 +37,19 @@
     "date-picker": 8400,
     "date-range-picker": 7300,
     "date-tile": 2400,
+    "date-time-picker": 10600,
     "dialog": 1900,
+    "diff-viewer": 3700,
     "drawer": 1800,
     "dropdown-menu": 1700,
     "economic-code-input": 5300,
+    "emoji-picker": 12900,
     "empty-state": 1600,
+    "event-calendar": 6600,
     "field": 1200,
     "file-upload": 5000,
     "gantt": 5100,
+    "hover-card": 1600,
     "iban-input": 6400,
     "image-cropper": 4200,
     "infinite-scroll": 1900,
@@ -52,11 +57,13 @@
     "input": 3200,
     "invoice": 4800,
     "iran-map": 7900,
+    "json-viewer": 2900,
     "kanban": 4600,
     "keyboard-fix-input": 4300,
     "landline-input": 5500,
     "legal-id-input": 4700,
     "lightbox": 3500,
+    "mention-input": 4900,
     "meter": 2300,
     "misc": 400,
     "mobile-input": 5400,
@@ -84,6 +91,7 @@
     "radio": 1300,
     "rating": 2100,
     "relative-time": 2400,
+    "result": 2500,
     "rich-text-editor": 5400,
     "sayad-input": 4900,
     "scheduler": 5900,
@@ -100,6 +108,7 @@
     "stepper": 1800,
     "streaming-text": 1000,
     "swatch-group": 1000,
+    "table-of-contents": 1800,
     "tabs": 1400,
     "tag-input": 3400,
     "tax-id-input": 4100,
@@ -108,11 +117,14 @@
     "time-picker": 7700,
     "timeline": 2700,
     "toast": 2300,
+    "toggle": 1800,
+    "toolbar": 2700,
     "tooltip": 1600,
     "tour": 2600,
     "tree-view": 1400,
     "virtual-list": 2100,
     "modal": 500,
+    "roving": 800,
     "use-form": 11600,
     "xlsx": 3600
   },
@@ -124,7 +136,7 @@
     "map": 38800,
     "calendar": 16500,
     "time": 14500,
-    "display": 14300,
+    "display": 14800,
     "overlay": 13800,
     "menu": 3500,
     "controls": 14600,
@@ -158,10 +170,10 @@
     "react-three": 5400
   },
   "css": {
-    "all": 73800
+    "all": 77000
   },
   "core": {
     "react": 700,
-    "english": 13600
+    "english": 14500
   }
 }

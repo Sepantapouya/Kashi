@@ -752,6 +752,132 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     ],
     api: [["element.go(n)", "رفتن به اسلاید n (از صفر)"], ["kashi-change", "detail: { index }"]],
   },
+  "/docs/components/toggle-group/": {
+    tags: ["kashi-toggle-group", "kashi-toggle"],
+    module: "interaction",
+    html: `<kashi-toggle-group type="multiple" label="قالب‌بندی متن" value="bold">
+  <kashi-toggle value="bold" icon-only label="پررنگ"><b>ب</b></kashi-toggle>
+  <kashi-toggle value="italic" icon-only label="کج">ک</kashi-toggle>
+  <kashi-toggle value="underline" icon-only label="زیرخط"><u>ز</u></kashi-toggle>
+</kashi-toggle-group>
+<kashi-toggle variant="outline">سنجاق</kashi-toggle>`,
+    items: [["kashi-toggle-group", "گروه با انتخاب تکی یا چندتایی"], ["kashi-toggle", "دکمهٔ تغییر وضعیت"]],
+    attrs: [["type", "single | multiple", "", "روی گروه"], ["value", "مقدارها با «,»", "", "روی گروه"], ["label", "متن", "", "نام گروه یا نام دکمهٔ آیکونی"], ["variant", "separate | attached (گروه)، ghost | outline (دکمه)", "", ""], ["required", "بولی", "", "single: همیشه یکی روشن"], ["pressed", "بولی", "", "روی دکمهٔ تنها"], ["icon-only / size / disabled", "", "", ""]],
+    api: [["kashi-change", "گروه: detail: { value }، دکمهٔ تنها: { pressed }"], ["element.value", "گروه: رشته یا null، یا آرایه در multiple"]],
+  },
+  "/docs/components/toolbar/": {
+    tags: ["kashi-toolbar", "kashi-menubar"],
+    module: "interaction",
+    html: `<kashi-menubar label="منوی ویرایشگر" menus='[{"label":"فایل","items":[{"label":"سند تازه","shortcut":"Ctrl+N"},{"label":"ذخیره","shortcut":"Ctrl+S"}]},{"label":"ویرایش","items":[{"label":"برگرداندن","shortcut":"Ctrl+Z"},"separator",{"label":"پیدا کردن"}]}]'></kashi-menubar>
+<kashi-toolbar label="قالب‌بندی متن">
+  <button class="k-btn k-btn--tertiary k-btn--sm">برگرداندن</button>
+  <div class="k-toolbar__separator" role="separator"></div>
+  <kashi-toggle value="bold" icon-only label="پررنگ" size="sm"><b>ب</b></kashi-toggle>
+  <kashi-toggle value="italic" icon-only label="کج" size="sm">ک</kashi-toggle>
+  <div class="k-toolbar__spacer"></div>
+  <button class="k-btn k-btn--primary k-btn--sm">انتشار</button>
+</kashi-toolbar>`,
+    items: [["kashi-toolbar", "نوار ابزار با پیمایش کلیدهای جهت"], ["kashi-menubar", "نوار منو از JSON"]],
+    attrs: [["label", "متن", "", "نام نوار (لازم)"], ["orientation", "horizontal | vertical", "horizontal", "نوار ابزار"], ["plain", "بولی", "", "نوار ابزار بدون قاب"], ["menus", "JSON", "", "منوها: [{ label, items: [{ label, value?, shortcut?, checked?, disabled?, href? } | \"separator\"] }]"]],
+    api: [["kashi-select", "نوار منو: detail: { menu, index, value, item }"], ["element.menus", "منوها با JavaScript"]],
+  },
+  "/docs/components/hover-card/": {
+    tags: ["kashi-hover-card"],
+    module: "interaction",
+    html: `<kashi-hover-card label="پروفایل عطیه عبائیان">
+  <a href="#atiyeh">عطیه عبائیان</a>
+  <div slot="card">
+    <p class="k-hovercard__title">عطیه عبائیان</p>
+    <p class="k-hovercard__body">طراح محصول. عضو تیم از مهر ۱۴۰۲.</p>
+  </div>
+</kashi-hover-card>`,
+    note: "اولین فرزند باز کننده است و `<div slot=\"card\">` (یا `<template>`) محتوای کارت.",
+    attrs: [["placement", "top | bottom | start | end", "bottom", ""], ["open-delay / close-delay", "میلی‌ثانیه", "500 / 300", ""], ["label", "متن", "", "نام کارت"], ["disabled", "بولی", "", ""]],
+    api: [["kashi-toggle", "detail: { open }"]],
+  },
+  "/docs/components/result/": {
+    tags: ["kashi-result"],
+    module: "interaction",
+    html: `<kashi-result status="payment-success" card>
+  <div slot="actions">
+    <button class="k-btn k-btn--primary">مشاهدهٔ سفارش</button>
+    <button class="k-btn k-btn--secondary">بازگشت به فروشگاه</button>
+  </div>
+</kashi-result>`,
+    note: "فرزندان با `slot=\"details\"`، `slot=\"actions\"` و `slot=\"extra\"` جای خود می‌نشینند.",
+    attrs: [["status", "success | error | info | warning | payment-success | payment-failed | 404 | 403 | 500", "", "لازم"], ["heading", "متن", "متن وضعیت", ""], ["description", "متن", "متن وضعیت", "خالی یعنی بدون توضیح"], ["heading-level", "1 تا 4", "2", ""], ["size", "sm | md", "md", ""], ["card", "بولی", "", "با قاب"]],
+  },
+  "/docs/components/table-of-contents/": {
+    tags: ["kashi-toc"],
+    module: "interaction",
+    html: `<kashi-toc container="main" headings="h2, h3" offset="64" sticky></kashi-toc>`,
+    note: "فهرست از headingهای `container` ساخته می‌شود؛ یا `element.items = [{ id, label, level }]`.",
+    attrs: [["container", "selector", "main", ""], ["headings", "selector", "h2, h3", ""], ["heading", "متن", "در این صفحه", "عنوان فهرست"], ["offset", "پیکسل", "0", "ارتفاع سرتیتر ثابت"], ["scroll-root", "selector", "", "جعبهٔ اسکرول‌شونده؛ پیش‌فرض صفحه"], ["sticky / plain", "بولی", "", ""]],
+    api: [["kashi-change", "detail: { id } بخش فعال"], ["element.items", "بخش‌ها با JavaScript"]],
+  },
+  "/docs/components/mention-input/": {
+    tags: ["kashi-mention-input"],
+    module: "compose",
+    html: `<kashi-mention-input id="mention-demo" label="نظر" placeholder="با @ کسی را خبر کنید"></kashi-mention-input>
+<script>
+  document.getElementById("mention-demo").options = [
+    { id: "u1", label: "عطیه_عبائیان", description: "طراح محصول", keywords: ["atiyeh"] },
+    { id: "u2", label: "سپنتا_پویا", description: "توسعه‌دهندهٔ ارشد", keywords: ["sepanta"] },
+  ];
+</script>`,
+    note: "افراد با `element.options`: آرایه یا تابعی که Promise برمی‌گرداند.",
+    attrs: [...FIELD, ["trigger", "نویسه", "@", ""], ["rows", "عدد", "3", ""]],
+    api: [["kashi-change", "detail: { value, mentions }"], ["kashi-mention", "detail: { option }"], ["element.options", "افراد"], ["element.mentions", "اشاره‌هایی که در متن هستند"]],
+  },
+  "/docs/components/emoji-picker/": {
+    tags: ["kashi-emoji-picker"],
+    module: "compose",
+    html: `<kashi-emoji-picker inline></kashi-emoji-picker>`,
+    attrs: [["categories", "دسته‌ها با «,»", "همه", "smileys,people,nature,food,…"], ["recent-key", "کلید localStorage", "kashi-emoji-recent", "خالی یعنی بدون «اخیر»"], ["inline", "بولی", "", "بدون سایه"]],
+    api: [["kashi-select", "detail: { emoji, name, item }"], ["element.items", "فهرست سفارشی"]],
+  },
+  "/docs/components/date-time-picker/": {
+    tags: ["kashi-date-time-picker"],
+    module: "compose",
+    html: `<kashi-date-time-picker label="زمان نوبت" min-time="08:00" max-time="20:00" step="30" name="appointment"></kashi-date-time-picker>`,
+    note: "از `kashi-date-picker` و `kashi-time-input` ساخته شده؛ مقدار رشتهٔ محلی مثل `2026-12-15T10:30` است.",
+    attrs: [["label", "متن", "", "عنوان گروه (legend)"], ["value", "YYYY-MM-DDTHH:MM", "", ""], ["min / max", "YYYY-MM-DD", "", "بازهٔ تاریخ"], ["min-time / max-time", "HH:MM", "", "ساعت کاری"], ["step", "دقیقه", "15", ""], ["default-time", "HH:MM", "09:00", ""], ["name / required / disabled / hint / error / digits", "", "", ""]],
+    api: [["kashi-change", "detail: { value, date }"], ["element.valueAsDate", "همان مقدار به شکل Date"]],
+  },
+  "/docs/components/event-calendar/": {
+    tags: ["kashi-event-calendar"],
+    module: "compose",
+    html: `<kashi-event-calendar date="2026-12-15" events='[{"id":"e1","title":"جلسهٔ هفتگی تیم","start":"2026-12-15T10:00","end":"2026-12-15T11:00"},{"id":"e2","title":"دمو برای مشتری","start":"2026-12-16T14:00","tone":"success"},{"id":"e3","title":"سفر کاری شیراز","start":"2026-12-18","end":"2026-12-20","allDay":true,"tone":"info"}]'></kashi-event-calendar>`,
+    note: "نمای هفتهٔ نسخهٔ HTML فهرست روزبه‌روز است؛ نمای ساعت‌به‌ساعت فقط در React است.",
+    attrs: [["events", "JSON", "", "[{ id, title, start, end?, allDay?, tone? }]"], ["view", "month | week", "month", ""], ["date", "YYYY-MM-DD", "امروز", "ماه یا هفتهٔ نمایش"], ["holidays", "بولی", "true", "تعطیلات رسمی"], ["max-per-day", "عدد", "3", ""], ["heading-level", "2 تا 4", "2", ""]],
+    api: [["kashi-date-click", "detail: { date, value }"], ["kashi-event-click", "detail: { event }"], ["kashi-date-change", "detail: { date, value } ماه عوض شد"], ["element.events", "رویدادها با JavaScript"]],
+  },
+  "/docs/components/diff-viewer/": {
+    tags: ["kashi-diff-viewer"],
+    module: "compose",
+    html: `<kashi-diff-viewer heading="settings.json" layout="split">
+  <template data-before>
+"version": "1.4.0",
+"currency": "IRR",
+"timeout": 30</template>
+  <template data-after>
+"version": "1.5.0",
+"currency": "IRR",
+"timeout": 45,
+"retry": 2</template>
+</kashi-diff-viewer>`,
+    note: "متن‌ها در دو `<template data-before>` و `<template data-after>` یا با `element.oldText` و `element.newText` (نام‌های before و after متدهای DOM هستند).",
+    attrs: [["heading", "متن", "", ""], ["layout", "unified | split", "unified", ""], ["context", "عدد یا all", "3", ""], ["ignore-whitespace", "بولی", "", ""], ["line-numbers", "false", "", "پنهان کردن شمارهٔ خط"]],
+    api: [["element.oldText / newText", "دو متن"]],
+  },
+  "/docs/components/json-viewer/": {
+    tags: ["kashi-json-viewer"],
+    module: "compose",
+    html: `<kashi-json-viewer heading="GET /api/orders/12" expand-depth="2">{"id": 12, "status": "paid", "items": [{"sku": "KSH-101", "qty": 2}], "coupon": null}</kashi-json-viewer>`,
+    note: "متن JSON داخل عنصر یا در ویژگی `json`؛ یا داده با `element.data`.",
+    attrs: [["json", "متن JSON", "", ""], ["heading", "متن", "", ""], ["expand-depth", "عدد", "1", ""], ["root-name", "متن", "$", ""], ["no-copy / no-controls", "بولی", "", ""]],
+    api: [["kashi-copy", "detail: { path }"], ["element.data", "داده با JavaScript"]],
+  },
   "/docs/components/tree-view/": {
     tags: ["kashi-tree-view"],
     module: "nav",

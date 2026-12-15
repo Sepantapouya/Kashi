@@ -1,0 +1,69 @@
+---
+layout: ../../../layouts/Docs.astro
+title: انتخاب اموجی
+description: "انتخاب اموجی با جستجوی فارسی («قلب»، «هندوانه»، «تشکر»)، نام فارسی برای صفحه‌خوان، دسته‌ها و اموجی‌های اخیر."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { EmojiDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { EmojiPicker } from "@kashi-ui/react";
+import { emojiList, searchEmoji } from "@kashi-ui/persian";
+```
+
+نزدیک ۴۰۰ اموجی پرکاربرد با نام و واژه‌های جستجوی فارسی. جستجو از همان موتور جستجوی فارسی کاشی است: «خنده»، «خنده‌دار» و «خنده دار» یکی‌اند و انگلیسی (`heart`، `fire`) هم کار می‌کند.
+
+## نمونه
+
+<Demo html={false} code={`<EmojiPicker inline onSelect={(e) => setText((t) => t + e.emoji)} />
+
+// داخل Popover کنار دکمهٔ اموجی:
+<Popover content={<EmojiPicker autoFocus onSelect={insert} />}>
+  <Button variant="tertiary" iconOnly aria-label="اموجی">😊</Button>
+</Popover>`}>
+  <EmojiDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["onSelect", "(item: EmojiItem) => void", "", "{ emoji, name, en, keywords, category }"],
+  ["categories", "EmojiCategory[]", "همه", "smileys, people, nature, food, activity, travel, objects, symbols, flags"],
+  ["recentKey", "string | false", "\"kashi-emoji-recent\"", "کلید localStorage اموجی‌های اخیر؛ false یعنی بدون «اخیر»"],
+  ["recentLimit", "number", "24", ""],
+  ["items", "EmojiItem[]", "", "فهرست سفارشی به‌جای فهرست کاشی"],
+  ["inline", "boolean", "false", "بدون سایه، برای جای ثابت در صفحه"],
+  ["autoFocus", "boolean", "false", "فوکوس اول روی جستجو"],
+]} />
+
+`emojiList()` و `searchEmoji(query, list)` در `@kashi-ui/persian` بدون رابط هم در دسترس‌اند، مثلاً برای پیشنهاد اموجی هنگام نوشتن «:قلب».
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-emoji-cell", "2.25rem", "اندازهٔ هر خانه"],
+  ["--k-emoji-width", "20rem", "پهنای پنجره"],
+  ["--k-emoji-height", "18rem", "ارتفاع بخش اموجی‌ها"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>↓</kbd> در جستجو | رفتن به اولین اموجی |
+| <kbd>Enter</kbd> در جستجو | انتخاب اولین نتیجه |
+| کلیدهای جهت | حرکت در شبکه (در RTL <kbd>←</kbd> بعدی است)؛ <kbd>↑</kbd> از ردیف اول به جستجو برمی‌گردد |
+| <kbd>Home</kbd> / <kbd>End</kbd> | اولین و آخرین اموجی |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | انتخاب |
+
+## دسترس‌پذیری
+
+- هر اموجی دکمه‌ای با نام فارسی است («قلب قرمز»)؛ صفحه‌خوان نام یونیکد انگلیسی را نمی‌خواند. پس از انتخاب «قلب قرمز انتخاب شد» اعلام می‌شود.
+- فقط یک اموجی در ترتیب Tab است؛ شبکه با کلیدهای جهت پیمایش می‌شود و هر دسته یک بخش با عنوان است.
+- تعداد نتیجه‌های جستجو با `aria-live` گفته می‌شود و دکمه‌های دسته نام کامل («غذا و نوشیدنی») دارند.
+
+## راست‌به‌چپ و فارسی
+
+- نام‌ها و واژه‌های جستجو فارسی محاوره‌ای‌اند («دمت گرم»، «مرسی»، «تولدت مبارک»)، نه ترجمهٔ لفظی نام یونیکد.
+- با `KashiProvider locale="en"` نام‌ها و دسته‌ها انگلیسی می‌شوند.

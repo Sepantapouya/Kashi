@@ -1,0 +1,52 @@
+/* دکمهٔ تغییر وضعیت (Toggle) و گروه آن — مثل «پررنگ» و «کج» در نوار ابزار ویرایشگر.
+ * فرقش با SegmentedControl: آنجا یکی از چند گزینه همیشه انتخاب است (مثل زبانه)؛ اینجا هر دکمه روشن یا خاموش است
+ * و در گروه چندتایی چند دکمه با هم روشن می‌شوند. وضعیت با aria-pressed خوانده می‌شود.
+ * k-toggle--sm | k-toggle--icon (مربعی، فقط آیکون) | k-toggle-group--attached (چسبیده با یک قاب)
+ * متغیرها: --k-toggle-size  --k-toggle-on-bg  --k-toggle-on-fg
+ */
+.k-toggle {
+  --_h: var(--k-toggle-size, var(--k-toggle-size-md));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--k-space-1_5);
+  block-size: var(--_h);
+  min-inline-size: var(--_h);
+  padding-inline: var(--k-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--k-radius-control);
+  background: transparent;
+  color: var(--k-text-secondary);
+  font: inherit;
+  font-size: var(--k-text-sm);
+  font-weight: var(--k-weight-medium);
+  cursor: pointer;
+  transition: background-color var(--k-duration-fast), color var(--k-duration-fast), box-shadow var(--k-duration-fast);
+}
+.k-toggle svg { inline-size: 1.125rem; block-size: 1.125rem; flex-shrink: 0; }
+.k-toggle:hover { background: var(--k-bg-hover); color: var(--k-text-primary); }
+.k-toggle:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-toggle[aria-pressed="true"] { background: var(--k-toggle-on-bg, var(--k-bg-active)); color: var(--k-toggle-on-fg, var(--k-text-primary)); }
+.k-toggle:is(:disabled, [aria-disabled="true"]) { color: var(--k-text-quaternary); background: transparent; cursor: not-allowed; }
+.k-toggle--sm { --_h: var(--k-toggle-size, var(--k-toggle-size-sm)); padding-inline: var(--k-space-2); font-size: var(--k-text-xs); }
+.k-toggle--sm svg { inline-size: 1rem; block-size: 1rem; }
+.k-toggle--icon { padding-inline: 0; inline-size: var(--_h); }
+.k-toggle--outline { border-color: var(--k-border-control); background: var(--k-bg-elevated); }
+
+/* گروه: role="group"، فقط یک دکمه در Tab (roving tabindex) و پیمایش با کلیدهای جهت */
+.k-toggle-group { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-1); }
+.k-toggle-group--vertical { flex-direction: column; align-items: stretch; }
+.k-toggle-group--attached {
+  gap: 0;
+  padding: var(--k-space-0_5);
+  border: 1px solid var(--k-border-control);
+  border-radius: calc(var(--k-radius-control) + var(--k-space-0_5));
+  background: var(--k-bg-elevated);
+}
+.k-toggle-group--attached .k-toggle { border-radius: calc(var(--k-radius-control) - 2px); }
+
+@media (forced-colors: active) {
+  .k-toggle[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .k-toggle-group--attached { border-color: CanvasText; }
+}
+@media (prefers-reduced-motion: reduce) { .k-toggle { transition: none; } }

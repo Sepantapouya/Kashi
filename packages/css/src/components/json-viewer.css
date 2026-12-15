@@ -1,0 +1,42 @@
+/* نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.
+ * role="tree": ↑↓ بین گره‌ها، → و ← باز و بسته (در محتوای LTR)، Home/End، * همه را باز می‌کند.
+ * رنگ نوع مقدار (رشته، عدد، بولی، null) با توکن‌هاست و همیشه LTR است. مسیر هر گره (مثل user.roles[0]) کپی می‌شود.
+ * متغیرها: --k-json-indent  --k-json-max-height
+ */
+.k-json { border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); overflow: hidden; }
+.k-json__toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); padding: var(--k-space-1_5) var(--k-space-2); border-block-end: 1px solid var(--k-border-secondary); background: var(--k-bg-secondary); font-size: var(--k-text-xs); }
+.k-json__title { margin: 0; margin-inline-end: auto; padding-inline: var(--k-space-1); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
+.k-json__tree { max-block-size: var(--k-json-max-height, var(--k-json-max-height-default)); margin: 0; padding: var(--k-space-2) 0; overflow: auto; direction: ltr; font-family: var(--k-font-mono); font-size: var(--k-text-xs); line-height: var(--k-leading-normal); list-style: none; }
+.k-json__tree [role="group"] { margin: 0; padding: 0; list-style: none; }
+.k-json__row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--k-space-1);
+  padding-block: 1px;
+  padding-inline: calc(var(--k-space-3) + var(--_depth, 0) * var(--k-json-indent, var(--k-json-indent-default))) var(--k-space-3);
+  outline: none;
+  cursor: default;
+}
+.k-json__row:hover { background: var(--k-bg-hover); }
+[role="treeitem"]:focus-visible > .k-json__row { box-shadow: inset var(--k-ring-brand); }
+.k-json__twisty { display: inline-grid; place-items: center; inline-size: 1rem; block-size: 1rem; flex-shrink: 0; color: var(--k-text-tertiary); transition: rotate var(--k-duration-fast); cursor: pointer; }
+.k-json__twisty svg { inline-size: 0.75rem; block-size: 0.75rem; }
+[aria-expanded="true"] > .k-json__row .k-json__twisty { rotate: 90deg; }
+.k-json__key { color: var(--k-text-brand); }
+.k-json__punct { color: var(--k-text-quaternary); }
+.k-json__string { color: var(--k-text-success); overflow-wrap: anywhere; }
+.k-json__number { color: var(--k-text-info); }
+.k-json__boolean { color: var(--k-text-warning); }
+.k-json__null { color: var(--k-text-tertiary); }
+.k-json__summary { color: var(--k-text-tertiary); font-family: var(--k-font-sans); }
+.k-json__copy { margin-inline-start: auto; padding: 0 var(--k-space-1); border: 0; border-radius: var(--k-radius-sm); background: transparent; color: var(--k-text-quaternary); font: inherit; font-family: var(--k-font-sans); cursor: pointer; opacity: 0; }
+.k-json__row:hover .k-json__copy, .k-json__copy:focus-visible { opacity: 1; }
+.k-json__copy:hover { color: var(--k-text-primary); background: var(--k-bg-tertiary); }
+.k-json__copy:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-json__error { padding: var(--k-space-4); color: var(--k-text-error); font-size: var(--k-text-sm); }
+
+@media (forced-colors: active) {
+  .k-json { border-color: CanvasText; }
+  .k-json__copy { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) { .k-json__twisty { transition: none; } }

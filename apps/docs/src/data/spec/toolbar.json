@@ -1,0 +1,216 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/toolbar/anatomy-light.webp",
+  "ratio": "448 / 174",
+  "dark": "/spec/toolbar/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "نوار ابزار",
+   "box": {
+    "x": 0.17870231405535583,
+    "y": 0.367816091954023,
+    "w": 0.6425953718892883,
+    "h": 0.26436781609195403
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 4,
+     "tokens": [
+      "--k-space-1"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-1)"
+    },
+    {
+     "k": "gap",
+     "value": 4,
+     "tokens": [
+      "--k-space-1"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1)"
+    },
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [
+      "--k-radius-lg"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-lg)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-secondary)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "جداکننده",
+   "box": {
+    "x": 0.6134515374681512,
+    "y": 0.41954022988505746,
+    "w": 0.002233778925691948,
+    "h": 0.16091954022988506
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 1,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 1px"
+    },
+    {
+     "k": "height",
+     "value": 28,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "bg",
+     "value": [
+      213,
+      217,
+      226,
+      255
+     ],
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-border-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#d5d9e2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "دکمهٔ تغییر وضعیت",
+   "box": {
+    "x": 0.5241003804404732,
+    "y": 0.40804597701149425,
+    "w": 0.07148092562214234,
+    "h": 0.1839080459770115
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 32,
+     "tokens": [
+      "--k-toggle-size-md"
+     ],
+     "hooks": [],
+     "source": "block-size: var(--k-toggle-size-md)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#eceef2",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#000000"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/toolbar/state-default-light.webp",
+    "dark": "/spec/toolbar/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/toolbar/state-focus-light.webp",
+    "dark": "/spec/toolbar/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "menubar",
+   "img": {
+    "light": "/spec/toolbar/state-menubar-light.webp",
+    "dark": "/spec/toolbar/state-menubar-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "keyboard",
+   "dur": 3,
+   "src": {
+    "light": {
+     "webm": "/spec/toolbar/motion-keyboard-light.webm",
+     "mp4": "/spec/toolbar/motion-keyboard-light.mp4",
+     "poster": "/spec/toolbar/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/toolbar/motion-keyboard-dark.webm",
+     "mp4": "/spec/toolbar/motion-keyboard-dark.mp4",
+     "poster": "/spec/toolbar/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 32,
+   "h": 32
+  }
+ },
+ "bytes": 110246
+}

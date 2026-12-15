@@ -10,6 +10,7 @@ import {
   NumberInput, OtpInput, Pagination, PasswordStrength, PlateInput, PostalCodeInput, PriceInput, Progress, Radio, RadioGroup, Rating,
   SegmentedControl, Select, Skeleton, Slider, StatCard, Stepper, Switch, Tab, TabList, Tabs, TagInput, Textarea, Timeline,
   PriceRange, SwatchGroup, QRCode, WeekdayPicker, TimeClock,
+  Result, Toggle, ToggleGroup, DiffViewer, JsonViewer, TableOfContents,
 } from "@kashi-ui/react";
 
 const I = ({ d }: { d: IconName }) => <Icon name={d} />;
@@ -263,6 +264,82 @@ export const previews: Record<string, ReactNode> = {
   "multi-select": <Box cls="pv--field"><div className="k-tag-input"><span className="k-badge k-badge--brand">سارا محمدی</span><span className="k-badge k-badge--brand">علی رضایی</span></div><ul className="k-listbox k-listbox--inline pv-list k-multiselect"><li className="k-option" data-active=""><span className="k-multiselect__box" /><span className="k-option__body"><span>مینا احمدی</span></span></li></ul></Box>,
   "inline-edit": <Box><span className="k-inline-edit"><span className="k-inline-edit__view pv-ie"><strong>بازطراحی فروشگاه</strong><I d="edit" /></span></span></Box>,
   landline: <Box cls="pv--field"><Input aria-label="تلفن" defaultValue="۰۲۱ ۸۸۷۷ ۶۶۵۵" dir="ltr" addonEnd={<span className="k-input__meta">تهران</span>} /></Box>,
+  "toggle-group": (
+    <Box>
+      <ToggleGroup type="multiple" defaultValue={["b"]} aria-label="قالب‌بندی">
+        <Toggle value="b" iconOnly aria-label="پررنگ"><b>ب</b></Toggle>
+        <Toggle value="i" iconOnly aria-label="کج">ک</Toggle>
+        <Toggle value="u" iconOnly aria-label="زیرخط"><u>ز</u></Toggle>
+      </ToggleGroup>
+    </Box>
+  ),
+  toolbar: (
+    <Box>
+      <div className="k-menubar" role="presentation">
+        {["فایل", "ویرایش", "نما"].map((m, i) => <span key={m} className="k-menubar__item"><span className="k-menubar__trigger" aria-expanded={i === 1}>{m}</span></span>)}
+      </div>
+    </Box>
+  ),
+  "hover-card": (
+    <Box>
+      <div className="k-hovercard pv-static" style={{ inlineSize: "13rem" }}>
+        <div className="k-hovercard__header"><Avatar name="عطیه عبائیان" size="md" /><div><p className="k-hovercard__title">عطیه عبائیان</p><p className="k-hovercard__meta">طراح محصول</p></div></div>
+      </div>
+    </Box>
+  ),
+  result: <Box><Result status="payment-success" size="sm" description={null} headingLevel={3} /></Box>,
+  "table-of-contents": <Box><TableOfContents title={null} items={[{ id: "pv-a", label: "معرفی" }, { id: "pv-b", label: "نصب" }, { id: "pv-c", label: "با npm", level: 2 }]} /></Box>,
+  "mention-input": (
+    <Box cls="pv--field">
+      <div className="k-mention" style={{ inlineSize: "14rem" }}>
+        <div className="k-input k-input--textarea"><span className="k-input__control" style={{ minBlockSize: "auto" }}>سلام @عطی</span></div>
+        <ul className="k-listbox k-mention__list" role="presentation" style={{ position: "static", marginBlockStart: 4 }}>
+          <li className="k-option" data-active=""><span className="k-option__body"><span>عطیه_عبائیان</span><span className="k-option__desc">طراح محصول</span></span></li>
+        </ul>
+      </div>
+    </Box>
+  ),
+  "emoji-picker": (
+    <Box>
+      <div className="k-emoji k-emoji--inline" style={{ inlineSize: "13rem" }}>
+        <ul className="k-emoji__grid" style={{ padding: 8, margin: 0 }}>
+          {["😀", "😂", "😍", "🙏", "❤️", "🔥", "🍉", "🎉", "👍", "🌹", "☕", "✨"].map((e, i) => <li key={e}><span className="k-emoji__cell" data-active={i === 4 ? "" : undefined}>{e}</span></li>)}
+        </ul>
+        <div className="k-emoji__preview"><span className="k-emoji__preview-glyph">❤️</span><span>قلب قرمز</span></div>
+      </div>
+    </Box>
+  ),
+  "date-time-picker": (
+    <Box cls="pv--field">
+      <div className="k-datetime__row" style={{ inlineSize: "16rem" }}>
+        <div className="k-input"><span className="k-input__control">۱۴۰۵/۰۹/۲۵</span></div>
+        <div className="k-input"><span className="k-input__control">۱۰:۳۰</span></div>
+      </div>
+    </Box>
+  ),
+  "event-calendar": (
+    <Box>
+      <div className="k-evcal" style={{ inlineSize: "15rem" }}>
+        <div className="k-evcal__grid">
+          {[0, 1].map((w) => (
+            <div key={w} className="k-evcal__week">
+              {Array.from({ length: 7 }, (_, d) => {
+                const day = w * 7 + d + 22;
+                return (
+                  <div key={d} className="k-evcal__day" style={{ minBlockSize: "3rem" }} data-today={day === 25 ? "" : undefined} data-holiday={d === 6 ? "" : undefined}>
+                    <span className="k-evcal__date">{toFaDigits(String(day))}</span>
+                    {(day === 25 || day === 30) && <span className="k-evcal__event" data-tone={day === 30 ? "success" : undefined} style={{ blockSize: 6, padding: 0 }} />}
+                  </div>
+                );
+              })}
+            </div>
+          ))}
+        </div>
+      </div>
+    </Box>
+  ),
+  "diff-viewer": <Box><DiffViewer before={'"version": "1.4.0",\n"currency": "IRR"'} after={'"version": "1.5.0",\n"currency": "IRR"'} lineNumbers={false} /></Box>,
+  "json-viewer": <Box><JsonViewer data={{ id: 12, name: "کاشی", tags: ["rtl", "fa"] }} showControls={false} copyPath={false} /></Box>,
 };
 
 const BankIcon = () => <I d="bank" />;

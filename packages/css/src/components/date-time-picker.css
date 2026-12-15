@@ -1,0 +1,11 @@
+/* تاریخ و ساعت با هم (DateTimePicker) — برای نوبت‌دهی و رزرو که هر دو را با هم لازم دارند.
+ * دو فیلد کنار هم زیر یک fieldset با legend: تاریخ شمسی (DatePicker) و ساعت (TimeInput)؛ مقدار یک Date است.
+ * چیدمان شبکه روی .k-datetime__row است، نه روی خود fieldset. در ظرف باریک دو فیلد زیر هم می‌آیند.
+ */
+.k-datetime { min-inline-size: 0; margin: 0; padding: 0; border: 0; container-type: inline-size; inline-size: 100%; }
+.k-datetime__legend { margin-block-end: var(--k-space-1_5); padding: 0; color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
+.k-datetime__row { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); align-items: start; gap: var(--k-space-3); }
+.k-datetime__summary { margin: var(--k-space-1_5) 0 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+@container (max-width: 26rem) {
+  .k-datetime__row { grid-template-columns: minmax(0, 1fr); }
+}

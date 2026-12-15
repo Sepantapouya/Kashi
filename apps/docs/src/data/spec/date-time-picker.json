@@ -1,0 +1,204 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/date-time-picker/anatomy-light.webp",
+  "ratio": "640 / 250",
+  "dark": "/spec/date-time-picker/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.783837890625,
+    "y": 0.255600624024961,
+    "w": 0.091162109375,
+    "h": 0.09784711388455539
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-weight-medium"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-medium)"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "تاریخ",
+   "box": {
+    "x": 0.425,
+    "y": 0.37741029641185647,
+    "w": 0.45,
+    "h": 0.25915756630265213
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 64.890625,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "ساعت",
+   "box": {
+    "x": 0.125,
+    "y": 0.37741029641185647,
+    "w": 0.28125,
+    "h": 0.25915756630265213
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 64.890625,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "خلاصه",
+   "box": {
+    "x": 0.125,
+    "y": 0.6605304212168487,
+    "w": 0.75,
+    "h": 0.08386895475819033
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/date-time-picker/state-empty-light.webp",
+    "dark": "/spec/date-time-picker/state-empty-dark.webp"
+   }
+  },
+  {
+   "key": "value",
+   "img": {
+    "light": "/spec/date-time-picker/state-value-light.webp",
+    "dark": "/spec/date-time-picker/state-value-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/date-time-picker/state-focus-light.webp",
+    "dark": "/spec/date-time-picker/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 224,
+   "h": 38
+  }
+ },
+ "bytes": 66000
+}

@@ -1,0 +1,79 @@
+---
+layout: ../../../layouts/Docs.astro
+title: کارت پیش‌نمایش
+description: "کارت کوچکی که با نگه داشتن ماوس یا فوکوس روی پیوند یا نام کاربر باز می‌شود؛ با تأخیر، ماندگار و بسته‌شدنی با Esc."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { HoverCardDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { HoverCard } from "@kashi-ui/react";
+```
+
+پیش‌نمایش پروفایل، پیوند یا محصول بدون رفتن به صفحهٔ آن. فرقش با [Tooltip](/docs/components/tooltip/): راهنما یک جملهٔ کوتاه است و هیچ‌وقت چیز قابل‌کلیک ندارد؛ کارت پیش‌نمایش محتوای غنی دارد. فرقش با [Popover](/docs/components/popover/): Popover با کلیک باز می‌شود و برای کار است؛ کارت پیش‌نمایش فقط **تکمیلی** است و هر چیزی در آن باید با کلیک روی خود پیوند هم در دسترس باشد (کاربر لمسی hover ندارد).
+
+## نمونه
+
+ماوس را روی نام‌ها نگه دارید یا با <kbd>Tab</kbd> روی آن‌ها بروید.
+
+<Demo html={false} code={`<HoverCard
+  aria-label="پروفایل عطیه عبائیان"
+  content={
+    <>
+      <span className="k-hovercard__header">
+        <Avatar name="عطیه عبائیان" size="lg" />
+        <span>
+          <span className="k-hovercard__title">عطیه عبائیان</span>
+          <span className="k-hovercard__meta" dir="ltr">@atiyeh</span>
+        </span>
+      </span>
+      <span className="k-hovercard__body">طراح محصول. عضو تیم از مهر ۱۴۰۲.</span>
+    </>
+  }
+>
+  <a href="/users/atiyeh">عطیه عبائیان</a>
+</HoverCard>`}>
+  <HoverCardDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["children", "ReactElement", "", "پیوند یا دکمه‌ای که کارت برایش باز می‌شود؛ باید قابل‌فوکوس باشد"],
+  ["content", "ReactNode", "", "محتوای کارت"],
+  ["openDelay", "number", "500", "تأخیر باز شدن با ماوس (میلی‌ثانیه)"],
+  ["closeDelay", "number", "300", "تأخیر بسته شدن، تا ماوس به کارت برسد"],
+  ["placement", "\"top\" | \"bottom\" | \"start\" | \"end\"", "\"bottom\"", "اگر جا نباشد به سمت مقابل می‌رود"],
+  ["open / defaultOpen / onOpenChange", "", "", "کنترل باز بودن"],
+  ["disabled", "boolean", "false", ""],
+  ["aria-label", "string", "", "نام کارت برای صفحه‌خوان"],
+]} />
+
+کلاس‌های آماده برای محتوا: `k-hovercard__header`، `__title`، `__meta`، `__body` و `__footer`؛ روی `<span>` هم بلوکی‌اند. چون پیوند معمولاً وسط یک پاراگراف است، محتوای کارت را با `<span>` بسازید، نه `<div>` و `<p>` (که داخل `<p>` HTML نامعتبر است). کارت فقط در مرورگر ساخته می‌شود و در HTML سرور نیست.
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-hovercard-width", "20rem", "پهنای کارت"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>Tab</kbd> روی پیوند | کارت بی‌درنگ باز می‌شود |
+| <kbd>Esc</kbd> | بستن کارت بدون جابه‌جا کردن فوکوس |
+| <kbd>Enter</kbd> | همان کار همیشگی پیوند |
+
+## دسترس‌پذیری
+
+- مطابق WCAG 1.4.13: کارت با تأخیر باز می‌شود (نه با رد شدن ماوس)، تا رفتن ماوس روی خود کارت باز می‌ماند و با <kbd>Esc</kbd> بسته می‌شود.
+- وقتی کارت باز است، پیوند با `aria-describedby` به آن وصل است و صفحه‌خوان پس از نام پیوند محتوای کارت را می‌خواند.
+- کارت در لایهٔ بالایی (Popover API) است؛ والد دارای `overflow: hidden` آن را نمی‌برد.
+- چیزی که فقط در کارت هست (مثل دکمهٔ «دنبال کردن») برای کاربر لمسی و صفحه‌کلید سخت‌یاب است؛ همان کار را در صفحهٔ مقصد هم بگذارید.
+
+## راست‌به‌چپ و فارسی
+
+- `placement="start"` و `"end"` منطقی‌اند: در RTL «start» سمت راست پیوند است.
+- نام کاربری لاتین را با `dir="ltr"` بنویسید تا @ سر جایش بماند.

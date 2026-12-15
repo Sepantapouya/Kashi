@@ -780,4 +780,56 @@ function buildForms() {
       docs: "form",
     });
   }));
+
+  safe("MentionInput", () => section(root, "Mention input · ورودی با اشاره", "نوشتن @ و انتخاب یک نفر با جستجوی فارسی؛ الگوی combobox روی textarea.", (h) => {
+    componentSet(h, "Mention input", {
+      axes: { State: ["Default", "Open"] },
+      build: (p) => {
+        const open = p.State === "Open";
+        const node = field({ label: "نظر", control: F({ name: "Textarea", dir: "V", w: "fill", h: 96, p: "space/3", radius: "radius/md", fill: "bg-primary", stroke: open ? "border-brand" : "border-input" }, [
+          T(open ? "سلام @س" : "سلام @سپنتا_پویا گزارش آماده است.", { style: "Text sm/Regular", color: "text-primary", w: "fill" }),
+        ]) });
+        if (open) add(node, listbox([{ label: "سپنتا_پویا", description: "توسعه‌دهندهٔ ارشد" }, { label: "تیم_پشتیبانی", description: "گروه · ۶ نفر" }], { active: 0, selected: -1, query: "س" }));
+        return node;
+      },
+      cols: 2,
+      docs: "mention-input",
+    });
+  }));
+
+  safe("EmojiPicker", () => section(root, "Emoji picker · انتخاب اموجی", "جستجوی فارسی («قلب»، «هندوانه»)، دسته‌ها و نام فارسی برای صفحه‌خوان.", (h) => {
+    const rows = { Default: [["😀", "😃", "😄", "😁", "😆", "😅", "🤣", "😂"], ["🙂", "😉", "😊", "😇", "🥰", "😍", "🤩", "😘"], ["👋", "👍", "👏", "🙏", "💪", "🤝", "✌️", "👌"]], Search: [["❤️", "💙", "💜", "🖤", "🤍", "💚", "💛", "🧡"], ["💔", "🥰", "😍", "💕"]] };
+    componentSet(h, "Emoji picker", {
+      axes: { State: ["Default", "Search"] },
+      build: (p) => F({ name: "Emoji picker", dir: "V", gap: 0, w: 320, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover", clip: true }, [
+        F({ name: "Search", dir: "H", p: "space/2", w: "fill" }, [inputBox({ size: "sm", placeholder: "جستجوی اموجی", text: p.State === "Search" ? "قلب" : "", iconStart: "search", w: "fill" })]),
+        p.State === "Default" && F({ name: "Categories", dir: "H", gap: 2, px: "space/2", w: "fill" }, ["🕘", "😀", "👋", "🌿", "🍉", "⚽", "✈️", "💡", "❤️"].map((e, i) => F({ name: "Tab", dir: "H", w: 32, h: 32, align: "center", cross: "center", radius: "radius/md", fill: i === 1 ? "bg-active" : undefined }, [T(e, { style: "Text md/Regular" })]))),
+        F({ name: "Grid", dir: "V", gap: 0, p: "space/2", w: "fill", h: 168 }, rows[p.State].map((r) => F({ name: "Row", dir: "H", gap: 0 }, r.map((e, i) => F({ name: "Cell", dir: "H", w: 36, h: 36, align: "center", cross: "center", radius: "radius/md", fill: i === 0 && r === rows[p.State][0] ? "bg-hover" : undefined }, [T(e, { style: "Text xl/Regular" })]))))),
+        F({ name: "Preview", dir: "H", gap: "space/2", px: "space/3", h: 44, w: "fill", cross: "center", stroke: "border-secondary", sides: [1, 0, 0, 0] }, [T(p.State === "Search" ? "❤️" : "😀", { style: "Text xl/Regular" }), T(p.State === "Search" ? "قلب قرمز" : "خندان", { style: "Text sm/Regular", color: "text-secondary" })]),
+      ].filter(Boolean)),
+      cols: 2,
+      docs: "emoji-picker",
+    });
+  }));
+
+  safe("DateTimePicker", () => section(root, "Date time picker · تاریخ و ساعت", "تاریخ شمسی و ساعت با هم زیر یک legend؛ ساعت کاری و گام دقیقه.", (h) => {
+    componentSet(h, "Date time picker", {
+      axes: { State: ["Empty", "Filled", "Open"] },
+      build: (p) => {
+        const filled = p.State !== "Empty";
+        const node = F({ name: "Date time picker", dir: "V", gap: "space/2", w: 480 }, [
+          T("زمان نوبت", { style: "Text sm/Semibold", color: "text-primary", name: "Legend" }),
+          F({ name: "Row", dir: "H", gap: "space/3", w: "fill" }, [
+            field({ label: "تاریخ", w: 280, control: inputBox({ state: p.State === "Open" ? "Focus" : "Default", text: filled ? "۱۴۰۵/۰۹/۲۴" : "", placeholder: "۱۴۰۳/۰۱/۰۱", end: [I("calendar", 20, "text-tertiary")] }) }),
+            field({ label: "ساعت", w: 184, control: inputBox({ text: filled ? "۱۰:۳۰" : "", placeholder: "۰۹:۳۰", end: [I("clock", 20, "text-tertiary")] }) }),
+          ]),
+          filled && T("۲۴ آذر ۱۴۰۵، ساعت ۱۰:۳۰", { style: "Text xs/Regular", color: "text-tertiary", name: "Summary" }),
+          p.State === "Open" && F({ name: "Calendar", dir: "V", p: "space/3", radius: "radius/lg", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover" }, [jalaliGrid({ selected: 23 })]),
+        ].filter(Boolean));
+        return node;
+      },
+      cols: 3,
+      docs: "date-time-picker",
+    });
+  }));
 }

@@ -333,3 +333,57 @@ export const faInfinite = {
   };
 
 export const faVirtualList = { label: (n: string) => `فهرست ${n} موردی` };
+
+export const faResult = {
+    success: ["عملیات با موفقیت انجام شد", ""],
+    error: ["عملیات انجام نشد", "دوباره امتحان کنید یا با پشتیبانی تماس بگیرید."],
+    info: ["درخواست شما ثبت شد", "نتیجه را به شما اطلاع می‌دهیم."],
+    warning: ["کار با هشدار انجام شد", "جزئیات را بررسی کنید."],
+    paymentSuccess: ["پرداخت موفق", "مبلغ از حساب شما برداشت شد و سفارش ثبت شد."],
+    paymentFailed: ["پرداخت ناموفق", "اگر مبلغی از حساب شما کم شده، تا ۷۲ ساعت آینده به حسابتان برمی‌گردد."],
+    notFound: ["صفحه پیدا نشد", "نشانی را بررسی کنید یا به صفحهٔ اصلی برگردید."],
+    forbidden: ["به این صفحه دسترسی ندارید", "اگر فکر می‌کنید اشتباه شده، از مدیر دسترسی بخواهید."],
+    serverError: ["خطایی در سرور رخ داد", "ما در حال بررسی هستیم؛ چند دقیقهٔ دیگر دوباره امتحان کنید."],
+    code: (c: string) => `خطای ${c}`,
+  };
+
+export const faToc = { label: "در این صفحه", back: "بازگشت به بالا" };
+
+export const faMention = {
+    suggestions: "پیشنهادها", noResults: "کسی با این نام پیدا نشد.", loading: "در حال جستجو…",
+    count: (n: string) => `${n} پیشنهاد؛ با کلیدهای بالا و پایین انتخاب کنید و Enter بزنید.`,
+    mentioned: (name: string) => `${name} اشاره شد.`,
+    hint: "برای اشاره به کسی @ بنویسید.",
+  };
+
+export const faEmoji = {
+    label: "انتخاب اموجی", search: "جستجوی اموجی", noResults: "اموجی‌ای پیدا نشد.", recent: "اخیر",
+    categories: { smileys: "شکلک‌ها", people: "آدم‌ها و دست‌ها", nature: "طبیعت", food: "خوراکی", activity: "فعالیت", travel: "سفر و مکان", objects: "اشیا", symbols: "نمادها", flags: "پرچم‌ها" },
+    picked: (name: string) => `${name} انتخاب شد.`, results: (n: string) => `${n} اموجی پیدا شد.`,
+    open: "افزودن اموجی",
+  };
+
+export const faDateTime = {
+    date: "تاریخ", time: "ساعت", label: "تاریخ و ساعت", needDate: "اول تاریخ را انتخاب کنید.",
+    summary: (date: string, time: string) => `${date}، ساعت ${time}`,
+  };
+
+export const faEventCalendar = {
+    label: "تقویم رویدادها", today: "امروز", prevMonth: "ماه قبل", nextMonth: "ماه بعد", prevWeek: "هفتهٔ قبل", nextWeek: "هفتهٔ بعد",
+    month: "ماه", week: "هفته", view: "نمای تقویم", allDay: "تمام روز", more: (n: string) => `${n} رویداد دیگر`,
+    events: (n: string) => `${n} رویداد`, noEvents: "بدون رویداد", holiday: "تعطیل",
+    event: (title: string, when: string) => `${title}، ${when}`, range: (from: string, to: string) => `از ${from} تا ${to}`,
+  };
+
+export const faDiff = {
+    label: "مقایسهٔ تغییرات", added: "افزوده", removed: "حذف‌شده", unchanged: "بدون تغییر",
+    summary: (add: string, del: string) => `${add} خط افزوده، ${del} خط حذف‌شده`,
+    split: "کنار هم", unified: "یکپارچه", layout: "نمای مقایسه", before: "قبل", after: "بعد",
+    expand: (n: string) => `نمایش ${n} خط بدون تغییر`, noChanges: "دو متن یکسان‌اند.",
+  };
+
+export const faJson = {
+    label: "نمایش JSON", expand: "باز کردن", collapse: "بستن", expandAll: "باز کردن همه", collapseAll: "بستن همه",
+    items: (n: string) => `${n} مورد`, keys: (n: string) => `${n} کلید`, copy: "کپی", copyPath: (p: string) => `کپی مسیر ${p}`,
+    copied: "کپی شد.", invalid: "JSON معتبر نیست.",
+  };

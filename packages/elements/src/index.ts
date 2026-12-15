@@ -42,6 +42,8 @@ import { KashiSignaturePad, KashiImageCropper } from "./capture.js";
 import { KashiGantt } from "./gantt.js";
 import { KashiInvoice } from "./invoice.js";
 import { KashiVirtualList, KashiInfiniteScroll } from "./lists.js";
+import { KashiToggle, KashiToggleGroup, KashiToolbar, KashiMenubar, KashiHoverCard, KashiResult, KashiToc } from "./interaction.js";
+import { KashiMentionInput, KashiEmojiPicker, KashiDateTimePicker, KashiEventCalendar, KashiDiffViewer, KashiJsonViewer } from "./compose.js";
 
 export {
   KashiCardNumber, KashiIban, KashiLandline, KashiLegalId, KashiMobile, KashiNationalId, KashiPostalCode, KashiPrice, KashiSayad, KashiEconomicCode, KashiTaxId,
@@ -68,6 +70,8 @@ export {
   KashiForm,
   KashiBankCard, KashiReceipt, KashiDateTile, KashiBusinessHours,
   KashiSignaturePad, KashiImageCropper, KashiGantt, KashiInvoice, KashiVirtualList, KashiInfiniteScroll,
+  KashiToggle, KashiToggleGroup, KashiToolbar, KashiMenubar, KashiHoverCard, KashiResult, KashiToc,
+  KashiMentionInput, KashiEmojiPicker, KashiDateTimePicker, KashiEventCalendar, KashiDiffViewer, KashiJsonViewer,
 };
 export { KashiDigitsInput } from "./inputs.js";
 /** زبان متن‌های داخلی همهٔ عنصرها: setLocale("en") */
@@ -88,6 +92,8 @@ export type { InvoiceData, InvoicePartyData, InvoiceItemData } from "./invoice.j
 export type { CropAreaDetail } from "./capture.js";
 export type { RichTextTool } from "./rich-text.js";
 export type { FormRule } from "./validate.js";
+export type { MenubarMenuData, MenubarItemData } from "./interaction.js";
+export type { MentionOptionData, CalendarEventData } from "./compose.js";
 
 /** نام همهٔ عنصرها؛ مثلاً برای isCustomElement در Vue */
 export const KASHI_ELEMENTS = [
@@ -115,6 +121,8 @@ export const KASHI_ELEMENTS = [
   "kashi-form",
   "kashi-bank-card", "kashi-receipt", "kashi-date-tile", "kashi-business-hours",
   "kashi-signature-pad", "kashi-image-cropper", "kashi-gantt", "kashi-invoice", "kashi-virtual-list", "kashi-infinite-scroll",
+  "kashi-toggle", "kashi-toggle-group", "kashi-toolbar", "kashi-menubar", "kashi-hover-card", "kashi-result", "kashi-toc",
+  "kashi-mention-input", "kashi-emoji-picker", "kashi-date-time-picker", "kashi-event-calendar", "kashi-diff-viewer", "kashi-json-viewer",
 ] as const;
 
 declare global {
@@ -132,6 +140,19 @@ declare global {
     "kashi-invoice": KashiInvoice;
     "kashi-virtual-list": KashiVirtualList;
     "kashi-infinite-scroll": KashiInfiniteScroll;
+    "kashi-toggle": KashiToggle;
+    "kashi-toggle-group": KashiToggleGroup;
+    "kashi-toolbar": KashiToolbar;
+    "kashi-menubar": KashiMenubar;
+    "kashi-hover-card": KashiHoverCard;
+    "kashi-result": KashiResult;
+    "kashi-toc": KashiToc;
+    "kashi-mention-input": KashiMentionInput;
+    "kashi-emoji-picker": KashiEmojiPicker;
+    "kashi-date-time-picker": KashiDateTimePicker;
+    "kashi-event-calendar": KashiEventCalendar;
+    "kashi-diff-viewer": KashiDiffViewer;
+    "kashi-json-viewer": KashiJsonViewer;
     "kashi-mobile": KashiMobile;
     "kashi-landline": KashiLandline;
     "kashi-card-number": KashiCardNumber;

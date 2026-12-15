@@ -1819,6 +1819,30 @@
    "doc": "پیشنهاد صفحه‌کلید اشتباه و ویرایش نگارشی"
   },
   {
+   "name": "k-datetime",
+   "kind": "block",
+   "doc": "تاریخ و ساعت با هم (DateTimePicker) — برای نوبت‌دهی و رزرو که هر دو را با هم لازم دارند.",
+   "href": "https://kashi.sepantapouya.com/docs/components/date-time-picker/"
+  },
+  {
+   "name": "k-datetime__legend",
+   "kind": "part",
+   "doc": "تاریخ و ساعت با هم (DateTimePicker) — برای نوبت‌دهی و رزرو که هر دو را با هم لازم دارند.",
+   "href": "https://kashi.sepantapouya.com/docs/components/date-time-picker/"
+  },
+  {
+   "name": "k-datetime__row",
+   "kind": "part",
+   "doc": "تاریخ و ساعت با هم (DateTimePicker) — برای نوبت‌دهی و رزرو که هر دو را با هم لازم دارند.",
+   "href": "https://kashi.sepantapouya.com/docs/components/date-time-picker/"
+  },
+  {
+   "name": "k-datetime__summary",
+   "kind": "part",
+   "doc": "تاریخ و ساعت با هم (DateTimePicker) — برای نوبت‌دهی و رزرو که هر دو را با هم لازم دارند.",
+   "href": "https://kashi.sepantapouya.com/docs/components/date-time-picker/"
+  },
+  {
    "name": "k-dialog",
    "kind": "block",
    "doc": "پنجرهٔ گفتگو — روی <dialog> بومی: تلهٔ فوکوس، Esc و غیرفعال شدن پس‌زمینه رایگان",
@@ -1921,6 +1945,86 @@
    "href": "https://kashi.sepantapouya.com/docs/components/dialog/"
   },
   {
+   "name": "k-diff",
+   "kind": "block",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__body",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__code",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__empty",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__expand",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__fold",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__half-start",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__header",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__line",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__no",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__sign",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__stat",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__stat-add",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__stat-del",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__table",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
+   "name": "k-diff__title",
+   "kind": "part",
+   "doc": "نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات."
+  },
+  {
    "name": "k-divider",
    "kind": "block",
    "doc": "جداکننده؛ با متن وسط: <div class=\"k-divider\" role=\"separator\"><span>یا</span></div>",
@@ -1993,6 +2097,78 @@
    "href": "https://kashi.sepantapouya.com/docs/components/file-upload/"
   },
   {
+   "name": "k-emoji",
+   "kind": "block",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji--inline",
+   "kind": "modifier",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__body",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__cell",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__empty",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__grid",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__heading",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__preview",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__preview-glyph",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__search",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__tab",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
+   "name": "k-emoji__tabs",
+   "kind": "part",
+   "doc": "انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/"
+  },
+  {
    "name": "k-empty",
    "kind": "block",
    "doc": "حالت خالی: وقتی داده‌ای برای نمایش نیست",
@@ -2039,6 +2215,138 @@
    "kind": "part",
    "doc": "حالت خالی: وقتی داده‌ای برای نمایش نیست",
    "href": "https://kashi.sepantapouya.com/docs/components/empty-state/"
+  },
+  {
+   "name": "k-evcal",
+   "kind": "block",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__col",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__date",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__day",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__event",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__event-label",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__event-time",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__grid",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__header",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__hour",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__hours",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__more",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__nav",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__title",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__week",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__weekday",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__weekdays",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__wk",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__wk-allday",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__wk-body",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__wk-head",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  {
+   "name": "k-evcal__wk-label",
+   "kind": "part",
+   "doc": "تقویم رویدادها (Event Calendar) — نمای ماه و هفتهٔ شمسی با رویدادها، شروع هفته از شنبه و تعطیلات رسمی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
   },
   {
    "name": "k-field",
@@ -2408,6 +2716,48 @@
    "doc": "ساعت کاری هفتگی و انتخاب روزهای هفته"
   },
   {
+   "name": "k-hovercard",
+   "kind": "block",
+   "doc": "کارت پیش‌نمایش (Hover Card) — پیش‌نمایش کوتاه یک کاربر یا پیوند با نگه داشتن ماوس یا فوکوس.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/"
+  },
+  {
+   "name": "k-hovercard-anchor",
+   "kind": "block",
+   "doc": "کارت پیش‌نمایش (Hover Card) — پیش‌نمایش کوتاه یک کاربر یا پیوند با نگه داشتن ماوس یا فوکوس.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/"
+  },
+  {
+   "name": "k-hovercard__body",
+   "kind": "part",
+   "doc": "کارت پیش‌نمایش (Hover Card) — پیش‌نمایش کوتاه یک کاربر یا پیوند با نگه داشتن ماوس یا فوکوس.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/"
+  },
+  {
+   "name": "k-hovercard__footer",
+   "kind": "part",
+   "doc": "کارت پیش‌نمایش (Hover Card) — پیش‌نمایش کوتاه یک کاربر یا پیوند با نگه داشتن ماوس یا فوکوس.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/"
+  },
+  {
+   "name": "k-hovercard__header",
+   "kind": "part",
+   "doc": "کارت پیش‌نمایش (Hover Card) — پیش‌نمایش کوتاه یک کاربر یا پیوند با نگه داشتن ماوس یا فوکوس.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/"
+  },
+  {
+   "name": "k-hovercard__meta",
+   "kind": "part",
+   "doc": "کارت پیش‌نمایش (Hover Card) — پیش‌نمایش کوتاه یک کاربر یا پیوند با نگه داشتن ماوس یا فوکوس.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/"
+  },
+  {
+   "name": "k-hovercard__title",
+   "kind": "part",
+   "doc": "کارت پیش‌نمایش (Hover Card) — پیش‌نمایش کوتاه یک کاربر یا پیوند با نگه داشتن ماوس یا فوکوس.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/"
+  },
+  {
    "name": "k-infinite",
    "kind": "block",
    "doc": "بارگذاری پیوسته و فهرست مجازی"
@@ -2741,6 +3091,96 @@
    "href": "https://kashi.sepantapouya.com/docs/persian/iran-map/"
   },
   {
+   "name": "k-json",
+   "kind": "block",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__boolean",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__copy",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__error",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__key",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__null",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__number",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__punct",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__row",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__string",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__summary",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__title",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__toolbar",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__tree",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
+   "name": "k-json__twisty",
+   "kind": "part",
+   "doc": "نمایش JSON (JSON viewer) — درختی باز و بسته‌شونده برای پاسخ API و لاگ‌ها در پنل توسعه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
+  {
    "name": "k-kanban",
    "kind": "block",
    "doc": "فهرست کشیدنی و تابلوی کانبان",
@@ -2943,6 +3383,36 @@
    "href": "https://kashi.sepantapouya.com/docs/components/combobox/"
   },
   {
+   "name": "k-mention",
+   "kind": "block",
+   "doc": "ورودی با اشاره (Mention) — نوشتن @ در نظر یا گفتگو و انتخاب یک نفر از فهرست."
+  },
+  {
+   "name": "k-mention__avatar",
+   "kind": "part",
+   "doc": "ورودی با اشاره (Mention) — نوشتن @ در نظر یا گفتگو و انتخاب یک نفر از فهرست."
+  },
+  {
+   "name": "k-mention__hint",
+   "kind": "part",
+   "doc": "ورودی با اشاره (Mention) — نوشتن @ در نظر یا گفتگو و انتخاب یک نفر از فهرست."
+  },
+  {
+   "name": "k-mention__list",
+   "kind": "part",
+   "doc": "ورودی با اشاره (Mention) — نوشتن @ در نظر یا گفتگو و انتخاب یک نفر از فهرست."
+  },
+  {
+   "name": "k-mention__status",
+   "kind": "part",
+   "doc": "ورودی با اشاره (Mention) — نوشتن @ در نظر یا گفتگو و انتخاب یک نفر از فهرست."
+  },
+  {
+   "name": "k-mention__tags",
+   "kind": "part",
+   "doc": "ورودی با اشاره (Mention) — نوشتن @ در نظر یا گفتگو و انتخاب یک نفر از فهرست."
+  },
+  {
    "name": "k-menu",
    "kind": "block",
    "doc": "منوی کشویی (Dropdown menu) — ساختار ARIA را کامپوننت React می‌سازد"
@@ -2991,6 +3461,24 @@
    "name": "k-menu__shortcut",
    "kind": "part",
    "doc": "منوی کشویی (Dropdown menu) — ساختار ARIA را کامپوننت React می‌سازد"
+  },
+  {
+   "name": "k-menubar",
+   "kind": "block",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-menubar__item",
+   "kind": "part",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-menubar__trigger",
+   "kind": "part",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
   },
   {
    "name": "k-meter",
@@ -4033,6 +4521,66 @@
    "kind": "part",
    "doc": "پیشنهاد صفحه‌کلید اشتباه و ویرایش نگارشی",
    "href": "https://kashi.sepantapouya.com/docs/persian/receipt/"
+  },
+  {
+   "name": "k-result",
+   "kind": "block",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result--card",
+   "kind": "modifier",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result--sm",
+   "kind": "modifier",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result__actions",
+   "kind": "part",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result__code",
+   "kind": "part",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result__description",
+   "kind": "part",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result__details",
+   "kind": "part",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result__extra",
+   "kind": "part",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result__icon",
+   "kind": "part",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-result__title",
+   "kind": "part",
+   "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
   },
   {
    "name": "k-root",
@@ -5309,6 +5857,116 @@
    "href": "https://kashi.sepantapouya.com/docs/components/toast/"
   },
   {
+   "name": "k-toc",
+   "kind": "block",
+   "doc": "فهرست مطالب (Table of contents / Anchor) — فهرست بخش‌های صفحه که با اسکرول جلو می‌رود."
+  },
+  {
+   "name": "k-toc--plain",
+   "kind": "modifier",
+   "doc": "فهرست مطالب (Table of contents / Anchor) — فهرست بخش‌های صفحه که با اسکرول جلو می‌رود."
+  },
+  {
+   "name": "k-toc--sticky",
+   "kind": "modifier",
+   "doc": "فهرست مطالب (Table of contents / Anchor) — فهرست بخش‌های صفحه که با اسکرول جلو می‌رود."
+  },
+  {
+   "name": "k-toc__link",
+   "kind": "part",
+   "doc": "فهرست مطالب (Table of contents / Anchor) — فهرست بخش‌های صفحه که با اسکرول جلو می‌رود."
+  },
+  {
+   "name": "k-toc__list",
+   "kind": "part",
+   "doc": "فهرست مطالب (Table of contents / Anchor) — فهرست بخش‌های صفحه که با اسکرول جلو می‌رود."
+  },
+  {
+   "name": "k-toc__title",
+   "kind": "part",
+   "doc": "فهرست مطالب (Table of contents / Anchor) — فهرست بخش‌های صفحه که با اسکرول جلو می‌رود."
+  },
+  {
+   "name": "k-toggle",
+   "kind": "block",
+   "doc": "دکمهٔ تغییر وضعیت (Toggle) و گروه آن — مثل «پررنگ» و «کج» در نوار ابزار ویرایشگر."
+  },
+  {
+   "name": "k-toggle--icon",
+   "kind": "modifier",
+   "doc": "دکمهٔ تغییر وضعیت (Toggle) و گروه آن — مثل «پررنگ» و «کج» در نوار ابزار ویرایشگر."
+  },
+  {
+   "name": "k-toggle--outline",
+   "kind": "modifier",
+   "doc": "دکمهٔ تغییر وضعیت (Toggle) و گروه آن — مثل «پررنگ» و «کج» در نوار ابزار ویرایشگر."
+  },
+  {
+   "name": "k-toggle--sm",
+   "kind": "modifier",
+   "doc": "دکمهٔ تغییر وضعیت (Toggle) و گروه آن — مثل «پررنگ» و «کج» در نوار ابزار ویرایشگر."
+  },
+  {
+   "name": "k-toggle-group",
+   "kind": "block",
+   "doc": "دکمهٔ تغییر وضعیت (Toggle) و گروه آن — مثل «پررنگ» و «کج» در نوار ابزار ویرایشگر.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toggle-group/"
+  },
+  {
+   "name": "k-toggle-group--attached",
+   "kind": "modifier",
+   "doc": "دکمهٔ تغییر وضعیت (Toggle) و گروه آن — مثل «پررنگ» و «کج» در نوار ابزار ویرایشگر.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toggle-group/"
+  },
+  {
+   "name": "k-toggle-group--vertical",
+   "kind": "modifier",
+   "doc": "دکمهٔ تغییر وضعیت (Toggle) و گروه آن — مثل «پررنگ» و «کج» در نوار ابزار ویرایشگر.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toggle-group/"
+  },
+  {
+   "name": "k-toolbar",
+   "kind": "block",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-toolbar--plain",
+   "kind": "modifier",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-toolbar--vertical",
+   "kind": "modifier",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-toolbar__group",
+   "kind": "part",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-toolbar__label",
+   "kind": "part",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-toolbar__separator",
+   "kind": "part",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-toolbar__spacer",
+   "kind": "part",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
    "name": "k-tooltip",
    "kind": "block",
    "doc": "راهنمای کوتاه (Tooltip) — با hover و فوکوس، بسته شدن با Esc (WCAG 1.4.13)",
@@ -5740,6 +6398,12 @@
    "en": "Copies text with success feedback for screen readers.",
    "href": "https://kashi.sepantapouya.com/docs/components/copy-button/"
   },
+  "DateTimePicker": {
+   "title": "تاریخ و ساعت",
+   "description": "تاریخ شمسی و ساعت با هم برای نوبت‌دهی و رزرو؛ دو فیلد زیر یک fieldset، ساعت کاری و مقدار Date.",
+   "en": "Jalali date and time together, for appointments and bookings.",
+   "href": "https://kashi.sepantapouya.com/docs/components/date-time-picker/"
+  },
   "Dialog": {
    "title": "دیالوگ",
    "description": "پنجره‌ای روی صفحه برای کاری کوتاه یا تأیید یک تصمیم، روی dialog بومی مرورگر.",
@@ -5782,6 +6446,12 @@
    "en": "Six ready presets (no data, no results, error, offline, no access, done) with sizes.",
    "href": "https://kashi.sepantapouya.com/docs/components/empty-state/"
   },
+  "EventCalendar": {
+   "title": "تقویم رویدادها",
+   "description": "تقویم شمسی ماه و هفته با رویدادها، شروع هفته از شنبه و تعطیلات رسمی؛ با پیمایش کامل صفحه‌کلید.",
+   "en": "Jalali month and week calendar with events and Iranian holidays.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
   "FileUpload": {
    "title": "آپلود فایل",
    "description": "کشیدن و رها کردن یا انتخاب فایل، با بررسی نوع و حجم و نوار پیشرفت هر فایل.",
@@ -5805,6 +6475,12 @@
    "description": "نمودار گانت با تقویم شمسی؛ ماه و روز شمسی، جمعه و تعطیلات رسمی، خط امروز، وابستگی کارها، پیشرفت، نقطهٔ عطف و جابه‌جایی با ماوس و کیبورد.",
    "en": "Jalali Gantt chart with holidays, a today line, dependencies, progress and drag or keyboard editing.",
    "href": "https://kashi.sepantapouya.com/docs/components/gantt/"
+  },
+  "HoverCard": {
+   "title": "کارت پیش‌نمایش",
+   "description": "کارت کوچکی که با نگه داشتن ماوس یا فوکوس روی پیوند یا نام کاربر باز می‌شود؛ با تأخیر، ماندگار و بسته‌شدنی با Esc.",
+   "en": "Rich preview on hover or focus of a link or user name.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/"
   },
   "ImageCropper": {
    "title": "برش تصویر",
@@ -5836,11 +6512,23 @@
    "en": "Text field with label, hint, error, prefix, suffix, clear and password toggle.",
    "href": "https://kashi.sepantapouya.com/docs/components/input/"
   },
+  "JsonViewer": {
+   "title": "نمایش JSON",
+   "description": "درخت باز و بسته‌شوندهٔ JSON برای پاسخ API و لاگ؛ رنگ نوع مقدار، کپی مسیر و پیمایش کامل صفحه‌کلید (role=tree).",
+   "en": "Collapsible JSON tree with path copy and full keyboard support.",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/"
+  },
   "Kanban": {
    "title": "کانبان",
    "description": "تابلوی کانبان با ستون‌های کار؛ کارت‌ها را بین ستون‌ها بکشید یا با کیبورد جابه‌جا کنید، با سقف کارت هر ستون و اعلام جابه‌جایی برای صفحه‌خوان.",
    "en": "Drag cards between columns with mouse, touch or keyboard; WIP limits.",
    "href": "https://kashi.sepantapouya.com/docs/components/kanban/"
+  },
+  "MentionInput": {
+   "title": "ورودی با اشاره",
+   "description": "نوشتن @ در نظر و گفتگو و انتخاب یک نفر با جستجوی فارسی؛ الگوی combobox، فهرست از سرور و برگرداندن اشاره‌ها.",
+   "en": "Type @ to mention someone, with Persian search.",
+   "href": "https://kashi.sepantapouya.com/docs/components/mention-input/"
   },
   "Meter": {
    "title": "گیج",
@@ -5919,6 +6607,12 @@
    "description": "دریافت یا نمایش امتیاز ۱ تا ۵، با نیم‌ستاره در حالت نمایش.",
    "en": "Star rating built on real radio buttons.",
    "href": "https://kashi.sepantapouya.com/docs/components/rating/"
+  },
+  "Result": {
+   "title": "صفحهٔ نتیجه",
+   "description": "پایان یک کار یا کل صفحه: «پرداخت موفق» پس از درگاه بانک، پرداخت ناموفق، ۴۰۴، ۴۰۳، ۵۰۰، موفق و خطا؛ با متن‌های فارسی آماده.",
+   "en": "End of a flow or page: payment success, payment failed, 404, 403, 500.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/"
   },
   "RichTextEditor": {
    "title": "ویرایشگر متن",
@@ -6022,6 +6716,12 @@
    "en": "On/off toggle for settings.",
    "href": "https://kashi.sepantapouya.com/docs/components/switch/"
   },
+  "TableOfContents": {
+   "title": "فهرست مطالب",
+   "description": "فهرست بخش‌های صفحه با دنبال کردن اسکرول؛ پیوندهای واقعی، aria-current و پرش نرم که حرکت کم را رعایت می‌کند.",
+   "en": "Section links that follow the scroll, with aria-current.",
+   "href": "https://kashi.sepantapouya.com/docs/components/table-of-contents/"
+  },
   "DataTable": {
    "title": "جدول داده",
    "description": "جدول با مرتب‌سازی، انتخاب ردیف‌ها، ستون ثابت، ویرایش داخل خانه، خروجی اکسل با تاریخ شمسی و اسکرول مجازی.",
@@ -6069,6 +6769,48 @@
    "description": "پیام کوتاه و موقت پس از یک عمل، مثل «ذخیره شد»؛ با توقف هنگام hover و امکان واگرد.",
    "en": "Temporary notifications with promise support.",
    "href": "https://kashi.sepantapouya.com/docs/components/toast/"
+  },
+  "Toggle": {
+   "title": "دکمهٔ تغییر وضعیت",
+   "description": "دکمه‌ای که روشن و خاموش می‌شود (مثل «پررنگ») و گروهی از آن‌ها با انتخاب تکی یا چندتایی؛ aria-pressed و پیمایش با کلیدهای جهت.",
+   "en": "Pressable buttons like Bold, alone or in single and multiple groups.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toggle-group/"
+  },
+  "ToggleGroup": {
+   "title": "دکمهٔ تغییر وضعیت",
+   "description": "دکمه‌ای که روشن و خاموش می‌شود (مثل «پررنگ») و گروهی از آن‌ها با انتخاب تکی یا چندتایی؛ aria-pressed و پیمایش با کلیدهای جهت.",
+   "en": "Pressable buttons like Bold, alone or in single and multiple groups.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toggle-group/"
+  },
+  "Toolbar": {
+   "title": "نوار ابزار و نوار منو",
+   "description": "نوار ابزار با role=toolbar و نوار منوی «فایل / ویرایش / نما» با پیمایش کامل صفحه‌کلید، مطابق الگوی APG و راست‌به‌چپ.",
+   "en": "Toolbar and File/Edit/View menubar with full keyboard navigation.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  "ToolbarGroup": {
+   "title": "نوار ابزار و نوار منو",
+   "description": "نوار ابزار با role=toolbar و نوار منوی «فایل / ویرایش / نما» با پیمایش کامل صفحه‌کلید، مطابق الگوی APG و راست‌به‌چپ.",
+   "en": "Toolbar and File/Edit/View menubar with full keyboard navigation.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  "ToolbarSeparator": {
+   "title": "نوار ابزار و نوار منو",
+   "description": "نوار ابزار با role=toolbar و نوار منوی «فایل / ویرایش / نما» با پیمایش کامل صفحه‌کلید، مطابق الگوی APG و راست‌به‌چپ.",
+   "en": "Toolbar and File/Edit/View menubar with full keyboard navigation.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  "ToolbarSpacer": {
+   "title": "نوار ابزار و نوار منو",
+   "description": "نوار ابزار با role=toolbar و نوار منوی «فایل / ویرایش / نما» با پیمایش کامل صفحه‌کلید، مطابق الگوی APG و راست‌به‌چپ.",
+   "en": "Toolbar and File/Edit/View menubar with full keyboard navigation.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  "Menubar": {
+   "title": "نوار ابزار و نوار منو",
+   "description": "نوار ابزار با role=toolbar و نوار منوی «فایل / ویرایش / نما» با پیمایش کامل صفحه‌کلید، مطابق الگوی APG و راست‌به‌چپ.",
+   "en": "Toolbar and File/Edit/View menubar with full keyboard navigation.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
   },
   "Tooltip": {
    "title": "تولتیپ",
@@ -11621,6 +12363,502 @@
      "description": "detail: { count }"
     }
    ]
+  },
+  {
+   "tag": "kashi-toggle",
+   "description": "دکمهٔ تغییر وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/toggle-group/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "pressed",
+     "description": "روی دکمهٔ تنها · مقدار: بولی"
+    },
+    {
+     "name": "size",
+     "description": ""
+    },
+    {
+     "name": "variant",
+     "description": "مقدار: separate | attached (گروه)، ghost | outline (دکمه)"
+    },
+    {
+     "name": "icon-only",
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "description": ""
+    },
+    {
+     "name": "label",
+     "description": "نام گروه یا نام دکمهٔ آیکونی · مقدار: متن"
+    },
+    {
+     "name": "value",
+     "description": "روی گروه · مقدار: مقدارها با «,»"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "گروه: detail: { value }، دکمهٔ تنها: { pressed }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-toggle-group",
+   "description": "گروه با انتخاب تکی یا چندتایی",
+   "href": "https://kashi.sepantapouya.com/docs/components/toggle-group/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "type",
+     "description": "روی گروه · مقدار: single | multiple"
+    },
+    {
+     "name": "value",
+     "description": "روی گروه · مقدار: مقدارها با «,»"
+    },
+    {
+     "name": "label",
+     "description": "نام گروه یا نام دکمهٔ آیکونی · مقدار: متن"
+    },
+    {
+     "name": "variant",
+     "description": "مقدار: separate | attached (گروه)، ghost | outline (دکمه)"
+    },
+    {
+     "name": "orientation"
+    },
+    {
+     "name": "size",
+     "description": ""
+    },
+    {
+     "name": "required",
+     "description": "single: همیشه یکی روشن · مقدار: بولی"
+    },
+    {
+     "name": "disabled",
+     "description": ""
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "گروه: detail: { value }، دکمهٔ تنها: { pressed }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-toolbar",
+   "description": "نوار ابزار با پیمایش کلیدهای جهت",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "نام نوار (لازم) · مقدار: متن"
+    },
+    {
+     "name": "orientation",
+     "description": "نوار ابزار · مقدار: horizontal | vertical · پیش‌فرض: horizontal"
+    },
+    {
+     "name": "plain",
+     "description": "نوار ابزار بدون قاب · مقدار: بولی"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-select",
+     "description": "نوار منو: detail: { menu, index, value, item }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-menubar",
+   "description": "نوار منو از JSON",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "menus",
+     "description": "منوها: [{ label, items: [{ label, value?, shortcut?, checked?, disabled?, href? } | \"separator\"] }] · مقدار: JSON"
+    },
+    {
+     "name": "label",
+     "description": "نام نوار (لازم) · مقدار: متن"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-select",
+     "description": "نوار منو: detail: { menu, index, value, item }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-hover-card",
+   "description": "کارت کوچکی که با نگه داشتن ماوس یا فوکوس روی پیوند یا نام کاربر باز می‌شود؛ با تأخیر، ماندگار و بسته‌شدنی با Esc.",
+   "href": "https://kashi.sepantapouya.com/docs/components/hover-card/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "placement",
+     "description": "مقدار: top | bottom | start | end · پیش‌فرض: bottom"
+    },
+    {
+     "name": "open-delay",
+     "description": "مقدار: میلی‌ثانیه · پیش‌فرض: 500 / 300"
+    },
+    {
+     "name": "close-delay",
+     "description": "مقدار: میلی‌ثانیه · پیش‌فرض: 500 / 300"
+    },
+    {
+     "name": "disabled",
+     "description": "مقدار: بولی"
+    },
+    {
+     "name": "label",
+     "description": "نام کارت · مقدار: متن"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-toggle",
+     "description": "detail: { open }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-result",
+   "description": "پایان یک کار یا کل صفحه: «پرداخت موفق» پس از درگاه بانک، پرداخت ناموفق، ۴۰۴، ۴۰۳، ۵۰۰، موفق و خطا؛ با متن‌های فارسی آماده.",
+   "href": "https://kashi.sepantapouya.com/docs/components/result/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "status",
+     "description": "لازم · مقدار: success | error | info | warning | payment-success | payment-failed | 404 | 403 | 500"
+    },
+    {
+     "name": "heading",
+     "description": "مقدار: متن · پیش‌فرض: متن وضعیت"
+    },
+    {
+     "name": "description",
+     "description": "خالی یعنی بدون توضیح · مقدار: متن · پیش‌فرض: متن وضعیت"
+    },
+    {
+     "name": "heading-level",
+     "description": "مقدار: 1 تا 4 · پیش‌فرض: 2"
+    },
+    {
+     "name": "size",
+     "description": "مقدار: sm | md · پیش‌فرض: md"
+    },
+    {
+     "name": "card",
+     "description": "با قاب · مقدار: بولی"
+    }
+   ],
+   "events": []
+  },
+  {
+   "tag": "kashi-toc",
+   "description": "فهرست بخش‌های صفحه با دنبال کردن اسکرول؛ پیوندهای واقعی، aria-current و پرش نرم که حرکت کم را رعایت می‌کند.",
+   "href": "https://kashi.sepantapouya.com/docs/components/table-of-contents/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "container",
+     "description": "مقدار: selector · پیش‌فرض: main"
+    },
+    {
+     "name": "headings",
+     "description": "مقدار: selector · پیش‌فرض: h2, h3"
+    },
+    {
+     "name": "heading",
+     "description": "عنوان فهرست · مقدار: متن · پیش‌فرض: در این صفحه"
+    },
+    {
+     "name": "offset",
+     "description": "ارتفاع سرتیتر ثابت · مقدار: پیکسل · پیش‌فرض: 0"
+    },
+    {
+     "name": "scroll-root",
+     "description": "جعبهٔ اسکرول‌شونده؛ پیش‌فرض صفحه · مقدار: selector"
+    },
+    {
+     "name": "sticky",
+     "description": "مقدار: بولی"
+    },
+    {
+     "name": "plain",
+     "description": "مقدار: بولی"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "detail: { id } بخش فعال"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-mention-input",
+   "description": "نوشتن @ در نظر و گفتگو و انتخاب یک نفر با جستجوی فارسی؛ الگوی combobox، فهرست از سرور و برگرداندن اشاره‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/mention-input/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "برچسب بالای فیلد؛ بدون آن aria-label بدهید · مقدار: متن · پیش‌فرض: نام فارسی فیلد"
+    },
+    {
+     "name": "hint",
+     "description": "راهنمای زیر فیلد · مقدار: متن"
+    },
+    {
+     "name": "error",
+     "description": "خطای دلخواه، مثلاً از اعتبارسنجی سرور · مقدار: متن"
+    },
+    {
+     "name": "placeholder"
+    },
+    {
+     "name": "rows",
+     "description": "مقدار: عدد · پیش‌فرض: 3"
+    },
+    {
+     "name": "required",
+     "description": "مثل input معمولی · مقدار: بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "مثل input معمولی · مقدار: بولی"
+    },
+    {
+     "name": "name",
+     "description": "نام فیلد در فرم HTML؛ مقدار خام ارسال می‌شود · مقدار: متن"
+    },
+    {
+     "name": "trigger",
+     "description": "مقدار: نویسه · پیش‌فرض: @"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "detail: { value, mentions }"
+    },
+    {
+     "name": "kashi-mention",
+     "description": "detail: { option }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-emoji-picker",
+   "description": "انتخاب اموجی با جستجوی فارسی («قلب»، «هندوانه»، «تشکر»)، نام فارسی برای صفحه‌خوان، دسته‌ها و اموجی‌های اخیر.",
+   "href": "https://kashi.sepantapouya.com/docs/components/emoji-picker/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "categories",
+     "description": "smileys,people,nature,food,… · مقدار: دسته‌ها با «,» · پیش‌فرض: همه"
+    },
+    {
+     "name": "recent-key",
+     "description": "خالی یعنی بدون «اخیر» · مقدار: کلید localStorage · پیش‌فرض: kashi-emoji-recent"
+    },
+    {
+     "name": "inline",
+     "description": "بدون سایه · مقدار: بولی"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-select",
+     "description": "detail: { emoji, name, item }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-date-time-picker",
+   "description": "تاریخ شمسی و ساعت با هم برای نوبت‌دهی و رزرو؛ دو فیلد زیر یک fieldset، ساعت کاری و مقدار Date.",
+   "href": "https://kashi.sepantapouya.com/docs/components/date-time-picker/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "عنوان گروه (legend) · مقدار: متن"
+    },
+    {
+     "name": "hint",
+     "description": ""
+    },
+    {
+     "name": "error",
+     "description": ""
+    },
+    {
+     "name": "value",
+     "description": "مقدار: YYYY-MM-DDTHH:MM"
+    },
+    {
+     "name": "min",
+     "description": "بازهٔ تاریخ · مقدار: YYYY-MM-DD"
+    },
+    {
+     "name": "max",
+     "description": "بازهٔ تاریخ · مقدار: YYYY-MM-DD"
+    },
+    {
+     "name": "min-time",
+     "description": "ساعت کاری · مقدار: HH:MM"
+    },
+    {
+     "name": "max-time",
+     "description": "ساعت کاری · مقدار: HH:MM"
+    },
+    {
+     "name": "step",
+     "description": "مقدار: دقیقه · پیش‌فرض: 15"
+    },
+    {
+     "name": "required",
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "description": ""
+    },
+    {
+     "name": "name",
+     "description": ""
+    },
+    {
+     "name": "digits",
+     "description": ""
+    },
+    {
+     "name": "default-time",
+     "description": "مقدار: HH:MM · پیش‌فرض: 09:00"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "detail: { value, date }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-event-calendar",
+   "description": "تقویم شمسی ماه و هفته با رویدادها، شروع هفته از شنبه و تعطیلات رسمی؛ با پیمایش کامل صفحه‌کلید.",
+   "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "events",
+     "description": "[{ id, title, start, end?, allDay?, tone? }] · مقدار: JSON"
+    },
+    {
+     "name": "view",
+     "description": "مقدار: month | week · پیش‌فرض: month"
+    },
+    {
+     "name": "date",
+     "description": "ماه یا هفتهٔ نمایش · مقدار: YYYY-MM-DD · پیش‌فرض: امروز"
+    },
+    {
+     "name": "holidays",
+     "description": "تعطیلات رسمی · مقدار: بولی · پیش‌فرض: true"
+    },
+    {
+     "name": "max-per-day",
+     "description": "مقدار: عدد · پیش‌فرض: 3"
+    },
+    {
+     "name": "now"
+    },
+    {
+     "name": "heading-level",
+     "description": "مقدار: 2 تا 4 · پیش‌فرض: 2"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-date-click",
+     "description": "detail: { date, value }"
+    },
+    {
+     "name": "kashi-event-click",
+     "description": "detail: { event }"
+    },
+    {
+     "name": "kashi-date-change",
+     "description": "detail: { date, value } ماه عوض شد"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-diff-viewer",
+   "description": "مقایسهٔ خط‌به‌خط دو متن یا کد مثل git diff؛ نمای یکپارچه و کنار هم، جمع شدن خط‌های بدون تغییر و نشانه‌های + و − برای صفحه‌خوان.",
+   "href": "https://kashi.sepantapouya.com/docs/components/diff-viewer/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "heading",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "layout",
+     "description": "مقدار: unified | split · پیش‌فرض: unified"
+    },
+    {
+     "name": "context",
+     "description": "مقدار: عدد یا all · پیش‌فرض: 3"
+    },
+    {
+     "name": "ignore-whitespace",
+     "description": "مقدار: بولی"
+    },
+    {
+     "name": "line-numbers",
+     "description": "پنهان کردن شمارهٔ خط · مقدار: false"
+    }
+   ],
+   "events": []
+  },
+  {
+   "tag": "kashi-json-viewer",
+   "description": "درخت باز و بسته‌شوندهٔ JSON برای پاسخ API و لاگ؛ رنگ نوع مقدار، کپی مسیر و پیمایش کامل صفحه‌کلید (role=tree).",
+   "href": "https://kashi.sepantapouya.com/docs/components/json-viewer/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "json",
+     "description": "مقدار: متن JSON"
+    },
+    {
+     "name": "heading",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "expand-depth",
+     "description": "مقدار: عدد · پیش‌فرض: 1"
+    },
+    {
+     "name": "root-name",
+     "description": "مقدار: متن · پیش‌فرض: $"
+    },
+    {
+     "name": "no-copy",
+     "description": "مقدار: بولی"
+    },
+    {
+     "name": "no-controls",
+     "description": "مقدار: بولی"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-copy",
+     "description": "detail: { path }"
+    }
+   ]
   }
  ],
  "tokens": [
@@ -12697,6 +13935,14 @@
    "value": "3rem"
   },
   {
+   "name": "--k-diff-gutter-default",
+   "value": "3rem"
+  },
+  {
+   "name": "--k-diff-max-height-default",
+   "value": "32rem"
+  },
+  {
    "name": "--k-drawer-width-default",
    "value": "26rem"
   },
@@ -12707,6 +13953,26 @@
   {
    "name": "--k-drawer-size-lg",
    "value": "36rem"
+  },
+  {
+   "name": "--k-emoji-cell-default",
+   "value": "2.25rem"
+  },
+  {
+   "name": "--k-emoji-width-default",
+   "value": "20rem"
+  },
+  {
+   "name": "--k-emoji-height-default",
+   "value": "18rem"
+  },
+  {
+   "name": "--k-evcal-day-height-default",
+   "value": "7rem"
+  },
+  {
+   "name": "--k-evcal-hour-default",
+   "value": "3rem"
   },
   {
    "name": "--k-empty-icon-sm",
@@ -12753,7 +14019,23 @@
    "value": "0.75rem"
   },
   {
+   "name": "--k-hovercard-width-default",
+   "value": "20rem"
+  },
+  {
+   "name": "--k-json-indent-default",
+   "value": "1.25rem"
+  },
+  {
+   "name": "--k-json-max-height-default",
+   "value": "28rem"
+  },
+  {
    "name": "--k-listbox-max-height-default",
+   "value": "18rem"
+  },
+  {
+   "name": "--k-mention-width-default",
    "value": "18rem"
   },
   {
@@ -12827,6 +14109,14 @@
   {
    "name": "--k-radio-size-default",
    "value": "1.125rem"
+  },
+  {
+   "name": "--k-result-icon-default",
+   "value": "4rem"
+  },
+  {
+   "name": "--k-result-max-width-default",
+   "value": "32rem"
   },
   {
    "name": "--k-rating-size-sm",
@@ -12915,6 +14205,22 @@
   {
    "name": "--k-tabs-list-width-default",
    "value": "13rem"
+  },
+  {
+   "name": "--k-toc-width-default",
+   "value": "14rem"
+  },
+  {
+   "name": "--k-toc-indent-default",
+   "value": "0.875rem"
+  },
+  {
+   "name": "--k-toggle-size-sm",
+   "value": "2rem"
+  },
+  {
+   "name": "--k-toggle-size-md",
+   "value": "2.5rem"
   },
   {
    "name": "--k-toast-width-default",

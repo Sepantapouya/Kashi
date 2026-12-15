@@ -1,0 +1,45 @@
+/* فهرست مطالب (Table of contents / Anchor) — فهرست بخش‌های صفحه که با اسکرول جلو می‌رود.
+ * بخش دیده‌شده aria-current="location" می‌گیرد؛ پیوندها واقعی‌اند (href="#id") پس بدون JavaScript هم کار می‌کنند.
+ * سطح دوم با data-level="2" تورفتگی می‌گیرد. معمولاً sticky کنار مقاله.
+ * k-toc--sticky | k-toc--plain (بدون خط کنار)
+ * متغیرها: --k-toc-width  --k-toc-indent  --k-toc-top (فاصلهٔ sticky از بالا)
+ */
+.k-toc { inline-size: var(--k-toc-width, var(--k-toc-width-default)); max-inline-size: 100%; font-size: var(--k-text-sm); }
+.k-toc--sticky { position: sticky; inset-block-start: var(--k-toc-top, var(--k-space-6)); max-block-size: calc(100dvh - var(--k-toc-top, var(--k-space-6)) * 2); overflow-y: auto; }
+.k-toc__title { margin: 0 0 var(--k-space-3); color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
+.k-toc__list { margin: 0; padding: 0; border-inline-start: 1px solid var(--k-border-secondary); list-style: none; }
+.k-toc--plain .k-toc__list { border: 0; }
+.k-toc__list .k-toc__list { border: 0; }
+.k-toc__link {
+  position: relative;
+  display: block;
+  padding-block: var(--k-space-1);
+  padding-inline: var(--k-space-3) var(--k-space-1);
+  border-radius: var(--k-radius-sm);
+  color: var(--k-text-tertiary);
+  line-height: var(--k-leading-snug);
+  text-decoration: none;
+  transition: color var(--k-duration-fast);
+}
+.k-toc__link[data-level="2"] { padding-inline-start: calc(var(--k-space-3) + var(--k-toc-indent, var(--k-toc-indent-default))); }
+.k-toc__link[data-level="3"] { padding-inline-start: calc(var(--k-space-3) + var(--k-toc-indent, var(--k-toc-indent-default)) * 2); font-size: var(--k-text-xs); }
+.k-toc__link:hover { color: var(--k-text-primary); }
+.k-toc__link:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-toc__link[aria-current="location"] { color: var(--k-text-brand); font-weight: var(--k-weight-medium); }
+/* نشانگر روی خط کنار فهرست */
+.k-toc__link[aria-current="location"]::before {
+  content: "";
+  position: absolute;
+  inset-block: var(--k-space-1);
+  inset-inline-start: -1px;
+  inline-size: 2px;
+  border-radius: var(--k-radius-full);
+  background: var(--k-text-brand);
+}
+.k-toc--plain .k-toc__link[aria-current="location"]::before { display: none; }
+
+@media (forced-colors: active) {
+  .k-toc__list { border-color: CanvasText; }
+  .k-toc__link[aria-current="location"] { outline: 2px solid Highlight; }
+}
+@media (prefers-reduced-motion: reduce) { .k-toc__link { transition: none; } }
