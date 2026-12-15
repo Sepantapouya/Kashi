@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/tokens",
-  "version": "2.32.3",
+  "version": "2.32.4",
   "description": "توکن‌های طراحی کاشی — رنگ، فاصله، فونت",
   "type": "module",
   "main": "./dist/index.js",
