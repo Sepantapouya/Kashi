@@ -192,15 +192,18 @@ export function IranMap(props: IranMapProps) {
         </figcaption>
       )}
 
+      {/* جدول درون div یک‌پیکسلی: جدول به عرض ۱px تن نمی‌دهد و با برچسب بلند صفحه را اسکرول افقی می‌کرد */}
       {data && (
-        <table className="k-sr-only">
-          <caption>{label}</caption>
-          <tbody>
-            {NAMES.filter((n) => typeof data[n] === "number").sort((a, b) => data[b]! - data[a]!).map((n) => (
-              <tr key={n}><th scope="row">{n}</th><td>{format(data[n]!)}{unit ? ` ${unit}` : ""}</td></tr>
-            ))}
-          </tbody>
-        </table>
+        <div className="k-sr-only">
+          <table>
+            <caption>{label}</caption>
+            <tbody>
+              {NAMES.filter((n) => typeof data[n] === "number").sort((a, b) => data[b]! - data[a]!).map((n) => (
+                <tr key={n}><th scope="row">{n}</th><td>{format(data[n]!)}{unit ? ` ${unit}` : ""}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
     </figure>
   );

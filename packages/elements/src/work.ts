@@ -2,7 +2,7 @@
 // موارد واقعی DOM جابه‌جا می‌شوند (نه ساخته شدن دوباره)، پس محتوای کاربر و رویدادهایش سر جایشان می‌مانند.
 import { formatJalali, formatTime, getIranHoliday, jalaliWeekday, toJalali } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, num, uid } from "./base.js";
-import { flip, GRIP, icon, isRtl, jsonAttr, numAttr, toDate } from "./parts.js";
+import { flip, GRIP, icon, isRtl, jsonAttr, numAttr, shaped, toDate, toList } from "./parts.js";
 
 /** ترتیب تازه بدون جدا کردن عنصر فعال از DOM (تا فوکوس و pointer capture از دست نرود) */
 function arrange(order: HTMLElement[], active: HTMLElement) {
@@ -602,10 +602,10 @@ export class KashiScheduler extends HTMLBase {
     if (this.root) this.render();
   }
   get events(): SchedulerEvent[] {
-    return this.data ?? jsonAttr<SchedulerEvent[]>(this, "events", []);
+    return this.data ? shaped(this.data, []) : jsonAttr<SchedulerEvent[]>(this, "events", []);
   }
   set events(v: SchedulerEvent[]) {
-    this.data = [...(v ?? [])];
+    this.data = toList(v);
     if (this.root) this.render();
   }
   /** روزی که نما دور آن است */

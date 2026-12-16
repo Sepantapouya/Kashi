@@ -1,7 +1,7 @@
 // نمودار گانت با تقویم شمسی: همان نشانه‌گذاری k-gantt نسخهٔ React.
 import { formatJalali, getIranHoliday, toJalali } from "@kashi-ui/persian";
 import { bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, num } from "./base.js";
-import { isRtl, jsonAttr, toDate } from "./parts.js";
+import { isRtl, jsonAttr, toDate, toList } from "./parts.js";
 
 export interface GanttTaskInput {
   id: string;
@@ -46,7 +46,7 @@ export class KashiGantt extends HTMLBase {
     return this.norm(jsonAttr<GanttTaskInput[]>(this, "tasks", []));
   }
   set tasks(v: GanttTaskInput[]) {
-    this.data = this.norm(v ?? []);
+    this.data = this.norm(toList(v));
     if (this.isConnected) this.render();
   }
   private norm(list: GanttTaskInput[]): Task[] {

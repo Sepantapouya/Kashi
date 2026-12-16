@@ -7,11 +7,18 @@ import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faPagination } from "@kashi-ui/persian";
 import { toEnDigits } from "@kashi-ui/persian";
 
+/** بیشترین شمار صفحه‌های کنار صفحهٔ فعلی؛ سقف تعداد دکمه‌ها */
+const MAX_SIBLINGS = 50;
+
 /** صفحه‌هایی که نمایش داده می‌شوند؛ null یعنی «…» */
 export function pageRange(page: number, total: number, siblings = 1): (number | null)[] {
   const out: (number | null)[] = [];
   // صفحهٔ بیرون از محدوده (مثلاً پس از فیلتر که تعداد صفحه‌ها کم شده) به نزدیک‌ترین صفحه می‌چسبد
-  page = Math.min(Math.max(1, page), Math.max(1, total));
+  // ورودی نامعتبر (NaN، بی‌نهایت، اعشاری، منفی) صفحه را قفل نمی‌کند: total=Infinity پیش‌تر حلقهٔ بی‌پایان می‌ساخت
+  total = Number.isFinite(total) && total >= 1 ? Math.floor(total) : 1;
+  siblings = siblings === Infinity ? MAX_SIBLINGS : Number.isFinite(siblings) && siblings >= 0 ? Math.min(Math.floor(siblings), MAX_SIBLINGS) : 1;
+  page = Number.isFinite(page) ? Math.round(page) : 1;
+  page = Math.min(Math.max(1, page), total);
   const from = Math.max(2, page - siblings);
   const to = Math.min(total - 1, page + siblings);
   out.push(1);
@@ -58,6 +65,9 @@ export function Pagination({
   const M = useMessages({ common: faCommon, pagination: faPagination });
   const { digits: D } = useKashiLocale();
   digits ??= D;
+  // همان پاک‌سازی pageRange: صفحهٔ فعلی، دکمه‌های قبلی/بعدی و aria-current با شماره‌های نمایش‌داده یکی باشند
+  total = Number.isFinite(total) && total >= 1 ? Math.floor(total) : 1;
+  page = Math.min(Math.max(1, Number.isFinite(page) ? Math.round(page) : 1), total);
   const n = (v: number) => (digits === "fa" ? toFaDigits(v) : String(v));
   const { nav = M.pagination.nav, prev = M.common.prev, next = M.common.next, page: pageLabel = (x: string) => M.pagination.page(x), perPage = M.pagination.perPage, jump = M.pagination.jump } = labels;
   const [jumpText, setJumpText] = useState("");

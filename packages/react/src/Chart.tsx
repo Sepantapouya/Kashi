@@ -68,12 +68,15 @@ const tipAt = (el: HTMLElement, box: HTMLElement | null, i: number, anchor?: HTM
 /** جدول هم‌ارز برای صفحه‌خوان و چاپ */
 function DataTable({ caption, labels, series, format }: { caption: string; labels: string[]; series: { name: string; values: number[] }[]; format: (n: number) => string }) {
   const M = useMessages({ chart: faChart, common: faCommon });
+  // جدول درون div یک‌پیکسلی: جدول به عرض ۱px تن نمی‌دهد و با برچسب بلند صفحه را اسکرول افقی می‌کرد
   return (
-    <table className="k-sr-only">
-      <caption>{caption}</caption>
-      <thead><tr><th scope="col">{M.chart.period}</th>{series.map((s) => <th key={s.name} scope="col">{s.name}</th>)}</tr></thead>
-      <tbody>{labels.map((l, i) => <tr key={l}><th scope="row">{l}</th>{series.map((s) => <td key={s.name}>{format(s.values[i])}</td>)}</tr>)}</tbody>
-    </table>
+    <div className="k-sr-only">
+      <table>
+        <caption>{caption}</caption>
+        <thead><tr><th scope="col">{M.chart.period}</th>{series.map((s) => <th key={s.name} scope="col">{s.name}</th>)}</tr></thead>
+        <tbody>{labels.map((l, i) => <tr key={l}><th scope="row">{l}</th>{series.map((s) => <td key={s.name}>{format(s.values[i])}</td>)}</tr>)}</tbody>
+      </table>
+    </div>
   );
 }
 
@@ -111,6 +114,20 @@ export interface BarChartProps {
   className?: string;
 }
 
+/**
+ * هر چندمین برچسب ستون‌ها دیده شود تا روی هم نیفتند: ۸ ماه در عرض گوشی ستون‌های ۳۱ پیکسلی دارد و «اردیبهشت» ۴۹ پیکسل است.
+ * نام کامل هر ستون در aria-label و راهنمای ستون هست.
+ */
+function barLabelStep(bars: Element | null): number {
+  const cols = bars?.children;
+  if (!cols || cols.length < 2) return 1;
+  const pitch = Math.abs(cols[1].getBoundingClientRect().left - cols[0].getBoundingClientRect().left);
+  if (!pitch) return 1;
+  let widest = 0;
+  for (const c of cols) widest = Math.max(widest, c.querySelector(".k-bars__label")?.getBoundingClientRect().width ?? 0);
+  return Math.min(12, Math.max(1, Math.ceil((widest + 6) / pitch)));
+}
+
 /** نمودار ستونی؛ تک‌سری یا انباشته تا چهار سری. با موس یا Tab روی هر ستون مقدار دقیق نمایش داده می‌شود */
 export function BarChart({ title, data, series, labels, format, labelMax = true, height, className, loading, emptyMessage }: BarChartProps) {
   const T = useChartText();
@@ -128,8 +145,21 @@ export function BarChart({ title, data, series, labels, format, labelMax = true,
   const describe = (i: number) =>
     stacked ? `${cats[i]}: ${stacked.map((s) => `${s.name} ${format!(s.values[i] ?? 0)}`).join(M.common.list)}${M.common.list}${M.common.total} ${format!(totals[i])}` : `${cats[i]}: ${format(totals[i])}`;
   const box = useRef<HTMLDivElement>(null);
+  const bars = useRef<HTMLDivElement>(null);
   const [tip, setTip] = useState<Tip>(null);
+  const [labelStep, setLabelStep] = useState(1);
   const show = (e: { currentTarget: HTMLElement }, i: number) => setTip(tipAt(e.currentTarget, box.current, i, e.currentTarget.querySelector<HTMLElement>(".k-bars__bar, .k-bars__stack")));
+  const catsKey = cats.join("\u0000");
+  useLayoutEffect(() => {
+    const el = bars.current;
+    if (!el) return;
+    const fit = () => setLabelStep(barLabelStep(el));
+    fit();
+    if (typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(fit);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [catsKey, loading]);
   if (loading || cats.length === 0) return <ChartPlaceholder title={title} loading={loading} emptyMessage={emptyMessage} className={className} />;
   return (
     <figure className={cx("k-chart k-chart--bar", className)} aria-labelledby={`${id}-t`} style={{ margin: 0, ...(height ? ({ "--k-chart-height": height } as CSSProperties) : {}) }}>
@@ -143,10 +173,10 @@ export function BarChart({ title, data, series, labels, format, labelMax = true,
       </figcaption>
       <div className="k-chart__plot" ref={box}>
         <div className="k-bars__grid" aria-hidden="true">{ticks.map((t) => <span key={t} data-v={T.compact(t)} />)}</div>
-        <div className="k-bars" role="list" aria-label={title}>
+        <div className="k-bars" role="list" aria-label={title} ref={bars} data-label-step={labelStep > 1 ? labelStep : undefined}>
           {cats.map((label, i) => (
             <div
-              key={label}
+              key={i}
               className="k-bars__col"
               role="listitem"
               tabIndex={0}

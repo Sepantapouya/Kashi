@@ -30,6 +30,18 @@
 .k-bars:has(.k-bars__col:is(:hover, :focus-visible)) .k-bars__col:not(:hover, :focus-visible) .k-bars__bar { opacity: 0.45; }
 .k-bars__col:focus-visible .k-bars__bar { box-shadow: var(--k-ring-brand); }
 .k-bars__label { position: absolute; inset-block-start: calc(100% + 0.4rem); color: var(--k-text-tertiary); white-space: nowrap; }
+/* وقتی برچسب‌ها جا نمی‌شوند هر چندمین برچسب دیده می‌شود (data-label-step را JavaScript از عرض واقعی می‌گذارد)؛ نام کامل در aria-label و راهنمای ستون */
+.k-bars[data-label-step="2"] > .k-bars__col:not(:nth-child(2n + 1)) .k-bars__label,
+.k-bars[data-label-step="3"] > .k-bars__col:not(:nth-child(3n + 1)) .k-bars__label,
+.k-bars[data-label-step="4"] > .k-bars__col:not(:nth-child(4n + 1)) .k-bars__label,
+.k-bars[data-label-step="5"] > .k-bars__col:not(:nth-child(5n + 1)) .k-bars__label,
+.k-bars[data-label-step="6"] > .k-bars__col:not(:nth-child(6n + 1)) .k-bars__label,
+.k-bars[data-label-step="7"] > .k-bars__col:not(:nth-child(7n + 1)) .k-bars__label,
+.k-bars[data-label-step="8"] > .k-bars__col:not(:nth-child(8n + 1)) .k-bars__label,
+.k-bars[data-label-step="9"] > .k-bars__col:not(:nth-child(9n + 1)) .k-bars__label,
+.k-bars[data-label-step="10"] > .k-bars__col:not(:nth-child(10n + 1)) .k-bars__label,
+.k-bars[data-label-step="11"] > .k-bars__col:not(:nth-child(11n + 1)) .k-bars__label,
+.k-bars[data-label-step="12"] > .k-bars__col:not(:nth-child(12n + 1)) .k-bars__label { visibility: hidden; }
 .k-bars__value { margin-block-end: var(--k-space-1); color: var(--k-text-secondary); font-weight: var(--k-weight-semibold); white-space: nowrap; }
 .k-chart--bar .k-chart__plot { margin-inline-start: 2.5rem; }
 

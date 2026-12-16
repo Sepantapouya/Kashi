@@ -21,16 +21,37 @@ export function unslotted(host: Element): Node[] {
 /** فرزند معنادار دارد؛ فاصلهٔ خالی حساب نمی‌شود */
 export const hasContent = (nodes: Node[]) => nodes.some((n) => n.nodeType === 1 || n.textContent?.trim());
 
-/** ویژگی JSON؛ اگر نامعتبر بود fallback */
+/**
+ * داده باید هم‌شکل fallback باشد: آرایه به‌جای آرایه، شیء به‌جای شیء.
+ * items="-1" یا element.data = 5 پیش‌تر «x.map is not a function» می‌داد و کل عنصر خالی می‌ماند.
+ */
+export function shaped<T>(v: unknown, fallback: T): T {
+  if (v === undefined || v === null) return fallback;
+  if (Array.isArray(fallback)) return (Array.isArray(v) ? v : fallback) as T;
+  if (fallback === null || typeof fallback === "object") return (typeof v === "object" && !Array.isArray(v) ? v : fallback) as T;
+  return (typeof v === typeof fallback ? v : fallback) as T;
+}
+
+/** فهرست از مقدار JavaScript: آرایه یا هر iterable؛ عدد، شیء یا null فهرست خالی (پیش‌تر «is not iterable» می‌داد) */
+export function toList<T>(v: unknown): T[] {
+  if (Array.isArray(v)) return [...v] as T[];
+  if (v && typeof v === "object" && Symbol.iterator in v) return [...(v as Iterable<T>)];
+  return [];
+}
+
+/** ویژگی JSON؛ اگر نامعتبر بود یا شکلش با fallback نمی‌خواند، fallback */
 export function jsonAttr<T>(el: Element, name: string, fallback: T): T {
   const v = el.getAttribute(name);
   if (!v) return fallback;
+  let parsed: unknown;
   try {
-    return JSON.parse(v) as T;
+    parsed = JSON.parse(v);
   } catch {
-    console.warn(`[kashi] ${el.tagName.toLowerCase()}: ویژگی ${name} JSON معتبر نیست`);
-    return fallback;
+    parsed = undefined;
   }
+  const out = shaped(parsed, fallback);
+  if (out === fallback) console.warn(`[kashi] ${el.tagName.toLowerCase()}: ویژگی ${name} JSON معتبر نیست`);
+  return out;
 }
 
 /** عدد از ویژگی؛ خالی یا نامعتبر یعنی fallback */

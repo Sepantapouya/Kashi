@@ -20,6 +20,9 @@ const CLOCK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke
  * ساعت کاری با from، to و step؛ نوبت‌های پر با booked (JSON) یا همهٔ ساعت‌ها با element.getSlots.
  * با name دو فیلد name_date (YYYY-MM-DD) و name_time در فرم ارسال می‌شوند.
  */
+/** بیشترین شمار روزهای قابل نمایش */
+const MAX_DAYS = 366;
+
 export class KashiAppointmentPicker extends HTMLBase {
   static observedAttributes = ["start", "days", "from", "to", "step", "booked", "closed", "label", "name", "digits", "value"];
   /** ساعت‌های هر روز به‌طور کامل: (date) => ["09:00", { time: "09:30", available: false }] */
@@ -68,10 +71,13 @@ export class KashiAppointmentPicker extends HTMLBase {
   private list() {
     const now = new Date();
     const start = fromISODate(this.getAttribute("start") ?? "") ?? now;
-    const count = Math.max(1, Number(this.getAttribute("days")) || 7);
+    // days بی‌نهایت یا خیلی بزرگ «Invalid array length» می‌داد؛ سقف یک سال
+    const rawDays = Number(this.getAttribute("days"));
+    const count = Number.isFinite(rawDays) && rawDays >= 1 ? Math.min(Math.floor(rawDays), MAX_DAYS) : 7;
     let booked: Record<string, string[]> = {};
     try {
-      booked = JSON.parse(this.getAttribute("booked") ?? "{}");
+      const b: unknown = JSON.parse(this.getAttribute("booked") ?? "{}");
+      if (b && typeof b === "object" && !Array.isArray(b)) booked = b as Record<string, string[]>;
     } catch { /* قالب نادرست نادیده گرفته می‌شود */ }
     const from = this.getAttribute("from") ?? "09:00", to = this.getAttribute("to") ?? "17:00";
     // گام صفر، منفی یا نامتناهی حلقه را بی‌پایان می‌کرد و صفحه را قفل می‌کرد

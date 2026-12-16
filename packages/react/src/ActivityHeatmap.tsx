@@ -1,6 +1,6 @@
 "use client";
 
-import { JALALI_MONTHS, formatJalali, formatNumber, jalaliMonthLength, toGregorian, toISODate, toJalali } from "@kashi-ui/persian";
+import { JALALI_MONTHS, formatJalali, formatNumber, isValidJalaliDate, jalaliMonthLength, toGregorian, toISODate, toJalali } from "@kashi-ui/persian";
 import { useRef, useState } from "react";
 import { cx } from "./cx.js";
 import { ChartTip } from "./Chart.js";
@@ -21,7 +21,9 @@ export interface ActivityHeatmapProps {
 
 
 /** نقشهٔ فعالیت سالانه با ماه‌های شمسی؛ هفته از شنبه شروع می‌شود */
-export function ActivityHeatmap({ data, year = toJalali(new Date()).jy, label, unit, className }: ActivityHeatmapProps) {
+export function ActivityHeatmap({ data, year: yearProp, label, unit, className }: ActivityHeatmapProps) {
+  // سال بیرون از بازهٔ تقویم پیش‌تر RangeError می‌داد و کل صفحه را می‌انداخت
+  const year = yearProp !== undefined && isValidJalaliDate(yearProp, 1, 1) ? yearProp : toJalali(new Date()).jy;
   const M = useMessages({ heatmap: faHeatmap });
   const { digits: D, locale, n, months: MONTHS } = useKashiLocale();
   const H = M.heatmap;
@@ -77,10 +79,13 @@ export function ActivityHeatmap({ data, year = toJalali(new Date()).jy, label, u
         <span>{H.total(num(total), unit, n(year))}</span>
         <span className="k-heatmap__scale" aria-hidden="true">{H.less} {[0, 1, 2, 3, 4].map((l) => <span key={l} className="k-heatmap__cell" data-l={l} />)} {H.more}</span>
       </figcaption>
-      <table className="k-sr-only">
-        <caption>{H.byMonth(name)}</caption>
-        <tbody>{monthly.map((m) => <tr key={m.name}><th scope="row">{m.name}</th><td>{num(m.sum)}</td></tr>)}</tbody>
-      </table>
+      {/* جدول درون div یک‌پیکسلی: جدول به عرض ۱px تن نمی‌دهد و با برچسب بلند صفحه را اسکرول افقی می‌کرد */}
+      <div className="k-sr-only">
+        <table>
+          <caption>{H.byMonth(name)}</caption>
+          <tbody>{monthly.map((m) => <tr key={m.name}><th scope="row">{m.name}</th><td>{num(m.sum)}</td></tr>)}</tbody>
+        </table>
+      </div>
     </figure>
   );
 }

@@ -19,7 +19,7 @@ test("LineChart: راهنما برای چند سری، جدول هم‌ارز و
   const html = render(h(K.LineChart, { title: "بازدید", labels: months, series }));
   assert.equal((html.match(/class="k-chart__line"/g) || []).length, 4);
   assert.match(html, /<ul class="k-chart__legend" aria-hidden="true">/);
-  assert.match(html, /<table class="k-sr-only"><caption>بازدید<\/caption>/);
+  assert.match(html, /<div class="k-sr-only"><table><caption>بازدید<\/caption>/);
   assert.match(html, /<th scope="row">تیر<\/th><td>۴<\/td>/);
   assert.match(html, /role="img"[^>]*tabindex="0"|tabindex="0"[^>]*role="img"/);
   const one = render(h(K.LineChart, { title: "یک", labels: months, series: [series[0]] }));

@@ -38,8 +38,9 @@ export class KashiOtp extends HTMLBase {
     this.input?.focus(options);
   }
   private get length() {
+    // سقف ۱۲ خانه مثل React؛ length="1e7" پیش‌تر ده میلیون خانه می‌ساخت
     const n = Number(this.getAttribute("length"));
-    return Number.isInteger(n) && n > 0 ? n : 6;
+    return Number.isInteger(n) && n > 0 ? Math.min(n, 12) : 6;
   }
 
   private render() {
