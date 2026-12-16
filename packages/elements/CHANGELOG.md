@@ -1,5 +1,18 @@
 # @kashi-ui/elements
 
+## 2.33.0
+
+### Minor Changes
+
+- 7a7e542: پنج کامپوننت داده‌ای تازه: DescriptionList (فهرست توضیحات)، Cascader (انتخاب سلسله‌مراتبی با بارگذاری تنبل و جستجو)، TreeSelect (انتخاب درختی تک یا چندتایی با سه حالت تیک)، TransferList (فهرست انتقال) و FilterBuilder (سازندهٔ فیلتر با گروه‌های «و/یا»، تاریخ شمسی و مبلغ). در React، وب‌کامپوننت (`kashi-description-list`، `kashi-cascader`، `kashi-tree-select`، `kashi-transfer`، `kashi-filter-builder`)، Vue و Svelte. `matchFilter` و `describeFilter` در @kashi-ui/persian جدول را با مقدار FilterBuilder فیلتر می‌کنند. KashiDescriptionList در Flutter. codemod، `Descriptions` و `Cascader` از antd را خودکار تبدیل می‌کند.
+
+### Patch Changes
+
+- Updated dependencies [7a7e542]
+  - @kashi-ui/css@2.33.0
+  - @kashi-ui/persian@2.33.0
+  - @kashi-ui/bank-logos@2.33.0
+
 ## 2.32.4
 
 ### Patch Changes
