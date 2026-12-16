@@ -6,7 +6,7 @@ import {
   TaxIdInput, TypingIndicator, WeekdayPicker,
 } from "@kashi-ui/react";
 import { DataTable, EmptyState, Navbar } from "@kashi-ui/react";
-import { BillIdInput, PaymentIdInput, Gantt, Invoice, SignaturePad, InfiniteScroll } from "@kashi-ui/react";
+import { BillIdInput, PaymentIdInput, Gantt, Invoice, SignaturePad, InfiniteScroll, VirtualList } from "@kashi-ui/react";
 import {
   AddressForm, Alert, Badge, Button, CardNumberInput, Checkbox, DatePicker, Input, KashiProvider, NationalIdInput,
   Pagination, PriceInput, RadioGroup, Radio, Select, Switch, Tab, TabList, TabPanel, Tabs, Textarea, TimeInput,
@@ -23,6 +23,8 @@ const thumb = (a: string, b: string) => <div style={{ aspectRatio: "1", backgrou
 const COLORS: [string, string][] = [["#0b8077", "#2740ed"], ["#dd5e02", "#7c3aed"], ["#166534", "#0ea5e9"]];
 
 /** موبایل: کنترل تکه‌ای با پنج گزینه، منوی کناری در ستون ۲۵۰ پیکسلی، تولتیپ داخل کارت بریده، کلید در متن فارسی و دکمهٔ ساده */
+const VL_PEOPLE = ["کاوه", "سارا", "علی", "مریم", "رضا", "زهرا", "امیر", "نگار"].map((n, i) => ({ id: i, name: `${n} ${i + 1}`, note: i % 3 === 0 ? "یزد · مشتری ویژه با سابقهٔ خرید بیش از پنج سال و تخفیف همیشگی" : "کرمان" }));
+
 export function MobileExtras() {
   return (
     <>
@@ -170,6 +172,18 @@ export default function VisualStates() {
         <DataTable caption="۲۰۰۰ ردیف" virtual maxHeight="12rem" striped compact selectable getRowId={(r) => r.id}
           rows={Array.from({ length: 2000 }, (_, i) => ({ id: String(i), name: `مشتری شمارهٔ ${i + 1}`, amount: (i * 7919) % 100000 }))}
           columns={[{ key: "name", header: "نام" }, { key: "amount", header: "مبلغ", numeric: true }]} />
+      </section>
+      {/* ردیف‌های دوخطی در فهرست مجازی باریک: هیچ ردیفی روی ردیف بعدی نمی‌افتد (هم حالت اندازه‌گیری، هم fixedSize که خودش برمی‌گردد) */}
+      <section data-visual="vlist-wrap" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, inlineSize: 560 }}>
+        {[false, true].map((fixed) => (
+          <VirtualList key={String(fixed)} fixedSize={fixed} estimateSize={44} height="15rem" label="مخاطبان" items={VL_PEOPLE} getKey={(p) => p.id}
+            renderItem={(p) => (
+              <div style={{ padding: "0.5rem 0.75rem", borderBlockEnd: "1px solid var(--k-border-secondary)" }}>
+                <div style={{ fontWeight: 500 }}>{p.name}</div>
+                <div style={{ color: "var(--k-text-secondary)", fontSize: "var(--k-text-sm)" }}>{p.note}</div>
+              </div>
+            )} />
+        ))}
       </section>
       <section data-visual="v214-chat" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 24, alignItems: "start" }}>
         <ChatThread style={{ maxBlockSize: "none" }}>

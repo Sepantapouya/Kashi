@@ -1,39 +1,46 @@
 // فهرست‌های بلند: فهرست مجازی برای ده‌ها هزار مورد و بارگذاری پیوسته با رسیدن به پایین.
 import { bool, define, emit, esc, HTMLBase, msg, num } from "./base.js";
 import { numAttr } from "./parts.js";
+import { applyMeasurements, buildOffsets, canMeasure, measureElement, scrollTarget, totalSize, visibleRange, type Measurement } from "./virtual.js";
 
 /**
- * فهرست مجازی: فقط موردهای دیده‌شده ساخته می‌شوند و ارتفاع هر مورد خودکار اندازه گرفته می‌شود.
+ * فهرست مجازی: فقط موردهای دیده‌شده ساخته می‌شوند و ارتفاع هر مورد پیش از رنگ‌آمیزی اندازه گرفته می‌شود،
+ * پس ردیف بلند (متن چندخطی) هرگز روی ردیف بعدی نمی‌افتد و اسکرول با اندازه‌گیری نمی‌پرد.
  * element.items = [...] و element.renderItem = (item, i) => "HTML" (یا Node)؛ بدون renderItem متن مورد نشان داده می‌شود.
- * ویژگی‌ها: estimate-size (پیش‌فرض ۴۸)، overscan، height، label. رویداد kashi-end-reached نزدیک آخر فهرست. متد scrollToIndex(i).
+ * ویژگی‌ها: estimate-size (پیش‌فرض ۴۸)، fixed-size (همه هم‌قد؛ اگر محتوایی بلندتر شد خودش اندازه می‌گیرد)، gap، overscan، height، label.
+ * رویداد kashi-end-reached نزدیک آخر فهرست. متد scrollToIndex(i).
  */
 export class KashiVirtualList extends HTMLBase {
-  static observedAttributes = ["estimate-size", "overscan", "height", "label"];
+  static observedAttributes = ["estimate-size", "fixed-size", "gap", "overscan", "height", "label"];
   private list: unknown[] = [];
   private render_: ((item: unknown, index: number) => string | Node) | null = null;
   private sizes = new Map<number, number>();
-  private offsets = new Float64Array(1);
+  private offsets: Float64Array = new Float64Array(1);
   private box: HTMLDivElement | null = null;
   private space: HTMLDivElement | null = null;
   private ro: ResizeObserver | null = null;
   private frame = 0;
   private endFired = -1;
+  private overflowed = false;
+  private pending: { index: number; align: "start" | "center" | "end" } | null = null;
 
   connectedCallback() {
     if (!this.box) this.build();
     this.update();
   }
   disconnectedCallback() {
-    this.ro?.disconnect();
+    if (this.frame) cancelAnimationFrame(this.frame);
+    this.frame = 0;
   }
-  attributeChangedCallback() {
+  attributeChangedCallback(name: string) {
+    if (name === "fixed-size" || name === "estimate-size") this.overflowed = false;
     if (this.box) { this.applyAttrs(); this.measureAll(); }
   }
   get items(): unknown[] {
     return this.list;
   }
   set items(v: unknown[]) {
-    this.list = v ?? [];
+    this.list = Array.isArray(v) ? v : v == null ? [] : Array.from(v as Iterable<unknown>);
     this.sizes.clear();
     this.endFired = -1;
     if (this.box) this.measureAll();
@@ -42,9 +49,14 @@ export class KashiVirtualList extends HTMLBase {
     return this.render_;
   }
   set renderItem(fn: ((item: unknown, index: number) => string | Node) | null) {
-    this.render_ = fn;
-    if (this.space) { this.space.textContent = ""; this.update(); }
+    this.render_ = typeof fn === "function" ? fn : null;
+    this.sizes.clear();
+    if (this.space) { this.space.textContent = ""; this.computeOffsets(); this.update(); }
   }
+
+  private get estimate() { return numAttr(this, "estimate-size", 48); }
+  private get gap() { return numAttr(this, "gap", 0); }
+  private get fixed() { return this.hasAttribute("fixed-size") && this.getAttribute("fixed-size") !== "false" && !this.overflowed; }
 
   private build() {
     this.box = document.createElement("div");
@@ -57,17 +69,8 @@ export class KashiVirtualList extends HTMLBase {
     this.replaceChildren(this.box);
     this.box.addEventListener("scroll", () => this.schedule(), { passive: true });
     if (typeof ResizeObserver !== "undefined") {
-      this.ro = new ResizeObserver((entries) => {
-        let changed = false;
-        for (const e of entries) {
-          const el = e.target as HTMLElement;
-          if (el === this.box) { changed = true; continue; }
-          const i = Number(el.dataset.index);
-          const h = el.offsetHeight;
-          if (Math.abs((this.sizes.get(i) ?? -1) - h) > 0.5) { this.sizes.set(i, h); changed = true; }
-        }
-        if (changed) { this.computeOffsets(); this.schedule(); }
-      });
+      // همان فریم: اندازه‌گیری و چیدن دوباره پیش از رنگ‌آمیزی
+      this.ro = new ResizeObserver(() => this.update());
       this.ro.observe(this.box);
     }
     this.applyAttrs();
@@ -88,37 +91,47 @@ export class KashiVirtualList extends HTMLBase {
   }
 
   private computeOffsets() {
-    const est = numAttr(this, "estimate-size", 48);
-    const o = new Float64Array(this.list.length + 1);
-    for (let i = 0; i < this.list.length; i++) o[i + 1] = o[i] + (this.sizes.get(i) ?? est);
-    this.offsets = o;
-    if (this.space) this.space.style.blockSize = `${o[this.list.length]}px`;
+    const est = this.estimate;
+    this.offsets = buildOffsets(this.list.length, this.fixed ? () => est : (i) => this.sizes.get(i), est, this.gap);
+    if (this.space) this.space.style.blockSize = `${totalSize(this.offsets, this.gap)}px`;
   }
 
   private schedule() {
     if (!this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.update(); });
   }
 
-  private find(y: number) {
-    let lo = 0, hi = this.list.length;
-    while (lo < hi) {
-      const m = (lo + hi) >> 1;
-      if (this.offsets[m + 1] <= y) lo = m + 1;
-      else hi = m;
+  /** ردیف‌های ساخته‌شده را اندازه می‌گیرد؛ true یعنی جاها عوض شد */
+  private measure(): boolean {
+    const box = this.box!;
+    if (!canMeasure(box)) return false;
+    const rows = this.space!.children as HTMLCollectionOf<HTMLElement>;
+    if (this.fixed) {
+      for (const row of rows) {
+        if (row.scrollHeight > this.estimate + 1) { this.overflowed = true; this.computeOffsets(); return true; }
+      }
+      return false;
     }
-    return lo;
+    const list: Measurement<number>[] = [];
+    for (const row of rows) { const i = Number(row.dataset.index); list.push({ key: i, index: i, size: measureElement(row) }); }
+    const { changed, scrollDelta } = applyMeasurements(this.sizes, list, this.offsets, box.scrollTop, this.estimate);
+    if (!changed) { this.pending = null; return false; }
+    this.computeOffsets();
+    if (this.pending) this.goTo(this.pending);
+    else if (scrollDelta) box.scrollTop += scrollDelta;
+    return true;
   }
 
-  private update() {
-    if (!this.box || !this.space) return;
-    const top = this.box.scrollTop, vh = this.box.clientHeight || 600, over = numAttr(this, "overscan", 6);
-    const first = Math.max(0, this.find(top) - over);
-    const last = Math.min(this.list.length, this.find(top + vh) + 1 + over);
+  private place() {
+    const top = this.box!.scrollTop, vh = this.box!.clientHeight || 600;
+    const { first, last } = visibleRange(this.offsets, top, vh, numAttr(this, "overscan", 6));
+    const fixed = this.fixed, est = this.estimate;
     const keep = new Set<number>();
-    for (const el of [...this.space.children] as HTMLElement[]) {
+    for (const el of [...this.space!.children] as HTMLElement[]) {
       const i = Number(el.dataset.index);
-      if (i < first || i >= last) { this.ro?.unobserve(el); el.remove(); }
-      else { keep.add(i); el.style.transform = `translateY(${this.offsets[i]}px)`; }
+      if (i < first || i >= last) { this.ro?.unobserve(el); el.remove(); continue; }
+      keep.add(i);
+      el.style.transform = `translateY(${this.offsets[i]}px)`;
+      el.style.blockSize = fixed ? `${est}px` : "";
     }
     for (let i = first; i < last; i++) {
       if (keep.has(i)) continue;
@@ -129,25 +142,39 @@ export class KashiVirtualList extends HTMLBase {
       el.setAttribute("aria-posinset", String(i + 1));
       el.setAttribute("aria-setsize", String(this.list.length));
       el.style.transform = `translateY(${this.offsets[i]}px)`;
+      if (fixed) el.style.blockSize = `${est}px`;
       const out = this.render_ ? this.render_(this.list[i], i) : esc(String(this.list[i] ?? ""));
       if (typeof out === "string") el.innerHTML = out;
-      else el.append(out);
-      this.space.append(el);
+      else if (out instanceof Node) el.append(out);
+      this.space!.append(el);
       this.ro?.observe(el);
     }
+    return last;
+  }
+
+  private update() {
+    if (!this.box || !this.space) return;
+    let last = this.place();
+    // اندازه‌گیری هم‌زمان پیش از رنگ‌آمیزی؛ چند دور چون ردیف‌های تازه ممکن است بازه را عوض کنند
+    for (let round = 0; round < 4 && this.measure(); round++) last = this.place();
     if (this.list.length && last >= this.list.length - 5 && this.endFired !== this.list.length) {
       this.endFired = this.list.length;
       emit(this, "kashi-end-reached", { count: this.list.length });
     }
   }
 
+  private goTo(p: { index: number; align: "start" | "center" | "end" }) {
+    const b = this.box!;
+    const top = scrollTarget(this.offsets, p.index, p.align, b.clientHeight, this.gap);
+    if (top !== null) b.scrollTop = top;
+  }
+
   /** اسکرول تا یک مورد */
   scrollToIndex(i: number, align: "start" | "center" | "end" = "start") {
-    const b = this.box;
-    if (!b) return;
-    const k = Math.max(0, Math.min(this.list.length - 1, i));
-    const top = this.offsets[k], h = this.offsets[k + 1] - top;
-    b.scrollTo({ top: align === "start" ? top : align === "end" ? top - b.clientHeight + h : top - (b.clientHeight - h) / 2 });
+    if (!this.box || !this.list.length || !Number.isFinite(i)) return;
+    this.pending = { index: i, align };
+    this.goTo(this.pending);
+    this.update();
   }
 }
 
