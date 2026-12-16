@@ -202,3 +202,20 @@ test("رویداد: handler بیرونی MUI Tabs که فقط پارامتر د�
   // رویداد اول را کاشی نمی‌دهد؛ جایش undefined می‌رود و مقدار در جای دوم
   assert.match(r.code, /onChange=\{\(value\) => handleTab\(undefined as never, value\)\}/);
 });
+
+test("antd Result: همهٔ statusها، پیش‌فرض info و موارد دستی", () => {
+  const r = run("antd", comp(`import { Result, Button } from "antd";`, [
+    `<Result status="404" title="پیدا نشد" extra={<Button>خانه</Button>} />`,
+    `<Result status={403} />`,
+    `<Result title="بدون وضعیت" />`,
+    `<Result status={v} />`,
+    `<Result status="success"><p>جزئیات</p></Result>`,
+  ].join("\n")));
+  // تا وقتی Resultهای دستی هست، Result کاشی با نام دیگر import می‌شود
+  assert.match(r.code, /Result as KashiResult/);
+  assert.match(r.code, /<KashiResult status="404" title="پیدا نشد" actions=\{<Button variant="secondary">خانه<\/Button>\} \/>/);
+  assert.match(r.code, /<KashiResult status="403" \/>/);
+  assert.match(r.code, /<KashiResult title="بدون وضعیت" status="info" \/>/);
+  assert.ok(r.manual.some((m) => /status پویا/.test(m.reason ?? m.message ?? JSON.stringify(m))), "status پویا دستی می‌ماند");
+  assert.ok(r.manual.some((m) => /details/.test(m.reason ?? m.message ?? JSON.stringify(m))), "فرزند دستی می‌ماند");
+});

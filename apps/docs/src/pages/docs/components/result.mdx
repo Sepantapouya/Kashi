@@ -1,0 +1,82 @@
+---
+layout: ../../../layouts/Docs.astro
+title: صفحهٔ نتیجه
+description: "پایان یک کار یا کل صفحه: «پرداخت موفق» پس از درگاه بانک، پرداخت ناموفق، ۴۰۴، ۴۰۳، ۵۰۰، موفق و خطا؛ با متن‌های فارسی آماده."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { ResultPaymentDemo, ResultStatusesDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { Result } from "@kashi-ui/react";
+```
+
+برای جایی که یک فرایند تمام شده یا صفحه‌ای وجود ندارد. فرقش با [EmptyState](/docs/components/empty-state/): آنجا «هنوز چیزی نیست» است و کاربر را به ساختن دعوت می‌کند؛ اینجا نتیجهٔ کاری است که کاربر همین حالا کرده (یا خطای صفحه).
+
+## پرداخت موفق
+
+کاربر از درگاه بانک برگشته است. کد رهگیری و مبلغ را در `details` بگذارید تا کاربر بتواند از آن عکس بگیرد یا یادداشت کند.
+
+<Demo html={false} code={`<Result
+  status="payment-success"
+  card
+  details={
+    <dl className="receipt">
+      <dt>مبلغ</dt><dd><Money value={1_250_000} /></dd>
+      <dt>کد رهگیری</dt><dd>۵۸۳۹۲۰۱۷</dd>
+      <dt>تاریخ</dt><dd>۲۵ آذر ۱۴۰۵، ۱۰:۳۲</dd>
+    </dl>
+  }
+  actions={<>
+    <Button variant="primary">مشاهدهٔ سفارش</Button>
+    <Button variant="secondary">بازگشت به فروشگاه</Button>
+  </>}
+/>`}>
+  <ResultPaymentDemo client:load />
+</Demo>
+
+## وضعیت‌های دیگر
+
+«پرداخت ناموفق» به کاربر اطمینان می‌دهد که اگر مبلغی کم شده، برمی‌گردد. ۴۰۴، ۴۰۳ و ۵۰۰ کد را بزرگ نشان می‌دهند. همهٔ متن‌ها با `title` و `description` عوض می‌شوند (`description={null}` یعنی بدون توضیح).
+
+<Demo html={false} code={`<Result status="payment-failed" actions={<Button variant="secondary">تلاش دوباره</Button>} />
+<Result status="404" actions={<Button variant="secondary">صفحهٔ اصلی</Button>} />
+<Result status="403" />
+<Result status="500" />`}>
+  <ResultStatusesDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["status", "\"success\" | \"error\" | \"info\" | \"warning\" | \"payment-success\" | \"payment-failed\" | \"404\" | \"403\" | \"500\"", "", "لازم"],
+  ["title", "ReactNode", "متن وضعیت", "عنوان"],
+  ["description", "ReactNode | null", "متن وضعیت", "null یعنی بدون توضیح"],
+  ["details", "ReactNode", "", "جزئیات، مثل DescriptionList کد رهگیری"],
+  ["actions", "ReactNode", "", "دکمه‌ها؛ مهم‌ترین اول"],
+  ["extra", "ReactNode", "", "متن کوچک پایین، مثل شمارهٔ پشتیبانی"],
+  ["icon", "ReactNode", "", "آیکون سفارشی (جز کدهای ۴۰۴/۴۰۳/۵۰۰)"],
+  ["headingLevel", "1 | 2 | 3 | 4", "2", "برای کل صفحه ۱"],
+  ["size", "\"sm\" | \"md\"", "\"md\"", ""],
+  ["card", "boolean", "false", "با قاب و پس‌زمینه"],
+  ["autoFocus", "boolean", "false", "عنوان فوکوس بگیرد (پایان فرایند در همان صفحه)"],
+]} />
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-result-icon", "4rem", "اندازهٔ دایرهٔ آیکون"],
+  ["--k-result-max-width", "32rem", "بیشترین پهنای متن"],
+]} />
+
+## دسترس‌پذیری
+
+- عنوان یک heading واقعی است (`headingLevel`) و عنوان و توضیح داخل `role="status"` هستند؛ برای خطا و پرداخت ناموفق `role="alert"` تا فوراً خوانده شود.
+- وقتی نتیجه جای فرمی در همان صفحه را می‌گیرد، `autoFocus` بگذارید تا فوکوس به عنوان برود و کاربر صفحه‌کلید سر جای خالی نماند.
+- کد ۴۰۴ برای چشم بزرگ است و برای صفحه‌خوان «خطای ۴۰۴: …» خوانده می‌شود. آیکون‌ها `aria-hidden` هستند؛ معنا در متن است، نه فقط رنگ.
+- در صفحهٔ کامل ۴۰۴، عنوان سند (`<title>`) را هم به «صفحه پیدا نشد» تغییر دهید.
+
+## راست‌به‌چپ و فارسی
+
+- متن‌های پیش‌فرض فارسی‌اند و با `KashiProvider locale="en"` انگلیسی می‌شوند؛ کدهای خطا با ارقام فارسی (یا لاتین با `digits="latin"`) نمایش داده می‌شوند.
+- «پرداخت ناموفق» همان پیام آشنای درگاه‌های ایرانی را دارد: «اگر مبلغی از حساب شما کم شده، تا ۷۲ ساعت آینده برمی‌گردد».

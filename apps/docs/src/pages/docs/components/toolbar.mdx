@@ -1,0 +1,113 @@
+---
+layout: ../../../layouts/Docs.astro
+title: نوار ابزار و نوار منو
+description: "نوار ابزار با role=toolbar و نوار منوی «فایل / ویرایش / نما» با پیمایش کامل صفحه‌کلید، مطابق الگوی APG و راست‌به‌چپ."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { ToolbarDemo, MenubarDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { Toolbar, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, Menubar } from "@kashi-ui/react";
+```
+
+## نوار ابزار
+
+کل نوار یک توقف Tab است و کلیدهای جهت بین دکمه‌ها، `Toggle`، `ToggleGroup` و فیلدها می‌روند. فیلد متنی داخل نوار کلیدهای چپ و راست را برای جابه‌جایی نشانگر نگه می‌دارد.
+
+<Demo html={false} code={`<Toolbar aria-label="قالب‌بندی متن">
+  <ToolbarGroup aria-label="تاریخچه">
+    <Button variant="tertiary" size="sm" iconOnly aria-label="برگرداندن"><UndoIcon /></Button>
+  </ToolbarGroup>
+  <ToolbarSeparator />
+  <ToggleGroup type="multiple" size="sm" aria-label="سبک متن" value={marks} onChange={setMarks}>
+    <Toggle value="bold" iconOnly aria-label="پررنگ"><BoldIcon /></Toggle>
+    <Toggle value="italic" iconOnly aria-label="کج"><ItalicIcon /></Toggle>
+    <Toggle value="underline" iconOnly aria-label="زیرخط"><UnderlineIcon /></Toggle>
+  </ToggleGroup>
+  <ToolbarSeparator />
+  <div className="k-select k-select--sm">
+    <select className="k-select__control" aria-label="اندازهٔ قلم">…</select>
+  </div>
+  <ToolbarSpacer />
+  <Button variant="primary" size="sm">انتشار</Button>
+</Toolbar>`}>
+  <ToolbarDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["aria-label", "string", "", "نام نوار برای صفحه‌خوان (لازم)"],
+  ["orientation", "\"horizontal\" | \"vertical\"", "\"horizontal\"", "جهت و کلیدهای پیمایش"],
+  ["plain", "boolean", "false", "بدون قاب و پس‌زمینه"],
+  ["loop", "boolean", "true", "از آخر به اول برگردد"],
+]} />
+
+`ToolbarGroup` گروهی با `role="group"` است (به آن `aria-label` بدهید)، `ToolbarSeparator` خط جداکننده با `role="separator"` و `ToolbarSpacer` بقیهٔ کنترل‌ها را به انتهای نوار می‌برد.
+
+## نوار منو
+
+برای برنامه‌هایی مثل ویرایشگر که فرمان‌های زیادی دارند. هر منو گزینه‌های ساده، تیک‌دار (`checked`)، غیرفعال، خطرناک (`tone="danger"`)، پیوند (`href`) و جداکننده (`"separator"`) دارد.
+
+<Demo html={false} code={`<Menubar
+  aria-label="منوی ویرایشگر"
+  menus={[
+    { label: "فایل", items: [
+      { label: "سند تازه", shortcut: "Ctrl+N", onSelect: newDoc },
+      { label: "باز کردن…", shortcut: "Ctrl+O", onSelect: open },
+      "separator",
+      { label: "ذخیره", shortcut: "Ctrl+S", onSelect: save },
+    ] },
+    { label: "ویرایش", items: [
+      { label: "برگرداندن", shortcut: "Ctrl+Z", onSelect: undo },
+      { label: "دوباره", shortcut: "Ctrl+Y", disabled: true },
+    ] },
+    { label: "نما", items: [
+      { label: "شکستن خط‌های بلند", checked: wrap, onSelect: () => setWrap(!wrap) },
+    ] },
+  ]}
+/>`}>
+  <MenubarDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["menus", "MenubarMenu[]", "", "{ label, items, disabled? }"],
+  ["aria-label", "string", "", "نام نوار منو (لازم)"],
+  ["className", "string", "", ""],
+]} />
+
+### MenubarItem
+
+<Props rows={[
+  ["label", "ReactNode", "", ""],
+  ["onSelect", "() => void", "", "پس از انتخاب؛ منو بسته می‌شود (جز گزینهٔ تیک‌دار)"],
+  ["shortcut", "string", "", "میان‌بر نمایشی؛ در aria-keyshortcuts هم می‌نشیند"],
+  ["checked", "boolean", "", "گزینهٔ تیک‌دار (menuitemcheckbox)"],
+  ["disabled", "boolean", "false", "دیده می‌شود ولی انتخاب نمی‌شود"],
+  ["tone", "\"default\" | \"danger\"", "\"default\"", ""],
+  ["href", "string", "", "پیوند به‌جای دکمه"],
+  ["icon", "ReactNode", "", ""],
+]} />
+
+## کیبورد
+
+| کلید | نوار ابزار | نوار منو |
+|---|---|---|
+| <kbd>Tab</kbd> | ورود به نوار و خروج از آن | ورود به نوار؛ اگر منو باز است، بستن و خروج |
+| <kbd>→</kbd> / <kbd>←</kbd> | کنترل بعدی و قبلی (در RTL برعکس) | منوی کناری؛ اگر منویی باز است، منوی کناری باز می‌شود |
+| <kbd>↓</kbd> / <kbd>Enter</kbd> / <kbd>Space</kbd> | — | باز کردن منو و رفتن به اولین گزینه؛ در منو گزینهٔ بعدی |
+| <kbd>↑</kbd> | — | باز کردن منو از آخرین گزینه؛ در منو گزینهٔ قبلی |
+| <kbd>Home</kbd> / <kbd>End</kbd> | اولین و آخرین کنترل | اولین و آخرین منو یا گزینه |
+| <kbd>Esc</kbd> | — | بستن منو و برگشت فوکوس به عنوان آن |
+| حرف | — | رفتن به گزینه‌ای که با آن حرف شروع می‌شود |
+
+## دسترس‌پذیری
+
+- نوار ابزار `role="toolbar"` با `aria-orientation` است و فقط یک کنترل در ترتیب Tab دارد؛ آخرین کنترل فوکوس‌شده هنگام برگشت به نوار به یاد می‌ماند.
+- نوار منو `role="menubar"` و هر عنوان `menuitem` با `aria-haspopup="menu"` و `aria-expanded` است. گزینه‌های غیرفعال `aria-disabled` دارند و دیده می‌شوند تا کاربر بداند فرمان وجود دارد.
+- گزینهٔ تیک‌دار `menuitemcheckbox` با `aria-checked` است و منو را نمی‌بندد تا چند تنظیم پشت هم عوض شود.
+- نوار منو را فقط برای برنامه‌های دسکتاپ‌مانند به‌کار ببرید؛ برای ناوبری سایت از [Navbar](/docs/components/navbar/) استفاده کنید.
+
+## راست‌به‌چپ و فارسی
+
+- در RTL منوی اول سمت راست است و <kbd>←</kbd> به منوی بعدی می‌رود؛ در صفحهٔ انگلیسی جهت‌ها خودبه‌خود برعکس می‌شوند.
+- میان‌برها (`Ctrl+S`) LTR و با ارقام لاتین نمایش داده می‌شوند تا با چیزی که روی صفحه‌کلید است یکی باشند.

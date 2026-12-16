@@ -1,0 +1,81 @@
+---
+layout: ../../../layouts/Docs.astro
+title: ورودی با اشاره
+description: "نوشتن @ در نظر و گفتگو و انتخاب یک نفر با جستجوی فارسی؛ الگوی combobox، فهرست از سرور و برگرداندن اشاره‌ها."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { MentionDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { MentionInput, type MentionOption, type Mention } from "@kashi-ui/react";
+```
+
+برای نظرها، گفتگوی تیمی و تیکت‌ها. با نوشتن @ در ابتدای خط یا پس از فاصله فهرست باز می‌شود. جستجو فارسی است: «عطیه»، «عطيه» (ی عربی)، «atiyeh» و حتی «ثفهغث» (چیدمان اشتباه صفحه‌کلید) همه پیدا می‌کنند.
+
+## نمونه
+
+<Demo html={false} code={`const people: MentionOption[] = [
+  { id: "u1", label: "عطیه_عبائیان", description: "طراح محصول", keywords: ["atiyeh"], avatar: <Avatar name="عطیه عبائیان" size="xs" /> },
+  { id: "u2", label: "سپنتا_پویا", description: "توسعه‌دهندهٔ ارشد", keywords: ["sepanta"] },
+  { id: "u3", label: "تیم_پشتیبانی", description: "گروه · ۶ نفر" },
+];
+
+<MentionInput
+  label="نظر"
+  placeholder="بنویسید؛ با @ کسی را خبر کنید"
+  options={people}
+  onChange={(text, mentions) => setMentions(mentions)}
+/>`}>
+  <MentionDemo client:load />
+</Demo>
+
+## فهرست از سرور
+
+به‌جای آرایه تابعی بدهید که با هر حرف (پس از ۲۰۰ میلی‌ثانیه) فراخوانده می‌شود؛ تا پاسخ برسد «در حال جستجو…» اعلام می‌شود.
+
+```tsx
+<MentionInput label="پاسخ" options={(q) => fetch(`/api/users?q=${encodeURIComponent(q)}`).then((r) => r.json())} />
+```
+
+<Props rows={[
+  ["options", "MentionOption[] | (query) => Promise<MentionOption[]>", "", "افراد: { id, label, description?, avatar?, keywords? }"],
+  ["value / defaultValue", "string", "", "متن"],
+  ["onChange", "(value: string, mentions: Mention[]) => void", "", "اشاره‌هایی که هنوز در متن هستند"],
+  ["onMention", "(option) => void", "", "یک نفر انتخاب شد"],
+  ["trigger", "string", "\"@\"", "نویسهٔ شروع اشاره (مثلاً # برای برچسب)"],
+  ["limit", "number", "8", "بیشترین پیشنهاد"],
+  ["renderOption", "(option) => ReactNode", "", "شکل سفارشی هر پیشنهاد"],
+  ["label / hint / error / required / disabled / rows", "", "", "مثل Textarea"],
+]} />
+
+`label` همان متنی است که پس از @ در متن می‌نشیند؛ اگر نام فاصله دارد، مثل نمونه با `_` یا نیم‌فاصله بنویسید تا اشاره یک کلمه بماند.
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-mention-width", "18rem", "پهنای فهرست پیشنهاد"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>@</kbd> | باز کردن فهرست |
+| <kbd>↓</kbd> / <kbd>↑</kbd> | پیشنهاد بعدی و قبلی |
+| <kbd>Enter</kbd> / <kbd>Tab</kbd> | درج پیشنهاد انتخاب‌شده |
+| <kbd>Esc</kbd> | بستن فهرست بدون درج |
+| <kbd>Shift</kbd>+<kbd>Enter</kbd> | خط تازه حتی وقتی فهرست باز است |
+
+## دسترس‌پذیری
+
+- textarea نقش `combobox` با `aria-autocomplete="list"` و `aria-expanded` دارد؛ پیشنهاد فعال با `aria-activedescendant` اعلام می‌شود و فوکوس هیچ‌وقت از متن بیرون نمی‌رود.
+- تعداد پیشنهادها («۳ نفر پیدا شد»)، «کسی پیدا نشد» و «سپنتا_پویا اشاره شد» با `aria-live` گفته می‌شوند.
+- راهنمای پیش‌فرض («با @ کسی را خبر کنید») با `aria-describedby` به فیلد وصل است تا کاربر صفحه‌خوان از وجود اشاره باخبر باشد.
+
+## راست‌به‌چپ و فارسی
+
+- جستجو با `persianFilter` است: ی و ک عربی، نیم‌فاصله، اعراب و فینگلیش یکسان دیده می‌شوند.
+- فهرست زیر فیلد و از سمت شروع (راست در RTL) باز می‌شود.

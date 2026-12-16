@@ -17,6 +17,8 @@ const DOC_TABS = [["overview", "نمای کلی"], ["spec", "مشخصات"], ["a
 const DOC_TAB_IDS: Record<string, string> = {
   "آناتومی": "spec", "مشخصات": "spec", "حالت‌های-تعامل": "spec", "حرکت-و-تعامل": "spec", "متغیرهای-css": "spec",
   "مشخصات-دسترس‌پذیری": "a11y", "دسترس‌پذیری": "a11y", "کیبورد": "a11y", "صفحه‌کلید": "a11y",
+  // slugger MDX نیم‌فاصله را از id تک‌کلمه‌ای حذف می‌کند
+  "دسترسپذیری": "a11y", "صفحهکلید": "a11y",
 };
 import { GUIDELINES } from "../data/guidelines";
 import { ELEMENT_DOCS } from "../data/elements";
@@ -166,7 +168,7 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
                 // ترتیب فهرست «در این صفحه» همان ترتیب تازهٔ عنوان‌ها
                 const ul = document.querySelector(".toc ul");
                 if (ul) {
-                  const at = (li) => document.getElementById(decodeURIComponent(li.querySelector("a").hash.slice(1)));
+                  const at = (li) => { const a = li.querySelector("a"); return a && document.getElementById(decodeURIComponent(a.hash.slice(1))); };
                   const lis = [...ul.children].filter((li) => at(li));
                   lis.sort((a, b) => (at(a).compareDocumentPosition(at(b)) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
                   ul.append(...lis);

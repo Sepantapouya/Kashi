@@ -1,0 +1,258 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/emoji-picker/anatomy-light.webp",
+  "ratio": "482 / 547",
+  "dark": "/spec/emoji-picker/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "پنجره",
+   "box": {
+    "x": 0.16804979253112035,
+    "y": 0.1170018281535649,
+    "w": 0.6639004149377593,
+    "h": 0.7659963436928702
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 320,
+     "tokens": [
+      "--k-emoji-width-default"
+     ],
+     "hooks": [
+      "--k-emoji-width"
+     ],
+     "source": "inline-size: min(var(--k-emoji-width, var(--k-emoji-width-default)), 100%)"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-xl)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-secondary)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "دسته‌ها",
+   "box": {
+    "x": 0.17012448132780084,
+    "y": 0.21389396709323583,
+    "w": 0.6597510373443983,
+    "h": 0.0603290676416819
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 33,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 2rem"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "خانه",
+   "box": {
+    "x": 0.7385892116182573,
+    "y": 0.33306672760511885,
+    "w": 0.07468879668049792,
+    "h": 0.06581352833638025
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 36,
+     "tokens": [
+      "--k-emoji-cell-default"
+     ],
+     "hooks": [
+      "--k-emoji-cell"
+     ],
+     "source": "inline-size: var(--k-emoji-cell, var(--k-emoji-cell-default))"
+    },
+    {
+     "k": "height",
+     "value": 36,
+     "tokens": [
+      "--k-emoji-cell-default"
+     ],
+     "hooks": [
+      "--k-emoji-cell"
+     ],
+     "source": "block-size: var(--k-emoji-cell, var(--k-emoji-cell-default))"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-md)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#000000",
+     "bg": "#ffffff",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "پیش‌نمایش",
+   "box": {
+    "x": 0.17012448132780084,
+    "y": 0.8007312614259597,
+    "w": 0.6597510373443983,
+    "h": 0.08043875685557587
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/emoji-picker/state-default-light.webp",
+    "dark": "/spec/emoji-picker/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "search",
+   "img": {
+    "light": "/spec/emoji-picker/state-search-light.webp",
+    "dark": "/spec/emoji-picker/state-search-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/emoji-picker/state-focus-light.webp",
+    "dark": "/spec/emoji-picker/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "search",
+   "dur": 2.9,
+   "src": {
+    "light": {
+     "webm": "/spec/emoji-picker/motion-search-light.webm",
+     "mp4": "/spec/emoji-picker/motion-search-light.mp4",
+     "poster": "/spec/emoji-picker/motion-search-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/emoji-picker/motion-search-dark.webm",
+     "mp4": "/spec/emoji-picker/motion-search-dark.mp4",
+     "poster": "/spec/emoji-picker/motion-search-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 36,
+   "h": 36
+  }
+ },
+ "bytes": 630383
+}

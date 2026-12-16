@@ -1,0 +1,50 @@
+/* نمایش تفاوت (Diff viewer) — مقایسهٔ خط‌به‌خط دو متن یا کد، برای پنل‌های توسعه و گزارش تغییرات.
+ * کد همیشه LTR است حتی در صفحهٔ RTL. خط افزوده و حذف‌شده جز رنگ، نشانهٔ + و − و متن پنهان برای صفحه‌خوان هم دارند.
+ * خط‌های بدون تغییرِ دور از تغییر جمع می‌شوند و با یک دکمه باز می‌شوند. نما: یکپارچه یا کنار هم (data-layout).
+ * متغیرها: --k-diff-gutter  --k-diff-max-height
+ */
+.k-diff {
+  --_add-bg: color-mix(in srgb, var(--k-bg-success-subtle) 80%, transparent);
+  --_del-bg: color-mix(in srgb, var(--k-bg-error-subtle) 80%, transparent);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-primary);
+  overflow: hidden;
+}
+.k-diff__header { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-3); padding: var(--k-space-2) var(--k-space-3); border-block-end: 1px solid var(--k-border-secondary); background: var(--k-bg-secondary); font-size: var(--k-text-sm); }
+.k-diff__title { margin: 0; margin-inline-end: auto; font-weight: var(--k-weight-semibold); }
+.k-diff__stat { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-diff__stat-add { color: var(--k-text-success); font-weight: var(--k-weight-semibold); }
+.k-diff__stat-del { color: var(--k-text-error); font-weight: var(--k-weight-semibold); }
+/* «+۳» و «−۲»: علامت پیش از عدد، حتی در متن راست‌به‌چپ */
+.k-diff__stat-add,
+.k-diff__stat-del { direction: ltr; unicode-bidi: isolate; }
+.k-diff__body { max-block-size: var(--k-diff-max-height, var(--k-diff-max-height-default)); overflow: auto; direction: ltr; }
+.k-diff__table { inline-size: 100%; border-collapse: collapse; font-family: var(--k-font-mono); font-size: var(--k-text-xs); line-height: var(--k-leading-normal); table-layout: fixed; }
+.k-diff__no { inline-size: var(--k-diff-gutter, var(--k-diff-gutter-default)); padding-inline: var(--k-space-2); color: var(--k-text-quaternary); text-align: end; user-select: none; vertical-align: top; }
+.k-diff__sign { inline-size: 1.25rem; color: var(--k-text-tertiary); text-align: center; user-select: none; vertical-align: top; }
+.k-diff__code { padding-inline-end: var(--k-space-3); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--k-text-primary); }
+.k-diff__line[data-kind="add"] { background: var(--_add-bg); }
+.k-diff__line[data-kind="add"] .k-diff__sign { color: var(--k-text-success); }
+.k-diff__line[data-kind="del"] { background: var(--_del-bg); }
+.k-diff__line[data-kind="del"] .k-diff__sign { color: var(--k-text-error); }
+.k-diff__line[data-kind="empty"] { background: var(--k-bg-secondary); }
+/* نمای کنار هم: رنگ هر نیمه جدا روی سلول‌ها */
+.k-diff__table td[data-kind="add"] { background: var(--_add-bg); }
+.k-diff__table td[data-kind="del"] { background: var(--_del-bg); }
+.k-diff__table td[data-kind="empty"] { background: var(--k-bg-secondary); }
+.k-diff__sign[data-kind="add"] { color: var(--k-text-success); }
+.k-diff__sign[data-kind="del"] { color: var(--k-text-error); }
+.k-diff__fold td { padding: 0; }
+.k-diff__expand { display: block; inline-size: 100%; padding: var(--k-space-1) var(--k-space-3); border: 0; background: var(--k-bg-info-subtle); color: var(--k-text-info); font: inherit; font-family: var(--k-font-sans); font-size: var(--k-text-xs); text-align: center; cursor: pointer; }
+.k-diff__expand:hover { text-decoration: underline; }
+.k-diff__expand:focus-visible { outline: 2px solid transparent; box-shadow: inset var(--k-ring-brand); }
+.k-diff__empty { padding: var(--k-space-6); color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; direction: rtl; }
+.k-diff__empty:dir(ltr) { direction: ltr; }
+/* کنار هم: دو نیمه با یک خط میان */
+.k-diff[data-layout="split"] .k-diff__half-start { border-inline-end: 1px solid var(--k-border-secondary); }
+
+@media (forced-colors: active) {
+  .k-diff { border-color: CanvasText; }
+  .k-diff__line[data-kind="add"] .k-diff__sign, .k-diff__line[data-kind="del"] .k-diff__sign { forced-color-adjust: none; color: CanvasText; font-weight: bold; }
+}

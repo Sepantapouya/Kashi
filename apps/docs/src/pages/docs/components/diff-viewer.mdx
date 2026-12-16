@@ -1,0 +1,60 @@
+---
+layout: ../../../layouts/Docs.astro
+title: نمایش تفاوت
+description: "مقایسهٔ خط‌به‌خط دو متن یا کد مثل git diff؛ نمای یکپارچه و کنار هم، جمع شدن خط‌های بدون تغییر و نشانه‌های + و − برای صفحه‌خوان."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { DiffDemo, DiffContextDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { DiffViewer } from "@kashi-ui/react";
+import { diffLines, diffHunks, diffStats } from "@kashi-ui/persian";
+```
+
+برای تاریخچهٔ تغییرات تنظیمات، بازبینی متن پیش از انتشار و پنل‌های توسعه. الگوریتم Myers کوتاه‌ترین فهرست تغییر را پیدا می‌کند (مثل `git diff`).
+
+## نمونه
+
+<Demo html={false} code={`<DiffViewer title="settings.json" before={oldJson} after={newJson} showLayoutToggle />`}>
+  <DiffDemo client:load />
+</Demo>
+
+## کنار هم و context
+
+`layout="split"` قبل و بعد را کنار هم می‌گذارد. `context` تعداد خط‌های بدون تغییر دور هر تغییر است؛ بقیه جمع می‌شوند و با یک کلیک باز می‌شوند (`context={Infinity}` یعنی همه).
+
+<Demo html={false} code={`<DiffViewer before={oldJson} after={newJson} layout="split" context={1} />`}>
+  <DiffContextDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["before / after", "string", "", "دو متن"],
+  ["title", "ReactNode", "", "عنوان، مثل نام فایل"],
+  ["layout / defaultLayout / onLayoutChange", "\"unified\" | \"split\"", "\"unified\"", ""],
+  ["showLayoutToggle", "boolean", "false", "دکمهٔ عوض کردن نما در سرتیتر"],
+  ["context", "number", "3", "خط‌های بدون تغییر دور هر تغییر"],
+  ["ignoreWhitespace", "boolean", "false", "فاصله‌های اول و آخر خط و تکراری نادیده گرفته شوند"],
+  ["lineNumbers", "boolean", "true", ""],
+  ["beforeLabel / afterLabel", "string", "«قبل» / «بعد»", "نام دو ستون برای صفحه‌خوان"],
+]} />
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-diff-gutter", "3rem", "پهنای ستون شمارهٔ خط"],
+  ["--k-diff-max-height", "32rem", "بیشترین ارتفاع پیش از اسکرول"],
+]} />
+
+## دسترس‌پذیری
+
+- خط افزوده و حذف‌شده جز رنگ، نشانهٔ + و − دارند؛ صفحه‌خوان پیش از هر خط «افزوده:» یا «حذف‌شده:» می‌خواند و خلاصهٔ «۳ خط افزوده، ۲ خط حذف‌شده» در سرتیتر است.
+- بخش کد یک `region` قابل‌فوکوس است تا با صفحه‌کلید اسکرول شود. شمارهٔ خط‌ها `aria-hidden` هستند.
+- در حالت پرکنتراست ویندوز رنگ پس‌زمینه حذف می‌شود و نشانه‌های + و − پررنگ می‌مانند.
+
+## راست‌به‌چپ و فارسی
+
+- کد همیشه LTR است، حتی در صفحهٔ RTL؛ سرتیتر و پیام‌ها راست‌به‌چپ می‌مانند.
+- برای متن فارسی (مثلاً مقایسهٔ دو نسخهٔ یک قرارداد) هم کار می‌کند؛ مقایسه خط‌به‌خط است.

@@ -1,0 +1,65 @@
+/* انتخاب اموجی (Emoji Picker) با جستجوی فارسی — «قلب»، «خنده»، «هندوانه» یا انگلیسی.
+ * دسته‌ها زبانه‌اند و شبکهٔ اموجی‌ها با کلیدهای جهت پیمایش می‌شود (یک خانه در Tab). نام فارسی هر اموجی
+ * پایین پنجره و برای صفحه‌خوان می‌آید. اموجی‌های اخیر در localStorage می‌مانند.
+ * متغیرها: --k-emoji-cell  --k-emoji-width  --k-emoji-height
+ */
+.k-emoji {
+  display: flex;
+  flex-direction: column;
+  inline-size: min(var(--k-emoji-width, var(--k-emoji-width-default)), 100%);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-xl);
+  background: var(--k-bg-elevated);
+  box-shadow: var(--k-shadow-lg);
+  overflow: hidden;
+}
+.k-emoji--inline { box-shadow: none; }
+.k-emoji__search { padding: var(--k-space-2); }
+.k-emoji__tabs { display: flex; gap: var(--k-space-0_5); padding-inline: var(--k-space-2); border-block-end: 1px solid var(--k-border-secondary); overflow-x: auto; scrollbar-width: none; }
+.k-emoji__tab {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-block-end: 2px solid transparent;
+  background: transparent;
+  font-size: 1.125rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.55;
+  filter: grayscale(0.6);
+}
+.k-emoji__tab:hover { opacity: 1; filter: none; }
+.k-emoji__tab[aria-current="true"] { border-block-end-color: var(--k-text-brand); opacity: 1; filter: none; }
+.k-emoji__tab:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-emoji__body { block-size: var(--k-emoji-height, var(--k-emoji-height-default)); padding: var(--k-space-2); overflow-y: auto; overscroll-behavior: contain; }
+.k-emoji__heading { position: sticky; inset-block-start: calc(var(--k-space-2) * -1); z-index: 1; margin: 0; padding-block: var(--k-space-1); background: var(--k-bg-elevated); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
+.k-emoji__grid { display: grid; grid-template-columns: repeat(auto-fill, var(--k-emoji-cell, var(--k-emoji-cell-default))); justify-content: space-between; gap: var(--k-space-0_5); margin: 0 0 var(--k-space-2); padding: 0; list-style: none; }
+.k-emoji__cell {
+  display: grid;
+  place-items: center;
+  inline-size: var(--k-emoji-cell, var(--k-emoji-cell-default));
+  block-size: var(--k-emoji-cell, var(--k-emoji-cell-default));
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-radius-md);
+  background: transparent;
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.k-emoji__cell:hover, .k-emoji__cell[data-active] { background: var(--k-bg-hover); }
+.k-emoji__cell:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-emoji__empty { padding-block: var(--k-space-8); color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; }
+.k-emoji__preview { display: flex; align-items: center; gap: var(--k-space-2); min-block-size: 2.75rem; padding: var(--k-space-2) var(--k-space-3); border-block-start: 1px solid var(--k-border-secondary); color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+.k-emoji__preview-glyph { font-size: var(--k-text-2xl); line-height: 1; }
+
+@media (forced-colors: active) {
+  .k-emoji { border-color: CanvasText; }
+  .k-emoji__tab[aria-current="true"] { border-block-end-color: Highlight; }
+  .k-emoji__cell[data-active] { outline: 2px solid Highlight; }
+}

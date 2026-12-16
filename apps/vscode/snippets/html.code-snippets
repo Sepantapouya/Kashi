@@ -541,6 +541,150 @@
   "description": "کاروسل — وب کامپوننت کاشی",
   "scope": "html,vue,svelte,astro,php,blade"
  },
+ "Kashi <kashi-toggle-group>": {
+  "prefix": [
+   "kashi-toggle-group",
+   "k-toggle-group"
+  ],
+  "body": [
+   "<kashi-toggle-group type=\"multiple\" label=\"قالب‌بندی متن\" value=\"bold\">",
+   "  <kashi-toggle value=\"bold\" icon-only label=\"پررنگ\"><b>ب</b></kashi-toggle>",
+   "  <kashi-toggle value=\"italic\" icon-only label=\"کج\">ک</kashi-toggle>",
+   "  <kashi-toggle value=\"underline\" icon-only label=\"زیرخط\"><u>ز</u></kashi-toggle>",
+   "</kashi-toggle-group>",
+   "<kashi-toggle variant=\"outline\">سنجاق</kashi-toggle>"
+  ],
+  "description": "دکمهٔ تغییر وضعیت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-toolbar>": {
+  "prefix": [
+   "kashi-toolbar",
+   "k-toolbar"
+  ],
+  "body": [
+   "<kashi-menubar label=\"منوی ویرایشگر\" menus='[{\"label\":\"فایل\",\"items\":[{\"label\":\"سند تازه\",\"shortcut\":\"Ctrl+N\"\\},{\"label\":\"ذخیره\",\"shortcut\":\"Ctrl+S\"\\}]\\},{\"label\":\"ویرایش\",\"items\":[{\"label\":\"برگرداندن\",\"shortcut\":\"Ctrl+Z\"\\},\"separator\",{\"label\":\"پیدا کردن\"\\}]\\}]'></kashi-menubar>",
+   "<kashi-toolbar label=\"قالب‌بندی متن\">",
+   "  <button class=\"k-btn k-btn--tertiary k-btn--sm\">برگرداندن</button>",
+   "  <div class=\"k-toolbar__separator\" role=\"separator\"></div>",
+   "  <kashi-toggle value=\"bold\" icon-only label=\"پررنگ\" size=\"sm\"><b>ب</b></kashi-toggle>",
+   "  <kashi-toggle value=\"italic\" icon-only label=\"کج\" size=\"sm\">ک</kashi-toggle>",
+   "  <div class=\"k-toolbar__spacer\"></div>",
+   "  <button class=\"k-btn k-btn--primary k-btn--sm\">انتشار</button>",
+   "</kashi-toolbar>"
+  ],
+  "description": "نوار ابزار و نوار منو — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-hover-card>": {
+  "prefix": [
+   "kashi-hover-card",
+   "k-hover-card"
+  ],
+  "body": [
+   "<kashi-hover-card label=\"پروفایل عطیه عبائیان\">",
+   "  <a href=\"#atiyeh\">عطیه عبائیان</a>",
+   "  <div slot=\"card\">",
+   "    <p class=\"k-hovercard__title\">عطیه عبائیان</p>",
+   "    <p class=\"k-hovercard__body\">طراح محصول. عضو تیم از مهر ۱۴۰۲.</p>",
+   "  </div>",
+   "</kashi-hover-card>"
+  ],
+  "description": "کارت پیش‌نمایش — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-result>": {
+  "prefix": [
+   "kashi-result",
+   "k-result"
+  ],
+  "body": [
+   "<kashi-result status=\"payment-success\" card>",
+   "  <div slot=\"actions\">",
+   "    <button class=\"k-btn k-btn--primary\">مشاهدهٔ سفارش</button>",
+   "    <button class=\"k-btn k-btn--secondary\">بازگشت به فروشگاه</button>",
+   "  </div>",
+   "</kashi-result>"
+  ],
+  "description": "صفحهٔ نتیجه — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-toc>": {
+  "prefix": [
+   "kashi-toc",
+   "k-toc"
+  ],
+  "body": [
+   "<kashi-toc container=\"main\" headings=\"h2, h3\" offset=\"64\" sticky></kashi-toc>"
+  ],
+  "description": "فهرست مطالب — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-emoji-picker>": {
+  "prefix": [
+   "kashi-emoji-picker",
+   "k-emoji-picker"
+  ],
+  "body": [
+   "<kashi-emoji-picker inline></kashi-emoji-picker>"
+  ],
+  "description": "انتخاب اموجی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-date-time-picker>": {
+  "prefix": [
+   "kashi-date-time-picker",
+   "k-date-time-picker"
+  ],
+  "body": [
+   "<kashi-date-time-picker label=\"زمان نوبت\" min-time=\"08:00\" max-time=\"20:00\" step=\"30\" name=\"appointment\"></kashi-date-time-picker>"
+  ],
+  "description": "تاریخ و ساعت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-event-calendar>": {
+  "prefix": [
+   "kashi-event-calendar",
+   "k-event-calendar"
+  ],
+  "body": [
+   "<kashi-event-calendar date=\"2026-12-15\" events='[{\"id\":\"e1\",\"title\":\"جلسهٔ هفتگی تیم\",\"start\":\"2026-12-15T10:00\",\"end\":\"2026-12-15T11:00\"\\},{\"id\":\"e2\",\"title\":\"دمو برای مشتری\",\"start\":\"2026-12-16T14:00\",\"tone\":\"success\"\\},{\"id\":\"e3\",\"title\":\"سفر کاری شیراز\",\"start\":\"2026-12-18\",\"end\":\"2026-12-20\",\"allDay\":true,\"tone\":\"info\"\\}]'></kashi-event-calendar>"
+  ],
+  "description": "تقویم رویدادها — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-diff-viewer>": {
+  "prefix": [
+   "kashi-diff-viewer",
+   "k-diff-viewer"
+  ],
+  "body": [
+   "<kashi-diff-viewer heading=\"settings.json\" layout=\"split\">",
+   "  <template data-before>",
+   "\"version\": \"1.4.0\",",
+   "\"currency\": \"IRR\",",
+   "\"timeout\": 30</template>",
+   "  <template data-after>",
+   "\"version\": \"1.5.0\",",
+   "\"currency\": \"IRR\",",
+   "\"timeout\": 45,",
+   "\"retry\": 2</template>",
+   "</kashi-diff-viewer>"
+  ],
+  "description": "نمایش تفاوت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-json-viewer>": {
+  "prefix": [
+   "kashi-json-viewer",
+   "k-json-viewer"
+  ],
+  "body": [
+   "<kashi-json-viewer heading=\"GET /api/orders/12\" expand-depth=\"2\">{\"id\": 12, \"status\": \"paid\", \"items\": [{\"sku\": \"KSH-101\", \"qty\": 2\\}], \"coupon\": null\\}</kashi-json-viewer>"
+  ],
+  "description": "نمایش JSON — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
  "Kashi <kashi-tree-view>": {
   "prefix": [
    "kashi-tree-view",
