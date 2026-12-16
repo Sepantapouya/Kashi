@@ -82,7 +82,21 @@ jobs:
           echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
           if [ "$CHANGED" != 0 ]; then git commit -m "test(visual): Linux baselines"; fi
           # ادغام main هم push می‌شود، حتی اگر عکسی عوض نشده باشد
-          if [ "$(git rev-list --count "origin/$BRANCH..HEAD")" != 0 ]; then git push origin "HEAD:$BRANCH"; else echo "بدون تغییر"; fi
+          if [ "$(git rev-list --count "origin/$BRANCH..HEAD")" = 0 ]; then echo "بدون تغییر"; exit 0; fi
+          # ساختن عکس‌ها حدود ۲۰ دقیقه طول می‌کشد؛ اگر در این فاصله کامیت تازه‌ای روی شاخه آمده باشد push رد می‌شود و همهٔ
+          # عکس‌ها دور ریخته می‌شد. کامیت تازه ادغام و دوباره push می‌شود؛ CI همان push عکس‌ها را با کد تازه می‌سنجد.
+          for try in 1 2 3; do
+            if git push origin "HEAD:$BRANCH"; then exit 0; fi
+            echo "::warning::شاخه در این فاصله جلو رفته؛ ادغام کامیت تازه (تلاش $try)"
+            git fetch origin "$BRANCH"
+            if ! git merge --no-edit FETCH_HEAD; then
+              git merge --abort
+              echo "::error::کامیت تازهٔ شاخه با عکس‌های تازه تداخل دارد. دوباره برچسب بگذارید."
+              exit 1
+            fi
+          done
+          echo "::error::push پس از سه تلاش انجام نشد."
+          exit 1
       - name: Report on the PR
         if: always() && env.PR != ''
         run: |
