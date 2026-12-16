@@ -332,4 +332,97 @@ function buildWork() {
       docs: "infinite-scroll",
     });
   }));
+
+  safe("EventCalendar", () => section(root, "Event calendar · تقویم رویدادها", "نمای ماه و هفتهٔ شمسی با رویدادهای رنگی، امروز و تعطیلی‌ها؛ جدا از برنامهٔ زمانی.", (h) => {
+    const TONE = { brand: ["bg-brand-subtle", "text-brand"], success: ["bg-success-subtle", "text-success"], info: ["bg-info-subtle", "text-info"], error: ["bg-error-subtle", "text-error"] };
+    const ev = (title, tone = "brand", w = "fill") => F({ name: "Event", dir: "H", h: 22, px: 6, w, cross: "center", radius: "radius/sm", fill: TONE[tone][0], stroke: TONE[tone][1], sides: [0, 3, 0, 0] }, [T(title, { style: "Text xs/Medium", color: "text-primary" })]);
+    componentSet(h, "Event calendar", {
+      axes: { View: ["Month", "Week"] },
+      build: (p) => {
+        const head = F({ name: "Header", dir: "H", gap: "space/2", w: "fill", cross: "center" }, [
+          T(p.View === "Month" ? "آذر ۱۴۰۵" : "۲۱ تا ۲۷ آذر ۱۴۰۵", { style: "Text lg/Semibold", color: "text-primary", grow: true, w: "fill" }),
+          button({ variant: "Tertiary", size: "sm", iconOnly: "chevron-right" }), button({ size: "sm", label: "امروز" }), button({ variant: "Tertiary", size: "sm", iconOnly: "chevron-left" }),
+        ]);
+        const wd = ["ش", "ی", "د", "س", "چ", "پ", "ج"];
+        if (p.View === "Month") {
+          const day = (n, { today, holiday, outside, events = [] } = {}) => F({ name: "Day", dir: "V", gap: 2, w: 96, h: 80, p: 4, fill: outside ? "bg-secondary" : undefined, stroke: "border-secondary", sides: [0, 1, 1, 0] }, [
+            F({ name: "Date", dir: "H", w: 24, h: 24, align: "center", cross: "center", radius: "radius/full", fill: today ? "bg-brand" : undefined }, [T(n, { style: "Text xs/Semibold", color: today ? "text-on-brand" : holiday ? "text-error" : outside ? "text-quaternary" : "text-secondary" })]),
+            ...events,
+          ]);
+          const nums = ["۲۱", "۲۲", "۲۳", "۲۴", "۲۵", "۲۶", "۲۷"];
+          return F({ name: "Event calendar", dir: "V", gap: "space/3", w: 672 }, [head,
+            F({ name: "Grid", dir: "V", gap: 0, radius: "radius/lg", stroke: "border-secondary", clip: true }, [
+              F({ name: "Weekdays", dir: "H", gap: 0, fill: "bg-secondary" }, wd.map((d, i) => F({ name: "Weekday", dir: "H", w: 96, h: 32, align: "center", cross: "center" }, [T(d, { style: "Text xs/Semibold", color: i === 6 ? "text-error" : "text-tertiary" })]))),
+              F({ name: "Week", dir: "H", gap: 0 }, nums.map((n, i) => day(n, { today: i === 3, holiday: i === 6, events: i === 1 ? [ev("مهلت گزارش", "error")] : i === 3 ? [ev("۱۰:۰۰ جلسهٔ تیم")] : i === 4 ? [ev("۱۴:۰۰ دمو", "success")] : i === 6 ? [ev("سفر کاری", "info")] : [] }))),
+              F({ name: "Week", dir: "H", gap: 0 }, ["۲۸", "۲۹", "۳۰", "۱", "۲", "۳", "۴"].map((n, i) => day(n, { outside: i > 2, holiday: i === 6, events: i < 2 ? [ev("سفر کاری", "info")] : [] }))),
+            ]),
+          ]);
+        }
+        const hours = ["۰۹:۰۰", "۱۰:۰۰", "۱۱:۰۰", "۱۲:۰۰"];
+        return F({ name: "Event calendar", dir: "V", gap: "space/3", w: 672 }, [head,
+          F({ name: "Week", dir: "H", gap: 0, radius: "radius/lg", stroke: "border-secondary", clip: true }, [
+            F({ name: "Hours", dir: "V", gap: 0, w: 56 }, [F({ name: "Corner", dir: "H", h: 48, w: "fill" }, []), ...hours.map((t) => F({ name: "Hour", dir: "H", h: 48, w: "fill", px: 4 }, [T(t, { style: "Text xs/Regular", color: "text-tertiary", ltr: true })]))]),
+            ...wd.map((d, i) => F({ name: "Day", dir: "V", gap: 0, w: 88, stroke: "border-secondary", sides: [0, 1, 0, 0] }, [
+              F({ name: "Head", dir: "V", h: 48, w: "fill", align: "center", cross: "center", fill: "bg-secondary" }, [T(d, { style: "Text xs/Semibold", color: i === 3 ? "text-brand" : "text-tertiary" }), T(["۲۱", "۲۲", "۲۳", "۲۴", "۲۵", "۲۶", "۲۷"][i], { style: "Text sm/Semibold", color: i === 3 ? "text-brand" : "text-secondary" })]),
+              ...hours.map((_, k) => F({ name: "Slot", dir: "V", h: 48, w: "fill", p: 2, stroke: "border-secondary", sides: [1, 0, 0, 0] }, i === 3 && k === 1 ? [ev("جلسهٔ تیم")] : i === 4 && k === 3 ? [ev("دمو", "success")] : [])),
+            ])),
+          ]),
+        ]);
+      },
+      cols: 1,
+      docs: "event-calendar",
+    });
+  }));
+
+  safe("DiffViewer", () => section(root, "Diff viewer · نمایش تفاوت", "تفاوت خط‌به‌خط دو متن، یکپارچه یا کنار هم؛ «افزوده» و «حذف‌شده» برای صفحه‌خوان.", (h) => {
+    const line = (no, sign, text, kind, w = "fill") => F({ name: "Line", dir: "H", gap: "space/2", h: 26, px: "space/2", w, cross: "center", fill: kind === "add" ? "bg-success-subtle" : kind === "del" ? "bg-error-subtle" : undefined, ltr: true }, [
+      T(no, { style: "Text xs/Regular", color: "text-quaternary", w: 24, ltr: true }),
+      T(sign, { style: "Text sm/Semibold", color: kind === "add" ? "text-success" : "text-error", w: 12, ltr: true }),
+      T(text, { style: "Text xs/Regular", color: "text-primary", ltr: true }),
+    ]);
+    componentSet(h, "Diff viewer", {
+      axes: { Layout: ["Unified", "Split"] },
+      build: (p) => F({ name: "Diff viewer", dir: "V", gap: 0, w: p.Layout === "Split" ? 720 : 480, radius: "radius/lg", stroke: "border-secondary", clip: true }, [
+        F({ name: "Header", dir: "H", gap: "space/2", px: "space/3", h: 40, w: "fill", cross: "center", fill: "bg-secondary", stroke: "border-secondary", sides: [0, 0, 1, 0] }, [
+          T("settings.json", { style: "Text sm/Semibold", color: "text-primary", grow: true, w: "fill", ltr: true }),
+          T("+۲", { style: "Text xs/Semibold", color: "text-success", ltr: true }), T("−۱", { style: "Text xs/Semibold", color: "text-error", ltr: true }),
+        ]),
+        ...(p.Layout === "Unified"
+          ? [line("1", "−", "\"version\": \"1.4.0\",", "del"), line("1", "+", "\"version\": \"1.5.0\",", "add"), line("2", "", "\"currency\": \"IRR\",", "same"), line("3", "+", "\"retry\": 2,", "add")]
+          : [[["1", "−", "\"version\": \"1.4.0\",", "del"], ["1", "+", "\"version\": \"1.5.0\",", "add"]], [["2", "", "\"currency\": \"IRR\",", "same"], ["2", "", "\"currency\": \"IRR\",", "same"]], [["", "", "", "same"], ["3", "+", "\"retry\": 2,", "add"]]].map(([a, b]) => F({ name: "Row", dir: "H", gap: 0, w: "fill" }, [line(...a, 360), line(...b, 360)]))),
+      ]),
+      cols: 1,
+      docs: "diff-viewer",
+    });
+  }));
+
+  safe("JsonViewer", () => section(root, "JSON viewer · نمایش JSON", "درخت باز و بسته‌شونده برای پاسخ API؛ رنگ هر نوع مقدار و پیمایش کامل صفحه‌کلید.", (h) => {
+    const row = (depth, twisty, parts, active) => F({ name: "Row", dir: "H", gap: 4, h: 26, ps: 8 + depth * 16, pe: 8, w: "fill", cross: "center", radius: "radius/sm", fill: active ? "bg-hover" : undefined, ltr: true }, [
+      F({ name: "Twisty", dir: "H", w: 16, h: 16, align: "center", cross: "center" }, [twisty ? I(twisty === "open" ? "chevron-down" : "chevron-right", 14, "text-tertiary") : null]),
+      ...parts.map(([t, c]) => T(t, { style: "Text xs/Regular", color: c, ltr: true })),
+    ]);
+    componentSet(h, "JSON viewer", {
+      axes: { State: ["Expanded", "Invalid"] },
+      build: (p) => F({ name: "JSON viewer", dir: "V", gap: 0, w: 400, radius: "radius/lg", stroke: "border-secondary", clip: true }, [
+        F({ name: "Toolbar", dir: "H", gap: "space/2", px: "space/3", h: 40, w: "fill", cross: "center", fill: "bg-secondary", stroke: "border-secondary", sides: [0, 0, 1, 0] }, [
+          T("GET /api/orders/12", { style: "Text sm/Semibold", color: "text-primary", grow: true, w: "fill", ltr: true }),
+          p.State === "Expanded" && button({ variant: "Tertiary", size: "sm", label: "باز کردن همه" }),
+        ].filter(Boolean)),
+        p.State === "Expanded"
+          ? F({ name: "Tree", dir: "V", gap: 0, p: "space/2", w: "fill" }, [
+            row(0, "open", [["{", "text-tertiary"]]),
+            row(1, null, [["\"status\":", "text-brand"], ["\"paid\"", "text-success"]], true),
+            row(1, null, [["\"total\":", "text-brand"], ["12500000", "text-info"]]),
+            row(1, "open", [["\"customer\":", "text-brand"], ["{", "text-tertiary"]]),
+            row(2, null, [["\"name\":", "text-brand"], ["\"عطیه عبائیان\"", "text-success"]]),
+            row(2, null, [["\"vip\":", "text-brand"], ["true", "text-warning"]]),
+            row(1, "closed", [["\"items\":", "text-brand"], ["[۲ مورد]", "text-tertiary"]]),
+            row(1, null, [["\"coupon\":", "text-brand"], ["null", "text-quaternary"]]),
+          ])
+          : F({ name: "Error", dir: "H", gap: "space/2", p: "space/3", w: "fill", fill: "bg-error-subtle", cross: "center" }, [I("alert-circle", 18, "text-error"), T("JSON نامعتبر است: خط ۱، ستون ۳", { style: "Text sm/Regular", color: "text-error" })]),
+      ]),
+      cols: 2,
+      docs: "json-viewer",
+    });
+  }));
 }

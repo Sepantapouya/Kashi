@@ -1,0 +1,236 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/json-viewer/anatomy-light.webp",
+  "ratio": "576 / 488",
+  "dark": "/spec/json-viewer/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "نوار بالا",
+   "box": {
+    "x": 0.140625,
+    "y": 0.13319672131147542,
+    "w": 0.71875,
+    "h": 0.08401639344262295
+   },
+   "metrics": [
+    {
+     "k": "bg",
+     "value": [
+      246,
+      247,
+      249,
+      255
+     ],
+     "tokens": [
+      "--k-bg-secondary"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#f6f7f9",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#0b0c0f",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "گره باز",
+   "box": {
+    "x": 0.140625,
+    "y": 0.2336065573770492,
+    "w": 0.71875,
+    "h": 0.04918032786885246
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 24,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "padding-inline",
+     "value": 12,
+     "tokens": [
+      "--k-space-3",
+      "--k-json-indent-default"
+     ],
+     "hooks": [
+      "--k-json-indent"
+     ],
+     "source": "padding-inline: calc(var(--k-space-3) + var(--_depth, 0) * var(--k-json-indent, var(--k-json-indent-default))) var(--k-space-3)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "کلید",
+   "box": {
+    "x": 0.2309027777777778,
+    "y": 0.2889344262295082,
+    "w": 0.05018446180555555,
+    "h": 0.0430327868852459
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-brand)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0a6b65",
+     "bg": "#ffffff",
+     "ratio": 6.36
+    },
+    "dark": {
+     "fg": "#4fd8cb",
+     "bg": "#07080a",
+     "ratio": 11.47
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#ffffff",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#4fd8cb"
+    }
+   }
+  },
+  {
+   "name": "رشته",
+   "box": {
+    "x": 0.3576931423611111,
+    "y": 0.3422131147540984,
+    "w": 0.07527669270833333,
+    "h": 0.0430327868852459
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      63,
+      106,
+      33,
+      255
+     ],
+     "tokens": [
+      "--k-text-success"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-success)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3f6a21",
+     "bg": "#ffffff",
+     "ratio": 6.37
+    },
+    "dark": {
+     "fg": "#89c951",
+     "bg": "#07080a",
+     "ratio": 10.05
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3f6a21",
+     "bg": "#ffffff",
+     "border": "#3f6a21"
+    },
+    "dark": {
+     "color": "#89c951",
+     "bg": "#07080a",
+     "border": "#89c951"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/json-viewer/state-default-light.webp",
+    "dark": "/spec/json-viewer/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "invalid",
+   "img": {
+    "light": "/spec/json-viewer/state-invalid-light.webp",
+    "dark": "/spec/json-viewer/state-invalid-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/json-viewer/state-focus-light.webp",
+    "dark": "/spec/json-viewer/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "keyboard",
+   "dur": 3,
+   "src": {
+    "light": {
+     "webm": "/spec/json-viewer/motion-keyboard-light.webm",
+     "mp4": "/spec/json-viewer/motion-keyboard-light.mp4",
+     "poster": "/spec/json-viewer/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/json-viewer/motion-keyboard-dark.webm",
+     "mp4": "/spec/json-viewer/motion-keyboard-dark.mp4",
+     "poster": "/spec/json-viewer/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 414,
+   "h": 24
+  }
+ },
+ "bytes": 274919
+}

@@ -1,0 +1,203 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/diff-viewer/anatomy-light.webp",
+  "ratio": "704 / 333",
+  "dark": "/spec/diff-viewer/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "سرتیتر",
+   "box": {
+    "x": 0.11505681818181818,
+    "y": 0.19548872180451127,
+    "w": 0.7698863636363636,
+    "h": 0.12481203007518797
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 12,
+     "tokens": [
+      "--k-space-2",
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "padding: var(--k-space-2) var(--k-space-3)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      246,
+      247,
+      249,
+      255
+     ],
+     "tokens": [
+      "--k-bg-secondary"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#f6f7f9",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#0b0c0f",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "خط افزوده",
+   "box": {
+    "x": 0.11505681818181818,
+    "y": 0.3894736842105263,
+    "w": 0.7698863636363636,
+    "h": 0.06917293233082707
+   },
+   "metrics": [
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "background: var(--_add-bg)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "خط حذف‌شده",
+   "box": {
+    "x": 0.11505681818181818,
+    "y": 0.32030075187969925,
+    "w": 0.7698863636363636,
+    "h": 0.06917293233082707
+   },
+   "metrics": [
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "background: var(--_del-bg)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "شمارهٔ خط",
+   "box": {
+    "x": 0.11505681818181818,
+    "y": 0.32030075187969925,
+    "w": 0.06818181818181818,
+    "h": 0.06917293233082707
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 48,
+     "tokens": [
+      "--k-diff-gutter-default"
+     ],
+     "hooks": [
+      "--k-diff-gutter"
+     ],
+     "source": "inline-size: var(--k-diff-gutter, var(--k-diff-gutter-default))"
+    },
+    {
+     "k": "color",
+     "value": [
+      104,
+      116,
+      145,
+      255
+     ],
+     "tokens": [
+      "--k-text-quaternary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-quaternary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#687491",
+     "bg": "#ffffff",
+     "border": "#687491"
+    },
+    "dark": {
+     "color": "#687491",
+     "bg": "#07080a",
+     "border": "#687491"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "unified",
+   "img": {
+    "light": "/spec/diff-viewer/state-unified-light.webp",
+    "dark": "/spec/diff-viewer/state-unified-dark.webp"
+   }
+  },
+  {
+   "key": "split",
+   "img": {
+    "light": "/spec/diff-viewer/state-split-light.webp",
+    "dark": "/spec/diff-viewer/state-split-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 542,
+   "h": 161
+  }
+ },
+ "bytes": 104156
+}

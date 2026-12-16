@@ -1,0 +1,98 @@
+---
+layout: ../../../layouts/Docs.astro
+title: دکمهٔ تغییر وضعیت
+description: "دکمه‌ای که روشن و خاموش می‌شود (مثل «پررنگ») و گروهی از آن‌ها با انتخاب تکی یا چندتایی؛ aria-pressed و پیمایش با کلیدهای جهت."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { ToggleDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { Toggle, ToggleGroup } from "@kashi-ui/react";
+```
+
+`Toggle` دکمه‌ای است که با هر کلیک روشن یا خاموش می‌شود، مثل «پررنگ» در ویرایشگر یا «سنجاق» روی یک پیام. فرقش با [SegmentedControl](/docs/components/segmented-control/): آنجا همیشه دقیقاً یک گزینه انتخاب است و برای عوض کردن نما به‌کار می‌رود؛ اینجا هر دکمه وضعیت خودش را دارد و می‌شود همه را خاموش کرد. برای تنظیمی که فوراً اعمال می‌شود و معنای «روشن/خاموش» دارد (مثل اعلان‌ها) [Switch](/docs/components/switch/) بهتر است.
+
+## نمونه
+
+سه دکمهٔ سبک متن با `type="multiple"`، سه دکمهٔ چیدمان با `type="single"` و `required` (همیشه یکی روشن) و یک دکمهٔ تنها با قاب.
+
+<Demo html={false} code={`const [marks, setMarks] = useState<string[]>(["bold"]);
+const [align, setAlign] = useState<string | null>("right");
+
+<ToggleGroup type="multiple" aria-label="قالب‌بندی متن" value={marks} onChange={setMarks}>
+  <Toggle value="bold" iconOnly aria-label="پررنگ"><BoldIcon /></Toggle>
+  <Toggle value="italic" iconOnly aria-label="کج"><ItalicIcon /></Toggle>
+  <Toggle value="underline" iconOnly aria-label="زیرخط"><UnderlineIcon /></Toggle>
+</ToggleGroup>
+
+<ToggleGroup type="single" required variant="attached" aria-label="چیدمان متن" value={align} onChange={setAlign}>
+  <Toggle value="right" iconOnly aria-label="راست‌چین"><AlignRightIcon /></Toggle>
+  <Toggle value="center" iconOnly aria-label="وسط‌چین"><AlignCenterIcon /></Toggle>
+  <Toggle value="left" iconOnly aria-label="چپ‌چین"><AlignLeftIcon /></Toggle>
+</ToggleGroup>
+
+<Toggle variant="outline" pressed={pinned} onPressedChange={setPinned}>سنجاق به بالای فهرست</Toggle>`}>
+  <ToggleDemo client:load />
+</Demo>
+
+## Toggle
+
+<Props rows={[
+  ["pressed", "boolean", "", "روشن یا خاموش (کنترل‌شده)"],
+  ["defaultPressed", "boolean", "false", "مقدار اولیه (کنترل‌نشده)"],
+  ["onPressedChange", "(pressed: boolean) => void", "", "پس از هر کلیک"],
+  ["value", "string", "", "فقط داخل ToggleGroup: کلید این دکمه"],
+  ["size", "\"sm\" | \"md\"", "\"md\"", "داخل گروه از گروه گرفته می‌شود"],
+  ["variant", "\"ghost\" | \"outline\"", "\"ghost\"", "بی‌قاب (برای نوار ابزار) یا با قاب"],
+  ["iconOnly", "boolean", "false", "مربعی، فقط آیکون؛ aria-label لازم است"],
+  ["disabled", "boolean", "false", ""],
+  ["...button props", "", "", "همهٔ ویژگی‌های <button>"],
+]} />
+
+## ToggleGroup
+
+<Props rows={[
+  ["type", "\"single\" | \"multiple\"", "", "یکی یا چندتا با هم (لازم)"],
+  ["value", "string | null | string[]", "", "single: رشته یا null؛ multiple: آرایه"],
+  ["defaultValue", "همان", "", "مقدار اولیه"],
+  ["onChange", "(value) => void", "", ""],
+  ["required", "boolean", "false", "فقط single: با کلیک دوباره خاموش نشود"],
+  ["aria-label", "string", "", "نام گروه برای صفحه‌خوان"],
+  ["variant", "\"separate\" | \"attached\"", "\"separate\"", "attached دکمه‌ها را در یک قاب می‌چسباند"],
+  ["orientation", "\"horizontal\" | \"vertical\"", "\"horizontal\"", "جهت چیدمان و کلیدهای جهت"],
+  ["size", "\"sm\" | \"md\"", "\"md\"", ""],
+  ["disabled", "boolean", "false", "همهٔ دکمه‌ها"],
+]} />
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-toggle-size", "2rem / 2.5rem", "ارتفاع (و پهنای حالت آیکونی)؛ پیش‌فرض از --k-toggle-size-sm و -md"],
+  ["--k-toggle-on-bg", "var(--k-bg-active)", "پس‌زمینهٔ حالت روشن"],
+  ["--k-toggle-on-fg", "var(--k-text-primary)", "رنگ متن حالت روشن"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>Tab</kbd> | ورود به گروه؛ فوکوس روی دکمهٔ روشن (یا اولی) می‌رود. گروه فقط یک توقف Tab است |
+| <kbd>→</kbd> / <kbd>←</kbd> | دکمهٔ بعدی و قبلی؛ در RTL <kbd>←</kbd> بعدی است. در `orientation="vertical"` با <kbd>↓</kbd> و <kbd>↑</kbd> |
+| <kbd>Home</kbd> / <kbd>End</kbd> | اولین و آخرین دکمه |
+| <kbd>Space</kbd> / <kbd>Enter</kbd> | روشن یا خاموش کردن |
+
+## دسترس‌پذیری
+
+- هر دکمه `aria-pressed` دارد و صفحه‌خوان «دکمهٔ تغییر وضعیت، فشرده» می‌خواند. **برچسب را با وضعیت عوض نکنید**: «پررنگ» بماند، نه «پررنگ نکن».
+- گروه `role="group"` با `aria-label` است. فقط یک دکمه در ترتیب Tab است (roving tabindex) تا نوار ابزار شلوغ هزار توقف Tab نداشته باشد.
+- حالت روشن جز رنگ، پس‌زمینهٔ پررنگ‌تر دارد و در حالت پرکنتراست ویندوز با رنگ `Highlight` نشان داده می‌شود.
+- دکمهٔ آیکونی حداقل ۳۲ پیکسل است (WCAG 2.5.8)؛ `aria-label` برای `iconOnly` لازم است.
+
+## راست‌به‌چپ و فارسی
+
+- ترتیب دکمه‌ها همان ترتیب DOM از راست است و کلیدهای جهت با جهت دیداری هماهنگ‌اند.
+- در گروه `attached` گوشه‌های گرد با `border-start-start-radius` و هم‌خانواده‌ها گذاشته می‌شوند و در صفحهٔ انگلیسی خودبه‌خود برعکس می‌شوند.
+- فارسی ایتالیک ندارد: اگر دکمهٔ «کج» برای متن فارسی است، در ویرایشگر به‌جای `font-style: italic` تأکید دیگری (مثل رنگ) بگذارید.

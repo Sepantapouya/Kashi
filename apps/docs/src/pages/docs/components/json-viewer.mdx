@@ -1,0 +1,71 @@
+---
+layout: ../../../layouts/Docs.astro
+title: نمایش JSON
+description: "درخت باز و بسته‌شوندهٔ JSON برای پاسخ API و لاگ؛ رنگ نوع مقدار، کپی مسیر و پیمایش کامل صفحه‌کلید (role=tree)."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { JsonDemo, JsonInvalidDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { JsonViewer } from "@kashi-ui/react";
+```
+
+برای پنل‌های توسعه، لاگ رویدادها و نمایش پاسخ API به پشتیبانی. هر شاخه باز و بسته می‌شود و مسیر هر گره (مثل `$.items[0].price`) با یک کلیک کپی می‌شود.
+
+## نمونه
+
+<Demo html={false} code={`<JsonViewer title="GET /api/orders/140509812" data={order} defaultExpandDepth={2} />`}>
+  <JsonDemo client:load />
+</Demo>
+
+## متن JSON نامعتبر
+
+با `json` متن خام بدهید؛ اگر خوانده نشود، پیام خطا به‌جای درخت می‌آید.
+
+<Demo html={false} code={`<JsonViewer json={'{ "name": "kashi", }'} title="ورودی کاربر" />`}>
+  <JsonInvalidDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["data", "unknown", "", "داده"],
+  ["json", "string", "", "متن JSON به‌جای data"],
+  ["title", "ReactNode", "", ""],
+  ["defaultExpandDepth", "number", "1", "تا چند سطح از اول باز باشد"],
+  ["rootName", "string", "\"$\"", "نام ریشه در مسیرها"],
+  ["copyPath", "boolean", "true", "دکمهٔ کپی مسیر کنار هر گره"],
+  ["showControls", "boolean", "true", "«باز کردن همه» و «بستن همه»"],
+  ["maxStringLength", "number", "200", "رشتهٔ بلندتر کوتاه نمایش داده می‌شود (کامل در title)"],
+  ["onCopy", "(path: string) => void", "", ""],
+]} />
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-json-indent", "1.25rem", "تورفتگی هر سطح"],
+  ["--k-json-max-height", "28rem", "بیشترین ارتفاع پیش از اسکرول"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>↓</kbd> / <kbd>↑</kbd> | گره بعدی و قبلی |
+| <kbd>→</kbd> | باز کردن؛ اگر باز است، رفتن به اولین فرزند |
+| <kbd>←</kbd> | بستن؛ اگر بسته است، رفتن به والد |
+| <kbd>Home</kbd> / <kbd>End</kbd> | اولین و آخرین گره |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | باز و بسته کردن |
+| <kbd>*</kbd> | باز کردن همهٔ هم‌سطح‌ها |
+
+## دسترس‌پذیری
+
+- درخت `role="tree"` است و هر گره `treeitem` با `aria-level` و `aria-expanded`؛ فقط یک گره در ترتیب Tab است.
+- شاخهٔ بسته خلاصه‌ای مثل «۳ کلید» یا «۲ مورد» دارد تا کاربر بداند پشتش چیست. کپی موفق با `aria-live` اعلام می‌شود.
+- رنگ نوع مقدار (رشته سبز، عدد آبی، بولی نارنجی) کمکی است؛ رشته‌ها همیشه در گیومه‌اند و نوع از خود متن پیداست.
+
+## راست‌به‌چپ و فارسی
+
+- درخت همیشه LTR است (کلیدهای → و ← هم LTR رفتار می‌کنند)؛ نوار بالا و پیام‌ها راست‌به‌چپ می‌مانند.
+- رشته‌های فارسی درون درخت درست نمایش داده می‌شوند چون هر رشته جهت خودش را از الگوریتم دوجهتی می‌گیرد.

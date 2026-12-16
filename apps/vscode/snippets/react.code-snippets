@@ -420,6 +420,26 @@
   "description": "دکمهٔ کپی — کپی متن در کلیپ‌بورد با بازخورد «کپی شد»، برای کلید API، شماره شبا یا کد تخفیف.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi DateTimePicker": {
+  "prefix": [
+   "k-date-time-picker",
+   "kashi date-time-picker",
+   "<DateTimePicker"
+  ],
+  "body": [
+   "<DateTimePicker",
+   "  label=\"زمان نوبت\"",
+   "  minTime=\"08:00\"",
+   "  maxTime=\"20:00\"",
+   "  step={30\\}",
+   "  hint=\"ساعت کاری مطب ۸ تا ۲۰ است.\"",
+   "  value={value\\}",
+   "  onChange={setValue\\}",
+   "/>"
+  ],
+  "description": "تاریخ و ساعت — تاریخ شمسی و ساعت با هم برای نوبت‌دهی و رزرو؛ دو فیلد زیر یک fieldset، ساعت کاری و مقدار Date.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi DescriptionList": {
   "prefix": [
    "k-description-list",
@@ -558,6 +578,28 @@
   "description": "حالت خالی — وقتی داده‌ای برای نمایش نیست؛ توضیح بدهید چرا و قدم بعدی را پیشنهاد کنید.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi EventCalendar": {
+  "prefix": [
+   "k-event-calendar",
+   "kashi event-calendar",
+   "<EventCalendar"
+  ],
+  "body": [
+   "const events: CalendarEvent[] = [",
+   "  { id: \"e1\", title: \"جلسهٔ هفتگی تیم\", start: new Date(2026, 11, 15, 10), end: new Date(2026, 11, 15, 11) \\},",
+   "  { id: \"e2\", title: \"دمو برای مشتری\", start: new Date(2026, 11, 16, 14), tone: \"success\" \\},",
+   "  { id: \"e3\", title: \"سفر کاری شیراز\", start: new Date(2026, 11, 18), end: new Date(2026, 11, 20), allDay: true, tone: \"info\" \\},",
+   "];",
+   "",
+   "<EventCalendar",
+   "  events={events\\}",
+   "  onEventClick={(e) => openEvent(e.id)\\}",
+   "  onDateClick={(d) => setDay(d)\\}",
+   "/>"
+  ],
+  "description": "تقویم رویدادها — تقویم شمسی ماه و هفته با رویدادها، شروع هفته از شنبه و تعطیلات رسمی؛ با پیمایش کامل صفحه‌کلید.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi FileUpload": {
   "prefix": [
    "k-file-upload",
@@ -645,6 +687,34 @@
   "description": "نمودار گانت — نمودار گانت با تقویم شمسی؛ ماه و روز شمسی، جمعه و تعطیلات رسمی، خط امروز، وابستگی کارها، پیشرفت، نقطهٔ عطف و جابه‌جایی با ماوس و کیبورد.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi HoverCard": {
+  "prefix": [
+   "k-hover-card",
+   "kashi hover-card",
+   "<HoverCard"
+  ],
+  "body": [
+   "<HoverCard",
+   "  aria-label=\"پروفایل عطیه عبائیان\"",
+   "  content={",
+   "    <>",
+   "      <span className=\"k-hovercard__header\">",
+   "        <Avatar name=\"عطیه عبائیان\" size=\"lg\" />",
+   "        <span>",
+   "          <span className=\"k-hovercard__title\">عطیه عبائیان</span>",
+   "          <span className=\"k-hovercard__meta\" dir=\"ltr\">@atiyeh</span>",
+   "        </span>",
+   "      </span>",
+   "      <span className=\"k-hovercard__body\">طراح محصول. عضو تیم از مهر ۱۴۰۲.</span>",
+   "    </>",
+   "  \\}",
+   ">",
+   "  <a href=\"/users/atiyeh\">عطیه عبائیان</a>",
+   "</HoverCard>"
+  ],
+  "description": "کارت پیش‌نمایش — کارت کوچکی که با نگه داشتن ماوس یا فوکوس روی پیوند یا نام کاربر باز می‌شود؛ با تأخیر، ماندگار و بسته‌شدنی با Esc.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi ImageCropper": {
   "prefix": [
    "k-image-cropper",
@@ -699,6 +769,18 @@
   "description": "ورودی — فیلد متن تک‌خطی و چندخطی، با برچسب، متن راهنما، پیام خطا و افزونه.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi JsonViewer": {
+  "prefix": [
+   "k-json-viewer",
+   "kashi json-viewer",
+   "<JsonViewer"
+  ],
+  "body": [
+   "<JsonViewer title=\"GET /api/orders/140509812\" data={order\\} defaultExpandDepth={2\\} />"
+  ],
+  "description": "نمایش JSON — درخت باز و بسته‌شوندهٔ JSON برای پاسخ API و لاگ؛ رنگ نوع مقدار، کپی مسیر و پیمایش کامل صفحه‌کلید (role=tree).",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi Kanban": {
   "prefix": [
    "k-kanban",
@@ -722,6 +804,29 @@
    "/>"
   ],
   "description": "کانبان — تابلوی کانبان با ستون‌های کار؛ کارت‌ها را بین ستون‌ها بکشید یا با کیبورد جابه‌جا کنید، با سقف کارت هر ستون و اعلام جابه‌جایی برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi MentionInput": {
+  "prefix": [
+   "k-mention-input",
+   "kashi mention-input",
+   "<MentionInput"
+  ],
+  "body": [
+   "const people: MentionOption[] = [",
+   "  { id: \"u1\", label: \"عطیه_عبائیان\", description: \"طراح محصول\", keywords: [\"atiyeh\"], avatar: <Avatar name=\"عطیه عبائیان\" size=\"xs\" /> \\},",
+   "  { id: \"u2\", label: \"سپنتا_پویا\", description: \"توسعه‌دهندهٔ ارشد\", keywords: [\"sepanta\"] \\},",
+   "  { id: \"u3\", label: \"تیم_پشتیبانی\", description: \"گروه · ۶ نفر\" \\},",
+   "];",
+   "",
+   "<MentionInput",
+   "  label=\"نظر\"",
+   "  placeholder=\"بنویسید؛ با @ کسی را خبر کنید\"",
+   "  options={people\\}",
+   "  onChange={(text, mentions) => setMentions(mentions)\\}",
+   "/>"
+  ],
+  "description": "ورودی با اشاره — نوشتن @ در نظر و گفتگو و انتخاب یک نفر با جستجوی فارسی؛ الگوی combobox، فهرست از سرور و برگرداندن اشاره‌ها.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi Meter": {
@@ -896,6 +1001,32 @@
    "<Rating value={4.5\\} readOnly size=\"sm\" showValue />"
   ],
   "description": "امتیاز ستاره‌ای — دریافت یا نمایش امتیاز ۱ تا ۵، با نیم‌ستاره در حالت نمایش.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Result": {
+  "prefix": [
+   "k-result",
+   "kashi result",
+   "<Result"
+  ],
+  "body": [
+   "<Result",
+   "  status=\"payment-success\"",
+   "  card",
+   "  details={",
+   "    <dl className=\"receipt\">",
+   "      <dt>مبلغ</dt><dd><Money value={1_250_000\\} /></dd>",
+   "      <dt>کد رهگیری</dt><dd>۵۸۳۹۲۰۱۷</dd>",
+   "      <dt>تاریخ</dt><dd>۲۵ آذر ۱۴۰۵، ۱۰:۳۲</dd>",
+   "    </dl>",
+   "  \\}",
+   "  actions={<>",
+   "    <Button variant=\"primary\">مشاهدهٔ سفارش</Button>",
+   "    <Button variant=\"secondary\">بازگشت به فروشگاه</Button>",
+   "  </>\\}",
+   "/>"
+  ],
+  "description": "صفحهٔ نتیجه — پایان یک کار یا کل صفحه: «پرداخت موفق» پس از درگاه بانک، پرداخت ناموفق، ۴۰۴، ۴۰۳، ۵۰۰، موفق و خطا؛ با متن‌های فارسی آماده.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi RichTextEditor": {
@@ -1191,6 +1322,30 @@
   "description": "سوییچ — برای روشن و خاموش کردن تنظیمی که بلافاصله اعمال می‌شود.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi TableOfContents": {
+  "prefix": [
+   "k-table-of-contents",
+   "kashi table-of-contents",
+   "<TableOfContents"
+  ],
+  "body": [
+   "<TableOfContents",
+   "  items={[",
+   "    { id: \"intro\", label: \"معرفی\" \\},",
+   "    { id: \"install\", label: \"نصب\" \\},",
+   "    { id: \"npm\", label: \"با npm\", level: 2 \\},",
+   "    { id: \"cdn\", label: \"با CDN\", level: 2 \\},",
+   "    { id: \"usage\", label: \"استفاده\" \\},",
+   "  ]\\}",
+   "  scrollRoot=\"#article\"",
+   "/>",
+   "",
+   "// یا خودکار از headingهای صفحه:",
+   "<TableOfContents container=\"article\" headings=\"h2, h3\" sticky offset={64\\} />"
+  ],
+  "description": "فهرست مطالب — فهرست بخش‌های صفحه با دنبال کردن اسکرول؛ پیوندهای واقعی، aria-current و پرش نرم که حرکت کم را رعایت می‌کند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi DataTable": {
   "prefix": [
    "k-table",
@@ -1292,6 +1447,61 @@
    "<Toaster />"
   ],
   "description": "توست — پیام کوتاه و موقت پس از یک عمل، مثل «ذخیره شد»؛ با توقف هنگام hover و امکان واگرد.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Toggle": {
+  "prefix": [
+   "k-toggle-group",
+   "kashi toggle-group",
+   "<Toggle"
+  ],
+  "body": [
+   "const [marks, setMarks] = useState<string[]>([\"bold\"]);",
+   "const [align, setAlign] = useState<string | null>(\"right\");",
+   "",
+   "<ToggleGroup type=\"multiple\" aria-label=\"قالب‌بندی متن\" value={marks\\} onChange={setMarks\\}>",
+   "  <Toggle value=\"bold\" iconOnly aria-label=\"پررنگ\"><BoldIcon /></Toggle>",
+   "  <Toggle value=\"italic\" iconOnly aria-label=\"کج\"><ItalicIcon /></Toggle>",
+   "  <Toggle value=\"underline\" iconOnly aria-label=\"زیرخط\"><UnderlineIcon /></Toggle>",
+   "</ToggleGroup>",
+   "",
+   "<ToggleGroup type=\"single\" required variant=\"attached\" aria-label=\"چیدمان متن\" value={align\\} onChange={setAlign\\}>",
+   "  <Toggle value=\"right\" iconOnly aria-label=\"راست‌چین\"><AlignRightIcon /></Toggle>",
+   "  <Toggle value=\"center\" iconOnly aria-label=\"وسط‌چین\"><AlignCenterIcon /></Toggle>",
+   "  <Toggle value=\"left\" iconOnly aria-label=\"چپ‌چین\"><AlignLeftIcon /></Toggle>",
+   "</ToggleGroup>",
+   "",
+   "<Toggle variant=\"outline\" pressed={pinned\\} onPressedChange={setPinned\\}>سنجاق به بالای فهرست</Toggle>"
+  ],
+  "description": "دکمهٔ تغییر وضعیت — دکمه‌ای که روشن و خاموش می‌شود (مثل «پررنگ») و گروهی از آن‌ها با انتخاب تکی یا چندتایی؛ aria-pressed و پیمایش با کلیدهای جهت.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Toolbar": {
+  "prefix": [
+   "k-toolbar",
+   "kashi toolbar",
+   "<Toolbar"
+  ],
+  "body": [
+   "<Toolbar aria-label=\"قالب‌بندی متن\">",
+   "  <ToolbarGroup aria-label=\"تاریخچه\">",
+   "    <Button variant=\"tertiary\" size=\"sm\" iconOnly aria-label=\"برگرداندن\"><UndoIcon /></Button>",
+   "  </ToolbarGroup>",
+   "  <ToolbarSeparator />",
+   "  <ToggleGroup type=\"multiple\" size=\"sm\" aria-label=\"سبک متن\" value={marks\\} onChange={setMarks\\}>",
+   "    <Toggle value=\"bold\" iconOnly aria-label=\"پررنگ\"><BoldIcon /></Toggle>",
+   "    <Toggle value=\"italic\" iconOnly aria-label=\"کج\"><ItalicIcon /></Toggle>",
+   "    <Toggle value=\"underline\" iconOnly aria-label=\"زیرخط\"><UnderlineIcon /></Toggle>",
+   "  </ToggleGroup>",
+   "  <ToolbarSeparator />",
+   "  <div className=\"k-select k-select--sm\">",
+   "    <select className=\"k-select__control\" aria-label=\"اندازهٔ قلم\">…</select>",
+   "  </div>",
+   "  <ToolbarSpacer />",
+   "  <Button variant=\"primary\" size=\"sm\">انتشار</Button>",
+   "</Toolbar>"
+  ],
+  "description": "نوار ابزار و نوار منو — نوار ابزار با role=toolbar و نوار منوی «فایل / ویرایش / نما» با پیمایش کامل صفحه‌کلید، مطابق الگوی APG و راست‌به‌چپ.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi Tooltip": {

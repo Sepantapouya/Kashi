@@ -1,0 +1,16 @@
+/* ورودی با اشاره (Mention) — نوشتن @ در نظر یا گفتگو و انتخاب یک نفر از فهرست.
+ * الگوی combobox: textarea با aria-activedescendant، فهرست پیشنهاد listbox است و Enter یا Tab انتخاب می‌کند.
+ * جستجو فارسی است (ي/ی، نیم‌فاصله و فینگلیش). اشاره‌ها در متن «@نام» می‌مانند و جدا هم برگردانده می‌شوند.
+ * متغیرها: --k-mention-width (پهنای فهرست پیشنهاد)
+ */
+.k-mention { position: relative; }
+.k-mention__list {
+  inset-inline: 0 auto;
+  inset-block-start: calc(100% + 4px);
+  inline-size: min(var(--k-mention-width, var(--k-mention-width-default)), 100%);
+}
+.k-mention__avatar { flex-shrink: 0; }
+.k-mention__status { padding: var(--k-space-2) var(--k-space-2_5); color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+.k-mention__hint { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+/* اشاره‌ها زیر ورودی، برای دیدن و حذف */
+.k-mention__tags { display: flex; flex-wrap: wrap; gap: var(--k-space-1_5); margin-block-start: var(--k-space-2); }

@@ -274,4 +274,21 @@ function buildNavigation() {
       docs: "splitter",
     });
   }));
+
+  safe("TableOfContents", () => section(root, "Table of contents · فهرست مطالب", "پیوندهای واقعی به بخش‌های صفحه؛ بخش فعلی با اسکرول دنبال می‌شود (aria-current).", (h) => {
+    componentSet(h, "Table of contents", {
+      axes: { Active: ["First", "Nested"] },
+      build: (p) => F({ name: "Table of contents", dir: "V", gap: "space/2", w: 208 }, [
+        T("در این صفحه", { style: "Text sm/Semibold", color: "text-primary" }),
+        F({ name: "List", dir: "V", gap: 0, w: "fill", stroke: "border-secondary", sides: [0, 1, 0, 0] }, [["معرفی", 1], ["نصب", 1], ["با npm", 2], ["با CDN", 2], ["استفاده", 1]].map(([l, lvl], i) => {
+          const on = p.Active === "First" ? i === 0 : i === 2;
+          return F({ name: "Link", dir: "H", h: 32, ps: lvl === 2 ? 28 : 12, w: "fill", cross: "center", stroke: on ? "text-brand" : undefined, sides: on ? [0, 2, 0, 0] : undefined }, [
+            T(l, { style: on ? "Text sm/Semibold" : "Text sm/Regular", color: on ? "text-brand" : "text-tertiary" }),
+          ]);
+        })),
+      ]),
+      cols: 2,
+      docs: "table-of-contents",
+    });
+  }));
 }

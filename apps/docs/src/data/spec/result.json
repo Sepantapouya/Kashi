@@ -1,0 +1,255 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/result/anatomy-light.webp",
+  "ratio": "576 / 343",
+  "dark": "/spec/result/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "آیکون",
+   "box": {
+    "x": 0.4583333333333333,
+    "y": 0.2449425915800984,
+    "w": 0.08333333333333333,
+    "h": 0.13996719518862766
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 48,
+     "tokens": [
+      "--k-result-icon-default"
+     ],
+     "hooks": [
+      "--k-result-icon"
+     ],
+     "source": "inline-size: var(--k-result-icon, var(--k-result-icon-default))"
+    },
+    {
+     "k": "bg",
+     "value": [
+      243,
+      250,
+      235,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "background: var(--_tone-bg)"
+    },
+    {
+     "k": "color",
+     "value": [
+      63,
+      106,
+      33,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "color: var(--_tone-fg)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3f6a21",
+     "bg": "#f3faeb",
+     "border": "#3f6a21"
+    },
+    "dark": {
+     "color": "#89c951",
+     "bg": "#07080a",
+     "border": "#89c951"
+    }
+   }
+  },
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.4160970052083333,
+    "y": 0.419901585565883,
+    "w": 0.16780598958333334,
+    "h": 0.0668853654091489
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 17,
+     "tokens": [
+      "--k-text-2xl"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-2xl)"
+    },
+    {
+     "k": "font-weight",
+     "value": 700,
+     "tokens": [
+      "--k-weight-bold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-bold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#07080a",
+     "ratio": 18.69
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "توضیح",
+   "box": {
+    "x": 0.2467719184027778,
+    "y": 0.5101148168398032,
+    "w": 0.5064561631944444,
+    "h": 0.08164753052669947
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#07080a",
+     "ratio": 6.42
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "دکمه‌ها",
+   "box": {
+    "x": 0.3929578993055556,
+    "y": 0.6500820120284309,
+    "w": 0.2140842013888889,
+    "h": 0.10497539639147074
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 12,
+     "tokens": [
+      "--k-space-3"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-3)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "paymentSuccess",
+   "img": {
+    "light": "/spec/result/state-paymentSuccess-light.webp",
+    "dark": "/spec/result/state-paymentSuccess-dark.webp"
+   }
+  },
+  {
+   "key": "paymentFailed",
+   "img": {
+    "light": "/spec/result/state-paymentFailed-light.webp",
+    "dark": "/spec/result/state-paymentFailed-dark.webp"
+   }
+  },
+  {
+   "key": "notFound",
+   "img": {
+    "light": "/spec/result/state-notFound-light.webp",
+    "dark": "/spec/result/state-notFound-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 123.3,
+   "h": 36
+  }
+ },
+ "bytes": 91176
+}

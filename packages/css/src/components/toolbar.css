@@ -1,0 +1,60 @@
+/* نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.
+ * نوار ابزار: role="toolbar"؛ فقط یک کنترل در Tab است و کلیدهای جهت بین کنترل‌ها می‌روند (در RTL راست یعنی قبلی).
+ * نوار منو: role="menubar"؛ هر عنوان یک منو باز می‌کند، ← و → بین منوها می‌روند و ↓ منو را باز می‌کند.
+ * k-toolbar--vertical | k-toolbar--plain (بدون قاب) | .k-toolbar__group | .k-toolbar__separator | .k-toolbar__spacer
+ */
+.k-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--k-space-1);
+  padding: var(--k-space-1);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-elevated);
+}
+.k-toolbar--plain { padding: 0; border: 0; background: transparent; }
+.k-toolbar--vertical { flex-direction: column; align-items: stretch; inline-size: max-content; }
+.k-toolbar__group { display: inline-flex; align-items: center; gap: var(--k-space-1); }
+.k-toolbar--vertical .k-toolbar__group { flex-direction: column; align-items: stretch; }
+.k-toolbar__separator { align-self: stretch; inline-size: 1px; margin-block: var(--k-space-1); margin-inline: var(--k-space-1); background: var(--k-border-secondary); }
+.k-toolbar--vertical .k-toolbar__separator { inline-size: auto; block-size: 1px; margin: var(--k-space-1) 0; }
+.k-toolbar__spacer { flex: 1; }
+.k-toolbar__label { padding-inline: var(--k-space-2); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-medium); }
+
+.k-menubar {
+  display: flex;
+  align-items: center;
+  gap: var(--k-space-0_5);
+  margin: 0;
+  padding: var(--k-space-1);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-elevated);
+  list-style: none;
+}
+.k-menubar__item { position: relative; }
+.k-menubar__trigger {
+  display: inline-flex;
+  align-items: center;
+  block-size: var(--k-control-height-sm);
+  padding-inline: var(--k-space-3);
+  border: 0;
+  border-radius: var(--k-radius-md);
+  background: transparent;
+  color: var(--k-text-secondary);
+  font: inherit;
+  font-size: var(--k-text-sm);
+  font-weight: var(--k-weight-medium);
+  cursor: pointer;
+  outline: none;
+}
+.k-menubar__trigger:is(:hover, :focus-visible, [aria-expanded="true"]) { background: var(--k-bg-hover); color: var(--k-text-primary); }
+.k-menubar__trigger:focus-visible { box-shadow: var(--k-ring-brand); }
+.k-menubar__item .k-menu { inset-block-start: calc(100% + 4px); }
+
+@media (forced-colors: active) {
+  .k-toolbar, .k-menubar { border-color: CanvasText; }
+  .k-toolbar__separator { background: CanvasText; }
+  .k-menubar__trigger:focus-visible { outline: 2px solid Highlight; }
+}
