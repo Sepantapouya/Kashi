@@ -47,6 +47,10 @@ export { normalizeForSearch, searchSkeleton, persianMatch, persianFilter, matchR
 export { toXlsx } from "./xlsx.js";
 export type { XlsxCell, XlsxOptions } from "./xlsx.js";
 export { faMessages, enMessages, getMessages } from "./messages.js";
+export { emojiList, searchEmoji, EMOJI_CATEGORIES } from "./emoji.js";
+export type { EmojiItem, EmojiCategory } from "./emoji.js";
+export { diffLines, diffHunks, diffStats } from "./diff.js";
+export type { DiffKind, DiffLine, DiffHunk } from "./diff.js";
 export {
   FILTER_OPERATORS, FILTER_SYMBOLS, operatorArity, operatorsFor, isFilterGroup, filterId, emptyFilter, createFilterRule, coerceRuleValue,
   isFilterRuleComplete, countFilterRules, countActiveFilterRules, matchFilter, describeFilter, formatFilterValue,
@@ -56,7 +60,7 @@ export type {
 } from "./filter.js";
 // هر بخش متن فارسی جدا (برای useMessages)
 export {
-  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter,
+  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faJson, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter,
 } from "./messages-fa.js";
 export type { KashiMessages, KashiMessagesInput, KashiLocale } from "./messages.js";
 export { lintPersianText, hasPersianText, findBidiControls } from "./lint.js";

@@ -52,7 +52,8 @@ description: پروژهٔ React ساخته‌شده با Ant Design را با ی
 | `Tag` | `Badge` | `color` ← `tone` (حتی شرطی: `ok ? "green" : "red"`)؛ `closable` + `onClose` ← `onRemove` |
 | `Avatar`، `Skeleton`، `Progress`، `Spin` | `Avatar`، `Skeleton`، `Progress`، `Spinner` | `alt` ← `name`؛ `paragraph.rows` ← `lines`؛ `percent` ← `value`، `type="circle"` ← `variant="circular"`، `status="exception"` ← `tone="error"` |
 | `Alert` | `Alert` | `type` ← `tone`؛ `message`/`description` ← `title` و فرزند؛ `showIcon`؛ `closable` + `onClose`؛ `banner` ← `layout="banner"`؛ `action` ← `actions` |
-| `Empty`، `Result` | `EmptyState` | `description`؛ `status` ← `preset`؛ `subTitle` ← `description`؛ `extra` ← `actions` |
+| `Empty` | `EmptyState` | `description` |
+| `Result` | `Result` | `status` (همهٔ مقدارهای antd، و پیش‌فرض `info`)؛ `subTitle` ← `description`؛ `extra` ← `actions` |
 | `Card` | `Card` + `CardHeader`/`CardBody`/`CardFooter` | `title` ← `CardTitle`؛ `extra` ← `actions`؛ `actions` ← `CardFooter`؛ `cover` بالای کارت؛ `hoverable` ← `interactive` |
 | `Descriptions` | `DescriptionList` | `items` یا `Descriptions.Item` (`children` ← `value`، `span: "filled"` ← `"full"`)؛ `column` ← `columns`؛ `bordered` ← `variant="bordered"`؛ `size`؛ `layout`؛ `extra` |
 | `Cascader` | `Cascader` | `options` همان شکل؛ `showSearch` ← `searchable`؛ `changeOnSelect`؛ `notFoundContent` ← `emptyMessage`؛ `loadData` دستی (← `loadChildren`) |

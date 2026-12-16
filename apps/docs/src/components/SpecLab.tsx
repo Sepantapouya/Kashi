@@ -2,7 +2,7 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { Cascader, DescriptionList, FilterBuilder, Gantt, ImageCropper, InfiniteScroll, Invoice, SignaturePad, TransferList, TreeSelect, VirtualList, type FilterField, type GanttTask } from "@kashi-ui/react";
+import { Cascader, DateTimePicker, DescriptionList, DiffViewer, EmojiPicker, EventCalendar, FilterBuilder, Gantt, HoverCard, ImageCropper, InfiniteScroll, Invoice, JsonViewer, MentionInput, Menubar, Result, SignaturePad, TableOfContents, Toggle, ToggleGroup, Toolbar, ToolbarSeparator, TransferList, TreeSelect, VirtualList, type FilterField, type GanttTask } from "@kashi-ui/react";
 import { ActivityHeatmap, AddressForm, AppointmentPicker, BusinessHours, DateRangePicker, IranMap, KeyboardFixInput, MobileInput, NationalIdInput, PaymentReceipt, ProvinceSelect, BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "./LiteIcon";
@@ -526,6 +526,119 @@ const TREE = [
 const tree = () => W("16rem", <TreeView label="فایل‌ها" items={TREE} defaultExpanded={["src"]} defaultSelected="idx" />);
 FIXTURES["tree-view"] = { anatomy: tree(), states: { default: tree(), focus: tree() }, motion: { keyboard: tree() } };
 
+const tg = (extra: Record<string, unknown> = {}) => (
+  <ToggleGroup type="multiple" aria-label="قالب‌بندی متن" defaultValue={["b"]} {...extra}>
+    <Toggle value="b" iconOnly aria-label="پررنگ" data-target><b>ب</b></Toggle>
+    <Toggle value="i" iconOnly aria-label="کج">ک</Toggle>
+    <Toggle value="u" iconOnly aria-label="زیرخط"><u>ز</u></Toggle>
+  </ToggleGroup>
+);
+FIXTURES["toggle-group"] = {
+  anatomy: tg(),
+  states: { default: tg(), hover: tg(), focus: tg(), attached: tg({ variant: "attached", type: "single", defaultValue: "b" }) },
+  motion: { keyboard: tg() },
+};
+
+const tb = () => (
+  <Toolbar aria-label="قالب‌بندی متن">
+    <Button variant="tertiary" size="sm">برگرداندن</Button>
+    <ToolbarSeparator />
+    {tg({ size: "sm" })}
+    <ToolbarSeparator />
+    <Button variant="primary" size="sm">انتشار</Button>
+  </Toolbar>
+);
+const MENUS = [
+  { label: "فایل", items: [{ label: "سند تازه", shortcut: "Ctrl+N" }, { label: "ذخیره", shortcut: "Ctrl+S" }] },
+  { label: "ویرایش", items: [{ label: "برگرداندن", shortcut: "Ctrl+Z" }, { label: "دوباره", shortcut: "Ctrl+Y", disabled: true }, "separator" as const, { label: "پیدا کردن", shortcut: "Ctrl+F" }] },
+  { label: "نما", items: [{ label: "تمام‌صفحه", shortcut: "F11" }] },
+];
+function OpenMenubar() {
+  useEffect(() => document.querySelectorAll<HTMLElement>("[data-lab-state=menubar] .k-menubar__trigger")[1]?.click(), []);
+  return <div style={{ alignSelf: "start", minBlockSize: "13rem", inlineSize: "22rem", display: "flex", justifyContent: "center", alignItems: "flex-start" }}><Menubar aria-label="منوی ویرایشگر" menus={MENUS} /></div>;
+}
+FIXTURES.toolbar = { anatomy: tb(), states: { default: tb(), focus: tb(), menubar: <OpenMenubar /> }, motion: { keyboard: tb() } };
+
+const hcContent = (
+  <>
+    <span className="k-hovercard__header"><Avatar name="عطیه عبائیان" size="lg" /><span><span className="k-hovercard__title">عطیه عبائیان</span><span className="k-hovercard__meta" dir="ltr">@atiyeh</span></span></span>
+    <span className="k-hovercard__body">طراح محصول. عضو تیم از مهر ۱۴۰۲.</span>
+  </>
+);
+const hc = (open?: boolean) => (
+  <div style={{ alignSelf: "start", minBlockSize: "14rem", inlineSize: "26rem", display: "flex", justifyContent: "center", alignItems: "flex-start", paddingBlockStart: "var(--k-space-4)" }}>
+    <HoverCard aria-label="پروفایل عطیه عبائیان" defaultOpen={open} content={hcContent}><a href="#atiyeh" data-target>عطیه عبائیان</a></HoverCard>
+  </div>
+);
+FIXTURES["hover-card"] = { anatomy: hc(true), states: { open: hc(true), focus: hc() }, motion: { focus: hc() } };
+
+const res = (status: "payment-success" | "payment-failed" | "404") => W("26rem", <Result status={status} size="sm" actions={<Button variant="primary" size="sm" data-target>{status === "payment-success" ? "مشاهدهٔ سفارش" : status === "404" ? "صفحهٔ اصلی" : "تلاش دوباره"}</Button>} />);
+FIXTURES.result = { anatomy: res("payment-success"), states: { paymentSuccess: res("payment-success"), paymentFailed: res("payment-failed"), notFound: res("404") }, motion: {} };
+
+const TOC_ITEMS = [{ id: "lab-a", label: "معرفی" }, { id: "lab-b", label: "نصب" }, { id: "lab-c", label: "با npm", level: 2 as const }, { id: "lab-d", label: "استفاده" }];
+function TocLab() {
+  // بخش فعال در عکس ثابت است: «نصب»
+  useEffect(() => {
+    const t = setTimeout(() => document.querySelectorAll<HTMLElement>(".k-toc__link").forEach((a) => (a.textContent === "نصب" ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current"))), 50);
+    return () => clearTimeout(t);
+  }, []);
+  return W("14rem", <TableOfContents items={TOC_ITEMS} />);
+}
+FIXTURES["table-of-contents"] = { anatomy: <TocLab />, states: { default: <TocLab />, focus: <TocLab /> }, motion: {} };
+
+const PEOPLE_LAB = [
+  { id: "u1", label: "عطیه_عبائیان", description: "طراح محصول" },
+  { id: "u2", label: "سپنتا_پویا", description: "توسعه‌دهندهٔ ارشد" },
+];
+const mention = () => W("22rem", <MentionInput label="نظر" options={PEOPLE_LAB} rows={2} />);
+function MentionOpen() {
+  useEffect(() => {
+    const t = document.querySelector<HTMLTextAreaElement>("[data-lab-state=open] textarea, [data-lab=anatomy] textarea");
+    if (!t) return;
+    const set = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!;
+    set.call(t, "سلام @");
+    t.setSelectionRange(6, 6);
+    t.dispatchEvent(new Event("input", { bubbles: true }));
+  }, []);
+  return <div style={{ alignSelf: "start", minBlockSize: "14rem" }}>{mention()}</div>;
+}
+FIXTURES["mention-input"] = { anatomy: <MentionOpen />, states: { open: <MentionOpen />, focus: mention() }, motion: { mention: <div style={{ alignSelf: "start", minBlockSize: "14rem" }}>{mention()}</div> } };
+
+const emoji = () => <EmojiPicker inline recentKey={false} onSelect={() => {}} />;
+function EmojiSearch() {
+  useEffect(() => {
+    const i = document.querySelector<HTMLInputElement>("[data-lab-state=search] input");
+    if (!i) return;
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(i, "قلب");
+    i.dispatchEvent(new Event("input", { bubbles: true }));
+  }, []);
+  return emoji();
+}
+FIXTURES["emoji-picker"] = { anatomy: emoji(), states: { default: emoji(), search: <EmojiSearch />, focus: emoji() }, motion: { search: emoji() } };
+
+const LAB_DATE = new Date(2026, 11, 15, 10, 30);
+const dtp = (value?: Date) => W("30rem", <DateTimePicker label="زمان نوبت" defaultValue={value ?? null} step={30} />);
+FIXTURES["date-time-picker"] = { anatomy: dtp(LAB_DATE), states: { empty: dtp(), value: dtp(LAB_DATE), focus: dtp() }, motion: {} };
+
+const at = (d: number, h: number, m = 0) => new Date(2026, 11, 15 + d, h, m);
+const LAB_EVENTS = [
+  { id: "e1", title: "جلسهٔ هفتگی تیم", start: at(0, 10), end: at(0, 11) },
+  { id: "e2", title: "دمو برای مشتری", start: at(1, 14), end: at(1, 15), tone: "success" as const },
+  { id: "e3", title: "سفر کاری شیراز", start: at(3, 0), end: at(5, 0), allDay: true, tone: "info" as const },
+  { id: "e4", title: "مهلت گزارش", start: at(-2, 0), allDay: true, tone: "error" as const },
+];
+// ۴۴rem: پهن‌تر از نقطهٔ شکست ۴۰rem (عنوان رویدادها دیده شود) و کوچک‌تر از قاب ۹۰۰ پیکسلی اندازه‌گیری
+const evcal = (view: "month" | "week" = "month") => W("44rem", <EventCalendar events={LAB_EVENTS} defaultView={view} now={new Date(2026, 11, 15, 9)} defaultDate={new Date(2026, 11, 15)} hours={[9, 16]} />);
+FIXTURES["event-calendar"] = { anatomy: evcal(), states: { month: evcal(), week: evcal("week"), focus: evcal() }, motion: { keyboard: evcal() } };
+
+const OLD = '"version": "1.4.0",\n"currency": "IRR",\n"timeout": 30,\n"locale": "fa"';
+const NEW = '"version": "1.5.0",\n"currency": "IRR",\n"timeout": 45,\n"retry": 2,\n"locale": "fa"';
+const diff = (layout: "unified" | "split" = "unified") => W("34rem", <DiffViewer title="settings.json" before={OLD} after={NEW} layout={layout} />);
+FIXTURES["diff-viewer"] = { anatomy: diff(), states: { unified: diff(), split: diff("split") }, motion: {} };
+
+const LAB_JSON = { id: 12, status: "paid", customer: { name: "عطیه عبائیان", vip: true }, items: [{ sku: "KSH-101", qty: 2 }], coupon: null };
+const json = () => W("26rem", <JsonViewer title="GET /api/orders/12" data={LAB_JSON} defaultExpandDepth={2} />);
+FIXTURES["json-viewer"] = { anatomy: json(), states: { default: json(), invalid: W("26rem", <JsonViewer json="{ bad" title="ورودی" />), focus: json() }, motion: { keyboard: json() } };
 const DL_ITEMS = [
   { label: "مشتری", value: "عطیه عبائیان" },
   { label: "وضعیت", value: <Badge tone="success" dot>پرداخت‌شده</Badge> },

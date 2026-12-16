@@ -1,0 +1,54 @@
+---
+layout: ../../../layouts/Docs.astro
+title: تاریخ و ساعت
+description: "تاریخ شمسی و ساعت با هم برای نوبت‌دهی و رزرو؛ دو فیلد زیر یک fieldset، ساعت کاری و مقدار Date."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { DateTimeDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { DateTimePicker } from "@kashi-ui/react";
+```
+
+برای زمان نوبت، رزرو، زمان‌بندی انتشار و یادآور. دو فیلد آشنا کنار هم: [DatePicker](/docs/persian/date-picker/) با تقویم شمسی و [TimeInput](/docs/persian/time-picker/) با <kbd>↑</kbd><kbd>↓</kbd> و گام دقیقه؛ مقدار یک `Date` است. اگر بازه‌های آزاد محدودند (مثل نوبت پزشک)، [AppointmentPicker](/docs/persian/appointment/) که فقط زمان‌های خالی را نشان می‌دهد بهتر است.
+
+## نمونه
+
+<Demo html={false} code={`<DateTimePicker
+  label="زمان نوبت"
+  minTime="08:00"
+  maxTime="20:00"
+  step={30}
+  hint="ساعت کاری مطب ۸ تا ۲۰ است."
+  value={value}
+  onChange={setValue}
+/>`}>
+  <DateTimeDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["value / defaultValue", "Date | null", "", ""],
+  ["onChange", "(value: Date | null) => void", "", "تا تاریخ انتخاب نشده null"],
+  ["label", "ReactNode", "", "عنوان کل (legend)"],
+  ["defaultTime", "string", "\"09:00\"", "ساعتی که پس از انتخاب تاریخ، اگر ساعت خالی باشد، گذاشته می‌شود"],
+  ["min / max", "Date", "", "بازهٔ تاریخ"],
+  ["isDateDisabled", "(date) => boolean", "", "مثلاً جمعه‌ها"],
+  ["minTime / maxTime", "string", "", "ساعت کاری هر روز (\"HH:MM\")"],
+  ["step", "number", "15", "گام ساعت به دقیقه"],
+  ["name", "string", "", "فیلد پنهان فرم با مقدار ISO به ساعت محلی، مثل 2026-12-15T10:30 (همان قالب datetime-local)"],
+  ["dateLabel / timeLabel", "string", "«تاریخ» / «ساعت»", "برچسب دو فیلد"],
+  ["showSummary", "boolean", "true", "خلاصهٔ «پنجشنبه ۲۵ آذر ۱۴۰۵، ساعت ۱۰:۳۰»"],
+  ["hint / error / required / disabled / digits", "", "", ""],
+]} />
+
+## دسترس‌پذیری
+
+- دو فیلد زیر یک `fieldset` با `legend` هستند؛ صفحه‌خوان «زمان نوبت، گروه؛ تاریخ…» می‌خواند. راهنما و خطا با `aria-describedby` به کل گروه وصل‌اند.
+- هر فیلد کیبورد کامل خودش را دارد: تقویم با کلیدهای جهت و ساعت با <kbd>↑</kbd><kbd>↓</kbd>، و هر دو را می‌شود تایپ کرد (`۱۴۰۵/۰۹/۲۵` و `۱۰:۳۰`).
+- اگر ساعت پیش از تاریخ انتخاب شود، فیلد تاریخ پیام «اول تاریخ را انتخاب کنید» می‌گیرد. خلاصهٔ کامل با `aria-live` خوانده می‌شود تا کاربر هر دو بخش را با هم بشنود.
+
+## راست‌به‌چپ و فارسی
+
+- تاریخ شمسی است و ساعت ۲۴ساعته با ارقام فارسی؛ مقدار برنامه همیشه `Date` و فیلد پنهان ISO با ارقام لاتین است.
+- در ظرف باریک‌تر از ۲۶rem دو فیلد زیر هم می‌آیند (container query)، تا در فرم موبایل و پنل کناری هم جا شوند.

@@ -1,0 +1,70 @@
+---
+layout: ../../../layouts/Docs.astro
+title: فهرست مطالب
+description: "فهرست بخش‌های صفحه با دنبال کردن اسکرول؛ پیوندهای واقعی، aria-current و پرش نرم که حرکت کم را رعایت می‌کند."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { TocDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { TableOfContents } from "@kashi-ui/react";
+```
+
+برای مقاله، مستندات و صفحه‌های بلند قوانین. پیوندها `<a href="#…">` واقعی‌اند و بدون JavaScript هم کار می‌کنند؛ با اسکرول، بخش دیده‌شده پررنگ می‌شود.
+
+## نمونه
+
+ستون متن را اسکرول کنید یا روی بخش‌ها کلیک کنید.
+
+<Demo html={false} code={`<TableOfContents
+  items={[
+    { id: "intro", label: "معرفی" },
+    { id: "install", label: "نصب" },
+    { id: "npm", label: "با npm", level: 2 },
+    { id: "cdn", label: "با CDN", level: 2 },
+    { id: "usage", label: "استفاده" },
+  ]}
+  scrollRoot="#article"
+/>
+
+// یا خودکار از headingهای صفحه:
+<TableOfContents container="article" headings="h2, h3" sticky offset={64} />`}>
+  <TocDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["items", "TocItem[]", "", "{ id, label, level? }؛ اگر ندهید از headingها ساخته می‌شود"],
+  ["container", "string | HTMLElement", "main", "جایی که headingها خوانده می‌شوند"],
+  ["headings", "string", "\"h2, h3\"", "selector headingها؛ اولی سطح ۱ است"],
+  ["title", "ReactNode | null", "«در این صفحه»", "null یعنی بدون عنوان"],
+  ["offset", "number", "0", "ارتفاع سرتیتر ثابت به پیکسل"],
+  ["scrollRoot", "string | HTMLElement", "", "جعبهٔ اسکرول‌شونده‌ای که بخش‌ها داخل آن هستند؛ پیش‌فرض خود صفحه"],
+  ["sticky", "boolean", "false", "کنار مقاله ثابت بماند"],
+  ["plain", "boolean", "false", "بدون خط کنار فهرست"],
+  ["onActiveChange", "(id: string | null) => void", "", "بخش فعال عوض شد"],
+]} />
+
+headingی که داخل `[data-toc-skip]` باشد در فهرست نمی‌آید و heading بدون `id` یک id از متن خودش می‌گیرد.
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-toc-width", "14rem", "پهنا"],
+  ["--k-toc-indent", "0.875rem", "تورفتگی هر سطح"],
+  ["--k-toc-top", "1rem", "فاصله از بالا در حالت sticky"],
+]} />
+
+## دسترس‌پذیری
+
+- فهرست یک `nav` با نام «در این صفحه» است و در فهرست نشانه‌های صفحه‌خوان پیدا می‌شود.
+- پیوند بخش فعلی `aria-current="location"` می‌گیرد و جز رنگ، خط کناری پررنگ دارد.
+- با کلیک، فوکوس به خود بخش می‌رود (با `tabindex="-1"`) تا <kbd>Tab</kbd> بعدی از همان‌جا ادامه دهد، و نشانی صفحه `#بخش` می‌گیرد.
+- پرش نرم است مگر کاربر «کاهش حرکت» را روشن کرده باشد.
+
+## راست‌به‌چپ و فارسی
+
+- id خودکار از متن فارسی ساخته می‌شود: فاصله و نیم‌فاصله به خط تیره تبدیل می‌شوند و حروف فارسی می‌مانند (`#نصب-با-npm`).
+- خط کناری با `border-inline-start` است و در RTL سمت راست فهرست می‌افتد.

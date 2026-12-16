@@ -1,0 +1,65 @@
+/* صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.
+ * فرقش با EmptyState: آنجا جای خالی یک فهرست است؛ اینجا نتیجهٔ یک کار یا کل صفحه. عنوان یک heading واقعی است و
+ * پیام وضعیت برای صفحه‌خوان اعلام می‌شود. جزئیات (مثل کد رهگیری) در .k-result__details می‌آید.
+ * وضعیت: data-status="success|error|info|warning|payment-success|payment-failed|404|403|500"
+ * k-result--sm | k-result--card (با قاب)
+ * متغیرها: --k-result-icon  --k-result-max-width
+ */
+.k-result {
+  --_tone-bg: var(--k-bg-tertiary);
+  --_tone-fg: var(--k-text-secondary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--k-space-3);
+  inline-size: 100%;
+  max-inline-size: var(--k-result-max-width, var(--k-result-max-width-default));
+  margin-inline: auto;
+  padding-block: var(--k-space-8);
+  color: var(--k-text-primary);
+  text-align: center;
+}
+.k-result--card { padding: var(--k-space-8) var(--k-space-6); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-2xl); background: var(--k-bg-elevated); }
+.k-result:is([data-status="success"], [data-status="payment-success"]) { --_tone-bg: var(--k-bg-success-subtle); --_tone-fg: var(--k-text-success); }
+.k-result:is([data-status="error"], [data-status="payment-failed"], [data-status="500"]) { --_tone-bg: var(--k-bg-error-subtle); --_tone-fg: var(--k-text-error); }
+.k-result[data-status="warning"], .k-result[data-status="403"] { --_tone-bg: var(--k-bg-warning-subtle); --_tone-fg: var(--k-text-warning); }
+.k-result[data-status="info"] { --_tone-bg: var(--k-bg-info-subtle); --_tone-fg: var(--k-text-info); }
+.k-result[data-status="404"] { --_tone-bg: var(--k-bg-brand-subtle); --_tone-fg: var(--k-text-brand); }
+
+.k-result__icon {
+  display: grid;
+  place-items: center;
+  inline-size: var(--k-result-icon, var(--k-result-icon-default));
+  block-size: var(--k-result-icon, var(--k-result-icon-default));
+  margin-block-end: var(--k-space-1);
+  border-radius: var(--k-radius-full);
+  background: var(--_tone-bg);
+  color: var(--_tone-fg);
+  box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--_tone-bg) 50%, transparent);
+}
+.k-result__icon svg { inline-size: 50%; block-size: 50%; }
+.k-result__code { margin: 0; color: var(--_tone-fg); font-family: var(--k-font-display); font-size: var(--k-text-6xl); font-weight: var(--k-weight-bold); line-height: var(--k-leading-none); }
+.k-result__title { margin: 0; font-family: var(--k-font-display); font-size: var(--k-text-2xl); font-weight: var(--k-weight-bold); line-height: var(--k-leading-tight); text-wrap: balance; }
+.k-result__description { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-md); line-height: var(--k-leading-relaxed); text-wrap: pretty; }
+.k-result__details {
+  inline-size: 100%;
+  margin-block-start: var(--k-space-2);
+  padding: var(--k-space-4);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-secondary);
+  text-align: start;
+}
+.k-result__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--k-space-3); margin-block-start: var(--k-space-3); }
+.k-result__extra { color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+
+.k-result--sm { gap: var(--k-space-2); padding-block: var(--k-space-5); }
+.k-result--sm .k-result__icon { --k-result-icon: 3rem; }
+.k-result--sm .k-result__code { font-size: var(--k-text-4xl); }
+.k-result--sm .k-result__title { font-size: var(--k-text-lg); }
+.k-result--sm .k-result__description { font-size: var(--k-text-sm); }
+
+@media (forced-colors: active) {
+  .k-result__icon { border: 2px solid CanvasText; box-shadow: none; }
+  .k-result--card, .k-result__details { border-color: CanvasText; }
+}

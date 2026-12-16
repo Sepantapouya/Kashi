@@ -138,4 +138,43 @@ function buildActions() {
       docs: "copy-button",
     });
   }));
+
+  safe("ToggleGroup", () => section(root, "Toggle group · دکمهٔ تغییر وضعیت", "دکمه‌ای که روشن و خاموش می‌شود (aria-pressed)؛ گروه تک یا چندانتخابی، جدا یا چسبیده.", (h) => {
+    // k-toggle: ارتفاع ۴۰ (sm ۳۲)، حالت روشن زمینهٔ bg-active
+    const tg = (icon, on, { size = 40, outline } = {}) => F({ name: "Toggle", dir: "H", w: size, h: size, align: "center", cross: "center", radius: "radius/md", fill: on ? "bg-active" : undefined, stroke: outline ? "border-primary" : undefined }, [I(icon, size === 40 ? 20 : 16, on ? "text-primary" : "text-tertiary")]);
+    componentSet(h, "Toggle group", {
+      axes: { Variant: ["Separate", "Attached"], Size: ["md", "sm"] },
+      build: (p) => {
+        const size = p.Size === "sm" ? 32 : 40;
+        const items = [["bold", true], ["italic", false], ["underline", false]];
+        return p.Variant === "Attached"
+          ? F({ name: "Toggle group", dir: "H", gap: 2, p: 2, radius: "radius/md", stroke: "border-secondary" }, items.map(([ic, on]) => tg(ic, on, { size: size - 4 })))
+          : F({ name: "Toggle group", dir: "H", gap: "space/1" }, items.map(([ic, on]) => tg(ic, on, { size })));
+      },
+      cols: 2,
+      docs: "toggle-group",
+    });
+  }));
+
+  safe("Toolbar", () => section(root, "Toolbar · نوار ابزار و منو", "یک توقف Tab و کلیدهای جهت بین کنترل‌ها؛ نوار منو با میان‌بر و گزینهٔ غیرفعال.", (h) => {
+    const sep = () => R({ w: 1, h: 24, fill: "border-secondary", name: "Separator" });
+    const tgl = (icon, on) => F({ name: "Toggle", dir: "H", w: 32, h: 32, align: "center", cross: "center", radius: "radius/md", fill: on ? "bg-active" : undefined }, [I(icon, 16, on ? "text-primary" : "text-tertiary")]);
+    componentSet(h, "Toolbar", {
+      axes: { Type: ["Toolbar", "Menubar"] },
+      build: (p) => p.Type === "Toolbar"
+        ? F({ name: "Toolbar", dir: "H", gap: "space/1", p: "space/1", cross: "center", radius: "radius/lg", fill: "bg-primary", stroke: "border-secondary" }, [
+          button({ variant: "Tertiary", size: "sm", iconOnly: "undo" }), button({ variant: "Tertiary", size: "sm", iconOnly: "redo" }), sep(),
+          tgl("bold", true), tgl("italic"), tgl("underline"), sep(),
+          tgl("align-right", true), tgl("align-center"), tgl("align-left"), sep(),
+          button({ variant: "Primary", size: "sm", label: "انتشار" }),
+        ])
+        : F({ name: "Menubar", dir: "V", gap: "space/1" }, [
+          F({ name: "Bar", dir: "H", gap: 2, p: "space/1", radius: "radius/lg", fill: "bg-primary", stroke: "border-secondary" }, ["فایل", "ویرایش", "نما"].map((l, i) =>
+            F({ name: "Trigger", dir: "H", h: 32, px: 12, cross: "center", radius: "radius/md", fill: i === 1 ? "bg-hover" : undefined }, [T(l, { style: "Text sm/Medium", color: "text-primary" })]))),
+          listbox([{ label: "برگرداندن", shortcut: "Ctrl+Z" }, { label: "دوباره", shortcut: "Ctrl+Y", disabled: true }, { label: "پیدا کردن", shortcut: "Ctrl+F" }], { w: 224, active: 0, selected: -1 }),
+        ]),
+      cols: 2,
+      docs: "toolbar",
+    });
+  }));
 }

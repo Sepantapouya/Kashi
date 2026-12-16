@@ -1,0 +1,40 @@
+/* کارت پیش‌نمایش (Hover Card) — پیش‌نمایش کوتاه یک کاربر یا پیوند با نگه داشتن ماوس یا فوکوس.
+ * با تأخیر باز می‌شود (۵۰۰ میلی‌ثانیه) تا با رد شدن ماوس نپرد، و تا رفتن ماوس روی خود کارت باز می‌ماند (WCAG 1.4.13).
+ * Esc می‌بندد. محتوا فقط تکمیلی است: کار اصلی باید با کلیک روی خود پیوند هم ممکن باشد.
+ * در لایهٔ بالایی (Popover API) جا می‌گیرد تا overflow: hidden والدها آن را نبرد.
+ * متغیرها: --k-hovercard-width
+ */
+.k-hovercard-anchor { display: inline-flex; }
+.k-hovercard {
+  position: fixed;
+  inset: auto;
+  left: var(--_x, 0);
+  top: var(--_y, 0);
+  z-index: var(--k-z-toast);
+  inline-size: min(var(--k-hovercard-width, var(--k-hovercard-width-default)), calc(100vw - 16px));
+  margin: 0;
+  padding: var(--k-space-4);
+  overflow: visible;
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-xl);
+  background: var(--k-bg-elevated);
+  color: var(--k-text-primary);
+  box-shadow: var(--k-shadow-lg);
+  font-size: var(--k-text-sm);
+  line-height: var(--k-leading-normal);
+  text-align: start;
+  animation: k-hovercard-in var(--k-duration-fast) var(--k-ease-standard);
+}
+.k-hovercard[hidden] { display: none; }
+.k-hovercard:not([data-placed]) { visibility: hidden; }
+@keyframes k-hovercard-in { from { opacity: 0; scale: 0.98; } }
+.k-hovercard__header { display: flex; align-items: center; gap: var(--k-space-3); }
+.k-hovercard__title { display: block; margin: 0; font-size: var(--k-text-md); font-weight: var(--k-weight-semibold); }
+.k-hovercard__meta { display: block; margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-hovercard__body { display: block; margin-block-start: var(--k-space-3); color: var(--k-text-secondary); }
+.k-hovercard__body > :first-child { margin-block-start: 0; }
+.k-hovercard__body > :last-child { margin-block-end: 0; }
+.k-hovercard__footer { display: flex; flex-wrap: wrap; gap: var(--k-space-4); margin-block-start: var(--k-space-3); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+
+@media (forced-colors: active) { .k-hovercard { border-color: CanvasText; } }
+@media (prefers-reduced-motion: reduce) { .k-hovercard { animation: none; } }

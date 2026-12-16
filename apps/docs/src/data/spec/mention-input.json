@@ -1,0 +1,237 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/mention-input/anatomy-light.webp",
+  "ratio": "512 / 352",
+  "dark": "/spec/mention-input/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "فیلد",
+   "box": {
+    "x": 0.15625,
+    "y": 0.2525301846590909,
+    "w": 0.6875,
+    "h": 0.4353693181818182
+   },
+   "metrics": [
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [
+      "--k-input-radius"
+     ],
+     "source": "border-radius: var(--k-input-radius, var(--k-radius-control))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-control"
+     ],
+     "hooks": [
+      "--k-input-border"
+     ],
+     "source": "border: 1px solid var(--k-input-border, var(--k-border-control))"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-primary"
+     ],
+     "hooks": [
+      "--k-input-bg"
+     ],
+     "source": "background: var(--k-input-bg, var(--k-bg-primary))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#5a637a"
+    }
+   }
+  },
+  {
+   "name": "فهرست پیشنهاد",
+   "box": {
+    "x": 0.28125,
+    "y": 0.6992631392045454,
+    "w": 0.5625,
+    "h": 0.29829545454545453
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 288,
+     "tokens": [
+      "--k-mention-width-default"
+     ],
+     "hooks": [
+      "--k-mention-width"
+     ],
+     "source": "inline-size: min(var(--k-mention-width, var(--k-mention-width-default)), 100%)"
+    },
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [
+      "--k-radius-lg"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-lg)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "پیشنهاد فعال",
+   "box": {
+    "x": 0.294921875,
+    "y": 0.7191495028409091,
+    "w": 0.53515625,
+    "h": 0.12926136363636365
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 45.5,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "bg",
+     "value": [
+      246,
+      247,
+      249,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#f6f7f9",
+     "ratio": 18.01
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#f6f7f9",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "open",
+   "img": {
+    "light": "/spec/mention-input/state-open-light.webp",
+    "dark": "/spec/mention-input/state-open-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/mention-input/state-focus-light.webp",
+    "dark": "/spec/mention-input/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "mention",
+   "dur": 3,
+   "src": {
+    "light": {
+     "webm": "/spec/mention-input/motion-mention-light.webm",
+     "mp4": "/spec/mention-input/motion-mention-light.mp4",
+     "poster": "/spec/mention-input/motion-mention-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/mention-input/motion-mention-dark.webm",
+     "mp4": "/spec/mention-input/motion-mention-dark.mp4",
+     "poster": "/spec/mention-input/motion-mention-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 322,
+   "h": 131.3
+  }
+ },
+ "bytes": 158257
+}

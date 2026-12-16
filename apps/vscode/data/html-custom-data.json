@@ -5759,6 +5759,515 @@
    ]
   },
   {
+   "name": "kashi-toggle",
+   "description": {
+    "kind": "markdown",
+    "value": "دکمهٔ تغییر وضعیت\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "pressed",
+     "description": "روی دکمهٔ تنها · مقدار: بولی"
+    },
+    {
+     "name": "size"
+    },
+    {
+     "name": "variant",
+     "description": "مقدار: separate | attached (گروه)، ghost | outline (دکمه)"
+    },
+    {
+     "name": "icon-only"
+    },
+    {
+     "name": "disabled"
+    },
+    {
+     "name": "label",
+     "description": "نام گروه یا نام دکمهٔ آیکونی · مقدار: متن"
+    },
+    {
+     "name": "value",
+     "description": "روی گروه · مقدار: مقدارها با «,»"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/toggle-group/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-toggle-group",
+   "description": {
+    "kind": "markdown",
+    "value": "گروه با انتخاب تکی یا چندتایی\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "type",
+     "description": "روی گروه · مقدار: single | multiple"
+    },
+    {
+     "name": "value",
+     "description": "روی گروه · مقدار: مقدارها با «,»"
+    },
+    {
+     "name": "label",
+     "description": "نام گروه یا نام دکمهٔ آیکونی · مقدار: متن"
+    },
+    {
+     "name": "variant",
+     "description": "مقدار: separate | attached (گروه)، ghost | outline (دکمه)"
+    },
+    {
+     "name": "orientation"
+    },
+    {
+     "name": "size"
+    },
+    {
+     "name": "required",
+     "description": "single: همیشه یکی روشن · مقدار: بولی"
+    },
+    {
+     "name": "disabled"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/toggle-group/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-toolbar",
+   "description": {
+    "kind": "markdown",
+    "value": "نوار ابزار با پیمایش کلیدهای جهت\n\nرویدادها: `kashi-select`"
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "نام نوار (لازم) · مقدار: متن"
+    },
+    {
+     "name": "orientation",
+     "description": "نوار ابزار · مقدار: horizontal | vertical · پیش‌فرض: horizontal"
+    },
+    {
+     "name": "plain",
+     "description": "نوار ابزار بدون قاب · مقدار: بولی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/toolbar/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-menubar",
+   "description": {
+    "kind": "markdown",
+    "value": "نوار منو از JSON\n\nرویدادها: `kashi-select`"
+   },
+   "attributes": [
+    {
+     "name": "menus",
+     "description": "منوها: [{ label, items: [{ label, value?, shortcut?, checked?, disabled?, href? } | \"separator\"] }] · مقدار: JSON"
+    },
+    {
+     "name": "label",
+     "description": "نام نوار (لازم) · مقدار: متن"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/toolbar/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-hover-card",
+   "description": {
+    "kind": "markdown",
+    "value": "کارت کوچکی که با نگه داشتن ماوس یا فوکوس روی پیوند یا نام کاربر باز می‌شود؛ با تأخیر، ماندگار و بسته‌شدنی با Esc.\n\nرویدادها: `kashi-toggle`"
+   },
+   "attributes": [
+    {
+     "name": "placement",
+     "description": "مقدار: top | bottom | start | end · پیش‌فرض: bottom"
+    },
+    {
+     "name": "open-delay",
+     "description": "مقدار: میلی‌ثانیه · پیش‌فرض: 500 / 300"
+    },
+    {
+     "name": "close-delay",
+     "description": "مقدار: میلی‌ثانیه · پیش‌فرض: 500 / 300"
+    },
+    {
+     "name": "disabled",
+     "description": "مقدار: بولی"
+    },
+    {
+     "name": "label",
+     "description": "نام کارت · مقدار: متن"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/hover-card/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-result",
+   "description": {
+    "kind": "markdown",
+    "value": "پایان یک کار یا کل صفحه: «پرداخت موفق» پس از درگاه بانک، پرداخت ناموفق، ۴۰۴، ۴۰۳، ۵۰۰، موفق و خطا؛ با متن‌های فارسی آماده."
+   },
+   "attributes": [
+    {
+     "name": "status",
+     "description": "لازم · مقدار: success | error | info | warning | payment-success | payment-failed | 404 | 403 | 500"
+    },
+    {
+     "name": "heading",
+     "description": "مقدار: متن · پیش‌فرض: متن وضعیت"
+    },
+    {
+     "name": "description",
+     "description": "خالی یعنی بدون توضیح · مقدار: متن · پیش‌فرض: متن وضعیت"
+    },
+    {
+     "name": "heading-level",
+     "description": "مقدار: 1 تا 4 · پیش‌فرض: 2"
+    },
+    {
+     "name": "size",
+     "description": "مقدار: sm | md · پیش‌فرض: md"
+    },
+    {
+     "name": "card",
+     "description": "با قاب · مقدار: بولی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/result/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-toc",
+   "description": {
+    "kind": "markdown",
+    "value": "فهرست بخش‌های صفحه با دنبال کردن اسکرول؛ پیوندهای واقعی، aria-current و پرش نرم که حرکت کم را رعایت می‌کند.\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "container",
+     "description": "مقدار: selector · پیش‌فرض: main"
+    },
+    {
+     "name": "headings",
+     "description": "مقدار: selector · پیش‌فرض: h2, h3"
+    },
+    {
+     "name": "heading",
+     "description": "عنوان فهرست · مقدار: متن · پیش‌فرض: در این صفحه"
+    },
+    {
+     "name": "offset",
+     "description": "ارتفاع سرتیتر ثابت · مقدار: پیکسل · پیش‌فرض: 0"
+    },
+    {
+     "name": "scroll-root",
+     "description": "جعبهٔ اسکرول‌شونده؛ پیش‌فرض صفحه · مقدار: selector"
+    },
+    {
+     "name": "sticky",
+     "description": "مقدار: بولی"
+    },
+    {
+     "name": "plain",
+     "description": "مقدار: بولی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/table-of-contents/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-mention-input",
+   "description": {
+    "kind": "markdown",
+    "value": "نوشتن @ در نظر و گفتگو و انتخاب یک نفر با جستجوی فارسی؛ الگوی combobox، فهرست از سرور و برگرداندن اشاره‌ها.\n\nرویدادها: `kashi-change`، `kashi-mention`"
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "برچسب بالای فیلد؛ بدون آن aria-label بدهید · مقدار: متن · پیش‌فرض: نام فارسی فیلد"
+    },
+    {
+     "name": "hint",
+     "description": "راهنمای زیر فیلد · مقدار: متن"
+    },
+    {
+     "name": "error",
+     "description": "خطای دلخواه، مثلاً از اعتبارسنجی سرور · مقدار: متن"
+    },
+    {
+     "name": "placeholder"
+    },
+    {
+     "name": "rows",
+     "description": "مقدار: عدد · پیش‌فرض: 3"
+    },
+    {
+     "name": "required",
+     "description": "مثل input معمولی · مقدار: بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "مثل input معمولی · مقدار: بولی"
+    },
+    {
+     "name": "name",
+     "description": "نام فیلد در فرم HTML؛ مقدار خام ارسال می‌شود · مقدار: متن"
+    },
+    {
+     "name": "trigger",
+     "description": "مقدار: نویسه · پیش‌فرض: @"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/mention-input/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-emoji-picker",
+   "description": {
+    "kind": "markdown",
+    "value": "انتخاب اموجی با جستجوی فارسی («قلب»، «هندوانه»، «تشکر»)، نام فارسی برای صفحه‌خوان، دسته‌ها و اموجی‌های اخیر.\n\nرویدادها: `kashi-select`"
+   },
+   "attributes": [
+    {
+     "name": "categories",
+     "description": "smileys,people,nature,food,… · مقدار: دسته‌ها با «,» · پیش‌فرض: همه"
+    },
+    {
+     "name": "recent-key",
+     "description": "خالی یعنی بدون «اخیر» · مقدار: کلید localStorage · پیش‌فرض: kashi-emoji-recent"
+    },
+    {
+     "name": "inline",
+     "description": "بدون سایه · مقدار: بولی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/emoji-picker/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-date-time-picker",
+   "description": {
+    "kind": "markdown",
+    "value": "تاریخ شمسی و ساعت با هم برای نوبت‌دهی و رزرو؛ دو فیلد زیر یک fieldset، ساعت کاری و مقدار Date.\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "عنوان گروه (legend) · مقدار: متن"
+    },
+    {
+     "name": "hint"
+    },
+    {
+     "name": "error"
+    },
+    {
+     "name": "value",
+     "description": "مقدار: YYYY-MM-DDTHH:MM"
+    },
+    {
+     "name": "min",
+     "description": "بازهٔ تاریخ · مقدار: YYYY-MM-DD"
+    },
+    {
+     "name": "max",
+     "description": "بازهٔ تاریخ · مقدار: YYYY-MM-DD"
+    },
+    {
+     "name": "min-time",
+     "description": "ساعت کاری · مقدار: HH:MM"
+    },
+    {
+     "name": "max-time",
+     "description": "ساعت کاری · مقدار: HH:MM"
+    },
+    {
+     "name": "step",
+     "description": "مقدار: دقیقه · پیش‌فرض: 15"
+    },
+    {
+     "name": "required"
+    },
+    {
+     "name": "disabled"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "digits"
+    },
+    {
+     "name": "default-time",
+     "description": "مقدار: HH:MM · پیش‌فرض: 09:00"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/date-time-picker/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-event-calendar",
+   "description": {
+    "kind": "markdown",
+    "value": "تقویم شمسی ماه و هفته با رویدادها، شروع هفته از شنبه و تعطیلات رسمی؛ با پیمایش کامل صفحه‌کلید.\n\nرویدادها: `kashi-date-click`، `kashi-event-click`، `kashi-date-change`"
+   },
+   "attributes": [
+    {
+     "name": "events",
+     "description": "[{ id, title, start, end?, allDay?, tone? }] · مقدار: JSON"
+    },
+    {
+     "name": "view",
+     "description": "مقدار: month | week · پیش‌فرض: month"
+    },
+    {
+     "name": "date",
+     "description": "ماه یا هفتهٔ نمایش · مقدار: YYYY-MM-DD · پیش‌فرض: امروز"
+    },
+    {
+     "name": "holidays",
+     "description": "تعطیلات رسمی · مقدار: بولی · پیش‌فرض: true"
+    },
+    {
+     "name": "max-per-day",
+     "description": "مقدار: عدد · پیش‌فرض: 3"
+    },
+    {
+     "name": "now"
+    },
+    {
+     "name": "heading-level",
+     "description": "مقدار: 2 تا 4 · پیش‌فرض: 2"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/event-calendar/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-diff-viewer",
+   "description": {
+    "kind": "markdown",
+    "value": "مقایسهٔ خط‌به‌خط دو متن یا کد مثل git diff؛ نمای یکپارچه و کنار هم، جمع شدن خط‌های بدون تغییر و نشانه‌های + و − برای صفحه‌خوان."
+   },
+   "attributes": [
+    {
+     "name": "heading",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "layout",
+     "description": "مقدار: unified | split · پیش‌فرض: unified"
+    },
+    {
+     "name": "context",
+     "description": "مقدار: عدد یا all · پیش‌فرض: 3"
+    },
+    {
+     "name": "ignore-whitespace",
+     "description": "مقدار: بولی"
+    },
+    {
+     "name": "line-numbers",
+     "description": "پنهان کردن شمارهٔ خط · مقدار: false"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/diff-viewer/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-json-viewer",
+   "description": {
+    "kind": "markdown",
+    "value": "درخت باز و بسته‌شوندهٔ JSON برای پاسخ API و لاگ؛ رنگ نوع مقدار، کپی مسیر و پیمایش کامل صفحه‌کلید (role=tree).\n\nرویدادها: `kashi-copy`"
+   },
+   "attributes": [
+    {
+     "name": "json",
+     "description": "مقدار: متن JSON"
+    },
+    {
+     "name": "heading",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "expand-depth",
+     "description": "مقدار: عدد · پیش‌فرض: 1"
+    },
+    {
+     "name": "root-name",
+     "description": "مقدار: متن · پیش‌فرض: $"
+    },
+    {
+     "name": "no-copy",
+     "description": "مقدار: بولی"
+    },
+    {
+     "name": "no-controls",
+     "description": "مقدار: بولی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/json-viewer/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
    "name": "kashi-description-list",
    "description": {
     "kind": "markdown",

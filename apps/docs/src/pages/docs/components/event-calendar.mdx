@@ -1,0 +1,87 @@
+---
+layout: ../../../layouts/Docs.astro
+title: تقویم رویدادها
+description: "تقویم شمسی ماه و هفته با رویدادها، شروع هفته از شنبه و تعطیلات رسمی؛ با پیمایش کامل صفحه‌کلید."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { EventCalendarDemo, EventCalendarWeekDemo } from "../../../components/demos-interaction";
+
+```tsx
+import { EventCalendar, type CalendarEvent } from "@kashi-ui/react";
+```
+
+دید کلی ماه، مثل تقویم تیم، رویدادهای فروشگاه یا برنامهٔ کلاس‌ها. فرقش با [Scheduler](/docs/components/scheduler/): آنجا برنامه‌ریزی ساعت‌به‌ساعت با کشیدن و ساختن رویداد است؛ اینجا نمایش و انتخاب است. تعطیلات رسمی ایران قرمزند و هفته از شنبه شروع می‌شود.
+
+## نمای ماه
+
+بیش از سه رویداد در یک روز «n رویداد دیگر» می‌شود. رویداد چندروزه در همهٔ روزهایش دیده می‌شود.
+
+<Demo html={false} code={`const events: CalendarEvent[] = [
+  { id: "e1", title: "جلسهٔ هفتگی تیم", start: new Date(2026, 11, 15, 10), end: new Date(2026, 11, 15, 11) },
+  { id: "e2", title: "دمو برای مشتری", start: new Date(2026, 11, 16, 14), tone: "success" },
+  { id: "e3", title: "سفر کاری شیراز", start: new Date(2026, 11, 18), end: new Date(2026, 11, 20), allDay: true, tone: "info" },
+];
+
+<EventCalendar
+  events={events}
+  onEventClick={(e) => openEvent(e.id)}
+  onDateClick={(d) => setDay(d)}
+/>`}>
+  <EventCalendarDemo client:load />
+</Demo>
+
+## نمای هفته
+
+رویدادهای ساعت‌دار در ستون روز و به اندازهٔ مدتشان جا می‌گیرند؛ تمام‌روزها در ردیف بالا.
+
+<Demo html={false} code={`<EventCalendar events={events} defaultView="week" hours={[8, 19]} />`}>
+  <EventCalendarWeekDemo client:load />
+</Demo>
+
+<Props rows={[
+  ["events", "CalendarEvent[]", "", "{ id, title, start, end?, allDay?, tone? }"],
+  ["view / defaultView / onViewChange", "\"month\" | \"week\"", "\"month\"", ""],
+  ["date / defaultDate / onDateChange", "Date", "امروز", "ماه یا هفتهٔ نمایش"],
+  ["selected", "Date | null", "", "روز انتخاب‌شده"],
+  ["onDateClick", "(date) => void", "", "کلیک یا Enter روی روز"],
+  ["onEventClick", "(event) => void", "", ""],
+  ["maxPerDay", "number", "3", "بیشترین رویداد پیدا در هر روز نمای ماه"],
+  ["holidays", "boolean", "true", "تعطیلات رسمی ایران"],
+  ["hours", "[number, number]", "[8, 20]", "بازهٔ ساعت نمای هفته"],
+  ["now", "Date", "", "«امروز» ثابت برای آزمون و پیش‌نمایش"],
+  ["headingLevel", "2 | 3 | 4", "2", "سطح عنوان ماه"],
+]} />
+
+`tone` یکی از `brand`، `success`، `warning`، `error`، `info` و `neutral` است؛ رنگ فقط کمکی است و عنوان رویداد معنا را می‌رساند.
+
+
+## متغیرهای CSS
+
+<Vars rows={[
+  ["--k-evcal-day-height", "7rem", "کمترین ارتفاع هر روز در نمای ماه"],
+  ["--k-evcal-hour", "3rem", "ارتفاع هر ساعت در نمای هفته"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| کلیدهای جهت | روز کناری و هفتهٔ قبل و بعد (در RTL <kbd>←</kbd> روز بعد است) |
+| <kbd>Home</kbd> / <kbd>End</kbd> | شنبه و جمعهٔ همان هفته |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | ماه قبل و بعد |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | انتخاب روز |
+| <kbd>Tab</kbd> | رویدادهای روز فعلی، سپس بیرون از تقویم |
+
+## دسترس‌پذیری
+
+- نمای ماه `role="grid"` است و فقط روز فعلی در ترتیب Tab است. هر روز نام کامل دارد: «دوشنبه ۲۴ آذر ۱۴۰۵، ۳ رویداد» یا «جمعه…، تعطیل».
+- هر رویداد دکمه‌ای با عنوان و زمان است («دمو برای مشتری، از ۱۴:۰۰ تا ۱۵:۳۰») و امروز `aria-current="date"` دارد.
+- عنوان ماه heading است و با عوض شدن ماه با `aria-live` خوانده می‌شود.
+- در ظرف باریک‌تر از ۴۰rem رویدادها به نوار رنگی کوچک تبدیل می‌شوند ولی نامشان برای صفحه‌خوان می‌ماند.
+
+## راست‌به‌چپ و فارسی
+
+- ماه‌ها شمسی‌اند و روزهای ماه قبل و بعد کم‌رنگ دیده می‌شوند؛ جمعه و تعطیلات رسمی (از `getIranHoliday`) قرمزند.
+- با `KashiProvider locale="en"` نام ماه‌ها و روزها انگلیسی (Farvardin…) می‌شوند ولی تقویم همچنان شمسی است.
