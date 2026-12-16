@@ -2,18 +2,25 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="utf-8" />
+<title>کیت فیگمای کاشی</title>
 <style>
   /*KASHI_FONT*/
   :root {
     --bg: var(--figma-color-bg, #1e1e1e);
     --bg2: var(--figma-color-bg-secondary, #2c2c2c);
     --fg: var(--figma-color-text, #fff);
-    --fg2: var(--figma-color-text-secondary, #b3b3b3);
+    /* رنگ دوم خود فیگما در تم روشن برای این اندازهٔ متن کنتراست کافی (۴٫۵ به ۱) ندارد */
+    --fg2: color-mix(in srgb, var(--fg) 75%, var(--bg));
     --border: var(--figma-color-border, #444);
     --brand: #0b8077;
     --brand-hover: #0a6b65;
     --error: var(--figma-color-text-danger, #f24822);
+    --warn: var(--figma-color-text-warning, #e0a100);
+    /* مرز انتخاب و حلقهٔ فوکوس؛ روی زمینهٔ تیره روشن‌تر تا کنتراستش از ۳ به ۱ بیشتر بماند */
+    --accent: #22c2b4;
   }
+  html.figma-light { --accent: #0b8077; }
+  [hidden] { display: none !important; }
   * { box-sizing: border-box; }
   body { margin: 0; padding: 16px; background: var(--bg); color: var(--fg); font: 12px/1.7 "Vazirmatn", Tahoma, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
   input, button { font-family: inherit; }
@@ -26,8 +33,8 @@
   label { display: flex; align-items: center; gap: 8px; padding: 3px 0; cursor: pointer; }
   label small { color: var(--fg2); }
   input[type="text"] { inline-size: 100%; padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg2); color: var(--fg); font: inherit; }
-  input[type="text"]:focus-visible { outline: 2px solid var(--brand); outline-offset: 1px; }
-  .hint { color: var(--fg2); font-size: 11px; margin-top: 6px; }
+  input[type="text"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .hint { color: var(--fg2); font-size: 11px; margin: 6px 0 0; }
   button { inline-size: 100%; padding: 10px; border: 0; border-radius: 8px; background: var(--brand); color: #fff; font: inherit; font-weight: 600; font-size: 13px; cursor: pointer; }
   button:hover { background: var(--brand-hover); }
   button:focus-visible { outline: 2px solid var(--fg); outline-offset: 2px; }
@@ -38,18 +45,48 @@
   #status.error { color: var(--error); }
   .styles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 8px 0 4px; }
   .styles label { flex-direction: column; gap: 4px; padding: 8px 4px 6px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg2); text-align: center; font-size: 11px; transition: border-color 0.15s, box-shadow 0.15s; }
-  .styles label:has(input:checked) { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
-  .styles label:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .styles label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .styles label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
   .styles input { position: absolute; opacity: 0; pointer-events: none; }
   .styles svg { color: var(--fg); }
   .seg { display: flex; gap: 4px; margin-top: 4px; }
   .seg label { flex: 1; justify-content: center; padding: 5px 0; border: 1px solid var(--border); border-radius: 6px; background: var(--bg2); font-size: 11px; font-variant-numeric: tabular-nums; }
   .seg label:has(input:checked) { border-color: var(--brand); background: var(--brand); color: #fff; }
-  .seg label:has(input:focus-visible) { outline: 2px solid var(--brand); outline-offset: 1px; }
+  .seg label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
   .seg input { position: absolute; opacity: 0; pointer-events: none; }
   .sub { margin-top: 10px; font-weight: 600; }
   #iconOpts[aria-disabled="true"] { opacity: 0.45; pointer-events: none; }
-  .warn { color: #e0a100; }
+  .warn { color: var(--warn); }
+  h2 { margin: 0 0 6px; font-size: 13.5px; line-height: 1.6; font-weight: 700; }
+  h2:focus { outline: none; }
+  .explain { margin: 0 0 12px; padding: 12px; border-radius: 8px; background: var(--bg2); }
+  .explain p { margin: 0 0 8px; }
+  .explain dl { display: grid; gap: 8px; margin: 0; }
+  .explain dt { font-weight: 700; }
+  .explain dd { margin: 0; color: var(--fg2); }
+  .explain .hint { margin: 8px 0 0; }
+  .choice { align-items: flex-start; padding: 8px 10px; border: 1px solid var(--border); border-radius: 8px; }
+  .choice + .choice { margin-top: 6px; }
+  .choice input { margin: 4px 0 0; accent-color: var(--brand); }
+  .choice b { display: block; }
+  .choice small { display: block; line-height: 1.6; }
+  .choice:has(input:checked), .modes label:has(input:checked) { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .choice:has(input:focus-visible), .modes label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 1px; }
+  /* حلقهٔ فوکوس روی کل کارت است */
+  .choice input:focus-visible, .modes input:focus-visible { outline: none; }
+  .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+  .modes label { gap: 8px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; line-height: 1.5; }
+  .modes input { margin: 0; flex: none; accent-color: var(--brand); }
+  .sw { flex: none; display: grid; place-items: center; inline-size: 34px; block-size: 34px; border: 2px solid; border-radius: 8px; font-weight: 700; font-size: 13px; line-height: 1; }
+  .sw i { display: block; inline-size: 16px; block-size: 4px; border-radius: 2px; margin-top: -6px; }
+  .problem { margin: 8px 0 0; color: var(--error); }
+  .problem:empty { margin: 0; }
+  .refused { margin: 0 0 12px; padding: 10px 12px; border: 1px solid var(--warn); border-radius: 8px; }
+  .refused p { margin: 0 0 4px; }
+  .plan { display: flex; align-items: center; gap: 8px; margin: 0 0 12px; padding: 8px 12px; border-radius: 8px; background: var(--bg2); }
+  .plan span { flex: 1; }
+  button.link { inline-size: auto; padding: 4px 10px; border: 1px solid var(--border); background: transparent; color: var(--fg); font-size: 12px; }
+  button.link:hover { background: var(--bg); }
   .footer { margin-top: 14px; color: var(--fg2); font-size: 11px; text-align: center; }
   .footer a { color: inherit; }
 </style>
@@ -58,6 +95,41 @@
   <h1><span class="logo" aria-hidden="true">ک</span> کیت فیگمای کاشی <span class="version" id="version"></span></h1>
   <p class="muted">متغیرها و همهٔ کامپوننت‌های کاشی را در همین فایل می‌سازد؛ هر کامپوننت در یک صفحه.</p>
   <p class="muted" id="installed" hidden></p>
+
+  <div id="planStep">
+    <div class="refused" id="refused" role="alert" hidden></div>
+
+    <section class="explain" id="explain" aria-labelledby="explainTitle">
+      <h2 id="explainTitle" tabindex="-1">عملکرد کاشی در پلن رایگان و پروفشنال فیگما</h2>
+      <p>کاشی رنگ، فاصله، گردی و فونت را Variable می‌سازد و هر مجموعهٔ متغیر می‌تواند چند حالت (mode) داشته باشد، مثل روشن و تیره. تعداد حالت‌ها را پلن فیگما تعیین می‌کند.</p>
+      <dl>
+        <div><dt>پلن رایگان</dt><dd>هر مجموعه یک حالت دارد. همهٔ کامپوننت‌ها ساخته می‌شوند، با یک تم که خودتان انتخاب می‌کنید.</dd></div>
+        <div><dt>پلن پروفشنال</dt><dd>هر مجموعه تا ۱۰ حالت دارد. هر چهار تم کاشی کنار هم ساخته می‌شوند و گردی، تراکم و اندازهٔ متن هم حالت‌های خودشان را دارند.</dd></div>
+      </dl>
+    </section>
+
+    <fieldset id="planSet" aria-describedby="planHint planProblem">
+      <legend>روی کدام پلن فیگما هستید؟</legend>
+      <label class="choice"><input type="radio" name="plan" value="free" /><span><b>رایگان</b><small>Starter</small></span></label>
+      <label class="choice"><input type="radio" name="plan" value="pro" /><span><b>پروفشنال یا بالاتر</b><small>Professional، Education، Organization و Enterprise</small></span></label>
+      <p class="hint" id="planHint">ملاک، پلن همان تیمی است که این فایل در آن است.</p>
+      <p class="problem" id="planProblem" role="alert"></p>
+    </fieldset>
+
+    <fieldset id="modeSet" aria-describedby="modeHint modeProblem" hidden>
+      <legend>کدام حالت ساخته شود؟</legend>
+      <div id="modeHint">در این پلن فقط یک حالت متغیر (mode) می‌توانید بسازید؛ پس یکی از این چهار تا را انتخاب کنید.</div>
+      <div class="modes" id="freeModes"></div>
+      <p class="hint" id="freeNote" hidden></p>
+      <p class="problem" id="modeProblem" role="alert"></p>
+    </fieldset>
+
+    <button id="next">ادامه</button>
+  </div>
+
+  <div id="kitStep" hidden>
+  <h2 id="kitTitle" tabindex="-1">تنظیمات کیت</h2>
+  <div class="plan"><span id="planSummary"></span><button class="link" id="changePlan">تغییر پلن یا حالت</button></div>
 
   <fieldset>
     <legend>چه چیزی ساخته شود؟</legend>
@@ -80,10 +152,10 @@
     </div>
   </fieldset>
 
-  <fieldset>
+  <fieldset id="themeSet">
     <legend>تم پیش‌فرض صفحه‌ها</legend>
-    <label><input type="radio" name="theme" value="dark" checked /> تیره</label>
-    <label><input type="radio" name="theme" value="light" /> روشن</label>
+    <div class="modes" id="proModes"></div>
+    <p class="hint" id="proNote" hidden></p>
   </fieldset>
 
   <fieldset>
@@ -95,6 +167,7 @@
   <button id="build">ساخت کیت</button>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <div id="status" role="status" aria-live="polite"></div>
+  </div>
   <div class="footer">ساخته شده توسط سپنتا پویا · <a href="https://kashi.sepantapouya.com" target="_blank">kashi.sepantapouya.com</a></div>
 
 <script>
@@ -124,13 +197,77 @@
   }
   for (const el of document.querySelectorAll('input[name="iconSet"], #components, #styles input, #stroke input')) el.addEventListener("change", syncIcons);
   syncIcons();
+
+  // ---------- پلن و حالت ----------
+  const THEMES = { light: "روشن", dark: "تیره", "light-contrast": "روشن با کنتراست بالا", "dark-contrast": "تیره با کنتراست بالا" };
+  const modeCards = (name) => Object.keys(THEMES).map((k) => {
+    const c = SWATCHES[k];
+    return `<label><input type="radio" name="${name}" value="${k}" /><span class="sw" aria-hidden="true" style="background:${c.bg};color:${c.fg};border-color:${c.line}">آ<i style="background:${c.brand}"></i></span><span>${THEMES[k]}</span></label>`;
+  }).join("");
+  $("freeModes").innerHTML = modeCards("freeMode");
+  $("proModes").innerHTML = modeCards("theme");
+  const picked = (name) => (document.querySelector(`input[name="${name}"]:checked`) || {}).value;
+  const choose = (name, value) => { for (const i of document.querySelectorAll(`input[name="${name}"]`)) i.checked = i.value === value; };
+  // تم‌هایی که الان در فایل هست؛ اولی پیش‌فرض فایل است
+  let fileThemes = [];
+  choose("theme", "dark");
+
+  function syncPlan() {
+    const free = picked("plan") === "free";
+    $("modeSet").hidden = !free;
+    $("themeSet").hidden = free;
+    const now = fileThemes[0];
+    const note = (el, theme) => {
+      let text = "";
+      if (now && theme && free && fileThemes.length > 1) text = `این فایل از قبل ${fa(fileThemes.length)} تم دارد. چیزی پاک نمی‌شود؛ همان‌ها به‌روز می‌شوند و «${THEMES[theme]}» پیش‌فرض می‌شود.`;
+      else if (now && theme && theme !== now && fileThemes.length === 1 && free) text = `کیت این فایل الان «${THEMES[now]}» است و با ساخت دوباره «${THEMES[theme]}» می‌شود. instance ها وصل می‌مانند.`;
+      else if (now && theme && theme !== now) text = `پیش‌فرض این فایل الان «${THEMES[now]}» است. با تغییرش طرح‌هایی که حالت خودکار دارند «${THEMES[theme]}» می‌شوند، و فریم‌هایی که دستی روی یکی از این دو حالت گذاشته‌اید با هم جابه‌جا می‌شوند.`;
+      el.textContent = text;
+      el.hidden = !text;
+    };
+    note($("freeNote"), picked("freeMode"));
+    note($("proNote"), picked("theme"));
+    $("planSummary").textContent = free ? `پلن رایگان، فقط تم ${THEMES[picked("freeMode")] || ""}` : "پلن پروفشنال یا بالاتر، هر چهار تم";
+    $("planProblem").textContent = "";
+    $("modeProblem").textContent = "";
+  }
+  for (const el of document.querySelectorAll('input[name="plan"], input[name="freeMode"], input[name="theme"]')) el.addEventListener("change", syncPlan);
+
+  function showStep(step, focus) {
+    $("planStep").hidden = step !== "plan";
+    $("kitStep").hidden = step !== "kit";
+    scrollTo(0, 0);
+    if (focus) focus.focus();
+  }
+  $("next").onclick = () => {
+    if (!picked("plan")) {
+      $("planProblem").textContent = "اول پلن فیگما را انتخاب کنید.";
+      document.querySelector('input[name="plan"]').focus();
+      return;
+    }
+    if (picked("plan") === "free" && !picked("freeMode")) {
+      $("modeProblem").textContent = "یکی از چهار حالت را انتخاب کنید.";
+      document.querySelector('input[name="freeMode"]').focus();
+      return;
+    }
+    $("refused").hidden = true;
+    $("explain").hidden = false;
+    showStep("kit", $("kitTitle"));
+  };
+  $("changePlan").onclick = () => showStep("plan", document.querySelector('input[name="plan"]:checked'));
+  function setBusy(on) {
+    $("build").disabled = on;
+    $("changePlan").disabled = on;
+  }
+
   $("build").onclick = () => {
-    $("build").disabled = true;
+    setBusy(true);
     $("status").className = "";
     parent.postMessage({ pluginMessage: {
       type: "build",
       components: $("components").checked,
-      theme: document.querySelector('input[name="theme"]:checked').value,
+      plan: picked("plan"),
+      theme: picked("plan") === "free" ? picked("freeMode") : picked("theme"),
       font: $("font").value,
       exportIcons: iconSet() === "core" ? "core" : iconSet() === "all",
       iconStyles: chosenStyles(),
@@ -148,19 +285,45 @@
         $("installed").textContent = m.installed === m.version ? `این فایل نسخهٔ ${m.installed} را دارد.` : `این فایل نسخهٔ ${m.installed} را دارد؛ با به‌روزرسانی به ${m.version} می‌رسد.`;
         $("build").textContent = m.installed === m.version ? "ساخت دوباره" : `به‌روزرسانی به ${m.version}`;
       }
+      const c = m.choice || {};
+      fileThemes = c.themes || [];
+      if (c.plan) choose("plan", c.plan);
+      if (c.theme) {
+        choose("theme", c.theme);
+        if (c.plan === "free") choose("freeMode", c.theme);
+      }
+      syncPlan();
+      // فایلی که کیت دارد جوابش را هم دارد؛ برای فایل تازه انتخاب قبلی فقط از پیش علامت می‌خورد، چون شاید در تیم دیگری باشد
+      if (c.fromFile && c.plan && c.theme) showStep("kit");
     }
     if (m.type === "progress") { $("status").textContent = m.text; $("bar").style.inlineSize = m.pct + "%"; }
+    if (m.type === "plan-refused") {
+      setBusy(false);
+      $("status").textContent = "";
+      $("bar").style.inlineSize = 0;
+      choose("plan", "free");
+      syncPlan();
+      $("refused").innerHTML = "<p><b>فیگما حالت‌های بیشتر را در این فایل اجازه نداد.</b></p><p></p><p>یکی از چهار حالت پایین را انتخاب کنید تا کیت با همان ساخته شود. اگر تیم دیگری با پلن پروفشنال دارید، فایل را به آن تیم ببرید و پلاگین را دوباره اجرا کنید.</p>";
+      $("refused").querySelectorAll("p")[1].textContent = `این‌جا هر مجموعهٔ متغیر حداکثر ${fa(m.limit)} حالت می‌تواند داشته باشد و چهار تم کاشی جا نمی‌شوند. چیزی ساخته نشد و فایل همان‌طور که بود ماند.`;
+      $("refused").hidden = false;
+      // توضیح را پیش‌تر خوانده‌اند؛ انتخاب حالت باید بدون اسکرول دیده شود
+      $("explain").hidden = true;
+      showStep("plan", document.querySelector('input[name="freeMode"]:checked') || document.querySelector('input[name="freeMode"]'));
+      scrollTo(0, 0);
+    }
     if (m.type === "done") {
       const s = m.summary;
       $("bar").style.inlineSize = "100%";
-      $("build").disabled = false;
+      setBusy(false);
       $("build").textContent = "ساخت دوباره";
+      fileThemes = s.themes;
+      syncPlan();
       $("status").textContent = `انجام شد در ${fa(s.seconds)} ثانیه: ${fa(s.sets)} کامپوننت، ${fa(s.components)} variant، ${fa(s.variables)} متغیر. ${fa(s.added)} مورد جدید، ${fa(s.updated)} مورد به‌روز شد. فونت: ${s.family}`
-        + (s.limitedModes ? "\nپلن رایگان فیگما فقط یک mode دارد؛ فقط تم انتخابی ساخته شد." : "")
+        + (s.themes.length === 1 ? `\nتم این فایل: ${THEMES[s.theme]}.` : `\nتم‌های این فایل: ${s.themes.map((t) => THEMES[t]).join("، ")}؛ پیش‌فرض: ${THEMES[s.theme]}.`)
         + (s.errors.length ? `\n${fa(s.errors.length)} بخش ساخته نشد: ${s.errors.join(" | ")}` : "");
       if (s.errors.length) $("status").className = "error";
     }
-    if (m.type === "error") { $("status").textContent = "خطا: " + m.message; $("status").className = "error"; $("build").disabled = false; }
+    if (m.type === "error") { $("status").textContent = "خطا: " + m.message; $("status").className = "error"; setBusy(false); }
   };
 </script>
 </body>

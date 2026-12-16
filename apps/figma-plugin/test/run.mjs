@@ -184,7 +184,7 @@ await full.figma.ui.onmessage({ type: "build", components: false, theme: "light"
 assert.equal(full.figma._collections.find((c) => c.name === "Kashi · Theme").modes[0].name, "Light");
 
 // ۲. پلن رایگان (یک mode) و فونت ناموجود → جایگزین Inter
-await runPlugin("free plan + missing font", { fonts: INTER, maxModes: 1, msg: { components: true, theme: "light", font: "IRANSans" } });
+await runPlugin("free plan + missing font", { fonts: INTER, maxModes: 1, msg: { components: true, plan: "free", theme: "light", font: "IRANSans" } });
 
 // ۳. آیکون‌ها با چند سبک و ضخامت ۲؛ بعد خاموش کردن صفحهٔ آیکون‌ها
 const multi = await runPlugin("icons bold+broken, stroke 2", { fonts: VAZIR, maxModes: 4, msg: { components: true, theme: "dark", font: "Vazirmatn", exportIcons: true, iconStyles: ["light", "bold", "broken"], iconStroke: 2 } });
@@ -225,5 +225,9 @@ const coreCount = multi.figma.root.findAll((n) => n.type === "COMPONENT" && n.na
 console.log(`  core icons: ${coreCount}`);
 assert.ok(coreCount > 2000 && coreCount < 3500, `core set built, got ${coreCount}`);
 assert.ok(!libIcon.removed, "plus icon component still kept");
+
+// ۴. پلن رایگان و پروفشنال: هر حالت، رد شدن mode، اجرای دوباره و پنل
+await (await import("./plans.mjs")).testPlans({ code, fonts: VAZIR });
+await (await import("./panel.mjs")).testPanel({ code, fonts: VAZIR });
 
 console.log("✓ figma plugin OK");

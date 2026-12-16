@@ -46,7 +46,7 @@ const pages = ["Colors", "Typography", "Spacing", "Icons", "Bank logos", "Button
 const faq: [string, string][] = [
   ["دو پلاگین چه فرقی دارند؟", "Kashi UI Kit کل دیزاین‌سیستم را در فایل شما می‌سازد: متغیرها، کامپوننت‌ها و صفحهٔ آیکون‌ها. Kashi Icons برای پیدا کردن و برداشتن آیکون است و در هر فایلی، حتی بدون کیت، کار می‌کند؛ فقط اگر دکمهٔ «کامپوننت» را بزنید، صفحهٔ «Kashi Icons» و یک متغیر رنگ در فایل می‌سازد."],
   ["در نسخهٔ مرورگر فیگما کار می‌کند؟", "پلاگین‌هایی که از روی کامپیوتر وارد می‌شوند فقط در اپ دسکتاپ فیگما اجرا می‌شوند. فایل ساخته‌شده را بعداً در مرورگر هم باز کنید، مشکلی ندارد. برای آیکون‌ها، نسخهٔ وب پلاگین هم هست."],
-  ["با پلن رایگان فیگما چه فرقی دارد؟", "پلن رایگان برای هر مجموعهٔ متغیر فقط یک mode اجازه می‌دهد. Kashi UI Kit در این حالت فقط تمی را که انتخاب کرده‌اید می‌سازد؛ همه‌چیز دیگر کامل است. در پلن‌های پولی، مجموعهٔ تم چهار حالت دارد: تیره، روشن و هر دو با کنتراست بالا."],
+  ["با پلن رایگان فیگما چه فرقی دارد؟", "پلن رایگان برای هر مجموعهٔ متغیر یک mode اجازه می‌دهد. پلاگین اول پلن شما را می‌پرسد و روی پلن رایگان کیت را با یکی از چهار تم می‌سازد: روشن، تیره، روشن با کنتراست بالا یا تیره با کنتراست بالا. همهٔ کامپوننت‌ها ساخته می‌شوند. روی پلن پروفشنال و بالاتر هر چهار تم کنار هم هستند."],
   ["توکن‌ها را در ابزار دیگری هم می‌شود داشت؟", "بله. @kashi-ui/tokens همه‌چیز را با قالب استاندارد W3C DTCG هم منتشر می‌کند، برای Tokens Studio، Style Dictionary و هر ابزاری که این قالب را بخواند. جزئیات در صفحهٔ تم."],
   ["فونت پولی خودم را می‌توانم بگذارم؟", "بله. نام فونتی را که روی سیستم نصب است در پنل پلاگین بنویسید، یا متغیر font/family/sans را عوض کنید."],
   ["برای همهٔ تیم چطور در دسترس بگذارم؟", "فایل کیت را از پنل Assets فیگما Publish کنید. با هر نسخهٔ جدید، پلاگین را در همان فایل اجرا و دوباره Publish کنید."],
@@ -56,10 +56,21 @@ const headings = [
   { depth: 2, slug: "ui-kit", text: "کیت کامپوننت‌ها" },
   { depth: 2, slug: "icons-plugin", text: "پلاگین آیکون‌ها" },
   { depth: 2, slug: "install", text: "نصب" },
+  { depth: 2, slug: "plans", text: "عملکرد کاشی در پلن رایگان و پروفشنال فیگما" },
   { depth: 2, slug: "update", text: "به‌روزرسانی کیت" },
   { depth: 2, slug: "customize", text: "سفارشی‌سازی" },
   { depth: 2, slug: "to-code", text: "از فیگما تا کد" },
   { depth: 2, slug: "faq", text: "پرسش‌های رایج" },
+];
+
+// mode های هر مجموعه روی هر پلن؛ همان kitModes در apps/figma-plugin/src/02-variables.js
+const plans: [string, string, string, string][] = [
+  ["کامپوننت‌ها، آیکون‌ها و لوگوی بانک‌ها", "", "همه", "همه"],
+  ["تم", "Kashi · Theme", "یک حالت، به انتخاب شما", "روشن، تیره و هر دو با کنتراست بالا"],
+  ["گردی", "Kashi · Radius", "Default", "Default، Sharp، Soft و Round"],
+  ["تراکم", "Kashi · Density", "Default", "Default، Compact و Comfortable"],
+  ["اندازهٔ متن", "Kashi · Typography", "Default", "Default، Compact و Large"],
+  ["سقف فیگما برای هر مجموعه", "", "۱ حالت", "۱۰ حالت"],
 ];
 
 // نمونهٔ زندهٔ پنل آیکون‌ها با آیکون‌های واقعی کاشی
@@ -192,13 +203,33 @@ const mockStyles: [string, string][] = [["light", "خطی"], ["bold", "توپر"
     <li>
       <span class="fg-steps__n">۳</span>
       <strong>اجرا</strong>
-      <p>از <bdi dir="ltr">Plugins › Development</bdi> پلاگین را باز کنید. در کیت تم و فونت را انتخاب کنید و «ساخت کیت» را بزنید.</p>
+      <p>از <bdi dir="ltr">Plugins › Development</bdi> پلاگین را باز کنید. در کیت پلن فیگما، تم و فونت را انتخاب کنید و «ساخت کیت» را بزنید.</p>
     </li>
   </ol>
   <div class="k-alert k-alert--info k-alert--sm">
     <span class="k-alert__icon" set:html={ic("info", 16)} />
     <div class="k-alert__content"><p class="k-alert__description">برای فایل‌های دیگر تیم، فایل کیت را از پنل Assets فیگما <strong>Publish</strong> کنید تا کتابخانهٔ کاشی همه‌جا در دسترس باشد.</p></div>
   </div>
+
+  <!-- ── پلن‌ها ───────────────────────────────────────────── -->
+  <h2 id="plans">عملکرد کاشی در پلن رایگان و پروفشنال فیگما</h2>
+  <p>کاشی رنگ، فاصله، گردی و فونت را به شکل Variable می‌سازد. هر مجموعهٔ متغیر می‌تواند چند حالت (mode) داشته باشد و تعدادش را <a href="https://help.figma.com/hc/en-us/articles/360040328273-Figma-plans-and-features" target="_blank" rel="noopener">پلن فیگما<span class="k-sr-only"> (در پنجرهٔ جدید)</span></a> تعیین می‌کند. پلاگین پیش از ساختن می‌پرسد روی کدام پلن هستید و کیت را با همان هماهنگ می‌کند.</p>
+  <div class="k-table-wrap">
+    <table class="k-table">
+      <thead><tr><th scope="col">در کیت</th><th scope="col">رایگان</th><th scope="col">پروفشنال</th></tr></thead>
+      <tbody>{plans.map(([part, collection, free, pro]) => <tr><th scope="row">{part}{collection && <small class="fg-plan-col" dir="ltr">{collection}</small>}</th><td>{free}</td><td>{pro}</td></tr>)}</tbody>
+    </table>
+  </div>
+  <p>پلن‌های Education، Organization و Enterprise هم مثل پروفشنال همهٔ حالت‌ها را می‌گیرند. ملاک، پلن همان تیمی است که فایل در آن است، نه حساب شخصی شما.</p>
+  <ul class="fg-checks" role="list">
+    {[
+      "روی پلن رایگان یکی از چهار تم را انتخاب می‌کنید. برای عوض کردنش پلاگین را در همان فایل با تم دیگری اجرا کنید؛ متغیر تکراری ساخته نمی‌شود و instance ها وصل می‌مانند.",
+      "بعد از ارتقا به پروفشنال پلاگین را در همان فایل اجرا کنید؛ حالت‌های دیگر کنار حالت فعلی اضافه می‌شوند.",
+      "اگر پروفشنال را انتخاب کنید و فیگما حالت‌های بیشتر را اجازه ندهد، چیزی ساخته نمی‌شود و پنل از شما می‌خواهد یک حالت را انتخاب کنید.",
+      "انتخابتان در فایل می‌ماند؛ در اجرای بعدی با دکمهٔ «تغییر پلن یا حالت» عوضش کنید.",
+    ].map((t) => <li><span set:html={ic("check", 16)} />{t}</li>)}
+  </ul>
+  <p class="fg-note">فایلی که از قبل چند حالت دارد، با انتخاب پلن رایگان هم حالت‌هایش را از دست نمی‌دهد؛ پلاگین هیچ حالتی را پاک نمی‌کند.</p>
 
   <!-- ── به‌روزرسانی ──────────────────────────────────────── -->
   <h2 id="update">به‌روزرسانی کیت</h2>
@@ -351,6 +382,9 @@ const mockStyles: [string, string][] = [["light", "خطی"], ["bold", "توپر"
   .fg-ip__grid i { display: grid; place-items: center; aspect-ratio: 1; border-radius: 7px; background: var(--k-bg-secondary); color: var(--k-text-primary); }
   .fg-ip__grid i.on { background: var(--k-bg-brand-subtle); color: var(--k-text-brand); box-shadow: inset 0 0 0 1.5px var(--k-border-brand); }
   .fg-ip__btn { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 6px; border-radius: 8px; background: var(--k-bg-brand); color: var(--k-text-on-brand); font-size: 10.5px; font-weight: var(--k-weight-semibold); }
+
+  /* ── پلن‌ها ── */
+  .fg-plan-col { display: block; color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-regular); text-align: right; white-space: nowrap; }
 
   /* ── عددها ── */
   .fg-stats { display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); }
