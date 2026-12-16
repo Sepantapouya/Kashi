@@ -175,7 +175,7 @@ export default function VisualStates() {
         <ChatThread style={{ maxBlockSize: "none" }}>
           <ChatMessage from="user" status="failed" onRetry={noop} edited time="۱۰:۲۲">پیامی که ارسال نشد و متنش آن‌قدر بلند است که به چند خط می‌شکند تا شکستن خط دیده شود.</ChatMessage>
           <ChatMessage from="assistant" copyText="x" onFeedback={noop} feedback="down">Mixed: کاشی supports RTL and English inside one message. https://kashi.sepantapouya.com/docs/components/chat/</ChatMessage>
-          <ChatMessage from="system">سارا محمدی به گروه پیوست</ChatMessage>
+          <ChatMessage from="system">عطیه عبائیان به گروه پیوست</ChatMessage>
           <TypingIndicator name="دستیار" showLabel />
         </ChatThread>
         <KashiProvider locale="en">

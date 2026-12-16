@@ -16,10 +16,10 @@ const slugOf = (href: string) => href.split("/").filter(Boolean).pop()!;
 // دسته‌بندی بر اساس کاربرد
 const CATEGORIES: Record<"components" | "persian", { key: string; label: string; text?: string; slugs: string[] }[]> = {
   components: [
-    { key: "form", label: "فرم و ورودی", text: "هر چیزی که کاربر با آن داده وارد می‌کند؛ با برچسب، راهنما و پیام خطای فارسی.", slugs: ["form", "button", "input", "select", "checkbox", "radio", "switch", "combobox", "tag-input", "file-upload", "slider", "number-input", "segmented-control", "button-group", "chips", "copy-button", "password-strength", "rating", "inline-edit", "color-picker", "multi-select", "search-suggest", "swatch-group", "rich-text", "signature-pad", "image-cropper"] },
+    { key: "form", label: "فرم و ورودی", text: "هر چیزی که کاربر با آن داده وارد می‌کند؛ با برچسب، راهنما و پیام خطای فارسی.", slugs: ["form", "button", "input", "select", "checkbox", "radio", "switch", "combobox", "tag-input", "file-upload", "slider", "number-input", "segmented-control", "button-group", "chips", "copy-button", "password-strength", "rating", "inline-edit", "color-picker", "multi-select", "cascader", "tree-select", "transfer-list", "search-suggest", "swatch-group", "rich-text", "signature-pad", "image-cropper"] },
     { key: "ai", label: "گفتگو و هوش مصنوعی", text: "حباب پیام، کادر پیام با پیوست، متن کلمه‌به‌کلمه و بلوک کد؛ راست‌به‌چپ برای چت‌بات و دستیار فارسی.", slugs: ["chat", "chat-composer", "streaming-text", "code-block"] },
     { key: "work", label: "کار و همکاری", text: "کانبان، فهرست کشیدنی، برنامهٔ زمانی و گانت شمسی و مرکز اعلان‌ها؛ همه با کیبورد هم کار می‌کنند.", slugs: ["kanban", "sortable", "scheduler", "gantt", "notifications"] },
-    { key: "data", label: "نمایش داده", text: "جدول، کارت آمار و خط زمانی برای داشبوردها و پنل‌های مدیریت.", slugs: ["charts", "table", "virtual-list", "infinite-scroll", "stat-card", "timeline", "card", "badge", "avatar", "tree-view", "progress", "meter", "carousel", "gallery", "qr-code", "skeleton", "empty-state", "divider"] },
+    { key: "data", label: "نمایش داده", text: "جدول، کارت آمار و خط زمانی برای داشبوردها و پنل‌های مدیریت.", slugs: ["charts", "table", "filter-builder", "description-list", "virtual-list", "infinite-scroll", "stat-card", "timeline", "card", "badge", "avatar", "tree-view", "progress", "meter", "carousel", "gallery", "qr-code", "skeleton", "empty-state", "divider"] },
     { key: "nav", label: "ناوبری", text: "تب، منو، صفحه‌بندی و کامند پالت، همه با پیمایش کامل کیبورد.", slugs: ["navbar", "tabs", "side-nav", "breadcrumb", "pagination", "stepper", "command-palette", "dropdown-menu", "context-menu", "accordion", "splitter"] },
     { key: "feedback", label: "بازخورد و پنجره", text: "پیام‌ها و پنجره‌هایی که فوکوس و صفحه‌خوان را درست مدیریت می‌کنند.", slugs: ["alert", "toast", "banner", "dialog", "drawer", "bottom-sheet", "popover", "tooltip", "tour"] },
   ],
@@ -227,6 +227,13 @@ numberToWords(<span class="t-n">2500000</span>);                     <span class
   .gcard__preview .pv-table { inline-size: 100%; font-size: var(--k-text-xs); }
   .gcard__preview .pv-sidenav { inline-size: 100%; padding: 0; border: 0; background: none; }
   .gcard__preview .pv-tree-sub { margin: 0; padding-inline-start: 1.25rem; list-style: none; }
+  .gcard__preview .pv-transfer { display: flex; align-items: center; gap: var(--k-space-2); inline-size: 100%; }
+  .gcard__preview .pv-transfer > .k-listbox { flex: 1; min-inline-size: 0; }
+  .gcard__preview .pv-transfer__arrows { color: var(--k-text-tertiary); }
+  .gcard__preview .pv-transfer__arrows svg:dir(rtl) { transform: scaleX(-1); }
+  .gcard__preview .pv-filter { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); }
+  .gcard__preview .pv-filter__join { color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+  .gcard__preview .k-cascader__columns { border: var(--k-border-width) solid var(--k-border); border-radius: var(--k-radius-md); }
   .gcard__preview .pv-months { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; inline-size: 100%; }
   .gcard__preview .pv-month { display: grid; place-items: center; block-size: 2rem; font-size: var(--k-text-xs); }
   .gcard__preview .pv-empty { padding: 0; scale: 0.85; }

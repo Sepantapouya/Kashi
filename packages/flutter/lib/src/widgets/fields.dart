@@ -12,6 +12,10 @@ class KashiStrings {
   static KashiStrings of(BuildContext context) => KashiStrings._(Localizations.maybeLocaleOf(context)?.languageCode == 'en');
   /// messages.ts common.remove
   String remove(String item) => en ? 'Remove $item' : 'حذف $item';
+  /// messages.ts descriptionList
+  String copyValue(String label) => en ? 'Copy $label' : 'کپی $label';
+  String copiedValue(String label) => en ? '$label copied' : '$label کپی شد';
+  String get notRecorded => en ? 'Not set' : 'ثبت نشده';
   String get nationalId => en ? 'National ID' : 'کد ملی';
   String get card => en ? 'Card number' : 'شمارهٔ کارت';
   String get iban => en ? 'IBAN' : 'شمارهٔ شبا';

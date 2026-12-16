@@ -27,7 +27,44 @@ export interface TreeViewProps {
 
 const Chevron = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>;
 
-interface Flat { node: TreeNode; level: number; parent: string | null }
+/** ردیف قابل‌مشاهدهٔ درخت: گره، سطح (از ۱) و شناسهٔ والد */
+export interface TreeFlatRow<N extends TreeNode = TreeNode> { node: N; level: number; parent: string | null }
+type Flat = TreeFlatRow;
+
+/**
+ * ردیف‌های قابل‌مشاهدهٔ درخت به ترتیب (فقط زیرشاخه‌های گره‌های باز)، برای پیمایش با کیبورد.
+ * TreeView و TreeSelect هر دو از همین استفاده می‌کنند؛ children می‌تواند زیرشاخه‌های بارگذاری‌شده را هم برگرداند.
+ */
+export function flattenTree<N extends TreeNode>(items: N[], expanded: readonly string[], children: (node: N) => N[] | undefined = (n) => n.children as N[] | undefined): TreeFlatRow<N>[] {
+  const out: TreeFlatRow<N>[] = [];
+  const open = new Set(expanded);
+  const walk = (nodes: N[], level: number, parent: string | null) => {
+    for (const n of nodes) {
+      out.push({ node: n, level, parent });
+      const c = children(n);
+      if (c?.length && open.has(n.id)) walk(c, level + 1, n.id);
+    }
+  };
+  walk(items, 1, null);
+  return out;
+}
+
+/** گرهٔ یک شناسه در کل درخت */
+export function findTreeNode<N extends TreeNode>(items: N[], id: string, children: (node: N) => N[] | undefined = (n) => n.children as N[] | undefined): N | null {
+  for (const n of items) {
+    if (n.id === id) return n;
+    const c = children(n);
+    const hit = c?.length ? findTreeNode(c, id, children) : null;
+    if (hit) return hit;
+  }
+  return null;
+}
+
+/** کلیدهای حرکت داخل درخت بر اساس جهت: در RTL «←» به زیرشاخه می‌رود */
+export const treeArrowKeys = (el: Element) => {
+  const rtl = getComputedStyle(el).direction === "rtl";
+  return { inKey: rtl ? "ArrowLeft" : "ArrowRight", outKey: rtl ? "ArrowRight" : "ArrowLeft" };
+};
 
 /**
  * درخت پوشه‌ها یا دسته‌بندی‌ها با الگوی Tree در WAI-ARIA:
@@ -42,14 +79,7 @@ export function TreeView({ items, selected, defaultSelected = null, onSelect, ex
   const root = useRef<HTMLUListElement>(null);
 
   // ردیف‌های قابل‌مشاهده به ترتیب، برای پیمایش با کیبورد
-  const visible: Flat[] = [];
-  const walk = (nodes: TreeNode[], level: number, parent: string | null) => {
-    for (const n of nodes) {
-      visible.push({ node: n, level, parent });
-      if (n.children?.length && exp.includes(n.id)) walk(n.children, level + 1, n.id);
-    }
-  };
-  walk(items, 1, null);
+  const visible: Flat[] = flattenTree(items, exp);
   const current = focusId && visible.some((v) => v.node.id === focusId) ? focusId : sel && visible.some((v) => v.node.id === sel) ? sel : visible[0]?.node.id;
 
   const setExp = (ids: string[]) => {
@@ -71,9 +101,7 @@ export function TreeView({ items, selected, defaultSelected = null, onSelect, ex
     const i = visible.findIndex((v) => v.node.id === current);
     const v = visible[i];
     if (!v) return;
-    const rtl = getComputedStyle(e.currentTarget).direction === "rtl";
-    const inKey = rtl ? "ArrowLeft" : "ArrowRight";
-    const outKey = rtl ? "ArrowRight" : "ArrowLeft";
+    const { inKey, outKey } = treeArrowKeys(e.currentTarget);
     const hasKids = !!v.node.children?.length;
     const open = exp.includes(v.node.id);
     let handled = true;

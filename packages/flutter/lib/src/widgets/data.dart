@@ -1,9 +1,11 @@
 // Data: a table with sorting, row selection and pages, and the pagination bar — the same as table.css,
 // pagination.css and @kashi-ui/react's DataTable and Pagination.
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 
 import '../theme.dart';
 import '../tokens.g.dart';
@@ -467,4 +469,202 @@ class _ContentShare extends TableColumnWidth {
   double maxIntrinsicWidth(Iterable<RenderBox> cells, double containerWidth) => minIntrinsicWidth(cells, containerWidth);
   @override
   double? flex(Iterable<RenderBox> cells) => math.max(1, minIntrinsicWidth(cells, 0));
+}
+
+// ─── description list ───────────────────────────────────────────────────────────────────────────────────────
+
+/// One row of [KashiDescriptionList]: a [label] and a [value] (text) or [child] (any widget, like a badge).
+class KashiDescriptionItem {
+  const KashiDescriptionItem({required this.label, this.value, this.child, this.span = 1, this.copy, this.hint});
+  final String label;
+  final String? value;
+  final Widget? child;
+  /// columns this row takes; 0 or more than the columns means the full width
+  final int span;
+  /// text the copy button puts on the clipboard (the raw value, like an IBAN without spaces); null means no button
+  final String? copy;
+  final String? hint;
+  bool get isEmpty => child == null && (value == null || value!.trim().isEmpty);
+}
+
+enum KashiDescriptionLayout { horizontal, vertical }
+
+enum KashiDescriptionSize { sm, md, lg }
+
+/// Kashi's description list, the same as `.k-dl` and @kashi-ui/react's DescriptionList: label and value pairs
+/// in [columns], [bordered] (a table-like frame with a subtle label column) or plain with a line under each row.
+/// The label column is `--k-dl-label-width` (144) wide; under [collapseBelow] logical pixels of width the list
+/// becomes one column with the label above the value. An empty value shows [empty] («—») and reads «ثبت نشده».
+/// Rows with [KashiDescriptionItem.copy] get a copy button whose result is announced.
+class KashiDescriptionList extends StatelessWidget {
+  const KashiDescriptionList({super.key, required this.items, this.title, this.extra, this.columns = 2, this.layout = KashiDescriptionLayout.horizontal, this.bordered = false, this.size = KashiDescriptionSize.md, this.labelWidth, this.collapseBelow = 768, this.empty = '—', this.onCopy});
+  final List<KashiDescriptionItem> items;
+  final String? title;
+  final Widget? extra;
+  final int columns;
+  final KashiDescriptionLayout layout;
+  final bool bordered;
+  final KashiDescriptionSize size;
+  final double? labelWidth;
+  /// container width under which the list is one column (md = 48rem); 0 never collapses
+  final double collapseBelow;
+  final String empty;
+  final ValueChanged<KashiDescriptionItem>? onCopy;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.kashi, m = KashiMetrics.of(context);
+    final (px, py, gap, fs) = switch (size) {
+      KashiDescriptionSize.sm => (KashiSpace.s3, KashiSpace.s2, KashiSpace.s4, KashiFontSize.xs),
+      KashiDescriptionSize.md => (KashiSpace.s4, KashiSpace.s3, KashiSpace.s6, KashiFontSize.sm),
+      KashiDescriptionSize.lg => (KashiSpace.s5, KashiSpace.s4, KashiSpace.s8, KashiFontSize.md),
+    };
+    final text = fs * m.textScale;
+    final valueStyle = kashiLine(m, KashiText.bodySm, text * KashiLeading.normal, color: k.textPrimary);
+    final labelStyle = kashiLine(m, KashiText.label, text * KashiLeading.normal, color: k.textTertiary, weight: FontWeight.w500);
+    final strings = KashiStrings.of(context);
+    return LayoutBuilder(builder: (context, box) {
+      final narrow = collapseBelow > 0 && box.maxWidth < collapseBelow;
+      final cols = narrow ? 1 : math.max(1, columns);
+      final stacked = layout == KashiDescriptionLayout.vertical || (narrow && box.maxWidth < 480);
+      final lw = labelWidth ?? KashiComponent.dlLabelWidth;
+
+      Widget cell(KashiDescriptionItem it) {
+        final Widget value = it.isEmpty
+            ? Semantics(container: true, label: strings.notRecorded, excludeSemantics: true, child: Text(empty, style: valueStyle.copyWith(color: k.textQuaternary)))
+            : Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
+                Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+                  Flexible(child: it.child ?? Text(it.value!, style: valueStyle)),
+                  if (it.copy != null) ...[const SizedBox(width: KashiSpace.s1_5), _CopyValue(item: it, onCopy: onCopy)],
+                ]),
+                if (it.hint != null) Padding(padding: const EdgeInsets.only(top: KashiSpace.s0_5), child: Text(it.hint!, style: kashiLine(m, KashiText.hint, KashiFontSize.xs * m.textScale * KashiLeading.normal, color: k.textTertiary))),
+              ]);
+        final label = Text(it.label, style: labelStyle);
+        if (stacked) {
+          return Padding(
+            padding: EdgeInsets.symmetric(vertical: py, horizontal: bordered ? px : 0),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [label, const SizedBox(height: KashiSpace.s1), value]),
+          );
+        }
+        return IntrinsicHeight(
+          child: Row(crossAxisAlignment: bordered ? CrossAxisAlignment.stretch : CrossAxisAlignment.start, children: [
+            Container(
+              width: lw,
+              padding: bordered ? EdgeInsets.symmetric(vertical: py, horizontal: px) : EdgeInsets.symmetric(vertical: py),
+              decoration: bordered ? BoxDecoration(color: k.bgSecondary, border: BorderDirectional(end: BorderSide(color: k.borderSecondary))) : null,
+              child: label,
+            ),
+            if (!bordered) const SizedBox(width: KashiSpace.s3),
+            Expanded(child: Padding(padding: bordered ? EdgeInsets.symmetric(vertical: py, horizontal: px) : EdgeInsets.symmetric(vertical: py), child: value)),
+          ]),
+        );
+      }
+
+      // rows of the grid: each item takes span columns, a new row starts when the next one does not fit
+      final rows = <List<(KashiDescriptionItem, int)>>[];
+      var used = cols;
+      for (final it in items) {
+        final span = it.span <= 0 ? cols : math.min(it.span, cols);
+        if (used + span > cols) {
+          rows.add([]);
+          used = 0;
+        }
+        rows.last.add((it, span));
+        used += span;
+      }
+      final line = BorderSide(color: k.borderSecondary);
+      final grid = Column(mainAxisSize: MainAxisSize.min, children: [
+        for (var r = 0; r < rows.length; r++)
+          IntrinsicHeight(
+            child: Row(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              for (var i = 0; i < rows[r].length; i++) ...[
+                if (i > 0 && !bordered) SizedBox(width: gap),
+                Expanded(
+                  flex: rows[r][i].$2,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(border: BorderDirectional(
+                      bottom: bordered && r == rows.length - 1 ? BorderSide.none : line,
+                      start: bordered && i > 0 ? line : BorderSide.none,
+                    )),
+                    child: cell(rows[r][i].$1),
+                  ),
+                ),
+              ],
+              // a short last row keeps the columns aligned
+              if (rows[r].fold<int>(0, (a, b) => a + b.$2) < cols) ...[
+                if (!bordered) SizedBox(width: gap),
+                Spacer(flex: cols - rows[r].fold<int>(0, (a, b) => a + b.$2)),
+              ],
+            ]),
+          ),
+      ]);
+      final body = bordered
+          ? Container(decoration: BoxDecoration(border: Border.fromBorderSide(line), borderRadius: BorderRadius.circular(m.radiusLg)), clipBehavior: Clip.antiAlias, child: grid)
+          : grid;
+      return Semantics(
+        container: true,
+        label: title,
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+          if (title != null || extra != null)
+            Padding(
+              padding: const EdgeInsets.only(bottom: KashiSpace.s3),
+              child: Row(children: [
+                if (title != null) Expanded(child: Semantics(header: true, child: Text(title!, style: kashiLine(m, KashiText.title, KashiFontSize.md * m.textScale * KashiLeading.tight, color: k.textPrimary)))),
+                if (extra != null) extra!,
+              ]),
+            ),
+          body,
+        ]),
+      );
+    });
+  }
+}
+
+class _CopyValue extends StatefulWidget {
+  const _CopyValue({required this.item, this.onCopy});
+  final KashiDescriptionItem item;
+  final ValueChanged<KashiDescriptionItem>? onCopy;
+  @override
+  State<_CopyValue> createState() => _CopyValueState();
+}
+
+class _CopyValueState extends State<_CopyValue> {
+  bool copied = false;
+  Timer? timer;
+
+  @override
+  void dispose() {
+    timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> copy() async {
+    final strings = KashiStrings.of(context);
+    final view = View.of(context);
+    final dir = Directionality.of(context);
+    await Clipboard.setData(ClipboardData(text: widget.item.copy!));
+    if (!mounted) return;
+    setState(() => copied = true);
+    widget.onCopy?.call(widget.item);
+    SemanticsService.sendAnnouncement(view, strings.copiedValue(widget.item.label), dir);
+    timer?.cancel();
+    timer = Timer(const Duration(seconds: 2), () => mounted ? setState(() => copied = false) : null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.kashi, m = KashiMetrics.of(context);
+    // .k-dl__copy: ۲۸ پیکسل با آیکون ۱۶، کم‌رنگ تا hover
+    return Semantics(
+      container: true,
+      button: true,
+      label: KashiStrings.of(context).copyValue(widget.item.label),
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: copy,
+        borderRadius: BorderRadius.circular(m.radiusSm),
+        child: SizedBox.square(dimension: 28, child: Icon(copied ? Icons.check_rounded : Icons.copy_rounded, size: 16, color: copied ? k.textSuccess : k.textQuaternary)),
+      ),
+    );
+  }
 }

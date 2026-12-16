@@ -114,7 +114,12 @@
     "virtual-list": 2100,
     "modal": 500,
     "use-form": 11600,
-    "xlsx": 3600
+    "xlsx": 3600,
+    "cascader": 8100,
+    "description-list": 1700,
+    "filter-builder": 19300,
+    "transfer-list": 7600,
+    "tree-select": 8700
   },
   "elements": {
     "toast": 11100,
@@ -151,7 +156,12 @@
     "gantt": 14400,
     "invoice": 13800,
     "lists": 12300,
-    "cdn-loader": 3400
+    "cdn-loader": 3400,
+    "description-list": 12100,
+    "cascader": 17000,
+    "tree-select": 17300,
+    "transfer": 15400,
+    "filter-builder": 22700
   },
   "icons": {
     "react-one": 5200,

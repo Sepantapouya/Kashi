@@ -28,7 +28,7 @@ const FLUTTER = {
   "components/tooltip": "KashiTooltip", "components/popover": "KashiPopover", "components/dropdown-menu": "KashiMenu",
   "components/tabs": "KashiTabs", "components/segmented-control": "KashiSegmentedControl", "components/badge": "KashiBadge", "components/alert": "KashiAlert", "components/banner": "KashiBanner",
   "components/avatar": "KashiAvatar, KashiAvatarGroup", "components/divider": "KashiDivider", "components/skeleton": "KashiSkeleton", "components/progress": "KashiProgress, KashiProgressRing, KashiSpinner",
-  "components/empty-state": "KashiEmptyState", "components/accordion": "KashiAccordion", "components/table": "KashiDataTable", "components/pagination": "KashiPagination",
+  "components/empty-state": "KashiEmptyState", "components/accordion": "KashiAccordion", "components/table": "KashiDataTable", "components/description-list": "KashiDescriptionList", "components/pagination": "KashiPagination",
 };
 
 const pascal = (t) => t.replace(/(^|-)([a-z])/g, (_, __, c) => c.toUpperCase());

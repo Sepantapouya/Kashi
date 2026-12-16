@@ -1,0 +1,111 @@
+---
+layout: ../../../layouts/Docs.astro
+title: انتخاب سلسله‌مراتبی
+description: انتخاب یک مسیر از داده‌ای چندسطحی مثل استان، شهر و منطقه؛ ستون‌های کنار هم، جستجو در همهٔ سطح‌ها و بارگذاری زیرشاخه هنگام نیاز.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { CascaderDemo, CascaderChangeOnSelectDemo } from "../../../components/demos-data";
+
+```tsx
+import { Cascader, type CascaderOption } from "@kashi-ui/react";
+```
+
+## نمونه: استان ← شهر ← منطقه
+
+استان‌ها و شهرها از `PROVINCES` و `getCities` در `@kashi-ui/persian` می‌آیند؛ منطقه‌های شهر تهران هنگام باز شدن با `loadChildren` (مثل درخواست به سرور) بارگذاری می‌شوند. «کاشان» یا «شمیران» را تایپ کنید تا در همهٔ استان‌ها جستجو شود.
+
+<Demo html={false} code={`import { PROVINCES, getCities } from "@kashi-ui/persian";
+
+const options: CascaderOption[] = PROVINCES.map((p) => ({
+  value: p.name,
+  label: p.name,
+  children: getCities(p.name).map((c) => ({ value: c, label: c, isLeaf: c !== "تهران" })),
+}));
+
+const loadDistricts = async (city: CascaderOption) => {
+  const res = await fetch(\`/api/districts?city=\${city.value}\`);
+  return (await res.json()) as CascaderOption[];
+};
+
+<Cascader label="محل تحویل" options={options} loadChildren={loadDistricts}
+  levelLabels={["استان", "شهر", "منطقه"]} value={place} onChange={setPlace} name="place" />`}>
+  <CascaderDemo client:load />
+</Demo>
+
+مقدار، آرایهٔ `value` گزینه‌ها از ریشه است (`["اصفهان", "کاشان"]`) و `onChange` گزینه‌های کامل مسیر را هم می‌دهد. با `name`، مسیر با «/» جدا شده در فرم ارسال می‌شود.
+
+## انتخاب هر سطح
+
+با `changeOnSelect` والد هم انتخاب‌شدنی است: کلیک روی «کالای دیجیتال» آن را انتخاب می‌کند و ستون بعد باز می‌ماند تا اگر خواستید دقیق‌تر شوید. گزینهٔ «کتاب» غیرفعال است.
+
+<Demo html={false} code={`<Cascader label="دسته‌بندی کالا" options={categories} changeOnSelect defaultValue={["digital"]} />`}>
+  <CascaderChangeOnSelectDemo client:load />
+</Demo>
+
+## بارگذاری زیرشاخه
+
+`loadChildren(option, path)` وقتی صدا زده می‌شود که گزینه‌ای بدون `children` و بدون `isLeaf` باز شود. در این مدت ستون بعد اسکلت نشان می‌دهد و گزینه `aria-busy` دارد. نتیجه نگه داشته می‌شود و دوباره درخواست نمی‌رود. اگر Promise رد شود، ستون «بارگذاری نشد» نشان می‌دهد و با باز کردن دوباره، درخواست تکرار می‌شود. اگر نتیجه خالی باشد، گزینه برگ است و همان Enter یا کلیک انتخابش می‌کند. برای گزینه‌هایی که می‌دانید زیرشاخه ندارند `isLeaf: true` بدهید تا درخواست بی‌فایده نرود.
+
+<Props rows={[
+  ["options", "CascaderOption[]", "", "گزینه‌های سطح اول: { value, label, children?, isLeaf?, disabled?, keywords? }"],
+  ["value / defaultValue", "string[] | null", "null", "مسیر انتخاب‌شده از ریشه"],
+  ["onChange", "(value: string[] | null, path: CascaderOption[]) => void", "", "با پاک کردن، null"],
+  ["loadChildren", "(option, path) => Promise<CascaderOption[]>", "", "زیرشاخه هنگام باز شدن"],
+  ["changeOnSelect", "boolean", "false", "هر سطح قابل انتخاب است، نه فقط برگ"],
+  ["searchable", "boolean", "true", "جستجو در همهٔ سطح‌های بارشده با تایپ"],
+  ["levelLabels", "string[]", "«سطح ۱»…", "نام ستون‌ها برای صفحه‌خوان، مثل [\"استان\", \"شهر\"]"],
+  ["displayRender", "(labels, path) => string", "", "متن فیلد؛ پیش‌فرض برچسب‌ها با « / »"],
+  ["label / hint / error", "ReactNode", "", "مثل Input؛ hint و error با aria-describedby"],
+  ["placeholder", "string", "«انتخاب کنید»", ""],
+  ["emptyMessage", "ReactNode", "«نتیجه‌ای پیدا نشد»", "جستجوی بی‌نتیجه"],
+  ["name", "string", "", "فیلد پنهان با مسیر جدا شده با «/»"],
+  ["required / disabled / readOnly", "boolean", "false", ""],
+  ["aria-label", "string", "", "وقتی label دیده نمی‌شود"],
+  ["id / className", "string", "", ""],
+]} />
+
+### CascaderOption
+
+<Props rows={[
+  ["value", "string", "", "شناسهٔ یکتا در همان سطح"],
+  ["label", "string", "", "متن نمایشی و جستجو"],
+  ["children", "CascaderOption[]", "", "زیرشاخه‌ها؛ بدون آن و بدون loadChildren برگ است"],
+  ["isLeaf", "boolean", "", "برگ است، حتی با loadChildren"],
+  ["disabled", "boolean", "", "دیده و پیمایش می‌شود ولی انتخاب نمی‌شود"],
+  ["keywords", "string[]", "", "کلمه‌های اضافه برای جستجو، مثل نام انگلیسی"],
+]} />
+
+<Vars rows={[
+  ["--k-cascader-column-width", "12rem", "پهنای هر ستون"],
+  ["--k-cascader-height", "17rem", "بیشترین ارتفاع ستون‌ها"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>↓</kbd> / <kbd>↑</kbd> | باز کردن؛ گزینهٔ بعد و قبل در ستون (غیرفعال‌ها رد می‌شوند) |
+| <kbd>←</kbd> (در RTL) | رفتن به زیرشاخه، و بارگذاری آن اگر لازم باشد |
+| <kbd>→</kbd> (در RTL) | برگشت به ستون والد |
+| <kbd>Home</kbd> / <kbd>End</kbd> | اولین و آخرین گزینهٔ ستون |
+| <kbd>Enter</kbd> | انتخاب برگ (یا هر سطح با changeOnSelect)؛ روی والد، باز کردن |
+| <kbd>Esc</kbd> | پاک کردن جستجو، بعد بستن؛ در فیلد بسته، پاک کردن مقدار |
+| تایپ | جستجو در همهٔ سطح‌ها؛ <kbd>↓</kbd> <kbd>↑</kbd> و <kbd>Enter</kbd> در نتیجه‌ها |
+
+در صفحه‌های چپ‌به‌راست جهت ← و → برعکس است.
+
+## دسترس‌پذیری
+
+- فیلد `role="combobox"` با `aria-haspopup="listbox"`، `aria-expanded` و `aria-controls` است و فوکوس همیشه در فیلد می‌ماند؛ گزینهٔ فعال با `aria-activedescendant` خوانده می‌شود.
+- هر ستون یک `listbox` با نام سطح است («استان»، «شهر»، «منطقه» با `levelLabels`). گزینه‌های والد «زیرشاخه دارد» را هم برای صفحه‌خوان دارند و گزینهٔ در حال بارگذاری `aria-busy`.
+- بارگذاری، تعداد نتیجه‌های جستجو، خطای بارگذاری و انتخاب نهایی («اصفهان، کاشان انتخاب شد») با `aria-live` اعلام می‌شود.
+- در نتیجه‌های جستجو، جداکنندهٔ «/» برای صفحه‌خوان پنهان است و مسیر با ویرگول خوانده می‌شود.
+- پیام خطا و راهنما مثل بقیهٔ فیلدها با `aria-describedby` و `aria-invalid` وصل‌اند.
+
+## راست‌به‌چپ و فارسی
+
+- ستون‌ها از راست به چپ باز می‌شوند و پیکان گزینه‌های والد در RTL رو به چپ است (به سمت ستون بعد)؛ کلیدهای ← و → هم با جهت صفحه جابه‌جا می‌شوند.
+- جستجو همان یکدست‌سازی فارسی Kashi را دارد: «علي» و «علی»، «كاشان» و «کاشان» و نیم‌فاصله یکی‌اند و بخش جورشده برجسته می‌شود.
+- داده‌های ۳۱ استان و بیش از ۱۲۰۰ شهر در `@kashi-ui/persian` هست؛ منطقه یا محله را با `loadChildren` از سرور خودتان بگیرید.

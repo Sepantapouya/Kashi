@@ -1,0 +1,104 @@
+---
+layout: ../../../layouts/Docs.astro
+title: فهرست توضیحات
+description: "جفت‌های «برچسب: مقدار» برای جزئیات یک رکورد؛ چندستونی، با حاشیه یا ساده، کپی مقدار و نشانهٔ مقدار خالی."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { DescriptionListDemo, DescriptionListVerticalDemo } from "../../../components/demos-data";
+
+```tsx
+import { DescriptionList, type DescriptionItem } from "@kashi-ui/react";
+```
+
+## نمونه
+
+جزئیات یک سفارش در سه ستون با حاشیه. مقدار می‌تواند هر محتوای React باشد (نشان، مبلغ، پیوند)؛ کد رهگیری با یک کلیک کپی می‌شود و «کد تخفیف» خالی است.
+
+<Demo html={false} code={`<DescriptionList
+  title="سفارش ۱۴۰۵-۰۹۸۱"
+  variant="bordered"
+  columns={3}
+  items={[
+    { label: "مشتری", value: "عطیه عبائیان" },
+    { label: "وضعیت", value: <Badge tone="success" dot>پرداخت‌شده</Badge> },
+    { label: "مبلغ", value: <Money value={12_500_000} /> },
+    { label: "کد رهگیری", value: "۵۸۳۹۲۰۱۷", copyable: "58392017" },
+    { label: "تاریخ ثبت", value: "۱۴۰۵/۰۹/۱۲" },
+    { label: "کد تخفیف", value: null },
+    { label: "نشانی", value: "تهران، خیابان ولیعصر، …", span: "full" },
+  ]}
+/>`}>
+  <DescriptionListDemo client:load />
+</Demo>
+
+## چینش عمودی و اندازهٔ کوچک
+
+در پنل کناری یا کارت باریک، برچسب را بالای مقدار بگذارید (`layout="vertical"`). `copyable` اگر رشته باشد، همان متن کپی می‌شود؛ اینجا شبا بدون فاصله کپی می‌شود ولی با فاصله نمایش داده می‌شود.
+
+<Demo html={false} code={`<DescriptionList layout="vertical" size="sm" columns={2} items={[
+  { label: "شماره شبا", value: "IR12 0570 0000 …", copyable: "IR120570000000001234567801", span: 2 },
+  { label: "بانک", value: "پاسارگاد" },
+  { label: "صاحب حساب", value: "شرکت کاشی" },
+]} />`}>
+  <DescriptionListVerticalDemo client:load />
+</Demo>
+
+## چندستونی و تک‌ستونی شدن
+
+`columns` تعداد ستون‌ها در فضای کافی است. وقتی **ظرف** (نه پنجره) از اندازهٔ `collapseBelow` باریک‌تر شود، فهرست تک‌ستونی می‌شود: `sm` زیر ۳۰rem، `md` زیر ۴۸rem و `lg` زیر ۶۴rem. چون با container query کار می‌کند، همان فهرست در ستون باریک داشبورد و صفحهٔ کامل درست چیده می‌شود. `span` تعداد ستون‌های یک ردیف است و `"full"` یعنی کل عرض.
+
+<Props rows={[
+  ["items", "DescriptionItem[]", "", "ردیف‌ها: { key?, label, value?, span?, copyable?, hint? }"],
+  ["title", "ReactNode", "", "عنوان بخش؛ بخش با aria-labelledby به آن نام می‌گیرد"],
+  ["headingLevel", "2 | 3 | 4 | 5 | 6", "3", "سطح سرتیتر عنوان، مطابق ساختار صفحه"],
+  ["extra", "ReactNode", "", "کنار عنوان، مثل دکمهٔ «ویرایش»"],
+  ["columns", "number", "2", "تعداد ستون‌ها"],
+  ["layout", "\"horizontal\" | \"vertical\"", "\"horizontal\"", "برچسب کنار یا بالای مقدار"],
+  ["variant", "\"plain\" | \"bordered\"", "\"plain\"", "با حاشیه و زمینهٔ برچسب"],
+  ["size", "\"sm\" | \"md\" | \"lg\"", "\"md\"", "فاصله‌ها و اندازهٔ متن"],
+  ["labelWidth", "string", "9rem", "پهنای برچسب در چینش افقی (هر طول CSS)"],
+  ["collapseBelow", "\"sm\" | \"md\" | \"lg\" | \"none\"", "\"md\"", "زیر این پهنای ظرف تک‌ستونی می‌شود"],
+  ["empty", "ReactNode", "—", "نشانهٔ مقدار خالی (null، undefined یا رشتهٔ خالی)"],
+  ["onCopy", "(text, item) => void", "", "پس از کپی موفق"],
+  ["labels", "{ copy?, copied?, emptyLabel? }", "", "متن‌های صفحه‌خوان؛ پیش‌فرض از KashiProvider"],
+  ["className / style / id", "", "", "روی section بیرونی"],
+]} />
+
+### DescriptionItem
+
+<Props rows={[
+  ["label", "ReactNode", "", "برچسب (dt)"],
+  ["value", "ReactNode", "", "مقدار (dd)؛ خالی، «—» نشان داده می‌شود"],
+  ["span", "number | \"full\"", "1", "چند ستون بگیرد"],
+  ["copyable", "boolean | string", "false", "دکمهٔ کپی؛ رشته یعنی متن کپی متفاوت از نمایش"],
+  ["hint", "ReactNode", "", "توضیح کوچک زیر مقدار"],
+  ["key", "string", "", "کلید React؛ پیش‌فرض اندیس"],
+]} />
+
+<Vars rows={[
+  ["--k-dl-label-width", "9rem", "پهنای برچسب در چینش افقی؛ همان labelWidth"],
+  ["--k-dl-columns", "2", "تعداد ستون‌ها؛ همان columns"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>Tab</kbd> | رفتن به دکمه‌های کپی (و هر عنصر تعاملی داخل مقدارها) |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | کپی مقدار |
+
+## دسترس‌پذیری
+
+- ساختار `dl`، `dt` و `dd` بومی است؛ صفحه‌خوان هر جفت را «اصطلاح و تعریف» می‌خواند. ستون‌ها فقط با CSS ساخته می‌شوند و ترتیب خواندن همان ترتیب `items` است.
+- با `title`، بخش `section` با `aria-labelledby` نام می‌گیرد و در فهرست نشانه‌های صفحه‌خوان پیدا می‌شود. سطح سرتیتر را با `headingLevel` با ساختار صفحه هماهنگ کنید.
+- مقدار خالی برای چشم «—» است و برای صفحه‌خوان «ثبت نشده» (با `aria-hidden` روی خط تیره)، تا خالی بودن با خطای بارگذاری اشتباه نشود.
+- دکمهٔ کپی نام کامل دارد («کپی کد رهگیری») و کپی موفق با `aria-live` اعلام می‌شود؛ آیکون دو ثانیه تیک می‌ماند.
+- در حالت پرکنتراست ویندوز حاشیه‌ها و برچسب‌ها با رنگ سیستم کشیده می‌شوند.
+
+## راست‌به‌چپ و فارسی
+
+- همهٔ فاصله‌ها با ویژگی‌های منطقی‌اند (`padding-inline`، `border-inline-start`)؛ در RTL برچسب سمت راست و مقدار سمت چپ است و در صفحهٔ انگلیسی خودبه‌خود برعکس می‌شود.
+- مقدارهای لاتین مثل شبا و کد رهگیری را در `<span dir="ltr">` یا همان‌طور که هست بدهید؛ دکمهٔ کپی همیشه متن خام (`copyable`) را کپی می‌کند، نه ارقام فارسی نمایشی را.
+- متن‌های صفحه‌خوان («کپی …»، «… کپی شد»، «ثبت نشده») با `KashiProvider locale="en"` انگلیسی می‌شوند.

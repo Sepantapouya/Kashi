@@ -42,6 +42,11 @@ import { KashiSignaturePad, KashiImageCropper } from "./capture.js";
 import { KashiGantt } from "./gantt.js";
 import { KashiInvoice } from "./invoice.js";
 import { KashiVirtualList, KashiInfiniteScroll } from "./lists.js";
+import { KashiDescriptionList } from "./description-list.js";
+import { KashiCascader } from "./cascader.js";
+import { KashiTreeSelect } from "./tree-select.js";
+import { KashiTransferList } from "./transfer.js";
+import { KashiFilterBuilder } from "./filter-builder.js";
 
 export {
   KashiCardNumber, KashiIban, KashiLandline, KashiLegalId, KashiMobile, KashiNationalId, KashiPostalCode, KashiPrice, KashiSayad, KashiEconomicCode, KashiTaxId,
@@ -68,6 +73,7 @@ export {
   KashiForm,
   KashiBankCard, KashiReceipt, KashiDateTile, KashiBusinessHours,
   KashiSignaturePad, KashiImageCropper, KashiGantt, KashiInvoice, KashiVirtualList, KashiInfiniteScroll,
+  KashiDescriptionList, KashiCascader, KashiTreeSelect, KashiTransferList, KashiFilterBuilder,
 };
 export { KashiDigitsInput } from "./inputs.js";
 /** زبان متن‌های داخلی همهٔ عنصرها: setLocale("en") */
@@ -88,6 +94,11 @@ export type { InvoiceData, InvoicePartyData, InvoiceItemData } from "./invoice.j
 export type { CropAreaDetail } from "./capture.js";
 export type { RichTextTool } from "./rich-text.js";
 export type { FormRule } from "./validate.js";
+export type { DescriptionItem } from "./description-list.js";
+export type { CascaderOption } from "./cascader.js";
+export type { TreeSelectNode } from "./tree-select.js";
+export type { TransferItem } from "./transfer.js";
+export type { FilterField, FilterGroup, FilterRule } from "./filter-builder.js";
 
 /** نام همهٔ عنصرها؛ مثلاً برای isCustomElement در Vue */
 export const KASHI_ELEMENTS = [
@@ -115,6 +126,7 @@ export const KASHI_ELEMENTS = [
   "kashi-form",
   "kashi-bank-card", "kashi-receipt", "kashi-date-tile", "kashi-business-hours",
   "kashi-signature-pad", "kashi-image-cropper", "kashi-gantt", "kashi-invoice", "kashi-virtual-list", "kashi-infinite-scroll",
+  "kashi-description-list", "kashi-cascader", "kashi-tree-select", "kashi-transfer-list", "kashi-filter-builder",
 ] as const;
 
 declare global {
@@ -132,6 +144,11 @@ declare global {
     "kashi-invoice": KashiInvoice;
     "kashi-virtual-list": KashiVirtualList;
     "kashi-infinite-scroll": KashiInfiniteScroll;
+    "kashi-description-list": KashiDescriptionList;
+    "kashi-cascader": KashiCascader;
+    "kashi-tree-select": KashiTreeSelect;
+    "kashi-transfer-list": KashiTransferList;
+    "kashi-filter-builder": KashiFilterBuilder;
     "kashi-mobile": KashiMobile;
     "kashi-landline": KashiLandline;
     "kashi-card-number": KashiCardNumber;

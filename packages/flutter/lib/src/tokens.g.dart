@@ -459,10 +459,16 @@ abstract final class KashiComponent {
   static const chartHeightSkeleton = 192.0;
   static const chatHeight = 512.0;
   static const checkLineHeight = 20.0;
+  static const cascaderColumnWidth = 192.0;
+  static const cascaderHeight = 272.0;
   static const checkboxSizeMd = 18.0;
   static const checkboxSizeLg = 20.0;
   static const checkboxRadius = 5.0;
   static const clockSize = 256.0;
+  static const dlLabelWidth = 144.0;
+  static const filterFieldWidth = 160.0;
+  static const filterOperatorWidth = 144.0;
+  static const filterIndent = 20.0;
   static const cropperHeight = 320.0;
   static const dialogWidthMd = 480.0;
   static const dialogWidthLg = 640.0;
@@ -524,6 +530,7 @@ abstract final class KashiComponent {
   static const tabsListWidth = 208.0;
   static const toastWidth = 384.0;
   static const tooltipMaxWidth = 256.0;
+  static const transferHeight = 272.0;
   static const treeIndent = 20.0;
   static const treeRowHeight = 36.0;
   static const vlistHeight = 384.0;

@@ -1,0 +1,91 @@
+/* سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»
+ * <div class="k-filter" role="group">
+ *   <div class="k-filter__group" role="group" data-depth="0">
+ *     <div class="k-filter__head"><div class="k-segmented k-segmented--sm">…و / یا…</div></div>
+ *     <ul class="k-filter__rules"><li class="k-filter__rule"><span class="k-filter__join">و</span><div class="k-filter__controls">فیلد | عملگر | مقدار</div><button class="k-filter__remove">…</button></li>
+ *       <li class="k-filter__rule k-filter__rule--group"><div class="k-filter__group" data-depth="1">…</div></li></ul>
+ *     <div class="k-filter__actions"><button class="k-btn k-btn--tertiary k-btn--sm">افزودن شرط</button>…</div>
+ *   </div>
+ *   <p class="k-filter__summary">…</p>
+ * </div>
+ * متغیرها: --k-filter-field-width  --k-filter-operator-width  --k-filter-indent
+ */
+.k-filter { inline-size: 100%; container-type: inline-size; display: grid; gap: var(--k-space-3); color: var(--k-text-primary); font-size: var(--k-text-sm); }
+.k-filter__group { display: grid; gap: var(--k-space-2); min-inline-size: 0; }
+.k-filter__group[data-depth]:not([data-depth="0"]) {
+  padding: var(--k-space-3);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-secondary);
+}
+.k-filter__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-filter__rules { display: grid; gap: var(--k-space-2); margin: 0; padding: 0; list-style: none; }
+.k-filter__rule { display: flex; align-items: flex-start; gap: var(--k-space-2); min-inline-size: 0; }
+.k-filter__rule--group { padding-inline-start: var(--k-filter-indent, var(--k-filter-indent-default)); }
+.k-filter__rule--group > .k-filter__group { flex: 1; }
+/* «و» / «یا» پیش از هر شرط، به‌جز اولی */
+.k-filter__join {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  min-inline-size: 2.25rem;
+  block-size: var(--k-control-height-sm);
+  margin-block-start: calc((var(--k-control-height-md) - var(--k-control-height-sm)) / 2);
+  padding-inline: var(--k-space-2);
+  border-radius: var(--k-radius-full);
+  background: var(--k-bg-muted);
+  color: var(--k-text-secondary);
+  font-size: var(--k-text-xs);
+  font-weight: var(--k-weight-semibold);
+}
+.k-filter__join[data-first] { visibility: hidden; }
+.k-filter__rule--group > .k-filter__join { margin-block-start: var(--k-space-3); }
+
+/* شبکه روی یک div داخلی، نه روی fieldset (Chrome با grid روی fieldset ردیف‌ها را جا می‌انداخت) */
+.k-filter__controls {
+  display: grid;
+  grid-template-columns: var(--k-filter-field-width, var(--k-filter-field-width-default)) var(--k-filter-operator-width, var(--k-filter-operator-width-default)) minmax(0, 1fr);
+  flex: 1;
+  gap: var(--k-space-2);
+  min-inline-size: 0;
+}
+.k-filter__value { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); min-inline-size: 0; }
+.k-filter__value > * { flex: 1 1 8rem; min-inline-size: 0; }
+.k-filter__value > .k-filter__and { flex: 0 0 auto; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-filter__controls .k-field { gap: 0; }
+.k-filter__remove {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: var(--k-control-height-md);
+  block-size: var(--k-control-height-md);
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-radius-control);
+  background: transparent;
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+  transition: color var(--k-duration-fast), background-color var(--k-duration-fast);
+}
+.k-filter__remove svg { inline-size: 1.125rem; block-size: 1.125rem; }
+.k-filter__remove:hover { background: var(--k-bg-error-subtle); color: var(--k-text-error); }
+.k-filter__remove:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-filter__actions { display: flex; flex-wrap: wrap; gap: var(--k-space-2); }
+.k-filter__empty { margin: 0; padding: var(--k-space-3); border: 1px dashed var(--k-border-secondary); border-radius: var(--k-radius-lg); color: var(--k-text-tertiary); text-align: center; }
+.k-filter__summary { margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: var(--k-leading-relaxed); }
+.k-filter__summary strong { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+
+/* ظرف باریک: فیلد و عملگر کنار هم، مقدار زیرشان */
+@container (max-width: 36rem) {
+  .k-filter__controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .k-filter__value { grid-column: 1 / -1; }
+  .k-filter__rule--group { padding-inline-start: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-filter__remove { transition: none; }
+}
+@media (forced-colors: active) {
+  .k-filter__group[data-depth]:not([data-depth="0"]) { border-color: CanvasText; }
+  .k-filter__join { border: 1px solid CanvasText; }
+  .k-filter__remove:focus-visible { outline: 2px solid Highlight; }
+}
