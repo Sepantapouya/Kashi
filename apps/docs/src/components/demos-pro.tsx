@@ -112,7 +112,7 @@ export function GanttDemo() {
 /* ---------- جدول حرفه‌ای ---------- */
 type Order = { id: string; customer: string; city: string; date: Date; items: number; total: number; status: string; note: string };
 const ORDERS: Order[] = [
-  { id: "1045", customer: "سارا محمدی", city: "تهران", date: d(11, 28), items: 3, total: 4_850_000, status: "ارسال شد", note: "بسته‌بندی هدیه" },
+  { id: "1045", customer: "عطیه عبائیان", city: "تهران", date: d(11, 28), items: 3, total: 4_850_000, status: "ارسال شد", note: "بسته‌بندی هدیه" },
   { id: "1046", customer: "رضا کریمی", city: "شیراز", date: d(11, 29), items: 1, total: 1_200_000, status: "در حال آماده‌سازی", note: "" },
   { id: "1047", customer: "مریم حسینی", city: "تبریز", date: d(11, 29), items: 5, total: 9_400_000, status: "تحویل شد", note: "تحویل به نگهبانی" },
   { id: "1048", customer: "امیر رضایی", city: "مشهد", date: d(11, 30), items: 2, total: 2_300_000, status: "لغو شد", note: "درخواست مشتری" },

@@ -6258,6 +6258,304 @@
      "url": "https://kashi.sepantapouya.com/docs/components/json-viewer/#وب-کامپوننت"
     }
    ]
+  },
+  {
+   "name": "kashi-description-list",
+   "description": {
+    "kind": "markdown",
+    "value": "جفت‌های «برچسب: مقدار» برای جزئیات یک رکورد؛ چندستونی، با حاشیه یا ساده، کپی مقدار و نشانهٔ مقدار خالی.\n\nرویدادها: `kashi-copy`"
+   },
+   "attributes": [
+    {
+     "name": "heading",
+     "description": "عنوان بخش و سطح آن · مقدار: متن / ۲ تا ۶ · پیش‌فرض: ۳"
+    },
+    {
+     "name": "heading-level",
+     "description": "عنوان بخش و سطح آن · مقدار: متن / ۲ تا ۶ · پیش‌فرض: ۳"
+    },
+    {
+     "name": "columns",
+     "description": "تعداد ستون‌ها · مقدار: عدد · پیش‌فرض: 2"
+    },
+    {
+     "name": "layout",
+     "description": "برچسب کنار یا بالای مقدار · مقدار: horizontal | vertical · پیش‌فرض: horizontal"
+    },
+    {
+     "name": "variant",
+     "description": "با حاشیه و پس‌زمینهٔ برچسب · مقدار: plain | bordered · پیش‌فرض: plain"
+    },
+    {
+     "name": "size",
+     "description": "فاصله‌ها و اندازهٔ متن · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "label-width",
+     "description": "پهنای برچسب در چینش افقی · مقدار: طول CSS · پیش‌فرض: 9rem"
+    },
+    {
+     "name": "collapse-below",
+     "description": "زیر این پهنای ظرف، تک‌ستونی می‌شود · مقدار: sm | md | lg | none · پیش‌فرض: md"
+    },
+    {
+     "name": "empty",
+     "description": "نشانهٔ مقدار خالی · مقدار: متن · پیش‌فرض: —"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/description-list/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-cascader",
+   "description": {
+    "kind": "markdown",
+    "value": "انتخاب یک مسیر از داده‌ای چندسطحی مثل استان، شهر و منطقه؛ ستون‌های کنار هم، جستجو در همهٔ سطح‌ها و بارگذاری زیرشاخه هنگام نیاز.\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "برچسب، راهنما و پیام خطا · مقدار: متن"
+    },
+    {
+     "name": "hint",
+     "description": "برچسب، راهنما و پیام خطا · مقدار: متن"
+    },
+    {
+     "name": "error",
+     "description": "برچسب، راهنما و پیام خطا · مقدار: متن"
+    },
+    {
+     "name": "placeholder",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "required",
+     "description": "مثل فیلدهای فرم"
+    },
+    {
+     "name": "disabled",
+     "description": "مثل فیلدهای فرم"
+    },
+    {
+     "name": "readonly",
+     "description": "مثل فیلدهای فرم"
+    },
+    {
+     "name": "name",
+     "description": "مثل فیلدهای فرم"
+    },
+    {
+     "name": "value",
+     "description": "مسیر انتخاب‌شده، مثل tehran/tehran-city · مقدار: مسیر با «/»"
+    },
+    {
+     "name": "change-on-select",
+     "description": "هر سطح قابل انتخاب است · مقدار: بولی"
+    },
+    {
+     "name": "searchable",
+     "description": "جستجو در همهٔ سطح‌ها با تایپ · مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "level-labels",
+     "description": "نام ستون‌ها برای صفحه‌خوان · مقدار: نام‌ها با «،» · پیش‌فرض: سطح ۱، سطح ۲…"
+    },
+    {
+     "name": "empty-message",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "aria-label"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/cascader/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-tree-select",
+   "description": {
+    "kind": "markdown",
+    "value": "درخت در یک فهرست بازشو؛ انتخاب یک گره یا چند گره با چک‌باکس والد و فرزند، جستجو و بارگذاری زیرشاخه.\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "hint",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "error",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "placeholder",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "required"
+    },
+    {
+     "name": "disabled"
+    },
+    {
+     "name": "readonly"
+    },
+    {
+     "name": "name"
+    },
+    {
+     "name": "value",
+     "description": "مقدار انتخاب‌شده · مقدار: شناسه‌ها با «,»"
+    },
+    {
+     "name": "multiple",
+     "description": "چند انتخاب با چک‌باکس والد و فرزند · مقدار: بولی"
+    },
+    {
+     "name": "check-strategy",
+     "description": "در چندتایی چه شناسه‌هایی در مقدار بیاید · مقدار: child | parent | all · پیش‌فرض: child"
+    },
+    {
+     "name": "selectable-parents",
+     "description": "در تک‌انتخابی، والد هم انتخاب‌شدنی باشد · مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "expanded",
+     "description": "گره‌های باز در شروع · مقدار: شناسه‌ها با «,»"
+    },
+    {
+     "name": "searchable",
+     "description": "مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "max-tags",
+     "description": "بیشترین برچسب نمایش‌داده؛ بقیه «+۲» · مقدار: عدد"
+    },
+    {
+     "name": "empty-message"
+    },
+    {
+     "name": "aria-label"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/tree-select/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-transfer-list",
+   "description": {
+    "kind": "markdown",
+    "value": "دو فهرست کنار هم با دکمه‌های انتقال، جستجو در هر فهرست، انتخاب همه، موارد غیرفعال و شمارش؛ برای دسترسی‌ها، ستون‌های گزارش و اعضای گروه.\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "source-title",
+     "description": "عنوان دو فهرست · مقدار: متن · پیش‌فرض: موجود / انتخاب‌شده"
+    },
+    {
+     "name": "target-title",
+     "description": "عنوان دو فهرست · مقدار: متن · پیش‌فرض: موجود / انتخاب‌شده"
+    },
+    {
+     "name": "value",
+     "description": "موارد فهرست دوم · مقدار: کلیدها با «,»"
+    },
+    {
+     "name": "name",
+     "description": "aria-label نقش group می‌دهد"
+    },
+    {
+     "name": "disabled",
+     "description": "aria-label نقش group می‌دهد"
+    },
+    {
+     "name": "searchable",
+     "description": "جستجو در هر فهرست · مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "show-move-all",
+     "description": "دکمه‌های انتقال همه · مقدار: بولی"
+    },
+    {
+     "name": "height",
+     "description": "ارتفاع هر فهرست · مقدار: طول CSS · پیش‌فرض: 17rem"
+    },
+    {
+     "name": "empty-message",
+     "description": "متن فهرست خالی · مقدار: متن"
+    },
+    {
+     "name": "aria-label",
+     "description": "aria-label نقش group می‌دهد"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/transfer-list/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-filter-builder",
+   "description": {
+    "kind": "markdown",
+    "value": "ساختن شرط‌هایی مثل «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و» و «یا»؛ متن، عدد و مبلغ، تاریخ شمسی و گزینه، با مقدار JSON که جدول را فیلتر می‌کند.\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "fields",
+     "description": "[{ name, label, type: text | number | money | date | select, options?, operators?, unit? }] · مقدار: JSON"
+    },
+    {
+     "name": "value",
+     "description": "{ combinator: and | or, rules: [...] } · مقدار: JSON"
+    },
+    {
+     "name": "name",
+     "description": "فیلد پنهان با مقدار JSON برای فرم · مقدار: متن"
+    },
+    {
+     "name": "max-depth",
+     "description": "عمق گروه‌ها؛ ۱ یعنی بدون گروه تودرتو · مقدار: عدد · پیش‌فرض: 2"
+    },
+    {
+     "name": "summary",
+     "description": "خلاصهٔ فارسی زیر شرط‌ها · مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "symbols",
+     "description": "خلاصه با = و > به‌جای «برابر» و «بیشتر از» · مقدار: بولی"
+    },
+    {
+     "name": "disabled"
+    },
+    {
+     "name": "aria-label"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/filter-builder/#وب-کامپوننت"
+    }
+   ]
   }
  ]
 }

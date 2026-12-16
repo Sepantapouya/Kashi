@@ -893,28 +893,67 @@ const card = {
   },
 };
 const descriptions = {
-  to: "dl",
-  html: true,
+  to: "DescriptionList",
   pass: KEY_CLASS,
   props: {
-    title: stash("title"), items: stash("items"),
-    column: (ctx, a) => { const v = staticValue(a); if (typeof v !== "number") ctx.fail("column واکنش‌گرا"); ctx.state.column = v; },
-    bordered: null, size: null, layout: (ctx, a) => { if (staticValue(a) !== "horizontal") ctx.fail("layout عمودی"); }, colon: null, extra: fail("extra"), labelStyle: fail("labelStyle"), contentStyle: fail("contentStyle"),
+    title: renameTo("title"), items: stash("items"), extra: renameTo("extra"),
+    column: (ctx, a) => { const v = staticValue(a); if (typeof v !== "number") ctx.fail("column واکنش‌گرا (DescriptionList کاشی خودش زیر عرض کم یک‌ستونی می‌شود)"); ctx.set("columns", `{${v}}`); },
+    bordered: (ctx, a) => { const v = staticValue(a); if (v === true) ctx.str("variant", "bordered"); else if (v !== false) ctx.fail("bordered پویا"); },
+    size: mapTo("size", { small: "sm", middle: null, default: null, large: "lg" }),
+    layout: (ctx, a) => { const v = staticValue(a); if (v === "vertical") ctx.str("layout", "vertical"); else if (v !== "horizontal") ctx.fail("layout پویا"); },
+    colon: null,
+    labelStyle: fail("labelStyle"), contentStyle: fail("contentStyle"), styles: fail("styles"), classNames: fail("classNames"),
   },
-  finalize(ctx) {
-    const cols = ctx.state.column ?? 3;
-    ctx.sxExtra.push(`display: "grid", gridTemplateColumns: "${Array(cols).fill("max-content 1fr").join(" ")}", gap: "var(--k-space-2) var(--k-space-4)", margin: 0`);
-    if (ctx.state.title) ctx.wrap = (t) => `<section><h3>${nodeChild(ctx.fm, exprOf(ctx.state.title))}</h3>${t}</section>`;
-  },
+  finalize(ctx) { if (!ctx.has("column")) ctx.set("columns", "{3}"); },
   children(ctx) {
     const fm = ctx.fm;
+    const span = (n) => {
+      if (!n) return "";
+      const v = literalOf(n);
+      if (v === "filled") return `, span: "full"`;
+      if (typeof v !== "number") ctx.fail("span پویا");
+      return `, span: ${v}`;
+    };
+    const text = (t) => {
+      const x = t.trim();
+      if (!x) return "";
+      if (/^\{[^{}]*\}$/.test(x)) return x.slice(1, -1).trim();
+      if (!/[<{]/.test(x)) return JSON.stringify(x.replace(/\s+/g, " "));
+      // یک عنصر تنها (یک بار باز و یک بار بسته در انتها) بدون fragment
+      // نام عنصر در این مرحله ممکن است جانشین کاشی باشد (با \0 و :)
+      const one = x.match(/^<([^\s>]+)[\s>]/);
+      if (one && x.endsWith(`</${one[1]}>`) && x.split(`<${one[1]}`).length === 2 && x.split(`</${one[1]}>`).length === 2) return x;
+      return `<>${x}</>`;
+    };
     let items;
-    if (ctx.state.items) items = literalItems(ctx, ctx.state.items, ["key", "label", "children", "span"]).map((o) => { if (o.span) ctx.fail("span"); return o; });
-    else items = libChildren(fm, ctx.el, ["Descriptions.Item"], "Descriptions").map(({ el: it }) => { onlyProps(fm, it, ["label", "key"], "Descriptions.Item"); ctx.consumeEl(it); return { label: exprOf(attr(it, "label")), childrenText: it.closingElement ? fm.rendered(it.openingElement.end, it.closingElement.start) : "" }; });
-    const ind = fm.lineIndent(ctx.el.start);
-    ctx.note("Descriptions به <dl> با چیدمان grid تبدیل شد");
-    return `\n${items.map((it) => `${ind}  <dt style={{ color: "var(--k-text-tertiary)" }}>${it.label ? nodeChild(fm, it.label) : ""}</dt><dd style={{ margin: 0 }}>${it.childrenText ?? (it.children ? nodeChild(fm, it.children) : "")}</dd>`).join("\n")}\n${ind}`;
+    if (ctx.state.items) items = literalItems(ctx, ctx.state.items, ["key", "label", "children", "span"]).map((o) => `{ ${o.key ? `key: ${fm.renderedNode(o.key)}, ` : ""}label: ${o.label ? fm.renderedNode(o.label) : '""'}${o.children ? `, value: ${fm.renderedNode(o.children)}` : ""}${span(o.span)} }`);
+    else items = libChildren(fm, ctx.el, ["Descriptions.Item"], "Descriptions").map(({ el: it }) => {
+      onlyProps(fm, it, ["label", "key", "span"], "Descriptions.Item");
+      ctx.consumeEl(it);
+      const label = attr(it, "label") && exprOf(attr(it, "label"));
+      const value = it.closingElement ? text(fm.rendered(it.openingElement.end, it.closingElement.start)) : "";
+      return `{ label: ${label ? fm.renderedNode(label) : '""'}${value ? `, value: ${value}` : ""}${span(attr(it, "span") && exprOf(attr(it, "span")))} }`;
+    });
+    ctx.set("items", `{[${items.join(", ")}]}`);
+    ctx.note("Descriptions به DescriptionList کاشی تبدیل شد (مقدار خالی «—» و «ثبت نشده» برای صفحه‌خوان)");
+    return "";
   },
+};
+const cascader = {
+  to: "Cascader",
+  pass: (n) => ["key", "className", "id", "value", "defaultValue", "options", "disabled", "placeholder", "changeOnSelect", "displayRender", "aria-label", "aria-labelledby"].includes(n),
+  props: {
+    onChange: keep,
+    showSearch: (ctx, a) => { const v = staticValue(a); if (v === true) ctx.set("searchable", true); else if (v !== false) ctx.fail("showSearch با تنظیمات (filter/render)"); },
+    allowClear: null, expandTrigger: null, size: null, bordered: null, variant: null, popupClassName: null, getPopupContainer: null, suffixIcon: null,
+    status: (ctx, a) => { if (staticValue(a) === "error") ctx.todo(ctx.el, "status", "پیام خطا را در error بدهید"); },
+    notFoundContent: renameTo("emptyMessage"),
+    multiple: fail("multiple: Cascader کاشی تک‌انتخابی است؛ برای چندتایی TreeSelect با multiple"),
+    loadData: fail("loadData: در کاشی loadChildren(option, path) => Promise<CascaderOption[]> که فرزندان را برمی‌گرداند (گزینه را تغییر نمی‌دهد)"),
+    fieldNames: fail("fieldNames: گزینه‌ها را به { value, label, children } تبدیل کنید"),
+    open: fail("open"), onDropdownVisibleChange: fail("onDropdownVisibleChange"), dropdownRender: fail("dropdownRender"), tagRender: fail("tagRender"), showCheckedStrategy: fail("showCheckedStrategy"),
+  },
+  finalize(ctx) { ctx.note("Cascader کاشی: onChange(value, path) مثل antd؛ مقدار پاک‌شده null است نه آرایهٔ خالی"); },
 };
 const pagination = {
   to: "Pagination",
@@ -1180,6 +1219,7 @@ export function antdSpecs() {
     Result: result,
     Card: card,
     Descriptions: descriptions,
+    Cascader: cascader,
     Pagination: pagination,
     Breadcrumb: breadcrumb,
     Divider: divider,
@@ -1227,9 +1267,9 @@ export const ANTD_GUIDES = {
   List: "فهرست را با <ul> یا VirtualList کاشی بسازید.",
   Timeline: "Timeline کاشی (items: { title, time, tone }).",
   Tree: "TreeView کاشی.",
-  TreeSelect: "TreeView یا Select کاشی.",
-  Cascader: "CitySelect/ProvinceSelect کاشی برای استان و شهر، یا دو Select وابسته.",
-  Transfer: "دو فهرست با Checkbox کاشی.",
+  TreeSelect: "TreeSelect کاشی: treeData ← items با گره‌های { id, label, children, disabled } (title ← label و value ← id)؛ treeCheckable یا multiple ← multiple؛ showCheckedStrategy: SHOW_CHILD/SHOW_PARENT/SHOW_ALL ← checkStrategy=\"child\"/\"parent\"/\"all\"؛ showSearch ← searchable؛ onChange(value) همان است.",
+  Cascader: "Cascader کاشی (options با { value, label, children } مثل antd). برای استان و شهر، options را از PROVINCES و getCities در @kashi-ui/persian بسازید.",
+  Transfer: "TransferList کاشی: dataSource ← items با { key, label, description, disabled } (title ← label)؛ targetKeys ← value؛ onChange(targetKeys, direction, moveKeys) ← onChange(value, moved, direction) که direction آن \"toTarget\" یا \"toSource\" است (به‌جای right و left)؛ titles، showSearch ← searchable، render ← renderItem، oneWay پشتیبانی نمی‌شود.",
   AutoComplete: "Combobox یا SearchSuggest کاشی.",
   Mentions: "MentionInput کاشی: options={[{ id, label, description }]} یا تابع async برای جستجو از سرور، و onChange(text, mentions).",
   Image: "Lightbox یا Gallery کاشی.",

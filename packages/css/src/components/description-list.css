@@ -1,0 +1,126 @@
+/* فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری
+ * <section class="k-dl k-dl--bordered" style="--k-dl-columns: 2">
+ *   <header class="k-dl__header"><h3 class="k-dl__title">…</h3><div class="k-dl__extra">…</div></header>
+ *   <dl class="k-dl__list"><div class="k-dl__item"><dt class="k-dl__label">…</dt><dd class="k-dl__value">…</dd></div></dl>
+ * </section>
+ * حالت‌ها: k-dl--bordered | k-dl--vertical (برچسب بالای مقدار) | k-dl--sm | k-dl--lg
+ * جمع شدن در ظرف باریک: data-collapse="sm|md|lg" (پیش‌فرض md؛ «none» یعنی هرگز)
+ * متغیرها: --k-dl-columns  --k-dl-label-width  --k-dl-span (روی هر k-dl__item)
+ */
+.k-dl {
+  inline-size: 100%;
+  --_px: var(--k-space-4);
+  --_py: var(--k-space-3);
+  --_gap: var(--k-space-6);
+  container-type: inline-size;
+  color: var(--k-text-primary);
+  font-size: var(--k-text-sm);
+}
+.k-dl--sm { --_px: var(--k-space-3); --_py: var(--k-space-2); --_gap: var(--k-space-4); font-size: var(--k-text-xs); }
+.k-dl--lg { --_px: var(--k-space-5); --_py: var(--k-space-4); --_gap: var(--k-space-8); font-size: var(--k-text-md); }
+
+.k-dl__header { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-3); margin-block-end: var(--k-space-3); }
+.k-dl__title { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-md); font-weight: var(--k-weight-semibold); }
+.k-dl__extra { display: flex; align-items: center; gap: var(--k-space-2); }
+
+/* شبکه روی خود dl (نه روی fieldset)؛ هر ردیف یک div با dt و dd */
+.k-dl__list {
+  display: grid;
+  grid-template-columns: repeat(var(--k-dl-columns, 1), minmax(0, 1fr));
+  column-gap: var(--_gap);
+  margin: 0;
+}
+.k-dl__item {
+  display: grid;
+  grid-template-columns: var(--k-dl-label-width, var(--k-dl-label-width-default)) minmax(0, 1fr);
+  grid-column: span min(var(--k-dl-span, 1), var(--k-dl-columns, 1));
+  align-items: baseline;
+  gap: var(--k-space-3);
+  padding-block: var(--_py);
+  border-block-end: 1px solid var(--k-border-secondary);
+}
+.k-dl--vertical .k-dl__item { grid-template-columns: minmax(0, 1fr); gap: var(--k-space-1); }
+.k-dl__label { color: var(--k-text-tertiary); font-weight: var(--k-weight-medium); overflow-wrap: anywhere; }
+.k-dl__value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--k-space-1_5);
+  min-inline-size: 0;
+  margin: 0;
+  color: var(--k-text-primary);
+  overflow-wrap: anywhere;
+}
+.k-dl__text { min-inline-size: 0; }
+.k-dl__empty { color: var(--k-text-quaternary); }
+.k-dl__hint { display: block; margin-block-start: var(--k-space-0_5); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+
+/* دکمهٔ کپی کنار مقدار؛ فقط با hover یا فوکوس پررنگ می‌شود ولی همیشه در دسترس است */
+.k-dl__copy {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  margin-block: calc(var(--k-space-1) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  background: transparent;
+  color: var(--k-text-quaternary);
+  cursor: pointer;
+  transition: color var(--k-duration-fast), background-color var(--k-duration-fast);
+}
+.k-dl__copy svg { inline-size: 1rem; block-size: 1rem; }
+.k-dl__item:hover .k-dl__copy, .k-dl__copy:focus-visible { color: var(--k-text-secondary); }
+.k-dl__copy:hover { background: var(--k-bg-hover); color: var(--k-text-primary); }
+.k-dl__copy:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-dl__copy[data-copied] { color: var(--k-text-success); }
+
+/* حاشیه‌دار: جدول‌مانند، با ستون برچسب کم‌رنگ */
+.k-dl--bordered .k-dl__list {
+  column-gap: 0;
+  overflow: hidden;
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+}
+.k-dl--bordered .k-dl__item {
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+  margin-block-end: -1px;
+  border-inline-end: 1px solid var(--k-border-secondary);
+  margin-inline-end: -1px;
+}
+.k-dl--bordered .k-dl__label,
+.k-dl--bordered .k-dl__value { padding: var(--_py) var(--_px); }
+.k-dl--bordered .k-dl__label { background: var(--k-bg-secondary); }
+.k-dl--bordered:not(.k-dl--vertical) .k-dl__label { border-inline-end: 1px solid var(--k-border-secondary); }
+.k-dl--bordered.k-dl--vertical .k-dl__label { padding-block-end: 0; background: none; }
+
+/* جمع شدن به یک ستون در ظرف باریک؛ برچسب بالای مقدار */
+@container (max-width: 30rem) {
+  .k-dl[data-collapse="sm"] .k-dl__list,
+  .k-dl[data-collapse="md"] .k-dl__list,
+  .k-dl[data-collapse="lg"] .k-dl__list { grid-template-columns: minmax(0, 1fr); }
+  .k-dl[data-collapse="sm"] .k-dl__item,
+  .k-dl[data-collapse="md"] .k-dl__item,
+  .k-dl[data-collapse="lg"] .k-dl__item { grid-column: auto; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-1); }
+}
+@container (max-width: 48rem) {
+  .k-dl[data-collapse="md"] .k-dl__list,
+  .k-dl[data-collapse="lg"] .k-dl__list { grid-template-columns: minmax(0, 1fr); }
+  .k-dl[data-collapse="md"] .k-dl__item,
+  .k-dl[data-collapse="lg"] .k-dl__item { grid-column: auto; }
+}
+@container (max-width: 64rem) {
+  .k-dl[data-collapse="lg"] .k-dl__list { grid-template-columns: minmax(0, 1fr); }
+  .k-dl[data-collapse="lg"] .k-dl__item { grid-column: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .k-dl__copy { transition: none; }
+}
+@media (forced-colors: active) {
+  .k-dl--bordered .k-dl__list, .k-dl__item { border-color: CanvasText; }
+  .k-dl__copy:focus-visible { outline: 2px solid Highlight; }
+}

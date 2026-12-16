@@ -1083,6 +1083,56 @@
    "href": "https://kashi.sepantapouya.com/docs/components/carousel/"
   },
   {
+   "name": "k-cascader",
+   "kind": "block",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__arrow",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__column",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__columns",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__empty",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__option",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__path",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__popup",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__results",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-cascader__sep",
+   "kind": "part",
+   "doc": ""
+  },
+  {
    "name": "k-chart",
    "kind": "block",
    "doc": "نمودارها (BarChart، LineChart) — طبق روش dataviz: نشانه‌های باریک، شبکهٔ کم‌رنگ، رنگ دسته‌ای با ترتیب ثابت"
@@ -2037,6 +2087,102 @@
    "href": "https://kashi.sepantapouya.com/docs/components/divider/"
   },
   {
+   "name": "k-dl",
+   "kind": "block",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl--bordered",
+   "kind": "modifier",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl--lg",
+   "kind": "modifier",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl--sm",
+   "kind": "modifier",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl--vertical",
+   "kind": "modifier",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__copy",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__empty",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__extra",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__header",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__hint",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__item",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__label",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__list",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__text",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__title",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
+   "name": "k-dl__value",
+   "kind": "part",
+   "doc": "فهرست مشخصات (Description list) — جفت‌های «برچسب: مقدار» در صفحه‌های جزئیات، مثل مشخصات سفارش یا پروفایل مشتری",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
+  {
    "name": "k-drawer",
    "kind": "block",
    "doc": ""
@@ -2414,6 +2560,90 @@
    "kind": "part",
    "doc": "بارگذاری فایل (File upload)",
    "href": "https://kashi.sepantapouya.com/docs/components/file-upload/"
+  },
+  {
+   "name": "k-filter",
+   "kind": "block",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__actions",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__and",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__controls",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__empty",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__group",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__head",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__join",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__remove",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__rule",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__rule--group",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__rules",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__summary",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
+  },
+  {
+   "name": "k-filter__value",
+   "kind": "part",
+   "doc": "سازندهٔ فیلتر (Filter builder) — شرط‌های «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و / یا»",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
   },
   {
    "name": "k-gallery",
@@ -6061,9 +6291,95 @@
    "doc": ""
   },
   {
+   "name": "k-transfer",
+   "kind": "block",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__actions",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__body",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__count",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__empty",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__header",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__item",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__list",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__panel",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__search",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
+   "name": "k-transfer__title",
+   "kind": "part",
+   "doc": "انتقال‌دهنده (Transfer list) — دو فهرست و دکمه‌های انتقال بین آن‌ها، مثل دسترسی‌های یک نقش یا ستون‌های گزارش",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  {
    "name": "k-tree",
    "kind": "block",
    "doc": "درخت (Tree view) — الگوی Tree در WAI-ARIA"
+  },
+  {
+   "name": "k-tree-select--multiple",
+   "kind": "modifier",
+   "doc": ""
+  },
+  {
+   "name": "k-tree-select__box",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-tree-select__empty",
+   "kind": "part",
+   "doc": ""
+  },
+  {
+   "name": "k-tree-select__tree",
+   "kind": "part",
+   "doc": ""
   },
   {
    "name": "k-tree__icon",
@@ -6272,6 +6588,12 @@
    "en": "Slides with thumbnails, autoplay and lightbox.",
    "href": "https://kashi.sepantapouya.com/docs/components/carousel/"
   },
+  "Cascader": {
+   "title": "انتخاب سلسله‌مراتبی",
+   "description": "انتخاب یک مسیر از داده‌ای چندسطحی مثل استان، شهر و منطقه؛ ستون‌های کنار هم، جستجو در همهٔ سطح‌ها و بارگذاری زیرشاخه هنگام نیاز.",
+   "en": "Hierarchical choice such as province, city and district; search across levels and async children.",
+   "href": "https://kashi.sepantapouya.com/docs/components/cascader/"
+  },
   "BarChart": {
    "title": "نمودار",
    "description": "نمودار ستونی، انباشته، خطی، دایره‌ای و دونات، میله‌ای افقی، سهم از کل و خط روند؛ با ارقام فارسی و جدول هم‌ارز برای صفحه‌خوان.",
@@ -6404,6 +6726,12 @@
    "en": "Jalali date and time together, for appointments and bookings.",
    "href": "https://kashi.sepantapouya.com/docs/components/date-time-picker/"
   },
+  "DescriptionList": {
+   "title": "فهرست توضیحات",
+   "description": "جفت‌های «برچسب: مقدار» برای جزئیات یک رکورد؛ چندستونی، با حاشیه یا ساده، کپی مقدار و نشانهٔ مقدار خالی.",
+   "en": "Label and value pairs in columns, bordered or plain, with copyable values and an empty placeholder.",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/"
+  },
   "Dialog": {
    "title": "دیالوگ",
    "description": "پنجره‌ای روی صفحه برای کاری کوتاه یا تأیید یک تصمیم، روی dialog بومی مرورگر.",
@@ -6457,6 +6785,12 @@
    "description": "کشیدن و رها کردن یا انتخاب فایل، با بررسی نوع و حجم و نوار پیشرفت هر فایل.",
    "en": "Drop zone with type and size checks, progress and image resizing.",
    "href": "https://kashi.sepantapouya.com/docs/components/file-upload/"
+  },
+  "FilterBuilder": {
+   "title": "سازندهٔ فیلتر",
+   "description": "ساختن شرط‌هایی مثل «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و» و «یا»؛ متن، عدد و مبلغ، تاریخ شمسی و گزینه، با مقدار JSON که جدول را فیلتر می‌کند.",
+   "en": "Conditions with AND/OR groups for text, money, Jalali dates and options; a serializable value that filters a table.",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/"
   },
   "Gallery": {
    "title": "گالری تصاویر",
@@ -6823,6 +7157,18 @@
    "description": "معرفی بخش‌های تازهٔ محصول به کاربر، مرحله به مرحله، با روشن کردن همان بخش.",
    "en": "Step-by-step product tour.",
    "href": "https://kashi.sepantapouya.com/docs/components/tour/"
+  },
+  "TransferList": {
+   "title": "فهرست انتقال",
+   "description": "دو فهرست کنار هم با دکمه‌های انتقال، جستجو در هر فهرست، انتخاب همه، موارد غیرفعال و شمارش؛ برای دسترسی‌ها، ستون‌های گزارش و اعضای گروه.",
+   "en": "Two lists with move buttons, search, select all and counts, such as role permissions.",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/"
+  },
+  "TreeSelect": {
+   "title": "انتخاب درختی",
+   "description": "درخت در یک فهرست بازشو؛ انتخاب یک گره یا چند گره با چک‌باکس والد و فرزند، جستجو و بارگذاری زیرشاخه.",
+   "en": "A tree in a dropdown; single or checkable multiple with parent and child states.",
+   "href": "https://kashi.sepantapouya.com/docs/components/tree-select/"
   },
   "TreeView": {
    "title": "نمای درختی",
@@ -12859,6 +13205,300 @@
      "description": "detail: { path }"
     }
    ]
+  },
+  {
+   "tag": "kashi-description-list",
+   "description": "جفت‌های «برچسب: مقدار» برای جزئیات یک رکورد؛ چندستونی، با حاشیه یا ساده، کپی مقدار و نشانهٔ مقدار خالی.",
+   "href": "https://kashi.sepantapouya.com/docs/components/description-list/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "heading",
+     "description": "عنوان بخش و سطح آن · مقدار: متن / ۲ تا ۶ · پیش‌فرض: ۳"
+    },
+    {
+     "name": "heading-level",
+     "description": "عنوان بخش و سطح آن · مقدار: متن / ۲ تا ۶ · پیش‌فرض: ۳"
+    },
+    {
+     "name": "columns",
+     "description": "تعداد ستون‌ها · مقدار: عدد · پیش‌فرض: 2"
+    },
+    {
+     "name": "layout",
+     "description": "برچسب کنار یا بالای مقدار · مقدار: horizontal | vertical · پیش‌فرض: horizontal"
+    },
+    {
+     "name": "variant",
+     "description": "با حاشیه و پس‌زمینهٔ برچسب · مقدار: plain | bordered · پیش‌فرض: plain"
+    },
+    {
+     "name": "size",
+     "description": "فاصله‌ها و اندازهٔ متن · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "label-width",
+     "description": "پهنای برچسب در چینش افقی · مقدار: طول CSS · پیش‌فرض: 9rem"
+    },
+    {
+     "name": "collapse-below",
+     "description": "زیر این پهنای ظرف، تک‌ستونی می‌شود · مقدار: sm | md | lg | none · پیش‌فرض: md"
+    },
+    {
+     "name": "empty",
+     "description": "نشانهٔ مقدار خالی · مقدار: متن · پیش‌فرض: —"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-copy",
+     "description": "detail: { text, label }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-cascader",
+   "description": "انتخاب یک مسیر از داده‌ای چندسطحی مثل استان، شهر و منطقه؛ ستون‌های کنار هم، جستجو در همهٔ سطح‌ها و بارگذاری زیرشاخه هنگام نیاز.",
+   "href": "https://kashi.sepantapouya.com/docs/components/cascader/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "برچسب، راهنما و پیام خطا · مقدار: متن"
+    },
+    {
+     "name": "hint",
+     "description": "برچسب، راهنما و پیام خطا · مقدار: متن"
+    },
+    {
+     "name": "error",
+     "description": "برچسب، راهنما و پیام خطا · مقدار: متن"
+    },
+    {
+     "name": "placeholder",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "required",
+     "description": "مثل فیلدهای فرم"
+    },
+    {
+     "name": "disabled",
+     "description": "مثل فیلدهای فرم"
+    },
+    {
+     "name": "readonly",
+     "description": "مثل فیلدهای فرم"
+    },
+    {
+     "name": "name",
+     "description": "مثل فیلدهای فرم"
+    },
+    {
+     "name": "value",
+     "description": "مسیر انتخاب‌شده، مثل tehran/tehran-city · مقدار: مسیر با «/»"
+    },
+    {
+     "name": "change-on-select",
+     "description": "هر سطح قابل انتخاب است · مقدار: بولی"
+    },
+    {
+     "name": "searchable",
+     "description": "جستجو در همهٔ سطح‌ها با تایپ · مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "level-labels",
+     "description": "نام ستون‌ها برای صفحه‌خوان · مقدار: نام‌ها با «،» · پیش‌فرض: سطح ۱، سطح ۲…"
+    },
+    {
+     "name": "empty-message",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "aria-label"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "detail: { value, path }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-tree-select",
+   "description": "درخت در یک فهرست بازشو؛ انتخاب یک گره یا چند گره با چک‌باکس والد و فرزند، جستجو و بارگذاری زیرشاخه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/tree-select/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "hint",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "error",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "placeholder",
+     "description": "مقدار: متن"
+    },
+    {
+     "name": "required",
+     "description": ""
+    },
+    {
+     "name": "disabled",
+     "description": ""
+    },
+    {
+     "name": "readonly",
+     "description": ""
+    },
+    {
+     "name": "name",
+     "description": ""
+    },
+    {
+     "name": "value",
+     "description": "مقدار انتخاب‌شده · مقدار: شناسه‌ها با «,»"
+    },
+    {
+     "name": "multiple",
+     "description": "چند انتخاب با چک‌باکس والد و فرزند · مقدار: بولی"
+    },
+    {
+     "name": "check-strategy",
+     "description": "در چندتایی چه شناسه‌هایی در مقدار بیاید · مقدار: child | parent | all · پیش‌فرض: child"
+    },
+    {
+     "name": "selectable-parents",
+     "description": "در تک‌انتخابی، والد هم انتخاب‌شدنی باشد · مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "expanded",
+     "description": "گره‌های باز در شروع · مقدار: شناسه‌ها با «,»"
+    },
+    {
+     "name": "searchable",
+     "description": "مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "max-tags",
+     "description": "بیشترین برچسب نمایش‌داده؛ بقیه «+۲» · مقدار: عدد"
+    },
+    {
+     "name": "empty-message"
+    },
+    {
+     "name": "aria-label"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "detail: { value, nodes }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-transfer-list",
+   "description": "دو فهرست کنار هم با دکمه‌های انتقال، جستجو در هر فهرست، انتخاب همه، موارد غیرفعال و شمارش؛ برای دسترسی‌ها، ستون‌های گزارش و اعضای گروه.",
+   "href": "https://kashi.sepantapouya.com/docs/components/transfer-list/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "source-title",
+     "description": "عنوان دو فهرست · مقدار: متن · پیش‌فرض: موجود / انتخاب‌شده"
+    },
+    {
+     "name": "target-title",
+     "description": "عنوان دو فهرست · مقدار: متن · پیش‌فرض: موجود / انتخاب‌شده"
+    },
+    {
+     "name": "value",
+     "description": "موارد فهرست دوم · مقدار: کلیدها با «,»"
+    },
+    {
+     "name": "name",
+     "description": "aria-label نقش group می‌دهد"
+    },
+    {
+     "name": "disabled",
+     "description": "aria-label نقش group می‌دهد"
+    },
+    {
+     "name": "searchable",
+     "description": "جستجو در هر فهرست · مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "show-move-all",
+     "description": "دکمه‌های انتقال همه · مقدار: بولی"
+    },
+    {
+     "name": "height",
+     "description": "ارتفاع هر فهرست · مقدار: طول CSS · پیش‌فرض: 17rem"
+    },
+    {
+     "name": "empty-message",
+     "description": "متن فهرست خالی · مقدار: متن"
+    },
+    {
+     "name": "aria-label",
+     "description": "aria-label نقش group می‌دهد"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "detail: { value, moved, direction }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-filter-builder",
+   "description": "ساختن شرط‌هایی مثل «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و» و «یا»؛ متن، عدد و مبلغ، تاریخ شمسی و گزینه، با مقدار JSON که جدول را فیلتر می‌کند.",
+   "href": "https://kashi.sepantapouya.com/docs/components/filter-builder/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "fields",
+     "description": "[{ name, label, type: text | number | money | date | select, options?, operators?, unit? }] · مقدار: JSON"
+    },
+    {
+     "name": "value",
+     "description": "{ combinator: and | or, rules: [...] } · مقدار: JSON"
+    },
+    {
+     "name": "name",
+     "description": "فیلد پنهان با مقدار JSON برای فرم · مقدار: متن"
+    },
+    {
+     "name": "max-depth",
+     "description": "عمق گروه‌ها؛ ۱ یعنی بدون گروه تودرتو · مقدار: عدد · پیش‌فرض: 2"
+    },
+    {
+     "name": "summary",
+     "description": "خلاصهٔ فارسی زیر شرط‌ها · مقدار: true | false · پیش‌فرض: true"
+    },
+    {
+     "name": "symbols",
+     "description": "خلاصه با = و > به‌جای «برابر» و «بیشتر از» · مقدار: بولی"
+    },
+    {
+     "name": "disabled",
+     "description": ""
+    },
+    {
+     "name": "aria-label",
+     "description": ""
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "detail: { value, summary }"
+    }
+   ]
   }
  ],
  "tokens": [
@@ -13895,6 +14535,14 @@
    "value": "1.25rem"
   },
   {
+   "name": "--k-cascader-column-width-default",
+   "value": "12rem"
+  },
+  {
+   "name": "--k-cascader-height-default",
+   "value": "17rem"
+  },
+  {
    "name": "--k-checkbox-size-md",
    "value": "1.125rem"
   },
@@ -13909,6 +14557,22 @@
   {
    "name": "--k-clock-size-default",
    "value": "16rem"
+  },
+  {
+   "name": "--k-dl-label-width-default",
+   "value": "9rem"
+  },
+  {
+   "name": "--k-filter-field-width-default",
+   "value": "10rem"
+  },
+  {
+   "name": "--k-filter-operator-width-default",
+   "value": "9rem"
+  },
+  {
+   "name": "--k-filter-indent-default",
+   "value": "1.25rem"
   },
   {
    "name": "--k-cropper-height-default",
@@ -14229,6 +14893,10 @@
   {
    "name": "--k-tooltip-max-width-default",
    "value": "16rem"
+  },
+  {
+   "name": "--k-transfer-height-default",
+   "value": "17rem"
   },
   {
    "name": "--k-tree-indent-default",

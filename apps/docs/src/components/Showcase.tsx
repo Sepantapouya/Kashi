@@ -13,7 +13,7 @@ export default function Showcase() {
           <CardDescription>کمتر از یک دقیقه طول می‌کشد.</CardDescription>
         </CardHeader>
         <CardBody className="sc-stack">
-          <Input label="نام" placeholder="مثلاً سارا احمدی" />
+          <Input label="نام" placeholder="مثلاً عطیه عبائیان" />
           <Input label="ایمیل" type="email" placeholder="you@example.com" addonStart={<MailIcon />} hint="هیچ‌وقت ایمیل تبلیغاتی نمی‌فرستیم." />
           <Checkbox label="قوانین و حریم خصوصی را می‌پذیرم" defaultChecked />
         </CardBody>
@@ -44,8 +44,8 @@ export default function Showcase() {
               </div>
             </div>
             <AvatarGroup max={3} size="sm" aria-label="اعضای تیم طراحی">
-              <Avatar size="sm" name="سارا احمدی" brand />
-              <Avatar size="sm" name="علی رضایی" />
+              <Avatar size="sm" name="عطیه عبائیان" brand />
+              <Avatar size="sm" name="سپنتا پویا" />
               <Avatar size="sm" name="مریم کریمی" brand />
               <Avatar size="sm" name="رضا نوری" />
               <Avatar size="sm" name="نگار صادقی" />

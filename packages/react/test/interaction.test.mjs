@@ -123,6 +123,9 @@ test("EventCalendar: شبکهٔ ماه شمسی، امروز، تعطیلی و �
   assert.equal([...html.matchAll(/>سفر</g)].length, 3, "رویداد چندروزه در هر روز");
   assert.match(html, /data-tone="info"/);
   assert.match(html, /k-evcal__more"[^>]*aria-expanded="false">۲ رویداد دیگر/);
+  // خانهٔ روز aria-label ندارد؛ تاریخ کامل در k-sr-only داخل خودش است (label-content-name-mismatch)
+  assert.doesNotMatch(html, /role="gridcell"[^>]*aria-label=/);
+  assert.match(html, /k-evcal__date"><span aria-hidden="true">[^<]+<\/span><span class="k-sr-only">[^<]*رویداد/);
   assert.match(html, /data-day="2026-12-15"[^>]*aria-current="date"/, "data-day تاریخ ISO است");
   const week = render(h(K.EventCalendar, { events, now, defaultDate: now, defaultView: "week", hours: [8, 12] }));
   assert.match(week, /k-evcal__wk/);

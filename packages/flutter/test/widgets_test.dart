@@ -1,3 +1,5 @@
+import 'dart:ui' show SemanticsFlag;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -506,6 +508,70 @@ void main() {
       expect(find.text('ردیف 1'), findsNothing);
       expect(kashiPageRange(5, 10), [1, null, 4, 5, 6, null, 10]);
       expect(kashiPageRange(3, 10), [1, 2, 3, 4, null, 10]);
+    });
+  });
+
+  group('KashiDescriptionList', () {
+    const items = [
+      KashiDescriptionItem(label: 'مشتری', value: 'سارا احمدی'),
+      KashiDescriptionItem(label: 'کد رهگیری', value: '۵۸۳۹۲۰۱۷', copy: '58392017', hint: 'برای پیگیری'),
+      KashiDescriptionItem(label: 'کد تخفیف'),
+      KashiDescriptionItem(label: 'نشانی', value: 'تهران، ولیعصر', span: 0),
+    ];
+
+    testWidgets('labels, values, title, hint and the empty placeholder', (tester) async {
+      await tester.pumpWidget(app(const SizedBox(width: 900, child: KashiDescriptionList(title: 'سفارش', items: items, bordered: true))));
+      for (final t in ['سفارش', 'مشتری', 'سارا احمدی', 'کد تخفیف', '—', 'برای پیگیری', 'تهران، ولیعصر']) {
+        expect(find.text(t), findsOneWidget, reason: t);
+      }
+      final sem = tester.ensureSemantics();
+      expect(tester.getSemantics(find.text('—')).label, 'ثبت نشده');
+      expect(tester.getSemantics(find.byIcon(Icons.copy_rounded)).label, 'کپی کد رهگیری');
+      expect(tester.getSemantics(find.text('سفارش')).hasFlag(SemanticsFlag.isHeader), isTrue);
+      sem.dispose();
+      // two columns side by side, the full-width row below
+      final a = tester.getTopLeft(find.text('مشتری')), b = tester.getTopLeft(find.text('کد رهگیری'));
+      expect((a.dy - b.dy).abs() < 1, isTrue);
+      expect(a.dx > b.dx, isTrue, reason: 'RTL: the first column is on the right');
+    });
+
+    testWidgets('one column under collapseBelow, label above value when very narrow', (tester) async {
+      await tester.pumpWidget(app(const SizedBox(width: 360, child: KashiDescriptionList(items: items))));
+      final label = tester.getTopLeft(find.text('مشتری')), value = tester.getTopLeft(find.text('سارا احمدی'));
+      expect(value.dy > label.dy, isTrue);
+      expect(tester.getTopLeft(find.text('کد رهگیری')).dy > value.dy, isTrue);
+    });
+
+    testWidgets('copy puts the raw value on the clipboard and reports it', (tester) async {
+      final copied = <String>[];
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') copied.add((call.arguments as Map)['text'] as String);
+        return null;
+      });
+      KashiDescriptionItem? got;
+      await tester.pumpWidget(app(SizedBox(width: 900, child: KashiDescriptionList(items: items, onCopy: (i) => got = i))));
+      await tester.tap(find.byIcon(Icons.copy_rounded));
+      await tester.pump();
+      expect(copied, ['58392017']);
+      expect(got?.label, 'کد رهگیری');
+      expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+      await tester.pump(const Duration(seconds: 2));
+      expect(find.byIcon(Icons.copy_rounded), findsOneWidget);
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.platform, null);
+    });
+
+    testWidgets('English strings', (tester) async {
+      await tester.pumpWidget(MaterialApp(
+        theme: KashiTheme.light(),
+        locale: const Locale('en'),
+        supportedLocales: const [Locale('fa'), Locale('en')],
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
+        home: const Scaffold(body: SizedBox(width: 900, child: KashiDescriptionList(items: [KashiDescriptionItem(label: 'Code', value: 'A-12', copy: 'A-12'), KashiDescriptionItem(label: 'Note')]))),
+      ));
+      final sem = tester.ensureSemantics();
+      expect(tester.getSemantics(find.text('—')).label, 'Not set');
+      expect(tester.getSemantics(find.byIcon(Icons.copy_rounded)).label, 'Copy Code');
+      sem.dispose();
     });
   });
 }

@@ -193,7 +193,8 @@ const SECTIONS = [
 export function TocDemo() {
   return (
     <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) 12rem", gap: "1.5rem", blockSize: "18rem", inlineSize: "100%" }}>
-      <div id="toc-demo-article" style={{ overflowY: "auto", paddingInlineEnd: "0.5rem" }} data-toc-skip>
+      {/* جعبهٔ اسکرول‌شونده باید با صفحه‌کلید هم اسکرول شود (WCAG 2.1.1) */}
+      <div id="toc-demo-article" tabIndex={0} role="region" aria-label="متن نمونه" style={{ overflowY: "auto", paddingInlineEnd: "0.5rem" }} data-toc-skip>
         {SECTIONS.map((s) => (
           <section key={s.id} style={{ minBlockSize: "9rem" }}>
             {s.level === 2 ? <h4 id={s.id} style={{ margin: "0 0 0.5rem" }}>{s.label}</h4> : <h3 id={s.id} style={{ margin: "0 0 0.5rem" }}>{s.label}</h3>}

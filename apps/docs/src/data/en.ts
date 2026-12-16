@@ -26,6 +26,9 @@ export const EN_COMPONENTS: { title: string; items: Entry[] }[] = [
       ["switch", "Switch", "On/off toggle for settings."],
       ["combobox", "Combobox", "Searchable select; treats Arabic and Persian letter forms as the same."],
       ["multi-select", "Multi select", "Pick several options with chips and search."],
+      ["cascader", "Cascader", "Hierarchical choice such as province, city and district; search across levels and async children."],
+      ["tree-select", "Tree select", "A tree in a dropdown; single or checkable multiple with parent and child states."],
+      ["transfer-list", "Transfer list", "Two lists with move buttons, search, select all and counts, such as role permissions."],
       ["search-suggest", "Search suggest", "Search field with suggestions, recent searches and loading."],
       ["tag-input", "Tag input", "Type and add tags; submitted as a hidden field."],
       ["file-upload", "File upload", "Drop zone with type and size checks, progress and image resizing."],
@@ -49,6 +52,8 @@ export const EN_COMPONENTS: { title: string; items: Entry[] }[] = [
     title: "Data display",
     items: [
       ["table", "Data table", "Sorting, selection, loading, sticky header and virtual scrolling for tens of thousands of rows."],
+      ["filter-builder", "Filter builder", "Conditions with AND/OR groups for text, money, Jalali dates and options; a serializable value that filters a table."],
+      ["description-list", "Description list", "Label and value pairs in columns, bordered or plain, with copyable values and an empty placeholder."],
       ["charts", "Charts", "Bar, line, pie, bar list and sparkline charts that read right to left."],
       ["stat-card", "Stat card", "Metric with trend, for dashboards."],
       ["timeline", "Timeline", "Ordered events with relative time."],

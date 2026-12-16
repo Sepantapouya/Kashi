@@ -278,7 +278,6 @@ export function EventCalendar({
                   data-holiday={holiday ? "" : undefined}
                   aria-selected={onDateClick ? isSel : undefined}
                   aria-current={same(d, now) ? "date" : undefined}
-                  aria-label={label}
                   tabIndex={same(d, focus) ? 0 : -1}
                   onFocus={(e) => e.target === e.currentTarget && setFocus(d)}
                   onClick={() => {
@@ -286,7 +285,8 @@ export function EventCalendar({
                     onDateClick?.(d);
                   }}
                 >
-                  <span className="k-evcal__date" aria-hidden="true">{n(toJalali(d).jd)}</span>
+                  {/* نام خانه از محتوایش: عدد دیدنی برای چشم، تاریخ کامل برای صفحه‌خوان؛ aria-label روی خانه متن دیدنی رویدادها را جا می‌انداخت */}
+                  <span className="k-evcal__date"><span aria-hidden="true">{n(toJalali(d).jd)}</span><span className="k-sr-only">{label}</span></span>
                   {shown.map((ev) => eventButton(ev, d))}
                   {hidden > 0 && (
                     <button

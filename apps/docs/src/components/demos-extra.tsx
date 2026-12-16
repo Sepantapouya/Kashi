@@ -34,8 +34,8 @@ export function ChatDemo() {
 export function ChatGroupDemo() {
   return (
     <ChatThread style={{ maxBlockSize: "22rem" }}>
-      <ChatMessage from="system">سارا محمدی به گروه پیوست</ChatMessage>
-      <ChatMessage from="assistant" name="سارا محمدی" avatar={<Avatar name="سارا محمدی" size="sm" />} time="۱۰:۲۰">سلام! فایل فیگما را فرستادم.</ChatMessage>
+      <ChatMessage from="system">عطیه عبائیان به گروه پیوست</ChatMessage>
+      <ChatMessage from="assistant" name="عطیه عبائیان" avatar={<Avatar name="عطیه عبائیان" size="sm" />} time="۱۰:۲۰">سلام! فایل فیگما را فرستادم.</ChatMessage>
       <ChatMessage from="user" time="۱۰:۲۲" status="failed" onRetry={() => {}}>ممنون، الان نگاه می‌کنم.</ChatMessage>
       <TypingIndicator name="رضا کریمی" showLabel />
     </ChatThread>
@@ -181,9 +181,9 @@ export function SortableCustomDemo() {
 
 export function KanbanDemo() {
   const [cols, setCols] = useState<KanbanColumn<Task>[]>([
-    { id: "todo", title: "برای انجام", color: "var(--k-chart-1)", items: [{ id: "t1", title: "طراحی صفحهٔ ورود", tag: "طراحی", who: "سارا محمدی" }, { id: "t2", title: "اتصال درگاه پرداخت", tag: "فنی", who: "رضا کریمی" }] },
+    { id: "todo", title: "برای انجام", color: "var(--k-chart-1)", items: [{ id: "t1", title: "طراحی صفحهٔ ورود", tag: "طراحی", who: "عطیه عبائیان" }, { id: "t2", title: "اتصال درگاه پرداخت", tag: "فنی", who: "رضا کریمی" }] },
     { id: "doing", title: "در حال انجام", color: "var(--k-chart-4)", limit: 2, items: [{ id: "t3", title: "ترجمهٔ پیام‌های خطا", tag: "محتوا", who: "مریم احمدی" }] },
-    { id: "done", title: "انجام شد", color: "var(--k-chart-3)", items: [{ id: "t4", title: "نصب کاشی", tag: "فنی", who: "علی رضایی" }] },
+    { id: "done", title: "انجام شد", color: "var(--k-chart-3)", items: [{ id: "t4", title: "نصب کاشی", tag: "فنی", who: "سپنتا پویا" }] },
   ]);
   return (
     <div style={{ inlineSize: "100%" }}>
@@ -247,7 +247,7 @@ export const RichTextMiniDemo = () => (
 const BellIcon = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" aria-hidden="true"><path d="m5 10.5 3.2 3L15 7" /></svg>;
 const BoxIcon = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3.5 6.5 10 3l6.5 3.5v7L10 17l-6.5-3.5zM3.5 6.5 10 10l6.5-3.5M10 10v7" /></svg>;
 const START: NotificationItem[] = [
-  { id: "1", title: <><strong>سارا محمدی</strong> روی طرح شما نظر گذاشت</>, body: "رنگ دکمه را یک درجه روشن‌تر کنیم؟", time: ago(4), icon: <Avatar name="سارا محمدی" size="sm" /> },
+  { id: "1", title: <><strong>عطیه عبائیان</strong> روی طرح شما نظر گذاشت</>, body: "رنگ دکمه را یک درجه روشن‌تر کنیم؟", time: ago(4), icon: <Avatar name="عطیه عبائیان" size="sm" /> },
   { id: "2", title: <>سفارش <strong>#۱۲۸۴</strong> ارسال شد</>, time: ago(95), icon: <BoxIcon />, tone: "brand" },
   { id: "3", title: "پرداخت با موفقیت انجام شد", time: ago(60 * 26), icon: <BellIcon />, tone: "success", read: true },
   { id: "4", title: "نسخهٔ تازهٔ کاشی منتشر شد", time: ago(60 * 24 * 4), read: true, icon: <BoxIcon />, tone: "warning" },

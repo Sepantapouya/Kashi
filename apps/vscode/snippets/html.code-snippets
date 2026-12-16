@@ -279,8 +279,8 @@
    "    <caption>سفارش‌های امروز</caption>",
    "    <thead><tr><th data-sort>مشتری</th><th data-sort>شهر</th><th data-sort data-numeric>مبلغ (تومان)</th></tr></thead>",
    "    <tbody>",
-   "      <tr data-id=\"1\"><td>سارا احمدی</td><td>تهران</td><td>۱٬۲۰۰٬۰۰۰</td></tr>",
-   "      <tr data-id=\"2\"><td>علی رضایی</td><td>اصفهان</td><td>۹۸۰٬۰۰۰</td></tr>",
+   "      <tr data-id=\"1\"><td>عطیه عبائیان</td><td>تهران</td><td>۱٬۲۰۰٬۰۰۰</td></tr>",
+   "      <tr data-id=\"2\"><td>سپنتا پویا</td><td>اصفهان</td><td>۹۸۰٬۰۰۰</td></tr>",
    "      <tr data-id=\"3\"><td>مینا کریمی</td><td>شیراز</td><td>۳۵۰٬۰۰۰</td></tr>",
    "    </tbody>",
    "  </table>",
@@ -706,6 +706,103 @@
   "description": "نمای درختی — وب کامپوننت کاشی",
   "scope": "html,vue,svelte,astro,php,blade"
  },
+ "Kashi <kashi-description-list>": {
+  "prefix": [
+   "kashi-description-list",
+   "k-description-list"
+  ],
+  "body": [
+   "<kashi-description-list heading=\"سفارش ۱۴۰۵-۰۹۸۱\" columns=\"2\" variant=\"bordered\">",
+   "  <div data-label=\"مشتری\">عطیه عبائیان</div>",
+   "  <div data-label=\"وضعیت\"><span class=\"k-badge k-badge--success\">پرداخت‌شده</span></div>",
+   "  <div data-label=\"کد رهگیری\" data-copyable>58392017</div>",
+   "  <div data-label=\"کد تخفیف\"></div>",
+   "  <div data-label=\"نشانی\" data-span=\"full\">تهران، خیابان ولیعصر، پلاک ۱۲</div>",
+   "</kashi-description-list>"
+  ],
+  "description": "فهرست توضیحات — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-cascader>": {
+  "prefix": [
+   "kashi-cascader",
+   "k-cascader"
+  ],
+  "body": [
+   "<kashi-cascader label=\"محل تحویل\" name=\"place\" level-labels=\"استان، شهر، منطقه\" value=\"tehran/tehran-city\">",
+   "  <ul>",
+   "    <li data-value=\"tehran\">تهران",
+   "      <ul>",
+   "        <li data-value=\"tehran-city\">تهران",
+   "          <ul>",
+   "            <li data-value=\"d1\">منطقهٔ ۱</li>",
+   "            <li data-value=\"d2\">منطقهٔ ۲</li>",
+   "          </ul>",
+   "        </li>",
+   "        <li data-value=\"shemiranat\">شمیرانات</li>",
+   "      </ul>",
+   "    </li>",
+   "    <li data-value=\"isfahan\">اصفهان",
+   "      <ul><li data-value=\"kashan\" data-keywords=\"kashan\">کاشان</li></ul>",
+   "    </li>",
+   "  </ul>",
+   "</kashi-cascader>"
+  ],
+  "description": "انتخاب سلسله‌مراتبی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-tree-select>": {
+  "prefix": [
+   "kashi-tree-select",
+   "k-tree-select"
+  ],
+  "body": [
+   "<kashi-tree-select label=\"دسترسی به واحدها\" multiple name=\"units\" expanded=\"sales\" value=\"east,west\">",
+   "  <ul>",
+   "    <li data-id=\"sales\" data-meta=\"۴۲ نفر\">فروش",
+   "      <ul>",
+   "        <li data-id=\"east\">شرق کشور</li>",
+   "        <li data-id=\"west\">غرب کشور</li>",
+   "        <li data-id=\"online\" data-disabled>فروش آنلاین</li>",
+   "      </ul>",
+   "    </li>",
+   "    <li data-id=\"hr\">منابع انسانی</li>",
+   "  </ul>",
+   "</kashi-tree-select>"
+  ],
+  "description": "انتخاب درختی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-transfer-list>": {
+  "prefix": [
+   "kashi-transfer-list",
+   "k-transfer-list"
+  ],
+  "body": [
+   "<kashi-transfer-list aria-label=\"دسترسی‌های نقش پشتیبان\" name=\"permissions\" source-title=\"همهٔ دسترسی‌ها\" target-title=\"دسترسی‌های نقش\" show-move-all>",
+   "  <option value=\"orders.read\" selected>دیدن سفارش‌ها</option>",
+   "  <option value=\"orders.edit\">ویرایش سفارش‌ها</option>",
+   "  <option value=\"orders.refund\" data-description=\"فقط با تأیید مدیر مالی\">بازپرداخت</option>",
+   "  <option value=\"users.manage\" disabled>مدیریت کاربران</option>",
+   "</kashi-transfer-list>"
+  ],
+  "description": "فهرست انتقال — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-filter-builder>": {
+  "prefix": [
+   "kashi-filter-builder",
+   "k-filter-builder"
+  ],
+  "body": [
+   "<kashi-filter-builder aria-label=\"فیلتر سفارش‌ها\" name=\"filter\"",
+   "  fields='[{\"name\":\"status\",\"label\":\"وضعیت\",\"type\":\"select\",\"options\":[{\"value\":\"active\",\"label\":\"فعال\"\\},{\"value\":\"pending\",\"label\":\"در انتظار\"\\}]\\},{\"name\":\"amount\",\"label\":\"مبلغ\",\"type\":\"money\"\\},{\"name\":\"date\",\"label\":\"تاریخ\",\"type\":\"date\"\\},{\"name\":\"customer\",\"label\":\"مشتری\",\"type\":\"text\"\\}]'",
+   "  value='{\"combinator\":\"and\",\"rules\":[{\"field\":\"status\",\"operator\":\"eq\",\"value\":\"active\"\\},{\"field\":\"amount\",\"operator\":\"gt\",\"value\":10000000\\}]\\}'>",
+   "</kashi-filter-builder>"
+  ],
+  "description": "سازندهٔ فیلتر — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
  "Kashi <kashi-tour>": {
   "prefix": [
    "kashi-tour",
@@ -816,8 +913,8 @@
    "k-avatar"
   ],
   "body": [
-   "<kashi-avatar name=\"سارا محمدی\" color=\"auto\" status=\"online\"></kashi-avatar>",
-   "<kashi-avatar name=\"علی رضایی\" size=\"lg\" brand></kashi-avatar>",
+   "<kashi-avatar name=\"عطیه عبائیان\" color=\"auto\" status=\"online\"></kashi-avatar>",
+   "<kashi-avatar name=\"سپنتا پویا\" size=\"lg\" brand></kashi-avatar>",
    "<kashi-avatar-group max=\"3\">",
    "  <kashi-avatar name=\"مریم کاظمی\" color=\"auto\"></kashi-avatar>",
    "  <kashi-avatar name=\"رضا احمدی\" color=\"auto\"></kashi-avatar>",
@@ -1368,7 +1465,7 @@
    "k-bank-card"
   ],
   "body": [
-   "<kashi-bank-card number=\"6037991234567893\" holder=\"سارا محمدی\" expiry=\"08/05\" style=\"max-width: 22rem\"></kashi-bank-card>"
+   "<kashi-bank-card number=\"6037991234567893\" holder=\"عطیه عبائیان\" expiry=\"08/05\" style=\"max-width: 22rem\"></kashi-bank-card>"
   ],
   "description": "کارت بانکی — وب کامپوننت کاشی",
   "scope": "html,vue,svelte,astro,php,blade"

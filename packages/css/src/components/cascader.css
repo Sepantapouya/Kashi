@@ -1,0 +1,68 @@
+/* انتخاب سلسله‌مراتبی (Cascader) — یک فیلد برای استان ← شهر ← منطقه یا دسته‌بندی کالا
+ * <div class="k-combobox k-cascader"><div class="k-input"><input role="combobox" class="k-input__control">…</div>
+ *   <div class="k-cascader__popup">
+ *     <div class="k-cascader__columns"><ul role="listbox" class="k-cascader__column"><li role="option" class="k-option k-cascader__option">…</li></ul>…</div>
+ *     <ul role="listbox" class="k-cascader__results">…</ul>   (هنگام جستجو، مسیرهای کامل)
+ *   </div></div>
+ * گزینهٔ باز در هر ستون: data-expanded — در حال بارگذاری: aria-busy="true"
+ * متغیرها: --k-cascader-column-width  --k-cascader-height
+ */
+.k-cascader .k-input__control { text-overflow: ellipsis; }
+.k-cascader__popup {
+  position: absolute;
+  inset-block-start: calc(100% + 6px);
+  inset-inline-start: 0;
+  z-index: var(--k-z-dropdown);
+  display: flex;
+  flex-direction: column;
+  max-inline-size: min(100vw - 2rem, calc(var(--k-cascader-column-width, var(--k-cascader-column-width-default)) * 4));
+  overflow: hidden;
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-elevated);
+  box-shadow: var(--k-shadow-lg);
+  animation: k-pop-in var(--k-duration-fast) var(--k-ease-standard);
+}
+.k-cascader__popup[hidden] { display: none; }
+.k-cascader__columns { display: flex; overflow-x: auto; overscroll-behavior-inline: contain; }
+.k-cascader__column {
+  flex: 0 0 var(--k-cascader-column-width, var(--k-cascader-column-width-default));
+  block-size: var(--k-cascader-height, var(--k-cascader-height-default));
+  margin: 0;
+  padding: var(--k-space-1_5);
+  overflow-y: auto;
+  list-style: none;
+}
+.k-cascader__column + .k-cascader__column { border-inline-start: 1px solid var(--k-border-secondary); }
+.k-cascader__option { justify-content: space-between; }
+.k-cascader__option[data-expanded] { background: var(--k-bg-active); color: var(--k-text-primary); }
+.k-cascader__option[data-expanded][data-active] { background: var(--k-bg-hover); }
+.k-cascader__arrow { display: inline-grid; place-items: center; flex-shrink: 0; margin-inline-start: auto; color: var(--k-text-tertiary); }
+.k-cascader__arrow svg { inline-size: 1rem; block-size: 1rem; }
+/* فلش «زیرشاخه» به سمت ستون بعدی؛ در RTL به چپ */
+.k-cascader__arrow svg:dir(rtl) { scale: -1 1; }
+.k-cascader__option[aria-busy="true"] .k-cascader__arrow svg { display: none; }
+.k-cascader__results {
+  inline-size: max(100%, calc(var(--k-cascader-column-width, var(--k-cascader-column-width-default)) * 2));
+  max-block-size: var(--k-cascader-height, var(--k-cascader-height-default));
+  margin: 0;
+  padding: var(--k-space-1_5);
+  overflow-y: auto;
+  list-style: none;
+}
+.k-cascader__path { color: var(--k-text-tertiary); }
+.k-cascader__sep { margin-inline: var(--k-space-1); color: var(--k-text-quaternary); }
+.k-cascader__empty { padding: var(--k-space-6) var(--k-space-3); color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; }
+
+@media (max-width: 40rem) {
+  .k-cascader__popup { inset-inline: 0; max-inline-size: none; }
+  .k-cascader__column { flex-basis: min(var(--k-cascader-column-width, var(--k-cascader-column-width-default)), 60vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .k-cascader__popup { animation: none; }
+}
+@media (forced-colors: active) {
+  .k-cascader__popup { border-color: CanvasText; }
+  .k-cascader__option[data-expanded] { outline: 1px solid CanvasText; outline-offset: -1px; }
+  .k-cascader__option[data-active] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}

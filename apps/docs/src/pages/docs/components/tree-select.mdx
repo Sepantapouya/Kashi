@@ -1,0 +1,111 @@
+---
+layout: ../../../layouts/Docs.astro
+title: انتخاب درختی
+description: درخت در یک فهرست بازشو؛ انتخاب یک گره یا چند گره با چک‌باکس والد و فرزند، جستجو و بارگذاری زیرشاخه.
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import Vars from "../../../components/Vars.astro";
+import { TreeSelectDemo, TreeSelectMultipleDemo } from "../../../components/demos-data";
+
+```tsx
+import { TreeSelect, type TreeSelectNode } from "@kashi-ui/react";
+```
+
+## تک‌انتخابی
+
+هر گره، چه برگ و چه والد، انتخاب‌شدنی است (با `selectableParents={false}` فقط برگ‌ها). منطق پیمایش همان `TreeView` است و توابع `flattenTree` و `findTreeNode` از `@kashi-ui/react` صادر می‌شوند.
+
+<Demo html={false} code={`const org: TreeSelectNode[] = [
+  { id: "ceo", label: "مدیرعامل", children: [
+    { id: "sales", label: "فروش", meta: "۴۲ نفر", children: [
+      { id: "sales-east", label: "شرق کشور" },
+      { id: "sales-west", label: "غرب کشور" },
+    ] },
+    { id: "eng", label: "فنی", children: [
+      { id: "eng-web", label: "وب" },
+      { id: "eng-infra", label: "زیرساخت", disabled: true },
+    ] },
+  ] },
+];
+
+<TreeSelect label="واحد سازمانی" items={org} value={unit} onChange={setUnit}
+  defaultExpanded={["ceo", "eng"]} />`}>
+  <TreeSelectDemo client:load />
+</Demo>
+
+## چندتایی با چک‌باکس
+
+با `multiple` هر گره چک‌باکس دارد. تیک والد همهٔ فرزندان **فعال** را می‌زند و اگر همه تیک داشته باشند، همه را برمی‌دارد؛ والدی که بخشی از فرزندانش تیک دارد نیمه‌تیک است (`aria-checked="mixed"`). گرهٔ غیرفعال دست نمی‌خورد. انتخاب‌ها به‌شکل برچسب در فیلد نشان داده می‌شوند و با `maxTags` بقیه «+۲» می‌شوند.
+
+<Demo html={false} code={`<TreeSelect label="دسترسی به واحدها" multiple items={org} value={units} onChange={setUnits}
+  defaultExpanded={["ceo", "sales"]} maxTags={3} name="units" />`}>
+  <TreeSelectMultipleDemo client:load />
+</Demo>
+
+### چه چیزی در مقدار می‌آید: checkStrategy
+
+وقتی همهٔ فرزندان یک والد تیک دارند، مقدار سه شکل می‌تواند داشته باشد:
+
+| checkStrategy | مقدار برای «فروش» با همهٔ فرزندان | کاربرد |
+|---|---|---|
+| `"child"` (پیش‌فرض) | `["sales-east", "sales-west"]` | فقط برگ‌ها؛ ساده‌ترین برای سرور |
+| `"parent"` | `["sales"]` | والد کامل جای فرزندان؛ فرزند تازهٔ بعدی هم شامل می‌شود |
+| `"all"` | `["sales", "sales-east", "sales-west"]` | همه، برای سرورهایی که هر سطح را جدا بررسی می‌کنند |
+
+برای همین حساب‌ها توابع `treeCheckedLeaves`، `treeCheckState` و `treeCheckedValue` صادر می‌شوند تا سرور یا جدول همان منطق را داشته باشد.
+
+## جستجو و بارگذاری
+
+با تایپ، گره‌های جور با والدهایشان نشان داده می‌شوند (والدها برای دیدن نتیجه باز می‌شوند) و بخش جورشده برجسته است. `loadChildren(node)` برای گره‌ای صدا زده می‌شود که `children` و `isLeaf` ندارد؛ در این مدت گره `aria-busy` دارد و نتیجه نگه داشته می‌شود.
+
+<Props rows={[
+  ["items", "TreeSelectNode[]", "", "گره‌ها: { id, label, children?, isLeaf?, disabled?, meta?, keywords? }"],
+  ["multiple", "boolean", "false", "چند انتخاب با چک‌باکس"],
+  ["value / defaultValue", "string | string[] | null", "null", "تک‌انتخابی: شناسه؛ چندتایی: آرایه"],
+  ["onChange", "(value, nodes: TreeSelectNode[]) => void", "", "nodes گره‌های مقدار است"],
+  ["checkStrategy", "\"child\" | \"parent\" | \"all\"", "\"child\"", "شکل مقدار در چندتایی (جدول بالا)"],
+  ["selectableParents", "boolean", "true", "در تک‌انتخابی، والد هم انتخاب‌شدنی؛ false یعنی Enter روی والد بازش می‌کند"],
+  ["loadChildren", "(node) => Promise<TreeSelectNode[]>", "", "زیرشاخه هنگام باز شدن"],
+  ["defaultExpanded", "string[]", "[]", "گره‌های باز در شروع؛ مسیر مقدار هم باز می‌شود"],
+  ["searchable", "boolean", "true", "جستجو با تایپ"],
+  ["maxTags", "number", "", "بیشترین برچسب نمایش‌داده در چندتایی"],
+  ["label / hint / error", "ReactNode", "", "مثل Input"],
+  ["placeholder", "string", "«انتخاب کنید»", ""],
+  ["emptyMessage", "ReactNode", "«نتیجه‌ای پیدا نشد»", ""],
+  ["name", "string", "", "یک فیلد پنهان برای هر مقدار"],
+  ["required / disabled / readOnly", "boolean", "false", ""],
+  ["aria-label / id / className", "string", "", ""],
+]} />
+
+<Vars rows={[
+  ["--k-tree-indent", "1.25rem", "تورفتگی هر سطح (از TreeView)"],
+]} />
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>↓</kbd> / <kbd>↑</kbd> | باز کردن؛ گره بعد و قبل |
+| <kbd>←</kbd> (در RTL) | باز کردن گره، بعد رفتن به اولین فرزند |
+| <kbd>→</kbd> (در RTL) | بستن گره، بعد رفتن به والد |
+| <kbd>Home</kbd> / <kbd>End</kbd> | اولین و آخرین گره |
+| <kbd>Enter</kbd> | انتخاب (تک‌انتخابی می‌بندد) |
+| <kbd>Space</kbd> | تیک زدن یا برداشتن در چندتایی |
+| <kbd>Backspace</kbd> در فیلد خالی | حذف آخرین برچسب |
+| <kbd>Esc</kbd> | پاک کردن جستجو، بعد بستن؛ در تک‌انتخابی بسته، پاک کردن مقدار |
+
+در صفحه‌های چپ‌به‌راست جهت ← و → برعکس است.
+
+## دسترس‌پذیری
+
+- فیلد `role="combobox"` با `aria-haspopup="tree"` است و فوکوس در آن می‌ماند؛ گرهٔ فعال با `aria-activedescendant` خوانده می‌شود.
+- درخت الگوی Tree در WAI-ARIA است (`tree`، `treeitem`، `group`) با `aria-level` و `aria-expanded`. در تک‌انتخابی `aria-selected` و در چندتایی `aria-checked` با سه حالت `true`، `false` و `mixed` و `aria-multiselectable` روی درخت.
+- تعداد انتخاب‌ها («۲ مورد انتخاب شده») با `aria-describedby` به فیلد وصل است و افزودن و حذف با `aria-live` اعلام می‌شود. هر برچسب دکمهٔ حذف با نام گره دارد.
+- گرهٔ غیرفعال `aria-disabled` دارد؛ پیمایش می‌شود ولی انتخاب نمی‌شود.
+
+## راست‌به‌چپ و فارسی
+
+- تورفتگی سطح‌ها با `padding-inline-start` است و پیکان باز شدن در RTL رو به چپ؛ کلیدهای ← و → با جهت صفحه جابه‌جا می‌شوند.
+- جستجو «ي» و «ی»، «ك» و «ک» و نیم‌فاصله را یکی می‌گیرد؛ `keywords` برای نام دیگر یا انگلیسی هر گره است.
+- شمارش‌ها با ارقام فارسی و در `KashiProvider locale="en"` با ارقام لاتین و متن انگلیسی‌اند.

@@ -271,6 +271,79 @@ function buildData() {
     });
   }));
 
+  safe("DescriptionList", () => section(root, "Description list · فهرست توضیحات", "جفت‌های «برچسب: مقدار» برای جزئیات یک رکورد؛ چندستونی، با حاشیه یا ساده، کپی مقدار و «—» برای مقدار خالی.", (h) => {
+    const rows = [["مشتری", "سارا احمدی"], ["وضعیت", null, "badge"], ["مبلغ", "۱۲٬۵۰۰٬۰۰۰ تومان"], ["کد رهگیری", "58392017", "copy"], ["تاریخ ثبت", "۱۴۰۵/۰۹/۱۲"], ["کد تخفیف", "—", "empty"]];
+    componentSet(h, "Description list", {
+      axes: { Variant: ["Bordered", "Plain"], Layout: ["Horizontal", "Vertical"] },
+      build: (p) => {
+        const bordered = p.Variant === "Bordered";
+        const vertical = p.Layout === "Vertical";
+        const value = ([, v, kind]) => kind === "badge"
+          ? badge({ tone: "Success", label: "پرداخت‌شده", dot: true })
+          : F({ name: "Value", dir: "H", gap: "space/2", cross: "center" }, [
+            T(v, { style: "Text sm/Regular", color: kind === "empty" ? "text-quaternary" : "text-primary", name: "Text", ltr: kind === "copy" }),
+            kind === "copy" && I("copy", 16, "text-tertiary"),
+          ]);
+        const item = (r) => vertical
+          ? F({ name: "Item", dir: "V", gap: "space/1", p: bordered ? "space/3" : 0, w: "fill", stroke: bordered ? "border-secondary" : undefined }, [T(r[0], { style: "Text sm/Medium", color: "text-tertiary", name: "Label" }), value(r)])
+          : F({ name: "Item", dir: "H", gap: 0, w: "fill", stroke: bordered ? "border-secondary" : undefined }, [
+            F({ name: "Label", dir: "H", w: 144, py: "space/2.5", px: bordered ? "space/3" : 0, fill: bordered ? "bg-secondary" : undefined, cross: "center" }, [T(r[0], { style: "Text sm/Medium", color: "text-tertiary" })]),
+            F({ name: "Value cell", dir: "H", grow: true, py: "space/2.5", px: "space/3", cross: "center" }, [value(r)]),
+          ]);
+        const grid = [0, 2, 4].map((i) => F({ name: "Row", dir: "H", gap: bordered ? 0 : "space/6", w: "fill" }, [item(rows[i]), item(rows[i + 1])]));
+        return F({ name: "Description list", dir: "V", gap: "space/3", w: 640 }, [
+          T("سفارش ۱۴۰۵-۰۹۸۱", { style: "Text lg/Semibold", color: "text-primary", name: "Title" }),
+          F({ name: "List", dir: "V", gap: bordered ? 0 : "space/2", w: "fill", radius: bordered ? "radius/lg" : undefined, clip: bordered }, grid),
+        ]);
+      },
+      cols: 2,
+      docs: "description-list",
+    });
+  }));
+
+  safe("FilterBuilder", () => section(root, "Filter builder · سازندهٔ فیلتر", "«وضعیت = فعال و مبلغ > ۱۰ میلیون»؛ فیلد، عملگر و مقدار در هر شرط، گروه‌های «و» و «یا» و خلاصهٔ فارسی.", (h) => {
+    const sel = (text, w) => F({ name: "Select", dir: "H", gap: "space/2", h: 40, px: "input/padding", w, cross: "center", radius: "radius/md", fill: "bg-primary", stroke: "border-input", shadow: "Shadow/xs" }, [
+      T(text, { style: "Text md/Regular", color: "text-primary", grow: true, w: "fill", maxLines: 1 }), I("chevron-down", 20, "text-tertiary"),
+    ]);
+    const rule = (join, field, op, val, first) => F({ name: "Rule", dir: "H", gap: "space/2", w: "fill", cross: "center" }, [
+      T(first ? "" : join, { style: "Text sm/Medium", color: "text-tertiary", w: 24, name: "Join" }),
+      sel(field, 160), sel(op, 144),
+      val,
+      I("trash", 18, "text-tertiary"),
+    ]);
+    const seg = (on) => F({ name: "Combinator", dir: "H", gap: 2, p: 2, radius: "radius/md", fill: "bg-tertiary" }, ["همهٔ شرط‌ها", "دست‌کم یک شرط"].map((t, i) =>
+      F({ name: "Segment", dir: "H", px: "space/3", h: 28, cross: "center", radius: "radius/sm", fill: i === on ? "bg-primary" : undefined, shadow: i === on ? "Shadow/xs" : undefined }, [T(t, { style: "Text sm/Medium", color: i === on ? "text-primary" : "text-tertiary" })])));
+    componentSet(h, "Filter builder", {
+      axes: { State: ["Empty", "Rules", "Groups"] },
+      build: (p) => {
+        const actions = F({ name: "Actions", dir: "H", gap: "space/2" }, [
+          button({ variant: "Tertiary", size: "sm", label: "افزودن شرط", iconStart: "plus" }),
+          button({ variant: "Tertiary", size: "sm", label: "افزودن گروه", iconStart: "plus" }),
+        ]);
+        const kids = [];
+        if (p.State === "Empty") kids.push(T("هنوز شرطی نیست؛ «افزودن شرط» را بزنید.", { style: "Text sm/Regular", color: "text-tertiary" }));
+        else {
+          kids.push(seg(0));
+          kids.push(rule("و", "وضعیت", "برابر", sel("فعال", 200), true));
+          kids.push(rule("و", "مبلغ", "بیشتر از", inputBox({ text: "۱۰٬۰۰۰٬۰۰۰", w: 200, end: [T("تومان", { style: "Text sm/Regular", color: "text-tertiary" })] }), false));
+          if (p.State === "Groups") {
+            kids.push(F({ name: "Group", dir: "V", gap: "space/2", p: "space/3", w: "fill", radius: "radius/lg", fill: "bg-secondary", stroke: "border-secondary" }, [
+              seg(1),
+              rule("یا", "شهر", "برابر", inputBox({ text: "تهران", w: 200 }), true),
+              rule("یا", "تاریخ", "بین", F({ name: "Range", dir: "H", gap: "space/2", w: 200, cross: "center" }, [inputBox({ text: "۱۴۰۵/۰۹/۱۰", w: 92, ltr: true }), inputBox({ text: "۱۴۰۵/۱۰/۱۰", w: 92, ltr: true })]), false),
+            ]));
+          }
+        }
+        kids.push(actions);
+        const summary = p.State === "Empty" ? "بدون فیلتر" : p.State === "Rules" ? "وضعیت برابر فعال و مبلغ بیشتر از ۱۰ میلیون تومان" : "وضعیت برابر فعال و مبلغ بیشتر از ۱۰ میلیون تومان و (شهر برابر «تهران» یا تاریخ بین ۱۴۰۵/۰۹/۱۰ و ۱۴۰۵/۱۰/۱۰)";
+        kids.push(T(summary, { style: "Text sm/Regular", color: "text-secondary", w: "fill", name: "Summary" }));
+        return F({ name: "Filter builder", dir: "V", gap: "space/3", p: "space/4", w: 680, radius: "radius/xl", fill: "bg-primary", stroke: "border-secondary" }, kids);
+      },
+      cols: 1,
+      docs: "filter-builder",
+    });
+  }));
+
   safe("Accordion", () => section(root, "Accordion · آکاردئون", "نسخهٔ ۲: هر پرسش یک کارت نرم و جدا، بدون حاشیه؛ یک یا چند بخش باز. اندازهٔ sm، آیکون و توضیح، بخش غیرفعال.", (h) => {
     const item = (q, a, open, o = {}) => {
       const sm = o.size === "SM";

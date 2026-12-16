@@ -108,6 +108,8 @@ export const uid = (prefix: string) => `${prefix}-${(++counter).toString(36)}`;
 const ENTITIES: Record<string, string> = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" };
 /** متن امن برای قرار دادن در HTML */
 export const esc = (value: unknown) => String(value ?? "").replace(/[&<>"']/g, (c) => ENTITIES[c]);
+/** مقدار امن داخل انتخاب‌گر ویژگی ["..."]؛ CSS.escape در محیط‌های بدون CSS (SSR، happy-dom قدیمی) نیست */
+export const sel = (value: unknown) => String(value ?? "").replace(/["\\]/g, "\\$&");
 
 /** ویژگی بولی: حضورش یعنی true، مگر «false» */
 export const bool = (el: Element, name: string, fallback = false) => {

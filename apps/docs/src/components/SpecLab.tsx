@@ -2,7 +2,7 @@
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
-import { DateTimePicker, DiffViewer, EmojiPicker, EventCalendar, Gantt, HoverCard, ImageCropper, InfiniteScroll, Invoice, JsonViewer, MentionInput, Menubar, Result, SignaturePad, TableOfContents, Toggle, ToggleGroup, Toolbar, ToolbarSeparator, VirtualList, type GanttTask } from "@kashi-ui/react";
+import { Cascader, DateTimePicker, DescriptionList, DiffViewer, EmojiPicker, EventCalendar, FilterBuilder, Gantt, HoverCard, ImageCropper, InfiniteScroll, Invoice, JsonViewer, MentionInput, Menubar, Result, SignaturePad, TableOfContents, Toggle, ToggleGroup, Toolbar, ToolbarSeparator, TransferList, TreeSelect, VirtualList, type FilterField, type GanttTask } from "@kashi-ui/react";
 import { ActivityHeatmap, AddressForm, AppointmentPicker, BusinessHours, DateRangePicker, IranMap, KeyboardFixInput, MobileInput, NationalIdInput, PaymentReceipt, ProvinceSelect, BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "./LiteIcon";
@@ -263,10 +263,10 @@ FIXTURES.badge = {
 };
 
 FIXTURES.avatar = {
-  anatomy: <Avatar name="سارا احمدی" size="xl" status="online" />,
+  anatomy: <Avatar name="عطیه عبائیان" size="xl" status="online" />,
   states: {
-    sizes: row((["xs", "sm", "md", "lg", "xl", "2xl"] as const).map((z) => <Avatar key={z} name="سارا احمدی" size={z} />)),
-    status: row((["online", "busy", "away", "offline"] as const).map((st) => <Avatar key={st} name="سارا احمدی" size="lg" status={st} />)),
+    sizes: row((["xs", "sm", "md", "lg", "xl", "2xl"] as const).map((z) => <Avatar key={z} name="عطیه عبائیان" size={z} />)),
+    status: row((["online", "busy", "away", "offline"] as const).map((st) => <Avatar key={st} name="عطیه عبائیان" size="lg" status={st} />)),
     square: row(<Avatar name="کاشی" size="lg" square brand />),
     group: <AvatarGroup max={3}><Avatar name="سارا" /><Avatar name="علی" /><Avatar name="مریم" /><Avatar name="رضا" /><Avatar name="نگار" /></AvatarGroup>,
   },
@@ -639,6 +639,79 @@ FIXTURES["diff-viewer"] = { anatomy: diff(), states: { unified: diff(), split: d
 const LAB_JSON = { id: 12, status: "paid", customer: { name: "عطیه عبائیان", vip: true }, items: [{ sku: "KSH-101", qty: 2 }], coupon: null };
 const json = () => W("26rem", <JsonViewer title="GET /api/orders/12" data={LAB_JSON} defaultExpandDepth={2} />);
 FIXTURES["json-viewer"] = { anatomy: json(), states: { default: json(), invalid: W("26rem", <JsonViewer json="{ bad" title="ورودی" />), focus: json() }, motion: { keyboard: json() } };
+const DL_ITEMS = [
+  { label: "مشتری", value: "عطیه عبائیان" },
+  { label: "وضعیت", value: <Badge tone="success" dot>پرداخت‌شده</Badge> },
+  { label: "کد رهگیری", value: "۵۸۳۹۲۰۱۷", copyable: "58392017" },
+  { label: "کد تخفیف", value: null },
+];
+const dl = (extra: Record<string, unknown> = {}) => W("26rem", <DescriptionList title="سفارش ۱۴۰۵-۰۹۸۱" columns={2} variant="bordered" items={DL_ITEMS} {...extra} />);
+FIXTURES["description-list"] = {
+  anatomy: dl(),
+  states: { bordered: dl(), plain: dl({ variant: "plain" }), vertical: dl({ layout: "vertical" }), focus: dl() },
+  motion: { copy: dl() },
+};
+
+const PLACES = [
+  { value: "teh", label: "تهران", children: [{ value: "teh-c", label: "تهران", children: [{ value: "d1", label: "منطقهٔ ۱" }, { value: "d2", label: "منطقهٔ ۲" }, { value: "d3", label: "منطقهٔ ۳" }] }, { value: "shem", label: "شمیرانات" }, { value: "rey", label: "ری" }] },
+  { value: "isf", label: "اصفهان", children: [{ value: "isf-c", label: "اصفهان" }, { value: "kash", label: "کاشان" }] },
+  { value: "fars", label: "فارس", children: [{ value: "shiraz", label: "شیراز" }] },
+];
+const casc = (extra: Record<string, unknown> = {}) => W("20rem", <Cascader label="محل تحویل" options={PLACES} levelLabels={["استان", "شهر", "منطقه"]} {...extra} />);
+FIXTURES.cascader = {
+  anatomy: <OpenList sel="input">{casc({ defaultValue: ["teh", "shem"] })}</OpenList>,
+  states: { empty: casc(), value: casc({ defaultValue: ["isf", "kash"] }), focus: casc({ defaultValue: ["isf", "kash"] }), error: casc({ error: "محل تحویل را انتخاب کنید." }) },
+  motion: {
+    keyboard: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{casc()}</div>,
+    search: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{casc()}</div>,
+  },
+};
+
+const ORG = [
+  { id: "sales", label: "فروش", children: [{ id: "east", label: "شرق کشور" }, { id: "west", label: "غرب کشور" }, { id: "online", label: "فروش آنلاین" }] },
+  { id: "eng", label: "فنی", children: [{ id: "web", label: "وب" }, { id: "mobile", label: "موبایل" }] },
+  { id: "hr", label: "منابع انسانی" },
+];
+const tsel = (extra: Record<string, unknown> = {}) => W("20rem", <TreeSelect label="واحدها" items={ORG} multiple defaultValue={["east", "west"]} defaultExpanded={["sales"]} {...extra} />);
+FIXTURES["tree-select"] = {
+  anatomy: <OpenList sel="input">{tsel()}</OpenList>,
+  states: { single: tsel({ multiple: false, defaultValue: "web", label: "واحد" }), multiple: tsel(), focus: tsel(), error: tsel({ defaultValue: [], error: "دست‌کم یک واحد." }) },
+  motion: { check: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{tsel({ defaultValue: [] })}</div> },
+};
+
+const PERMS = [
+  { key: "o.read", label: "دیدن سفارش‌ها" }, { key: "o.edit", label: "ویرایش سفارش‌ها" }, { key: "o.refund", label: "بازپرداخت", description: "با تأیید مدیر مالی" },
+  { key: "p.read", label: "دیدن کالاها" }, { key: "p.edit", label: "ویرایش کالاها" }, { key: "u.manage", label: "مدیریت کاربران", disabled: true },
+];
+function TransferSelected() {
+  useEffect(() => {
+    const ul = document.querySelector<HTMLElement>("[data-lab-state=selected] [role=listbox]");
+    if (!ul) return;
+    ul.querySelectorAll<HTMLElement>("[role=option]").forEach((li, i) => i < 2 && li.click());
+  }, []);
+  return xfer();
+}
+const xfer = (extra: Record<string, unknown> = {}) => W("34rem", <TransferList aria-label="دسترسی‌های نقش" items={PERMS} defaultValue={["o.read", "p.read"]} titles={["همهٔ دسترسی‌ها", "دسترسی‌های نقش"]} height="11rem" {...extra} />);
+FIXTURES["transfer-list"] = {
+  anatomy: xfer(),
+  states: { default: xfer(), selected: <TransferSelected />, focus: xfer(), disabled: xfer({ disabled: true }) },
+  motion: { move: xfer() },
+};
+
+const FFIELDS: FilterField[] = [
+  { name: "status", label: "وضعیت", type: "select", options: [{ value: "active", label: "فعال" }, { value: "pending", label: "در انتظار" }] },
+  { name: "amount", label: "مبلغ", type: "money" },
+  { name: "date", label: "تاریخ", type: "date" },
+  { name: "city", label: "شهر", type: "text" },
+];
+const TWO = { combinator: "and" as const, rules: [{ field: "status", operator: "eq" as const, value: "active" }, { field: "amount", operator: "gt" as const, value: 10_000_000 }] };
+const NESTED = { combinator: "and" as const, rules: [{ field: "amount", operator: "gt" as const, value: 10_000_000 }, { combinator: "or" as const, rules: [{ field: "city", operator: "eq" as const, value: "تهران" }, { field: "status", operator: "eq" as const, value: "pending" }] }] };
+const fb = (extra: Record<string, unknown> = {}) => W("40rem", <FilterBuilder aria-label="فیلتر سفارش‌ها" fields={FFIELDS} {...extra} />);
+FIXTURES["filter-builder"] = {
+  anatomy: fb({ defaultValue: NESTED }),
+  states: { empty: fb(), rules: fb({ defaultValue: TWO }), groups: fb({ defaultValue: NESTED }), focus: fb({ defaultValue: TWO }) },
+  motion: { add: fb({ defaultValue: { combinator: "and", rules: [TWO.rules[0]] } }) },
+};
 
 const pane = (t: string) => <div style={{ display: "grid", placeItems: "center", blockSize: "100%", color: "var(--k-text-secondary)" }}>{t}</div>;
 const split = () => <div style={{ inlineSize: "26rem", border: "1px solid var(--k-border-secondary)", borderRadius: "var(--k-radius-lg)", overflow: "hidden" }}><Splitter label="تقسیم فهرست و پیش‌نمایش" height="9rem">{pane("فهرست")}{pane("پیش‌نمایش")}</Splitter></div>;
@@ -708,8 +781,8 @@ const sw2 = () => <SwatchGroup label="رنگ" options={SW} defaultValue={["teal"
 FIXTURES["swatch-group"] = { anatomy: sw2(), states: { default: sw2(), focus: sw2() }, motion: {} };
 
 const ORDERS = [
-  { id: "۱۲۴۵", customer: "سارا احمدی", total: 1_850_000, status: "ارسال شد" },
-  { id: "۱۲۴۴", customer: "علی رضایی", total: 420_000, status: "در انتظار" },
+  { id: "۱۲۴۵", customer: "عطیه عبائیان", total: 1_850_000, status: "ارسال شد" },
+  { id: "۱۲۴۴", customer: "سپنتا پویا", total: 420_000, status: "در انتظار" },
   { id: "۱۲۴۳", customer: "مریم کریمی", total: 3_100_000, status: "تحویل شد" },
 ];
 const ORDER_COLS = [
@@ -799,8 +872,8 @@ FIXTURES["fa-money"] = {
 };
 
 FIXTURES["fa-bank-card"] = {
-  anatomy: <BankCard number="6037991234567890" holder="سارا احمدی" />,
-  states: { banks: <div style={{ display: "grid", gap: "var(--k-space-3)" }}><BankCard number="6104337912345678" holder="علی رضایی" /><BankCard number="6219861012345678" holder="مریم کریمی" /></div> },
+  anatomy: <BankCard number="6037991234567890" holder="عطیه عبائیان" />,
+  states: { banks: <div style={{ display: "grid", gap: "var(--k-space-3)" }}><BankCard number="6104337912345678" holder="سپنتا پویا" /><BankCard number="6219861012345678" holder="مریم کریمی" /></div> },
   motion: {},
 };
 
@@ -944,7 +1017,7 @@ function TypedSignature() {
       setTimeout(() => {
         const input = document.querySelector<HTMLInputElement>("[data-lab-state=typed] .k-signature__typed-input");
         if (!input) return;
-        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "سارا محمدی");
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")!.set!.call(input, "عطیه عبائیان");
         input.dispatchEvent(new Event("input", { bubbles: true }));
       }, 60);
     }, 50);

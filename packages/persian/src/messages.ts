@@ -5,7 +5,7 @@
  */
 
 import {
-  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faJson,
+  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faJson,
 } from "./messages-fa.js";
 
 export type KashiLocale = "fa" | "en";
@@ -97,6 +97,11 @@ export const faMessages = {
   eventCalendar: faEventCalendar,
   diff: faDiff,
   json: faJson,
+  descriptionList: faDescriptionList,
+  cascader: faCascader,
+  treeSelect: faTreeSelect,
+  transfer: faTransfer,
+  filter: faFilter,
 };
 
 export type KashiMessages = typeof faMessages;
@@ -397,6 +402,31 @@ export const enMessages: KashiMessages = {
     label: "JSON viewer", expand: "Expand", collapse: "Collapse", expandAll: "Expand all", collapseAll: "Collapse all",
     items: (n) => `${n} ${n === "1" ? "item" : "items"}`, keys: (n) => `${n} ${n === "1" ? "key" : "keys"}`, copy: "Copy", copyPath: (p) => `Copy path ${p}`,
     copied: "Copied.", invalid: "Not valid JSON.",
+  },
+  descriptionList: { empty: "—", emptyLabel: "Not set", copy: (label) => `Copy ${label}`, copied: (label) => `${label} copied` },
+  cascader: {
+    placeholder: "Select", toggle: "Show options", level: (n) => `Level ${n}`, loading: "Loading…",
+    loadError: "Couldn't load the options; try again.", hasChildren: "has sub-options", selected: (path) => `${path} selected`, separator: " / ",
+  },
+  treeSelect: { placeholder: "Select", toggle: "Show tree", selected: (n) => `${n} selected`, more: (n) => `+${n}`, loading: "Loading…", loadError: "Couldn't load the children." },
+  transfer: {
+    source: "Available", target: "Selected", search: (title) => `Search ${title}`, selectAll: (title) => `Select all ${title}`,
+    count: (selected, total) => `${selected} of ${total}`, total: (n) => `${n} ${n === "1" ? "item" : "items"}`,
+    moveTo: (title) => `Move selected to ${title}`, moveAllTo: (title) => `Move all to ${title}`,
+    moved: (n, title) => `${n} ${n === "1" ? "item" : "items"} moved to “${title}”.`, empty: "Nothing here.",
+    instructions: "Press Space to select and Enter to move; Shift with the arrow keys selects several items.",
+  },
+  filter: {
+    label: "Filter", and: "and", or: "or", combinator: "Combine conditions", all: "All conditions", any: "Any condition",
+    addRule: "Add condition", addGroup: "Add group", remove: (name) => `Remove ${name}`, rule: (n) => `condition ${n}`, group: (n) => `group ${n}`,
+    field: "Field", operator: "Operator", value: "Value", from: "from", to: "to", pick: "Select",
+    empty: "No conditions yet; choose “Add condition”.", clear: "Clear all conditions", none: "No filter",
+    added: "Condition added.", cleared: "All conditions cleared.", removed: (name) => `${name} removed.`,
+    ops: {
+      eq: "is", neq: "is not", contains: "contains", notContains: "does not contain", startsWith: "starts with", endsWith: "ends with",
+      gt: "greater than", gte: "at least", lt: "less than", lte: "at most", between: "between", before: "before", after: "after",
+      in: "is any of", notIn: "is none of", empty: "is empty", notEmpty: "is not empty",
+    },
   },
 };
 

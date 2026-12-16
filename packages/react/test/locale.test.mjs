@@ -111,6 +111,13 @@ const CASES = {
   QRCodeTooLong: h(K.QRCode, { value: "x".repeat(4000) }),
   Scheduler: h(K.Scheduler, { events: [{ id: "1", title: "Meeting", start: new Date(2026, 10, 7, 9), end: new Date(2026, 10, 7, 10) }], date: day, now: day }),
   SchedulerDay: h(K.Scheduler, { events: [], date: day, now: day, view: "day" }),
+  DescriptionList: h(K.DescriptionList, { title: "Order", items: [{ label: "Code", value: "A-12", copyable: true }, { label: "Note", value: null }] }),
+  Cascader: h(K.Cascader, { label: "Place", options: [{ value: "a", label: "North", children: [{ value: "a1", label: "Hill" }] }], defaultValue: ["a", "a1"] }),
+  TreeSelect: h(K.TreeSelect, { label: "Units", multiple: true, items: [{ id: "a", label: "Sales", children: [{ id: "a1", label: "East" }] }], defaultValue: ["a1"] }),
+  TransferList: h(K.TransferList, { items: [{ key: "a", label: "Alpha" }, { key: "b", label: "Beta", disabled: true }], defaultValue: ["a"], showMoveAll: true }),
+  TransferEmpty: h(K.TransferList, { items: [] }),
+  FilterBuilder: h(K.FilterBuilder, { fields: [{ name: "status", label: "Status", type: "select", options: [{ value: "on", label: "On" }] }, { name: "amount", label: "Amount", type: "money" }, { name: "date", label: "Date", type: "date" }], defaultValue: { combinator: "and", rules: [{ field: "status", operator: "eq", value: "on" }, { field: "amount", operator: "between", value: [1000, null] }, { combinator: "or", rules: [{ field: "date", operator: "after", value: "2026-11-07" }] }] } }),
+  FilterEmpty: h(K.FilterBuilder, { fields: [{ name: "n", label: "Name", type: "text" }] }),
 };
 
 for (const [name, el] of Object.entries(CASES)) {
@@ -122,6 +129,10 @@ for (const [name, el] of Object.entries(CASES)) {
 }
 
 test('locale="en": متن‌های انگلیسی، ارقام لاتین و تاریخ شمسی به انگلیسی', () => {
+  assert.match(en(CASES.FilterBuilder), /Status is On and Amount between from 1 thousand Toman and Date after 1405\/08\/16/);
+  assert.match(en(CASES.FilterEmpty), /No filter/);
+  assert.match(en(CASES.DescriptionList), /aria-label="Copy Code"/);
+  assert.match(en(CASES.TransferList), /1 item|1 items/);
   assert.match(en(CASES.Calendar), /aria-label="Saturday, 16 Aban 1405"/);
   assert.match(en(CASES.Calendar), /Holiday/);
   assert.match(en(CASES.Money), /1,250,000/);

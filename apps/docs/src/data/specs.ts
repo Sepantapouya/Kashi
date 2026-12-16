@@ -116,7 +116,7 @@ export const SPECS: Record<string, Spec> = {
     ],
     motion: [
       { key: "toggle", label: "روشن و خاموش", desc: "دستگیره با منحنی فنری می‌رود و رنگ مسیر هم‌زمان عوض می‌شود؛ هنگام فشردن کش می‌آید.", steps: [["wait", 300], ["move", "[data-target]"], ["wait", 400], ["click", "[data-target]"], ["wait", 700], ["click", "[data-target]"], ["wait", 700]] },
-      { key: "keyboard", label: "کیبورد", desc: "Tab فوکوس، Space تغییر وضعیت.", steps: [["wait", 300], ["key", "Tab"], ["wait", 500], ["key", " "], ["wait", 700], ["key", "Tab"], ["wait", 400], ["key", " "], ["wait", 800]] },
+      { key: "keyboard", label: "کیبورد", desc: "Tab فوکوس، Space تغییر وضعیت.", steps: [["wait", 300], ["key", "Tab"], ["wait", 500], ["key", "Space"], ["wait", 700], ["key", "Tab"], ["wait", 400], ["key", "Space"], ["wait", 800]] },
     ],
     a11y: {
       role: "switch (عنصر بومی <input type=\"checkbox\" role=\"switch\">)",
@@ -1215,6 +1215,124 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-tree__row",
     },
   },
+  "/docs/components/description-list/": {
+    parts: [
+      { name: "عنوان", sel: ".k-dl__title", pin: { side: "top", at: 0.2 }, desc: "سرتیتر با سطح قابل تنظیم؛ بخش با aria-labelledby به آن نام می‌گیرد.", css: [".k-dl__title"], measure: ["font-size", "color"] },
+      { name: "برچسب", sel: ".k-dl__item:first-child .k-dl__label", pin: { side: "top", at: 0.7 }, desc: "dt با پهنای ثابت در چینش افقی.", css: [".k-dl__label"], measure: ["width", "font-size", "color", "bg"], contrast: true },
+      { name: "مقدار", sel: ".k-dl__item:first-child .k-dl__value", pin: { side: "bottom", at: 0.5 }, desc: "dd؛ متن یا هر محتوای React مثل نشان و مبلغ.", css: [".k-dl__value"], measure: ["padding-inline", "font-size", "color"], contrast: true },
+      { name: "دکمهٔ کپی", sel: ".k-dl__copy", pin: { side: "bottom" }, desc: "نام دکمه «کپی کد رهگیری»؛ نتیجه با aria-live اعلام می‌شود.", css: [".k-dl__copy"], measure: ["width", "height", "radius"] },
+      { name: "مقدار خالی", sel: ".k-dl__empty", pin: { side: "bottom", at: 0.8 }, desc: "«—» برای چشم و «ثبت نشده» برای صفحه‌خوان.", css: [".k-dl__empty"], measure: ["color"] },
+    ],
+    states: [
+      { key: "bordered", label: "با حاشیه", desc: "variant=bordered با زمینهٔ برچسب." },
+      { key: "plain", label: "ساده", desc: "بدون حاشیه؛ برای کارت و پنل کناری." },
+      { key: "vertical", label: "عمودی", desc: "برچسب بالای مقدار؛ برای ستون‌های باریک." },
+      { key: "focus", label: "فوکوس کیبورد", desc: "حلقهٔ برند دور دکمهٔ کپی.", act: "focus" },
+    ],
+    motion: [
+      { key: "copy", label: "کپی مقدار", desc: "کلیک یا Enter روی دکمه مقدار را کپی می‌کند؛ آیکون تیک می‌شود و «کد رهگیری کپی شد» اعلام می‌شود.", steps: [["wait", 300], ["move", ".k-dl__copy"], ["wait", 300], ["click", ".k-dl__copy"], ["wait", 1200]] },
+    ],
+    a11y: {
+      role: "section با نام از عنوان، dl/dt/dd بومی",
+      keyboard: [["Tab", "رفتن به دکمه‌های کپی"], ["Enter / Space", "کپی مقدار"]],
+      sr: ["هر جفت به‌شکل «اصطلاح و تعریف» خوانده می‌شود.", "مقدار خالی «ثبت نشده» خوانده می‌شود، نه خط تیره.", "کپی موفق با aria-live اعلام می‌شود."],
+      target: ".k-dl__copy",
+    },
+  },
+  "/docs/components/cascader/": {
+    parts: [
+      { name: "فیلد", sel: ".k-cascader .k-input", pin: { side: "top", at: 0.3 }, desc: "role=combobox با aria-haspopup=listbox؛ مسیر کامل با «/» نشان داده می‌شود.", css: [".k-input"], measure: ["height", "padding-inline", "radius", "border"] },
+      { name: "ستون", sel: ".k-cascader__column:first-child", pin: { side: "bottom", at: 0.2 }, desc: "هر سطح یک listbox با نام سطح («استان»).", css: [".k-cascader__column"], measure: ["width", "height", "border"] },
+      { name: "گزینهٔ باز", sel: ".k-cascader__option[data-expanded]", pin: { side: "top", at: 0.6 }, desc: "والدی که ستون بعدی را باز کرده؛ صفحه‌خوان «زیرشاخه دارد» می‌خواند.", css: [".k-cascader__option"], measure: ["height", "bg", "color"], contrast: true },
+      { name: "پیکان", sel: ".k-cascader__arrow", pin: { side: "bottom", at: 0.7 }, desc: "در RTL رو به چپ، به سمت ستون بعد.", css: [".k-cascader__arrow"], measure: ["width", "color"] },
+    ],
+    states: [
+      { key: "empty", label: "خالی", desc: "متن راهنما." },
+      { key: "value", label: "با مقدار", desc: "مسیر کامل «اصفهان / کاشان»." },
+      FOCUS,
+      { key: "error", label: "خطا", desc: "پیام زیر فیلد با aria-describedby." },
+    ],
+    motion: [
+      { key: "keyboard", label: "پیمایش ستون‌ها", desc: "↓ باز می‌کند و حرکت می‌دهد؛ در RTL ← به ستون بعد می‌رود و Enter برگ را انتخاب می‌کند.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["wait", 400], ["key", "ArrowDown"], ["wait", 300], ["key", "ArrowLeft"], ["wait", 400], ["key", "ArrowDown"], ["wait", 300], ["key", "ArrowLeft"], ["wait", 400], ["key", "Enter"], ["wait", 900]] },
+      { key: "search", label: "جستجو در همهٔ سطح‌ها", desc: "نوشتن نام شهر مسیرهای جور را با بخش برجسته نشان می‌دهد.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["wait", 300], ["type", "کاش"], ["wait", 700], ["key", "Enter"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "combobox با یک listbox برای هر سطح",
+      keyboard: [["↓ ↑", "باز کردن و حرکت در ستون"], ["← (RTL) / → (LTR)", "رفتن به زیرشاخه (و بارگذاری آن)"], ["→ (RTL) / ← (LTR)", "برگشت به والد"], ["Home / End", "اولین و آخرین گزینهٔ ستون"], ["Enter", "انتخاب برگ، یا باز کردن والد"], ["Esc", "بستن؛ در فیلد بسته، پاک کردن"]],
+      sr: ["گزینهٔ فعال با aria-activedescendant خوانده می‌شود و فوکوس در فیلد می‌ماند.", "بارگذاری، تعداد نتیجه‌ها و انتخاب با aria-live اعلام می‌شود.", "در نتیجه‌های جستجو، مسیر با ویرگول خوانده می‌شود، نه «/»."],
+      target: ".k-cascader .k-input",
+    },
+  },
+  "/docs/components/tree-select/": {
+    parts: [
+      { name: "فیلد", sel: ".k-tree-select .k-tag-input, .k-tree-select .k-input", pin: { side: "top", at: 0.3 }, desc: "role=combobox با aria-haspopup=tree؛ در چندتایی برچسب‌ها و شمارش.", css: [".k-tag-input"], measure: ["height", "padding-inline", "radius", "border"] },
+      { name: "درخت", sel: ".k-tree-select__tree", pin: { side: "bottom", at: 0.15 }, desc: "role=tree با aria-multiselectable در چندتایی.", css: [".k-tree-select__tree"], measure: ["height", "radius", "bg"] },
+      { name: "چک‌باکس نیمه", sel: "[aria-checked=mixed] > .k-tree__row .k-tree-select__box", pin: { side: "top", at: 0.7 }, desc: "aria-checked=mixed وقتی بخشی از فرزندان تیک دارند.", css: [".k-tree-select__box"], measure: ["width", "radius", "bg"] },
+      { name: "برگ تیک‌خورده", sel: "[aria-checked=true] > .k-tree__row", pin: { side: "bottom", at: 0.6 }, desc: "aria-checked=true.", css: [".k-tree__row"], measure: ["height", "padding-inline"] },
+    ],
+    states: [
+      { key: "single", label: "تک‌انتخابی", desc: "گرهٔ انتخاب‌شده با مسیر باز." },
+      { key: "multiple", label: "چندتایی", desc: "دو برگ تیک‌خورده و والد نیمه." },
+      FOCUS,
+      { key: "error", label: "خطا", desc: "پیام زیر فیلد." },
+    ],
+    motion: [
+      { key: "check", label: "تیک والد و فرزند", desc: "Space گره را تیک می‌زند؛ تیک والد همهٔ فرزندان فعال را می‌زند و دوباره همه را برمی‌دارد.", steps: [["wait", 300], ["move", "input"], ["click", "input"], ["wait", 400], ["key", "ArrowDown"], ["wait", 300], ["key", "Space"], ["wait", 500], ["key", "Home"], ["wait", 300], ["key", "Space"], ["wait", 600], ["key", "Space"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "combobox با درخت (tree، treeitem، group)",
+      keyboard: [["↓ ↑", "گره بعد و قبل"], ["← (RTL) / → (LTR)", "باز کردن و رفتن به فرزند"], ["→ (RTL) / ← (LTR)", "بستن و رفتن به والد"], ["Home / End", "اولین و آخرین گره"], ["Enter", "انتخاب (تک‌انتخابی می‌بندد)"], ["Space", "تیک زدن در چندتایی"], ["Backspace", "در فیلد خالی، حذف آخرین برچسب"], ["Esc", "پاک کردن جستجو، بعد بستن"]],
+      sr: ["aria-level، aria-expanded و aria-checked (true، false، mixed) خوانده می‌شود.", "تعداد انتخاب‌ها با aria-describedby به فیلد وصل است.", "زیرشاخهٔ در حال بارگذاری aria-busy دارد."],
+      target: ".k-tree-select .k-tag-input",
+    },
+  },
+  "/docs/components/transfer-list/": {
+    parts: [
+      { name: "سرتیتر فهرست", sel: ".k-transfer__panel:first-child .k-transfer__header", pin: { side: "top", at: 0.3 }, desc: "انتخاب همه، عنوان و شمارش («۲ از ۶»).", css: [".k-transfer__header"], measure: ["height", "padding-inline", "bg"] },
+      { name: "جستجو", sel: ".k-transfer__panel:first-child .k-transfer__search", pin: { side: "top", at: 0.7 }, desc: "جستجو فقط در همان فهرست.", css: [".k-transfer__search"], measure: ["padding-inline"] },
+      { name: "فهرست", sel: ".k-transfer__panel:first-child .k-transfer__list", pin: { side: "bottom", at: 0.3 }, desc: "listbox چندانتخابی با aria-activedescendant.", css: [".k-transfer__list"], measure: ["height"] },
+      { name: "دکمه‌های انتقال", sel: ".k-transfer__actions", pin: { side: "bottom" }, desc: "پیکان‌ها در RTL برعکس می‌شوند؛ بی‌انتخاب غیرفعال‌اند.", css: [".k-transfer__actions"], measure: ["gap"] },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "دو مورد در فهرست دوم." },
+      { key: "selected", label: "با انتخاب", desc: "دو مورد انتخاب‌شده و دکمهٔ انتقال فعال." },
+      FOCUS,
+      { key: "disabled", label: "غیرفعال", desc: "همهٔ کنترل‌ها غیرفعال." },
+    ],
+    motion: [
+      { key: "move", label: "انتخاب و انتقال", desc: "Space انتخاب می‌کند، Shift+↓ بازه می‌سازد و Enter منتقل می‌کند؛ نتیجه اعلام می‌شود.", steps: [["wait", 300], ["key", "Tab"], ["key", "Tab"], ["key", "Tab"], ["wait", 400], ["key", "Space"], ["wait", 300], ["key", "Shift+ArrowDown"], ["wait", 400], ["key", "Enter"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "دو listbox چندانتخابی در یک group",
+      keyboard: [["↓ ↑", "مورد بعد و قبل"], ["Shift + ↓ ↑", "انتخاب بازه"], ["Space", "انتخاب یا لغو"], ["Ctrl / ⌘ + A", "انتخاب همه (با «ش» در صفحه‌کلید فارسی هم)"], ["Enter", "انتقال انتخاب‌ها به فهرست دیگر"], ["Home / End", "اولین و آخرین مورد"]],
+      sr: ["راهنمای کلیدها با aria-describedby به هر فهرست وصل است.", "انتقال («۲ مورد به دسترسی‌های نقش منتقل شد») با aria-live اعلام می‌شود.", "مورد غیرفعال aria-disabled دارد و پیمایش می‌شود ولی انتخاب نمی‌شود."],
+      target: ".k-transfer__list",
+    },
+  },
+  "/docs/components/filter-builder/": {
+    parts: [
+      { name: "ترکیب", sel: ".k-filter__head", pin: { side: "top", at: 0.2 }, desc: "«همهٔ شرط‌ها» (و) یا «دست‌کم یک شرط» (یا)؛ radiogroup.", css: [".k-filter__head"], measure: ["gap"] },
+      { name: "شرط", sel: ".k-filter__rule:first-child .k-filter__controls", pin: { side: "top", at: 0.6 }, desc: "group با نام «شرط ۱»: فیلد، عملگر و مقدار.", css: [".k-filter__controls"], measure: ["gap"] },
+      { name: "پیوند", sel: ".k-filter__rule:nth-child(2) .k-filter__join", pin: { side: "bottom", at: 0.2 }, desc: "«و» یا «یا» بین شرط‌ها؛ برای صفحه‌خوان پنهان است چون ترکیب در خلاصه می‌آید.", css: [".k-filter__join"], measure: ["font-size", "color"] },
+      { name: "گروه تودرتو", sel: ".k-filter__group[data-depth='1']", pin: { side: "bottom", at: 0.5 }, desc: "گروه با حاشیه و تورفتگی؛ ترکیب جدا.", css: [".k-filter__group"], measure: ["padding-inline", "radius", "border", "bg"] },
+      { name: "خلاصه", sel: ".k-filter__summary", pin: { side: "bottom", at: 0.8 }, desc: "جملهٔ فارسی فیلتر؛ با aria-describedby به سازنده وصل است.", css: [".k-filter__summary"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "empty", label: "خالی", desc: "«هنوز شرطی نیست» و دکمهٔ افزودن." },
+      { key: "rules", label: "دو شرط", desc: "«وضعیت = فعال و مبلغ > ۱۰ میلیون»." },
+      { key: "groups", label: "گروه تودرتو", desc: "بازهٔ تاریخ شمسی و گروه «یا»." },
+      FOCUS,
+    ],
+    motion: [
+      { key: "add", label: "افزودن شرط", desc: "«افزودن شرط» ردیف تازه می‌سازد و فوکوس به فیلدش می‌رود؛ با هر تغییر خلاصه به‌روز می‌شود.", steps: [["wait", 300], ["move", ".k-filter__actions .k-btn"], ["wait", 300], ["click", ".k-filter__actions .k-btn"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "group برای سازنده، هر گروه و هر شرط؛ کنترل‌های بومی",
+      keyboard: [["Tab", "حرکت بین فیلد، عملگر، مقدار و دکمه‌ها"], ["↓ ↑", "در فهرست فیلد و عملگر"], ["Space / Enter", "تراشه‌های «یکی از» و دکمه‌ها"], ["← →", "جابه‌جایی «و» و «یا»"]],
+      sr: ["هر شرط نام «شرط ۲» دارد و دکمهٔ حذفش «حذف شرط ۲».", "افزودن و حذف با aria-live اعلام می‌شود و فوکوس به جای منطقی می‌رود.", "خلاصهٔ فارسی کل فیلتر توضیح سازنده است."],
+      target: ".k-filter__field select",
+    },
+  },
   "/docs/components/splitter/": {
     parts: [
       { name: "پنل اول", sel: ".k-splitter__pane:first-child", pin: { side: "top", at: 0.5 }, desc: "در RTL سمت راست؛ اندازه با درصد.", css: [".k-splitter__pane"], measure: [] },
@@ -1343,7 +1461,7 @@ export const SPECS: Record<string, Spec> = {
       FOCUS,
     ],
     motion: [
-      { key: "edit", label: "ویرایش", desc: "کلیک فیلد را باز می‌کند؛ Enter ذخیره و Esc لغو.", steps: [["wait", 300], ["move", ".k-inline-edit__view"], ["click", ".k-inline-edit__view"], ["wait", 400], ["key", "ControlOrMeta+a"], ["type", "سارا احمدی"], ["wait", 300], ["key", "Enter"], ["wait", 900]] },
+      { key: "edit", label: "ویرایش", desc: "کلیک فیلد را باز می‌کند؛ Enter ذخیره و Esc لغو.", steps: [["wait", 300], ["move", ".k-inline-edit__view"], ["click", ".k-inline-edit__view"], ["wait", 400], ["key", "ControlOrMeta+a"], ["type", "عطیه عبائیان"], ["wait", 300], ["key", "Enter"], ["wait", 900]] },
     ],
     a11y: {
       role: "button در حالت نمایش، textbox در حالت ویرایش",
@@ -1450,7 +1568,7 @@ export const SPECS: Record<string, Spec> = {
       { key: "disabled", label: "غیرفعال", desc: "بدون ابزار و حالت‌ها." },
     ],
     motion: [
-      { key: "type", label: "تایپ امضا", desc: "انتخاب «تایپ امضا» و نوشتن نام؛ تصویر خروجی همان لحظه ساخته می‌شود.", steps: [["wait", 300], ["move", "[data-target]"], ["click", "[data-target]"], ["wait", 400], ["click", ".k-signature__typed-input"], ["type", "سارا محمدی"], ["wait", 900]] },
+      { key: "type", label: "تایپ امضا", desc: "انتخاب «تایپ امضا» و نوشتن نام؛ تصویر خروجی همان لحظه ساخته می‌شود.", steps: [["wait", 300], ["move", "[data-target]"], ["click", "[data-target]"], ["wait", 400], ["click", ".k-signature__typed-input"], ["type", "عطیه عبائیان"], ["wait", 900]] },
     ],
     a11y: {
       role: "canvas با role=img و نام «کادر امضا»؛ حالت تایپ یک فیلد متنی",
@@ -2032,7 +2150,7 @@ export const SPECS: Record<string, Spec> = {
     ],
     states: [{ key: "board", label: "تخته", desc: "سه ستون." }],
     motion: [
-      { key: "keyboard", label: "جابه‌جایی با کیبورد", desc: "Space برمی‌دارد، فلش‌ها جابه‌جا می‌کنند (بین ستون‌ها هم)، Space دوباره می‌گذارد و Esc لغو می‌کند؛ هر حرکت اعلام می‌شود.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", " "], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", "ArrowLeft"], ["wait", 600], ["key", " "], ["wait", 900]] },
+      { key: "keyboard", label: "جابه‌جایی با کیبورد", desc: "Space برمی‌دارد، فلش‌ها جابه‌جا می‌کنند (بین ستون‌ها هم)، Space دوباره می‌گذارد و Esc لغو می‌کند؛ هر حرکت اعلام می‌شود.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "Space"], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", "ArrowLeft"], ["wait", 600], ["key", "Space"], ["wait", 900]] },
     ],
     a11y: {
       role: "ستون‌ها فهرست؛ کارت‌ها فوکوس‌پذیر با توضیح کشیدن",
@@ -2078,7 +2196,7 @@ export const SPECS: Record<string, Spec> = {
     ],
     states: [{ key: "list", label: "فهرست", desc: "چهار مورد." }, FOCUS],
     motion: [
-      { key: "keyboard", label: "جابه‌جایی با کیبورد", desc: "Space برمی‌دارد، ↑↓ جابه‌جا می‌کند، Space می‌گذارد؛ Esc لغو.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", " "], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", " "], ["wait", 900]] },
+      { key: "keyboard", label: "جابه‌جایی با کیبورد", desc: "Space برمی‌دارد، ↑↓ جابه‌جا می‌کند، Space می‌گذارد؛ Esc لغو.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "Space"], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", "Space"], ["wait", 900]] },
     ],
     a11y: {
       role: "فهرست با موردهای فوکوس‌پذیر",

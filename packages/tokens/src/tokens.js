@@ -197,8 +197,14 @@ export const component = {
   chat: { height: "32rem" },
   // ارتفاع خط متن کنار چک‌باکس، رادیو و سوییچ (.k-check) تا متن با کنترل هم‌تراز شود
   check: { "line-height": "1.25rem" },
+  // پهنای هر ستون و ارتفاع پنجرهٔ انتخاب سلسله‌مراتبی
+  cascader: { "column-width": "12rem", height: "17rem" },
   checkbox: { size: { md: "1.125rem", lg: "1.25rem" }, radius: r(0.3125) },
   clock: { size: "16rem" },
+  // فهرست مشخصات: پهنای ستون برچسب در چیدمان افقی
+  dl: { "label-width": "9rem" },
+  // سازندهٔ فیلتر: پهنای فیلد و عملگر در هر شرط، و تورفتگی گروه تودرتو
+  filter: { "field-width": "10rem", "operator-width": "9rem", indent: "1.25rem" },
   // ارتفاع صحنهٔ برش تصویر
   cropper: { height: "20rem" },
   // md: دیالوگ وسط صفحه؛ lg: دیالوگ پایین و شیت
@@ -257,6 +263,8 @@ export const component = {
   toggle: { size: { sm: "2rem", md: "2.5rem" } },
   toast: { width: "24rem" },
   tooltip: { "max-width": "16rem" },
+  // ارتفاع هر فهرست در انتقال‌دهنده
+  transfer: { height: "17rem" },
   tree: { indent: "1.25rem", "row-height": "2.25rem" },
   // ارتفاع پیش‌فرض فهرست مجازی
   vlist: { height: "24rem" },

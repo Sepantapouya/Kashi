@@ -38,8 +38,8 @@
   ],
   "body": [
    "<Avatar name=\"سپنتا پویا\" src=\"/images/sepanta-pouya.jpg\" size=\"lg\" />",
-   "<Avatar name=\"سارا احمدی\" size=\"lg\" />",
-   "<Avatar name=\"علی رضایی\" size=\"lg\" brand />",
+   "<Avatar name=\"عطیه عبائیان\" size=\"lg\" />",
+   "<Avatar name=\"سپنتا پویا\" size=\"lg\" brand />",
    "<Avatar name=\"کاشی\" size=\"lg\" square />"
   ],
   "description": "آواتار — نمایش تصویر یا حروف اول یک شخص، با وضعیت حضور و گروه‌بندی.",
@@ -196,6 +196,32 @@
    "</Carousel>"
   ],
   "description": "کاروسل — نمایش چند کارت یا تصویر در یک ردیف قابل‌پیمایش، مثل محصولات پیشنهادی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Cascader": {
+  "prefix": [
+   "k-cascader",
+   "kashi cascader",
+   "<Cascader"
+  ],
+  "body": [
+   "import { PROVINCES, getCities \\} from \"@kashi-ui/persian\";",
+   "",
+   "const options: CascaderOption[] = PROVINCES.map((p) => ({",
+   "  value: p.name,",
+   "  label: p.name,",
+   "  children: getCities(p.name).map((c) => ({ value: c, label: c, isLeaf: c !== \"تهران\" \\})),",
+   "\\}));",
+   "",
+   "const loadDistricts = async (city: CascaderOption) => {",
+   "  const res = await fetch(`/api/districts?city=\\${city.value\\}`);",
+   "  return (await res.json()) as CascaderOption[];",
+   "\\};",
+   "",
+   "<Cascader label=\"محل تحویل\" options={options\\} loadChildren={loadDistricts\\}",
+   "  levelLabels={[\"استان\", \"شهر\", \"منطقه\"]\\} value={place\\} onChange={setPlace\\} name=\"place\" />"
+  ],
+  "description": "انتخاب سلسله‌مراتبی — انتخاب یک مسیر از داده‌ای چندسطحی مثل استان، شهر و منطقه؛ ستون‌های کنار هم، جستجو در همهٔ سطح‌ها و بارگذاری زیرشاخه هنگام نیاز.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi BarChart": {
@@ -414,6 +440,31 @@
   "description": "تاریخ و ساعت — تاریخ شمسی و ساعت با هم برای نوبت‌دهی و رزرو؛ دو فیلد زیر یک fieldset، ساعت کاری و مقدار Date.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi DescriptionList": {
+  "prefix": [
+   "k-description-list",
+   "kashi description-list",
+   "<DescriptionList"
+  ],
+  "body": [
+   "<DescriptionList",
+   "  title=\"سفارش ۱۴۰۵-۰۹۸۱\"",
+   "  variant=\"bordered\"",
+   "  columns={3\\}",
+   "  items={[",
+   "    { label: \"مشتری\", value: \"عطیه عبائیان\" \\},",
+   "    { label: \"وضعیت\", value: <Badge tone=\"success\" dot>پرداخت‌شده</Badge> \\},",
+   "    { label: \"مبلغ\", value: <Money value={12_500_000\\} /> \\},",
+   "    { label: \"کد رهگیری\", value: \"۵۸۳۹۲۰۱۷\", copyable: \"58392017\" \\},",
+   "    { label: \"تاریخ ثبت\", value: \"۱۴۰۵/۰۹/۱۲\" \\},",
+   "    { label: \"کد تخفیف\", value: null \\},",
+   "    { label: \"نشانی\", value: \"تهران، خیابان ولیعصر، …\", span: \"full\" \\},",
+   "  ]\\}",
+   "/>"
+  ],
+  "description": "فهرست توضیحات — جفت‌های «برچسب: مقدار» برای جزئیات یک رکورد؛ چندستونی، با حاشیه یا ساده، کپی مقدار و نشانهٔ مقدار خالی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi Dialog": {
   "prefix": [
    "k-dialog",
@@ -567,6 +618,37 @@
   "description": "آپلود فایل — کشیدن و رها کردن یا انتخاب فایل، با بررسی نوع و حجم و نوار پیشرفت هر فایل.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi FilterBuilder": {
+  "prefix": [
+   "k-filter-builder",
+   "kashi filter-builder",
+   "<FilterBuilder"
+  ],
+  "body": [
+   "const fields: FilterField[] = [",
+   "  { name: \"status\", label: \"وضعیت\", type: \"select\", options: [",
+   "    { value: \"active\", label: \"فعال\" \\}, { value: \"pending\", label: \"در انتظار\" \\}, { value: \"cancelled\", label: \"لغوشده\" \\},",
+   "  ] \\},",
+   "  { name: \"amount\", label: \"مبلغ\", type: \"money\" \\},",
+   "  { name: \"date\", label: \"تاریخ\", type: \"date\" \\},",
+   "  { name: \"customer\", label: \"مشتری\", type: \"text\" \\},",
+   "];",
+   "",
+   "const [filter, setFilter] = useState<FilterGroup>({",
+   "  combinator: \"and\",",
+   "  rules: [",
+   "    { field: \"status\", operator: \"eq\", value: \"active\" \\},",
+   "    { field: \"amount\", operator: \"gt\", value: 10_000_000 \\},",
+   "  ],",
+   "\\});",
+   "const rows = useMemo(() => orders.filter((o) => matchFilter(o, filter, fields)), [filter]);",
+   "",
+   "<FilterBuilder aria-label=\"فیلتر سفارش‌ها\" fields={fields\\} value={filter\\} onChange={setFilter\\} />",
+   "<DataTable caption={`سفارش‌ها: \\${rows.length\\} از \\${orders.length\\}\\\\"
+  ],
+  "description": "سازندهٔ فیلتر — ساختن شرط‌هایی مثل «وضعیت = فعال و مبلغ > ۱۰ میلیون» با گروه‌های «و» و «یا»؛ متن، عدد و مبلغ، تاریخ شمسی و گزینه، با مقدار JSON که جدول را فیلتر می‌کند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi Gallery": {
   "prefix": [
    "k-gallery",
@@ -682,7 +764,7 @@
    "<Input"
   ],
   "body": [
-   "<Input label=\"نام و نام خانوادگی\" placeholder=\"مثلاً سارا احمدی\" hint=\"همان‌طور که در کارت ملی آمده است.\" required />"
+   "<Input label=\"نام و نام خانوادگی\" placeholder=\"مثلاً عطیه عبائیان\" hint=\"همان‌طور که در کارت ملی آمده است.\" required />"
   ],
   "description": "ورودی — فیلد متن تک‌خطی و چندخطی، با برچسب، متن راهنما، پیام خطا و افزونه.",
   "scope": "javascriptreact,typescriptreact"
@@ -1337,7 +1419,7 @@
   ],
   "body": [
    "<Timeline items={[",
-   "  { title: <><strong>سارا محمدی</strong> سفارش را تأیید کرد</>, time: new Date(…), tone: \"success\", icon: <CheckIcon /> \\},",
+   "  { title: <><strong>عطیه عبائیان</strong> سفارش را تأیید کرد</>, time: new Date(…), tone: \"success\", icon: <CheckIcon /> \\},",
    "  { title: <><strong>رضا کریمی</strong> نظر گذاشت</>, time: new Date(…), icon: <Avatar name=\"رضا کریمی\" size=\"sm\" />,",
    "    content: \"بسته‌بندی را دوبل کنید؛ کالا شکستنی است.\" \\},",
    "  { title: \"سفارش ثبت شد\", time: \"۱۲ آبان، ۱۰:۲۰\" \\},",
@@ -1453,6 +1535,71 @@
    "]\\} />"
   ],
   "description": "تور معرفی — معرفی بخش‌های تازهٔ محصول به کاربر، مرحله به مرحله، با روشن کردن همان بخش.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi TransferList": {
+  "prefix": [
+   "k-transfer-list",
+   "kashi transfer-list",
+   "<TransferList"
+  ],
+  "body": [
+   "import { useState \\} from \"react\";",
+   "import { TransferList, type TransferItem \\} from \"@kashi-ui/react\";",
+   "",
+   "const permissions: TransferItem[] = [",
+   "  { key: \"orders.read\", label: \"دیدن سفارش‌ها\" \\},",
+   "  { key: \"orders.edit\", label: \"ویرایش سفارش‌ها\" \\},",
+   "  { key: \"orders.refund\", label: \"بازپرداخت\", description: \"فقط با تأیید مدیر مالی\" \\},",
+   "  { key: \"products.read\", label: \"دیدن کالاها\" \\},",
+   "  { key: \"products.edit\", label: \"ویرایش کالاها\" \\},",
+   "  { key: \"users.manage\", label: \"مدیریت کاربران\", disabled: true, description: \"فقط مدیر سیستم\" \\},",
+   "  { key: \"reports.read\", label: \"گزارش‌های فروش\" \\},",
+   "  { key: \"reports.export\", label: \"خروجی اکسل گزارش‌ها\" \\},",
+   "];",
+   "",
+   "export function RolePermissions() {",
+   "  const [value, setValue] = useState<string[]>([\"orders.read\", \"products.read\"]);",
+   "  return (",
+   "    <TransferList",
+   "      aria-label=\"دسترسی‌های نقش «پشتیبان»\"",
+   "      items={permissions\\}",
+   "      value={value\\}",
+   "      onChange={setValue\\}",
+   "      titles={[\"همهٔ دسترسی‌ها\", \"دسترسی‌های نقش\"]\\}",
+   "      showMoveAll",
+   "      name=\"permissions\"",
+   "    />",
+   "  );",
+   "\\}"
+  ],
+  "description": "فهرست انتقال — دو فهرست کنار هم با دکمه‌های انتقال، جستجو در هر فهرست، انتخاب همه، موارد غیرفعال و شمارش؛ برای دسترسی‌ها، ستون‌های گزارش و اعضای گروه.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi TreeSelect": {
+  "prefix": [
+   "k-tree-select",
+   "kashi tree-select",
+   "<TreeSelect"
+  ],
+  "body": [
+   "const org: TreeSelectNode[] = [",
+   "  { id: \"ceo\", label: \"مدیرعامل\", children: [",
+   "    { id: \"sales\", label: \"فروش\", meta: \"۴۲ نفر\", children: [",
+   "      { id: \"sales-east\", label: \"شرق کشور\" \\},",
+   "      { id: \"sales-west\", label: \"غرب کشور\" \\},",
+   "    ] \\},",
+   "    { id: \"eng\", label: \"فنی\", children: [",
+   "      { id: \"eng-web\", label: \"وب\" \\},",
+   "      { id: \"eng-infra\", label: \"زیرساخت\", disabled: true \\},",
+   "    ] \\},",
+   "  ] \\},",
+   "];",
+   "",
+   "<TreeSelect label=\"واحد سازمانی\" items={org\\} value={unit\\} onChange={setUnit\\}",
+   "  defaultExpanded={[\"ceo\", \"eng\"]\\} />"
+  ],
+  "description": "انتخاب درختی — درخت در یک فهرست بازشو؛ انتخاب یک گره یا چند گره با چک‌باکس والد و فرزند، جستجو و بارگذاری زیرشاخه.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi TreeView": {

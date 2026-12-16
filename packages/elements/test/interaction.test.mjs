@@ -166,7 +166,9 @@ test("kashi-event-calendar: ماه شمسی، امروز، رویداد و کل�
   assert.match(c.querySelector(".k-evcal__title").textContent, /آذر ۱۴۰۵/);
   const today = c.querySelector('[aria-current="date"]');
   assert.equal(today.dataset.day, "2026-12-15");
-  assert.match(today.getAttribute("aria-label"), /۱ رویداد/);
+  // نام خانه از محتوایش می‌آید (aria-label ندارد تا متن دیدنی رویدادها هم جزو نامش باشد)
+  assert.equal(today.hasAttribute("aria-label"), false);
+  assert.match(today.querySelector(".k-evcal__date .k-sr-only").textContent, /۱ رویداد/);
   let ev;
   c.addEventListener("kashi-event-click", (e) => (ev = e.detail.event));
   today.querySelector(".k-evcal__event").click();
