@@ -20,7 +20,7 @@ const writeOnly = process.argv.includes("--write");
 
 const kebab = (f) => f.replace(/\.js$/, "").replace(/([a-z0-9])([A-Z])/g, "$1-$2").toLowerCase();
 // فایل‌های کمکی که خودشان کامپوننت نیستند (همان HELPERS رجیستری)
-const HELPERS = new Set(["cx", "utils", "icons", "use-digits-input", "iran-map-data", "index", "dnd", "qr"]);
+const HELPERS = new Set(["cx", "utils", "icons", "use-digits-input", "iran-map-data", "index", "dnd", "qr", "virtual"]);
 const gz = (code) => gzipSync(code, { level: 9 }).length;
 
 async function bundle(input, external) {

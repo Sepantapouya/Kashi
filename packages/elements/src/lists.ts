@@ -1,7 +1,7 @@
 // فهرست‌های بلند: فهرست مجازی برای ده‌ها هزار مورد و بارگذاری پیوسته با رسیدن به پایین.
 import { bool, define, emit, esc, HTMLBase, msg, num } from "./base.js";
 import { numAttr } from "./parts.js";
-import { applyMeasurements, buildOffsets, canMeasure, measureElement, scrollTarget, totalSize, visibleRange, type Measurement } from "./virtual.js";
+import { applyMeasurements, buildOffsets, canMeasure, indexAt, measureElement, scrollTarget, totalSize, type Measurement } from "./virtual.js";
 
 /**
  * فهرست مجازی: فقط موردهای دیده‌شده ساخته می‌شوند و ارتفاع هر مورد پیش از رنگ‌آمیزی اندازه گرفته می‌شود،
@@ -96,6 +96,11 @@ export class KashiVirtualList extends HTMLBase {
     if (this.space) this.space.style.blockSize = `${totalSize(this.offsets, this.gap)}px`;
   }
 
+  /** موردی که نقطهٔ y رویش است */
+  private find(y: number) {
+    return indexAt(this.offsets, y);
+  }
+
   private schedule() {
     if (!this.frame) this.frame = requestAnimationFrame(() => { this.frame = 0; this.update(); });
   }
@@ -123,7 +128,8 @@ export class KashiVirtualList extends HTMLBase {
 
   private place() {
     const top = this.box!.scrollTop, vh = this.box!.clientHeight || 600;
-    const { first, last } = visibleRange(this.offsets, top, vh, numAttr(this, "overscan", 6));
+    const over = Math.max(0, Math.floor(numAttr(this, "overscan", 6)) || 0);
+    const { first, last } = this.list.length ? { first: Math.max(0, this.find(top) - over), last: Math.min(this.list.length, this.find(top + vh) + 1 + over) } : { first: 0, last: 0 };
     const fixed = this.fixed, est = this.estimate;
     const keep = new Set<number>();
     for (const el of [...this.space!.children] as HTMLElement[]) {
