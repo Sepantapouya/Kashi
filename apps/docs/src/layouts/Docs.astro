@@ -35,12 +35,10 @@ interface Props {
 }
 const fm = Astro.props.frontmatter ?? { title: Astro.props.title ?? "", description: Astro.props.description, seoTitle: Astro.props.seoTitle };
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
-// نسخهٔ انگلیسی صفحه‌هایی که ترجمه دارند (hreflang)
-const EN_ALT: Record<string, string> = { "/docs/": "/en/docs/", "/docs/installation/": "/en/docs/installation/", "/docs/i18n/": "/en/docs/localization/", "/docs/persian/utilities/": "/en/docs/persian/" };
 // بخش «وب کامپوننت» که ElementSection در پایان صفحه می‌سازد در فهرست «در این صفحه» هم بیاید
 const headings = [
   ...(Astro.props.headings ?? []),
-  ...(SPECS[path] ? [["آناتومی", "آناتومی"], ["مشخصات", "مشخصات"], ["حالت‌های-تعامل", "حالت‌های تعامل"], ["حرکت-و-تعامل", "حرکت و تعامل"], ["مشخصات-دسترس‌پذیری", "مشخصات دسترس‌پذیری"]].map(([slug, text]) => ({ depth: 2, slug, text })) : []),
+  ...(SPECS[path] ? [["آناتومی", "آناتومی"], ["مشخصات", "مشخصات"], ...(SPECS[path].states.length ? [["حالت‌های-تعامل", "حالت‌های تعامل"]] : []), ...(SPECS[path].motion.length ? [["حرکت-و-تعامل", "حرکت و تعامل"]] : []), ["مشخصات-دسترس‌پذیری", "مشخصات دسترس‌پذیری"]].map(([slug, text]) => ({ depth: 2, slug, text })) : []),
   ...(GUIDELINES[path] ? [{ depth: 2, slug: "راهنمای-استفاده", text: "راهنمای استفاده" }] : []),
   ...(ELEMENT_DOCS[path] ? [{ depth: 2, slug: "وب-کامپوننت", text: "وب کامپوننت" }] : []),
 ];
@@ -64,7 +62,7 @@ const editHref = file?.includes("/apps/docs/") ? `${author.repo}/edit/main/apps/
 const issueHref = `${author.repo}/issues/new?title=${encodeURIComponent(`مستندات: ${fm.title}`)}&body=${encodeURIComponent(`صفحه: ${site}${path}\n\n`)}`;
 const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: `${site}${c.url}` })) };
 ---
-<Base title={fm.title} description={fm.description} seoTitle={seoTitle} jsonLd={[breadcrumb]} alternate={EN_ALT[path]}>
+<Base title={fm.title} description={fm.description} seoTitle={seoTitle} jsonLd={[breadcrumb]}>
   <Header />
   <div class="read-progress" aria-hidden="true"></div>
 

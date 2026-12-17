@@ -104,7 +104,7 @@ const fa = (s: string) => toFaDigits(s).replace(".", "٫");
 </div>
 
 <style>
-  .builder { display: grid; gap: var(--k-space-4); margin-block: var(--k-space-6); }
+  .builder { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-4); margin-block: var(--k-space-6); }
   .builder__controls {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
@@ -126,9 +126,10 @@ const fa = (s: string) => toFaDigits(s).replace(".", "٫");
   .builder__step code { font-family: var(--k-font-mono); font-size: 0.625rem; color: var(--k-text-tertiary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-inline-size: 100%; }
   .builder__step[data-step="500"] .builder__chip { box-shadow: 0 0 0 2px var(--k-bg-primary), 0 0 0 4px var(--k-border-brand); }
 
-  .builder__split { display: grid; gap: var(--k-space-4); }
+  .builder__split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-4); }
   .builder__preview, .builder__contrast {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--k-space-4);
     padding: var(--k-space-5);
@@ -167,6 +168,11 @@ const fa = (s: string) => toFaDigits(s).replace(".", "٫");
   td[data-fail] .builder__ratio { color: var(--k-text-error); font-weight: var(--k-weight-semibold); }
   td[data-fail] .builder__ratio::after { content: " ✗"; }
   td:not([data-fail]) .builder__ratio::after { content: " ✓"; color: var(--k-text-success); }
+  @media (max-width: 30rem) {
+    .builder__table tbody th { white-space: normal; }
+    .builder__table tbody th small { display: block; margin-inline-start: 0; }
+    .builder__table td { inline-size: 5.5rem; }
+  }
   .builder__note { margin: 0; font-size: var(--k-text-xs); color: var(--k-text-tertiary); }
 
   .builder__out { display: flex; align-items: center; gap: var(--k-space-3); flex-wrap: wrap; }

@@ -23,7 +23,9 @@ interface SpecData {
   a11y: { target: { w: number; h: number } };
   bytes: number;
 }
-const data = spec ? files[`../data/spec/${specSlug(path)}.json`]?.default : undefined;
+const measured = spec ? files[`../data/spec/${specSlug(path)}.json`]?.default : undefined;
+// نام اجزا از specs.ts می‌آید (همان ترتیب)، تا نسخهٔ انگلیسی هم نام ترجمه‌شده را نشان دهد
+const data = measured && { ...measured, parts: measured.parts.map((p, i) => ({ ...p, name: spec!.parts[i]?.name ?? p.name })) };
 
 const fa = (n: number, d = 0) => n.toLocaleString("fa-IR", { maximumFractionDigits: d });
 const LABEL: Record<Metric, string> = {

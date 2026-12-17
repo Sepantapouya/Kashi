@@ -1,8 +1,7 @@
 ---
-layout: ../../../layouts/DocsEn.astro
+layout: ../../../../.en-src/layouts/Docs.astro
 title: Contributing
 description: How to set up the repo, find a first issue and get a pull request merged. Contributions in English are welcome.
-fa: /docs/
 ---
 
 Kashi is MIT licensed and maintained in the open on [GitHub](https://github.com/Sepantapouya/Kashi). You don't need to read Persian to help: code, tests, accessibility fixes and English docs are all welcome, and issues and pull requests can be written in English.
@@ -34,4 +33,4 @@ The full checklist, project structure and rules (logical CSS only, tokens only, 
 
 ## Translating the docs
 
-Component pages live in `apps/docs/src/pages/docs/**/*.mdx` and the English pages in `apps/docs/src/pages/en/docs/`. Translating one component page is a great first contribution: copy the Persian page into `en/docs/components/`, translate the text, keep the code and demos as they are, and open a pull request.
+Pages live in `apps/docs/src/pages/docs/` in Persian. The English version of a page isn't a second file: it's generated from the Persian one, with the texts in `apps/docs/i18n/en.json`, so layout, demos and code are always the same in both languages. To translate a page, add its path to `apps/docs/i18n/pages.mjs`, run `npm run en:missing -w @kashi-ui/docs` to list the texts that need English, and add them to `en.json`.

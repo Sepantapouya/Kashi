@@ -1,15 +1,4 @@
-// English docs: navigation and the component catalogue.
-// Component pages themselves are Persian; their live demos, code and prop names are the same in every language.
-
-export const EN_NAV = [
-  { title: "Introduction", href: "/en/docs/" },
-  { title: "Installation", href: "/en/docs/installation/" },
-  { title: "Using Kashi in English", href: "/en/docs/localization/" },
-  { title: "Persian & Iranian features", href: "/en/docs/persian/" },
-  { title: "Components", href: "/en/docs/components/" },
-  { title: "Accessibility report (ACR)", href: "/en/docs/accessibility-report/" },
-  { title: "Contributing", href: "/en/docs/contributing/" },
-];
+// English component descriptions, used by the VS Code extension (apps/vscode/scripts/build-data.mjs).
 
 type Entry = [slug: string, name: string, text: string];
 
