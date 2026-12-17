@@ -55,8 +55,17 @@ jobs:
         run: |
           npm run figma:test
           git diff --exit-code apps/figma-plugin/plugin apps/docs/public/downloads || (echo "Figma plugin output is stale: run npm run figma:build" && exit 1)
+      # متن‌های فارسی تازه‌ای که در صفحه‌های انگلیسی هنوز ترجمه ندارند؛ فقط هشدار، چون build ترجمهٔ قبلی را نگه می‌دارد
+      - name: English pages (texts without a translation)
+        run: npm run en:missing -w @kashi-ui/docs -- --ci
       - name: Build docs site
         run: npm run build -w @kashi-ui/docs
+      # چیدمان ۲۰ صفحهٔ انگلیسی با فارسی یکی است، و پیوندها و لنگرهایش درست‌اند
+      - name: English pages match the Persian ones
+        run: node apps/docs/i18n/check.mjs
+      # سقف فایل‌های پلن رایگان Cloudflare
+      - name: Free-plan file budget
+        run: node scripts/site-budget.mjs
       # ریلیز: commit نسخه با git push (نه API) و هیچ فایل بالای ۵۰ مگابایت؛ ببینید scripts/check-release-safety.mjs
       - name: Release safety
         run: node scripts/check-release-safety.mjs

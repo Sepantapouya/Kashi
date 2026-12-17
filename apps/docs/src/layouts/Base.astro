@@ -1,4 +1,5 @@
 ---
+import { twin } from "../../i18n/pages.mjs";
 import Analytics from "../components/Analytics.astro";
 import "../styles/layers.css";
 import "@kashi-ui/css";
@@ -28,7 +29,7 @@ interface Props {
   /** صفحه‌های خصوصی (مثل دورهٔ رمزدار /learn/): بدون ایندکس و بدون آمار */
   noindex?: boolean;
 }
-const { title, description = "کاشی — دیزاین‌سیستم فارسی، متن‌باز، راست‌به‌چپ و دسترس‌پذیر برای React و هر فریم‌ورک دیگری.", seoTitle, ogImage = "/og.png", ogImageAlt = "کاشی، دیزاین‌سیستم متن‌باز برای محصولات فارسی", ogType = "website", jsonLd = [], published, modified, lang = "fa", alternate, noindex = false } = Astro.props;
+const { title, description = "کاشی — دیزاین‌سیستم فارسی، متن‌باز، راست‌به‌چپ و دسترس‌پذیر برای React و هر فریم‌ورک دیگری.", seoTitle, ogImage = "/og.png", ogImageAlt = "کاشی، دیزاین‌سیستم متن‌باز برای محصولات فارسی", ogType = "website", jsonLd = [], published, modified, lang = "fa", alternate = twin(Astro.url.pathname), noindex = false } = Astro.props;
 const en = lang === "en";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // عنوان کوتاه در نتایج گوگل چیزی نمی‌گوید و بلند بریده می‌شود؛ هر دو حالت این‌جا متعادل می‌شوند

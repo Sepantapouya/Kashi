@@ -31,6 +31,7 @@ const understanding = (name: string) => `https://www.w3.org/WAI/WCAG22/Understan
   </dl>
 
   <h2 id="summary">Summary</h2>
+  <div class="table-wrap" role="region" aria-label="WCAG 2.2 summary" tabindex="0">
   <table class="acr__sum">
     <caption>Number of WCAG 2.2 success criteria by conformance level</caption>
     <thead><tr><th scope="col">Level</th>{LEVELS.map((l) => <th scope="col">{l}</th>)}</tr></thead>
@@ -40,6 +41,7 @@ const understanding = (name: string) => `https://www.w3.org/WAI/WCAG22/Understan
       ))}
     </tbody>
   </table>
+  </div>
 
   <h2 id="notes">Notes</h2>
   <ul>{NOTES(r).map((x) => <li>{x}</li>)}</ul>

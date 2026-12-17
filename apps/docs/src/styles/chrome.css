@@ -293,3 +293,12 @@
 /* پیوند مستندات انگلیسی در سربرگ */
 /* stylelint-disable-next-line kashi/persian-typography -- برچسب لاتین «EN» */
 .hd__lang { font: 700 0.75rem/1 var(--k-font-sans); letter-spacing: 0.04em; }
+
+/* صفحهٔ انگلیسی: پیوند به صفحه‌ای که هنوز فقط فارسی است نشان FA می‌گیرد تا کسی غافلگیر نشود */
+html[lang="en"] .sidebar__group a[href^="/docs/"]::after {
+  content: "FA" / "(in Persian)";
+  margin-inline-start: auto;
+  color: var(--k-text-quaternary);
+  font: 500 0.625rem/1 var(--k-font-mono);
+  letter-spacing: 0.04em;
+}
