@@ -1,12 +1,14 @@
 // استقرار سایت مستندات کاشی روی Cloudflare Workers (فایل‌های ایستا + یک Worker کوچک برای پروکسی آکادمی).
 // همان رفتار vercel.json: اسلش آخر مسیرها، پروکسی /academy و /_next به skills.sepantapouya.com،
 // تغییر مسیرها (apps/docs/public/_redirects) و هدرها (apps/docs/public/_headers).
-// ساخت در Cloudflare: Build command «npm ci && npm run docs:build»، Deploy command «npx wrangler deploy».
+// ساخت سایت بخشی از خود deploy است (build پایین)؛ پس در داشبورد Cloudflare فقط Deploy command «npx wrangler deploy»
+// لازم است و Build command می‌تواند خالی باشد. اگر سایت از قبل ساخته شده باشد دوباره ساخته نمی‌شود.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "kashi",
   "main": "apps/docs/worker.js",
   "compatibility_date": "2026-12-01",
+  "build": { "command": "test -f apps/docs/dist/index.html || npm run docs:build" },
   "assets": {
     "directory": "apps/docs/dist",
     "binding": "ASSETS",
