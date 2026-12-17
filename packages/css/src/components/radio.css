@@ -85,7 +85,7 @@
 
 /* نشان کنار عنوان و قیمت در انتهای کارت */
 .k-check__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); }
-.k-check__meta { flex-shrink: 0; align-self: center; margin-inline-start: var(--k-space-3); color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); font-variant-numeric: tabular-nums; text-align: end; }
+.k-check__meta { flex-shrink: 0; max-inline-size: 45%; align-self: center; overflow-wrap: break-word; margin-inline-start: var(--k-space-3); color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); font-variant-numeric: tabular-nums; text-align: end; }
 .k-check:has(:disabled) .k-check__meta { color: var(--k-text-quaternary); }
 
 @media (forced-colors: active) {

@@ -1,6 +1,6 @@
 // گالری تصاویر با نمایش تمام‌صفحه، و کد QR بدون کتابخانهٔ جانبی.
 import { afterParse, bool, define, emit, esc, HTMLBase, msg, num } from "./base.js";
-import { closeAnimated, icon, isRtl, jsonAttr, numAttr, takeSlot } from "./parts.js";
+import { closeAnimated, icon, isRtl, jsonAttr, numAttr, shaped, takeSlot, toList } from "./parts.js";
 import { encodeQr, type QrLevel } from "./qr.js";
 
 export interface GalleryImage {
@@ -62,10 +62,10 @@ export class KashiGallery extends HTMLBase {
     if (this.grid) this.render();
   }
   get images(): GalleryImage[] {
-    return this.data ?? jsonAttr<GalleryImage[]>(this, "images", []);
+    return this.data ? shaped(this.data, []) : jsonAttr<GalleryImage[]>(this, "images", []);
   }
   set images(v: GalleryImage[]) {
-    this.data = [...(v ?? [])];
+    this.data = toList(v);
     if (this.grid) this.render();
   }
   private render() {

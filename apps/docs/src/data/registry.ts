@@ -19,6 +19,7 @@ const HELPERS: Record<string, string> = {
   dnd: "حرکت نرم و ابزار کشیدن و رها کردن",
   qr: "سازندهٔ ماتریس کد QR",
   xlsx: "ساخت و دانلود فایل اکسل با تاریخ شمسی",
+  virtual: "حساب جای ردیف‌ها و اندازه‌گیری فهرست مجازی",
 };
 // فیلدهای فارسی همه در یک صفحه‌اند
 const PAGE: Record<string, string> = Object.fromEntries(

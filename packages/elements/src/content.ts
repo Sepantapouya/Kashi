@@ -2,7 +2,7 @@
 // همان کلاس‌های k-* نسخهٔ React؛ محتوای خود کاربر یک بار در ساختار چیده می‌شود و تغییر ویژگی‌ها همان‌جا اعمال می‌شود.
 import { formatNumber, formatRelative } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, esc, HTMLBase, ICONS, lang, msg, num } from "./base.js";
-import { cx, hasContent, icon, numAttr, takeSlot, toDate, unslotted } from "./parts.js";
+import { cx, hasContent, icon, numAttr, takeSlot, toDate, toList, unslotted } from "./parts.js";
 
 /** پایهٔ عنصرهایی که فرزندانشان را یک بار در ساختار کاشی می‌چینند */
 abstract class Wrap extends HTMLBase {
@@ -644,7 +644,7 @@ export class KashiStepper extends HTMLBase {
     return this.data.length ? this.data : this.parsed();
   }
   set steps(v: Step[]) {
-    this.data = [...(v ?? [])];
+    this.data = toList(v);
     if (this.list) this.render();
   }
   /** شمارهٔ مرحلهٔ فعلی از صفر */

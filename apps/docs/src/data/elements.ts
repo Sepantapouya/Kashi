@@ -1717,12 +1717,21 @@ toFaDigits("1405"); // ۱۴۰۵</template>
     html: `<kashi-virtual-list id="contacts" estimate-size="48" height="16rem"></kashi-virtual-list>
 <script type="module">
   const list = document.getElementById("contacts");
-  list.items = Array.from({ length: 10000 }, (_, i) => "مخاطب " + (i + 1));
-  list.renderItem = (name) => \`<div style="padding: .75rem 1rem; border-block-end: 1px solid var(--k-border-secondary)">\${name}</div>\`;
+  list.items = Array.from({ length: 10000 }, (_, i) => ({ name: "مخاطب " + (i + 1), note: i % 9 ? "تهران" : "یزد · مشتری ویژه با سابقهٔ خرید بیش از پنج سال و تخفیف همیشگی" }));
+  // ردیف‌ها هر ارتفاعی می‌توانند داشته باشند؛ ارتفاع واقعی پیش از نمایش اندازه گرفته می‌شود
+  list.renderItem = (c) => {
+    const row = document.createElement("div");
+    row.style.cssText = "padding: .75rem 1rem; border-block-end: 1px solid var(--k-border-secondary)";
+    row.append(c.name, document.createElement("br"), c.note);
+    return row;
+  };
 </script>`,
     note: "موردها با `element.items` و شکل هر مورد با `element.renderItem` (HTML یا Node).",
     attrs: [
-      ["estimate-size / overscan", "عدد", "48 / 6", ""],
+      ["estimate-size", "عدد", "48", "ارتفاع تخمینی پیش از اندازه‌گیری"],
+      ["overscan", "عدد", "6", "موردهای اضافهٔ بالا و پایین پنجره"],
+      ["fixed-size", "بولی", "", "همه هم‌قد (بدون اندازه‌گیری)؛ اگر محتوایی جا نشود خودش اندازه می‌گیرد"],
+      ["gap", "عدد (px)", "0", "فاصلهٔ موردها"],
       ["height / label", "اندازهٔ CSS / متن", "--k-vlist-height / فهرست n موردی", ""],
     ],
     api: [["element.items / element.renderItem", ""], ["element.scrollToIndex(i, align)", ""], ["kashi-end-reached", "نزدیک آخر فهرست؛ detail: { count }"]],

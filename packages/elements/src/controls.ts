@@ -302,7 +302,9 @@ export class KashiRating extends HTMLBase {
   }
 
   private render() {
-    const max = Number(this.getAttribute("max")) || 5;
+    // max نامعتبر (Infinity، منفی، اعشاری) پیش‌تر «Invalid array length» می‌داد؛ «۱۰» فارسی هم خوانده می‌شود
+    const rawMax = Number(toEnDigits(this.getAttribute("max") ?? ""));
+    const max = Number.isFinite(rawMax) && rawMax >= 1 ? Math.min(Math.floor(rawMax), 100) : 5;
     const label = this.getAttribute("label") ?? msg().rating.label;
     const faNum = (x: number) => num(this, x).replace(".", msg().common.decimal);
     const size = this.getAttribute("size");
@@ -332,11 +334,18 @@ export class KashiRating extends HTMLBase {
   }
 }
 
+/** بیشترین شمار صفحه‌های کنار صفحهٔ فعلی؛ سقف تعداد دکمه‌ها */
+const MAX_SIBLINGS = 50;
+
 /** شماره‌های صفحه: ۱ … ۴ ۵ ۶ … ۲۰ */
 export function pageRange(page: number, total: number, siblings = 1): (number | null)[] {
   const out: (number | null)[] = [1];
   // صفحهٔ بیرون از محدوده به نزدیک‌ترین صفحه می‌چسبد
-  page = Math.min(Math.max(1, page), Math.max(1, total));
+  // ورودی نامعتبر (NaN، بی‌نهایت، اعشاری، منفی) صفحه را قفل نمی‌کند: total=Infinity پیش‌تر حلقهٔ بی‌پایان می‌ساخت
+  total = Number.isFinite(total) && total >= 1 ? Math.floor(total) : 1;
+  siblings = siblings === Infinity ? MAX_SIBLINGS : Number.isFinite(siblings) && siblings >= 0 ? Math.min(Math.floor(siblings), MAX_SIBLINGS) : 1;
+  page = Number.isFinite(page) ? Math.round(page) : 1;
+  page = Math.min(Math.max(1, page), total);
   const from = Math.max(2, page - siblings);
   const to = Math.min(total - 1, page + siblings);
   if (from > 2) out.push(from === 3 ? 2 : null);
@@ -360,13 +369,16 @@ export class KashiPagination extends HTMLBase {
     if (old !== next && this.isConnected) this.render();
   }
   get page() {
-    return Math.max(1, Number(this.getAttribute("page")) || 1);
+    const p = Number(toEnDigits(this.getAttribute("page") ?? ""));
+    return Number.isFinite(p) && p >= 1 ? Math.round(p) : 1;
   }
   set page(p: number) {
     this.setAttribute("page", String(p));
   }
   get total() {
-    return Math.max(1, Number(this.getAttribute("total")) || 1);
+    // «۲۰» فارسی هم خوانده می‌شود؛ Infinity یا NaN یک صفحه است، نه حلقهٔ بی‌پایان
+    const t = Number(toEnDigits(this.getAttribute("total") ?? ""));
+    return Number.isFinite(t) && t >= 1 ? Math.floor(t) : 1;
   }
 
   private render() {

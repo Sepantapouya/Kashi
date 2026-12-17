@@ -2,6 +2,8 @@
  * <ul role="tree" class="k-tree"><li role="treeitem" aria-expanded="true" class="k-tree__item">…<ul role="group">…</ul></li></ul>
  */
 .k-tree, .k-tree [role="group"] { margin: 0; padding: 0; list-style: none; }
+/* درون grid یا flex تا عرض ظرف کوچک می‌شود و نام بلند با «…» کوتاه می‌شود؛ پیش‌تر کمینهٔ عرض، طول کامل نام بود و صفحه اسکرول افقی می‌خورد */
+.k-tree { min-inline-size: 0; }
 .k-tree [role="group"] { padding-inline-start: var(--k-tree-indent, var(--k-tree-indent-default)); }
 .k-tree__item { outline: 0; }
 .k-tree__row {

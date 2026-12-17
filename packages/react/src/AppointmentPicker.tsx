@@ -108,6 +108,8 @@ export function AppointmentPicker({
   label ??= A.label;
   const n = (v: number | string) => (digits === "fa" ? toFaDigits(String(v)) : String(v));
   const first = day(validDate(start) ?? now);
+  // days بی‌نهایت یا خیلی بزرگ «Invalid array length» می‌داد؛ سقف یک سال، مثل وب‌کامپوننت
+  days = Number.isFinite(days) && days >= 1 ? Math.min(Math.floor(days), 366) : 7;
   const list = useMemo(() => Array.from({ length: days }, (_, i) => {
     const d = day(first, i);
     const isClosed = typeof closed === "function" ? closed(d) : closed ? !!getIranHoliday(d, { locale }) : false;

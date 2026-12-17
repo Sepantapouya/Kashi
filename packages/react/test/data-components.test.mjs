@@ -131,8 +131,11 @@ test("Cascader: ستون‌ها با صفحه‌کلید راست‌به‌چپ�
 test("Cascader: زیرشاخهٔ async، زیرشاخهٔ خالی برگ است، خطا و changeOnSelect", async () => {
   const got = [];
   let fail = true;
+  // بار اول تا release() تمام نمی‌شود تا «در حال بارگذاری» به سرعت ماشین بسته نباشد (با مکث ۵ms زیر بار گاهی زودتر تمام می‌شد)
+  let release;
+  const gate = new Promise((r) => { release = r; });
   const loadChildren = async (o) => {
-    await new Promise((r) => setTimeout(r, 5));
+    await gate;
     if (o.value === "b" && fail) throw new Error("x");
     return o.value === "a" ? [{ value: "a1", label: "الف ۱" }] : [];
   };
@@ -141,6 +144,7 @@ test("Cascader: زیرشاخهٔ async، زیرشاخهٔ خالی برگ است
   await key(input, "ArrowDown");
   await key(input, "ArrowLeft");
   assert.ok(box.querySelector(".k-cascader__column[aria-busy=true]"));
+  release();
   await tick(20);
   assert.match(input.getAttribute("aria-activedescendant"), /-1-0$/);
   await key(input, "Enter");

@@ -1,7 +1,7 @@
 // کشوی کناری، برگهٔ پایین، نوار ناوبری بالای سایت و مرکز اعلان‌ها.
 import { formatRelative } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
-import { closeAnimated, cx, icon, jsonAttr, takeSlot, toDate, unslotted } from "./parts.js";
+import { closeAnimated, cx, icon, jsonAttr, shaped, takeSlot, toDate, toList, unslotted } from "./parts.js";
 
 /**
  * پایهٔ پنجره‌های روی <dialog> بومی: open، show() و close()، Esc، کلیک روی پس‌زمینه (dismissible)،
@@ -452,10 +452,10 @@ export class KashiNotificationList extends HTMLBase {
     this.replaceChildren(root);
   }
   get items(): NotificationItem[] {
-    return this.data ?? jsonAttr<NotificationItem[]>(this, "items", []);
+    return this.data ? shaped(this.data, []) : jsonAttr<NotificationItem[]>(this, "items", []);
   }
   set items(v: NotificationItem[]) {
-    this.data = [...(v ?? [])];
+    this.data = toList(v);
     if (this.root) this.render();
   }
   /** تعداد اعلان‌های خوانده‌نشده */

@@ -51,6 +51,8 @@ export function Rating({
   const [hover, setHover] = useState<number | null>(null);
   const current = value ?? inner;
   const shown = hover ?? current;
+  // max نامعتبر (Infinity، منفی، اعشاری، NaN) پیش‌تر «Invalid array length» می‌داد و کل صفحه را می‌انداخت
+  max = Number.isFinite(max) && max >= 1 ? Math.min(Math.floor(max), 100) : 5;
   const stars = Array.from({ length: max }, (_, i) => i + 1);
   const cls = cx("k-rating", size !== "md" && `k-rating--${size}`, className);
 

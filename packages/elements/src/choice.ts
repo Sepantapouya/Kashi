@@ -2,7 +2,7 @@
 // کنترل‌های بومی داخل عنصرند، پس name، required و ارسال فرم مثل HTML معمولی کار می‌کنند.
 import { normalizePersian } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, setMessages, uid } from "./base.js";
-import { cx } from "./parts.js";
+import { cx, toList } from "./parts.js";
 
 /** ویژگی‌هایی که روی input داخلی می‌روند */
 const PASS = ["name", "value", "form", "aria-label", "aria-describedby"];
@@ -276,7 +276,7 @@ export class KashiSelect extends HTMLBase {
     return this.list ?? [];
   }
   set options(v: SelectOption[]) {
-    this.list = [...(v ?? [])];
+    this.list = toList(v);
     if (this.rendered) this.render();
   }
   get value() {

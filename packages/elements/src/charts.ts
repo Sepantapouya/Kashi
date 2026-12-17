@@ -1,5 +1,6 @@
-import { formatJalali, formatNumber as fmtNumber, jalaliMonthLength, toGregorian, toISODate, toJalali } from "@kashi-ui/persian";
+import { formatJalali, formatNumber as fmtNumber, isValidJalaliDate, jalaliMonthLength, toEnDigits, toGregorian, toISODate, toJalali } from "@kashi-ui/persian";
 import { calendarNames, define, esc, HTMLBase, lang, localeDigits, msg, uid } from "./base.js";
+import { shaped } from "./parts.js";
 
 // عددها با ارقام زبان فعلی (setLocale)
 const formatNumber = (n: number) => fmtNumber(n, { digits: localeDigits() });
@@ -36,7 +37,7 @@ const chartColor = (i: number) => (i < 8 ? `var(--k-chart-${i + 1})` : "var(--k-
 const json = <T,>(t: string | null, fallback: T): T => {
   if (!t) return fallback;
   try {
-    return JSON.parse(t) as T;
+    return shaped(JSON.parse(t), fallback);
   } catch {
     return fallback;
   }
@@ -66,7 +67,7 @@ abstract class Chart extends HTMLBase {
   }
   /** مقدار داده‌شده با JavaScript، وگرنه ویژگی JSON */
   protected read<T>(name: string, fallback: T): T {
-    return (this.props[name] as T | undefined) ?? json(this.getAttribute(name), fallback);
+    return this.props[name] != null ? shaped(this.props[name], fallback) : json(this.getAttribute(name), fallback);
   }
   protected write(name: string, v: unknown) {
     this.props[name] = v;
@@ -103,8 +104,40 @@ abstract class Chart extends HTMLBase {
 }
 
 /** نمودار ستونی: data='[{"label":"…","value":…}]'، یا انباشته با labels و series (تا چهار سری) */
+/**
+ * هر چندمین برچسب ستون‌ها دیده شود تا روی هم نیفتند: ۸ ماه در عرض گوشی ستون‌های ۳۱ پیکسلی دارد و «اردیبهشت» ۴۹ پیکسل است.
+ * نام کامل هر ستون در aria-label و راهنمای ستون هست.
+ */
+function barLabelStep(bars: Element | null): number {
+  const cols = bars?.children;
+  if (!cols || cols.length < 2) return 1;
+  const pitch = Math.abs(cols[1].getBoundingClientRect().left - cols[0].getBoundingClientRect().left);
+  if (!pitch) return 1;
+  let widest = 0;
+  for (const c of cols) widest = Math.max(widest, c.querySelector(".k-bars__label")?.getBoundingClientRect().width ?? 0);
+  return Math.min(12, Math.max(1, Math.ceil((widest + 6) / pitch)));
+}
+
 export class KashiBarChart extends Chart {
   static observedAttributes = ["label", "data", "labels", "series", "unit", "label-max", "height"];
+  private ro: ResizeObserver | null = null;
+  connectedCallback() {
+    super.connectedCallback();
+    if (typeof ResizeObserver !== "undefined" && !this.ro) {
+      this.ro = new ResizeObserver(() => this.fitLabels());
+      this.ro.observe(this);
+    }
+  }
+  disconnectedCallback() {
+    this.ro?.disconnect();
+    this.ro = null;
+  }
+  private fitLabels() {
+    const bars = this.querySelector(".k-bars");
+    const step = barLabelStep(bars);
+    if (step > 1) bars?.setAttribute("data-label-step", String(step));
+    else bars?.removeAttribute("data-label-step");
+  }
   get data() { return this.read<Point[]>("data", []); }
   set data(v: Point[]) { this.write("data", v); }
   get series() { return this.read<Series[]>("series", []); }
@@ -146,6 +179,7 @@ export class KashiBarChart extends Chart {
       col.addEventListener("pointerleave", hide);
       col.addEventListener("blur", hide);
     });
+    this.fitLabels();
   }
 }
 
@@ -319,7 +353,7 @@ export class KashiLineChart extends Chart {
     const f = this.format;
     const labels = this.labels;
     const height = this.getAttribute("height");
-    this.innerHTML = `<figure class="k-chart" aria-labelledby="${this.key}-t" style="margin: 0${height ? `; --k-chart-height: ${esc(height)}` : ""}"><figcaption class="k-chart__head"><p class="k-chart__title" id="${this.key}-t">${esc(this.heading)}</p>${shown.length > 1 ? `<ul class="k-chart__legend" aria-hidden="true">${shown.map((s, i) => `<li style="--_c: ${chartColor(i)}"><span class="k-chart__key"></span>${esc(s.name)}</li>`).join("")}</ul>` : ""}</figcaption><div class="k-chart__plot" tabindex="0" role="img" aria-label="${esc(msg().chart.keyboard(this.heading))}" aria-describedby="${this.key}-live"><svg class="k-chart__svg" aria-hidden="true" direction="ltr"></svg></div><span class="k-sr-only" aria-live="polite" id="${this.key}-live"></span><table class="k-sr-only"><caption>${esc(this.heading)}</caption><thead><tr><th scope="col">${esc(msg().chart.period)}</th>${shown.map((s) => `<th scope="col">${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${labels.map((l, i) => `<tr><th scope="row">${esc(l)}</th>${shown.map((s) => `<td>${esc(f(s.values[i]))}</td>`).join("")}</tr>`).join("")}</tbody></table></figure>`;
+    this.innerHTML = `<figure class="k-chart" aria-labelledby="${this.key}-t" style="margin: 0${height ? `; --k-chart-height: ${esc(height)}` : ""}"><figcaption class="k-chart__head"><p class="k-chart__title" id="${this.key}-t">${esc(this.heading)}</p>${shown.length > 1 ? `<ul class="k-chart__legend" aria-hidden="true">${shown.map((s, i) => `<li style="--_c: ${chartColor(i)}"><span class="k-chart__key"></span>${esc(s.name)}</li>`).join("")}</ul>` : ""}</figcaption><div class="k-chart__plot" tabindex="0" role="img" aria-label="${esc(msg().chart.keyboard(this.heading))}" aria-describedby="${this.key}-live"><svg class="k-chart__svg" aria-hidden="true" direction="ltr"></svg></div><span class="k-sr-only" aria-live="polite" id="${this.key}-live"></span><div class="k-sr-only"><table><caption>${esc(this.heading)}</caption><thead><tr><th scope="col">${esc(msg().chart.period)}</th>${shown.map((s) => `<th scope="col">${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${labels.map((l, i) => `<tr><th scope="row">${esc(l)}</th>${shown.map((s) => `<td>${esc(f(s.values[i]))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></figure>`;
     const plot = this.querySelector<HTMLElement>(".k-chart__plot")!;
     plot.addEventListener("pointermove", (e) => this.pick(e.clientX));
     plot.addEventListener("pointerleave", () => this.setActive(null));
@@ -403,7 +437,9 @@ export class KashiActivityHeatmap extends Chart {
 
   protected draw() {
     const data = this.data;
-    const year = Number(this.getAttribute("year")) || toJalali(new Date()).jy;
+    // سال بیرون از بازهٔ تقویم (Infinity، ۹۹۹۹۹) پیش‌تر RangeError می‌داد و نمودار خالی می‌ماند
+    const rawYear = Number(toEnDigits(this.getAttribute("year") ?? ""));
+    const year = isValidJalaliDate(rawYear, 1, 1) ? rawYear : toJalali(new Date()).jy;
     const H = msg().heatmap;
     const unit = this.getAttribute("unit") ?? H.unit;
     const days: { date: Date; value: number }[] = [];
@@ -421,7 +457,7 @@ export class KashiActivityHeatmap extends Chart {
     const monthly = calendarNames().months.map((name, m) => ({ name, sum: days.filter((d) => toJalali(d.date).jm === m + 1).reduce((s, d) => s + d.value, 0) }));
     const yearText = formatNumber(year).replace(/[٬,]/g, "");
     const name = this.getAttribute("label") ?? H.inYear(unit, yearText);
-    this.innerHTML = `<figure class="k-heatmap" style="margin: 0"><div class="k-heatmap__scroll" tabindex="0" role="region" aria-label="${esc(name)}"><div role="img" aria-label="${esc(`${name}: ${formatNumber(total)} ${unit}`)}"><div class="k-heatmap__months" aria-hidden="true">${months.map((m) => `<span style="grid-column: ${m.col + 1}">${m.name}</span>`).join("")}</div><div class="k-heatmap__body" aria-hidden="true"><div class="k-heatmap__days">${H.weekdays.map((w) => `<span>${w}</span>`).join("")}</div><div class="k-heatmap__grid">${'<span class="k-heatmap__cell" data-empty=""></span>'.repeat(offset)}${days.map((d, i) => `<span class="k-heatmap__cell" data-l="${level(d.value)}" data-i="${i}"></span>`).join("")}</div></div></div></div><figcaption class="k-heatmap__foot"><span>${esc(H.total(formatNumber(total), unit, yearText))}</span><span class="k-heatmap__scale" aria-hidden="true">${esc(H.less)} ${[0, 1, 2, 3, 4].map((l) => `<span class="k-heatmap__cell" data-l="${l}"></span>`).join("")} ${esc(H.more)}</span></figcaption><table class="k-sr-only"><caption>${esc(H.byMonth(name))}</caption><tbody>${monthly.map((m) => `<tr><th scope="row">${m.name}</th><td>${formatNumber(m.sum)}</td></tr>`).join("")}</tbody></table></figure>`;
+    this.innerHTML = `<figure class="k-heatmap" style="margin: 0"><div class="k-heatmap__scroll" tabindex="0" role="region" aria-label="${esc(name)}"><div role="img" aria-label="${esc(`${name}: ${formatNumber(total)} ${unit}`)}"><div class="k-heatmap__months" aria-hidden="true">${months.map((m) => `<span style="grid-column: ${m.col + 1}">${m.name}</span>`).join("")}</div><div class="k-heatmap__body" aria-hidden="true"><div class="k-heatmap__days">${H.weekdays.map((w) => `<span>${w}</span>`).join("")}</div><div class="k-heatmap__grid">${'<span class="k-heatmap__cell" data-empty=""></span>'.repeat(offset)}${days.map((d, i) => `<span class="k-heatmap__cell" data-l="${level(d.value)}" data-i="${i}"></span>`).join("")}</div></div></div></div><figcaption class="k-heatmap__foot"><span>${esc(H.total(formatNumber(total), unit, yearText))}</span><span class="k-heatmap__scale" aria-hidden="true">${esc(H.less)} ${[0, 1, 2, 3, 4].map((l) => `<span class="k-heatmap__cell" data-l="${l}"></span>`).join("")} ${esc(H.more)}</span></figcaption><div class="k-sr-only"><table><caption>${esc(H.byMonth(name))}</caption><tbody>${monthly.map((m) => `<tr><th scope="row">${m.name}</th><td>${formatNumber(m.sum)}</td></tr>`).join("")}</tbody></table></div></figure>`;
     const fig = this.querySelector<HTMLElement>("figure")!;
     this.querySelector(".k-heatmap__grid")!.addEventListener("pointerover", (e) => {
       const cell = (e.target as HTMLElement).closest<HTMLElement>("[data-i]");

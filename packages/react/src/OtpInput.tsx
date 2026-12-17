@@ -7,6 +7,9 @@ import { Field, describedBy } from "./Field.js";
 import { mergeRefs } from "./utils.js";
 import { useKashiLocale } from "./KashiProvider.js";
 
+/** بیشترین شمار خانه‌های کد */
+const MAX_LENGTH = 12;
+
 export interface OtpInputProps {
   label?: ReactNode;
   hint?: ReactNode;
@@ -42,6 +45,8 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
 ) {
   const { digits: D } = useKashiLocale();
   digits ??= D;
+  // length نامعتبر (Infinity، NaN، صفر، اعشاری) پیش‌تر خانه‌های بی‌پایان می‌ساخت و حافظه را پر می‌کرد
+  length = Number.isInteger(length) && length >= 1 ? Math.min(length, MAX_LENGTH) : 6;
   const autoId = useId();
   const inputId = id ?? autoId;
   const [inner, setInner] = useState(() => onlyDigits(defaultValue).slice(0, length));

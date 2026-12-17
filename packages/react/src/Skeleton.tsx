@@ -18,6 +18,8 @@ const size = (v?: string | number) => (typeof v === "number" ? `${v}px` : v);
 /** جای خالی هنگام بارگذاری؛ تزئینی است — روی ظرف والد aria-busy="true" بگذارید */
 export function Skeleton({ width, height, circle, lines, className }: SkeletonProps) {
   const style = { "--k-skeleton-width": size(width), "--k-skeleton-height": size(height ?? (circle ? width : undefined)) } as CSSProperties;
+  // lines نامعتبر (Infinity، NaN، منفی، اعشاری) پیش‌تر آرایهٔ بی‌پایان می‌ساخت یا «Invalid array length» می‌داد
+  lines = Number.isFinite(lines) && lines! >= 1 ? Math.min(Math.floor(lines!), 50) : undefined;
   if (lines) {
     return (
       <span className={cx("k-skeleton-group", className)} aria-hidden="true" style={style}>

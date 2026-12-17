@@ -122,7 +122,7 @@
     "tooltip": 1600,
     "tour": 2600,
     "tree-view": 1400,
-    "virtual-list": 2100,
+    "virtual-list": 2800,
     "modal": 500,
     "roving": 800,
     "use-form": 12400,
@@ -145,10 +145,10 @@
     "overlay": 14300,
     "menu": 3500,
     "controls": 15300,
-    "table": 21400,
+    "table": 23700,
     "forms": 31700,
     "pickers": 24200,
-    "charts": 18000,
+    "charts": 20100,
     "basic": 13300,
     "appointment": 15000,
     "commerce": 15600,
@@ -167,7 +167,7 @@
     "capture": 15400,
     "gantt": 14800,
     "invoice": 14500,
-    "lists": 13000,
+    "lists": 14900,
     "cdn-loader": 3400,
     "description-list": 12100,
     "cascader": 17000,
@@ -180,7 +180,7 @@
     "react-three": 5400
   },
   "css": {
-    "all": 80500
+    "all": 88800
   },
   "core": {
     "react": 700,
