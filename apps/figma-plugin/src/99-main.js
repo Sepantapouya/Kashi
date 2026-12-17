@@ -40,10 +40,21 @@ async function removeLegacyPages() {
 
 async function run(opts) {
   const started = Date.now();
-  S.theme = opts.theme === "light" ? "light" : "dark";
+  S.theme = TOKENS.themes[opts.theme] ? opts.theme : "dark";
+  S.plan = opts.plan === "free" ? "free" : "pro";
   S.opts = opts;
   S.errors = [];
   S.stats = { variables: 0, components: 0, sets: 0, pages: 0, added: 0, updated: 0 };
+
+  // پیش از دست زدن به فایل: اگر فیگما حالت‌های بیشتر را اجازه ندهد، چیزی ساخته نمی‌شود و پنل می‌خواهد یک حالت انتخاب شود
+  if (S.plan === "pro") {
+    progress("بررسی پلن فیگما…", 1);
+    const refused = await checkModeLimit();
+    if (refused) {
+      figma.ui.postMessage({ type: "plan-refused", limit: refused.limit, message: refused.message });
+      return;
+    }
+  }
 
   progress("بارگذاری فونت…", 3);
   const family = await loadFonts((opts.font || "").trim() || TOKENS.font.family);
@@ -102,14 +113,45 @@ async function run(opts) {
   }
 
   const secs = Math.round((Date.now() - started) / 1000);
-  const summary = Object.assign({}, S.stats, { seconds: secs, family, errors: S.errors, removedStyles, limitedModes: !!S.limitedModes, version: TOKENS.version });
+  const summary = Object.assign({}, S.stats, { seconds: secs, family, errors: S.errors, removedStyles, plan: S.plan, theme: S.theme, themes: fileThemes(S.collections["Kashi · Theme"].node), version: TOKENS.version });
   figma.root.setPluginData("kashi-version", TOKENS.version);
+  await rememberChoice({ plan: S.plan, theme: S.theme });
   figma.ui.postMessage({ type: "done", summary });
   figma.notify(`کاشی ${TOKENS.version}: ${S.stats.added} مورد جدید، ${S.stats.updated} مورد به‌روز شد`);
 }
 
+// ---------- انتخاب پلن و حالت ----------
+// در خود فایل می‌ماند (پلن به تیم فایل بستگی دارد) و در clientStorage، تا فایل بعدی هم از همان انتخاب شروع شود
+const CHOICE = "kashi-plan";
+
+async function rememberChoice(choice) {
+  figma.root.setPluginData(CHOICE, JSON.stringify(choice));
+  try { await figma.clientStorage.setAsync(CHOICE, choice); } catch (e) { /* بدون حافظهٔ محلی هم کار می‌کند */ }
+}
+
+/** تم‌های مجموعه به ترتیب ستون‌ها؛ اولی پیش‌فرض فایل است */
+const fileThemes = (c) => c.modes.map((m) => THEME_MODES.find((t) => t[0] === m.name)).filter(Boolean).map((t) => t[1]);
+
+/** { plan, theme, themes, fromFile }؛ themes = تم‌هایی که الان در فایل هست و theme = پیش‌فرض واقعی فایل */
+async function lastChoice() {
+  const theme = (await figma.variables.getLocalVariableCollectionsAsync()).find((c) => c.name === "Kashi · Theme");
+  if (theme) {
+    const themes = fileThemes(theme);
+    let saved = {};
+    try { saved = JSON.parse(figma.root.getPluginData(CHOICE) || "{}"); } catch (e) { /* دادهٔ خراب: از روی خود فایل */ }
+    return { plan: saved.plan || (themes.length > 1 ? "pro" : "free"), theme: themes[0] || null, themes, fromFile: true };
+  }
+  let mine = null;
+  try { mine = await figma.clientStorage.getAsync(CHOICE); } catch (e) { /* همان بالا */ }
+  return { plan: (mine && mine.plan) || null, theme: (mine && mine.theme) || null, themes: [], fromFile: false };
+}
+
+async function init() {
+  const choice = await lastChoice();
+  figma.ui.postMessage({ type: "init", version: TOKENS.version, font: TOKENS.font.family, installed: figma.root.getPluginData("kashi-version"), choice });
+}
+
 figma.showUI(__html__, { width: 380, height: 720, themeColors: true, title: "Kashi UI Kit" });
-figma.ui.postMessage({ type: "init", version: TOKENS.version, font: TOKENS.font.family, installed: figma.root.getPluginData("kashi-version") });
 figma.ui.onmessage = async (msg) => {
   if (msg.type === "build") {
     try { await run(msg); } catch (e) {
@@ -118,3 +160,4 @@ figma.ui.onmessage = async (msg) => {
   }
   if (msg.type === "close") figma.closePlugin();
 };
+init().catch((e) => figma.ui.postMessage({ type: "error", message: String(e && e.message ? e.message : e) }));

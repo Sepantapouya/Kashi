@@ -36,7 +36,7 @@ function section(group, title, description, build, opts) {
 function setThemeMode(node) {
   const theme = S.collections["Kashi · Theme"];
   if (!theme) return;
-  const mode = theme.modes[S.theme === "dark" ? "Dark" : "Light"];
+  const mode = theme.modes[themeModeName(S.theme)];
   if (!mode) return;
   try { node.setExplicitVariableModeForCollection(theme.node, mode); } catch (e) { /* API قدیمی */ }
 }

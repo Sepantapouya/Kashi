@@ -62,6 +62,7 @@ class Node {
     this._w = 100; this._h = 100;
     this.boundVariables = {};
     this.pluginData = {};
+    this.explicitVariableModes = {};
     this._props = {};
   }
   get width() { return layoutSize(this, "w"); }
@@ -121,6 +122,7 @@ class Node {
   }
   setExplicitVariableModeForCollection(c, modeId) {
     if (!c || !c.modes || !c.modes.some((m) => m.modeId === modeId)) fail("setExplicitVariableModeForCollection: bad args");
+    this.explicitVariableModes[c.id] = modeId;
   }
   async setTextStyleIdAsync(sid) { if (this.type !== "TEXT") fail("setTextStyleIdAsync on non-text"); if (!STYLES.has(sid)) fail("unknown text style"); this.textStyleId = sid; }
   async setEffectStyleIdAsync(sid) { if (!STYLES.has(sid)) fail("unknown effect style"); this.effectStyleId = sid; }
@@ -151,7 +153,7 @@ const fontKey = (f) => `${f.family}::${f.style}`;
 function strict(node) {
   return new Proxy(node, {
     set(t, k, v) {
-      if (typeof k === "string" && !k.startsWith("_") && !(k in Node.prototype) && !["type", "id", "children", "parent", "removed", "boundVariables", "pluginData", "_props", "componentPropertyDefinitions", "addComponentProperty", "createInstance", "mainComponent", "_scopes"].includes(k)) {
+      if (typeof k === "string" && !k.startsWith("_") && !(k in Node.prototype) && !["type", "id", "children", "parent", "removed", "boundVariables", "pluginData", "explicitVariableModes", "_props", "componentPropertyDefinitions", "addComponentProperty", "createInstance", "mainComponent", "_scopes"].includes(k)) {
         if (!allowed[t.type].includes(k)) fail(`${t.type}.${k} is not a settable property`);
         if (ENUMS[k] && !ENUMS[k].includes(v)) fail(`${t.type}.${k} = ${v} is not valid`);
         if ((k === "fills" || k === "strokes")) { if (!Array.isArray(v)) fail(`${k} must be array`); v.forEach(checkPaint); }
@@ -242,7 +244,7 @@ function svgNode(svg) {
 function cloneTree(src, asInstance) {
   const n = make(asInstance ? "INSTANCE" : src.type);
   for (const [k, v] of Object.entries(src)) {
-    if (["type", "id", "children", "parent", "removed", "boundVariables", "pluginData", "_props", "componentPropertyReferences", "componentPropertyDefinitions"].includes(k)) continue;
+    if (["type", "id", "children", "parent", "removed", "boundVariables", "pluginData", "explicitVariableModes", "_props", "componentPropertyReferences", "componentPropertyDefinitions"].includes(k)) continue;
     if (k.startsWith("_")) { n[k] = v; continue; }
     if (allowed[n.type] && allowed[n.type].includes(k)) n[k] = v;
   }
@@ -253,7 +255,7 @@ function cloneTree(src, asInstance) {
 
 let currentPage;
 
-export function createFigma({ fonts, maxModes = 4 }) {
+export function createFigma({ fonts, maxModes = 4, storage = {} }) {
   const root = strict(new Node("DOCUMENT"));
   const firstPage = make("PAGE", { name: "Page 1" });
   root.children.push(firstPage); firstPage.parent = root;
@@ -266,9 +268,29 @@ export function createFigma({ fonts, maxModes = 4 }) {
     async getLocalVariableCollectionsAsync() { return collections.slice(); },
     async getLocalVariablesAsync() { return variables.slice(); },
     createVariableCollection(name) {
-      const c = { id: `VariableCollectionId:${id()}`, name, modes: [{ modeId: id(), name: "Mode 1" }],
-        renameMode(mid, nm) { const m = this.modes.find((x) => x.modeId === mid); if (!m) fail("renameMode: no mode"); m.name = nm; },
-        addMode(nm) { if (this.modes.length >= maxModes) fail(`collection ${name}: Limited to ${maxModes} modes only`); const mid = id(); this.modes.push({ modeId: mid, name: nm }); return mid; },
+      const modes = [{ modeId: id(), name: "Mode 1" }];
+      const alive = () => { if (!collections.includes(c)) fail(`collection ${name} was removed`); };
+      const c = { id: `VariableCollectionId:${id()}`, name,
+        // مثل فیگما: هر بار یک نسخهٔ تازه
+        get modes() { return modes.map((m) => Object.assign({}, m)); },
+        renameMode(mid, nm) {
+          alive();
+          const m = modes.find((x) => x.modeId === mid);
+          if (!m) fail("renameMode: no mode");
+          if (modes.some((x) => x !== m && x.name === nm)) fail(`renameMode: duplicate name ${nm}`);
+          m.name = nm;
+        },
+        // متن خطا همان است که مستندات API فیگما می‌نویسد؛ mode تازه مقدار پیش‌فرض را می‌گیرد
+        addMode(nm) {
+          alive();
+          if (modes.length >= figma._maxModes) throw new Error(`in addMode: Limited to ${figma._maxModes} modes only`);
+          if (modes.some((x) => x.name === nm)) fail(`addMode: duplicate name ${nm}`);
+          const mid = id();
+          for (const v of variables) if (v.variableCollectionId === c.id) v.valuesByMode[mid] = v.valuesByMode[modes[0].modeId];
+          modes.push({ modeId: mid, name: nm });
+          return mid;
+        },
+        remove() { alive(); collections.splice(collections.indexOf(c), 1); },
       };
       collections.push(c);
       return c;
@@ -358,7 +380,7 @@ export function createFigma({ fonts, maxModes = 4 }) {
       const parent = node.parent, idx = parent ? parent.children.indexOf(node) : 0;
       const c = make("COMPONENT");
       for (const [k, v] of Object.entries(node)) {
-        if (["type", "id", "children", "parent", "removed", "boundVariables", "pluginData", "_props"].includes(k)) continue;
+        if (["type", "id", "children", "parent", "removed", "boundVariables", "pluginData", "explicitVariableModes", "_props"].includes(k)) continue;
         if (k.startsWith("_")) { c[k] = v; continue; }
         c[k] = v;
       }
@@ -411,6 +433,13 @@ export function createFigma({ fonts, maxModes = 4 }) {
     showUI() {},
     ui: { postMessage(m) { figma._messages.push(m); }, onmessage: null },
     closePlugin() {},
+    clientStorage: {
+      async getAsync(k) { return storage[k] === undefined ? undefined : JSON.parse(storage[k]); },
+      async setAsync(k, v) { storage[k] = JSON.stringify(v); },
+    },
+    _storage: storage,
+    // پلن تیم فایل؛ تست‌ها عوضش می‌کنند تا ارتقا یا پایین آمدن پلن را بسازند
+    _maxModes: maxModes,
     _collections: collections,
     _variables: variables,
   };

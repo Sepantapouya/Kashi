@@ -31,10 +31,10 @@ function buildCover(page) {
     ]),
     T("شروع سریع", { style: "Display xl/Semibold", color: "text-primary" }),
     F({ name: "Steps", dir: "V", gap: "space/3", w: "fill" }, [
-      step(1, "تم تیره و روشن", "یک فریم را انتخاب کنید و در پنل سمت راست، بخش Appearance (یا Layer → Variable mode)، مجموعهٔ Kashi · Theme را روی Dark یا Light بگذارید."),
+      builtThemes().length < 2 ? step(1, `تم این فایل: ${builtThemes()[0]}`, "پلن رایگان فیگما برای هر مجموعهٔ متغیر یک mode اجازه می‌دهد. برای عوض کردن تم، پلاگین را در همین فایل با حالت دیگری اجرا کنید؛ روی پلن پروفشنال هر چهار تم کنار هم ساخته می‌شوند.") : step(1, "تم تیره و روشن", "یک فریم را انتخاب کنید و در پنل سمت راست، بخش Appearance (یا Layer → Variable mode)، مجموعهٔ Kashi · Theme را روی Dark، Light یا یکی از دو حالت High contrast بگذارید."),
       step(2, "عوض کردن رنگ برند", "در Local variables → Kashi · Primitives، متغیرهای color/brand/* را به رنگ دیگری از پالت (مثلاً lajvard) وصل کنید. همهٔ دکمه‌ها و فیلدها خودکار عوض می‌شوند."),
       step(3, "فونت دلخواه، حتی فونت پولی", "در Kashi · Typography مقدار font/family/sans را به نام فونت نصب‌شده روی سیستمتان (مثل IRANSans یا Yekan Bakh) تغییر دهید؛ یا پلاگین را با همان فونت دوباره اجرا کنید."),
-      step(4, "گردی و تراکم", "مجموعه‌های Kashi · Radius (Sharp، Soft، Round) و Kashi · Density (Compact، Comfortable) مثل --k-radius-factor و --k-density در کد کار می‌کنند."),
+      Object.keys(S.collections["Kashi · Radius"].modes).length < 2 ? step(4, "گردی و تراکم", "مقدارهای Kashi · Radius و Kashi · Density را عوض کنید؛ همهٔ کامپوننت‌ها به همین متغیرها وصل‌اند.") : step(4, "گردی و تراکم", "مجموعه‌های Kashi · Radius (Sharp، Soft، Round) و Kashi · Density (Compact، Comfortable) مثل --k-radius-factor و --k-density در کد کار می‌کنند."),
       step(5, "از طرح تا کد", "نام کامپوننت‌ها و ویژگی‌ها همان prop های React است: <Button variant=\"primary\" size=\"md\"> در فیگما Variant=Primary, Size=md است."),
     ]),
     F({ name: "Author", dir: "H", gap: "space/4", w: "fill", pt: "space/8", cross: "center", stroke: "border-secondary", sides: [1, 0, 0, 0] }, [

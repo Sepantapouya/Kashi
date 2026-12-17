@@ -240,9 +240,15 @@ writeFileSync(join(out, "code.js"), iconJsNotice + code);
 const fontB64 = readFileSync(join(root, "packages/css/dist/fonts/Vazirmatn.woff2")).toString("base64");
 const previewIcon = ICON_SOURCE["heart"] ? "heart" : Object.keys(ICON_SOURCE)[0];
 const previews = Object.fromEntries(ICON_VARIANTS.map((v) => [v, `<svg viewBox="0 0 20 20" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${renderBody(ICON_SOURCE[previewIcon].body, v, { uid: `p-${v}` })}</svg>`]));
+// پیش‌نمایش چهار تم در پنل، با رنگ‌های واقعی توکن‌ها
+const cssColor = (key, token) => {
+  const c = themeOut[key][token];
+  return c.alias ? lookup(c.alias) : `rgb(${c.rgba.slice(0, 3).map((v) => Math.round(v * 255)).join(" ")} / ${c.rgba[3]})`;
+};
+const swatches = Object.fromEntries(Object.keys(themeOut).map((k) => [k, { bg: cssColor(k, "bg-primary"), fg: cssColor(k, "text-primary"), line: cssColor(k, "border-primary"), brand: cssColor(k, "bg-brand") }]));
 const ui = withIconHtmlNotice(readFileSync(join(here, "src/ui.html"), "utf8")
   .replace("/*KASHI_FONT*/", `@font-face { font-family: "Vazirmatn"; src: url(data:font/woff2;base64,${fontB64}) format("woff2"); font-weight: 100 900; font-display: block; }`)
-  .replace("/*KASHI_PREVIEWS*/", `const PREVIEWS = ${JSON.stringify(previews)}; const ICON_TOTAL = ${Object.keys(ICON_SOURCE).length}; const ICON_CORE_TOTAL = ${ICON_CORE.length};`));
+  .replace("/*KASHI_PREVIEWS*/", `const PREVIEWS = ${JSON.stringify(previews)}; const ICON_TOTAL = ${Object.keys(ICON_SOURCE).length}; const ICON_CORE_TOTAL = ${ICON_CORE.length}; const SWATCHES = ${JSON.stringify(swatches)};`));
 writeFileSync(join(out, "ui.html"), ui);
 // هر دو manifest کار می‌کنند: ریشه به plugin/ اشاره می‌کند و این یکی به فایل‌های کنار خودش
 const manifest = JSON.parse(readFileSync(join(here, "manifest.json"), "utf8"));

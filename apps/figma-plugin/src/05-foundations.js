@@ -27,7 +27,12 @@ function buildFoundations() {
     }
   }, { stack: true }));
 
-  safe("semantic", () => section(root, "Semantic colors · رنگ‌های معنایی", "این توکن‌ها در دو mode تیره و روشن مقدار دارند. برای دیدن تم روشن، فریم را انتخاب کنید و از پنل Appearance حالت Light را بزنید.", (h) => {
+  safe("semantic", () => section(root, "Semantic colors · رنگ‌های معنایی", builtThemes().length > 1
+    ? "این توکن‌ها در چهار mode مقدار دارند: تیره، روشن و هر دو با کنتراست بالا. برای دیدن تم دیگر، فریم را انتخاب کنید و حالتش را در پنل Appearance عوض کنید."
+    : `این فایل یک mode دارد: ${builtThemes()[0]}. برای داشتن هر چهار تم کنار هم، پلاگین را در فایلی با پلن پروفشنال فیگما یا بالاتر اجرا کنید.`, (h) => {
+    // چهار مقدار در یک خط جا نمی‌شود؛ وقتی همهٔ حالت‌ها هستند تیره و روشن کافی است
+    const built = THEME_MODES.filter((m) => builtThemes().includes(m[0]));
+    const shown = built.length > 1 ? built.slice(0, 2) : built;
     const groups = { "پس‌زمینه": "bg-", "متن": "text-", "حاشیه": "border-" };
     for (const [label, prefix] of Object.entries(groups)) {
       const tokens = Object.keys(TOKENS.themes.dark).filter((k) => k.startsWith(prefix));
@@ -38,7 +43,7 @@ function buildFoundations() {
             R({ w: 36, h: 36, radius: "radius/sm", fill: tk, stroke: "border-secondary", name: "Swatch" }),
             F({ dir: "V", gap: 0, grow: true }, [
               T(tk, { style: "Text sm/Medium", color: "text-primary", ltr: true }),
-              T(`Dark ${hexLabel(themeRgba(tk, "dark"))}  ·  Light ${hexLabel(themeRgba(tk, "light"))}`, { style: "Text xs/Regular", color: "text-tertiary", ltr: true }),
+              T(shown.map(([name, key]) => `${name} ${hexLabel(themeRgba(tk, key))}`).join("  ·  "), { style: "Text xs/Regular", color: "text-tertiary", ltr: true }),
             ]),
           ]),
         ),
@@ -78,7 +83,9 @@ function buildFoundations() {
     }
   }));
 
-  safe("radius", () => section(root, "Radius · گردی گوشه‌ها", "مجموعهٔ Kashi · Radius چهار mode دارد: Default، Sharp (تیز)، Soft و Round.", (h) => {
+  safe("radius", () => section(root, "Radius · گردی گوشه‌ها", Object.keys(S.collections["Kashi · Radius"].modes).length > 1
+    ? "مجموعهٔ Kashi · Radius چهار mode دارد: Default، Sharp (تیز)، Soft و Round."
+    : "مقدارها در مجموعهٔ Kashi · Radius هستند؛ برای تیزتر یا گردتر شدن کل کیت همان‌ها را عوض کنید.", (h) => {
     for (const k of ["none", "sm", "md", "lg", "xl", "2xl", "full"]) {
       add(h, F({ name: k, dir: "V", gap: 8, cross: "center" }, [
         F({ w: 88, h: 88, radius: `radius/${k}`, fill: "bg-tertiary", stroke: "border-primary" }),
