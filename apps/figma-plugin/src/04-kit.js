@@ -4,7 +4,7 @@
 // در اجرای بعد (مثلاً با نسخهٔ جدید کاشی) همان گره‌ها پیدا و درجا به‌روز می‌شوند،
 // پس instance هایی که در طرح‌ها گذاشته شده‌اند وصل می‌مانند؛ هر چیز جدید هم اضافه می‌شود.
 
-const KEY = { page: "kashi-page", set: "kashi-set", root: "kashi-root" };
+const KEY = { page: "kashi-page", set: "kashi-set", root: "kashi-root", item: "kashi-item" };
 
 /** حاصل‌ضرب دکارتی ویژگی‌ها: { Size: ["sm","md"], State: [...] } → [{Size, State}, ...] */
 function combos(axes) {
@@ -41,16 +41,21 @@ function setThemeMode(node) {
   try { node.setExplicitVariableModeForCollection(theme.node, mode); } catch (e) { /* API قدیمی */ }
 }
 
-/** محتوای یک صفحه را می‌سازد؛ کامپوننت‌های قبلی همان صفحه درجا به‌روز می‌شوند */
+/** بخش‌های یک آیتم در صفحه: صفحهٔ اختصاصی خودش، یا در پلن رایگان یکی از بخش‌های صفحهٔ مشترک */
+const rootsOf = (page, id) => page.children.filter((n) => n.getPluginData(KEY.root) && (n.getPluginData(KEY.item) || page.getPluginData(KEY.page)) === id);
+
+/** محتوای یک بخش را می‌سازد و ریشه‌اش را برمی‌گرداند؛ کامپوننت‌های قبلی همان بخش درجا به‌روز می‌شوند */
 function renderSection(item, page) {
   // کامپوننت‌های موجود را کنار می‌گذاریم تا در ساخت تازه دوباره استفاده شوند
   S.existing = {};
-  for (const n of page.findAll((x) => (x.type === "COMPONENT" || x.type === "COMPONENT_SET") && !!x.getPluginData(KEY.set))) {
+  const mine = rootsOf(page, item.id);
+  const scopes = page.getPluginData(KEY.page) === item.id ? [page] : mine;
+  for (const n of scopes.flatMap((scope) => scope.findAll((x) => (x.type === "COMPONENT" || x.type === "COMPONENT_SET") && !!x.getPluginData(KEY.set)))) {
     if (n.type === "COMPONENT" && n.parent && n.parent.type === "COMPONENT_SET") continue;
     S.existing[n.getPluginData(KEY.set)] = n;
   }
   for (const n of Object.values(S.existing)) page.appendChild(n);
-  for (const n of page.children.slice()) if (n.getPluginData(KEY.root)) n.remove();
+  for (const n of mine) n.remove();
 
   const stack = !!item.opts.stack;
   const holder = F({ name: "Components", dir: stack ? "V" : "H", wrap: !stack, gap: 32, rowGap: stack ? undefined : 32, w: "fill", cross: "start" });
@@ -63,13 +68,18 @@ function renderSection(item, page) {
     holder,
   ]);
   root.setPluginData(KEY.root, "1");
+  root.setPluginData(KEY.item, item.id);
   page.appendChild(root);
   setThemeMode(root);
+  const others = new Set(page.children);
   item.build(holder);
+  // گره‌ای که فیگما هنگام ساخت روی صفحه گذاشته و در هیچ قابی ننشسته
+  for (const n of page.children.slice()) if (!others.has(n)) n.remove();
 
   // کامپوننتی که در نسخهٔ جدید حذف شده
   for (const n of Object.values(S.existing)) n.remove();
   S.existing = {};
+  return root;
 }
 
 // ---------- به‌روزرسانی درجای کامپوننت ----------

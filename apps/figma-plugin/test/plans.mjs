@@ -67,8 +67,89 @@ const noDuplicates = (figma) => {
   assert.ok(!figma._collections.some((c) => /plan check/.test(c.name)), "the temporary collection is removed");
 };
 
+const pageOf = (n) => { while (n.type !== "PAGE") n = n.parent; return n; };
+const kitOf = (figma) => figma.root.children.filter((p) => p.getPluginData("kashi-page"));
+const allSets = (figma) => figma.root.findAll((n) => n.type === "COMPONENT_SET").map((n) => n.name).sort();
+
+/** پلن رایگان: سه صفحه در هر فایل. فایل کاربر پیش از اجرا هر شکلی می‌تواند داشته باشد */
+async function testPages(env) {
+  const add = (figma, name, filled) => { const p = figma.createPage(); p.name = name; if (filled) fill(figma, p); return p; };
+  const fill = (figma, p) => p.appendChild(figma.createFrame());
+  const go = { plan: "free", theme: "dark", components: true };
+
+  // فایل تازه: دو صفحهٔ کیت و صفحهٔ خود کاربر؛ بخش‌ها روی هم نیفتاده‌اند
+  const figma = await open({ ...env, maxModes: FREE });
+  const own = figma.root.children[0];
+  await build(figma, go);
+  assert.deepEqual(figma.root.children.map((p) => p.name), ["📕 Kashi UI Kit", "🧩 Kashi Icons", "Page 1"]);
+  assert.equal(own.children.length, 0, "the user's page stays empty");
+  for (const page of kitOf(figma)) {
+    const roots = page.children;
+    assert.ok(roots.length && roots.every((n) => n.getPluginData("kashi-item")), `${page.name}: only kit sections, no stray nodes`);
+    roots.forEach((a, i) => roots.slice(i + 1).forEach((b) => assert.ok(a.x + a.width <= b.x || b.x + b.width <= a.x || a.y + a.height <= b.y || b.y + b.height <= a.y, `${a.name} overlaps ${b.name}`)));
+  }
+  // هیچ کامپوننتی نسبت به پلن پروفشنال کم نیست
+  const pro = await open({ ...env, maxModes: PROFESSIONAL });
+  await build(pro, { plan: "pro", theme: "dark", components: true });
+  assert.deepEqual(allSets(figma), allSets(pro), "same components on both plans");
+
+  // اجرای دوباره: همان کامپوننت‌ها، بدون بخش تکراری
+  const button = figma.root.findAll((n) => n.type === "COMPONENT_SET" && n.name === "Button")[0];
+  const instance = button.children[0].createInstance();
+  own.appendChild(instance);
+  const before = kitOf(figma).map((p) => p.children.length);
+  const again = await build(figma, go);
+  assert.equal(again.added, 0);
+  assert.deepEqual(kitOf(figma).map((p) => p.children.length), before);
+  assert.ok(!button.removed && !instance.mainComponent.removed && own.children.includes(instance), "instances stay connected");
+
+  // فایلی که اجرای قبلی با خطای «3 pages» نیمه‌کاره رهایش کرده: جلد و جداکننده ساخته شده‌اند
+  const half = await open({ ...env, maxModes: FREE });
+  add(half, "📕 Kashi UI Kit").setPluginData("kashi-page", "cover");
+  add(half, "———————————").setPluginData("kashi-page", "divider/foundations");
+  await build(half, go);
+  assert.deepEqual(half.root.children.map((p) => p.name), ["📕 Kashi UI Kit", "🧩 Kashi Icons", "Page 1"]);
+  assert.deepEqual(allSets(half), allSets(pro));
+
+  // دو صفحهٔ پر: کیت کامل در یک صفحه
+  const two = await open({ ...env, maxModes: FREE });
+  fill(two, two.root.children[0]); add(two, "Mine", true);
+  await build(two, go);
+  assert.equal(kitOf(two).length, 1);
+  assert.deepEqual(allSets(two), allSets(pro));
+  assert.deepEqual(two.root.children.slice(1).map((p) => [p.name, p.children.length]), [["Page 1", 1], ["Mine", 1]]);
+
+  // سه صفحه، یکی خالی: همان به کار می‌رود
+  const empty = await open({ ...env, maxModes: FREE });
+  fill(empty, empty.root.children[0]); add(empty, "Mine", true); add(empty, "Empty");
+  await build(empty, go);
+  assert.equal(empty.root.children.length, 3);
+  assert.equal(kitOf(empty).length, 1);
+
+  // سه صفحهٔ پر: پیام روشن، و فایل دست نمی‌خورد
+  const fullFile = await open({ ...env, maxModes: FREE });
+  fill(fullFile, fullFile.root.children[0]); add(fullFile, "A", true); add(fullFile, "B", true);
+  fullFile._messages.length = 0;
+  await fullFile.ui.onmessage({ type: "build", font: "Vazirmatn", ...go });
+  assert.match(last(fullFile, "error").message, /هر سه صفحهٔ این فایل پر است/);
+  assert.equal(fullFile._collections.length + fullFile._variables.length, 0, "nothing built");
+  assert.ok(fullFile.root.children.every((p) => p.children.length === 1));
+
+  // پایین آمدن از پروفشنال: بخش‌ها به دو صفحه می‌روند؛ صفحه‌ای که کاربر چیزی در آن گذاشته می‌ماند
+  const down = pro.root.findAll((n) => n.type === "COMPONENT_SET" && n.name === "Button")[0];
+  const note = pro.createFrame();
+  pageOf(down).appendChild(note);
+  pro._maxPages = 3;
+  await build(pro, go);
+  assert.ok(!down.removed && pageOf(down).getPluginData("kashi-page") === "cover");
+  assert.ok(!note.removed && pageOf(note).children.length === 1, "the user's own node is kept");
+  assert.equal(kitOf(pro).length, 2);
+  console.log("  free plan pages: at most three, kit complete in two (or one), interrupted file repaired, user pages kept");
+}
+
 export async function testPlans({ code, fonts }) {
   const env = { code, fonts };
+  await testPages(env);
 
   // ---- پلن رایگان: هر چهار حالت، با همهٔ صفحه‌ها
   for (const key of KEYS) {
@@ -83,8 +164,8 @@ export async function testPlans({ code, fonts }) {
     checkValues(figma, [key]);
     noDuplicates(figma);
     // صفحه‌ها روی همان mode هستند و رنگ پشتیبان هر paint (وقتی متغیر در دسترس نیست) از همان تم است
-    const page = figma.root.children.find((p) => p.getPluginData("kashi-page") === "actions/button");
-    const frame = page.children.find((n) => n.getPluginData("kashi-root"));
+    const page = figma.root.children.find((p) => p.getPluginData("kashi-page") === "cover");
+    const frame = page.children.find((n) => n.getPluginData("kashi-item") === "actions/button");
     assert.equal(frame.explicitVariableModes[col(figma, "Theme").id], col(figma, "Theme").modes[0].modeId);
     const { r, g, b } = frame.fills[0].color;
     assert.equal(toHex({ r, g, b, a: 1 }), hexOf(tokens(key)["bg-primary"]), `${key}: page background`);
@@ -156,7 +237,11 @@ export async function testPlans({ code, fonts }) {
     mine.setValueForMode(modeId, 7);
 
     figma._maxModes = PROFESSIONAL;
+    figma._maxPages = Infinity;
     await build(figma, { plan: "pro", theme: "light", components: true });
+    assert.ok(figma.root.children.length > 80, "after the upgrade every component gets its own page");
+    assert.equal(button.parent && pageOf(button).getPluginData("kashi-page"), "actions/button");
+    assert.ok(!figma.root.children.some((p) => p.getPluginData("kashi-page") === "icons"), "shared icon page is gone");
     assert.equal(theme.modes[0].modeId, modeId, "Free → Professional keeps the mode designs already use");
     assert.deepEqual(modeNames(figma, "Theme"), [NAMES.light, NAMES.dark, NAMES["light-contrast"], NAMES["dark-contrast"]]);
     assert.equal(figma._variables.filter((v) => v !== mine).map((v) => v.id).join(), ids, "upgrade adds no variables");
