@@ -1,0 +1,91 @@
+name: Flutter release
+
+# انتشار کاملاً خودکار packages/flutter در pub.dev، با همان قاعدهٔ ports-release.yml (scripts/auto-release.mjs):
+#   - اگر version در pubspec.yaml از آخرین نسخهٔ منتشرشده بزرگ‌تر باشد، همان (برای جهش minor/major)
+#   - وگرنه با هر تغییر در کد پکیج patch یکی بالا می‌رود؛ تغییر فقط در تست‌ها چیزی منتشر نمی‌کند
+# pub.dev انتشار از GitHub را فقط از اجرایی می‌پذیرد که push یک تگ راهش انداخته باشد. پس این گردش کار پس از تست، تگ
+# flutter-vX.Y.Z را می‌زند و flutter-publish.yml روی همان تگ منتشر می‌کند. اجرای روزانه تگی را که به pub.dev نرسیده
+# دوباره امتحان می‌کند. کارهای یک‌باره: RELEASING.md، بخش «پکیج Flutter»
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/flutter/**"
+      - "scripts/auto-release.mjs"
+      - ".github/workflows/flutter-*.yml"
+  schedule:
+    - cron: "20 4 * * *"
+  workflow_dispatch:
+
+concurrency: flutter-release
+
+permissions:
+  contents: read
+
+jobs:
+  tag:
+    name: Version, tests and tag
+    if: github.repository == 'Sepantapouya/Kashi' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: write # اجرای دوبارهٔ انتشار ناموفق
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # متن CHANGELOG از کامیت‌های پس از تگ قبلی ساخته می‌شود
+          # تگی که GITHUB_TOKEN بزند هیچ گردش کاری را راه نمی‌اندازد؛ تگ با RELEASE_TOKEN فرستاده می‌شود
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - id: v
+        run: node scripts/auto-release.mjs flutter --write
+      - if: steps.v.outputs.action == 'publish'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Release commit and tests
+        if: steps.v.outputs.action == 'publish'
+        working-directory: packages/flutter
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # نسخه و CHANGELOG تازه فقط در کامیت همین تگ‌اند، نه در main؛ پس فایل‌های pub.dev دقیقاً همان فایل‌های تگ‌اند
+          git add pubspec.yaml CHANGELOG.md
+          git diff --cached --quiet || git commit -m "chore(flutter): $VERSION"
+          node tool/generate_tokens.mjs
+          git diff --exit-code lib/src/tokens.g.dart
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+          dart pub publish --dry-run
+      - name: Push the tag
+        if: steps.v.outputs.action == 'publish'
+        env:
+          TAG: ${{ steps.v.outputs.tag }}
+          TOKEN: ${{ secrets.RELEASE_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then echo "::error::secret RELEASE_TOKEN تعریف نشده؛ RELEASING.md را ببینید"; exit 1; fi
+          git tag "$TAG"
+          git push "https://x-access-token:${TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "refs/tags/$TAG"
+      - name: Retry a tag that is not on pub.dev yet
+        if: steps.v.outputs.action == 'retry'
+        env:
+          TAG: ${{ steps.v.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          read -r id status conclusion < <(gh run list -R "$GITHUB_REPOSITORY" --workflow flutter-publish.yml --branch "$TAG" --limit 1 \
+            --json databaseId,status,conclusion --jq '.[0] // {} | "\(.databaseId // "none") \(.status // "-") \(.conclusion // "-")"') || true
+          echo "flutter-publish on $TAG: $id $status $conclusion"
+          if [ "$id" = none ]; then
+            echo "::error::برای $TAG هیچ اجرای flutter-publish نیست؛ تگ را پاک کنید و همین گردش کار را دوباره اجرا کنید"; exit 1
+          fi
+          if [ "$status" != completed ]; then echo "هنوز در حال اجراست"; exit 0; fi
+          if [ "$conclusion" = success ]; then echo "منتشر شده؛ pub.dev هنوز نشانش نمی‌دهد"; exit 0; fi
+          gh run rerun "$id" -R "$GITHUB_REPOSITORY" --failed

@@ -28,7 +28,7 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       # بیلد توکن‌ها شامل بررسی کنتراست WCAG است و در صورت رد شدن شکست می‌خورد
       - run: npm run build
-      - run: node --test scripts/status/model.test.mjs scripts/api-surface.test.mjs
+      - run: node --test scripts/status/model.test.mjs scripts/api-surface.test.mjs scripts/auto-release.test.mjs
       # API عمومی (export ها، propها، کلاس‌های k-*، متغیرهای --k-*، تگ‌ها و ویژگی‌های وب کامپوننت، توکن‌ها) با آخرین
       # نسخهٔ منتشرشده روی npm مقایسه می‌شود: حذف یا تغییر نام بدون changeset از نوع major و منسوخ‌کردن قبلی شکست می‌خورد
       - name: Public API (no unannounced breaking change)

@@ -1,0 +1,20 @@
+name: Flutter publish
+
+# تگ flutter-vX.Y.Z (که flutter-release.yml پس از تست می‌زند) را بدون توکن، با OIDC، در pub.dev منتشر می‌کند.
+# الگوی تگ در pub.dev (kashi ← Admin ← Automated publishing) باید همین باشد: flutter-v{{version}}
+
+on:
+  push:
+    tags: ["flutter-v[0-9]+.[0-9]+.[0-9]+"]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    permissions:
+      contents: read
+      id-token: write # ورود به pub.dev
+    uses: dart-lang/setup-dart/.github/workflows/publish.yml@v1
+    with:
+      working-directory: packages/flutter

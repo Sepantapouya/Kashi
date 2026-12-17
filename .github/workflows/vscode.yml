@@ -1,14 +1,17 @@
 name: VS Code extension
 
 # افزونهٔ کاشی را در Open VSX (Cursor، Windsurf، VSCodium) و VS Code Marketplace منتشر می‌کند.
-# با هر push به main که نسخهٔ apps/vscode/package.json را عوض کند خودکار اجرا می‌شود، یا دستی از تب Actions.
-# نسخه‌ای که قبلاً منتشر شده دوباره فرستاده نمی‌شود. توکن‌ها فقط در Secrets مخزن‌اند:
+# با هر تغییر apps/vscode در main و روزی یک بار اجرا می‌شود، یا دستی از تب Actions. افزونهٔ تازه‌ساخته با نسخهٔ روی
+# Open VSX مقایسه می‌شود (scripts/auto-release.mjs): اگر محتوا فرقی نکرده باشد چیزی منتشر نمی‌شود، وگرنه patch خودش
+# یکی بالا می‌رود. برای جهش minor یا major نسخهٔ apps/vscode/package.json را دستی بالا ببرید. توکن‌ها فقط در Secrets‌اند:
 #   OVSX_PAT  توکن Open VSX     (open-vsx.org ← Settings ← Access Tokens)
 #   VSCE_PAT  توکن Azure DevOps با دسترسی Marketplace: Manage (اختیاری؛ بدون آن فقط Open VSX)
 on:
   push:
     branches: [main]
-    paths: [apps/vscode/package.json]
+    paths: ["apps/vscode/**", scripts/auto-release.mjs, .github/workflows/vscode.yml]
+  schedule:
+    - cron: "40 4 * * *" # توضیح‌ها و snippetها از مستندات و پکیج‌ها ساخته می‌شوند؛ تغییرشان همیشه apps/vscode را عوض نمی‌کند
   workflow_dispatch:
 
 permissions:
@@ -18,6 +21,7 @@ concurrency: vscode-publish
 
 jobs:
   publish:
+    if: github.repository == 'Sepantapouya/Kashi'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -34,17 +38,16 @@ jobs:
       - name: Version
         id: v
         run: |
-          V=$(node -p "require('./apps/vscode/package.json').version")
-          echo "version=$V" >> "$GITHUB_OUTPUT"
-          echo "نسخهٔ افزونه: $V"
+          node scripts/auto-release.mjs vscode
+          npm run package -w kashi-vscode
       - name: Open VSX
         env:
           OVSX_PAT: ${{ secrets.OVSX_PAT }}
         run: |
-          if [ -z "$OVSX_PAT" ]; then echo "::warning::OVSX_PAT در Secrets نیست؛ Open VSX رد شد"; exit 0; fi
           if curl -sf "https://open-vsx.org/api/kashi-ui/kashi-vscode/${{ steps.v.outputs.version }}" > /dev/null; then
             echo "نسخهٔ ${{ steps.v.outputs.version }} از قبل در Open VSX هست"; exit 0
           fi
+          if [ -z "$OVSX_PAT" ]; then echo "::error::OVSX_PAT در Secrets نیست؛ نسخهٔ ${{ steps.v.outputs.version }} منتشر نشد"; exit 1; fi
           npx --yes ovsx publish apps/docs/public/downloads/kashi-vscode.vsix -p "$OVSX_PAT"
       - name: VS Code Marketplace
         env:
