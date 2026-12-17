@@ -1,7 +1,7 @@
 // صفحهٔ جلد و راهنمای استفاده
 
 function buildCover(page) {
-  for (const n of page.children.slice()) if (n.getPluginData(KEY.root)) n.remove();
+  for (const n of rootsOf(page, "cover")) n.remove();
   const step = (n, title, body) => F({ name: "Step", dir: "H", gap: "space/4", w: "fill", cross: "start", p: "space/5", radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary" }, [
     F({ dir: "H", w: 32, h: 32, align: "center", cross: "center", radius: "radius/full", fill: "bg-brand-subtle" }, [T(fa(n), { style: "Text sm/Bold", color: "text-brand" })]),
     F({ dir: "V", gap: "space/1", grow: true }, [T(title, { style: "Text md/Semibold", color: "text-primary" }), T(body, { style: "Text sm/Regular", color: "text-tertiary", w: "fill" })]),
@@ -54,7 +54,8 @@ function buildCover(page) {
     ]),
   ]);
   root.setPluginData(KEY.root, "1");
+  root.setPluginData(KEY.item, "cover");
   page.appendChild(root);
   setThemeMode(root);
-  return page;
+  return root;
 }

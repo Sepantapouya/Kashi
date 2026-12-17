@@ -255,7 +255,7 @@ function cloneTree(src, asInstance) {
 
 let currentPage;
 
-export function createFigma({ fonts, maxModes = 4, storage = {} }) {
+export function createFigma({ fonts, maxModes = 4, maxPages = maxModes === 1 ? 3 : Infinity, storage = {} }) {
   const root = strict(new Node("DOCUMENT"));
   const firstPage = make("PAGE", { name: "Page 1" });
   root.children.push(firstPage); firstPage.parent = root;
@@ -368,7 +368,10 @@ export function createFigma({ fonts, maxModes = 4, storage = {} }) {
     base64Decode(s) { return new Uint8Array(Buffer.from(s, "base64")); },
     get currentPage() { return currentPage; },
     async setCurrentPageAsync(p) { if (p.type !== "PAGE") fail("not a page"); currentPage = p; },
-    createPage() { const p = make("PAGE"); root.children.push(p); p.parent = root; p.name = "Page"; return p; },
+    createPage() {
+      // متن خطا همان است که فیگما در پلن رایگان می‌دهد
+      if (root.children.length >= figma._maxPages) throw new Error("in createPage: The Starter plan only comes with 3 pages. Upgrade to Professional for unlimited pages: https://www.figma.com/pricing");
+      const p = make("PAGE"); root.children.push(p); p.parent = root; p.name = "Page"; return p; },
     createFrame() { return appendToPage(make("FRAME")); },
     createText() { const t = make("TEXT"); t.fills = [{ type: "SOLID", color: { r: 0, g: 0, b: 0 } }]; t.textAutoResize = "WIDTH_AND_HEIGHT"; return appendToPage(t); },
     createRectangle() { return appendToPage(make("RECTANGLE", { fills: [] })); },
@@ -440,6 +443,7 @@ export function createFigma({ fonts, maxModes = 4, storage = {} }) {
     _storage: storage,
     // پلن تیم فایل؛ تست‌ها عوضش می‌کنند تا ارتقا یا پایین آمدن پلن را بسازند
     _maxModes: maxModes,
+    _maxPages: maxPages,
     _collections: collections,
     _variables: variables,
   };

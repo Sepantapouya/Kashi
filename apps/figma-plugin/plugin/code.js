@@ -1761,7 +1761,7 @@ const bankName = (slug) => (BANKS.find((b) => b.slug === slug) || { name: slug }
 // در اجرای بعد (مثلاً با نسخهٔ جدید کاشی) همان گره‌ها پیدا و درجا به‌روز می‌شوند،
 // پس instance هایی که در طرح‌ها گذاشته شده‌اند وصل می‌مانند؛ هر چیز جدید هم اضافه می‌شود.
 
-const KEY = { page: "kashi-page", set: "kashi-set", root: "kashi-root" };
+const KEY = { page: "kashi-page", set: "kashi-set", root: "kashi-root", item: "kashi-item" };
 
 /** حاصل‌ضرب دکارتی ویژگی‌ها: { Size: ["sm","md"], State: [...] } → [{Size, State}, ...] */
 function combos(axes) {
@@ -1798,16 +1798,21 @@ function setThemeMode(node) {
   try { node.setExplicitVariableModeForCollection(theme.node, mode); } catch (e) { /* API قدیمی */ }
 }
 
-/** محتوای یک صفحه را می‌سازد؛ کامپوننت‌های قبلی همان صفحه درجا به‌روز می‌شوند */
+/** بخش‌های یک آیتم در صفحه: صفحهٔ اختصاصی خودش، یا در پلن رایگان یکی از بخش‌های صفحهٔ مشترک */
+const rootsOf = (page, id) => page.children.filter((n) => n.getPluginData(KEY.root) && (n.getPluginData(KEY.item) || page.getPluginData(KEY.page)) === id);
+
+/** محتوای یک بخش را می‌سازد و ریشه‌اش را برمی‌گرداند؛ کامپوننت‌های قبلی همان بخش درجا به‌روز می‌شوند */
 function renderSection(item, page) {
   // کامپوننت‌های موجود را کنار می‌گذاریم تا در ساخت تازه دوباره استفاده شوند
   S.existing = {};
-  for (const n of page.findAll((x) => (x.type === "COMPONENT" || x.type === "COMPONENT_SET") && !!x.getPluginData(KEY.set))) {
+  const mine = rootsOf(page, item.id);
+  const scopes = page.getPluginData(KEY.page) === item.id ? [page] : mine;
+  for (const n of scopes.flatMap((scope) => scope.findAll((x) => (x.type === "COMPONENT" || x.type === "COMPONENT_SET") && !!x.getPluginData(KEY.set)))) {
     if (n.type === "COMPONENT" && n.parent && n.parent.type === "COMPONENT_SET") continue;
     S.existing[n.getPluginData(KEY.set)] = n;
   }
   for (const n of Object.values(S.existing)) page.appendChild(n);
-  for (const n of page.children.slice()) if (n.getPluginData(KEY.root)) n.remove();
+  for (const n of mine) n.remove();
 
   const stack = !!item.opts.stack;
   const holder = F({ name: "Components", dir: stack ? "V" : "H", wrap: !stack, gap: 32, rowGap: stack ? undefined : 32, w: "fill", cross: "start" });
@@ -1820,13 +1825,18 @@ function renderSection(item, page) {
     holder,
   ]);
   root.setPluginData(KEY.root, "1");
+  root.setPluginData(KEY.item, item.id);
   page.appendChild(root);
   setThemeMode(root);
+  const others = new Set(page.children);
   item.build(holder);
+  // گره‌ای که فیگما هنگام ساخت روی صفحه گذاشته و در هیچ قابی ننشسته
+  for (const n of page.children.slice()) if (!others.has(n)) n.remove();
 
   // کامپوننتی که در نسخهٔ جدید حذف شده
   for (const n of Object.values(S.existing)) n.remove();
   S.existing = {};
+  return root;
 }
 
 // ---------- به‌روزرسانی درجای کامپوننت ----------
@@ -5541,7 +5551,7 @@ function buildWork() {
 // صفحهٔ جلد و راهنمای استفاده
 
 function buildCover(page) {
-  for (const n of page.children.slice()) if (n.getPluginData(KEY.root)) n.remove();
+  for (const n of rootsOf(page, "cover")) n.remove();
   const step = (n, title, body) => F({ name: "Step", dir: "H", gap: "space/4", w: "fill", cross: "start", p: "space/5", radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary" }, [
     F({ dir: "H", w: 32, h: 32, align: "center", cross: "center", radius: "radius/full", fill: "bg-brand-subtle" }, [T(fa(n), { style: "Text sm/Bold", color: "text-brand" })]),
     F({ dir: "V", gap: "space/1", grow: true }, [T(title, { style: "Text md/Semibold", color: "text-primary" }), T(body, { style: "Text sm/Regular", color: "text-tertiary", w: "fill" })]),
@@ -5594,9 +5604,10 @@ function buildCover(page) {
     ]),
   ]);
   root.setPluginData(KEY.root, "1");
+  root.setPluginData(KEY.item, "cover");
   page.appendChild(root);
   setThemeMode(root);
-  return page;
+  return root;
 }
 
 // ---- 99-main.js
@@ -5631,6 +5642,75 @@ function ensurePage(pages, id, name) {
   return p;
 }
 
+// ---------- پلن رایگان: حداکثر سه صفحه ----------
+// Starter در هر فایل سه صفحه می‌دهد و createPage چهارمی خطا می‌دهد. کیت در دو صفحه جا می‌گیرد تا یکی برای طرح کاربر بماند؛
+// اگر جا کمتر باشد، در یک صفحه. هر بخش همان محتوای صفحهٔ اختصاصی‌اش را دارد، پس با ارتقای پلن به صفحهٔ خودش می‌رود.
+const STARTER_PAGES = 3;
+const FREE_PAGES = [{ id: "cover", name: "📕 Kashi UI Kit" }, { id: "icons", name: "🧩 Kashi Icons" }];
+
+/** صفحه‌های کیت در پلن رایگان، یا null اگر جایی نباشد. پیش از ساختن هر چیز دیگری صدا زده می‌شود. */
+async function freePages() {
+  for (const p of figma.root.children) if (p.loadAsync) await p.loadAsync();
+  const pages = kitPages();
+  const picked = {};
+  for (const { id } of FREE_PAGES) if (pages[id]) picked[id] = pages[id];
+  // صفحه‌های دیگر کیت (مثلاً از اجرای نیمه‌کارهٔ قبلی) دوباره به کار می‌روند؛ اول خالی‌ها
+  const spare = Object.values(pages).filter((p) => !Object.values(picked).includes(p)).sort((a, b) => a.children.length - b.children.length);
+  const empty = figma.root.children.filter((p) => !p.getPluginData(KEY.page) && !p.children.length);
+  const users = figma.root.children.filter((p) => !p.getPluginData(KEY.page)).length;
+  let taken = 0;
+  for (const { id, name } of FREE_PAGES) {
+    if (picked[id]) continue;
+    let p = spare.find((x) => !x.children.length);
+    if (p) spare.splice(spare.indexOf(p), 1);
+    if (!p && figma.root.children.length < STARTER_PAGES) {
+      try { p = figma.createPage(); S.stats.pages++; } catch (e) { /* سقف فایل کمتر است؛ با صفحه‌های موجود ادامه می‌دهیم */ }
+    }
+    // صفحهٔ خالی کاربر: برای صفحهٔ اول کیت همیشه، برای آیکون‌ها فقط اگر صفحهٔ دیگری برای طرح خودش بماند
+    if (!p && empty.length && (id === "cover" || users - taken > 1)) { p = empty.shift(); taken++; }
+    if (!p && id === "cover") p = spare.shift();
+    if (!p) continue;
+    // بخش‌های نسخه‌های قبلی شناسه ندارند و از روی صفحه‌شان شناخته می‌شوند
+    for (const n of p.children) if (n.getPluginData(KEY.root) && !n.getPluginData(KEY.item)) n.setPluginData(KEY.item, p.getPluginData(KEY.page));
+    p.setPluginData(KEY.page, id);
+    p.name = name;
+    picked[id] = p;
+  }
+  return picked.cover ? picked : null;
+}
+
+/** بخش‌های صفحهٔ مشترک: هر گروه یک ستون، جلد بالای ستون اول */
+function arrangeShared(page, rootsByGroup) {
+  let x = 0;
+  for (const roots of rootsByGroup) {
+    const here = roots.filter((r) => r.parent === page);
+    if (!here.length) continue;
+    let y = 0;
+    for (const r of here) { r.x = x; r.y = y; y += r.height + 160; }
+    x += Math.max(...here.map((r) => r.width)) + 320;
+  }
+}
+
+/** بخش‌هایی که در صفحهٔ دیگری ساخته شده‌اند (پیش از عوض شدن پلن) به صفحهٔ مقصد می‌روند تا کامپوننت‌ها و instance ها بمانند */
+function moveRoots(target) {
+  for (const page of Object.values(kitPages())) {
+    for (const n of page.children.slice()) {
+      // نسخه‌های تا ۲٫۳۴ تکه‌های راهنمای رنگ نقشه را روی صفحه جا می‌گذاشتند
+      if (n.type === "RECTANGLE" && n.name === "Step" && n.width === 24 && n.height === 10) { n.remove(); continue; }
+      if (!n.getPluginData(KEY.root)) continue;
+      const id = n.getPluginData(KEY.item) || page.getPluginData(KEY.page);
+      n.setPluginData(KEY.item, id);
+      if (target[id] && target[id] !== page) target[id].appendChild(n);
+    }
+  }
+}
+
+/** صفحهٔ کیتی که دیگر لازم نیست؛ اگر کاربر چیزی در آن گذاشته، صفحه می‌ماند و فقط بخش‌های کیت برداشته می‌شوند */
+function dropPage(p) {
+  for (const n of p.children.slice()) if (n.getPluginData(KEY.root)) n.remove();
+  if (p.children.length) p.setPluginData(KEY.page, ""); else p.remove();
+}
+
 async function removeLegacyPages() {
   const old = figma.root.children.filter((p) => LEGACY_PAGES.includes(p.name) && !p.getPluginData(KEY.page));
   if (!old.length) return 0;
@@ -5658,6 +5738,13 @@ async function run(opts) {
     }
   }
 
+  let free = null;
+  if (S.plan === "free" && opts.components) {
+    progress("بررسی صفحه‌های فایل…", 1);
+    free = await freePages();
+    if (!free) throw new Error("پلن رایگان فیگما در هر فایل سه صفحه می‌دهد و هر سه صفحهٔ این فایل پر است. یک صفحه را خالی یا حذف کنید، یا پلاگین را در یک فایل تازه اجرا کنید. چیزی در این فایل عوض نشد.");
+  }
+
   progress("بارگذاری فونت…", 3);
   const family = await loadFonts((opts.font || "").trim() || TOKENS.font.family);
   if (family !== (opts.font || TOKENS.font.family)) figma.notify(`فونت «${opts.font}» پیدا نشد؛ از ${family} استفاده شد.`);
@@ -5682,36 +5769,53 @@ async function run(opts) {
     buildNavigation();
     buildWork();
 
-    const pages = kitPages();
-    const order = [ensurePage(pages, "cover", "📕 Kashi UI Kit")];
-    for (const g of S.groups) {
-      order.push(ensurePage(pages, `divider/${g.key}`, DIVIDER));
-      for (const item of S.queue.filter((q) => q.group === g)) order.push(ensurePage(pages, item.id, `${g.emoji} ${item.en}`));
+    for (const p of Object.values(kitPages())) if (p.loadAsync) await p.loadAsync();
+    const order = [];
+    const target = {};
+    if (free) {
+      order.push(...FREE_PAGES.map(({ id }) => free[id]).filter(Boolean));
+      target.cover = free.cover;
+      for (const item of S.queue) target[item.id] = item.group.key === "assets" ? free.icons || free.cover : free.cover;
+    } else {
+      const pages = kitPages();
+      order.push((target.cover = ensurePage(pages, "cover", "📕 Kashi UI Kit")));
+      for (const g of S.groups) {
+        order.push(ensurePage(pages, `divider/${g.key}`, DIVIDER));
+        for (const item of S.queue.filter((q) => q.group === g)) order.push((target[item.id] = ensurePage(pages, item.id, `${g.emoji} ${item.en}`)));
+      }
     }
+    moveRoots(target);
 
     let i = 0;
+    const built = {};
     for (const item of S.queue) {
       progress(`${item.group.title} · ${item.en}`, 12 + Math.round((i++ / S.queue.length) * 82));
-      const page = pages[item.id];
+      const page = target[item.id];
       await figma.setCurrentPageAsync(page);
-      if (page.loadAsync) await page.loadAsync();
-      try { renderSection(item, page); } catch (e) { S.errors.push(`${item.en}: ${e && e.message ? e.message : e}`); }
+      try {
+        const root = (built[item.id] = renderSection(item, page));
+        // در صفحهٔ مشترک نام صفحه‌ای نیست؛ نام لایه همان کار را می‌کند
+        if (free) root.name = `${item.group.emoji} ${item.en}`;
+      } catch (e) { S.errors.push(`${item.en}: ${e && e.message ? e.message : e}`); }
       await tick();
     }
 
     progress("صفحهٔ جلد…", 96);
-    const cover = pages.cover;
+    const cover = target.cover;
     await figma.setCurrentPageAsync(cover);
-    if (cover.loadAsync) await cover.loadAsync();
-    try { buildCover(cover); } catch (e) { S.errors.push(`cover: ${e.message || e}`); }
+    try { built.cover = buildCover(cover); } catch (e) { S.errors.push(`cover: ${e.message || e}`); }
 
-    // صفحه‌ای که در این نسخه دیگر وجود ندارد
-    const wanted = new Set(order);
-    for (const p of Object.values(pages)) if (!wanted.has(p)) p.remove();
+    // صفحه‌ای که در این نسخه یا این پلن دیگر وجود ندارد، و بخش‌هایی که دیگر ساخته نمی‌شوند
+    for (const p of Object.values(kitPages())) if (!order.includes(p)) dropPage(p);
+    if (free) {
+      for (const p of order) for (const n of p.children.slice()) if (n.getPluginData(KEY.root) && !target[n.getPluginData(KEY.item)]) n.remove();
+      const groups = S.groups.map((g) => S.queue.filter((q) => q.group === g).map((q) => built[q.id]).filter(Boolean));
+      for (const p of order) arrangeShared(p, [[built.cover].filter(Boolean), ...groups]);
+    }
 
     // ترتیب صفحه‌ها؛ صفحه‌های خود کاربر بعد از کیت می‌مانند
     order.forEach((p, idx) => figma.root.insertChild(idx, p));
-    figma.viewport.scrollAndZoomIntoView(cover.children);
+    figma.viewport.scrollAndZoomIntoView(built.cover ? [built.cover] : cover.children);
   }
 
   const secs = Math.round((Date.now() - started) / 1000);
