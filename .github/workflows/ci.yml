@@ -28,7 +28,7 @@ jobs:
       - run: npm audit --omit=dev --audit-level=high
       # بیلد توکن‌ها شامل بررسی کنتراست WCAG است و در صورت رد شدن شکست می‌خورد
       - run: npm run build
-      - run: node --test scripts/status/model.test.mjs scripts/api-surface.test.mjs
+      - run: node --test scripts/status/model.test.mjs scripts/api-surface.test.mjs scripts/auto-release.test.mjs
       # API عمومی (export ها، propها، کلاس‌های k-*، متغیرهای --k-*، تگ‌ها و ویژگی‌های وب کامپوننت، توکن‌ها) با آخرین
       # نسخهٔ منتشرشده روی npm مقایسه می‌شود: حذف یا تغییر نام بدون changeset از نوع major و منسوخ‌کردن قبلی شکست می‌خورد
       - name: Public API (no unannounced breaking change)
@@ -264,6 +264,8 @@ jobs:
     name: Accessibility (axe) and keyboard tests
     # سایت مستندات ساخته می‌شود و axe روی همهٔ نمونه‌ها (روشن، تیره، کنتراست بالا) و تست‌های صفحه‌کلید در Chromium اجرا می‌شوند
     runs-on: ubuntu-latest
+    outputs:
+      stale: ${{ steps.stale.outputs.stale }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
@@ -277,10 +279,27 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:a11y
       - run: npm run test:interaction
-      # تست تصویری با عکس‌های مرجع لینوکس (tests/visual/__screenshots__/linux). عکس مرجع را فقط گردش کار
-      # «Visual baselines» می‌سازد (با برچسب update-screenshots روی PR). بدون عکس مرجع شکست می‌خورد تا تست تصویری بی‌صدا خاموش نماند.
+      # تست تصویری با عکس‌های مرجع لینوکس (tests/visual/__screenshots__/linux). روی PRهای خود مخزن، تفاوت عکس CI را
+      # قرمز نمی‌کند: job بعدی (screenshots) عکس‌های تازه را می‌سازد، می‌آزماید، روی شاخه commit می‌کند و فهرست عکس‌های
+      # عوض‌شده را روی PR می‌نویسد؛ CI روی همان کامیت دوباره و این بار سخت‌گیرانه اجرا می‌شود. روی main، release و fork،
+      # و درست پس از کامیت عکس‌ها، تفاوت همچنان شکست است. بدون عکس مرجع هم شکست می‌خورد تا تست بی‌صدا خاموش نماند.
+      - name: Can the screenshots be refreshed here?
+        id: refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SAME_REPO: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && !startsWith(github.head_ref, 'changeset-release/') }}
+          SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          allowed=false
+          if [ "$SAME_REPO" = true ]; then
+            subject=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA" --jq '.commit.message | split("\n")[0]')
+            # عکس‌ها همین حالا تازه شده‌اند؛ تفاوت دوباره یعنی عکس ناپایدار است، نه کهنه
+            [ "$subject" = "test(visual): Linux baselines" ] || allowed=true
+          fi
+          echo "allowed=$allowed" >> "$GITHUB_OUTPUT"
       - name: Visual tests
         id: visual
+        continue-on-error: ${{ steps.refresh.outputs.allowed == 'true' }}
         run: |
           if [ ! -d tests/visual/__screenshots__/linux ]; then
             echo "::error::عکس مرجع لینوکس نیست. برچسب «update-screenshots» را روی PR بگذارید (یا «Visual baselines» را روی همین شاخه اجرا کنید)."
@@ -290,13 +309,31 @@ jobs:
       - name: How to update screenshots
         if: failure() && steps.visual.outcome == 'failure'
         run: echo "::error::تست تصویری با عکس مرجع یکی نیست. اگر تغییر ظاهری عمدی است، برچسب «update-screenshots» را روی PR بگذارید تا عکس‌ها از روی کد ادغام‌شده با main دوباره ساخته شوند. اگر عمدی نیست، گزارش playwright-report را ببینید."
+      - name: Screenshots will be refreshed
+        id: stale
+        if: steps.visual.outcome == 'failure' && steps.refresh.outputs.allowed == 'true'
+        run: |
+          echo "stale=true" >> "$GITHUB_OUTPUT"
+          echo "::notice::ظاهر بعضی نمونه‌ها عوض شده؛ job «Refresh screenshots» عکس‌های مرجع را تازه می‌کند. گزارش تفاوت‌ها در playwright-report است."
       - name: Upload report
-        if: failure()
+        if: failure() || steps.visual.outcome == 'failure'
         uses: actions/upload-artifact@v4
         with:
           name: playwright-report
           path: tests/visual/report
           retention-days: 7
+
+  screenshots:
+    name: Refresh screenshots
+    needs: browser
+    if: needs.browser.outputs.stale == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/visual-baselines.yml
+    with:
+      auto: true
+    secrets: inherit
 
   consumer:
     name: Install in a Next.js app (npm + shadcn)

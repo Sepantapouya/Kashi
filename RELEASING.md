@@ -104,7 +104,7 @@ npm run docs:build && npm run test:visual
 
 اگر تفاوتی عمدی است (ظاهر کامپوننتی را خودتان عوض کرده‌اید)، گزارش را در `tests/visual/report` ببینید و بعد عکس‌های مرجع را تازه کنید: `npm run test:visual:update`.
 
-این عکس‌ها مال مک‌اند. CI روی لینوکس با عکس‌های جدای `tests/visual/__screenshots__/linux` تست می‌کند که خودش آن‌ها را می‌سازد: **روی PR برچسب `update-screenshots` بگذارید.** گردش کار «Visual baselines» آخرین `main` را در شاخهٔ PR ادغام می‌کند (CI هم همین ادغام را تست می‌کند)، عکس‌ها را می‌سازد و دوباره می‌آزماید، روی شاخه commit می‌کند، برچسب را برمی‌دارد و نتیجه را روی PR می‌نویسد. فقط وقتی تغییر ظاهری عمدی است؛ تغییر ناخواسته را باید درست کرد، نه عکسش را. حالت‌های خطا، متن بلند و انگلیسی در صفحهٔ پنهان `/test/states/` (فایل `apps/docs/src/components/VisualStates.tsx`) هستند؛ حالت حساس تازه را همان‌جا اضافه کنید.
+این عکس‌ها مال مک‌اند. CI روی لینوکس با عکس‌های جدای `tests/visual/__screenshots__/linux` تست می‌کند که خودش آن‌ها را می‌سازد: **کاری لازم نیست.** وقتی تست تصویری یک PR تفاوت ببیند، CI خودش گردش کار «Visual baselines» را اجرا می‌کند (برچسب `update-screenshots` همان کار را دستی می‌کند). این گردش کار آخرین `main` را در شاخهٔ PR ادغام می‌کند (CI هم همین ادغام را تست می‌کند)، عکس‌ها را می‌سازد و دوباره می‌آزماید، روی شاخه commit می‌کند، برچسب را برمی‌دارد و نتیجه را روی PR می‌نویسد. **پیش از ادغام، عکس‌های عوض‌شده را در Files changed نگاه کنید**؛ تغییر ناخواسته را باید درست کرد، نه عکسش را. نمونه‌ای که هر بار عکس دیگری بدهد همچنان CI را قرمز می‌کند. حالت‌های خطا، متن بلند و انگلیسی در صفحهٔ پنهان `/test/states/` (فایل `apps/docs/src/components/VisualStates.tsx`) هستند؛ حالت حساس تازه را همان‌جا اضافه کنید.
 
 ### تست مصرف‌کننده پیش از انتشار
 
@@ -191,4 +191,20 @@ GITHUB_REF_NAME=release/v2 node scripts/github-release.mjs --dry-run   # «GitHu
 
 ## افزونهٔ VS Code
 
-افزونه (`apps/vscode`) جدا از پکیج‌های npm منتشر می‌شود. برای نسخهٔ تازه، `version` را در `apps/vscode/package.json` بالا ببرید و یک خط در `apps/vscode/CHANGELOG.md` بنویسید. با ادغام در `main`، گردش کار **VS Code extension** افزونه را در Open VSX (برای Cursor، Windsurf و VSCodium) منتشر می‌کند؛ VS Code Marketplace فعلاً استفاده نمی‌شود و بدون `VSCE_PAT` رد می‌شود. نسخه‌ای که قبلاً منتشر شده دوباره فرستاده نمی‌شود. Secretها: `OVSX_PAT` (توکن Open VSX) و `VSCE_PAT` (توکن Azure DevOps با دسترسی Marketplace: Manage).
+افزونه (`apps/vscode`) جدا از پکیج‌های npm و **خودکار** منتشر می‌شود. گردش کار **VS Code extension** با هر تغییر `apps/vscode` در `main` و روزی یک بار افزونه را می‌سازد و با نسخهٔ روی Open VSX (برای Cursor، Windsurf و VSCodium) مقایسه می‌کند. اگر محتوا عوض شده باشد patch یکی بالا می‌رود و منتشر می‌شود؛ وگرنه کاری نمی‌کند. برای جهش بزرگ‌تر، `version` را در `apps/vscode/package.json` بالا ببرید و یک بخش در `apps/vscode/CHANGELOG.md` بنویسید. VS Code Marketplace فعلاً استفاده نمی‌شود و بدون `VSCE_PAT` رد می‌شود. Secretها: `OVSX_PAT` (توکن Open VSX) و `VSCE_PAT` (توکن Azure DevOps با دسترسی Marketplace: Manage).
+
+## پکیج Flutter
+
+`packages/flutter` هم خودکار در [pub.dev](https://pub.dev/packages/kashi) منتشر می‌شود:
+
+1. با هر تغییر پکیج در `main` (و روزی یک بار) گردش کار **Flutter release** نسخه را حساب می‌کند، تست می‌گیرد و تگ `flutter-vX.Y.Z` می‌زند. نسخه و CHANGELOG تازه در کامیت همان تگ‌اند، نه در `main`.
+2. گردش کار **Flutter publish** روی همان تگ منتشر می‌کند (بدون توکن).
+
+**نسخه:** patch آخرین نسخه یکی بالا می‌رود. برای جهش بزرگ‌تر (ویژگی تازه یا تغییر ناسازگار) `version` را در `packages/flutter/pubspec.yaml` بالا ببرید و بخش آن را در `packages/flutter/CHANGELOG.md` بنویسید. اگر انتشار یک تگ شکست بخورد، اجرای روزانه دوباره امتحانش می‌کند؛ برای امتحان فوری، **Flutter release** را از تب Actions اجرا کنید.
+
+**یک‌باره:**
+
+1. در [pub.dev/packages/kashi/admin](https://pub.dev/packages/kashi/admin)، بخش Automated publishing: گزینهٔ **Enable publishing from GitHub Actions**، repository برابر `Sepantapouya/Kashi` و tag pattern برابر `flutter-v{{version}}`.
+2. secret ‏`RELEASE_TOKEN` (همان که PR نسخه با آن ساخته می‌شود) با دسترسی Contents: Read and write.
+
+نسخهٔ منتشرشده در pub.dev پاک نمی‌شود؛ فقط تا ۷ روز می‌شود آن را retract کرد.

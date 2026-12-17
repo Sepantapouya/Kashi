@@ -2,17 +2,23 @@ name: Visual baselines
 
 # عکس‌های مرجع تست تصویری روی لینوکس (همان محیط CI) ساخته و روی همان شاخه commit می‌شوند.
 #
-# راه معمول: وقتی تغییر ظاهری یک PR عمدی است، برچسب «update-screenshots» را روی PR بگذارید.
-# راه دستی: از تب Actions، «Run workflow» روی شاخهٔ PR.
+# خودکار: وقتی تست تصویری یک PR تفاوت ببیند، CI همین گردش کار را صدا می‌زند؛ کاری لازم نیست.
+# دستی: برچسب «update-screenshots» روی PR، یا «Run workflow» از تب Actions روی شاخهٔ PR.
 #
 # پیش از عکس گرفتن، آخرین main در شاخه ادغام می‌شود: CI هر PR را «ادغام‌شده با main» تست می‌کند، پس عکس مرجع هم
 # باید از همان کد گرفته شود؛ وگرنه با هر تغییر ظاهری main عکس‌ها کهنه می‌شوند. اگر ادغام تداخل داشت، هیچ عکسی
 # ساخته نمی‌شود و روی PR توضیح می‌آید.
 #
-# به‌روزکردن خودکارِ هر شکست عمداً در کار نیست: برچسب یعنی «این تغییر ظاهری عمدی است»؛ تغییر ناخواسته را
-# تست تصویری باید بگیرد، نه این‌که بی‌صدا عکس تازه بسازد. عکس‌های مک (darwin) را npm run test:visual:update می‌سازد.
+# تغییر ناخواسته بی‌صدا رد نمی‌شود: فهرست عکس‌های عوض‌شده روی PR نوشته می‌شود و خود عکس‌ها در Files changed هستند؛
+# پیش از ادغام نگاهشان کنید. عکس ناپایدار commit نمی‌شود و CI را قرمز می‌کند. عکس‌های مک (darwin): npm run test:visual:update
 on:
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      auto:
+        description: از CI صدا زده شده، چون تست تصویری تفاوت دیده
+        type: boolean
+        default: false
   pull_request:
     types: [labeled]
 
@@ -24,7 +30,7 @@ jobs:
   baselines:
     # فقط با برچسب درست، و فقط PRهای خود این مخزن (به شاخهٔ fork نمی‌شود push کرد)
     if: >-
-      github.event_name == 'workflow_dispatch' ||
+      inputs.auto || github.event_name == 'workflow_dispatch' ||
       (github.event.label.name == 'update-screenshots' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 50
@@ -80,9 +86,14 @@ jobs:
           git add tests/visual/__screenshots__/linux
           CHANGED=$(git diff --cached --name-only | wc -l | tr -d ' ')
           echo "changed=$CHANGED" >> "$GITHUB_OUTPUT"
+          git diff --cached --name-only | sed 's|.*/linux/||; s|\.png$||' > "$RUNNER_TEMP/changed.txt"
           if [ "$CHANGED" != 0 ]; then git commit -m "test(visual): Linux baselines"; fi
           # ادغام main هم push می‌شود، حتی اگر عکسی عوض نشده باشد
-          if [ "$(git rev-list --count "origin/$BRANCH..HEAD")" = 0 ]; then echo "بدون تغییر"; exit 0; fi
+          if [ "$(git rev-list --count "origin/$BRANCH..HEAD")" = 0 ]; then
+            # CI تفاوت دیده ولی عکس تازه همان عکس قبلی است: ناپایدار است و نباید سبز شود
+            if [ "${{ inputs.auto }}" = true ]; then echo "::error::تست تصویری در CI تفاوت دید ولی عکس تازه با عکس مرجع یکی بود؛ یک نمونه ناپایدار است (playwright-report)"; exit 1; fi
+            echo "بدون تغییر"; exit 0
+          fi
           # ساختن عکس‌ها حدود ۲۰ دقیقه طول می‌کشد؛ اگر در این فاصله کامیت تازه‌ای روی شاخه آمده باشد push رد می‌شود و همهٔ
           # عکس‌ها دور ریخته می‌شد. کامیت تازه ادغام و دوباره push می‌شود؛ CI همان push عکس‌ها را با کد تازه می‌سنجد.
           for try in 1 2 3; do
@@ -102,9 +113,12 @@ jobs:
         run: |
           gh pr edit "$PR" --remove-label update-screenshots || true
           RUN="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
-          if [ "${{ job.status }}" = "success" ]; then
+          # نه job.status: push همین گردش کار، CI قبلی (و گاهی همین job) را لغو می‌کند
+          if [ "${{ steps.commit.outcome }}" = "success" ]; then
             if [ "${{ steps.commit.outputs.changed }}" = "0" ]; then MSG="عکس‌های مرجع تست تصویری از قبل با کد (ادغام‌شده با $BASE) یکی بودند؛ چیزی عوض نشد."
-            else MSG="عکس‌های مرجع تست تصویری از روی کد ادغام‌شده با $BASE دوباره ساخته شدند (${{ steps.commit.outputs.changed }} عکس). CI دوباره اجرا می‌شود."; fi
+            else MSG="عکس‌های مرجع تست تصویری از روی کد ادغام‌شده با $BASE دوباره ساخته شدند (${{ steps.commit.outputs.changed }} عکس). CI دوباره اجرا می‌شود. پیش از ادغام، این عکس‌ها را در Files changed نگاه کنید:
+          $(head -60 "$RUNNER_TEMP/changed.txt" | sed 's/.*/- `&`/')"; fi
+          elif [ "${{ job.status }}" = "cancelled" ]; then exit 0
           else
             MSG="به‌روزکردن عکس‌های مرجع شکست خورد و چیزی commit نشد. جزئیات: $RUN"
           fi
