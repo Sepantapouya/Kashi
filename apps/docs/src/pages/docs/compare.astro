@@ -39,7 +39,7 @@ const rows: { group: string; label: string; cells: Cell[] }[] = [
   { group: "فنی", label: "لایسنس", cells: [
     { m: "yes", t: "MIT" }, { m: "yes", t: "MIT" }, { m: "yes", t: "MIT" }, { m: "part", t: "MIT؛ بخشی از MUI X پولی" }, { m: "yes", t: "MIT" } ] },
   { group: "بلوغ", label: "تعداد کامپوننت و اکوسیستم", cells: [
-    { m: "part", t: "حدود ۷۰ کامپوننت" }, { m: "yes", t: "+۵۰۰ کامپوننت و بلوک، ۶ سبک" }, { m: "yes", t: "بزرگ" }, { m: "yes", t: "بسیار بزرگ" }, { m: "yes", t: "بسیار بزرگ" } ] },
+    { m: "part", t: "بیش از ۱۰۰ کامپوننت" }, { m: "yes", t: "+۵۰۰ کامپوننت و بلوک، ۶ سبک" }, { m: "yes", t: "بزرگ" }, { m: "yes", t: "بسیار بزرگ" }, { m: "yes", t: "بسیار بزرگ" } ] },
   { group: "بلوغ", label: "جامعه و منابع آموزشی", cells: [
     { m: "part", t: "در حال شکل‌گیری" }, { m: "part", t: "در حال رشد" }, { m: "yes" }, { m: "yes" }, { m: "yes" } ] },
 ];
@@ -167,6 +167,7 @@ const headings = [
   <p>این‌ها رقیب مطلق هم نیستند: می‌توانید ابزارهای <a href="/docs/persian/utilities/">@kashi-ui/persian</a> (تاریخ شمسی، اعتبارسنجی‌ها، ارقام) را کنار هر دیزاین‌سیستم دیگری استفاده کنید.</p>
 
   <h2 id="method">روش ارزیابی</h2>
+  <p>مقایسهٔ اندازه با عدد در مقالهٔ <a href="/articles/largest-design-systems/">بزرگ‌ترین دیزاین سیستم‌های جهان و ایران</a> است.</p>
   <p>ستون‌ها بر اساس مستندات عمومی هر پروژه در آبان ۱۴۰۵ پر شده‌اند. «اعلام نشده» یعنی چیزی در مستندات پیدا نکردیم، نه اینکه حتماً ندارد. پروژه‌ها مدام به‌روز می‌شوند؛ اگر خطایی دیدید، لطفاً <a href="https://github.com/Sepantapouya/Kashi/issues">در GitHub گزارش دهید</a> تا اصلاح شود.</p>
   <ul>
     <li><a href="https://github.com/MiladJoodi/FarsiUI">مخزن Farsi UI</a>، <a href="https://farsiui.ir/docs">مستندات</a> و <a href="https://github.com/MiladJoodi/FarsiUI-Icons">FarsiUI-Icons</a></li>
@@ -224,7 +225,7 @@ const headings = [
   .cmp tbody tr { transition: opacity var(--k-duration-normal); }
   .cmp-legend { display: flex; flex-wrap: wrap; gap: var(--k-space-2) var(--k-space-5); margin: var(--k-space-4) 0; padding: 0; list-style: none; color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
   .cmp-legend li { display: inline-flex; align-items: center; gap: var(--k-space-1_5); }
-  .cmp-wrap { margin-block: var(--k-space-4) var(--k-space-6); overflow-x: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); box-shadow: var(--k-shadow-xs), var(--k-highlight); scrollbar-width: thin; }
+  .cmp-wrap { position: relative; margin-block: var(--k-space-4) var(--k-space-6); overflow-x: auto; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); box-shadow: var(--k-shadow-xs), var(--k-highlight); scrollbar-width: thin; }
   .cmp-wrap:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
   .cmp { inline-size: 100%; min-inline-size: 42rem; border-collapse: separate; border-spacing: 0; font-size: var(--k-text-sm); line-height: 1.6; }
   .cmp th, .cmp td { padding: var(--k-space-3) var(--k-space-3); border-block-end: 1px solid var(--k-border-secondary); text-align: start; vertical-align: middle; }

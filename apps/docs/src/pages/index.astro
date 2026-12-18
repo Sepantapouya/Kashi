@@ -202,7 +202,12 @@ const chips = [
   { icon: "contrast", label: "کنتراست", value: "WCAG 2.2 AA", ltr: true },
 ];
 ---
-<Base>
+<Base jsonLd={[{
+  "@type": "SoftwareSourceCode", "@id": "https://kashi.sepantapouya.com/#software", name: "کاشی", alternateName: "Kashi Design System",
+  description: "دیزاین سیستم فارسی، متن‌باز و راست‌به‌چپ", url: "https://kashi.sepantapouya.com/",
+  codeRepository: "https://github.com/Sepantapouya/Kashi", programmingLanguage: ["TypeScript", "CSS"],
+  license: "https://opensource.org/license/mit", author: { "@id": "https://kashi.sepantapouya.com/#org" },
+}]}>
   <a class="announce" href="/academy/">
     <span class="announce__tag">تازه</span>
     <span class="announce__text">کاشی آکادمی: دورهٔ جامع دیزاین سیستم در ۱۰۰ درس؛ سه درس اول رایگان</span>
@@ -225,7 +230,7 @@ const chips = [
           <span aria-hidden="true">←</span>
         </a>
         <h1 id="hero-title" class="hero__title" data-enter style="--d: 1">
-          زیرساخت طراحی یکپارچه<br class="hero__br" /> برای{" "}
+          دیزاین سیستم یکپارچه<br class="hero__br" /> برای{" "}
           <span class="hero__accent">محصولات فارسی.</span>
         </h1>
         <p class="hero__lead" data-enter style="--d: 2">
@@ -671,7 +676,7 @@ const chips = [
             <p class="kicker"><span class="kicker__n">۰۸</span>مقایسه</p>
             <h2 id="vs-title">کاشی در کنار دیزاین‌سیستم‌های جهانی</h2>
           </div>
-          <p class="band__lead">بر اساس مستندات عمومی هر پروژه؛ با صداقت دربارهٔ جایی که کاشی بهترین انتخاب نیست.</p>
+          <p class="band__lead">بر اساس مستندات عمومی هر پروژه؛ با صداقت دربارهٔ جایی که کاشی بهترین انتخاب نیست. <a class="text-link" href="/articles/largest-design-systems/">بزرگ‌ترین دیزاین سیستم‌ها با عدد</a></p>
         </header>
 
         <div class="vs" data-reveal>
