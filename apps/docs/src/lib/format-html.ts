@@ -6,7 +6,8 @@ const BLOCK = new Set([
 const VOID = new Set(["br", "hr", "img", "input", "link", "meta", "source"]);
 
 export function formatHtml(html: string): string {
-  const clean = html.replace(/\s+data-astro-[a-z-]+="[^"]*"/g, "");
+  // زیرساخت Astro (اسکریپت، استایل و پوستهٔ جزیره‌ها) جزو کامپوننت نیست؛ فقط در اولین جزیرهٔ صفحه می‌آید و جایش ثابت نیست
+  const clean = html.replace(/<(script|style)\b[\s\S]*?<\/\1>/g, "").replace(/<\/?astro-(island|slot)\b(?:"[^"]*"|[^>"])*>/g, "").replace(/\s+data-astro-[a-z-]+="[^"]*"/g, "");
   // svg کامل یک توکن است تا شکسته نشود
   const tokens = clean.match(/<svg[\s\S]*?<\/svg>|<!--[\s\S]*?-->|<\/?[a-zA-Z][^>]*>|[^<]+/g) ?? [];
   const stack: boolean[] = []; // آیا این بلوک فرزند بلوکی دارد؟

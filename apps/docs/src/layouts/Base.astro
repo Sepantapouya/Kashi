@@ -29,18 +29,18 @@ interface Props {
   /** صفحه‌های خصوصی (مثل دورهٔ رمزدار /learn/): بدون ایندکس و بدون آمار */
   noindex?: boolean;
 }
-const { title, description = "کاشی — دیزاین‌سیستم فارسی، متن‌باز، راست‌به‌چپ و دسترس‌پذیر برای React و هر فریم‌ورک دیگری.", seoTitle, ogImage = "/og.png", ogImageAlt = "کاشی، دیزاین‌سیستم متن‌باز برای محصولات فارسی", ogType = "website", jsonLd = [], published, modified, lang = "fa", alternate = twin(Astro.url.pathname), noindex = false } = Astro.props;
+const { title, description = "کاشی، دیزاین سیستم فارسی و متن‌باز: بیش از ۱۰۰ کامپوننت راست‌به‌چپ، ۱۵ هزار آیکون، تقویم شمسی، فیلدهای ایرانی و کیت فیگما؛ رایگان با مجوز MIT.", seoTitle, ogImage = "/og.png", ogImageAlt = "کاشی، دیزاین‌سیستم متن‌باز برای محصولات فارسی", ogType = "website", jsonLd = [], published, modified, lang = "fa", alternate = twin(Astro.url.pathname), noindex = false } = Astro.props;
 const en = lang === "en";
 const canonical = new URL(Astro.url.pathname, Astro.site);
 // عنوان کوتاه در نتایج گوگل چیزی نمی‌گوید و بلند بریده می‌شود؛ هر دو حالت این‌جا متعادل می‌شوند
-const fullTitle = en ? (seoTitle ?? (title ? `${title} · Kashi Design System` : "Kashi — open-source Persian RTL design system")) : seoTitle ?? (!title ? "کاشی — دیزاین‌سیستم فارسی متن‌باز برای React و HTML"
+const fullTitle = en ? (seoTitle ?? (title ? `${title} · Kashi Design System` : "Kashi — open-source Persian RTL design system")) : seoTitle ?? (!title ? "دیزاین سیستم فارسی کاشی؛ متن‌باز برای React، Vue و HTML"
   : title.length < 14 ? `${title} · کاشی، دیزاین‌سیستم فارسی`
   : `${title} · کاشی`.length > 62 ? title : `${title} · کاشی`);
 const ogImageUrl = new URL(ogImage, Astro.site);
 const site = Astro.site!.href.replace(/\/$/, "");
 const graph = [
-  { "@type": "Organization", "@id": `${site}/#org`, name: "کاشی", alternateName: "Kashi", url: `${site}/`, logo: `${site}/favicon.svg`, sameAs: ["https://github.com/Sepantapouya/Kashi", "https://www.npmjs.com/org/kashi-ui", "https://t.me/kashidesign"] },
-  { "@type": "WebSite", "@id": `${site}/#website`, name: "کاشی", alternateName: "Kashi Design System", url: `${site}/`, inLanguage: "fa-IR", publisher: { "@id": `${site}/#org` } },
+  { "@type": "Organization", "@id": `${site}/#org`, name: "کاشی", alternateName: ["Kashi", "دیزاین سیستم کاشی"], url: `${site}/`, logo: `${site}/favicon.svg`, sameAs: ["https://github.com/Sepantapouya/Kashi", "https://www.npmjs.com/org/kashi-ui", "https://t.me/kashidesign"] },
+  { "@type": "WebSite", "@id": `${site}/#website`, name: "کاشی", alternateName: ["Kashi Design System", "دیزاین سیستم کاشی"], url: `${site}/`, inLanguage: "fa-IR", publisher: { "@id": `${site}/#org` } },
   ...jsonLd,
 ];
 const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c");
@@ -53,6 +53,7 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex, nofollow, noarchive" />}
+    {!noindex && <meta name="robots" content="max-image-preview:large" />}
     <meta name="color-scheme" content="dark light" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="canonical" href={canonical} />
