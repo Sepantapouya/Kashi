@@ -1,5 +1,5 @@
 import {
-  coerceRuleValue, createFilterRule, describeFilter, emptyFilter, filterId, formatNumber, isFilterGroup, operatorArity, operatorsFor, parseNumber,
+  coerceRuleValue, createFilterRule, describeFilter, emptyFilter, filterId, formatNumber, isFilterGroup, normalizeFilter, operatorArity, operatorsFor, parseNumber,
   type FilterField, type FilterGroup, type FilterRule, type FilterRuleValue,
 } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, lang, msg, num, svg, uid, sel } from "./base.js";
@@ -13,10 +13,11 @@ const PLUS = svg('<path d="M10 4.5v11M4.5 10h11"/>', 1.8);
 const TRASH = svg('<path d="M4 6h12M8 6V4.5h4V6M6 6l.7 9.2a1.5 1.5 0 0 0 1.5 1.3h3.6a1.5 1.5 0 0 0 1.5-1.3L14 6"/>');
 const CHECK = '<svg class="k-chip__check" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3L15 7"/></svg>';
 
-/** شناسهٔ شرط‌های بی‌شناسه از جایشان در درخت ساخته می‌شود تا رندر سرور و مرورگر یکی باشد (نه تصادفی) */
-function withIds(g: FilterGroup, path = "k"): FilterGroup {
-  return { ...g, id: g.id ?? path, rules: g.rules.map((r, i) => (isFilterGroup(r) ? withIds(r, `${path}-${i}`) : { ...r, id: r.id ?? `${path}-${i}` })) };
-}
+/** فقط فیلدهای سالم؛ JSON بدشکل عنصر را نمی‌اندازد */
+const cleanFields = (v: unknown): FilterField[] =>
+  (Array.isArray(v) ? (v as FilterField[]) : []).filter((f) => f && typeof f.name === "string").map((f) => ({
+    ...f, label: String(f.label ?? f.name), options: Array.isArray(f.options) ? f.options.filter(Boolean) : undefined, operators: Array.isArray(f.operators) ? f.operators : undefined,
+  }));
 function findGroup(g: FilterGroup, id: string): FilterGroup | null {
   if (g.id === id) return g;
   for (const r of g.rules) if (isFilterGroup(r)) {
@@ -43,10 +44,10 @@ export class KashiFilterBuilder extends HTMLBase {
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected) return;
-      if (this.fieldList === null) this.fieldList = this.json<FilterField[]>("fields") ?? [];
+      if (this.fieldList === null) this.fieldList = cleanFields(this.json("fields"));
       if (!this.valueSet) {
         const v = this.json<FilterGroup>("value");
-        if (v) this.group = withIds(v);
+        if (v) this.group = normalizeFilter(v);
       }
       this.rendered = true;
       this.render();
@@ -54,10 +55,10 @@ export class KashiFilterBuilder extends HTMLBase {
   }
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
     if (!this.rendered || old === next) return;
-    if (name === "fields") this.fieldList = this.json<FilterField[]>("fields") ?? [];
+    if (name === "fields") this.fieldList = cleanFields(this.json("fields"));
     if (name === "value") {
       const v = this.json<FilterGroup>("value");
-      this.group = withIds(v ?? emptyFilter());
+      this.group = normalizeFilter(v ?? emptyFilter());
     }
     this.render();
   }
@@ -76,7 +77,7 @@ export class KashiFilterBuilder extends HTMLBase {
     return this.fieldList ?? [];
   }
   set fields(v: FilterField[]) {
-    this.fieldList = v;
+    this.fieldList = cleanFields(v);
     if (this.rendered) this.render();
   }
   /** مقدار فیلتر: { combinator: "and" | "or", rules: [...] } */
@@ -85,7 +86,7 @@ export class KashiFilterBuilder extends HTMLBase {
   }
   set value(v: FilterGroup) {
     this.valueSet = true;
-    this.group = withIds(v ?? emptyFilter());
+    this.group = normalizeFilter(v ?? emptyFilter());
     if (this.rendered) this.render();
   }
   /** خلاصهٔ فارسی فیلتر فعلی */

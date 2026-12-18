@@ -52,7 +52,7 @@ export type { EmojiItem, EmojiCategory } from "./emoji.js";
 export { diffLines, diffHunks, diffStats } from "./diff.js";
 export type { DiffKind, DiffLine, DiffHunk } from "./diff.js";
 export {
-  FILTER_OPERATORS, FILTER_SYMBOLS, operatorArity, operatorsFor, isFilterGroup, filterId, emptyFilter, createFilterRule, coerceRuleValue,
+  FILTER_OPERATORS, FILTER_SYMBOLS, operatorArity, operatorsFor, isFilterGroup, filterId, emptyFilter, normalizeFilter, createFilterRule, coerceRuleValue,
   isFilterRuleComplete, countFilterRules, countActiveFilterRules, matchFilter, describeFilter, formatFilterValue,
 } from "./filter.js";
 export type {

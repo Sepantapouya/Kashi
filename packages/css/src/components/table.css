@@ -1,7 +1,7 @@
 /* جدول داده
  * متغیرها: --k-table-radius  --k-table-cell-px  --k-table-cell-py  --k-table-header-bg  --k-table-stripe  --k-table-row-hover
  */
-.k-table-wrap {
+.k-table-wrap { /* متن‌های پنهان صفحه‌خوان داخل همین قاب بمانند تا صفحه در گوشی افقی اسکرول نشود */ position: relative;
   overflow-x: auto;
   border: 1px solid var(--k-border-secondary);
   border-radius: var(--k-table-radius, var(--k-radius-surface));

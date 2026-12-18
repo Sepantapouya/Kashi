@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   FILTER_OPERATORS, FILTER_SYMBOLS, operatorArity, operatorsFor, isFilterGroup, emptyFilter, createFilterRule, coerceRuleValue,
-  isFilterRuleComplete, countFilterRules, countActiveFilterRules, matchFilter, describeFilter, formatFilterValue, getMessages, filterId,
+  isFilterRuleComplete, countFilterRules, countActiveFilterRules, matchFilter, describeFilter, formatFilterValue, getMessages, filterId, normalizeFilter,
 } from "../dist/index.js";
 
 const fields = [
@@ -164,4 +164,20 @@ test("خلاصه: بازه، فهرست، تاریخ شمسی، ریال، عد�
   assert.equal(formatFilterValue(fields[1], "x"), "x");
   assert.equal(formatFilterValue(fields[3], "y"), "y");
   assert.equal(formatFilterValue(fields[0], null), "");
+});
+
+test("normalizeFilter: ورودی خراب خطا نمی‌دهد؛ بخش سالم می‌ماند و شناسه‌ها پایدارند", () => {
+  for (const bad of [-1, Infinity, NaN, "متن", true, null, undefined, [], [1], {}, { rules: 5 }, { rules: null }, { combinator: "xor", rules: [null, 1, "x", {}, [], { field: 3, operator: "eq" }, { field: "name" }] }]) {
+    const g = normalizeFilter(bad);
+    assert.deepEqual(g.rules, []);
+    assert.equal(g.combinator, "and");
+    assert.equal(matchFilter(rows[0], g, fields), true);
+    assert.equal(describeFilter(g, fields), "بدون فیلتر");
+  }
+  const g = normalizeFilter({ combinator: "or", rules: [null, { field: "name", operator: "eq", value: { a: 1 } }, { combinator: "and", rules: [{ field: "qty", operator: "between", value: [1, Infinity] }, { id: "own", field: "name", operator: "empty" }] }] });
+  assert.deepEqual(g, { id: "k", combinator: "or", rules: [
+    { id: "k-1", field: "name", operator: "eq", value: null },
+    { id: "k-2", combinator: "and", rules: [{ id: "k-2-0", field: "qty", operator: "between", value: [1, null] }, { id: "own", field: "name", operator: "empty" }] },
+  ] });
+  assert.deepEqual(normalizeFilter(g), g, "دوباره اجرا کردن چیزی را عوض نمی‌کند");
 });
