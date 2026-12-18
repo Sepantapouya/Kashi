@@ -5,8 +5,8 @@ import {
   Accordion, AccordionItem, Button, Combobox, Dialog, Drawer, DropdownMenu, Input, MenuItem,
   Radio, RadioGroup, Select, Tab, TabList, TabPanel, Tabs,
   ChatComposer, Gallery, Kanban, Scheduler, SortableList, type KanbanColumn,
-  CardNumberInput, CommandPalette, DatePicker, NationalIdInput, NumberInput, OtpInput, Popover, Rating,
-  Slider, TagInput, Tooltip, TreeView,
+  CardNumberInput, CommandPalette, DatePicker, NationalIdInput, NumberInput, OtpInput, PlateInput, Popover, PriceInput, Rating,
+  Slider, TagInput, TaxIdInput, Tooltip, TreeView,
 } from "@kashi-ui/react";
 
 const CITIES = [
@@ -149,6 +149,9 @@ export default function InteractionFixtures() {
         <output id="nid-value">{nid}</output>
         <CardNumberInput label="شماره کارت" onValueChange={(v, ok, bank) => setCard(`${v}:${ok}:${bank ?? ""}`)} />
         <output id="card-value">{card}</output>
+        <PlateInput label="پلاک" />
+        <TaxIdInput label="شمارهٔ مالیاتی" />
+        <PriceInput label="مبلغ" />
       </section>
 
       <section data-fixture="number">
