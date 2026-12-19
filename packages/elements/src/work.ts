@@ -26,6 +26,7 @@ const tr = (el: HTMLElement) => {
  * پس از رها کردن kashi-change با detail.value (شناسه‌ها به ترتیب تازه).
  */
 export class KashiSortable extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "disabled"];
   private list: HTMLUListElement | null = null;
   private live!: HTMLElement;
@@ -221,6 +222,7 @@ const PLUS = icon('<path d="M10 5v10M5 10h10"/>', 1.8);
  * چپ و راست بین ستون‌ها، فاصله رها کردن و Escape لغو. kashi-change با detail.value ({ ستون: [شناسه‌ها] }). addable دکمهٔ افزودن (kashi-add).
  */
 export class KashiKanban extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "addable", "add-label"];
   private root: HTMLDivElement | null = null;
   private live!: HTMLElement;

@@ -131,6 +131,7 @@ export class KashiTextarea extends KashiInput {
  * عنصرهای slot="actions" کنار متن و slot="icon" پیش از آن می‌آیند؛ با remember="کلید" بستن در همین مرورگر یادش می‌ماند.
  */
 export class KashiBanner extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["tone", "flush", "label", "dismissible", "close-label"];
   private box: HTMLElement | null = null;
 

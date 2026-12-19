@@ -29,6 +29,7 @@ function readOptions(host: Element): ComboboxOption[] {
  * گزینه‌ها از <option> (selected برای انتخاب اولیه) یا element.options.
  */
 export class KashiMultiSelect extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "hint", "error", "placeholder", "max", "disabled", "name", "aria-label"];
   private list: ComboboxOption[] | null = null;
   private chosen: string[] = [];
@@ -312,6 +313,7 @@ export class KashiSlider extends HTMLBase {
 
 /** گروه چیپ برای فیلتر: هر فرزند <button> (با data-value، data-count) یک چیپ است؛ با single فقط یکی */
 export class KashiChipGroup extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "single", "name"];
   private built = false;
 
@@ -902,6 +904,7 @@ const PENCIL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strok
  * رویداد kashi-save با detail.value؛ برای ذخیرهٔ سمت سرور event.detail.wait(promise) را صدا بزنید.
  */
 export class KashiInlineEdit extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["value", "label", "placeholder"];
   private text = "";
   private editing = false;

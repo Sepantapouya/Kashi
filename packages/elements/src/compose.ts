@@ -19,6 +19,7 @@ export interface MentionOptionData {
  * رویداد kashi-change با { value, mentions } و kashi-mention با { option }.
  */
 export class KashiMentionInput extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "hint", "error", "placeholder", "rows", "required", "disabled", "name", "trigger"];
   private opts: MentionOptionData[] | ((q: string) => Promise<MentionOptionData[]>) = [];
   private area: HTMLTextAreaElement | null = null;
@@ -625,6 +626,7 @@ export class KashiEventCalendar extends HTMLBase {
  * خط افزوده و حذف‌شده جز رنگ + و − دارند و صفحه‌خوان «افزوده» و «حذف‌شده» می‌خواند.
  */
 export class KashiDiffViewer extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["heading", "layout", "context", "ignore-whitespace", "line-numbers"];
   private a = "";
   private b = "";
@@ -724,6 +726,7 @@ const kids = (v: object): [string | number, unknown][] => (Array.isArray(v) ? v.
  * ↑↓ بین گره‌ها، → باز یا فرزند، ← بسته یا والد، Home/End، * باز کردن هم‌سطح‌ها. رویداد kashi-copy با { path }.
  */
 export class KashiJsonViewer extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["json", "heading", "expand-depth", "root-name", "no-copy", "no-controls"];
   private value: unknown = undefined;
   private ok = true;

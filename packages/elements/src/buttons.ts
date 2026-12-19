@@ -11,6 +11,7 @@ const PASS = ["name", "value", "form", "target", "rel", "download", "aria-contro
  * یک <button> واقعی داخل عنصر است، پس type="submit" فرم را ارسال می‌کند؛ با href به <a> تبدیل می‌شود.
  */
 export class KashiButton extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["variant", "size", "shape", "loading", "loading-label", "block", "icon-only", "disabled", "type", "href", "label", ...PASS];
   private el: HTMLElement | null = null;
   connectedCallback() {
@@ -97,6 +98,7 @@ export class KashiButton extends HTMLBase {
  * با toggle="single" یا "multiple" دکمه‌ها aria-pressed می‌گیرند و kashi-change مقدار data-value دکمه‌های فشرده را می‌دهد.
  */
 export class KashiButtonGroup extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "toggle"];
   private box: HTMLDivElement | null = null;
   connectedCallback() {
@@ -151,6 +153,7 @@ export class KashiButtonGroup extends HTMLBase {
  * value، name (برای فرم)، size="sm"، block، disabled و readonly. دستگیرهٔ انتخاب با تغییر گزینه می‌لغزد.
  */
 export class KashiSegmentedControl extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["value", "name", "size", "block", "disabled", "readonly", "label", "aria-label"];
   private box: HTMLDivElement | null = null;
   private current = "";
@@ -270,6 +273,7 @@ export class KashiSegmentedControl extends HTMLBase {
  * data-icon-only روی یک پیوند (مثل «خانه» با آیکون) متن را فقط برای صفحه‌خوان نگه می‌دارد. separator="slash" برای «/».
  */
 export class KashiBreadcrumb extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["max-items", "separator", "label", "expand-label"];
   private nav: HTMLElement | null = null;
   private items: HTMLElement[] = [];
@@ -339,6 +343,7 @@ export class KashiBreadcrumb extends HTMLBase {
  * type="single" باز شدن هر بخش بقیه را می‌بندد؛ flush بدون پس‌زمینه. data-open بخش را باز شروع می‌کند.
  */
 export class KashiAccordion extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["type", "flush", "size"];
   private box: HTMLDivElement | null = null;
   private key = uid("k-acc");

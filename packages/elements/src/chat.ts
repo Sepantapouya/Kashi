@@ -12,6 +12,7 @@ const ARROW_DOWN = icon('<path d="M10 4v12m0 0-4.5-4.5M10 16l4.5-4.5"/>', 1.9);
  * و دکمهٔ «رفتن به آخرین پیام» نشان می‌دهد. فرزندان kashi-chat-message، kashi-typing-indicator یا هر HTML دیگر.
  */
 export class KashiChat extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "auto-scroll"];
   private scroller: HTMLDivElement | null = null;
   private jump!: HTMLButtonElement;
@@ -108,6 +109,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}T/;
  * slot="avatar" آواتار و slot="actions" دکمه‌های دلخواه. جهت متن هر پیام خودکار است.
  */
 export class KashiChatMessage extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["from", "name", "time", "status", "edited", "copyable", "copy-text", "retry", "feedback", "rated"];
   private box: HTMLDivElement | null = null;
   private bubble!: HTMLDivElement;
@@ -455,6 +457,7 @@ const words = (s: string) => s.match(/\S+\s*|\s+/g) ?? [];
  * streaming نشانگر چشمک‌زن و aria-busy، speed (کلمه در ثانیه) متن کامل را خودش آرام نشان می‌دهد. پایان: kashi-done.
  */
 export class KashiStreamingText extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["text", "streaming", "speed", "cursor"];
   private full = "";
   private shown = 0;
@@ -583,6 +586,7 @@ const WRAP = icon('<path d="M3 5h14M3 10h11a3 3 0 0 1 0 6h-3m0 0 2-2m-2 2 2 2M3 
  * language یا filename برچسب بالا، line-numbers، highlight-lines="2,4-6"، wrap، highlight="false" بدون رنگ و max-height.
  */
 export class KashiCodeBlock extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["code", "language", "filename", "line-numbers", "highlight-lines", "wrap", "highlight", "max-height"];
   private source: string | null = null;
   private fig: HTMLElement | null = null;

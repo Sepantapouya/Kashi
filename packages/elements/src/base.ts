@@ -5,8 +5,17 @@ import {
 } from "@kashi-ui/persian";
 
 /** در Node.js (رندر سمت سرور) HTMLElement وجود ندارد؛ import کردن پکیج نباید خطا بدهد */
-export const HTMLBase: typeof HTMLElement =
+const NativeBase: typeof HTMLElement =
   typeof HTMLElement === "undefined" ? (class {} as unknown as typeof HTMLElement) : HTMLElement;
+/** عنصرهایی که هنگام وصل شدن، همهٔ فرزندانشان از قبل سر جایشان بوده‌اند یا یک بار ساخته شده‌اند */
+const complete = new WeakSet<HTMLElement>();
+export class HTMLBase extends NativeBase {
+  constructor() {
+    super();
+    // در HTML آماده (یا innerHTML) مرورگر سازنده را وقتی صدا می‌زند که عنصر با فرزندانش در صفحه است؛ با createElement هنوز وصل نیست
+    if (this.isConnected) complete.add(this);
+  }
+}
 
 const BLOCK_TAGS: string[] = [];
 const CONTENTS_TAGS: string[] = [];
@@ -56,8 +65,57 @@ function upgradeProperties(ctor: CustomElementConstructor) {
       delete this[k];
       this[k] = v;
     }
-    original?.call(this);
+    if (!original) return;
+    if (waiting.has(this)) return flush(this);
+    if (!(ctor as { slotted?: boolean }).slotted || complete.has(this) || this.childNodes.length || document.readyState === "loading") {
+      complete.add(this);
+      return original.call(this);
+    }
+    complete.add(this);
+    waitForChildren(this, ctor, original);
   };
+}
+
+/** عنصرهایی که منتظر فرزندانشان‌اند، با کاری که باید انجام شود */
+const waiting = new WeakMap<HTMLElement, () => void>();
+const flush = (el: HTMLElement) => waiting.get(el)?.();
+
+/**
+ * Angular (و هر کدی که اول عنصر خالی را به صفحه وصل می‌کند) فرزندان را پس از connectedCallback می‌گذارد؛
+ * اگر همان لحظه ساخته شود، متن و بخش‌ها بیرون قالب می‌مانند. ساختن تا پایان همین کار (microtask) عقب می‌افتد، پیش از نقاشی صفحه.
+ * فقط عنصرهایی که فرزند می‌گیرند (static slotted = true) صبر می‌کنند؛ بقیه مثل فیلدها همان لحظه ساخته می‌شوند.
+ * اگر پیش از آن متد یا ویژگی عنصر خوانده شود (مثل dialog.show() یا querySelector)، همان موقع ساخته می‌شود.
+ */
+function waitForChildren(el: HTMLElement & Record<string, unknown>, ctor: CustomElementConstructor, build: () => void) {
+  const shims: string[] = [];
+  const run = () => {
+    if (!waiting.delete(el)) return;
+    for (const k of shims) delete el[k];
+    if (el.isConnected) build.call(el);
+    else complete.delete(el);
+  };
+  waiting.set(el, run);
+  const shim = (k: string, set?: (v: unknown) => void) => {
+    if (Object.prototype.hasOwnProperty.call(el, k)) return;
+    shims.push(k);
+    Object.defineProperty(el, k, {
+      configurable: true,
+      get() {
+        run();
+        return el[k];
+      },
+      set: set && ((v) => set.call(el, v)),
+    });
+  };
+  for (let p = ctor.prototype; p && p !== HTMLBase.prototype; p = Object.getPrototypeOf(p)) {
+    for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(p))) {
+      if (k !== "constructor" && !k.endsWith("Callback") && (typeof d.value === "function" || d.get)) shim(k, d.set);
+    }
+  }
+  // کدی که بلافاصله پس از append داخل عنصر را می‌خواند، مثل قبل قالب کامل را می‌بیند
+  shim("querySelector");
+  shim("querySelectorAll");
+  queueMicrotask(run);
 }
 
 /**

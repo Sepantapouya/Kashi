@@ -28,6 +28,7 @@ interface Row {
  * یا element.items. در ظرف باریک خودکار یک‌ستونه می‌شود؛ مقدار خالی «—» نشان داده و «ثبت نشده» خوانده می‌شود.
  */
 export class KashiDescriptionList extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["heading", "heading-level", "columns", "layout", "variant", "size", "label-width", "collapse-below", "empty"];
   private rows: Row[] | null = null;
   private built = false;

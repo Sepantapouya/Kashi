@@ -22,6 +22,7 @@ const ZOOM_OUT = svg("M8.5 14a5.5 5.5 0 1 0 0-11 5.5 5.5 0 0 0 0 11ZM17 17l-4.2-
  * یا element.images. columns، aspect، max (بقیه با «+n») و loop.
  */
 export class KashiGallery extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["images", "columns", "aspect", "max", "loop", "label", "thumbnails"];
   private data: GalleryImage[] | null = null;
   private grid: HTMLUListElement | null = null;
