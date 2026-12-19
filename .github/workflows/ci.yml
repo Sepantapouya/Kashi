@@ -275,7 +275,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       stale: ${{ steps.stale.outputs.stale }}
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -288,6 +288,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:a11y
       - run: npm run test:interaction
+      # همهٔ صفحه‌های فارسی و انگلیسی در چهار عرض: بیرون‌زدگی، خطای JavaScript، فایل گم‌شده و متن خراب
+      - run: npm run test:layout
       # تست تصویری با عکس‌های مرجع لینوکس (tests/visual/__screenshots__/linux). روی PRهای خود مخزن، تفاوت عکس CI را
       # قرمز نمی‌کند: job بعدی (screenshots) عکس‌های تازه را می‌سازد، می‌آزماید، روی شاخه commit می‌کند و فهرست عکس‌های
       # عوض‌شده را روی PR می‌نویسد؛ CI روی همان کامیت دوباره و این بار سخت‌گیرانه اجرا می‌شود. روی main، release و fork،

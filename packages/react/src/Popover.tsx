@@ -2,6 +2,7 @@
 
 import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { cx } from "./cx.js";
+import { keepInView } from "./utils.js";
 
 export interface PopoverProps {
   /** دکمه‌ای که پنجره را باز می‌کند */
@@ -40,6 +41,7 @@ export function Popover({ trigger, title, children, open, onOpenChange, placemen
   useEffect(() => {
     if (!isOpen) return;
     const p = panel.current;
+    keepInView(p);
     (p?.querySelector<HTMLElement>(FOCUSABLE) ?? p)?.focus();
     const onDown = (e: PointerEvent) => {
       if (!anchor.current?.contains(e.target as Node)) set(false);

@@ -221,6 +221,7 @@ code, pre, kbd {
   background: var(--k-bg-tertiary);
   color: var(--k-text-primary);
   font-size: 0.85em;
+  overflow-wrap: break-word; /* نشانی بلند در گوشی صفحه را افقی اسکرول نکند */
 }
 .prose > blockquote {
   margin-inline: 0;
@@ -303,9 +304,12 @@ code, pre, kbd {
     radial-gradient(circle at 1px 1px, var(--k-border-secondary) 1px, transparent 0) 0 0 / 1.25rem 1.25rem,
     var(--k-bg-primary);
 }
+.demo__preview > *, .demo__preview > astro-island > * { max-inline-size: 100%; min-inline-size: 0; }
+/* پنجرهٔ بلندِ باز (مثل اعلان‌ها) روی نمونهٔ بعدی بیفتد، نه زیرش */
+.demo__preview:focus-within { z-index: 3; }
 .demo__preview--start { justify-content: flex-start; }
 @media (max-width: 40rem) { .demo__preview { padding-inline: var(--k-space-4); } }
-.demo__preview--stretch > * { flex: 1 1 18rem; }
+.demo__preview--stretch:not(.demo__preview--column) > * { flex: 1 1 18rem; }
 .demo__preview--column { flex-direction: column; flex-wrap: nowrap; align-items: stretch; }
 .demo__preview--column.demo__preview--center { align-items: center; }
 .demo__code { position: relative; border-block-start: 1px solid var(--k-border-secondary); background: var(--code-bg); }
@@ -336,6 +340,7 @@ code, pre, kbd {
 
 /* ───────── جدول‌ها ───────── */
 .table-wrap {
+  position: relative; /* متن‌های پنهان داخل قاب بمانند */
   overflow-x: auto;
   border: 1px solid var(--k-border-secondary);
   border-radius: var(--k-radius-lg);
@@ -384,6 +389,11 @@ code, pre, kbd {
 }
 @media (max-width: 40rem) {
   .prose > table { display: block; }
+}
+/* تبلت: جدول تمام‌عرض می‌ماند و نام‌های بلند کد می‌شکنند */
+@media (min-width: 40.01rem) and (max-width: 64rem) {
+  .prose > table code { overflow-wrap: anywhere; }
+  .prose > table tbody td:first-child { white-space: normal !important; }
 }
 .prose > table th, .prose > table td {
   padding: var(--k-space-3) var(--k-space-4);
@@ -443,7 +453,7 @@ code, pre, kbd {
 .install .copy-btn { inset-block-start: 50%; translate: 0 -50%; }
 
 /* خروجی زندهٔ نمونه‌های تعاملی */
-.demo-stack { display: grid; gap: var(--k-space-4); inline-size: min(100%, 24rem); }
+.demo-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-4); inline-size: min(100%, 24rem); }
 .demo-stack--center { justify-items: center; inline-size: auto; }
 .demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-3); }
 .demo-row .demo-grow { flex: 1 1 14rem; }

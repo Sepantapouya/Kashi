@@ -5,14 +5,8 @@
 // مشکل شناخته‌شده‌ای که هنوز درست نشده در known-issues.mjs ثبت می‌شود؛ هر خطای تازه تست را می‌شکند.
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
-import { readdirSync, existsSync } from "node:fs";
-import { join } from "node:path";
+import { pages } from "../visual/helpers.mjs";
 import { KNOWN } from "./known-issues.mjs";
-
-const DIST = "apps/docs/dist/docs";
-const pages = ["components", "persian"].flatMap((section) =>
-  existsSync(join(DIST, section)) ? readdirSync(join(DIST, section), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => `${section}/${d.name}`) : [],
-);
 
 const TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 
@@ -41,6 +35,15 @@ for (const path of pages) {
     await page.goto(`/docs/${path}/`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     if (!(await page.locator(".demo__preview").count())) test.skip(true, "no live examples");
+    // نمونه‌های client:visible و وب کامپوننت‌ها تا دیده نشوند ساخته نمی‌شوند؛ بی این کار axe فقط HTML خام را می‌دید
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+        scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 25));
+      }
+      scrollTo(0, 0);
+    });
+    await expect(page.locator(".demo__preview astro-island[ssr]")).toHaveCount(0);
     const { violations } = await new AxeBuilder({ page }).include(".demo__preview").withTags(TAGS).analyze();
     const problems = report(path, violations, info.project.name);
     expect(problems, `\n${problems.join("\n\n")}\n`).toEqual([]);

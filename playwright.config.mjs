@@ -2,6 +2,7 @@
 //   npm run test:visual           تست تصویری: از نمونه‌های هر صفحه در تم روشن و تیره عکس گرفته و با عکس ذخیره‌شده مقایسه می‌شود
 //   npm run test:visual:update    عکس‌های مرجع تازه، وقتی تغییر ظاهری عمدی است
 //   npm run test:a11y             axe روی همهٔ نمونه‌ها در روشن، تیره و کنتراست بالا (tests/a11y)
+//   npm run test:layout           همهٔ صفحه‌ها در چهار عرض: بیرون‌زدگی، خطای JavaScript و فایل گم‌شده (tests/layout)
 //   npm run test:interaction      صفحه‌کلید، تلهٔ فوکوس و رفتار کامپوننت‌ها (tests/interaction)
 // عکس‌ها به سیستم‌عامل وابسته‌اند (فونت و رندر)؛ برای هر سیستم جدا ذخیره می‌شوند.
 import { defineConfig } from "@playwright/test";
@@ -32,6 +33,7 @@ export default defineConfig({
     { name: "a11y-light", testDir: "tests/a11y", metadata: { theme: "light" }, use: { colorScheme: "light", reducedMotion: "reduce" } },
     { name: "a11y-dark", testDir: "tests/a11y", metadata: { theme: "dark" }, use: { colorScheme: "dark", reducedMotion: "reduce" } },
     { name: "a11y-contrast", testDir: "tests/a11y", metadata: { theme: "dark", contrast: true }, use: { colorScheme: "dark", reducedMotion: "reduce" } },
+    { name: "layout", testDir: "tests/layout", use: { colorScheme: "light", reducedMotion: "reduce" } },
     { name: "interaction", testDir: "tests/interaction", use: { colorScheme: "dark", reducedMotion: "reduce" } },
   ],
   webServer: {

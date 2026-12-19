@@ -30,6 +30,22 @@ export function deprecate(id: string, message: string) {
   console.warn(`[kashi] منسوخ: ${message}`);
 }
 
+/**
+ * پنجرهٔ باز (منو، پاپ‌اور، تقویم) را افقی داخل صفحه نگه می‌دارد: در گوشی، پنجره‌ای که از لبهٔ دکمه‌اش شروع شود ممکن است
+ * از آن سوی صفحه بیرون بزند. پیش از فوکوس صدا زده شود تا مرورگر صفحه را افقی اسکرول نکند.
+ */
+export function keepInView(el: HTMLElement | null | undefined) {
+  if (!el) return;
+  el.style.translate = "";
+  const w = el.offsetWidth, W = document.documentElement.clientWidth || innerWidth, m = 8;
+  if (!w || w > W) return;
+  // وسط کادر و offsetWidth، چون انیمیشن باز شدن کادر را لحظه‌ای کوچک‌تر نشان می‌دهد
+  const r = el.getBoundingClientRect(), left = (r.left + r.right - w) / 2;
+  const dx = Math.max(Math.min(left, W - w - m), Math.min(m, (W - w) / 2)) - left;
+  // اگر خود دکمه بیرون از دید است (داخل بخش اسکرول‌شونده)، پنجره هم با آن بیرون می‌ماند
+  if (Math.abs(dx) >= 1 && Math.abs(dx) < w) el.style.translate = `${Math.round(dx)}px`;
+}
+
 export type TipPlacement = "top" | "bottom" | "start" | "end";
 
 /**

@@ -1,4 +1,4 @@
-import { HTMLBase, afterParse, define, emit, esc, uid } from "./base.js";
+import { HTMLBase, afterParse, define, emit, esc, uid, keepInView } from "./base.js";
 
 const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10.5 3.2 3L15 7"/></svg>';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -122,6 +122,7 @@ export class KashiDropdownMenu extends HTMLBase {
   show(focus: "first" | "last" = "first") {
     if (!this.menu) return;
     this.menu.hidden = false;
+    keepInView(this.menu);
     this.trigger!.setAttribute("aria-expanded", "true");
     this.trigger!.setAttribute("aria-controls", this.menu.id);
     const list = items(this.menu);
@@ -242,6 +243,7 @@ export class KashiPopover extends HTMLBase {
   show() {
     if (!this.panel || this.open) return;
     this.panel.hidden = false;
+    keepInView(this.panel);
     this.trigger!.setAttribute("aria-expanded", "true");
     this.trigger!.setAttribute("aria-controls", this.panel.id);
     (this.panel.querySelector<HTMLElement>(`.k-popover__body :is(${FOCUSABLE})`) ?? this.panel).focus();

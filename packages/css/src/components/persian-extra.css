@@ -108,6 +108,7 @@
   --_tone-bg: var(--k-bg-success-subtle);
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   inline-size: 100%;
   max-inline-size: 26rem;
   border: 1px solid var(--k-border-secondary);
@@ -150,7 +151,7 @@
 .k-receipt__row dd { margin: 0; color: var(--k-text-primary); font-weight: var(--k-weight-medium); text-align: end; }
 .k-receipt__code, .k-receipt__card { display: inline-flex; align-items: center; gap: var(--k-space-1_5); }
 .k-receipt__card img { border-radius: var(--k-radius-sm); background: #fff; padding: 1px; }
-.k-receipt__actions { display: flex; gap: var(--k-space-2); padding: 0 var(--k-space-5) var(--k-space-5); }
+.k-receipt__actions { display: flex; flex-wrap: wrap; gap: var(--k-space-2); padding: 0 var(--k-space-5) var(--k-space-5); }
 .k-receipt__actions > * { flex: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .k-receipt__icon { animation: k-receipt-pop 0.5s var(--k-ease-standard) both; }

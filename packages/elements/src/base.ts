@@ -20,6 +20,7 @@ export class HTMLBase extends NativeBase {
 const BLOCK_TAGS: string[] = [];
 const CONTENTS_TAGS: string[] = [];
 const ALL_TAGS: string[] = [];
+let sheet: CSSStyleSheet | null = null;
 let style: HTMLStyleElement | null = null;
 
 /** ثبت عنصر، فقط در مرورگر و فقط یک بار (اگر پکیج دو بار بارگذاری شود خطا نمی‌دهد) */
@@ -31,11 +32,6 @@ export function define(tag: string, ctor: CustomElementConstructor, display: "bl
   upgradeProperties(ctor);
   customElements.define(tag, ctor);
   if (typeof document === "undefined") return;
-  if (!style) {
-    style = document.createElement("style");
-    style.dataset.kashiElements = "";
-    document.head.prepend(style);
-  }
   // در Cascade Layer و با :where تا CSS خود کاربر همیشه برنده باشد
   const rules = [
     BLOCK_TAGS.length && `:where(${BLOCK_TAGS.join(",")}) { display: block; }`,
@@ -45,7 +41,23 @@ export function define(tag: string, ctor: CustomElementConstructor, display: "bl
     // بخش‌های داخلی که با hidden پنهان می‌شوند، حتی اگر کلاس k-* آن‌ها display داشته باشد (important داخل لایه بر CSS بیرون لایه می‌چربد)
     `:where(${ALL_TAGS.join(",")}) [hidden]:not([hidden="until-found"]) { display: none !important; }`,
   ].filter(Boolean);
-  style.textContent = `@layer kashi.elements { ${rules.join(" ")} }`;
+  const css = `@layer kashi.elements { ${rules.join(" ")} }`;
+  // ترتیب لایه‌ها را اولین جایی تعیین می‌کند که نامشان می‌آید. این استایل باید بعد از CSS صفحه خوانده شود، وگرنه لایهٔ kashi
+  // را جلوتر از «@layer reset, kashi;» خود کاربر ثبت می‌کند و رنگ لینک سایت روی دکمه‌های کاشی می‌نشیند.
+  // adoptedStyleSheets همیشه پس از همهٔ <style> و <link>ها حساب می‌شود، هر وقت هم که آن‌ها برسند.
+  if (!sheet && !style) {
+    try {
+      sheet = new CSSStyleSheet();
+      document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];
+    } catch {
+      sheet = null;
+      style = document.createElement("style");
+      style.dataset.kashiElements = "";
+      document.head.append(style);
+    }
+  }
+  if (sheet) sheet.replaceSync(css);
+  else style!.textContent = css;
 }
 
 /**
@@ -254,6 +266,22 @@ export function syncHidden(host: Element, name: string | null, value: string) {
   }
   hidden.name = name;
   hidden.value = value;
+}
+
+/**
+ * پنجرهٔ باز (منو، پاپ‌اور، تقویم) را افقی داخل صفحه نگه می‌دارد: در گوشی، پنجره‌ای که از لبهٔ دکمه‌اش شروع شود ممکن است
+ * از آن سوی صفحه بیرون بزند. پیش از فوکوس صدا زده شود تا مرورگر صفحه را افقی اسکرول نکند.
+ */
+export function keepInView(el: HTMLElement | null | undefined) {
+  if (!el) return;
+  el.style.translate = "";
+  const w = el.offsetWidth, W = document.documentElement.clientWidth || innerWidth, m = 8;
+  if (!w || w > W) return;
+  // وسط کادر و offsetWidth، چون انیمیشن باز شدن کادر را لحظه‌ای کوچک‌تر نشان می‌دهد
+  const r = el.getBoundingClientRect(), left = (r.left + r.right - w) / 2;
+  const dx = Math.max(Math.min(left, W - w - m), Math.min(m, (W - w) / 2)) - left;
+  // اگر خود دکمه بیرون از دید است (داخل بخش اسکرول‌شونده)، پنجره هم با آن بیرون می‌ماند
+  if (Math.abs(dx) >= 1 && Math.abs(dx) < w) el.style.translate = `${Math.round(dx)}px`;
 }
 
 export type TipPlacement = "top" | "bottom" | "start" | "end";

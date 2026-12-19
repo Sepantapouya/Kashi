@@ -1170,7 +1170,8 @@ export const ProportionDemo = () => (
 );
 
 export const SparklineDemo = () => (
-  <table className="k-table" style={{ inlineSize: "min(100%, 34rem)" }}>
+  <div className="k-table-wrap" style={{ inlineSize: "min(100%, 34rem)" }} role="region" aria-label="روند فروش محصول‌ها" tabIndex={0}>
+  <table className="k-table">
     <thead><tr><th scope="col">محصول</th><th scope="col">۳۰ روز اخیر</th><th scope="col" className="k-table__num">فروش</th></tr></thead>
     <tbody>
       {[
@@ -1186,6 +1187,7 @@ export const SparklineDemo = () => (
       ))}
     </tbody>
   </table>
+  </div>
 );
 
 export const PieDemo = () => {

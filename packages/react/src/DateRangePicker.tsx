@@ -5,7 +5,7 @@ import { faDateRange, fiscalYearOf, fiscalYearRange, formatJalali, jalaliSeason,
 import { Calendar, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
-import { validDate } from "./utils.js";
+import { keepInView, validDate } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 
@@ -203,6 +203,7 @@ export function DateRangePicker({
         )}
         {open && (
           <div
+            ref={keepInView}
             id={popoverId}
             role="dialog"
             aria-label={typeof label === "string" ? label : placeholder}

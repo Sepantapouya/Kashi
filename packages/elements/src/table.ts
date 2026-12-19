@@ -289,7 +289,7 @@ export class KashiDataTable extends HTMLBase {
       const th = document.createElement("th");
       th.scope = "col";
       th.className = "k-table__check";
-      th.innerHTML = '<input type="checkbox" class="k-checkbox" aria-label="${esc(msg().table.selectAll)}">';
+      th.innerHTML = `<input type="checkbox" class="k-checkbox" aria-label="${esc(msg().table.selectAll)}">`;
       head.prepend(th);
       th.querySelector("input")!.addEventListener("change", (e) => {
         const on = (e.target as HTMLInputElement).checked;

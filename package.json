@@ -34,6 +34,7 @@
     "test:visual": "playwright test --project=light --project=dark",
     "test:visual:update": "playwright test --project=light --project=dark --update-snapshots",
     "test:a11y": "playwright test --project=a11y-light --project=a11y-dark --project=a11y-contrast",
+    "test:layout": "playwright test --project=layout",
     "test:interaction": "playwright test --project=interaction",
     "dev": "npx --yes serve . -l 4321",
     "docs": "npm run dev -w @kashi-ui/docs",

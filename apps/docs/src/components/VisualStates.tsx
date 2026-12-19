@@ -87,7 +87,7 @@ function Fields() {
         <NationalIdInput label="کد ملی" defaultValue="0012345679" error="کد ملی معتبر نیست." />
         <CardNumberInput label="شماره کارت" defaultValue="6104337812345678" />
         <PriceInput label="مبلغ" defaultValue={1250000} />
-        <TimeInput label="ساعت" defaultValue={{ hours: 9, minutes: 30 }} />
+        <TimeInput label="ساعت" defaultValue="09:30" />
         <DatePicker label="تاریخ" value={day} onChange={noop} />
         <Select label="شهر" disabled options={[{ value: "a", label: "تهران" }]} />
       </section>

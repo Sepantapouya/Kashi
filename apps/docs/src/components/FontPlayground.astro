@@ -42,7 +42,7 @@ const displayFonts = [{ id: "same", name: "همان فونت متن", family: ""
 </div>
 
 <style>
-  .fp { display: grid; gap: var(--k-space-4); margin-block: var(--k-space-6); }
+  .fp { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-4); margin-block: var(--k-space-6); }
   .fp__controls {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));

@@ -1,6 +1,6 @@
 // کشوی کناری، برگهٔ پایین، نوار ناوبری بالای سایت و مرکز اعلان‌ها.
 import { formatRelative } from "@kashi-ui/persian";
-import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
+import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, keepInView } from "./base.js";
 import { closeAnimated, cx, icon, jsonAttr, shaped, takeSlot, toDate, toList, unslotted } from "./parts.js";
 
 /**
@@ -578,6 +578,7 @@ export class KashiNotificationCenter extends KashiNotificationList {
   show() {
     if (!this.panel || this.open) return;
     this.panel.hidden = false;
+    keepInView(this.panel);
     this.bell.setAttribute("aria-expanded", "true");
     (this.panel.querySelector<HTMLElement>(".k-notif__tab") ?? this.panel).focus();
     document.addEventListener("pointerdown", this.onOutside);

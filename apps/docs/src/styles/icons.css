@@ -368,10 +368,11 @@
   .ix-feature__go { inset-block-end: auto; inset-block-start: 50%; translate: 0 -50%; }
 }
 @media (max-width: 40rem) {
-  .ix-stats { grid-template-columns: repeat(3, 1fr); }
+  .ix-stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .ix-stats div:nth-child(4) { border-inline-start: 0; }
   .ix-stats div:nth-child(n + 4) { border-block-start: 1px solid var(--k-border-secondary); }
-  .ix-stats div { padding: var(--k-space-3); }
+  .ix-stats div { padding: var(--k-space-3); min-inline-size: 0; }
+  .ix-stats dt { white-space: normal; }
   .ix-stats dd { font-size: var(--k-text-lg); }
   .ix-cats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-space-2); }
   .ix-cat__preview { grid-template-columns: repeat(4, 1fr); min-block-size: 0; }
