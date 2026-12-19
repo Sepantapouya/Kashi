@@ -50,7 +50,7 @@ export default function HeroApp() {
           ] },
           { label: "تنظیمات", items: [{ label: "پرداخت", href: "#", icon: <I d={wallet} /> }, { label: "عمومی", href: "#", icon: <I d={gear} /> }] },
         ]}
-        footer={<div className="app__me"><Avatar name="سپنتا پویا" size="sm" brand /><span>سپنتا پویا</span></div>}
+        footer={<div className="app__me"><Avatar name="سپنتا پویا" size="sm" brand aria-hidden="true" /><span>سپنتا پویا</span></div>}
       />
       <div className="app__main">
         <div className="app__head">
@@ -78,7 +78,7 @@ export default function HeroApp() {
             <tbody>
               {rows.map((o) => (
                 <tr key={o.name}>
-                  <td><span className="app__cust"><Avatar name={o.name} size="xs" color="auto" />{o.name}</span></td>
+                  <td><span className="app__cust"><Avatar name={o.name} size="xs" color="auto" aria-hidden="true" />{o.name}</span></td>
                   <td>{o.city}</td>
                   <td><Badge size="sm" tone={STATUS[o.status as keyof typeof STATUS][0]} dot>{STATUS[o.status as keyof typeof STATUS][1]}</Badge></td>
                   <td className="k-table__num">{formatNumber(o.amount)}</td>

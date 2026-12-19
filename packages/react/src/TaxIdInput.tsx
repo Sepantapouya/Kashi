@@ -1,9 +1,11 @@
 "use client";
 
-import { forwardRef, useState, type ReactNode } from "react";
+import { forwardRef, useRef, useState, type ReactNode } from "react";
 import { isValidTaxId, normalizeTaxId } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
 import { useMessages } from "./KashiProvider.js";
+import { useComposition } from "./useDigitsInput.js";
+import { mergeRefs } from "./utils.js";
 import { faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode">;
@@ -28,18 +30,21 @@ export const TaxIdInput = forwardRef<HTMLInputElement, TaxIdInputProps>(function
   invalidMessage ??= M.invalid.taxId;
   const [inner, setInner] = useState(() => normalizeTaxId(defaultValue).slice(0, 22));
   const [touched, setTouched] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const { draft, track } = useComposition(inputRef);
   const raw = value !== undefined ? normalizeTaxId(value).slice(0, 22) : inner;
   const showInvalid = raw.length > 0 && (touched || raw.length === 22) && !isValidTaxId(raw);
   return (
     <>
       <Input
-        ref={ref}
+        ref={mergeRefs(ref, inputRef)}
         type="text"
         variant="code"
         dir="ltr"
         placeholder={placeholder ?? "A1B2C3…"}
-        value={raw}
+        value={draft ?? raw}
         onChange={(e) => {
+          track(e);
           const next = normalizeTaxId(e.target.value).slice(0, 22);
           if (value === undefined) setInner(next);
           onValueChange?.(next, isValidTaxId(next));

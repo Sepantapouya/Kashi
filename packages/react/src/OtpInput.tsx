@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { mergeRefs } from "./utils.js";
 import { useKashiLocale } from "./KashiProvider.js";
+import { useComposition } from "./useDigitsInput.js";
 
 /** بیشترین شمار خانه‌های کد */
 const MAX_LENGTH = 12;
@@ -53,6 +54,7 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
   const code = value !== undefined ? onlyDigits(value).slice(0, length) : inner;
   const [caret, setCaret] = useState(code.length);
   const inputRef = useRef<HTMLInputElement>(null);
+  const { draft, track } = useComposition(inputRef);
   const d = (c: string) => (digits === "fa" ? toFaDigits(c) : c);
   const active = Math.min(caret, length - 1);
 
@@ -78,13 +80,16 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
           autoComplete="one-time-code"
           pattern="\d*"
           maxLength={length * 2 /* ارقام فارسی و فاصله‌های چسبانده‌شده */}
-          value={code}
+          value={draft ?? code}
           disabled={disabled}
           readOnly={readOnly}
           autoFocus={autoFocus}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(inputId, hint, error)}
-          onChange={(e) => apply(e.target.value)}
+          onChange={(e) => {
+            track(e);
+            apply(e.target.value);
+          }}
           onPaste={(e) => {
             // متن پیامک («کد تأیید شما: ۴۸۲۹۱۵») از maxLength بلندتر است و مرورگر پیش از onChange کوتاهش می‌کند؛
             // پس ارقام را خودمان از متن کامل برمی‌داریم

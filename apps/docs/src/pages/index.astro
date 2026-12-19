@@ -25,7 +25,7 @@ const tokenCount = count(primitives) + Object.keys(themes.dark).length;
 const componentCount = nav
   .filter((g) => g.title === "کامپوننت‌ها" || g.title === "فارسی")
   .flatMap((g) => g.items)
-  .filter((i) => !i.href.includes("utilities") && !i.href.includes("bank-logos")).length;
+  .filter((i) => !i.href.includes("utilities") && !i.href.includes("bank-logos") && !i.href.includes("schemas")).length;
 const newItems = nav.flatMap((g) => g.items).filter((i) => i.badge);
 const version = fa(pkg.version.split(".").slice(0, 2).join("٫"));
 
@@ -126,7 +126,7 @@ const metrics = [
   { label: "کامپوننت", value: componentCount },
   { label: "آیکون در شش سبک", value: iconCount },
   { label: "توکن طراحی", value: tokenCount },
-  { label: "جفت‌رنگ AA", value: 82, suffix: "٪۱۰۰" },
+  { label: "جفت‌رنگ AA", value: 82 },
 ];
 // آمار GitHub موقع بیلد (عدد اولیه)؛ اسکریپت github-stats در مرورگر ستاره را لحظه‌ای و کلون را از stats.json به‌روز می‌کند
 const gh = await fetchStats();
@@ -283,7 +283,7 @@ const chips = [
           {metrics.map((m) => (
             <div class="metrics__item">
               <dt>{m.label}</dt>
-              <dd><span data-count={m.value}>{fa(m.value)}</span>{m.suffix && <small>{m.suffix}</small>}</dd>
+              <dd><span data-count={m.value}>{fa(m.value)}</span></dd>
             </div>
           ))}
         </dl>
@@ -1541,11 +1541,20 @@ const chips = [
       const el = e.target as HTMLElement;
       const end = Number(el.dataset.count);
       if (calm) continue;
+      // عدد نهایی برای صفحه‌خوان و خزشگر ثابت می‌ماند؛ فقط لایهٔ دیداری می‌شمارد
+      const final = el.textContent ?? "";
+      const view = document.createElement("span");
+      view.setAttribute("aria-hidden", "true");
+      const real = document.createElement("span");
+      real.className = "k-sr-only";
+      real.textContent = final;
+      el.replaceChildren(real, view);
       const t0 = performance.now();
       const step = (now: number) => {
         const p = Math.min(1, (now - t0) / 1400);
-        el.textContent = faNum(Math.round(end * (1 - Math.pow(1 - p, 3))));
+        view.textContent = faNum(Math.round(end * (1 - Math.pow(1 - p, 3))));
         if (p < 1) requestAnimationFrame(step);
+        else el.textContent = final;
       };
       requestAnimationFrame(step);
     }

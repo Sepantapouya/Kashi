@@ -663,6 +663,8 @@ const EMPTY_PLATE: Plate = { first: "", letter: "", middle: "", region: "" };
 export class KashiPlateInput extends HTMLBase {
   static observedAttributes = ["label", "hint", "error", "name", "disabled", "value"];
   private plate: Plate = { ...EMPTY_PLATE };
+  /** بخشی که کیبورد هنوز متنش را ثبت نکرده */
+  private composing: HTMLInputElement | null = null;
   private touched = false;
   private valueSet = false;
   private rendered = false;
@@ -710,17 +712,27 @@ export class KashiPlateInput extends HTMLBase {
     parts.forEach((el, i) => {
       if (el === letterBtn) return;
       const input = el as HTMLInputElement;
-      input.addEventListener("input", () => {
+      const onInput = (composing: boolean) => {
         const key = input.dataset.key as keyof Plate;
         const len = Number(input.dataset.len);
         const all = onlyDigits(input.value);
+        if (composing) {
+          // کیبورد هنوز متن را ثبت نکرده؛ بازنویسی فیلد رقم‌ها را تکرار می‌کند
+          this.plate[key] = all.slice(0, len);
+          this.composing = input;
+          this.changed();
+          return;
+        }
+        this.composing = null;
         // تایپ سریع یا چسباندن: رقم‌های اضافهٔ بخش سه‌رقمی به کد استان می‌روند
         if (key === "middle" && all.length > len) this.plate.region = (this.plate.region + all.slice(len)).slice(0, 2);
         this.plate[key] = all.slice(0, len);
         input.value = toFaDigits(this.plate[key]);
         if (this.plate[key].length === len) parts[i + 1]?.focus();
         this.changed();
-      });
+      };
+      input.addEventListener("input", (e) => onInput((e as InputEvent).isComposing === true));
+      input.addEventListener("compositionend", () => onInput(false));
       input.addEventListener("keydown", (e) => {
         if (e.key === "Backspace" && !input.value) parts[i - 1]?.focus();
       });
@@ -881,7 +893,7 @@ export class KashiPlateInput extends HTMLBase {
     btn.toggleAttribute("data-empty", !p.letter);
     btn.setAttribute("aria-label", p.letter ? `${msg().plate.letter}: ${this.describe(p.letter)}` : msg().plate.letter);
     const region = this.querySelector<HTMLInputElement>('[data-key="region"]')!;
-    if (region.value !== toFaDigits(p.region)) region.value = toFaDigits(p.region);
+    if (this.composing !== region && region.value !== toFaDigits(p.region)) region.value = toFaDigits(p.region);
     group.dataset.type = plateType(p.letter);
     const complete = p.first.length === 2 && !!p.letter && p.middle.length === 3 && p.region.length === 2;
     const showInvalid = (this.touched || complete) && Object.values(p).some(Boolean) && !this.valid;

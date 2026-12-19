@@ -205,7 +205,7 @@ export class KashiFilterBuilder extends HTMLBase {
       }
       if (t.tagName === "SELECT") this.setPart(rule, t, t.value || null);
     });
-    root.addEventListener("input", (e) => {
+    const onInput = (e: Event) => {
       const t = e.target as HTMLInputElement;
       if (!t.classList.contains("k-filter__input") || t.tagName !== "INPUT") return;
       const hit = this.ruleById(t.closest<HTMLElement>("[data-rule]")!.dataset.rule!);
@@ -215,13 +215,16 @@ export class KashiFilterBuilder extends HTMLBase {
         // جداکنندهٔ هزارگان هنگام تایپ؛ مکان‌نما از انتها حفظ می‌شود
         const n = parseNumber(t.value);
         const fromEnd = t.value.length - (t.selectionStart ?? t.value.length);
-        t.value = n === null ? "" : formatNumber(Math.trunc(Math.abs(n)), { digits: digitsOf(this) });
+        // تا کیبورد متن را ثبت نکرده، بازنویسی فیلد رقم‌ها را تکرار می‌کند
+        if (!(e as InputEvent).isComposing) t.value = n === null ? "" : formatNumber(Math.trunc(Math.abs(n)), { digits: digitsOf(this) });
         const pos = Math.max(0, t.value.length - fromEnd);
-        t.setSelectionRange?.(pos, pos);
+        if (!(e as InputEvent).isComposing) t.setSelectionRange?.(pos, pos);
         this.setPart(hit.rule, t, n === null ? null : Math.trunc(Math.abs(n)));
       } else if (f?.type === "number") this.setPart(hit.rule, t, parseNumber(t.value));
       else this.setPart(hit.rule, t, t.value);
-    });
+    };
+    root.addEventListener("input", onInput);
+    root.addEventListener("compositionend", onInput);
     root.addEventListener("kashi-change", (e) => {
       const t = e.target as HTMLElement;
       if (!t.classList.contains("k-filter__date")) return;

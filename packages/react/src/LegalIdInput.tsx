@@ -1,9 +1,11 @@
 "use client";
 
 import { forwardRef, useState, type ReactNode } from "react";
-import { isValidLegalId, onlyDigits, toFaDigits } from "@kashi-ui/persian";
+import { isValidLegalId } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { useDigitsInput } from "./useDigitsInput.js";
+import { mergeRefs } from "./utils.js";
 import { faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode">;
@@ -28,24 +30,22 @@ export const LegalIdInput = forwardRef<HTMLInputElement, LegalIdInputProps>(func
   const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.legalId;
-  const [inner, setInner] = useState(() => onlyDigits(defaultValue).slice(0, 11));
   const [touched, setTouched] = useState(false);
-  const raw = value !== undefined ? onlyDigits(value).slice(0, 11) : inner;
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 11, format: (d) => d, digits });
   const showInvalid = raw.length > 0 && (touched || raw.length === 11) && !isValidLegalId(raw);
 
   return (
     <>
       <Input
-        ref={ref}
+        ref={mergeRefs(ref, inputRef)}
         type="text"
         inputMode="numeric"
         autoComplete="off"
         dir="ltr"
         placeholder={placeholder ?? (digits === "fa" ? "۰۰۰۰۰۰۰۰۰۰۰" : "00000000000")}
-        value={digits === "fa" ? toFaDigits(raw) : raw}
+        value={shown}
         onChange={(e) => {
-          const next = onlyDigits(e.target.value).slice(0, 11);
-          if (value === undefined) setInner(next);
+          const next = handleChange(e);
           onValueChange?.(next, isValidLegalId(next));
         }}
         onBlur={(e) => {

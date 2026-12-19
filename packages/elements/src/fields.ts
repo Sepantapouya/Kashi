@@ -11,6 +11,8 @@ export class KashiOtp extends HTMLBase {
   private caret = 0;
   private valueSet = false;
   private rendered = false;
+  /** کیبورد هنوز متن را ثبت نکرده؛ بازنویسی فیلد در این حین رقم‌ها را تکرار می‌کند */
+  private composing = false;
   private key = uid("kashi-otp");
   private input!: HTMLInputElement;
 
@@ -57,7 +59,15 @@ export class KashiOtp extends HTMLBase {
     this.insertAdjacentHTML("afterbegin", fieldHTML({ id, label, control }));
     this.input = this.querySelector(".k-otp__input")!;
     this.querySelector(".k-otp")!.addEventListener("click", () => this.input.focus());
-    this.input.addEventListener("input", () => this.apply(this.input.value));
+    this.composing = false;
+    this.input.addEventListener("input", (e) => {
+      this.composing = (e as InputEvent).isComposing === true;
+      this.apply(this.input.value);
+    });
+    this.input.addEventListener("compositionend", () => {
+      this.composing = false;
+      this.apply(this.input.value);
+    });
     // متن پیامک از maxlength بلندتر است و مرورگر پیش از input کوتاهش می‌کند؛ ارقام از متن کامل برداشته می‌شوند
     this.input.addEventListener("paste", (e) => {
       if (this.input.disabled || this.input.readOnly) return;
@@ -87,7 +97,7 @@ export class KashiOtp extends HTMLBase {
   }
 
   private paint() {
-    if (this.input.value !== this.code) this.input.value = this.code;
+    if (!this.composing && this.input.value !== this.code) this.input.value = this.code;
     this.paintSlots();
     const error = this.getAttribute("error");
     this.querySelector(".k-otp")!.classList.toggle("k-otp--invalid", !!error);
