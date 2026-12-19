@@ -191,7 +191,7 @@ export class KashiVirtualList extends HTMLBase {
  */
 export class KashiInfiniteScroll extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["has-more", "loading", "error", "mode", "root-margin", "max-height", "end-message", "label"];
+  static observedAttributes = ["has-more", "loading", "error", "mode", "root-margin", "max-height", "end-message", "label", "role-items"];
   private items: HTMLDivElement | null = null;
   private footer: HTMLDivElement | null = null;
   private sentinel: HTMLDivElement | null = null;

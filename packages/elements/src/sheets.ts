@@ -116,7 +116,7 @@ abstract class Modal extends HTMLBase {
  * محتوای خود عنصر بدنه است و slot="footer" دکمه‌های پایین. دکمه با data-kashi-open="شناسه" بازش می‌کند.
  */
 export class KashiDrawer extends Modal {
-  static observedAttributes = ["open", "heading", "description", "side", "size", "close-label"];
+  static observedAttributes = ["open", "heading", "description", "side", "size", "dismissible", "close-label"];
   protected build(d: HTMLDialogElement, body: Node[], footer: Element[]) {
     d.innerHTML = `<div class="k-dialog__header k-drawer__header">${this.heading()}${this.closeButton()}</div>`;
     d.append(this.wrap("k-dialog__body k-drawer__body", body));
@@ -140,7 +140,7 @@ const FLING = 0.6;
  * کشیدن به پایین یا Esc می‌بندد. دستگیره با کیبورد: Enter ایست بعدی، ↑↓ تغییر ارتفاع. hide-title و show-close.
  */
 export class KashiBottomSheet extends Modal {
-  static observedAttributes = ["open", "heading", "description", "hide-title", "snap-points", "snap", "show-close", "close-label"];
+  static observedAttributes = ["open", "heading", "description", "hide-title", "snap-points", "snap", "dismissible", "show-close", "close-label"];
   private current = 0;
   private drag: { y: number; t: number; h: number; dy: number; v: number } | null = null;
 

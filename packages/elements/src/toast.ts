@@ -59,7 +59,7 @@ toast.promise = <T>(promise: Promise<T>, msgs: { loading: string; success: strin
 
 /** محل نمایش اعلان‌ها؛ ناحیهٔ زنده از قبل در صفحه است تا صفحه‌خوان اعلان‌های جدید را بخواند */
 export class KashiToaster extends HTMLBase {
-  static observedAttributes = ["placement", "label"];
+  static observedAttributes = ["placement", "label", "max", "close-label"];
   private list: HTMLOListElement | null = null;
 
   connectedCallback() {
