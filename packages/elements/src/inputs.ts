@@ -55,6 +55,8 @@ export abstract class KashiDigitsInput extends HTMLBase {
   /** مقدار با ویژگی value پیش از وصل شدن به صفحه گذاشته شده (مثلاً Vue) */
   private valueSet = false;
   private rendered = false;
+  /** کیبورد هنوز متن را ثبت نکرده؛ بازنویسی فیلد در این حین رقم‌ها را تکرار می‌کند */
+  private composing = false;
   private key = uid("kashi-in");
   protected input!: HTMLInputElement;
   private logoSlug: string | null = null;
@@ -124,7 +126,15 @@ export abstract class KashiDigitsInput extends HTMLBase {
     this.querySelector(":scope > .k-field")?.remove();
     this.insertAdjacentHTML("afterbegin", fieldHTML({ id, label, required, control }));
     this.input = this.querySelector("input.k-input__control")!;
-    this.input.addEventListener("input", () => this.onInput());
+    this.composing = false;
+    this.input.addEventListener("input", (e) => {
+      this.composing = (e as InputEvent).isComposing === true;
+      this.onInput();
+    });
+    this.input.addEventListener("compositionend", () => {
+      this.composing = false;
+      this.onInput();
+    });
     this.input.addEventListener("blur", () => {
       this.touched = true;
       this.paint();
@@ -140,7 +150,7 @@ export abstract class KashiDigitsInput extends HTMLBase {
     const alnum = this.kind.alnum;
     const caret = Math.min((alnum ? this.clean(before) : onlyDigits(before)).length, next.length);
     this.setRaw(next, true);
-    if (el.ownerDocument.activeElement === el) {
+    if (!this.composing && el.ownerDocument.activeElement === el) {
       const pos = alnum ? caret : caretAfter(el.value, caret);
       el.setSelectionRange(pos, pos);
     }
@@ -166,7 +176,7 @@ export abstract class KashiDigitsInput extends HTMLBase {
   private paint() {
     const el = this.input;
     const shown = this.shown();
-    if (el.value !== shown) el.value = shown;
+    if (!this.composing && el.value !== shown) el.value = shown;
     const box = el.parentElement!;
     // نشان انتهای فیلد
     box.querySelector(":scope > .k-input__addon")?.remove();

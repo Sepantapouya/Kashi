@@ -202,3 +202,45 @@ test("command palette: Ctrl+K باز می‌کند، تایپ فیلتر، ↓ �
   await expect(input).toBeHidden();
   await expect(out(page, "command-value")).toHaveText("report");
 });
+
+// کیبوردهایی که متن را پیش از ثبت مرحله‌به‌مرحله می‌فرستند (IME، بیشتر روی موبایل)
+const compose = async (page, text) => {
+  const cdp = await page.context().newCDPSession(page);
+  for (let i = 1; i <= text.length; i++) await cdp.send("Input.imeSetComposition", { text: text.slice(0, i), selectionStart: i, selectionEnd: i });
+  await cdp.send("Input.insertText", { text });
+};
+
+test("فیلدهای فارسی: رقمی که کیبورد مرحله‌به‌مرحله می‌فرستد تکرار نمی‌شود (پیش‌تر ۰۹۱۲ می‌شد ۰۰۹۰۹۱۰۹۱۲)", async ({ page }) => {
+  const fx = page.locator('[data-fixture="digits"]');
+  const nid = fx.getByLabel("کد ملی");
+  await nid.click();
+  await compose(page, "٠٠١٣٥٤٢٤١٩");
+  await expect(nid).toHaveValue("۰۰۱۳۵۴۲۴۱۹");
+  await expect(out(page, "nid-value")).toHaveText("0013542419:true");
+  const card = fx.getByLabel("شماره کارت");
+  await card.click();
+  await compose(page, "603799");
+  await expect(card).toHaveValue("۶۰۳۷ ۹۹");
+  // ادامهٔ تایپ وسط متن، پس از قالب‌بندی
+  await compose(page, "12");
+  await expect(card).toHaveValue("۶۰۳۷ ۹۹۱۲");
+  await expect(out(page, "card-value")).toHaveText(/^60379912:false/);
+  const price = fx.getByLabel("مبلغ");
+  await price.click();
+  await compose(page, "125000");
+  await expect(price).toHaveValue("۱۲۵٬۰۰۰");
+  const tax = fx.getByLabel("شمارهٔ مالیاتی");
+  await tax.click();
+  await compose(page, "a1b2");
+  await expect(tax).toHaveValue("A1B2");
+  const plate = fx.locator(".k-plate__seg");
+  await plate.nth(1).click();
+  await compose(page, "34567");
+  await expect(plate.nth(1)).toHaveValue("۳۴۵");
+  await expect(plate.nth(2)).toHaveValue("۶۷");
+  const otp = page.locator('[data-fixture="otp"] input');
+  await otp.click();
+  await compose(page, "٤٨٢٩١٥");
+  await expect(out(page, "otp-value")).toHaveText("482915");
+  await expect(out(page, "otp-done")).toHaveText("1");
+});

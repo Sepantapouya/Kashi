@@ -91,6 +91,30 @@ export const filterId = () => `f${(++seq).toString(36)}${Math.random().toString(
 /** فیلتر خالی؛ همهٔ ردیف‌ها را می‌پذیرد */
 export const emptyFilter = (combinator: FilterCombinator = "and"): FilterGroup => ({ id: filterId(), combinator, rules: [] });
 
+const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
+const cleanScalar = (v: unknown): string | number | null => (typeof v === "string" || (typeof v === "number" && Number.isFinite(v)) ? v : null);
+
+/**
+ * هر ورودی ناشناخته (JSON سرور، نشانی صفحه، ویژگی HTML) را به یک فیلتر سالم تبدیل می‌کند و هیچ‌وقت خطا نمی‌دهد:
+ * مقدار بدشکل فیلتر خالی می‌شود، و شرط یا مقدار خراب کنار گذاشته می‌شود.
+ * شناسهٔ شرط‌های بی‌شناسه از جایشان در درخت ساخته می‌شود تا رندر سرور و مرورگر یکی باشد (نه تصادفی).
+ */
+export function normalizeFilter(value: unknown, path = "k"): FilterGroup {
+  const g = isObject(value) ? value : {};
+  const rules: (FilterRule | FilterGroup)[] = [];
+  (Array.isArray(g.rules) ? g.rules : []).forEach((r: unknown, i) => {
+    const id = `${path}-${i}`;
+    if (!isObject(r)) return;
+    if (Array.isArray(r.rules)) rules.push(normalizeFilter(r, id));
+    else if (typeof r.field === "string" && typeof r.operator === "string") {
+      const rule = { ...r, id: typeof r.id === "string" ? r.id : id } as FilterRule;
+      if ("value" in r) rule.value = (Array.isArray(r.value) ? r.value.map(cleanScalar) : cleanScalar(r.value)) as FilterRuleValue;
+      rules.push(rule);
+    }
+  });
+  return { ...g, id: typeof g.id === "string" ? g.id : path, combinator: g.combinator === "or" ? "or" : "and", rules };
+}
+
 /** شرط تازه برای یک فیلد، با اولین عملگر مجاز */
 export function createFilterRule(field: FilterField): FilterRule {
   const operator = operatorsFor(field)[0];

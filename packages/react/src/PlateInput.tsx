@@ -44,6 +44,7 @@ export function PlateInput({
   const [inner, setInner] = useState<Plate>({ ...EMPTY, ...defaultValue });
   const plate = value ?? inner;
   const [touched, setTouched] = useState(false);
+  const [draft, setDraft] = useState<{ key: string; text: string } | null>(null);
   const refs = [useRef<HTMLInputElement>(null), useRef<HTMLButtonElement>(null), useRef<HTMLInputElement>(null), useRef<HTMLInputElement>(null)];
   const pickerRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -138,6 +139,16 @@ export function PlateInput({
     return c ? `${plateLetterLabel(l)}، ${c}` : plateLetterLabel(l);
   };
 
+  const commitSeg = (key: "first" | "middle" | "region", len: number, idx: number, text: string) => {
+    setDraft(null);
+    const all = onlyDigits(text);
+    const d = all.slice(0, len);
+    // تایپ سریع یا چسباندن: رقم‌های اضافه به بخش عددی بعدی می‌روند
+    if (key === "middle" && all.length > len) set({ middle: d, region: (plate.region + all.slice(len)).slice(0, 2) });
+    else set({ [key]: d });
+    if (d.length === len) refs[idx + 1]?.current?.focus();
+  };
+
   const seg = (key: "first" | "middle" | "region", len: number, idx: number, aria: string, cls = "") => (
     <input
       ref={refs[idx] as React.RefObject<HTMLInputElement>}
@@ -148,15 +159,15 @@ export function PlateInput({
       aria-label={aria}
       disabled={disabled}
       placeholder={toFaDigits("0".repeat(len))}
-      value={toFaDigits(plate[key])}
+      value={draft?.key === key ? draft.text : toFaDigits(plate[key])}
       onChange={(e) => {
-        const all = onlyDigits(e.target.value);
-        const d = all.slice(0, len);
-        // تایپ سریع یا چسباندن: رقم‌های اضافه به بخش عددی بعدی می‌روند
-        if (key === "middle" && all.length > len) set({ middle: d, region: (plate.region + all.slice(len)).slice(0, 2) });
-        else set({ [key]: d });
-        if (d.length === len) refs[idx + 1]?.current?.focus();
+        if ((e.nativeEvent as InputEvent).isComposing) {
+          // کیبورد هنوز متن را ثبت نکرده؛ بازنویسی فیلد رقم‌ها را تکرار می‌کند
+          setDraft({ key, text: e.target.value });
+          set({ [key]: onlyDigits(e.target.value).slice(0, len) });
+        } else commitSeg(key, len, idx, e.target.value);
       }}
+      onCompositionEnd={(e) => commitSeg(key, len, idx, e.currentTarget.value)}
       onKeyDown={(e) => {
         if (e.key === "Backspace" && !plate[key]) refs[idx - 1]?.current?.focus();
       }}

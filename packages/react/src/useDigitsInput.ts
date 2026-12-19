@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent } from "react";
+import { useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { onlyDigits } from "@kashi-ui/persian";
 import { useIsomorphicLayoutEffect } from "./utils.js";
 
@@ -29,6 +29,27 @@ function caretAfter(text: string, n: number): number {
 }
 
 /**
+ * بعضی کیبوردها (به‌خصوص روی موبایل) متن را پیش از ثبت، مرحله‌به‌مرحله می‌فرستند. اگر فیلد در همین حین بازنویسی شود،
+ * کیبورد هر مرحله را دوباره اضافه می‌کند و «۰۹۱۲» می‌شود «۰۰۹۰۹۱۰۹۱۲». تا پایان این مرحله متن خام کاربر نشان داده می‌شود.
+ */
+export function useComposition(inputRef: RefObject<HTMLInputElement | null>) {
+  const [draft, setDraft] = useState<string | null>(null);
+  useIsomorphicLayoutEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    const done = () => setDraft(null);
+    el.addEventListener("compositionend", done);
+    el.addEventListener("blur", done);
+    return () => {
+      el.removeEventListener("compositionend", done);
+      el.removeEventListener("blur", done);
+    };
+  }, []);
+  const track = (e: ChangeEvent<HTMLInputElement>) => setDraft((e.nativeEvent as InputEvent).isComposing ? e.target.value : null);
+  return { draft, track };
+}
+
+/**
  * منطق مشترک فیلدهای عددی قالب‌بندی‌شده (کارت، شبا، موبایل، مبلغ):
  * ارقام فارسی و لاتین را می‌پذیرد، بقیه را حذف می‌کند و مکان‌نما را پس از قالب‌بندی سر جایش نگه می‌دارد.
  */
@@ -37,12 +58,13 @@ export function useDigitsInput({ value, defaultValue = "", maxDigits, format, no
   const [inner, setInner] = useState(() => clean(defaultValue));
   const raw = value !== undefined ? clean(value) : inner;
   const formatted = format(raw);
-  const shown = digits === "fa" ? fa(formatted) : formatted;
   const inputRef = useRef<HTMLInputElement>(null);
+  const { draft, track } = useComposition(inputRef);
+  const shown = draft ?? (digits === "fa" ? fa(formatted) : formatted);
   const caret = useRef<number | null>(null);
 
   useIsomorphicLayoutEffect(() => {
-    if (caret.current !== null && inputRef.current === document.activeElement) {
+    if (draft === null && caret.current !== null && inputRef.current === document.activeElement) {
       const pos = caretAfter(shown, caret.current);
       inputRef.current?.setSelectionRange(pos, pos);
       caret.current = null;
@@ -52,6 +74,7 @@ export function useDigitsInput({ value, defaultValue = "", maxDigits, format, no
   /** ارقام خام جدید را برمی‌گرداند؛ حالت داخلی را هم به‌روز می‌کند */
   const handleChange = (e: ChangeEvent<HTMLInputElement>): string => {
     const el = e.target;
+    track(e);
     const before = el.value.slice(0, el.selectionStart ?? el.value.length);
     const next = clean(el.value);
     caret.current = Math.min(onlyDigits(before).length, next.length);
