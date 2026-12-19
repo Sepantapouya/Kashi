@@ -1,5 +1,14 @@
 # @kashi-ui/svelte
 
+## 2.35.0
+
+### Patch Changes
+
+- Updated dependencies [5f14b84]
+- Updated dependencies [939a1a4]
+  - @kashi-ui/css@2.35.0
+  - @kashi-ui/elements@2.35.0
+
 ## 2.34.1
 
 ### Patch Changes
