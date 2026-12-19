@@ -43,6 +43,15 @@ const json = <T,>(t: string | null, fallback: T): T => {
   }
 };
 
+const finite = (n: unknown) => (Number.isFinite(Number(n)) ? Number(n) : 0);
+/** دادهٔ ناقص (بدون value، متن به‌جای عدد) صفر رسم می‌شود؛ پیش‌تر مختصات NaN می‌ساخت و نمودار ناپدید می‌شد */
+const cleanPoints = (list: Point[]): Point[] =>
+  list.every((p) => p && Number.isFinite(p.value)) ? list : list.filter((p) => p && typeof p === "object").map((p) => ({ ...p, value: finite(p.value) }));
+const cleanSeries = (list: Series[]): Series[] =>
+  list.every((s) => s && Array.isArray(s.values) && s.values.every(Number.isFinite))
+    ? list
+    : list.filter((s) => s && typeof s === "object").map((s) => ({ ...s, values: (Array.isArray(s.values) ? s.values : []).map(finite) }));
+
 /** پایهٔ نمودارها: داده از ویژگی‌های JSON یا JavaScript، با هر تغییر دوباره رسم می‌شود */
 abstract class Chart extends HTMLBase {
   protected key = uid("kashi-chart");
@@ -138,9 +147,9 @@ export class KashiBarChart extends Chart {
     if (step > 1) bars?.setAttribute("data-label-step", String(step));
     else bars?.removeAttribute("data-label-step");
   }
-  get data() { return this.read<Point[]>("data", []); }
+  get data() { return cleanPoints(this.read<Point[]>("data", [])); }
   set data(v: Point[]) { this.write("data", v); }
-  get series() { return this.read<Series[]>("series", []); }
+  get series() { return cleanSeries(this.read<Series[]>("series", [])); }
   set series(v: Series[]) { this.write("series", v); }
   get labels() { return this.read<string[]>("labels", []); }
   set labels(v: string[]) { this.write("labels", v); }
@@ -186,7 +195,7 @@ export class KashiBarChart extends Chart {
 /** میله‌های افقی برای رتبه‌بندی: data='[{"label":"…","value":…,"href":"…"}]' */
 export class KashiBarList extends Chart {
   static observedAttributes = ["label", "data", "unit"];
-  get data() { return this.read<Point[]>("data", []); }
+  get data() { return cleanPoints(this.read<Point[]>("data", [])); }
   set data(v: Point[]) { this.write("data", v); }
 
   protected draw() {
@@ -214,7 +223,7 @@ export class KashiBarList extends Chart {
 /** سهم هر بخش از کل در یک میلهٔ افقی (تا چهار بخش): data='[{"label":"…","value":…}]' */
 export class KashiProportionBar extends Chart {
   static observedAttributes = ["label", "data", "unit", "percent"];
-  get data() { return this.read<Point[]>("data", []); }
+  get data() { return cleanPoints(this.read<Point[]>("data", [])); }
   set data(v: Point[]) { this.write("data", v); }
 
   protected draw() {
@@ -243,7 +252,7 @@ export class KashiProportionBar extends Chart {
 /** نمودار دایره‌ای یا دونات تا پنج بخش (بقیه در «سایر»): data='[{"label":"…","value":…}]'، variant="pie" */
 export class KashiPieChart extends Chart {
   static observedAttributes = ["label", "data", "unit", "variant", "total-label", "size"];
-  get data() { return this.read<Point[]>("data", []); }
+  get data() { return cleanPoints(this.read<Point[]>("data", [])); }
   set data(v: Point[]) { this.write("data", v); }
 
   protected draw() {
@@ -326,7 +335,7 @@ export class KashiLineChart extends Chart {
   private active: number | null = null;
   get labels() { return this.read<string[]>("labels", []); }
   set labels(v: string[]) { this.write("labels", v); }
-  get series() { return this.read<Series[]>("series", []); }
+  get series() { return cleanSeries(this.read<Series[]>("series", [])); }
   set series(v: Series[]) { this.write("series", v); }
 
   connectedCallback() {

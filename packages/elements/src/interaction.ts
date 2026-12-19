@@ -1,4 +1,5 @@
 import { afterParse, define, emit, esc, HTMLBase, msg, num, placeTip, unplaceTip, uid, type TipPlacement } from "./base.js";
+import { jsonAttr } from "./parts.js";
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([disabled])';
 
@@ -255,12 +256,7 @@ export class KashiMenubar extends HTMLBase {
     if (this.built) this.render();
   }
   get menus(): MenubarMenuData[] {
-    if (this.data) return this.data;
-    try {
-      return JSON.parse(this.getAttribute("menus") ?? "[]");
-    } catch {
-      return [];
-    }
+    return this.data ?? jsonAttr<MenubarMenuData[]>(this, "menus", []);
   }
   set menus(v: MenubarMenuData[]) {
     this.data = v;
@@ -590,8 +586,17 @@ export class KashiToc extends HTMLBase {
   }
   private scan() {
     const sel = this.getAttribute("container");
-    const root = (sel ? document.querySelector(sel) : null) ?? document.querySelector("main") ?? document.body;
-    const hs = this.getAttribute("headings") ?? "h2, h3";
+    const valid = (s: string | null) => {
+      try {
+        return s ? (document.createDocumentFragment().querySelector(s), s) : null;
+      } catch {
+        console.warn(`[kashi] kashi-toc: سلکتور «${s}» معتبر نیست`);
+        return null;
+      }
+    };
+    const inside = valid(sel);
+    const root = (inside ? document.querySelector(inside) : null) ?? document.querySelector("main") ?? document.body;
+    const hs = valid(this.getAttribute("headings")) ?? "h2, h3";
     const base = Number(hs.trim()[1] ?? 2);
     this.list = [...root.querySelectorAll<HTMLElement>(hs)]
       .filter((h) => !h.closest("[data-toc-skip]") && !this.contains(h))

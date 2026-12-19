@@ -207,6 +207,7 @@ export class KashiGallery extends HTMLBase {
     const count = images.length;
     const i = this.index;
     const img = images[i];
+    if (!img) return this.close(); // عکس‌ها در حالی که پنجره باز است عوض یا خالی شده‌اند
     const loop = bool(this, "loop");
     d.querySelector("h2")!.textContent = L.label;
     d.querySelector(".k-lightbox__counter")!.textContent = L.counter(num(this, i + 1), num(this, count));

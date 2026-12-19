@@ -64,3 +64,34 @@ test("kashi-signature-pad: name و required بعد از ساخته‌شدن هم
   assert.ok(s.querySelector('input[type="hidden"][name="signature"]'), "بعد از error هم در فرم می‌ماند");
   assert.ok(K.KashiSignaturePad.observedAttributes.includes("export-color"));
 });
+
+test("عوض شدن error یا hint هنگام تایپ، کاربر را از فیلد بیرون نمی‌اندازد", () => {
+  for (const tag of ["kashi-mobile", "kashi-date-picker", "kashi-number-input", "kashi-combobox", "kashi-persian-textarea", "kashi-mention-input"]) {
+    const el = mount(`<${tag} label="فیلد" name="f"></${tag}>`);
+    const find = () => el.querySelector("textarea, input:not([type=hidden])");
+    const blurs = [];
+    el.addEventListener("focusout", () => blurs.push(1));
+    find().focus();
+    find().value = "12";
+    el.setAttribute("error", "نادرست است");
+    assert.equal(document.activeElement, find(), `${tag}: فوکوس ماند`);
+    assert.equal(find().value, "12", `${tag}: نوشته ماند`);
+    el.setAttribute("hint", "راهنما");
+    assert.equal(document.activeElement, find(), tag);
+    assert.deepEqual(blurs, [], `${tag}: فرم blur ساختگی نمی‌بیند`);
+  }
+});
+
+test("دادهٔ نادرست در ویژگی‌های JSON عنصر را از کار نمی‌اندازد", () => {
+  const cal = mount(`<kashi-event-calendar now="2026-03-21" events='[{"id":"1","title":"خراب","start":"؟"},{"id":"2","title":"جلسه","start":"2026-03-22T10:00"}]'></kashi-event-calendar>`);
+  assert.match(cal.textContent, /جلسه/);
+  assert.doesNotMatch(cal.textContent, /خراب/);
+  for (const v of ["{}", "5", "null", '"x"']) {
+    cal.setAttribute("events", v);
+    mount(`<kashi-menubar menus='${v}'></kashi-menubar>`);
+  }
+  const chart = mount(`<kashi-bar-chart data='[{"label":"الف"},{"label":"ب","value":"7"},null]'></kashi-bar-chart>`);
+  assert.doesNotMatch(chart.innerHTML, /NaN/);
+  const toc = mount('<kashi-toc headings="<b>"></kashi-toc>');
+  assert.ok(toc);
+});
