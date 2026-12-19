@@ -88,6 +88,14 @@ describeFilter(filter, fields, { symbols: true }); // «وضعیت = فعال و
 
 `matchFilter` مقدار فیلد را از `row[name]` می‌خواند و مسیر نقطه‌دار مثل `"customer.city"` را هم می‌فهمد؛ برای ساختار دیگر `{ getValue: (row, name) => … }` بدهید. مقدارهای آرایه‌ای (مثل چند برچسب) وقتی جورند که یکی از اعضایشان جور باشد.
 
+فیلتری که از نشانی صفحه یا درخواست کاربر می‌آید شاید بدشکل باشد. سازنده خودش آن را تحمل می‌کند، ولی پیش از `matchFilter` در کد خودتان آن را از `normalizeFilter` رد کنید. این تابع هیچ‌وقت خطا نمی‌دهد و بخش‌های خراب را کنار می‌گذارد. ورودی کاملاً نامعتبر فیلتر خالی می‌شود و فیلتر خالی همهٔ ردیف‌ها را می‌پذیرد، پس آن را جای بررسی دسترسی نگذارید.
+
+```ts
+import { normalizeFilter } from "@kashi-ui/persian";
+
+const filter = normalizeFilter(JSON.parse(req.query.filter));
+```
+
 <Props rows={[
   ["fields", "FilterField[]", "", "{ name, label, type, options?, operators?, unit? }"],
   ["value / defaultValue", "FilterGroup", "{ combinator: \"and\", rules: [] }", "مقدار فیلتر"],

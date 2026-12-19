@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
-  coerceRuleValue, createFilterRule, describeFilter, emptyFilter, faCommon, faFilter, faMoney, filterId, fromISODate, isFilterGroup, operatorArity,
+  coerceRuleValue, createFilterRule, describeFilter, emptyFilter, faCommon, faFilter, faMoney, filterId, fromISODate, isFilterGroup, normalizeFilter, operatorArity,
   operatorsFor, parseNumber, toISODate, type FilterField, type FilterGroup, type FilterRule, type FilterRuleValue,
 } from "@kashi-ui/persian";
 import { Button } from "./Button.js";
@@ -16,7 +16,7 @@ import { Select } from "./Select.js";
 import { cx } from "./cx.js";
 
 export type { FilterField, FilterGroup, FilterRule, FilterOperator, FilterFieldType, FilterCombinator, FilterRuleValue } from "@kashi-ui/persian";
-export { matchFilter, describeFilter, emptyFilter } from "@kashi-ui/persian";
+export { matchFilter, describeFilter, emptyFilter, normalizeFilter } from "@kashi-ui/persian";
 
 export interface FilterBuilderProps {
   /** فیلدهای قابل فیلتر با نوعشان: text، number، money، date (شمسی) یا select */
@@ -47,11 +47,6 @@ const Trash = () => (
   </svg>
 );
 
-/** شناسهٔ همهٔ شرط‌ها و گروه‌ها (برای مقدار JSONی که از سرور آمده و id ندارد) */
-/** شناسهٔ شرط‌های بی‌شناسه از جایشان در درخت ساخته می‌شود تا رندر سرور و مرورگر یکی باشد (نه تصادفی) */
-function withIds(g: FilterGroup, path = "k"): FilterGroup {
-  return { ...g, id: g.id ?? path, rules: g.rules.map((r, i) => (isFilterGroup(r) ? withIds(r, `${path}-${i}`) : { ...r, id: r.id ?? `${path}-${i}` })) };
-}
 function mapGroup(g: FilterGroup, id: string, fn: (g: FilterGroup) => FilterGroup): FilterGroup {
   if (g.id === id) return fn(g);
   return { ...g, rules: g.rules.map((r) => (isFilterGroup(r) ? mapGroup(r, id, fn) : r)) };
@@ -69,8 +64,8 @@ export function FilterBuilder({
   const { n: N, locale, digits } = useKashiLocale();
   const auto = useId();
   const base = id ?? auto;
-  const [inner, setInner] = useState<FilterGroup>(() => withIds(defaultValue ?? { combinator: "and", rules: [] }));
-  const controlled = useMemo(() => (value ? withIds(value) : null), [value]);
+  const [inner, setInner] = useState<FilterGroup>(() => normalizeFilter(defaultValue ?? { combinator: "and", rules: [] }));
+  const controlled = useMemo(() => (value ? normalizeFilter(value) : null), [value]);
   const group = controlled ?? inner;
   const [announce, setAnnounce] = useState("");
   const focusNext = useRef<string | null>(null);
@@ -87,7 +82,7 @@ export function FilterBuilder({
     if (!value) setInner(next);
     onChange?.(next);
   };
-  const fieldOf = (r: FilterRule) => fields.find((f) => f.name === r.field) ?? fields[0];
+  const fieldOf = (r: FilterRule): FilterField | undefined => fields.find((f) => f.name === r.field) ?? fields[0];
   const patchRule = (gid: string, rid: string, patch: Partial<FilterRule>) =>
     set(mapGroup(group, gid, (g) => ({ ...g, rules: g.rules.map((r) => (!isFilterGroup(r) && r.id === rid ? { ...r, ...patch } : r)) })));
 
@@ -171,6 +166,7 @@ export function FilterBuilder({
               }
               const no = ++ruleNo;
               const f = fieldOf(r);
+              if (!f) return null; // فیلدها هنوز نرسیده‌اند
               const ruleLabel = M.filter.rule(N(no));
               return (
                 <li key={r.id} className="k-filter__rule" data-rule={r.id}>

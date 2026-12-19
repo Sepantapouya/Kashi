@@ -62,3 +62,18 @@ test("گالری سه‌ستونه در عرض ۳۲۰ پیکسل جا می‌ش�
   });
   expect(over).toBeLessThanOrEqual(1);
 });
+
+for (const width of [320, 375]) {
+  test(`سازندهٔ فیلتر با گروه تودرتو در عرض ${width} پیکسل از کادر بیرون نمی‌زند`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/docs/components/filter-builder/", { waitUntil: "networkidle" });
+    await expect(page.locator(".k-filter__rule--group").first()).toBeVisible();
+    const out = await page.locator(".k-filter").evaluateAll((all) => all.flatMap((f) => {
+      const box = f.getBoundingClientRect();
+      return [...f.querySelectorAll(".k-filter__group, .k-filter__head, .k-segmented, .k-filter__rule, .k-filter__controls, .k-filter__remove, .k-filter__actions, .k-input")]
+        .filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.left < box.left - 1 || r.right > box.right + 1); }).map((e) => e.className);
+    }));
+    expect(out).toEqual([]);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}

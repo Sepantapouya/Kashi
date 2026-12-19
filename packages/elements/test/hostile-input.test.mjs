@@ -76,3 +76,22 @@ test("kashi-bar-chart: برچسب‌هایی که در ستون باریک جا 
     assert.equal(wide.querySelector(".k-bars").hasAttribute("data-label-step"), false, "وقتی جا می‌شوند همه دیده می‌شوند");
   } finally { P.getBoundingClientRect = orig; }
 });
+
+test("kashi-filter-builder: مقدار یا فیلد خراب عنصر را نمی‌اندازد و بخش سالم می‌ماند", () => quiet(() => {
+  const fields = '[{"name":"qty","label":"تعداد","type":"number"}]';
+  const bad = ["-1", "1e309", "true", '"متن"', "[]", "{}", '{"rules":5}', '{"rules":[null,1,{}]}'];
+  for (const v of bad) {
+    const el = mount(`<kashi-filter-builder fields='${fields}' value='${v}'></kashi-filter-builder>`);
+    assert.equal(el.querySelectorAll("[data-rule]").length, 0, v);
+    el.setAttribute("value", "{}");
+    assert.doesNotThrow(() => el.setAttribute("value", v), v);
+    assert.doesNotThrow(() => { el.value = JSON.parse(v); }, v);
+    el.querySelector('[data-act="rule"]').click();
+    assert.equal(el.value.rules.length, 1, "بعد از مقدار خراب هم کار می‌کند");
+  }
+  const rule = '{"rules":[null,{"field":"qty","operator":"gt","value":3}]}';
+  assert.equal(mount(`<kashi-filter-builder fields='${fields}' value='${rule}'></kashi-filter-builder>`).querySelectorAll("[data-rule]").length, 1);
+  for (const f of [...bad, "[null,1,{}]", '[{"name":"qty","type":"select","options":5,"operators":7}]']) {
+    assert.doesNotThrow(() => mount(`<kashi-filter-builder fields='${f}' value='${rule}'></kashi-filter-builder>`), f);
+  }
+}));

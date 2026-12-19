@@ -375,3 +375,11 @@ test("FilterBuilder: افزودن، فیلد، عملگر، مبلغ، تراش�
   assert.equal(got.at(-1).rules.length, 0);
   await act(async () => root.unmount());
 });
+
+test("FilterBuilder: مقدار خراب یا فیلدهای هنوز نرسیده صفحه را نمی‌اندازد", () => {
+  for (const bad of [-1, Infinity, "متن", [], {}, { rules: 5 }, { rules: [null, 1, {}] }]) {
+    for (const prop of ["value", "defaultValue"]) assert.match(render(h(K.FilterBuilder, { fields: FIELDS, [prop]: bad })), /k-filter__empty/);
+  }
+  const value = { combinator: "and", rules: [{ field: "amount", operator: "gt", value: 5 }] };
+  assert.doesNotThrow(() => render(h(K.FilterBuilder, { fields: [], value })));
+});
