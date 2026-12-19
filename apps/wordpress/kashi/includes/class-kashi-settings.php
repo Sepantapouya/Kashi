@@ -27,6 +27,7 @@ final class Kashi_Settings {
 			'brand_color'     => '#0b8077',
 			'font'            => 'kashi',
 			'font_site'       => false,
+			'groups_off'      => array(),
 			'woo_national_id' => 'off',
 			'woo_mobile'      => false,
 			'woo_postcode'    => false,
@@ -118,12 +119,28 @@ final class Kashi_Settings {
 			'brand_color'     => $color ? $color : $d['brand_color'],
 			'font'            => $pick( 'font', array( 'kashi', 'vazirmatn', 'inherit' ) ),
 			'font_site'       => ! empty( $input['font_site'] ),
+			'groups_off'      => self::groups_off( $input, array_keys( Kashi_Registry::groups() ) ),
 			'woo_national_id' => $pick( 'woo_national_id', array( 'off', 'optional', 'required' ) ),
 			'woo_mobile'      => ! empty( $input['woo_mobile'] ),
 			'woo_postcode'    => ! empty( $input['woo_postcode'] ),
 			'woo_city'        => ! empty( $input['woo_city'] ),
 			'woo_jalali'      => ! empty( $input['woo_jalali'] ),
 		);
+	}
+
+	/**
+	 * Groups that are off. The form sends the ones that are on (groups_on), so a group added by an update starts on.
+	 *
+	 * @param array    $input  Submitted values.
+	 * @param string[] $groups Every group ID.
+	 * @return string[]
+	 */
+	private static function groups_off( $input, $groups ) {
+		if ( isset( $input['groups_on'] ) && is_array( $input['groups_on'] ) ) {
+			return array_values( array_diff( $groups, array_map( 'sanitize_key', $input['groups_on'] ) ) );
+		}
+		$off = isset( $input['groups_off'] ) && is_array( $input['groups_off'] ) ? array_map( 'sanitize_key', $input['groups_off'] ) : array();
+		return array_values( array_intersect( $groups, $off ) );
 	}
 
 	/**
@@ -235,6 +252,28 @@ final class Kashi_Settings {
 					?>
 				</table>
 
+				<h2><?php esc_html_e( 'Component groups', 'kashi' ); ?></h2>
+				<p><?php esc_html_e( 'Turn off the groups you do not need: the Elementor panel and the block list get shorter and the editor opens faster. Components already on your pages keep working.', 'kashi' ); ?></p>
+				<table class="form-table" role="presentation">
+					<?php
+					// An empty value, so turning every group off is also saved.
+					printf( '<input type="hidden" name="%s[groups_on][]" value="">', esc_attr( self::OPTION ) );
+					$counts = array_count_values( array_column( Kashi_Registry::index(), 'group' ) );
+					foreach ( Kashi_Registry::groups() as $id => $group ) {
+						printf(
+							'<tr><th scope="row">%1$s</th><td><label><input type="checkbox" name="%2$s[groups_on][]" value="%3$s" %4$s> %5$s</label><p class="description">%6$s</p></td></tr>',
+							esc_html( $group['label'] ),
+							esc_attr( self::OPTION ),
+							esc_attr( $id ),
+							checked( in_array( $id, (array) self::get( 'groups_off' ), true ), false, false ),
+							/* translators: %s: number of components */
+							esc_html( sprintf( __( '%s components', 'kashi' ), number_format_i18n( isset( $counts[ $id ] ) ? $counts[ $id ] : 0 ) ) ),
+							esc_html( $group['help'] )
+						);
+					}
+					?>
+				</table>
+
 				<h2><?php esc_html_e( 'WooCommerce', 'kashi' ); ?></h2>
 				<?php if ( ! class_exists( 'WooCommerce' ) ) : ?>
 					<p class="description"><?php esc_html_e( 'These take effect when WooCommerce is active.', 'kashi' ); ?></p>
@@ -260,7 +299,7 @@ final class Kashi_Settings {
 			</form>
 
 			<h2><?php esc_html_e( 'Components', 'kashi' ); ?></h2>
-			<p><?php esc_html_e( 'Add them from the block inserter or the Elementor panel (category “Kashi”), or paste a shortcode anywhere.', 'kashi' ); ?></p>
+			<p><?php esc_html_e( 'Add them from the block inserter or the Elementor panel (the “Kashi” categories), or paste a shortcode anywhere.', 'kashi' ); ?></p>
 			<table class="widefat striped">
 				<thead><tr><th><?php esc_html_e( 'Component', 'kashi' ); ?></th><th><?php esc_html_e( 'Shortcode', 'kashi' ); ?></th><th><?php esc_html_e( 'Docs', 'kashi' ); ?></th></tr></thead>
 				<tbody>

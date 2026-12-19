@@ -13,7 +13,7 @@ define( 'KASHI_DIR', dirname( __DIR__, 2 ) . '/kashi/' );
 define( 'KASHI_URL', 'https://example.test/wp-content/plugins/kashi/' );
 define( 'KASHI_FILE', KASHI_DIR . 'kashi.php' );
 
-if ( ! is_readable( KASHI_DIR . 'generated/elements.php' ) ) {
+if ( ! is_readable( KASHI_DIR . 'generated/index.php' ) ) {
 	fwrite( STDERR, "Run `node apps/wordpress/scripts/build.mjs` first (after npm run build).\n" );
 	exit( 1 );
 }
@@ -25,6 +25,7 @@ function __( $text, $domain = 'default' ) { return $text; }
 function esc_attr( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' ); }
 function esc_html( $text ) { return htmlspecialchars( (string) $text, ENT_QUOTES, 'UTF-8' ); }
 function esc_url( $url ) { return (string) $url; }
+function esc_url_raw( $url ) { return (string) $url; }
 function wp_json_encode( $data ) { return json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ); }
 function get_option( $name, $default = false ) { return $GLOBALS['kashi_test_options'][ $name ] ?? $default; }
 function determine_locale() { return $GLOBALS['kashi_test_locale']; }
@@ -75,6 +76,7 @@ require __DIR__ . '/stubs-elementor.php';
 require KASHI_DIR . 'includes/class-kashi-registry.php';
 require KASHI_DIR . 'includes/class-kashi-settings.php';
 require KASHI_DIR . 'includes/class-kashi-assets.php';
+require KASHI_DIR . 'includes/class-kashi-composer.php';
 require KASHI_DIR . 'includes/class-kashi-renderer.php';
 require KASHI_DIR . 'includes/class-kashi-validation.php';
 require KASHI_DIR . 'includes/class-kashi-fields.php';

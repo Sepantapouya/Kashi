@@ -84,17 +84,28 @@
 			next[ name ] = value;
 			setAttributes( next );
 		};
-		var common = { key: name, label: name, help: attr.help || undefined, __nextHasNoMarginBottom: true };
+		var common = { key: name, label: attr.label || name, help: attr.help || undefined, __nextHasNoMarginBottom: true };
 		if ( attr.type === 'boolean' ) {
 			return el( c.ToggleControl, Object.assign( common, { checked: !! attributes[ name ], onChange: set } ) );
+		}
+		if ( attr.type === 'onoff' ) {
+			return el(
+				c.ToggleControl,
+				Object.assign( common, {
+					checked: attributes[ name ] !== 'false',
+					onChange: function ( on ) {
+						set( on ? '' : 'false' );
+					},
+				} )
+			);
 		}
 		if ( attr.type === 'select' ) {
 			return el(
 				c.SelectControl,
 				Object.assign( common, {
 					value: attributes[ name ] || '',
-					options: attr.options.map( function ( o ) {
-						return { value: o, label: o === '' ? '—' : o };
+					options: Object.keys( attr.options ).map( function ( o ) {
+						return { value: o, label: o === '' ? S.default : attr.options[ o ] };
 					} ),
 					onChange: set,
 					__next40pxDefaultSize: true,

@@ -71,11 +71,11 @@
 .k-evcal__event-time { color: var(--k-text-tertiary); margin-inline-end: var(--k-space-1); }
 .k-evcal__more { align-self: flex-start; padding: 0 var(--k-space-1); border: 0; border-radius: var(--k-radius-sm); background: transparent; color: var(--k-text-tertiary); font: inherit; font-size: var(--k-text-xs); font-weight: var(--k-weight-medium); cursor: pointer; }
 .k-evcal__more:hover { color: var(--k-text-primary); background: var(--k-bg-hover); }
-[data-tone="success"] { --_ev-bg: var(--k-bg-success-subtle); --_ev-fg: var(--k-text-success); }
-[data-tone="warning"] { --_ev-bg: var(--k-bg-warning-subtle); --_ev-fg: var(--k-text-warning); }
-[data-tone="error"] { --_ev-bg: var(--k-bg-error-subtle); --_ev-fg: var(--k-text-error); }
-[data-tone="info"] { --_ev-bg: var(--k-bg-info-subtle); --_ev-fg: var(--k-text-info); }
-[data-tone="neutral"] { --_ev-bg: var(--k-bg-tertiary); --_ev-fg: var(--k-text-tertiary); }
+.k-evcal__event[data-tone="success"] { --_ev-bg: var(--k-bg-success-subtle); --_ev-fg: var(--k-text-success); }
+.k-evcal__event[data-tone="warning"] { --_ev-bg: var(--k-bg-warning-subtle); --_ev-fg: var(--k-text-warning); }
+.k-evcal__event[data-tone="error"] { --_ev-bg: var(--k-bg-error-subtle); --_ev-fg: var(--k-text-error); }
+.k-evcal__event[data-tone="info"] { --_ev-bg: var(--k-bg-info-subtle); --_ev-fg: var(--k-text-info); }
+.k-evcal__event[data-tone="neutral"] { --_ev-bg: var(--k-bg-tertiary); --_ev-fg: var(--k-text-tertiary); }
 
 /* نمای هفته: ستون ساعت و هفت ستون روز؛ رویدادهای ساعت‌دار با top و height جا می‌گیرند */
 .k-evcal__wk { display: grid; grid-template-columns: 3.5rem repeat(7, minmax(0, 1fr)); }

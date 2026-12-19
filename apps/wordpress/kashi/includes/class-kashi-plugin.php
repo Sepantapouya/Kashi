@@ -42,6 +42,7 @@ final class Kashi_Plugin {
 		require_once $dir . 'class-kashi-renderer.php';
 		require_once $dir . 'class-kashi-validation.php';
 		require_once $dir . 'class-kashi-fields.php';
+		require_once $dir . 'class-kashi-composer.php';
 		require_once $dir . 'class-kashi-shortcodes.php';
 		require_once $dir . 'class-kashi-blocks.php';
 
