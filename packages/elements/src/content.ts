@@ -6,6 +6,7 @@ import { cx, hasContent, icon, numAttr, takeSlot, toDate, toList, unslotted } fr
 
 /** پایهٔ عنصرهایی که فرزندانشان را یک بار در ساختار کاشی می‌چینند */
 abstract class Wrap extends HTMLBase {
+  static slotted = true;
   protected built = false;
   connectedCallback() {
     afterParse(() => {
@@ -545,6 +546,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}([T ][\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/;
  * یا با JavaScript: element.items = [{ title, time, tone, content }].
  */
 export class KashiTimeline extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["digits"];
   private list: HTMLOListElement | null = null;
   private data: { item: TimelineItem; nodes: Node[] }[] = [];
@@ -619,6 +621,7 @@ const CHECK = icon('<path d="m5 10.5 3.2 3L15 7"/>', 2.2);
  * یا steps='[{"title":"…"}]'. orientation="vertical" برای ستون.
  */
 export class KashiStepper extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["current", "orientation", "label", "steps", "complete-label", "current-label", "digits"];
   private list: HTMLOListElement | null = null;
   private data: Step[] = [];

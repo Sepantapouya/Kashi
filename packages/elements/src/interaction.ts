@@ -51,6 +51,7 @@ function rovingKey(e: KeyboardEvent, root: HTMLElement, orientation: string, sel
  * <kashi-toggle pressed label="پررنگ" icon-only>B</kashi-toggle>؛ رویداد kashi-change با { pressed }.
  */
 export class KashiToggle extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["pressed", "size", "variant", "icon-only", "disabled", "label", "value"];
   private btn: HTMLButtonElement | null = null;
 
@@ -106,6 +107,7 @@ export class KashiToggle extends HTMLBase {
  * رویداد kashi-change با { value } (رشته یا null در single، آرایه در multiple).
  */
 export class KashiToggleGroup extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["type", "value", "label", "variant", "orientation", "size", "required", "disabled"];
   private ready = false;
 
@@ -170,6 +172,7 @@ const cancelFrame = (id: number) => (typeof cancelAnimationFrame === "function" 
  * گروه: <div class="k-toolbar__group" role="group">، جداکننده: <div class="k-toolbar__separator" role="separator">.
  */
 export class KashiToolbar extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "orientation", "plain"];
   private ready = false;
   connectedCallback() {
@@ -384,6 +387,7 @@ export class KashiMenubar extends HTMLBase {
  * باز می‌ماند و Esc می‌بندد. رویداد kashi-toggle با { open }.
  */
 export class KashiHoverCard extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["placement", "open-delay", "close-delay", "disabled", "label"];
   private card: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -488,6 +492,7 @@ const RESULT_KEY = { success: "success", error: "error", info: "info", warning: 
  * فرزندان با slot="details"، slot="actions" و slot="extra" جای خود می‌نشینند. پیام با role=status (یا alert برای خطا) اعلام می‌شود.
  */
 export class KashiResult extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["status", "heading", "description", "heading-level", "size", "card"];
   private slots: Record<string, Node[]> | null = null;
   private built = false;
@@ -546,6 +551,7 @@ const slugify = (s: string) => s.trim().toLowerCase().replace(/[\s‌]+/g, "-").
  * پرش نرم است مگر کاربر حرکت را کم کرده باشد. رویداد kashi-change با { id } وقتی بخش فعال عوض می‌شود.
  */
 export class KashiToc extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["container", "headings", "heading", "offset", "scroll-root", "sticky", "plain"];
   private list: { id: string; label: string; level: number }[] | null = null;
   private given = false;

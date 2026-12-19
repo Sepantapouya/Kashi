@@ -131,6 +131,7 @@ export class KashiSwitch extends CheckBase {
  * variant: list، inline یا cards. value، name، hint، error، required، disabled و readonly.
  */
 export class KashiRadioGroup extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "name", "value", "variant", "hint", "error", "required", "disabled", "readonly"];
   private box: HTMLFieldSetElement | null = null;
   private current: string | null = null;
@@ -241,6 +242,7 @@ const norm = (s: string) => normalizePersian(s, { digits: "latin" }).replace(/�
  * یک <select> بومی پنهان زیرش است تا name، required و ارسال فرم کار کنند. با native انتخاب‌گر خود سیستم.
  */
 export class KashiSelect extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "hint", "error", "placeholder", "size", "required", "disabled", "readonly", "loading", "empty-message", "name", "value", "native", "aria-label"];
   private list: SelectOption[] | null = null;
   private current: string | null = null;

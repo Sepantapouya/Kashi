@@ -23,6 +23,7 @@ const keyOf = (v: string[]) => v.join("\u0000");
  * ↑↓ حرکت، ← (در RTL) رفتن به زیرشاخه، → برگشت، Enter انتخاب، Esc بستن.
  */
 export class KashiCascader extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "hint", "error", "placeholder", "required", "disabled", "readonly", "name", "value", "change-on-select", "searchable", "level-labels", "empty-message", "aria-label"];
   private loader: ((option: CascaderOption, path: CascaderOption[]) => Promise<CascaderOption[]>) | null = null;
   private list: CascaderOption[] | null = null;

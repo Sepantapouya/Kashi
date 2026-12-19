@@ -25,6 +25,7 @@ const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCa
  * بدون JavaScript همان جدول معمولی با ظاهر کاشی دیده می‌شود.
  */
 export class KashiDataTable extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["selectable", "searchable", "compact", "striped", "sticky-header", "caption", "name", "exportable", "export-name"];
   private ro: ResizeObserver | null = null;
   private live: HTMLElement | null = null;

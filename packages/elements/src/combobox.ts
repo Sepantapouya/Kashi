@@ -26,6 +26,7 @@ const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke
  * گزینه‌ها از فرزندان <option> (با data-description و <optgroup>) یا ویژگی options با JavaScript.
  */
 export class KashiCombobox extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "hint", "error", "placeholder", "required", "disabled", "name", "value", "empty-message", "aria-label"];
   protected selected: ComboboxOption | null = null;
   protected query = "";
@@ -323,6 +324,7 @@ export class KashiCombobox extends HTMLBase {
 
 /** انتخاب یکی از ۳۱ استان با جستجو؛ با نام مرکز استان هم پیدا می‌شود (مثلاً «مشهد») */
 export class KashiProvinceSelect extends KashiCombobox {
+  static slotted = false;
   static observedAttributes = [...KashiCombobox.observedAttributes, "show-capital"];
   protected get defaultLabel() {
     return msg().province.label;
@@ -348,6 +350,7 @@ const loose = (s: string) => searchText(s).replace(/[\s‌]/g, "");
  * شهری که در فهرست نیست (شهرهای تازه‌تأسیس) با همان نام تایپ‌شده پذیرفته می‌شود، مگر allow-custom="false".
  */
 export class KashiCitySelect extends KashiCombobox {
+  static slotted = false;
   static observedAttributes = [...KashiCombobox.observedAttributes, "province", "allow-custom"];
   protected get defaultLabel() {
     return msg().city.label;

@@ -24,6 +24,7 @@ interface Side { selected: Set<string>; active: string | null; anchor: string | 
  * هر فهرست listbox چندانتخابی است: ↑↓ حرکت، Space انتخاب، Shift+↑↓ پشت‌سرهم، Ctrl+A همه، Enter انتقال؛ دوبار کلیک یک مورد را منتقل می‌کند.
  */
 export class KashiTransferList extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["source-title", "target-title", "value", "name", "disabled", "searchable", "show-move-all", "height", "empty-message", "aria-label"];
   private list: TransferItem[] | null = null;
   private target: string[] = [];

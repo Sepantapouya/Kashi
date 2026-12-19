@@ -74,6 +74,7 @@ const q = (c: string) => {
  * kashi-change با detail { value: HTML، text }.
  */
 export class KashiRichText extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "aria-label", "placeholder", "tools", "min-height", "show-count", "name", "hint", "error", "disabled", "value"];
   private root: HTMLDivElement | null = null;
   private area!: HTMLDivElement;

@@ -6,6 +6,7 @@ import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, placeTip, ui
  * محتوای عنصر بدنهٔ پنجره است و عنصرهای slot="footer" در پایین پنجره می‌آیند.
  */
 export class KashiDialog extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["open", "heading", "description", "tone", "size", "placement", "close-label"];
   private dialog: HTMLDialogElement | null = null;
   private opener: Element | null = null;
@@ -112,6 +113,7 @@ export class KashiDialog extends HTMLBase {
  * الگوی Tabs در WAI-ARIA؛ کلیدهای جهت‌دار در راست‌به‌چپ برعکس عمل می‌کنند. بدون JavaScript همهٔ بخش‌ها دیده می‌شوند.
  */
 export class KashiTabs extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["value", "variant", "block", "orientation", "size", "label"];
   private list: HTMLElement | null = null;
   private key = uid("kashi-tabs");
@@ -257,6 +259,7 @@ export class KashiTabs extends HTMLBase {
  * در لایهٔ بالایی مرورگر نمایش داده می‌شود (overflow: hidden والدها آن را نمی‌برد) و اگر جا نباشد به سمت مقابل می‌رود.
  */
 export class KashiTooltip extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["content", "placement", "heading", "shortcut", "disabled", "open"];
   private tip: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;

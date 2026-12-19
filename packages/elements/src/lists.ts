@@ -190,6 +190,7 @@ export class KashiVirtualList extends HTMLBase {
  * root-margin، max-height (خودش اسکرول بخورد)، end-message، label. موردهای تازه را append کنید و loading را بردارید.
  */
 export class KashiInfiniteScroll extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["has-more", "loading", "error", "mode", "root-margin", "max-height", "end-message", "label"];
   private items: HTMLDivElement | null = null;
   private footer: HTMLDivElement | null = null;

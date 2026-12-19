@@ -67,6 +67,7 @@ const CHECK = icon('<path d="m5 10.5 3.2 3L15 7"/>', 2);
  * reference-id، card-number (پوشانده با لوگوی بانک) و date. rows='[["عنوان","مقدار"]]' ردیف‌های دیگر؛ محتوای خود عنصر دکمه‌های پایین.
  */
 export class KashiReceipt extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["status", "amount", "unit", "heading", "description", "merchant", "tracking-code", "reference-id", "card-number", "date", "rows", "digits"];
   private actions: Node[] = [];
   private root: HTMLElement | null = null;

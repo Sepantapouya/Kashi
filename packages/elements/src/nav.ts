@@ -22,6 +22,7 @@ export interface CommandItem {
  * یا element.items؛ انتخاب هر دستور بدون href رویداد kashi-select می‌فرستد.
  */
 export class KashiCommandPalette extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["placeholder", "label", "shortcut"];
   private list: CommandItem[] | null = null;
   private dialog: HTMLDialogElement | null = null;
@@ -166,6 +167,7 @@ export class KashiCommandPalette extends HTMLBase {
  * با دکمهٔ راست ماوس، نگه‌داشتن انگشت (لمسی)، کلید ContextMenu یا Shift+F10 باز می‌شود؛ انتخاب گزینه رویداد kashi-select می‌فرستد.
  */
 export class KashiContextMenu extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label"];
   private menu: HTMLUListElement | null = null;
   private returnTo: HTMLElement | null = null;
@@ -334,6 +336,7 @@ function onSwipe(el: HTMLElement, step: (n: number) => void) {
  * data-thumb="…" روی هر اسلاید نوار تصویرهای کوچک می‌سازد و lightbox نمای بزرگ تمام‌صفحه را اضافه می‌کند.
  */
 export class KashiCarousel extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "per-view", "dots", "effect", "autoplay", "lightbox"];
   private track: HTMLElement | null = null;
   private section: HTMLElement | null = null;
@@ -598,6 +601,7 @@ export interface TreeNode {
  * یا element.items؛ ↑↓ حرکت، جهت داخل باز کردن (در RTL فلش چپ)، Enter انتخاب.
  */
 export class KashiTreeView extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "selected", "expanded"];
   private nodes: TreeNode[] | null = null;
   private open = new Set<string>();
@@ -749,6 +753,7 @@ export interface TourStep {
  * یا element.steps؛ با element.start() یا دکمه‌ای با data-kashi-tour="شناسهٔ تور" شروع می‌شود.
  */
 export class KashiTour extends HTMLBase {
+  static slotted = true;
   private list: TourStep[] | null = null;
   private i = 0;
   private spot: HTMLElement | null = null;
@@ -870,6 +875,7 @@ export class KashiTour extends HTMLBase {
  * دو پنل با جداکنندهٔ قابل کشیدن: دو فرزند اول پنل‌ها هستند؛ با کیبورد ←→ (یا ↑↓ در حالت vertical) و دوبار کلیک برای اندازهٔ اولیه.
  */
 export class KashiSplitter extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["size", "min", "max", "orientation", "label", "height"];
   private current = 40;
   private built = false;
@@ -987,6 +993,7 @@ export class KashiSplitter extends HTMLBase {
  * (دکمه با aria-controls) با کلیک باز و بسته می‌شوند و با collapsed فقط آیکون‌ها می‌مانند.
  */
 export class KashiSideNav extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["collapsed"];
   private built = false;
 

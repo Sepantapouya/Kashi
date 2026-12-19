@@ -11,6 +11,7 @@ const items = (menu: Element) => [...menu.querySelectorAll<HTMLElement>('[role^=
  * و هر عنصر data-label برای عنوان گروه. ↑↓ حرکت، Home/End، پرش با حرف اول، Esc بستن.
  */
 export class KashiDropdownMenu extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "align"];
   private menu: HTMLUListElement | null = null;
   private trigger: HTMLElement | null = null;
@@ -167,6 +168,7 @@ export class KashiDropdownMenu extends HTMLBase {
  * فوکوس به اولین عنصر قابل فوکوس داخل آن می‌رود، Esc می‌بندد و فوکوس را به دکمه برمی‌گرداند.
  */
 export class KashiPopover extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["heading", "placement", "label"];
   private panel: HTMLDivElement | null = null;
   private trigger: HTMLElement | null = null;

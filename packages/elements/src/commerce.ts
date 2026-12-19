@@ -101,6 +101,7 @@ export class KashiPriceRange extends HTMLBase {
  * ویژگی single برای یک انتخاب؛ رویداد kashi-change با { value: string[] }
  */
 export class KashiSwatchGroup extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "value", "single", "size", "name"];
   private opts: { value: string; label: string; color: string; disabled: boolean }[] = [];
   private sel: string[] = [];

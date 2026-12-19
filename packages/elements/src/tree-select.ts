@@ -25,6 +25,7 @@ const X = svg('<path d="m6 6 8 8M14 6l-8 8"/>', 2);
  * فوکوس در فیلد می‌ماند: ↑↓ حرکت، ← (در RTL) باز کردن، → بستن یا والد، Enter انتخاب یا تیک، Esc بستن.
  */
 export class KashiTreeSelect extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["label", "hint", "error", "placeholder", "required", "disabled", "readonly", "name", "value", "multiple", "check-strategy", "selectable-parents", "expanded", "searchable", "max-tags", "empty-message", "aria-label"];
   private nodes: TreeSelectNode[] | null = null;
   private vals: string[] = [];

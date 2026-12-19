@@ -8,6 +8,7 @@ import { closeAnimated, cx, icon, jsonAttr, shaped, takeSlot, toDate, toList, un
  * انیمیشن خروج و برگشت فوکوس به دکمه‌ای که پنجره را باز کرده بود.
  */
 abstract class Modal extends HTMLBase {
+  static slotted = true;
   protected dialog: HTMLDialogElement | null = null;
   private opener: Element | null = null;
   protected key = uid("kashi-modal");
@@ -272,6 +273,7 @@ const MENU = icon('<path d="M3.75 5.5h12.5M3.75 10h12.5M3.75 14.5h12.5"/>', 1.5)
  * slot="actions" دکمه‌ها و slot="menu-footer" پایین منوی گوشی. زیر collapse-below پیوندها به کشوی منو می‌روند.
  */
 export class KashiNavbar extends HTMLBase {
+  static slotted = true;
   static observedAttributes = ["brand-href", "sticky", "variant", "centered", "floating", "transparent", "collapse-below", "label"];
   private header: HTMLElement | null = null;
   private nav: HTMLElement | null = null;
