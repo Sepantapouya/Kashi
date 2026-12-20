@@ -3,6 +3,7 @@
 .k-invoice {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--k-space-5);
   padding: var(--k-space-8);
   border: 1px solid var(--k-border-secondary);
@@ -16,12 +17,12 @@
 .k-invoice__logo { flex-shrink: 0; }
 .k-invoice__title { flex: 1; min-inline-size: 12rem; margin: 0; font-size: var(--k-type-title-size); font-weight: var(--k-weight-bold); line-height: var(--k-type-title-leading); }
 .k-invoice[data-variant="proforma"] .k-invoice__title::after { content: ""; display: inline-block; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-start: var(--k-space-2); border-radius: 50%; background: var(--k-zafaran-500); vertical-align: middle; }
-.k-invoice__meta { display: grid; grid-template-columns: auto auto; gap: var(--k-space-1) var(--k-space-4); margin: 0; }
+.k-invoice__meta { display: grid; grid-template-columns: auto auto; gap: var(--k-space-1) var(--k-space-4); min-inline-size: 0; max-inline-size: 100%; margin: 0; }
 .k-invoice__meta div, .k-invoice__totals div { display: contents; }
 .k-invoice__meta dt { color: var(--k-text-tertiary); }
-.k-invoice__meta dd { margin: 0; font-weight: var(--k-weight-semibold); font-variant-numeric: tabular-nums; }
+.k-invoice__meta dd { margin: 0; overflow-wrap: anywhere; font-weight: var(--k-weight-semibold); font-variant-numeric: tabular-nums; }
 .k-invoice__mono { font-family: var(--k-font-mono); font-size: var(--k-text-xs); letter-spacing: 0.02em; }
-.k-invoice__parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: var(--k-space-4); }
+.k-invoice__parties { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); gap: var(--k-space-4); }
 .k-invoice__party { padding: var(--k-space-4); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-secondary); }
 .k-invoice__party-title { margin: 0 0 var(--k-space-3); color: var(--k-text-secondary); font-size: var(--k-type-label-size); font-weight: var(--k-weight-semibold); line-height: var(--k-type-label-leading); }
 .k-invoice__dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--k-space-2) var(--k-space-4); margin: 0; }

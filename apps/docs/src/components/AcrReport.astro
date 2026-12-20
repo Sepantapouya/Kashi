@@ -114,12 +114,13 @@ const understanding = (name: string) => `https://www.w3.org/WAI/WCAG22/Understan
   .acr__meta dd { margin: 0; }
   .acr__pkgs { color: var(--k-text-secondary); font-size: var(--k-text-sm); }
   @media (max-width: 40rem) { .acr__meta div { grid-template-columns: 1fr; gap: var(--k-space-1); } }
+  .acr { overflow-wrap: break-word; }
   .acr table { inline-size: 100%; border-collapse: collapse; font-size: var(--k-text-sm); }
   .acr th, .acr td { padding: var(--k-space-3); border: 1px solid var(--k-border-secondary); text-align: start; vertical-align: top; }
   .acr thead th { background: var(--k-bg-secondary); }
   .acr caption { caption-side: top; padding-block-end: var(--k-space-2); color: var(--k-text-secondary); text-align: start; }
   .acr__sum td { text-align: center; font-variant-numeric: tabular-nums; }
-  .acr__scroll { overflow-x: auto; }
+  .acr__scroll { position: relative; overflow-x: auto; }
   .acr__table table th[scope="row"] { inline-size: 14rem; font-weight: var(--k-weight-semibold); }
   .acr__table td:nth-child(2) { inline-size: 9.5rem; }
   .acr__table td p { margin: 0 0 var(--k-space-2); }

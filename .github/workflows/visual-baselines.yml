@@ -33,7 +33,7 @@ jobs:
       inputs.auto || github.event_name == 'workflow_dispatch' ||
       (github.event.label.name == 'update-screenshots' && github.event.pull_request.head.repo.full_name == github.repository)
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 75
     # در سطح job، نه کل گردش کار: برچسب دیگری روی PR (که این job را رد می‌کند) نباید اجرای در جریان را لغو کند
     concurrency:
       group: visual-baselines-${{ github.event.pull_request.number || github.ref }}

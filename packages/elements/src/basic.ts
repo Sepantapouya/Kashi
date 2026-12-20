@@ -98,7 +98,7 @@ export class KashiInput extends HTMLBase {
     const end = this.querySelector<HTMLElement>(".k-input__end")!;
     const password = !this.multiline && this.getAttribute("type") === "password" && this.getAttribute("revealable") !== "false";
     end.innerHTML = [
-      bool(this, "loading") ? '<span class="k-input__addon"><span class="k-spinner k-spinner--sm" role="status" aria-label="${esc(msg().input.checking)}"></span></span>' : "",
+      bool(this, "loading") ? `<span class="k-input__addon"><span class="k-spinner k-spinner--sm" role="status" aria-label="${esc(msg().input.checking)}"></span></span>` : "",
       bool(this, "clearable") && len > 0 && !off ? `<button type="button" class="k-input__action" data-act="clear" aria-label="${esc(msg().input.clear)}">${X}</button>` : "",
       password ? `<button type="button" class="k-input__action" data-act="reveal" aria-label="${esc(this.revealed ? msg().input.hide : msg().input.show)}" aria-pressed="${this.revealed}">${EYE(this.revealed)}</button>` : "",
     ].join("");

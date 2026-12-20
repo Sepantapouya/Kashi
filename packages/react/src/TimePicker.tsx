@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { formatTime, parseTime, toFaDigits } from "@kashi-ui/persian";
 import { TimeClock, type TimeClockView } from "./TimeClock.js";
 import { TimeInput, type TimeInputProps } from "./TimeInput.js";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { keepInView, useIsomorphicLayoutEffect } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTimePicker } from "@kashi-ui/persian";
 
@@ -123,6 +123,7 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
 
       {open && (
         <div
+          ref={keepInView}
           id={popoverId}
           className="k-datepicker__popover k-timepicker__popover"
           role="dialog"

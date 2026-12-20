@@ -1,6 +1,6 @@
 // صفحهٔ ساعت و انتخاب ساعت؛ همتای TimeClock و TimePicker در @kashi-ui/react با همان کلاس‌های k-clock و k-timepicker.
 import { formatTime, parseTime, toFaDigits } from "@kashi-ui/persian";
-import { define, digitsOf, emit, esc, fieldHTML, HTMLBase, msg, setMessages, syncHidden, uid } from "./base.js";
+import { define, digitsOf, emit, esc, fieldHTML, HTMLBase, msg, setMessages, syncHidden, uid, keepInView } from "./base.js";
 
 type View = "hour" | "minute";
 const DAY = 24 * 60;
@@ -409,6 +409,7 @@ export class KashiTimePicker extends HTMLBase {
     this.toggle.setAttribute("aria-expanded", "true");
     this.toggle.setAttribute("aria-controls", pop.id);
     document.addEventListener("pointerdown", this.onOutside);
+    keepInView(pop);
     clock.focus();
   }
 

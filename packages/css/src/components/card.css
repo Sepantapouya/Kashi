@@ -56,6 +56,10 @@
 }
 
 .k-card__media { display: block; inline-size: 100%; object-fit: cover; background: var(--k-bg-tertiary); }
+/* منو، پاپ‌اور یا تقویمِ باز داخل کارت نباید با لبهٔ کارت بریده شود؛ گوشه‌های تصویر را در این حالت خودش گرد می‌کند */
+.k-card:has(:is(.k-menu, .k-popover, .k-datepicker__popover):not([hidden])) { overflow: visible; }
+.k-card__media:first-child { border-start-start-radius: calc(var(--k-card-radius, var(--k-radius-xl)) - 1px); border-start-end-radius: calc(var(--k-card-radius, var(--k-radius-xl)) - 1px); }
+.k-card__media:last-child { border-end-start-radius: calc(var(--k-card-radius, var(--k-radius-xl)) - 1px); border-end-end-radius: calc(var(--k-card-radius, var(--k-radius-xl)) - 1px); }
 
 .k-card--flat { box-shadow: var(--k-highlight); }
 .k-card--elevated { border-color: transparent; box-shadow: var(--k-card-shadow, var(--k-shadow-lg)), 0 0 0 1px var(--k-border-secondary), var(--k-highlight); }

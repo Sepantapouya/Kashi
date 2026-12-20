@@ -5,6 +5,7 @@ import {
   type KeyboardEvent, type ReactElement, type ReactNode,
 } from "react";
 import { cx } from "./cx.js";
+import { keepInView } from "./utils.js";
 
 export const MenuCtx = createContext<{ close: (focusTrigger?: boolean) => void } | null>(null);
 
@@ -41,6 +42,7 @@ export function DropdownMenu({ trigger, label, align = "start", children }: Drop
 
   useEffect(() => {
     if (!open) return;
+    keepInView(menuRef.current);
     const list = items(menuRef.current);
     (focusOnOpen.current === "last" ? list[list.length - 1] : list[0])?.focus();
     const onDown = (e: PointerEvent) => {

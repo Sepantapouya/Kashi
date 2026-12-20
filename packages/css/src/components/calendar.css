@@ -4,9 +4,11 @@
  * متغیرها: --k-calendar-day-size  --k-calendar-radius  --k-calendar-bg  --k-datepicker-width
  */
 .k-calendar {
-  --_day: var(--k-calendar-day-size, var(--k-control-calendar-day));
+  /* در گوشی ۳۲۰ پیکسلی هفت روز ۴۲ پیکسلی جا نمی‌شد و تقویم از کادر بیرون می‌زد */
+  --_day: min(var(--k-calendar-day-size, var(--k-control-calendar-day)), calc((100vw - 4.25rem) / 7));
 
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--k-space-2);
   inline-size: max-content;
   max-inline-size: 100%;
@@ -21,10 +23,12 @@
   gap: var(--k-space-2);
 }
 
-.k-calendar__selects { display: flex; gap: var(--k-space-1); }
+.k-calendar__selects { display: flex; gap: var(--k-space-1); min-inline-size: 0; }
 
 .k-calendar__select {
   appearance: none;
+  min-inline-size: 0;
+  text-overflow: ellipsis;
   min-block-size: 2.25rem;
   padding-block: 0;
   padding-inline: var(--k-space-3) var(--k-space-6);

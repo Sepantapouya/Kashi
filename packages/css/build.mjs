@@ -30,7 +30,8 @@ writeFileSync("dist/base.css", base);
 // همه چیز داخل Cascade Layer است تا CSS کاربر همیشه بدون !important برنده شود
 const layer = (name, css) => `@layer kashi.${name} {\n${css}\n}\n`;
 const core = [
-  "@layer kashi.tokens, kashi.base, kashi.components;\n",
+  // elements: نمایش پیش‌فرض تگ‌های <kashi-*> که @kashi-ui/elements هنگام اجرا اضافه می‌کند؛ پایین‌ترین اولویت
+  "@layer kashi.elements, kashi.tokens, kashi.base, kashi.components;\n",
   layer("tokens", tokens),
   layer("base", base),
   layer("components", components.map((f) => read(`src/components/${f}`)).join("\n")),

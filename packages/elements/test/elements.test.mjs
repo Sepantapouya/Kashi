@@ -206,3 +206,9 @@ test("راهنما و اعلان", async () => {
   await new Promise((r) => setTimeout(r, 250));
   assert.equal(document.querySelectorAll(".k-toast").length, 0);
 });
+
+test("انتخابگر رنگ نمونهٔ متن را نشان می‌دهد، نه کد قالب", () => {
+  const el = mount('<kashi-color-picker label="رنگ" value="#0b8077"></kashi-color-picker>');
+  const sample = el.querySelector(".k-color__sample").textContent;
+  assert.ok(sample.length > 0 && !sample.includes("${"), sample);
+});
