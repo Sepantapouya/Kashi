@@ -150,7 +150,8 @@ export class KashiChatMessage extends HTMLBase {
       b.setAttribute("data-done", "");
       b.innerHTML = CHECK;
       b.setAttribute("aria-label", C.copied);
-      this.box!.querySelector(".k-msg__actions > .k-sr-only")!.textContent = C.copied;
+      const live = this.box?.querySelector(".k-msg__actions > .k-sr-only");
+      if (live) live.textContent = C.copied;
       clearTimeout(this.timer);
       this.timer = setTimeout(() => this.update(), 2000);
       emit(this, "kashi-copy", {});

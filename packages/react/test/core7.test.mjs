@@ -81,3 +81,11 @@ test("PieChart: حداکثر پنج بخش با «سایر»، درصدها و �
   assert.match(html, /<strong>۲۱۰<\/strong><span>جمع<\/span>/);
   assert.doesNotMatch(render(h(K.PieChart, { title: "x", data, variant: "pie" })), /k-pie__center/);
 });
+
+test("LineChart: سری کوتاه‌تر یا بلندتر از برچسب‌ها مختصات NaN نمی‌سازد", () => {
+  const labels = ["الف", "ب", "پ"];
+  const html = render(h(K.LineChart, { title: "فروش", labels, series: [{ name: "امسال", values: [4] }, { name: "پارسال", values: [1, 2, 3, 900] }, { name: "تازه", values: [] }] }));
+  assert.doesNotMatch(html, /NaN|undefined/);
+  assert.match(html, /<td>—<\/td>/);
+  assert.doesNotMatch(html, /۹۰۰/);
+});

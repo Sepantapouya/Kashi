@@ -1,4 +1,4 @@
-import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, placeTip, uid, unplaceTip, type TipPlacement } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, placeTip, uid, unplaceTip, type TipPlacement, isModal, showModal } from "./base.js";
 
 /**
  * پنجرهٔ گفتگو روی <dialog> بومی با showModal: فوکوس داخل پنجره می‌ماند، Esc می‌بندد،
@@ -100,9 +100,9 @@ export class KashiDialog extends HTMLBase {
   private sync() {
     const d = this.dialog;
     if (!d || !this.isConnected) return;
-    if (this.open && !d.open) {
+    if (this.open && !isModal(d)) {
       this.opener = document.activeElement;
-      d.showModal?.();
+      showModal(d);
       emit(this, "kashi-open", {});
     } else if (!this.open && d.open) d.close();
   }

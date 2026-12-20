@@ -1,5 +1,5 @@
 import { normalizePersian, toFaDigits, matchRange } from "@kashi-ui/persian";
-import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, uid } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, uid, showModal } from "./base.js";
 
 const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCase();
 const items = (menu: Element) => [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])')];
@@ -123,7 +123,7 @@ export class KashiCommandPalette extends HTMLBase {
     this.query = "";
     this.active = 0;
     this.dialog.querySelector("input")!.value = "";
-    this.dialog.showModal?.();
+    showModal(this.dialog);
     this.paint();
     this.dialog.querySelector("input")!.focus();
   }
@@ -572,7 +572,7 @@ export class KashiCarousel extends HTMLBase {
     }
     this.hold("box", true);
     this.boxGo(i);
-    (this.box as HTMLDialogElement & { showModal?: () => void }).showModal?.();
+    showModal(this.box);
     this.box.querySelector<HTMLElement>('[data-box="close"]')?.focus();
   }
   private boxGo(i: number) {

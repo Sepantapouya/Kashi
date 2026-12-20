@@ -308,6 +308,22 @@ export function syncHidden(host: Element, name: string | null, value: string) {
   hidden.value = value;
 }
 
+/** پنجره واقعاً modal است؛ dialog بازی که در صفحه جابه‌جا شده open می‌ماند ولی دیگر روی صفحه نیست */
+export function isModal(d: HTMLDialogElement) {
+  if (!d.open) return false;
+  try {
+    return d.matches(":modal");
+  } catch {
+    return true;
+  }
+}
+/** showModal که پس از جابه‌جا شدن عنصر در صفحه هم کار می‌کند (پیش‌تر InvalidStateError می‌داد و پنجره دیگر باز نمی‌شد) */
+export function showModal(d: HTMLDialogElement) {
+  if (isModal(d) || !d.isConnected) return;
+  d.removeAttribute("open");
+  d.showModal?.();
+}
+
 /**
  * پنجرهٔ باز (منو، پاپ‌اور، تقویم) را افقی داخل صفحه نگه می‌دارد: در گوشی، پنجره‌ای که از لبهٔ دکمه‌اش شروع شود ممکن است
  * از آن سوی صفحه بیرون بزند. پیش از فوکوس صدا زده شود تا مرورگر صفحه را افقی اسکرول نکند.

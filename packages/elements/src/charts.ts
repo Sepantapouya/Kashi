@@ -384,8 +384,9 @@ export class KashiLineChart extends Chart {
 
   private geometry() {
     const plot = this.querySelector<HTMLElement>(".k-chart__plot")!;
-    const shown = this.series.slice(0, 4);
     const labels = this.labels;
+    // سری می‌تواند از برچسب‌ها کوتاه‌تر باشد (ماه جاری هنوز نیامده) یا بلندتر؛ نقطهٔ بی‌برچسب رسم نمی‌شود
+    const shown = this.series.slice(0, 4).map((s) => ({ ...s, values: s.values.slice(0, labels.length) }));
     const w = plot.clientWidth || 600, h = plot.clientHeight || 220;
     const rtl = getComputedStyle(plot).direction === "rtl";
     const pad = { top: 12, bottom: 24, start: 52, end: shown.length > 1 ? 64 : 16 };
@@ -409,17 +410,17 @@ export class KashiLineChart extends Chart {
     const anchor = rtl ? "start" : "end";
     const last = labels.length - 1;
     // برچسب انتهای خط‌ها روی هم نیفتند: دست‌کم ۱۴ پیکسل فاصلهٔ عمودی
-    const order = shown.map((s, i) => ({ i, y: y(s.values[last]) })).sort((a, b) => a.y - b.y);
+    const order = shown.map((s, i) => ({ i, y: y(s.values.at(-1) ?? 0) })).sort((a, b) => a.y - b.y);
     for (let k = 1; k < order.length; k++) if (order[k].y - order[k - 1].y < 14) order[k].y = order[k - 1].y + 14;
     const endY = Object.fromEntries(order.map((o) => [o.i, o.y]));
     const step = Math.max(1, Math.ceil(labels.length / Math.max(2, Math.floor(innerW / 64))));
     const fade = `${this.key}-fade`;
     const a = this.active;
-    svg.innerHTML = `<g class="k-chart__grid">${ticks.map((t) => `<line x1="${pad.start}" x2="${w - pad.end}" y1="${y(t)}" y2="${y(t)}"${rtl ? ` transform="translate(${pad.end - pad.start} 0)"` : ""}></line>`).join("")}</g>${ticks.map((t) => `<text class="k-chart__tick" x="${tickX}" y="${y(t) + 4}" text-anchor="${anchor}">${esc(compact(t))}</text>`).join("")}${labels.map((l, i) => (i % step === 0 || i === last ? `<text class="k-chart__tick" x="${x(i)}" y="${h - 6}" text-anchor="middle">${esc(l)}</text>` : "")).join("")}<defs><linearGradient id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--k-chart-1); stop-opacity: 0.28"></stop><stop offset="1" style="stop-color: var(--k-chart-1); stop-opacity: 0"></stop></linearGradient></defs>${shown.length === 1 && this.getAttribute("area") !== "false" ? `<path class="k-chart__area" fill="url(#${fade})" d="M${x(0)},${y(0)} ${shown[0].values.map((v, i) => `L${x(i)},${y(v)}`).join(" ")} L${x(last)},${y(0)} Z"></path>` : ""}${a !== null ? `<line class="k-chart__cross" x1="${x(a)}" x2="${x(a)}" y1="${pad.top}" y2="${pad.top + innerH}"></line>` : ""}${shown.map((s, si) => `<g style="--_c: ${chartColor(si)}"><path class="k-chart__line" pathLength="1" d="${s.values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ")}"></path><circle class="k-chart__dot" cx="${x(s.values.length - 1)}" cy="${y(s.values.at(-1) ?? 0)}" r="4"></circle>${shown.length > 1 ? `<text class="k-chart__end" x="${x(last) + (rtl ? -8 : 8)}" y="${endY[si] + 4}" text-anchor="${rtl ? "end" : "start"}">${esc(s.name)}</text>` : ""}${a !== null ? `<circle class="k-chart__dot" cx="${x(a)}" cy="${y(s.values[a])}" r="4.5"></circle>` : ""}</g>`).join("")}`;
+    svg.innerHTML = `<g class="k-chart__grid">${ticks.map((t) => `<line x1="${pad.start}" x2="${w - pad.end}" y1="${y(t)}" y2="${y(t)}"${rtl ? ` transform="translate(${pad.end - pad.start} 0)"` : ""}></line>`).join("")}</g>${ticks.map((t) => `<text class="k-chart__tick" x="${tickX}" y="${y(t) + 4}" text-anchor="${anchor}">${esc(compact(t))}</text>`).join("")}${labels.map((l, i) => (i % step === 0 || i === last ? `<text class="k-chart__tick" x="${x(i)}" y="${h - 6}" text-anchor="middle">${esc(l)}</text>` : "")).join("")}<defs><linearGradient id="${fade}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color: var(--k-chart-1); stop-opacity: 0.28"></stop><stop offset="1" style="stop-color: var(--k-chart-1); stop-opacity: 0"></stop></linearGradient></defs>${shown.length === 1 && shown[0].values.length && this.getAttribute("area") !== "false" ? `<path class="k-chart__area" fill="url(#${fade})" d="M${x(0)},${y(0)} ${shown[0].values.map((v, i) => `L${x(i)},${y(v)}`).join(" ")} L${x(shown[0].values.length - 1)},${y(0)} Z"></path>` : ""}${a !== null ? `<line class="k-chart__cross" x1="${x(a)}" x2="${x(a)}" y1="${pad.top}" y2="${pad.top + innerH}"></line>` : ""}${shown.map((s, si) => `<g style="--_c: ${chartColor(si)}">${s.values.length ? `<path class="k-chart__line" pathLength="1" d="${s.values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ")}"></path>` : ""}${s.values.length ? `<circle class="k-chart__dot" cx="${x(s.values.length - 1)}" cy="${y(s.values.at(-1)!)}" r="4"></circle>` : ""}${shown.length > 1 ? `<text class="k-chart__end" x="${x(last) + (rtl ? -8 : 8)}" y="${endY[si] + 4}" text-anchor="${rtl ? "end" : "start"}">${esc(s.name)}</text>` : ""}${a !== null && s.values[a] !== undefined ? `<circle class="k-chart__dot" cx="${x(a)}" cy="${y(s.values[a])}" r="4.5"></circle>` : ""}</g>`).join("")}`;
     const f = this.format;
     if (a === null) this.tip(plot, null);
-    else this.tip(plot, x(a), Math.min(...shown.map((s) => y(s.values[a]))) - 6, labels[a], shown.map((s, si) => ({ name: s.name, value: f(s.values[a]), color: chartColor(si) })));
-    this.querySelector(`#${this.key}-live`)!.textContent = a === null ? "" : `${labels[a]}: ${shown.map((s) => `${s.name} ${f(s.values[a])}`).join(msg().common.list)}`;
+    else this.tip(plot, x(a), Math.min(y(0), ...shown.flatMap((s) => (s.values[a] === undefined ? [] : [y(s.values[a])]))) - 6, labels[a], shown.map((s, si) => ({ name: s.name, value: s.values[a] === undefined ? "—" : f(s.values[a]), color: chartColor(si) })));
+    this.querySelector(`#${this.key}-live`)!.textContent = a === null ? "" : `${labels[a]}: ${shown.map((s) => `${s.name} ${s.values[a] === undefined ? "—" : f(s.values[a])}`).join(msg().common.list)}`;
   }
 
   private pick(clientX: number) {

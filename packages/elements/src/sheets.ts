@@ -1,6 +1,6 @@
 // کشوی کناری، برگهٔ پایین، نوار ناوبری بالای سایت و مرکز اعلان‌ها.
 import { formatRelative } from "@kashi-ui/persian";
-import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, keepInView } from "./base.js";
+import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, keepInView, isModal, showModal } from "./base.js";
 import { closeAnimated, cx, icon, jsonAttr, shaped, takeSlot, toDate, toList, unslotted } from "./parts.js";
 
 /**
@@ -99,9 +99,9 @@ abstract class Modal extends HTMLBase {
     if (!d || !this.isConnected) return;
     if (this.open) {
       d.removeAttribute("data-closing");
-      if (!d.open) {
+      if (!isModal(d)) {
         this.opener = document.activeElement;
-        d.showModal?.();
+        showModal(d);
         this.opened();
         emit(this, "kashi-open", {});
       }

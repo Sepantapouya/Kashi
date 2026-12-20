@@ -256,7 +256,7 @@ export class KashiMenubar extends HTMLBase {
     if (this.built) this.render();
   }
   get menus(): MenubarMenuData[] {
-    return this.data ?? jsonAttr<MenubarMenuData[]>(this, "menus", []);
+    return this.data ?? jsonAttr<MenubarMenuData[]>(this, "menus", []).filter((m) => m && typeof m === "object").map((m) => (Array.isArray(m.items) ? m : { ...m, items: [] }));
   }
   set menus(v: MenubarMenuData[]) {
     this.data = v;

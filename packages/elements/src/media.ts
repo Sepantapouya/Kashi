@@ -1,5 +1,5 @@
 // گالری تصاویر با نمایش تمام‌صفحه، و کد QR بدون کتابخانهٔ جانبی.
-import { afterParse, bool, define, emit, esc, HTMLBase, msg, num } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, showModal } from "./base.js";
 import { closeAnimated, icon, isRtl, jsonAttr, numAttr, shaped, takeSlot, toList } from "./parts.js";
 import { encodeQr, type QrLevel } from "./qr.js";
 
@@ -97,7 +97,7 @@ export class KashiGallery extends HTMLBase {
     this.paintBox(0);
     const d = this.box!;
     d.removeAttribute("data-closing");
-    if (!d.open) d.showModal?.();
+    showModal(d);
     d.querySelector<HTMLElement>("[data-act=close]")!.focus();
     emit(this, "kashi-open", { index: this.index });
   }
@@ -292,7 +292,7 @@ export class KashiQrCode extends HTMLBase {
   private render() {
     const M = msg();
     const value = this.value;
-    const size = numAttr(this, "size", 160);
+    const size = Math.max(1, numAttr(this, "size", 160));
     const margin = Math.max(0, numAttr(this, "margin", 4));
     const rounded = this.getAttribute("rounded") !== "false";
     const lvl = (this.logo ? "H" : ((this.getAttribute("level") ?? "M").toUpperCase() as QrLevel));

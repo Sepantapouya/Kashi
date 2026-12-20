@@ -129,7 +129,7 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
             copy.dataset.copied = "";
             announce("کپی شد");
             setTimeout(() => delete copy.dataset.copied, 1500);
-          });
+          }, () => announce("کپی نشد؛ متن را انتخاب و دستی کپی کنید"));
         }
       });
 
@@ -246,7 +246,7 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
           a.dataset.copied = "";
           announce("پیوند بخش کپی شد");
           setTimeout(() => delete a.dataset.copied, 1400);
-        });
+        }, () => announce("کپی نشد؛ پیوند را دستی کپی کنید"));
       });
 
       // نشانگر لغزان زبانه‌های کاشی در صفحه‌های ایستا (کامپوننت React خودش این را دارد)

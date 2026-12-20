@@ -184,6 +184,12 @@ export class KashiVirtualList extends HTMLBase {
   }
 }
 
+/** عدد تنها یعنی پیکسل؛ واحدهایی که IntersectionObserver نمی‌فهمد (rem) خطا می‌داد و فهرست دیگر بارگذاری نمی‌کرد */
+const margin = (v: string | null) => {
+  const parts = (v ?? "").trim().split(/\s+/).map((p) => (/^-?[\d.]+$/.test(p) ? `${p}px` : p));
+  return parts.length <= 4 && parts.every((p) => /^-?\d*\.?\d+(px|%)$/.test(p)) ? parts.join(" ") : "320px";
+};
+
 /**
  * بارگذاری پیوسته: فرزندان همان موردهای فهرست‌اند؛ با رسیدن به پایین رویداد kashi-load-more می‌آید.
  * ویژگی‌ها: has-more، loading، error (متن خطا یا خالی برای پیام پیش‌فرض)، mode="button" (دکمهٔ «نمایش بیشتر»)،
@@ -285,7 +291,7 @@ export class KashiInfiniteScroll extends HTMLBase {
     this.io?.disconnect();
     this.io = null;
     if (!button && hasMore && !loading && !error && typeof IntersectionObserver !== "undefined") {
-      this.io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) this.more(); }, { root: max ? root : null, rootMargin: this.getAttribute("root-margin") ?? "320px" });
+      this.io = new IntersectionObserver((e) => { if (e.some((x) => x.isIntersecting)) this.more(); }, { root: max ? root : null, rootMargin: margin(this.getAttribute("root-margin")) });
       this.io.observe(this.sentinel!);
     }
   }

@@ -95,3 +95,12 @@ test("دادهٔ نادرست در ویژگی‌های JSON عنصر را از �
   const toc = mount('<kashi-toc headings="<b>"></kashi-toc>');
   assert.ok(toc);
 });
+
+test("نمودار خطی با سری کوتاه‌تر از برچسب‌ها، و فاکتور و منوی ناقص، خطا نمی‌دهند", () => {
+  const line = mount(`<kashi-line-chart label="فروش" labels='["الف","ب","پ"]' series='[{"name":"امسال","values":[4,7]},{"name":"پارسال","values":[3,5,6]}]'></kashi-line-chart>`);
+  line.querySelector(".k-chart__plot").dispatchEvent(new window.KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  assert.doesNotMatch(line.innerHTML, /NaN|undefined/);
+  assert.match(line.querySelector("[aria-live]").textContent, /امسال —/);
+  assert.ok(mount(`<kashi-invoice data='{"number":"1"}'></kashi-invoice>`));
+  assert.match(mount(`<kashi-menubar menus='[{"label":"پرونده"},null]'></kashi-menubar>`).textContent, /پرونده/);
+});

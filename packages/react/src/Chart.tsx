@@ -74,7 +74,7 @@ function DataTable({ caption, labels, series, format }: { caption: string; label
       <table>
         <caption>{caption}</caption>
         <thead><tr><th scope="col">{M.chart.period}</th>{series.map((s) => <th key={s.name} scope="col">{s.name}</th>)}</tr></thead>
-        <tbody>{labels.map((l, i) => <tr key={l}><th scope="row">{l}</th>{series.map((s) => <td key={s.name}>{format(s.values[i])}</td>)}</tr>)}</tbody>
+        <tbody>{labels.map((l, i) => <tr key={l}><th scope="row">{l}</th>{series.map((s) => <td key={s.name}>{s.values[i] === undefined ? "—" : format(s.values[i])}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
@@ -494,7 +494,8 @@ export function LineChart({ title, labels, series, format, area, height, classNa
   const plot = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 600, h: 220, rtl: true });
   const [active, setActive] = useState<number | null>(null);
-  const shown = series.slice(0, 4);
+  // سری می‌تواند از برچسب‌ها کوتاه‌تر باشد (ماه جاری هنوز نیامده) یا بلندتر؛ نقطهٔ بی‌برچسب رسم نمی‌شود
+  const shown = (series ?? []).slice(0, 4).map((s) => ({ ...s, values: s.values.slice(0, labels?.length ?? 0) }));
 
   useLayoutEffect(() => {
     const el = plot.current;
@@ -524,7 +525,7 @@ export function LineChart({ title, labels, series, format, area, height, classNa
   // برچسب انتهای خط‌ها روی هم نیفتند: دست‌کم ۱۴ پیکسل فاصلهٔ عمودی
   const last = labels.length - 1;
   const endY = (() => {
-    const order = shown.map((s, i) => ({ i, y: y(s.values[last]) })).sort((a, b) => a.y - b.y);
+    const order = shown.map((s, i) => ({ i, y: y(s.values[s.values.length - 1] ?? 0) })).sort((a, b) => a.y - b.y);
     for (let k = 1; k < order.length; k++) if (order[k].y - order[k - 1].y < 14) order[k].y = order[k - 1].y + 14;
     return Object.fromEntries(order.map((o) => [o.i, o.y]));
   })();
@@ -584,31 +585,31 @@ export function LineChart({ title, labels, series, format, area, height, classNa
               <stop offset="1" style={{ stopColor: "var(--k-chart-1)", stopOpacity: 0 }} />
             </linearGradient>
           </defs>
-          {(area ?? shown.length === 1) && shown.length === 1 && (
-            <path className="k-chart__area" fill={`url(#${id}-fade)`} d={`M${x(0)},${y(0)} ${shown[0].values.map((v, i) => `L${x(i)},${y(v)}`).join(" ")} L${x(labels.length - 1)},${y(0)} Z`} />
+          {(area ?? shown.length === 1) && shown.length === 1 && shown[0].values.length > 0 && (
+            <path className="k-chart__area" fill={`url(#${id}-fade)`} d={`M${x(0)},${y(0)} ${shown[0].values.map((v, i) => `L${x(i)},${y(v)}`).join(" ")} L${x(shown[0].values.length - 1)},${y(0)} Z`} />
           )}
           {active !== null && <line className="k-chart__cross" x1={x(active)} x2={x(active)} y1={pad.top} y2={pad.top + innerH} />}
           {shown.map((s, si) => (
             <g key={s.name} style={color(si)}>
               <path className="k-chart__line" pathLength={1} d={s.values.map((v, i) => `${i ? "L" : "M"}${x(i)},${y(v)}`).join(" ")} />
-              <circle className="k-chart__dot" cx={x(s.values.length - 1)} cy={y(s.values[s.values.length - 1])} r={4} />
+              {s.values.length > 0 && <circle className="k-chart__dot" cx={x(s.values.length - 1)} cy={y(s.values[s.values.length - 1])} r={4} />}
               {shown.length > 1 && <text className="k-chart__end" x={endX(last)} y={endY[si] + 4} textAnchor={size.rtl ? "end" : "start"}>{s.name}</text>}
-              {active !== null && <circle className="k-chart__dot" cx={x(active)} cy={y(s.values[active])} r={4.5} />}
+              {active !== null && s.values[active] !== undefined && <circle className="k-chart__dot" cx={x(active)} cy={y(s.values[active])} r={4.5} />}
             </g>
           ))}
         </svg>
         {active !== null && (
           <ChartTip
             x={x(active)}
-            y={Math.min(...shown.map((s) => y(s.values[active]))) - 6}
+            y={Math.min(y(0), ...shown.flatMap((s) => (s.values[active] === undefined ? [] : [y(s.values[active])]))) - 6}
             width={size.w}
             title={labels[active]}
-            rows={shown.map((s, si) => ({ name: s.name, value: format(s.values[active]), color: chartColor(si) }))}
+            rows={shown.map((s, si) => ({ name: s.name, value: s.values[active] === undefined ? "—" : format(s.values[active]), color: chartColor(si) }))}
           />
         )}
       </div>
       <span className="k-sr-only" aria-live="polite" id={`${id}-live`}>
-        {active !== null ? `${labels[active]}: ${shown.map((s) => `${s.name} ${format(s.values[active])}`).join(M.common.list)}` : ""}
+        {active !== null ? `${labels[active]}: ${shown.map((s) => `${s.name} ${s.values[active] === undefined ? "—" : format!(s.values[active])}`).join(M.common.list)}` : ""}
       </span>
       <DataTable caption={title} labels={labels} series={shown} format={format} />
     </figure>
