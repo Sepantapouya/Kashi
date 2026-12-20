@@ -173,7 +173,9 @@
     "cascader": 17000,
     "tree-select": 17300,
     "transfer": 15400,
-    "filter-builder": 22700
+    "filter-builder": 22700,
+    "interaction": 19400,
+    "compose": 35000
   },
   "icons": {
     "react-one": 5200,
