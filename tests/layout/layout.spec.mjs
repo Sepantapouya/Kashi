@@ -20,6 +20,14 @@ for (const path of found) {
     const errors = [];
     page.on("pageerror", (e) => errors.push(`خطای JavaScript: ${e.message}`));
     page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
+    // بازدیدکننده روزها پس از build می‌آید: «امروز» مرورگر با HTML ساخته‌شده فرق دارد و نباید خطای hydration بدهد
+    await page.addInitScript((ahead) => {
+      const Real = Date;
+      globalThis.Date = class extends Real {
+        constructor(...a) { a.length ? super(...a) : super(Real.now() + ahead); }
+        static now() { return Real.now() + ahead; }
+      };
+    }, (9 * 24 + 7) * 3600_000);
     await page.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
     await page.goto(`${baseURL}/${path}${path ? "/" : ""}`, { waitUntil: "load" });
     // نمونه‌های client:visible با دیده شدن ساخته می‌شوند

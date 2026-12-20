@@ -9,6 +9,7 @@ import { cx } from "./cx.js";
 import { validDate } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCalendar, faCommon } from "@kashi-ui/persian";
+import { ClockBoundary } from "./ClockBoundary.js";
 
 export const sameDay = (a?: Date | null, b?: Date | null) =>
   !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -74,7 +75,11 @@ export interface CalendarProps {
 }
 
 /** تقویم شمسی با الگوی grid استاندارد WAI-ARIA و پیمایش کامل با کیبورد */
-export function Calendar({
+export function Calendar(props: CalendarProps) {
+  return <ClockBoundary><CalendarView {...props} /></ClockBoundary>;
+}
+
+function CalendarView({
   value, defaultValue = null, onChange, min: minProp, max: maxProp, isDateDisabled, holidays, digits, autoFocus = false,
   yearRange, labels = {}, footer, range, className, "aria-label": ariaLabel,
 }: CalendarProps) {

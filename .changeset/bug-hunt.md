@@ -11,3 +11,4 @@
 - پنجره‌ای (`kashi-dialog`، `kashi-drawer`، `kashi-command-palette`، گالری) که هنگام باز بودن در صفحه جابه‌جا شود، دوباره درست باز می‌شود.
 - نمودار خطی با سری کوتاه‌تر از برچسب‌ها (ماه‌های نیامده) مختصات `NaN` نمی‌سازد؛ در React هم درست شد.
 - دادهٔ ناقص یا نادرست در `kashi-event-calendar`، `kashi-menubar`، `kashi-toolbar`، `kashi-invoice`، `kashi-toc`، `kashi-infinite-scroll` و نمودارها کل عنصر را از کار نمی‌اندازد.
+- React: `AppointmentPicker`، `BusinessHours`، `Calendar`، `EventCalendar`، `Gantt`، `MonthPicker`، `NotificationList` و `Scheduler` در سایت ایستا یا SSR، وقتی ساعت سرور و مرورگر فرق داشت، خطای hydration می‌دادند یا «امروز» را روی روز اشتباه نشان می‌دادند. حالا بعد از hydrate با ساعت مرورگر ساخته می‌شوند.

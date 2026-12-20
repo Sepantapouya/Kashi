@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { SegmentedControl } from "./SegmentedControl.js";
 import { validDate } from "./utils.js";
+import { ClockBoundary } from "./ClockBoundary.js";
 
 export type EventTone = "brand" | "success" | "warning" | "error" | "info" | "neutral";
 
@@ -66,7 +67,11 @@ const svg = (d: string) => <svg viewBox="0 0 20 20" width="16" height="16" fill=
  * نمای ماه role="grid" است: کلیدهای جهت (با رعایت RTL) بین روزها، PageUp/PageDown ماه قبل و بعد،
  * Home/End اول و آخر هفته، Enter روز را انتخاب می‌کند و Tab به رویدادهای همان روز می‌رود.
  */
-export function EventCalendar({
+export function EventCalendar(props: EventCalendarProps) {
+  return <ClockBoundary fixed={props.now !== undefined}><EventCalendarView {...props} /></ClockBoundary>;
+}
+
+function EventCalendarView({
   events, view: viewProp, defaultView = "month", onViewChange, date: dateProp, defaultDate, onDateChange, selected, onDateClick, onEventClick,
   maxPerDay = 3, holidays = true, hours = [8, 20], now: nowProp, headingLevel = 2, className,
 }: EventCalendarProps) {
