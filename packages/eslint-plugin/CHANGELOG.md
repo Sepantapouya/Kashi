@@ -1,5 +1,11 @@
 # @kashi-ui/eslint-plugin
 
+## 2.35.2
+
+### Patch Changes
+
+- @kashi-ui/persian@2.35.2
+
 ## 2.35.1
 
 ### Patch Changes
