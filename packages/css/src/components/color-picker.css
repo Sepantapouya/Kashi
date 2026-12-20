@@ -1,5 +1,5 @@
 /* انتخاب رنگ: نمونه‌رنگ‌ها + فیلد hex + انتخابگر بومی */
-.k-color { display: grid; gap: var(--k-space-3); }
+.k-color { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-3); }
 .k-color__swatches { display: flex; flex-wrap: wrap; gap: var(--k-space-2); }
 .k-color__swatch { position: relative; display: grid; place-items: center; inline-size: 2rem; block-size: 2rem; border-radius: var(--k-radius-full); background: var(--_sw); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); cursor: pointer; transition: scale var(--k-duration-fast) var(--k-ease-emphasized); }
 .k-color__swatch:hover { scale: 1.08; }
@@ -84,7 +84,9 @@
   text-align: center;
 }
 .k-color__num:focus-visible { outline: 2px solid transparent; border-color: var(--k-border-brand); box-shadow: var(--k-ring-brand); }
-.k-color__row .k-input { flex: 1; }
+/* عرض ذاتی input به فونت دستگاه وابسته است و در گوشی ۳۲۰ پیکسلی از کادر بیرون می‌زد */
+.k-color__row .k-input { flex: 1; min-inline-size: 0; }
+.k-color__row .k-input__control { min-inline-size: 0; }
 .k-color__contrast { display: flex; flex-wrap: wrap; gap: var(--k-space-2); margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .k-color__sample { display: inline-flex; align-items: center; gap: var(--k-space-1); padding: 0.125rem 0.5rem; border-radius: var(--k-radius-sm); background: var(--_sw); color: var(--_ink); font-weight: var(--k-weight-semibold); }
 /* حالت رنگ اجباری (High Contrast ویندوز): زمینه و سایه حذف می‌شوند؛ حالت با رنگ‌های سیستمی نشان داده می‌شود */

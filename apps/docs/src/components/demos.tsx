@@ -1,6 +1,6 @@
 // نمونه‌هایی که JSX را به‌عنوان prop می‌دهند باید در فایل React باشند؛
 // در MDX، JSX داخل prop به عنصر React تبدیل نمی‌شود.
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Breadcrumb, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Checkbox, Divider, Switch, Textarea, DataTable, DropdownMenu, EmptyState, Kbd, MenuItem, MenuLabel, MenuSeparator, OtpInput, Pagination, Progress, Skeleton, Spinner, Stepper, Button, Calendar, CardNumberInput, DatePicker, Dialog, IbanInput, Input, MobileInput, NationalIdInput, PriceInput, Radio, RadioGroup, Tab, TabList, TabPanel, Tabs, Toaster, Tooltip, toast } from "@kashi-ui/react";
 import { formatJalali, formatNumber, toISODate, toJalali } from "@kashi-ui/persian";
 import { ArrowIcon, MailIcon, PlusIcon, SearchIcon, TrashIcon, UserIcon } from "./icons";
@@ -1403,14 +1403,19 @@ export const ReceiptDemo = () => {
   );
 };
 
-export const DateTileDemo = () => (
+export const DateTileDemo = () => {
+  // سایت ایستا روزها پیش ساخته شده؛ «امروز» فقط در مرورگر معلوم است
+  const [today, setToday] = useState(() => new Date(2026, 2, 20));
+  useEffect(() => setToday(new Date()), []);
+  return (
   <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--k-space-4)", alignItems: "start" }}>
-    <DateTile date={new Date()} size="lg" />
+    <DateTile date={today} size="lg" />
     <DateTile date={new Date(2026, 2, 21)} />
     <DateTile date={new Date(2027, 1, 11)} />
     <DateTile date={new Date(2026, 9, 30)} size="sm" gregorian={false} />
   </div>
-);
+  );
+};
 
 import { ChipGroup as Chips, PersianInput, PERSIAN_INPUT_LABELS, type PersianInputKind } from "@kashi-ui/react";
 

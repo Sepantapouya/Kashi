@@ -25,6 +25,7 @@
     "chat-composer": 3500,
     "checkbox": 1000,
     "chip-group": 800,
+    "clock-boundary": 600,
     "city-select": 13400,
     "code-block": 2900,
     "color-picker": 5000,

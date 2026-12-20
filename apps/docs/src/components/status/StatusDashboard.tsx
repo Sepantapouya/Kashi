@@ -9,9 +9,9 @@ const url='https://raw.githubusercontent.com/Sepantapouya/Kashi/status/status.js
 const n=(v:number)=>v.toLocaleString('fa-IR',{maximumFractionDigits:1});
 const stamp=(at:string)=>new Date(at).toLocaleString('fa-IR',{timeZone:'Asia/Tehran',month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'});
 export default function StatusDashboard({initial}:{initial:Feed}) {
- const [feed,setFeed]=useState(initial),[days,setDays]=useState('30'),[loading,setLoading]=useState(false),[error,setError]=useState(''),[now,setNow]=useState(Date.now());
+ const [feed,setFeed]=useState(initial),[days,setDays]=useState('30'),[loading,setLoading]=useState(false),[error,setError]=useState(''),[now,setNow]=useState(()=>Date.parse(initial.samples.at(-1)?.at??'2026-01-01'));
  async function refresh(){setLoading(true);setError('');try{const r=await fetch(url,{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error();const data=await r.json();if(!validFeed(data))throw Error();setFeed(data);}catch{setError('دادهٔ تازه دریافت نشد. آخرین نتیجهٔ موجود نمایش داده می‌شود.');}finally{setLoading(false);setNow(Date.now());}}
- useEffect(()=>{refresh();const timer=setInterval(()=>setNow(Date.now()),60000);return()=>clearInterval(timer);},[]);
+ useEffect(()=>{setNow(Date.now());refresh();const timer=setInterval(()=>setNow(Date.now()),60000);return()=>clearInterval(timer);},[]);
  const samples=feed.samples,latest=samples.at(-1),current=fresh(latest,now),up=latest?services.filter((s:any)=>latest.checks[s.id].state==='up').length:0;
  const state=!current?'unknown':up===services.length?'up':'down';
  const recent=samples.filter(s=>Date.parse(s.at)>=now-Number(days)*86400000);
