@@ -1,5 +1,26 @@
 # @kashi-ui/elements
 
+## 2.35.2
+
+### Patch Changes
+
+- f28460a: - **نسخهٔ CDN ۱۳ عنصر را بارگذاری نمی‌کرد**: `kashi-toggle`، `kashi-toggle-group`، `kashi-toolbar`، `kashi-menubar`، `kashi-hover-card`، `kashi-result`، `kashi-toc`، `kashi-mention-input`، `kashi-emoji-picker`، `kashi-date-time-picker`، `kashi-event-calendar`، `kashi-diff-viewer` و `kashi-json-viewer` با `cdn/kashi-elements.js` خالی می‌ماندند (افزونهٔ وردپرس هم از همین فایل استفاده می‌کند). حالا بارگذاری می‌شوند و تستی هر عنصر تازه را با این فهرست می‌سنجد.
+  - `kashi-data-table`: ستونی که `header` ندارد به‌جای سربرگ خالی، نام `key` را نشان می‌دهد.
+  - CSS تقویم رویداد: رنگ‌های `data-tone` فقط روی رویدادهای خود تقویم اعمال می‌شوند، نه هر عنصری در صفحه که این ویژگی را دارد.
+- 52b2763: رفع اشکال‌هایی که با تست تصویری همهٔ صفحه‌ها پیدا شد:
+  
+  - وب کامپوننت‌ها ترتیب لایه‌های CSS صفحه را عوض نمی‌کنند. پیش‌تر اگر `@layer reset, kashi;` داشتید، با بارگذاری `@kashi-ui/elements` استایل پایهٔ خودتان (مثل رنگ لینک) روی دکمه‌های کاشی می‌نشست.
+  - منو، پاپ‌اور، مرکز اعلان‌ها و تقویم در گوشی از لبهٔ صفحه بیرون نمی‌زنند.
+  - منو و تقویمِ باز داخل کارت با لبهٔ کارت بریده نمی‌شود.
+  - در وب کامپوننت‌ها، متن نمونهٔ انتخابگر رنگ، دکمهٔ «قبلی» تور راهنما و برچسب صفحه‌خوان در جدول و فیلد در حال بررسی، به‌جای متن، کد خام `${…}` بود.
+  - تقویم، انتخاب ماه، فاکتور و رسید در گوشی‌های ۳۲۰ پیکسلی داخل کادر می‌مانند.
+- Updated dependencies [f28460a]
+- Updated dependencies [cb84262]
+- Updated dependencies [52b2763]
+  - @kashi-ui/css@2.35.2
+  - @kashi-ui/bank-logos@2.35.2
+  - @kashi-ui/persian@2.35.2
+
 ## 2.35.1
 
 ### Patch Changes
