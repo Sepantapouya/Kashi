@@ -275,6 +275,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       stale: ${{ steps.stale.outputs.stale }}
+      automerge: ${{ steps.stale.outputs.automerge }}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
@@ -323,8 +324,19 @@ jobs:
       - name: Screenshots will be refreshed
         id: stale
         if: steps.visual.outcome == 'failure' && steps.refresh.outputs.allowed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        # این چک برای ادغام الزامی است: با سبز شدنش، ادغام خودکار PR را همان لحظه می‌بندد و شاخه پاک می‌شود، پیش از آنکه
+        # عکس‌ها ساخته شوند (#120: سه ثانیه بعد ادغام شد و main بی‌عکس ماند). پس ادغام خودکار تا رسیدن عکس‌ها خاموش می‌شود و
+        # job بعدی دوباره روشنش می‌کند. اگر نشد خاموشش کرد، این چک قرمز می‌ماند؛ عکس‌ها در هر حال ساخته می‌شوند.
         run: |
           echo "stale=true" >> "$GITHUB_OUTPUT"
+          if [ "$(gh pr view "$PR" --json autoMergeRequest --jq '.autoMergeRequest != null')" != false ]; then
+            echo "automerge=true" >> "$GITHUB_OUTPUT"
+            gh pr merge "$PR" --disable-auto
+            [ "$(gh pr view "$PR" --json autoMergeRequest --jq '.autoMergeRequest != null')" = false ] || { echo "::error::ادغام خودکار خاموش نشد؛ این چک تا رسیدن عکس‌های مرجع قرمز می‌ماند."; exit 1; }
+          fi
           echo "::notice::ظاهر بعضی نمونه‌ها عوض شده؛ job «Refresh screenshots» عکس‌های مرجع را تازه می‌کند. گزارش تفاوت‌ها در playwright-report است."
       - name: Upload report
         if: failure() || steps.visual.outcome == 'failure'
@@ -337,13 +349,14 @@ jobs:
   screenshots:
     name: Refresh screenshots
     needs: browser
-    if: needs.browser.outputs.stale == 'true'
+    if: ${{ !cancelled() && needs.browser.outputs.stale == 'true' }}
     permissions:
       contents: write
       pull-requests: write
     uses: ./.github/workflows/visual-baselines.yml
     with:
       auto: true
+      automerge: ${{ needs.browser.outputs.automerge == 'true' }}
     secrets: inherit
 
   consumer:
