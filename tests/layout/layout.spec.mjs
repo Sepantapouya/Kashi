@@ -40,13 +40,14 @@ for (const path of found) {
     });
     await expect(page.locator(".demo__preview astro-island[ssr]")).toHaveCount(0);
     // متنی که نباید به چشم کاربر برسد: کد قالب اجرا نشده، شیء تبدیل‌شده به متن، حرف خراب
-    errors.push(...(await page.evaluate(() => {
+    // (صفحهٔ تغییرات متن کامیت‌ها را نقل می‌کند و «NaN» آنجا موضوع کامیت است، نه عدد خراب)
+    errors.push(...(await page.evaluate((quotes) => {
       const bad = /\uFFFD|\[object \w+\]|\$\{|\bNaN\b|^undefined$/, out = [];
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      for (let n = walk.nextNode(); n; n = walk.nextNode()) if (bad.test(n.data.trim()) && !n.parentElement.closest("script, style, template, pre, code, textarea, .k-code, .sl-code")) out.push(`متن خراب: ${n.data.trim().slice(0, 80)}`);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) if (bad.test(n.data.trim()) && !(quotes && n.parentElement.closest("main")) && !n.parentElement.closest("script, style, template, pre, code, textarea, .k-code, .sl-code")) out.push(`متن خراب: ${n.data.trim().slice(0, 80)}`);
       for (const e of document.querySelectorAll("[placeholder], [aria-label], [title], [alt], input")) for (const v of [e.placeholder, e.ariaLabel, e.title, e.alt, e.value]) if (typeof v === "string" && bad.test(v)) out.push(`متن خراب در <${e.localName}>: ${v.slice(0, 80)}`);
       return out;
-    })));
+    }, /^docs\/changelog$/.test(path.replace(/\/$/, "")))));
     // لایه‌های CSS: رنگ لینک سایت نباید روی دکمه بنشیند
     errors.push(...(await page.evaluate(() => {
       const probe = document.body.appendChild(document.createElement("a"));
