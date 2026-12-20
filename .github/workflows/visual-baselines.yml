@@ -19,6 +19,10 @@ on:
         description: از CI صدا زده شده، چون تست تصویری تفاوت دیده
         type: boolean
         default: false
+      automerge:
+        description: ادغام خودکار PR روشن بوده و CI تا رسیدن عکس‌ها خاموشش کرده
+        type: boolean
+        default: false
   pull_request:
     types: [labeled]
 
@@ -108,6 +112,18 @@ jobs:
           done
           echo "::error::push پس از سه تلاش انجام نشد."
           exit 1
+      # کامیت تازه روی شاخه است و چک‌های الزامی از نو اجرا می‌شوند؛ ادغام خودکار منتظر همان‌ها می‌ماند
+      - name: Turn auto-merge back on
+        if: inputs.automerge && steps.commit.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ secrets.RELEASE_TOKEN || github.token }}
+        run: |
+          head=$(git rev-parse HEAD)
+          for _ in $(seq 1 12); do
+            [ "$(gh pr view "$PR" --json headRefOid --jq .headRefOid)" = "$head" ] && break
+            sleep 5
+          done
+          gh pr merge "$PR" --auto --merge --match-head-commit "$head" || echo "::warning::ادغام خودکار دوباره روشن نشد؛ از صفحهٔ PR روشنش کنید"
       - name: Report on the PR
         if: always() && env.PR != ''
         run: |

@@ -23,7 +23,7 @@ final class Kashi_Shortcodes {
 	 * Registers every shortcode.
 	 */
 	public static function register() {
-		foreach ( array_keys( Kashi_Registry::all() ) as $tag ) {
+		foreach ( array_keys( Kashi_Registry::index() ) as $tag ) {
 			add_shortcode( $tag, array( __CLASS__, 'render' ) );
 		}
 	}

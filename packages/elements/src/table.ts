@@ -251,7 +251,7 @@ export class KashiDataTable extends HTMLBase {
     const cols = this.cols!;
     const caption = this.getAttribute("caption") ?? "";
     const cell = (c: TableColumn, r: Record<string, unknown>) => (c.format ? c.format(r[c.key], r) : String(r[c.key] ?? ""));
-    const html = `<table>${caption ? `<caption><span class="k-table__caption-title">${esc(caption)}</span></caption>` : ""}<thead><tr>${cols.map((c) => `<th scope="col" data-key="${esc(c.key)}"${c.sortable ? " data-sort" : ""}${c.numeric ? " data-numeric" : ""}${c.pin ? ` data-pin="${c.pin}"` : ""}${c.editable ? " data-editable" : ""}>${esc(c.header)}</th>`).join("")}</tr></thead><tbody>${this.data!.map((r) => `<tr data-id="${esc(this.getRowId(r))}">${cols.map((c) => `<td>${esc(cell(c, r))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const html = `<table>${caption ? `<caption><span class="k-table__caption-title">${esc(caption)}</span></caption>` : ""}<thead><tr>${cols.map((c) => `<th scope="col" data-key="${esc(c.key)}"${c.sortable ? " data-sort" : ""}${c.numeric ? " data-numeric" : ""}${c.pin ? ` data-pin="${c.pin}"` : ""}${c.editable ? " data-editable" : ""}>${esc(c.header ?? c.key)}</th>`).join("")}</tr></thead><tbody>${this.data!.map((r) => `<tr data-id="${esc(this.getRowId(r))}">${cols.map((c) => `<td>${esc(cell(c, r))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     this.querySelector(":scope > .k-table-wrap, :scope > table")?.remove();
     this.insertAdjacentHTML("beforeend", html);
   }

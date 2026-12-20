@@ -38,6 +38,9 @@ for (const path of found) {
       }
       await document.fonts.ready;
     });
+    // روی ماشین کند، اسکرول بالا ممکن است از روی نمونه بپرد بی‌آنکه فریمی کشیده شود و IntersectionObserver آن را ببیند؛
+    // هر نمونهٔ جامانده مثل چشم کاربر جلوی دید می‌ماند. نمونه‌ای که با این هم زنده نشود واقعاً خراب است.
+    for (const demo of await page.locator(".demo__preview:has(astro-island[ssr])").elementHandles()) await demo.scrollIntoViewIfNeeded();
     await expect(page.locator(".demo__preview astro-island[ssr]")).toHaveCount(0);
     // متنی که نباید به چشم کاربر برسد: کد قالب اجرا نشده، شیء تبدیل‌شده به متن، حرف خراب
     // (صفحهٔ تغییرات متن کامیت‌ها را نقل می‌کند و «NaN» آنجا موضوع کامیت است، نه عدد خراب)

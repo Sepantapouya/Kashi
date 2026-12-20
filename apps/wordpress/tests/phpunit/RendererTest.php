@@ -71,8 +71,9 @@ final class RendererTest extends TestCase {
 		$GLOBALS['kashi_test_options']['kashi_settings'] = array( 'brand_source' => 'custom', 'brand_color' => '#7c3aed' );
 		$css = Kashi_Assets::inline_css();
 		$this->assertStringContainsString( '--kashi-wp-brand: #7c3aed;', $css );
-		$this->assertStringContainsString( '--k-brand-500: var(--kashi-wp-brand);', $css );
-		$this->assertStringContainsString( '--k-brand-50: color-mix(in oklab, var(--kashi-wp-brand), white 90%);', $css );
+		// Buttons use step 600, so that step is exactly the color the site owner picked.
+		$this->assertStringContainsString( '--k-brand-600: var(--kashi-wp-brand);', $css );
+		$this->assertStringContainsString( '--k-brand-50: color-mix(in oklab, var(--kashi-wp-brand), white 92%);', $css );
 
 		$GLOBALS['kashi_test_options']['kashi_settings'] = array( 'brand_source' => 'elementor', 'brand_color' => '#7c3aed' );
 		$this->assertStringContainsString( '--kashi-wp-brand: var(--e-global-color-primary, #7c3aed);', Kashi_Assets::inline_css() );

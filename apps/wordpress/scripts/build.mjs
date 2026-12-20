@@ -3,22 +3,27 @@
 //   node apps/wordpress/scripts/build.mjs
 //
 // خروجی (همه ساختگی و در .gitignore):
-//   kashi/generated/elements.php          تعریف همهٔ عنصرها (ویژگی، نوع کنترل، پیش‌فرض، عنوان ترجمه‌پذیر)
+//   kashi/generated/index.php             فهرست سبک عنصرها (عنوان، گروه، نام ویژگی‌ها، CSS لازم)؛ در همهٔ صفحه‌ها خوانده می‌شود
+//   kashi/generated/elements/<slug>.php   تعریف کامل هر عنصر؛ فقط وقتی همان عنصر لازم است خوانده می‌شود
 //   kashi/generated/elementor-widgets.php یک کلاس ویجت المنتور برای هر عنصر
 //   kashi/assets/vendor/elements/*        نسخهٔ CDN با بارگذاری تنبل از @kashi-ui/elements
-//   kashi/assets/vendor/css/*             CSS کاشی (پایهٔ محدودشده به عنصرها تا قالب سایت به هم نریزد) و فونت‌ها
+//   kashi/assets/vendor/css/*             CSS کاشی (پایهٔ محدودشده به عنصرها تا قالب سایت به هم نریزد) و فونت‌ها:
+//                                         kashi-core.css + c/<component>.css برای سایت، kashi-wp.css همهٔ c/ یکجا برای ویرایشگر
 //   kashi/lib/persian/*                   اعتبارسنج‌های PHP از ports/php (همان منطق front end)
 //   kashi/languages/*                     kashi.pot و ترجمهٔ فارسی (.po و .mo)
 //
+// برچسب ویژگی‌ها، گروه‌ها، فیلدهای بدون کد و بخش‌های استایل در schema.mjs است.
 // عنوان و توضیح فارسی هر عنصر و نوع هر ویژگی از apps/docs/src/data/elements.ts (همان منبع صفحه‌های مستندات) خوانده می‌شود.
 import { copyFileSync, cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { createRequire } from "node:module";
 import { join } from "node:path";
+import { ATTR_LABELS, DEFAULTS, GROUPS, ICONS_FOR, LABELS_FOR, NOT_OPTIONS, OPTIONS, OPTION_LABELS, PARTS_SLUGS, STRUCT, TECHNICAL, TOKENS, partsFor } from "./schema.mjs";
+
+/** ارتفاع این‌ها از توکن می‌آید؛ وقتی کاربر فاصلهٔ داخلی می‌دهد باید ارتفاع آزاد شود وگرنه فاصلهٔ بالا و پایین اثری ندارد (قابلیت x) */
+const FIXED_HEIGHT = /\.k-(btn|input|toggle|tabs__tab)(?![\w-])/;
 
 const here = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
 const repo = (p) => fileURLToPath(new URL(`../../../${p}`, import.meta.url));
-const require = createRequire(import.meta.url);
 const PLUGIN = here("kashi");
 
 const manifestPath = repo("packages/elements/dist/manifest.json");
@@ -82,6 +87,10 @@ const ACRONYMS = { Id: "ID", Qr: "QR", Otp: "OTP", Iban: "IBAN" };
 const humanize = (slug) => slug.replace(/(^|-)([a-z0-9])/g, (_, s, c) => (s ? " " : "") + c.toUpperCase()).replace(/\b(Id|Qr|Otp|Iban)\b/g, (w) => ACRONYMS[w]);
 const shortTitle = (s) => s.split(/[؛،(:]| با | از | برای /)[0].trim();
 
+const groupOf = Object.fromEntries(Object.entries(GROUPS).flatMap(([g, x]) => x.items.split(" ").map((slug) => [slug, g])));
+/** مقدار پیش‌فرض «سطح» و شماره‌ها رشته است، چون کنترل‌های المنتور رشته برمی‌گردانند */
+const structFor = (slug) => (STRUCT[slug] ?? []).map((p) => ({ ...p, rows: p.rows?.map((r) => Object.fromEntries(Object.entries(r).map(([k, v]) => [k, typeof v === "number" ? String(v) : v]))) }));
+
 const defs = manifest.elements.map((e) => {
   const doc = docOf[e.tag];
   if (!doc) throw new Error(`${e.tag}: در apps/docs/src/data/elements.ts نیامده؛ عنوان و توضیحش از آنجا خوانده می‌شود`);
@@ -92,13 +101,20 @@ const defs = manifest.elements.map((e) => {
   const s = sample(doc.html, e.tag);
   const attributes = {};
   for (const a of e.attributes) {
-    const d = ad[a] ?? { ...controlFor("", a), help: "", docDefault: "" };
-    let def = s.attrs[a];
+    const d = { ...(ad[a] ?? { ...controlFor("", a), help: "", docDefault: "" }) };
+    const key = `${slug}.${a}`;
+    const fixed = NOT_OPTIONS.has(key) ? undefined : key in OPTIONS ? OPTIONS[key] : d.type === "boolean" || d.type === "select" ? undefined : OPTIONS[a];
+    if (fixed === null || NOT_OPTIONS.has(key)) d.type = "text";
+    else if (fixed) Object.assign(d, { type: "select", options: fixed });
+    // فقط «false» یا «true | false»: ویژگی‌ای که خودش روشن است و خاموشش attr="false" است → کلید روشن و خاموش
+    if (d.type === "select" && !fixed && d.options.includes("false") && d.options.every((o) => o === "false" || o === "true")) d.type = "onoff";
+    let def = s.attrs[a] ?? DEFAULTS[key];
     if (d.type === "boolean") def = def !== undefined;
+    else if (d.type === "onoff") def = def !== "false";
     else if (def === true) def = "";
     else def ??= "";
     if (d.type === "select" && def && !d.options.includes(def)) d.options = [...d.options, def];
-    attributes[a] = { type: d.type, ...(d.type === "select" ? { options: ["", ...d.options.filter((o) => o !== "")] } : {}), default: def, help: d.help };
+    attributes[a] = { label: LABELS_FOR[key] ?? ATTR_LABELS[a] ?? null, technical: TECHNICAL.has(a), type: d.type, ...(d.type === "select" ? { options: ["", ...d.options.filter((o) => o !== "")] } : {}), default: def, help: d.help };
   }
   // ویژگی‌هایی که فقط با JavaScript گذاشته می‌شوند (columns، rows، options…): به‌شکل JSON در «ویژگی‌های پیشرفته»
   const attrProps = new Set(e.attributes.map((a) => a.replace(/-([a-z])/g, (_, c) => c.toUpperCase())));
@@ -116,8 +132,81 @@ const defs = manifest.elements.map((e) => {
     properties,
     model: e.model?.prop ?? null,
     content: s.content,
+    group: groupOf[slug],
+    icon: ICONS_FOR[slug] ?? "apps",
+    struct: structFor(slug),
   };
 });
+for (const slug of [...Object.keys(STRUCT), ...PARTS_SLUGS, ...Object.keys(groupOf), ...Object.keys(ICONS_FOR)]) {
+  if (!defs.some((d) => d.slug === slug)) throw new Error(`schema.mjs: ${slug} در manifest نیست`);
+}
+const noGroup = defs.filter((d) => !d.group).map((d) => d.slug);
+if (noGroup.length) throw new Error(`این عنصرها در schema.mjs گروه ندارند: ${noGroup.join("، ")}`);
+for (const d of defs) {
+  const bad = Object.entries(d.attributes).filter(([, a]) => !a.label && !a.technical).map(([a]) => a);
+  if (bad.length) throw new Error(`${d.tag}: برچسب این ویژگی‌ها را در schema.mjs بنویسید: ${bad.join("، ")}`);
+  for (const part of d.struct) {
+    const t = part.to;
+    const target = t?.attr ?? t?.prop;
+    if (target && !(t.attr ? d.attributes[target] : d.properties.includes(target))) throw new Error(`${d.tag}: ${target} نه ویژگی است و نه property`);
+    if (t?.attr) d.attributes[target].built = true; // از فیلدهای بدون کد پر می‌شود
+  }
+}
+
+// ---------- کدام CSS برای کدام عنصر ----------
+
+const CSS_DIR = repo("packages/css/dist/components");
+const ELEMENTS_DIST = repo("packages/elements/dist");
+const CSS_FILES = Object.fromEntries(
+  readdirSync(CSS_DIR).filter((f) => f.endsWith(".css")).sort().map((f) => [f.slice(0, -4), readFileSync(join(CSS_DIR, f), "utf8")]),
+);
+const stripComments = (c) => c.replace(/\/\*[\s\S]*?\*\//g, "");
+const blocksIn = (text) => new Set([...text.matchAll(/(?<![\w-])k-([a-z0-9]+(?:-[a-z0-9]+)*)/g)].map((m) => m[1]));
+/** پیشوند کلاس → فایلی که ریشهٔ آن کلاس در آن تعریف شده */
+const CLASS_FILE = {};
+for (const [file, css] of Object.entries(CSS_FILES)) {
+  for (const m of stripComments(css).matchAll(/(?:^|[},])\s*(?:@[^{]+\{\s*)?\.k-([a-z0-9]+(?:-[a-z0-9]+)*)(?=[\s{,:.>\[]|$)/gm)) CLASS_FILE[m[1]] ??= file;
+}
+for (const file of Object.keys(CSS_FILES)) if (blocksIn(stripComments(CSS_FILES[file])).has(file)) CLASS_FILE[file] = file;
+
+/** کد یک ماژول همراه هر چه import می‌کند؛ رشته‌های کلاس و تگ‌های درونی از آن پیدا می‌شود */
+const moduleCache = {};
+function moduleSource(name, seen = new Set()) {
+  if (seen.has(name)) return "";
+  seen.add(name);
+  const src = (moduleCache[name] ??= readFileSync(join(ELEMENTS_DIST, `${name}.js`), "utf8"));
+  return src + [...src.matchAll(/from\s*["']\.\/([\w-]+)\.js["']/g)].map((m) => moduleSource(m[1], seen)).join("\n");
+}
+/** states.css حالت‌های مشترک (بارگذاری، خطا) است و همیشه لازم است */
+const ALWAYS = ["states"];
+function cssMap(list) {
+  const direct = {};
+  const filesOf = (text) => [...blocksIn(text)].map((b) => CLASS_FILE[b] ?? CLASS_FILE[b.replace(/-[a-z0-9]+$/, "")]).filter(Boolean);
+  for (const d of list) direct[d.tag] = new Set(filesOf(moduleSource(d.module)));
+  const out = {};
+  for (const d of list) {
+    const own = JSON.stringify(d.struct) + d.content;
+    const set = new Set([...direct[d.tag], ...filesOf(own)]);
+    for (const [, tag] of (own + moduleSource(d.module)).matchAll(/<(kashi-[a-z-]+)/g)) for (const f of direct[tag] ?? []) set.add(f);
+    // یک فایل CSS گاهی روی کلاس فایل دیگری سوار است (k-btn داخل اسلایدر)
+    out[d.tag] = [...new Set([...set, ...ALWAYS])].sort();
+  }
+  return out;
+}
+/** CSS بخش‌های خود عنصر (نه هر چه ماژولش دارد)، برای اینکه زبانهٔ استایل فقط رنگ‌های مؤثر را نشان دهد */
+const ownCss = (tag) => {
+  const d = defs.find((x) => x.tag === tag);
+  const files = new Set(partsFor(d.slug).flatMap(([, sel]) => [...blocksIn(sel)]).map((b) => CLASS_FILE[b]).filter(Boolean));
+  return files.size ? [...files].map((f) => stripComments(CSS_FILES[f])).join("\n") : null;
+};
+const tokensOf = (tag) => {
+  const css = ownCss(tag);
+  return Object.entries(TOKENS).filter(([, [, vars]]) => css === null || vars.some((v) => css.includes(v))).map(([id]) => id);
+};
+const scaleOf = (tag) => {
+  const css = ownCss(tag) ?? "--k-radius --k-text --k-control";
+  return [/--k-radius/.test(css) && "radius", /--k-(control|space)/.test(css) && "density", /--k-(text-(xs|sm|md|lg|xl|\d)|type-)/.test(css) && "text"].filter(Boolean);
+};
 
 // ---------- PHP ----------
 
@@ -135,30 +224,76 @@ const php = (v, ind = "") => {
 const raw = (s) => ({ __raw: s });
 const HEADER = "<?php\n/**\n * Generated by apps/wordpress/scripts/build.mjs from @kashi-ui/elements/manifest.json. Do not edit by hand.\n *\n * @package Kashi\n */\n\n// phpcs:ignoreFile\n\ndefined( 'ABSPATH' ) || exit;\n\n";
 
+/** «English|فارسی» → __( 'English', 'kashi' ) و فارسی‌اش برای فایل ترجمه */
+const schemaFa = {};
+const T = (pair) => {
+  const i = pair.indexOf("|");
+  const [en, faText] = [pair.slice(0, i), pair.slice(i + 1)];
+  if (i < 0 || !en || !faText) throw new Error(`schema.mjs: متن دوزبانه نیست: ${pair}`);
+  schemaFa[en] ??= faText;
+  return raw(`__( ${php(en)}, 'kashi' )`);
+};
+const optionLabel = (o, own) => (own?.[o] ? T(own[o]) : OPTION_LABELS[o] ? T(OPTION_LABELS[o]) : o);
+const fieldPhp = (x) => ({
+  type: x.type,
+  label: T(x.label),
+  ...(x.help ? { help: T(x.help) } : {}),
+  ...(x.default !== undefined ? { default: typeof x.default === "number" ? String(x.default) : x.default } : {}),
+  ...(x.options ? { options: Object.fromEntries(x.options.map((o) => [o, x.raw ? o : optionLabel(o, x.optionLabels)])) } : {}),
+});
+const fieldsPhp = (fs) => Object.fromEntries(Object.entries(fs).map(([k, x]) => [k, fieldPhp(x)]));
+const structPhp = (parts) =>
+  Object.fromEntries(
+    parts.map(({ id, label, fields, extra, ...p }) => [
+      id,
+      { ...Object.fromEntries(Object.entries(p).filter(([, v]) => v !== undefined)), label: T(label), fields: fieldsPhp(fields), ...(extra ? { extra: fieldsPhp(extra) } : {}) },
+    ]),
+  );
+
 rmSync(join(PLUGIN, "generated"), { recursive: true, force: true });
-mkdirSync(join(PLUGIN, "generated"), { recursive: true });
-const elementsPhp = Object.fromEntries(
-  defs.map((d) => [
-    d.tag,
-    {
-      tag: d.tag,
-      slug: d.slug,
-      name: d.name,
-      module: d.module,
-      title: raw(`__( ${php(d.titleEn)}, 'kashi' )`),
-      summary: d.summary,
-      docs: d.docs,
-      attributes: d.attributes,
-      properties: d.properties,
-      model: d.model,
-      content: d.content,
-    },
-  ]),
-);
+mkdirSync(join(PLUGIN, "generated/elements"), { recursive: true });
+const cssOf = cssMap(defs);
 writeFileSync(
-  join(PLUGIN, "generated/elements.php"),
-  HEADER + `/* Elements in @kashi-ui/elements ${manifest.version}: ${defs.length} */\nreturn ${php(elementsPhp)};\n`,
+  join(PLUGIN, "generated/index.php"),
+  HEADER +
+    `/* Elements in @kashi-ui/elements ${manifest.version}: ${defs.length} */\nreturn ${php(
+      Object.fromEntries(defs.map((d) => [d.tag, { slug: d.slug, title: raw(`__( ${php(d.titleEn)}, 'kashi' )`), group: d.group, attrs: Object.keys(d.attributes).join(" "), css: cssOf[d.tag].join(" ") }])),
+    )};\n`,
 );
+writeFileSync(join(PLUGIN, "generated/css.php"), HEADER + `/* CSS class prefix → file in assets/vendor/css/c/ */\nreturn ${php(CLASS_FILE)};\n`);
+writeFileSync(
+  join(PLUGIN, "generated/groups.php"),
+  HEADER + `return ${php(Object.fromEntries(Object.entries(GROUPS).map(([id, g]) => [id, { label: T(g.label), help: T(g.help) }])))};\n`,
+);
+for (const d of defs) {
+  writeFileSync(
+    join(PLUGIN, `generated/elements/${d.slug}.php`),
+    HEADER +
+      `return ${php({
+        tag: d.tag,
+        slug: d.slug,
+        name: d.name,
+        module: d.module,
+        group: d.group,
+        icon: d.icon,
+        title: raw(`__( ${php(d.titleEn)}, 'kashi' )`),
+        summary: d.summary,
+        docs: d.docs,
+        attributes: Object.fromEntries(
+          Object.entries(d.attributes).map(([a, x]) => [
+            a,
+            { type: x.type, label: x.label ? T(x.label) : a, ...(x.options ? { options: Object.fromEntries(x.options.map((o) => [o, o === "" ? "" : optionLabel(o)])) } : {}), default: x.default, help: x.help, ...(x.technical ? { technical: true } : {}), ...(x.built ? { built: true } : {}) },
+          ]),
+        ),
+        properties: d.properties,
+        model: d.model,
+        content: d.content,
+        struct: structPhp(d.struct),
+        style: { tokens: tokensOf(d.tag), scale: scaleOf(d.tag), parts: partsFor(d.slug).map(([label, selector, caps, active]) => ({ label: T(label), selector, caps: caps + (caps.includes("p") && FIXED_HEIGHT.test(selector) ? "x" : ""), ...(active ? { active } : {}) })) },
+      })};\n`,
+  );
+}
+writeFileSync(join(PLUGIN, "generated/tokens.php"), HEADER + `return ${php(Object.fromEntries(Object.entries(TOKENS).map(([id, [label, vars]]) => [id, { label: T(label), vars }])))};\n`);
 writeFileSync(
   join(PLUGIN, "generated/elementor-widgets.php"),
   HEADER +
@@ -218,19 +353,83 @@ function scopeCss(css) {
 const tokens = readFileSync(join(cssDist, "tokens.css"), "utf8");
 const base = scopeCss(readFileSync(join(cssDist, "base.css"), "utf8"));
 if (/(^|[\s,}])(body|html)\s*[,{]/.test(base.replace(/:where\([^)]*\)/g, ""))) throw new Error("base.css: قاعدهٔ سراسری بدون محدوده ماند");
-const components = readdirSync(join(cssDist, "components"))
-  .filter((f) => f.endsWith(".css"))
-  .sort()
-  .map((f) => readFileSync(join(cssDist, "components", f), "utf8"))
-  .join("\n");
-const layer = (n, c) => `@layer kashi.${n} {\n${c}\n}\n`;
-writeFileSync(
-  join(vendor, "css/kashi-wp.css"),
-  `/* @kashi-ui/css ${manifest.version} برای وردپرس: پایه فقط داخل عنصرهای کاشی؛ ساختگی با apps/wordpress/scripts/build.mjs */\n@layer kashi.tokens, kashi.base, kashi.components;\n` +
-    layer("tokens", tokens) +
-    layer("base", base) +
-    layer("components", components),
-);
+/**
+ * رنگ برند سایت یا یک ویجت (--kashi-wp-brand) به همهٔ پله‌های برند تبدیل می‌شود. پلهٔ ۶۰۰ خود رنگ است، چون دکمه‌ها و
+ * بخش‌های پررنگ از آن پله‌اند؛ پس رنگی که کاربر انتخاب می‌کند دقیقاً همان دیده می‌شود.
+ */
+const BRAND_MIX = { 50: "white 92%", 100: "white 84%", 200: "white 68%", 300: "white 48%", 400: "white 28%", 500: "white 12%", 600: "", 700: "black 14%", 800: "black 30%", 900: "black 45%", 950: "black 62%" };
+const brandScale = Object.entries(BRAND_MIX).map(([k, mix]) => `--k-brand-${k}: ${mix ? `color-mix(in oklab, var(--kashi-wp-brand), ${mix})` : "var(--kashi-wp-brand)"};`).join(" ");
+/** متغیرهایی که در :root از ضریب گردی، تراکم و اندازهٔ متن ساخته می‌شوند؛ برای تغییر در یک ویجت باید همان‌جا دوباره حساب شوند */
+const rootVars = [...tokens.matchAll(/^ {2}(--k-[\w-]+):\s*([^;]+);/gm)].filter((m) => m.index < tokens.indexOf('[data-theme="dark"]'));
+const scaled = new Set(["--k-radius-factor", "--k-density", "--k-text-scale"]);
+const derived = [];
+for (let grew = true; grew; ) {
+  grew = false;
+  for (const [, name, value] of rootVars) if (!scaled.has(name) && [...scaled].some((v) => value.includes(`var(${v})`))) { scaled.add(name); derived.push(`${name}: ${value};`); grew = true; }
+}
+const wpTokens = `.kashi-brand { ${brandScale} }
+.kashi-brand, .kashi-brand [data-theme] { --k-chart-1: var(--k-brand-600); }
+.kashi-dark-text { --k-text-on-brand: #0b0d12; }
+.kashi-scaled { ${derived.join(" ")} }
+`;
+/**
+ * پوسته‌های وردپرس و المنتور روی button، input، table و عنوان‌ها استایل بدون لایه می‌گذارند و هر چه در @layer باشد به آن می‌بازد
+ * (دکمه‌ها رنگ و قاب پوسته را می‌گرفتند). پس اینجا لایه‌ای نیست و هر سلکتور با :not(#_) قوی می‌شود؛ ترتیب درونی کاشی همان می‌ماند:
+ *   ۱ بازگشت عنصرهای کاشی به حالت خام مرورگر · ۲ پایه · ۳ کامپوننت‌ها · زبانهٔ استایل المنتور از همه بالاتر است (class-kashi-elementor-widget.php)
+ */
+const splitSelectors = (sel) => {
+  const out = [""];
+  let depth = 0;
+  for (const ch of sel) {
+    if (ch === "(" || ch === "[") depth++;
+    if (ch === ")" || ch === "]") depth--;
+    if (ch === "," && !depth) out.push("");
+    else out[out.length - 1] += ch;
+  }
+  return out.map((x) => x.trim());
+};
+const boostSelector = (sel, boost) => {
+  const type = sel.match(/^(\*|[a-zA-Z][\w-]*)/)?.[0] ?? "";
+  return type + boost + sel.slice(type.length);
+};
+function strong(css, boost) {
+  const clean = stripComments(css);
+  let out = "";
+  let i = 0;
+  while (i < clean.length) {
+    const open = clean.indexOf("{", i);
+    if (open < 0) break;
+    const head = clean.slice(i, open).trim();
+    let depth = 1;
+    let j = open + 1;
+    for (; j < clean.length && depth; j++) depth += clean[j] === "{" ? 1 : clean[j] === "}" ? -1 : 0;
+    const inner = clean.slice(open + 1, j - 1);
+    if (/^@(media|supports|container)/.test(head)) out += `${head} {${strong(inner, boost)}}\n`;
+    else if (head.startsWith("@")) out += `${head} {${inner}}\n`;
+    else out += `${splitSelectors(head).map((x) => boostSelector(x, boost)).join(", ")} {${inner}}\n`;
+    i = j;
+  }
+  return out;
+}
+const RAW = `${SCOPE} :where([class^="k-"], [class*=" k-"], :is(.k-table, .k-invoice, .k-calendar__grid, .k-diff__table, .k-sr-only) :is(table, thead, tbody, tfoot, tr, th, td, caption, dl, dt, dd), summary.k-accordion__trigger):where(:not(svg, svg *, img, iframe, video, canvas))`;
+const wpBase =
+  strong(`${RAW} { all: revert; }`, ":not(#_)") +
+  strong(base, ":not(#_)") +
+  // body کاشی در وردپرس نیست؛ رنگ و قلم متن از ریشهٔ هر کامپوننت می‌آید
+  `${SCOPE} { color: var(--k-text-primary); font-family: var(--k-type-body-family); font-size: var(--k-type-body-size); line-height: var(--k-type-body-leading); }\n`;
+/** توضیح‌ها و فاصله‌های اضافه حذف می‌شوند؛ رشته‌ها و url() دست نمی‌خورند و چیزی بازنویسی نمی‌شود */
+const min = (css) =>
+  css
+    .split(/("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|\/\*[\s\S]*?\*\/)/)
+    .map((x, i) => (i % 2 ? (x.startsWith("/*") ? "" : x) : x.replace(/\s+/g, " ").replace(/ ?([{};]) ?/g, "$1").replace(/, /g, ",").replace(/;}/g, "}")))
+    .join("");
+const NOTE = `/* @kashi-ui/css ${manifest.version} برای وردپرس؛ ساختگی با apps/wordpress/scripts/build.mjs */\n`;
+const core = tokens + wpBase + wpTokens;
+const componentCss = (css) => strong(css, ":not(#_#_)");
+writeFileSync(join(vendor, "css/kashi-core.css"), NOTE + min(core));
+mkdirSync(join(vendor, "css/c"), { recursive: true });
+for (const [name, css] of Object.entries(CSS_FILES)) writeFileSync(join(vendor, `css/c/${name}.css`), min(componentCss(css)));
+writeFileSync(join(vendor, "css/kashi-wp.css"), NOTE + min(componentCss(Object.values(CSS_FILES).join("\n"))));
 
 // ---------- اعتبارسنج‌های PHP (ports/php) ----------
 
@@ -262,7 +461,7 @@ walk(PLUGIN);
 
 const handFa = JSON.parse(readFileSync(here("i18n/fa_IR.json"), "utf8"));
 const genFa = Object.fromEntries(defs.map((d) => [d.titleEn, d.titleFa]));
-const fa = { ...genFa, ...handFa };
+const fa = { ...schemaFa, ...genFa, ...handFa };
 const missing = [...strings.keys()].filter((s) => !fa[s]);
 
 // عنوان بلوک و ویجت باید نام کوتاه کامپوننت باشد، نه تکه‌ای از توضیح مستندات (مثل «۳۱ استان» یا «فیلد متنی که…»).
@@ -327,6 +526,6 @@ writeFileSync(join(lang, "kashi-fa_IR.mo"), mo(used));
 
 writeFileSync(
   here("build-report.json"),
-  JSON.stringify({ version: manifest.version, elements: defs.length, strings: strings.size, untranslated: missing, titles }, null, 2) + "\n",
+  JSON.stringify({ version: manifest.version, elements: defs.length, strings: strings.size, untranslated: missing, titles, css: cssOf }, null, 2) + "\n",
 );
 console.log(`wordpress: ${defs.length} elements → blocks, shortcodes and Elementor widgets; ${strings.size} strings${missing.length ? `, ${missing.length} without Persian (see build-report.json)` : ", all translated to Persian"}`);

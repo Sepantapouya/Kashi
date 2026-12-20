@@ -72,7 +72,7 @@ kashi_demo_page(
 			'caption'    => 'سفارش‌ها',
 			'kashiProps' => wp_json_encode(
 				array(
-					'columns' => array( array( 'key' => 'name', 'label' => 'نام' ), array( 'key' => 'city', 'label' => 'شهر' ) ),
+					'columns' => array( array( 'key' => 'name', 'header' => 'نام' ), array( 'key' => 'city', 'header' => 'شهر' ) ),
 					'rows'    => array( array( 'name' => 'سارا', 'city' => 'تبریز' ), array( 'name' => 'رضا', 'city' => 'شیراز' ) ),
 				),
 				JSON_UNESCAPED_UNICODE
@@ -161,6 +161,87 @@ if ( did_action( 'elementor/loaded' ) ) {
 			'_elementor_template_type' => 'wp-page',
 			'_elementor_version'       => defined( 'ELEMENTOR_VERSION' ) ? ELEMENTOR_VERSION : '3.0.0',
 			'_elementor_data'          => wp_slash( wp_json_encode( $data ) ),
+		)
+	);
+}
+
+// Every widget with its default fields, plus one saved before the code-free fields existed and one with Style settings.
+if ( did_action( 'elementor/loaded' ) && class_exists( 'Kashi_Registry' ) ) {
+	$kashi_widget = static function ( $id, $type, $settings = array() ) {
+		return array(
+			'id'         => $id,
+			'elType'     => 'widget',
+			'widgetType' => $type,
+			'settings'   => $settings,
+			'elements'   => array(),
+		);
+	};
+	$kashi_page = static function ( $slug, $title, $widgets ) {
+		$data = array(
+			array(
+				'id'       => substr( md5( $slug ), 0, 7 ),
+				'elType'   => 'section',
+				'settings' => array(),
+				'elements' => array(
+					array(
+						'id'       => substr( md5( $slug . 'c' ), 0, 7 ),
+						'elType'   => 'column',
+						'settings' => array( '_column_size' => 100 ),
+						'elements' => $widgets,
+						'isInner'  => false,
+					),
+				),
+				'isInner'  => false,
+			),
+		);
+		kashi_demo_page(
+			$slug,
+			$title,
+			'',
+			array(
+				'_elementor_edit_mode'     => 'builder',
+				'_elementor_template_type' => 'wp-page',
+				'_elementor_version'       => ELEMENTOR_VERSION,
+				'_elementor_data'          => wp_slash( wp_json_encode( $data ) ),
+			)
+		);
+	};
+	$all = array();
+	foreach ( array_keys( Kashi_Registry::index() ) as $i => $tag ) {
+		$all[] = $kashi_widget( sprintf( 'ka%05d', $i ), $tag );
+	}
+	$kashi_page( 'kashi-all', 'همهٔ ویجت‌ها', $all );
+	$kashi_page(
+		'kashi-style',
+		'استایل و سازگاری',
+		array(
+			$kashi_widget( 'kold001', 'kashi-accordion', array( 'kashi_content' => '<details open><summary>قدیمی</summary>متن قدیمی</details>' ) ),
+			$kashi_widget( 'kold002', 'kashi-pie-chart', array( 'kashi_data' => '[{"label":"قدیمی","value":7}]' ) ),
+			$kashi_widget(
+				'ksty001',
+				'kashi-button',
+				array(
+					'kashi_f_body_body'   => 'قرمز',
+					'kashi_variant'       => 'primary',
+					'kashi_s_brand'         => '#d11111',
+					'kashi_p0_bg_hover'   => '#0000ff',
+					'kashi_p0_p'          => array( 'unit' => 'px', 'top' => '20', 'right' => '40', 'bottom' => '20', 'left' => '40', 'isLinked' => false ),
+					'kashi_s_scale_radius'  => array( 'unit' => 'x', 'size' => 0 ),
+				)
+			),
+			$kashi_widget(
+				'ksty002',
+				'kashi-accordion',
+				array(
+					'kashi_f_items'   => array(
+						array( '_id' => 'a1', 'title' => 'سؤال من', 'content' => '<p>جواب <strong>من</strong></p>', 'open' => 'yes' ),
+						array( '_id' => 'a2', 'title' => 'سؤال دوم "نقل"', 'content' => 'جواب دوم' ),
+					),
+					'kashi_p0_color' => '#123456',
+				)
+			),
+			$kashi_widget( 'ksty003', 'kashi-gantt', array( 'kashi_f_items' => array( array( '_id' => 'g1', 'name' => 'کار شمسی', 'start' => '۱۴۰۵/۰۹/۰۱', 'end' => '1405/09/10', 'progress' => '۵۰' ) ) ) ),
+			$kashi_widget( 'ksty004', 'kashi-data-table', array( 'kashi_f_rows_paste' => "رضا\tیزد\t۱۲۰\nمینا\tقم\t۹۵" ) ),
 		)
 	);
 }

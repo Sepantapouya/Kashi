@@ -23,9 +23,10 @@ final class Kashi_Renderer {
 	 * @param string $content Inner HTML.
 	 * @param string $props   JSON object of JavaScript-only properties (columns, rows, options…).
 	 * @param array  $extra   Extra attributes for the element itself (class, id).
+	 * @param bool   $built   Whether $content comes from Kashi_Composer, which has already escaped it.
 	 * @return string
 	 */
-	public static function render( $tag, array $values, $content = '', $props = '', array $extra = array() ) {
+	public static function render( $tag, array $values, $content = '', $props = '', array $extra = array(), $built = false ) {
 		$def = Kashi_Registry::get( $tag );
 		if ( ! $def ) {
 			return '';
@@ -39,6 +40,13 @@ final class Kashi_Renderer {
 			if ( 'boolean' === $attr['type'] ) {
 				if ( self::truthy( $value ) ) {
 					$html .= ' ' . $name;
+				}
+				continue;
+			}
+			if ( 'onoff' === $attr['type'] ) {
+				// On by itself; only attr="false" turns it off.
+				if ( '' !== $value && ! self::truthy( $value ) ) {
+					$html .= ' ' . $name . '="false"';
 				}
 				continue;
 			}
@@ -62,23 +70,29 @@ final class Kashi_Renderer {
 				$html .= ' ' . $name . '="' . esc_attr( $extra[ $name ] ) . '"';
 			}
 		}
-		$theme = Kashi_Settings::get( 'theme' );
-		$html .= ' data-theme="' . esc_attr( 'dark' === $theme ? 'dark' : 'light' ) . '"';
-		if ( 'auto' === $theme ) {
-			$html .= ' data-kashi-auto-theme';
-		}
-		$json = self::props( $def, $props );
+		$html .= self::theme_attrs();
+		$json  = self::props( $def, $props );
 		if ( '' !== $json ) {
 			$html .= ' data-kashi-props="' . esc_attr( $json ) . '"';
 		}
 		$html .= '>';
 		if ( '' !== (string) $content ) {
-			$html .= wp_kses( (string) $content, Kashi_Registry::allowed_html() );
+			$html .= $built ? (string) $content : wp_kses( (string) $content, Kashi_Registry::allowed_html() );
 		}
 		$html .= '</' . $tag . '>';
 
-		Kashi_Assets::enqueue();
+		Kashi_Assets::enqueue( Kashi_Registry::css_files( $tag, (string) $content ) );
 		return $html;
+	}
+
+	/**
+	 * Theme attributes of every Kashi root.
+	 *
+	 * @return string
+	 */
+	public static function theme_attrs() {
+		$theme = Kashi_Settings::get( 'theme' );
+		return ' data-theme="' . esc_attr( 'dark' === $theme ? 'dark' : 'light' ) . '"' . ( 'auto' === $theme ? ' data-kashi-auto-theme' : '' );
 	}
 
 	/**

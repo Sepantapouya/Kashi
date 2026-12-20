@@ -32,6 +32,22 @@ final class Kashi_Blocks {
 	}
 
 	/**
+	 * Default of one attribute. "onoff" attributes are strings: '' is on and 'false' is off, as older posts saved them.
+	 *
+	 * @param array $attr Attribute definition.
+	 * @return bool|string
+	 */
+	private static function default_of( $attr ) {
+		if ( 'boolean' === $attr['type'] ) {
+			return (bool) $attr['default'];
+		}
+		if ( 'onoff' === $attr['type'] ) {
+			return $attr['default'] ? '' : 'false';
+		}
+		return (string) $attr['default'];
+	}
+
+	/**
 	 * Block attribute types for an element: the element's attributes plus inner HTML and JSON properties.
 	 *
 	 * @param array $def Element definition.
@@ -42,7 +58,7 @@ final class Kashi_Blocks {
 		foreach ( $def['attributes'] as $name => $attr ) {
 			$attrs[ $name ] = array(
 				'type'    => 'boolean' === $attr['type'] ? 'boolean' : 'string',
-				'default' => 'boolean' === $attr['type'] ? (bool) $attr['default'] : (string) $attr['default'],
+				'default' => self::default_of( $attr ),
 			);
 		}
 		$attrs['kashiContent'] = array(
@@ -57,9 +73,59 @@ final class Kashi_Blocks {
 	}
 
 	/**
+	 * Whether this request may open the block editor, so the full definitions are needed.
+	 *
+	 * @return bool
+	 */
+	private static function in_editor() {
+		if ( is_admin() || ( defined( 'WP_CLI' ) && WP_CLI ) ) {
+			return true;
+		}
+		$uri = isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
+		return false !== strpos( $uri, '/' . rest_get_url_prefix() . '/' ) || false !== strpos( $uri, 'rest_route=' );
+	}
+
+	/**
+	 * Visitors' pages: every block by name only. render() reads the definition of the ones on the page.
+	 */
+	private static function register_light() {
+		foreach ( Kashi_Registry::index() as $tag => $item ) {
+			register_block_type(
+				'kashi/' . $item['slug'],
+				array(
+					'api_version'     => 3,
+					'supports'        => self::supports( $tag ),
+					'render_callback' => static function ( $attributes ) use ( $tag ) {
+						return Kashi_Blocks::render( $tag, $attributes );
+					},
+				)
+			);
+		}
+	}
+
+	/**
+	 * What a block supports. Blocks of a group that is off stay registered but leave the inserter.
+	 *
+	 * @param string $tag Element tag.
+	 * @return array
+	 */
+	private static function supports( $tag ) {
+		return array(
+			'html'      => false,
+			'align'     => array( 'wide', 'full' ),
+			'className' => true,
+			'inserter'  => Kashi_Registry::enabled( $tag ),
+		);
+	}
+
+	/**
 	 * Registers the editor script and every block.
 	 */
 	public static function register() {
+		if ( ! self::in_editor() ) {
+			self::register_light();
+			return;
+		}
 		$elements = Kashi_Registry::all();
 		if ( ! $elements ) {
 			return;
@@ -77,6 +143,7 @@ final class Kashi_Blocks {
 			foreach ( $def['attributes'] as $name => $attr ) {
 				$attributes[ $name ] = array(
 					'type'    => $attr['type'],
+					'label'   => $attr['label'],
 					'options' => isset( $attr['options'] ) ? $attr['options'] : array(),
 					'help'    => Kashi_Registry::help( $attr ),
 				);
@@ -99,7 +166,8 @@ final class Kashi_Blocks {
 					'blocks'  => $data,
 					'theme'   => Kashi_Settings::get( 'theme' ),
 					'strings' => array(
-						'attributes'  => __( 'Attributes', 'kashi' ),
+						'attributes'  => __( 'Settings', 'kashi' ),
+						'default'     => __( 'Default', 'kashi' ),
 						'advanced'    => __( 'Content and data', 'kashi' ),
 						'content'     => __( 'Inner HTML', 'kashi' ),
 						'contentHelp' => __( 'Children of the component, e.g. the sections of tabs or the text of a button.', 'kashi' ),
@@ -123,11 +191,7 @@ final class Kashi_Blocks {
 					'category'        => 'kashi',
 					'keywords'        => array( 'kashi', $def['slug'], $tag ),
 					'attributes'      => self::attributes( $def ),
-					'supports'        => array(
-						'html'      => false,
-						'align'     => array( 'wide', 'full' ),
-						'className' => true,
-					),
+					'supports'        => self::supports( $tag ),
 					// CSS and the components load from render(), only on pages that show a Kashi block.
 					'editor_script'   => 'kashi-blocks',
 					'render_callback' => static function ( $attributes ) use ( $tag ) {
@@ -167,6 +231,9 @@ final class Kashi_Blocks {
 		if ( ! $def ) {
 			return '';
 		}
+		// register_light() leaves the defaults to this method.
+		$attributes += wp_list_pluck( self::attributes( $def ), 'default' );
+
 		$values  = array_intersect_key( $attributes, $def['attributes'] );
 		$props   = isset( $attributes['kashiProps'] ) ? $attributes['kashiProps'] : '';
 		$content = isset( $attributes['kashiContent'] ) ? $attributes['kashiContent'] : '';

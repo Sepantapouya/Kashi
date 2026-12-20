@@ -43,6 +43,8 @@ const MODULES: [string[], () => Promise<unknown>][] = [
   [["kashi-tree-select"], () => import("./tree-select.js")],
   [["kashi-transfer-list"], () => import("./transfer.js")],
   [["kashi-filter-builder"], () => import("./filter-builder.js")],
+  [["kashi-toggle", "kashi-toggle-group", "kashi-toolbar", "kashi-menubar", "kashi-hover-card", "kashi-result", "kashi-toc"], () => import("./interaction.js")],
+  [["kashi-mention-input", "kashi-emoji-picker", "kashi-date-time-picker", "kashi-event-calendar", "kashi-diff-viewer", "kashi-json-viewer"], () => import("./compose.js")],
 ];
 
 const pending = new Set(MODULES);

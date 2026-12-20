@@ -4,7 +4,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
 const here = (p) => fileURLToPath(new URL(`../${p}`, import.meta.url));
@@ -14,11 +14,14 @@ execFileSync(process.execPath, [here("scripts/build.mjs")], { stdio: "pipe" });
 
 const manifest = JSON.parse(readFileSync(repo("packages/elements/dist/manifest.json"), "utf8"));
 const elementsPhp = readFileSync(here("kashi/generated/elementor-widgets.php"), "utf8");
-const defsPhp = readFileSync(here("kashi/generated/elements.php"), "utf8");
+const defOf = (tag) => {
+  const file = here(`kashi/generated/elements/${tag.replace(/^kashi-/, "")}.php`);
+  return existsSync(file) ? readFileSync(file, "utf8") : "";
+};
 const report = JSON.parse(readFileSync(here("build-report.json"), "utf8"));
 
 test("every element in the manifest is in the plugin (block, shortcode, widget)", () => {
-  const missing = manifest.elements.filter((e) => !defsPhp.includes(`\t'${e.tag}' => array(`)).map((e) => e.tag);
+  const missing = manifest.elements.filter((e) => !defOf(e.tag)).map((e) => e.tag);
   assert.deepEqual(missing, [], `در افزونه نیست: ${missing.join(", ")}`);
   const noWidget = manifest.elements.filter((e) => !elementsPhp.includes(`const KASHI_TAG = '${e.tag}';`)).map((e) => e.tag);
   assert.deepEqual(noWidget, [], `ویجت المنتور ندارد: ${noWidget.join(", ")}`);
@@ -28,8 +31,7 @@ test("every element in the manifest is in the plugin (block, shortcode, widget)"
 
 test("every attribute of every element becomes a control", () => {
   for (const e of manifest.elements) {
-    const start = defsPhp.indexOf(`\t'${e.tag}' => array(`);
-    const block = defsPhp.slice(start, defsPhp.indexOf("\n\t),", start));
+    const block = defOf(e.tag);
     for (const a of e.attributes) assert.ok(block.includes(`'${a}' => array(`), `${e.tag}: ${a}`);
   }
 });
@@ -76,15 +78,41 @@ test("every Persian block/widget title is a short component name, not a piece of
   for (const t of Object.values(titles)) assert.ok(po.includes(`msgstr "${t}"`), `not in kashi-fa_IR.po: ${t}`);
 });
 
-test("Kashi CSS for WordPress never styles the theme (body, headings, buttons) outside Kashi elements", () => {
-  const css = readFileSync(here("kashi/assets/vendor/css/kashi-wp.css"), "utf8");
-  const base = css.slice(css.indexOf("@layer kashi.base {") + "@layer kashi.base {".length, css.indexOf("@layer kashi.components {")).replace(/\/\*[\s\S]*?\*\//g, "");
-  assert.ok(base.length > 100);
-  for (const rule of base.matchAll(/([^{};]+)\{/g)) {
-    const selectors = rule[1].trim();
-    if (!selectors || selectors.startsWith("@")) continue;
-    for (const s of selectors.split(/,(?![^(]*\))/).map((x) => x.trim())) {
-      assert.ok(s.startsWith(".k-") || s.startsWith(":where(kashi-"), `unscoped base rule: ${s}`);
+/** سلکتورهای یک فایل CSS، بدون @media و @keyframes */
+function selectorsOf(css) {
+  const out = [];
+  const clean = css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/@(keyframes|font-face|property)[^{]*\{(?:[^{}]|\{[^{}]*\})*\}/g, "");
+  for (const [, head] of clean.matchAll(/([^{};]+)\{/g)) {
+    if (head.trim().startsWith("@")) continue;
+    let depth = 0;
+    let one = "";
+    for (const ch of head + ",") {
+      if (ch === "(") depth++;
+      if (ch === ")") depth--;
+      if (ch === "," && !depth) {
+        out.push(one.trim());
+        one = "";
+      } else one += ch;
     }
   }
+  return out;
+}
+
+test("Kashi CSS for WordPress never styles the theme (body, headings, buttons) outside Kashi elements", () => {
+  const files = ["kashi-core.css", ...readdirSync(here("kashi/assets/vendor/css/c")).map((f) => `c/${f}`)];
+  assert.ok(files.length > 80);
+  for (const f of files) {
+    for (const s of selectorsOf(readFileSync(here(`kashi/assets/vendor/css/${f}`), "utf8"))) {
+      const scoped = /[.]k-|kashi-|\[data-(kashi|theme|contrast)/.test(s) || /^:(root|host|where\(:root)/.test(s) || /^::?(view-transition|selection)/.test(s);
+      assert.ok(scoped, `${f}: unscoped rule: ${s}`);
+    }
+  }
+});
+
+test("component CSS beats theme styles on buttons, inputs and tables", () => {
+  // لایهٔ CSS همیشه به استایل بی‌لایهٔ پوسته می‌بازد؛ با @layer دکمه‌ها رنگ و قاب پوسته را می‌گرفتند.
+  for (const f of ["kashi-core.css", "c/button.css", "c/input.css", "c/table.css"]) {
+    assert.ok(!/@layer/.test(readFileSync(here(`kashi/assets/vendor/css/${f}`), "utf8")), `${f} uses @layer`);
+  }
+  assert.match(readFileSync(here("kashi/assets/vendor/css/c/button.css"), "utf8"), /:not\(#_#_\)\.k-btn\{/);
 });

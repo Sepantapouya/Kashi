@@ -14,12 +14,13 @@ Persian (Farsi) RTL design system: date pickers, national ID, mobile, card and I
 
 Kashi (کاشی) is a Persian, right-to-left design system. This plugin brings every Kashi web component to WordPress without writing code:
 
-* **Every component, three ways.** Each of the 120+ Kashi components (Jalali date picker, national ID, mobile, card number with bank logo, IBAN/Sheba, postal code, province and city pickers, tabs, dialogs, charts, data tables, OTP, countdown…) is a **block** in the editor with its options in the sidebar and a live preview, a **shortcode** such as `[kashi-date-picker label="تاریخ تحویل" holidays]`, and an **Elementor widget** in a “Kashi” category.
+* **Every component, three ways.** Each of the 120+ Kashi components (Jalali date picker, national ID, mobile, card number with bank logo, IBAN/Sheba, postal code, province and city pickers, tabs, dialogs, charts, data tables, OTP, countdown…) is a **block** in the editor with its options in the sidebar and a live preview, a **shortcode** such as `[kashi-date-picker label="تاریخ تحویل" holidays]`, and an **Elementor widget** in one of the “Kashi” categories.
+* **No code in Elementor.** Accordions, tabs, tables, Kanban boards, charts, menus and lists are filled in row by row, like Elementor's own widgets; table rows can be pasted from Excel and dates can be Persian. The Style tab has colors (normal and hover), font size and weight, padding, margin, corners, border and shadow for every part.
 * **Always complete.** The plugin is generated from the list of Kashi components, so every new Kashi release brings its new components to WordPress automatically.
 * **Forms with server-side checks.** Persian fields for **Contact Form 7** (`[kashi_national_id* nid "کد ملی"]`, `[kashi_mobile*]`, `[kashi_card]`, `[kashi_iban]`, `[kashi_postal_code]`, `[kashi_date]`, `[kashi_province]`, `[kashi_city]`…) and **Elementor Pro forms**. Values are checked on the server with the same rules as in the browser (check digits, Luhn, IBAN, Jalali dates).
 * **WooCommerce.** Optional national ID at checkout, Kashi mobile and postal code fields checked on the server, a searchable city list for the chosen province, and Persian (Jalali) dates on the orders screen. Each one is a switch in Settings → Kashi.
 * **Light, dark and your brand.** Pick light, dark or the visitor's device setting, your brand color (or Elementor's primary global color), and the Kashi font, Vazirmatn or your theme's font.
-* **Light on pages.** CSS and JavaScript load only on pages that show a Kashi component, and the code of each component downloads only when it is on the page. Everything ships inside the plugin; nothing is loaded from another site.
+* **Light on pages.** CSS and JavaScript load only on pages that show a Kashi component, and the CSS and code of each component download only when it is on the page. Groups you do not need (charts, payment, work…) can be switched off in Settings → Kashi, which makes the editors lighter. Everything ships inside the plugin; nothing is loaded from another site.
 
 Documentation: https://kashi.sepantapouya.com/docs/wordpress/
 
@@ -37,7 +38,7 @@ Kashi components keep their styles to themselves and never restyle your theme, s
 
 = How do I pass a list (table rows, chart data, select options)? =
 
-In the block sidebar or the Elementor panel, open “Content and data” and write a JSON object under “JavaScript properties”, for example `{"options":[{"value":"1","label":"یک"}]}`. Shortcodes cannot contain square brackets, so use a block or a widget for lists.
+In Elementor, add rows in the Content tab. In the block sidebar, open “Content and data” and write a JSON object under “JavaScript properties”, for example `{"options":[{"value":"1","label":"یک"}]}`. Shortcodes cannot contain square brackets, so use a block or a widget for lists.
 
 = Which checkout does WooCommerce use? =
 
