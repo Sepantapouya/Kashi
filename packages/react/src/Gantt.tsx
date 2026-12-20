@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faGantt } from "@kashi-ui/persian";
 import { validDate } from "./utils.js";
+import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface GanttTask {
   id: string;
@@ -51,7 +52,11 @@ const diffDays = (a: Date, b: Date) => Math.round((midnight(b).getTime() - midni
  * نمودار گانت با تقویم شمسی: سرستون ماه و روز شمسی، جمعه و تعطیلات رسمی، خط امروز، وابستگی کارها و پیشرفت هر کار.
  * نوارها با ماوس و لمس جابه‌جا و کشیده می‌شوند و با کیبورد هم (جهت‌ها جابه‌جا، Shift + جهت طول).
  */
-export function Gantt({ tasks: allTasks, label, from, to, today: todayProp, onTaskChange, onTaskClick, holidays = true, taskHeader, className }: GanttProps) {
+export function Gantt(props: GanttProps) {
+  return <ClockBoundary fixed={props.today !== undefined}><GanttView {...props} /></ClockBoundary>;
+}
+
+function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskChange, onTaskClick, holidays = true, taskHeader, className }: GanttProps) {
   // کاری با تاریخ شروع یا پایان نامعتبر کنار گذاشته می‌شود؛ وگرنه نوار و بازهٔ نمودار NaN می‌شد
   const tasks = allTasks.filter((t) => validDate(t.start) && validDate(t.end));
   const M = useMessages({ common: faCommon, gantt: faGantt });

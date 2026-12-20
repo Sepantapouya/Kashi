@@ -7,6 +7,7 @@ import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faBusinessHours, faCommon } from "@kashi-ui/persian";
 import { TimeInput } from "./TimeInput.js";
 import { toFaDigits } from "@kashi-ui/persian";
+import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface WeekdayPickerProps {
   /** روزهای انتخاب‌شده؛ ۰ شنبه … ۶ جمعه */
@@ -67,7 +68,11 @@ export interface BusinessHoursProps {
 }
 
 /** ساعت کاری هفتگی: هر روز باز یا تعطیل، با یک یا چند بازهٔ ساعت؛ برای فروشگاه، مطب و نوبت‌دهی */
-export function BusinessHours({
+export function BusinessHours(props: BusinessHoursProps) {
+  return <ClockBoundary fixed={props.now !== undefined}><BusinessHoursView {...props} /></ClockBoundary>;
+}
+
+function BusinessHoursView({
   value, defaultValue, onChange, label, step = 30, maxRanges = 3, summary = true, now, name, digits, disabled, className,
 }: BusinessHoursProps) {
   const M = useMessages({ businessHours: faBusinessHours, common: faCommon });

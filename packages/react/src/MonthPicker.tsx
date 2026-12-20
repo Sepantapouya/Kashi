@@ -5,6 +5,7 @@ import { JALALI_MONTHS, toFaDigits, toJalali } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faMonthPicker } from "@kashi-ui/persian";
+import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface JalaliMonth {
   year: number;
@@ -34,7 +35,11 @@ const Arrow = ({ next }: { next?: boolean }) => (
 );
 
 /** انتخاب ماه و سال شمسی، برای گزارش ماهانه یا تاریخ انقضای کارت؛ ↑↓←→ بین ماه‌ها و PageUp/PageDown بین سال‌ها */
-export function MonthPicker({ value, defaultValue = null, onChange, min, max, digits, "aria-label": ariaLabel, className, labels = {} }: MonthPickerProps) {
+export function MonthPicker(props: MonthPickerProps) {
+  return <ClockBoundary><MonthPickerView {...props} /></ClockBoundary>;
+}
+
+function MonthPickerView({ value, defaultValue = null, onChange, min, max, digits, "aria-label": ariaLabel, className, labels = {} }: MonthPickerProps) {
   const M = useMessages({ monthPicker: faMonthPicker });
   const { digits: D, months: MONTHS } = useKashiLocale();
   digits ??= D;

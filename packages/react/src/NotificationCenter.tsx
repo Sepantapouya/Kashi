@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faNotifications } from "@kashi-ui/persian";
 import { Popover } from "./Popover.js";
+import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface NotificationItem {
   id: string;
@@ -44,7 +45,11 @@ const CheckAll = () => svg("m2.5 10.5 3 3 6-7M9 13.2l.3.3 6-7");
 const day = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
 
 /** فهرست اعلان‌ها با زبانه‌های «همه» و «خوانده‌نشده»، گروه امروز و دیروز و زمان نسبی فارسی؛ تنها یا داخل NotificationCenter */
-export function NotificationList({ items, onRead, onReadAll, onSelect, onSettings, viewAllHref, title, now, className }: NotificationListProps) {
+export function NotificationList(props: NotificationListProps) {
+  return <ClockBoundary fixed={props.now !== undefined}><NotificationListView {...props} /></ClockBoundary>;
+}
+
+function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, viewAllHref, title, now, className }: NotificationListProps) {
   const M = useMessages({ notifications: faNotifications });
   const { locale, digits, n } = useKashiLocale();
   const N = M.notifications;

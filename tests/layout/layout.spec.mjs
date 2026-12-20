@@ -20,6 +20,14 @@ for (const path of found) {
     const errors = [];
     page.on("pageerror", (e) => errors.push(`خطای JavaScript: ${e.message}`));
     page.on("response", (r) => r.status() >= 400 && errors.push(`${r.status()} ${r.url()}`));
+    // بازدیدکننده روزها پس از build می‌آید: «امروز» مرورگر با HTML ساخته‌شده فرق دارد و نباید خطای hydration بدهد
+    await page.addInitScript((ahead) => {
+      const Real = Date;
+      globalThis.Date = class extends Real {
+        constructor(...a) { a.length ? super(...a) : super(Real.now() + ahead); }
+        static now() { return Real.now() + ahead; }
+      };
+    }, (9 * 24 + 7) * 3600_000);
     await page.route((url) => url.hostname !== "127.0.0.1", (route) => route.abort());
     await page.goto(`${baseURL}/${path}${path ? "/" : ""}`, { waitUntil: "load" });
     // نمونه‌های client:visible با دیده شدن ساخته می‌شوند
@@ -32,13 +40,14 @@ for (const path of found) {
     });
     await expect(page.locator(".demo__preview astro-island[ssr]")).toHaveCount(0);
     // متنی که نباید به چشم کاربر برسد: کد قالب اجرا نشده، شیء تبدیل‌شده به متن، حرف خراب
-    errors.push(...(await page.evaluate(() => {
+    // (صفحهٔ تغییرات متن کامیت‌ها را نقل می‌کند و «NaN» آنجا موضوع کامیت است، نه عدد خراب)
+    errors.push(...(await page.evaluate((quotes) => {
       const bad = /\uFFFD|\[object \w+\]|\$\{|\bNaN\b|^undefined$/, out = [];
       const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
-      for (let n = walk.nextNode(); n; n = walk.nextNode()) if (bad.test(n.data.trim()) && !n.parentElement.closest("script, style, template, pre, code, textarea, .k-code, .sl-code")) out.push(`متن خراب: ${n.data.trim().slice(0, 80)}`);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) if (bad.test(n.data.trim()) && !(quotes && n.parentElement.closest("main")) && !n.parentElement.closest("script, style, template, pre, code, textarea, .k-code, .sl-code")) out.push(`متن خراب: ${n.data.trim().slice(0, 80)}`);
       for (const e of document.querySelectorAll("[placeholder], [aria-label], [title], [alt], input")) for (const v of [e.placeholder, e.ariaLabel, e.title, e.alt, e.value]) if (typeof v === "string" && bad.test(v)) out.push(`متن خراب در <${e.localName}>: ${v.slice(0, 80)}`);
       return out;
-    })));
+    }, /^docs\/changelog$/.test(path.replace(/\/$/, "")))));
     // لایه‌های CSS: رنگ لینک سایت نباید روی دکمه بنشیند
     errors.push(...(await page.evaluate(() => {
       const probe = document.body.appendChild(document.createElement("a"));

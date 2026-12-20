@@ -7,6 +7,7 @@ import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faScheduler } from "@kashi-ui/persian";
 import { SegmentedControl } from "./SegmentedControl.js";
 import { validDate } from "./utils.js";
+import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface SchedulerEvent {
   id: string;
@@ -86,7 +87,11 @@ function layout(list: SchedulerEvent[]) {
  * برنامهٔ هفتگی و روزانه با تقویم شمسی و شروع هفته از شنبه: رویدادها بر اساس ساعت، رویدادهای هم‌پوشان کنار هم،
  * خط «اکنون»، تعطیلات، و خانه‌های خالی که با کلیک یا کیبورد (کلیدهای جهت و Enter) رویداد تازه می‌سازند.
  */
-export function Scheduler({
+export function Scheduler(props: SchedulerProps) {
+  return <ClockBoundary fixed={props.now !== undefined}><SchedulerView {...props} /></ClockBoundary>;
+}
+
+function SchedulerView({
   events, date, defaultDate, onDateChange, view, defaultView = "week", onViewChange, startHour = 8, endHour = 20, step = 30,
   onSlotClick, onEventClick, holidays = true, now: nowProp, hourHeight = "3.5rem", className,
 }: SchedulerProps) {

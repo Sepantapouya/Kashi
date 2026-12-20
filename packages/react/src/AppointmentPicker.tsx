@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faAppointment, faCommon } from "@kashi-ui/persian";
 import { validDate } from "./utils.js";
+import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface AppointmentSlot {
   /** ساعت به شکل HH:MM */
@@ -88,7 +89,11 @@ export function appointmentSlots(
  * انتخاب نوبت: روزهای شمسی در یک ردیف (با تعداد نوبت خالی) و ساعت‌های همان روز در گروه‌های صبح، بعدازظهر و عصر.
  * جمعه‌ها و تعطیلات رسمی بسته‌اند، نوبت‌های پر و ساعت‌های گذشته غیرفعال‌اند و کلیدهای جهت بین روزها و ساعت‌ها حرکت می‌کنند.
  */
-export function AppointmentPicker({
+export function AppointmentPicker(props: AppointmentPickerProps) {
+  return <ClockBoundary><AppointmentPickerView {...props} /></ClockBoundary>;
+}
+
+function AppointmentPickerView({
   value, defaultValue = null, onChange, start, days = 7, from, to, step, booked, getSlots, closed = true,
   label, name, digits, className,
 }: AppointmentPickerProps) {
