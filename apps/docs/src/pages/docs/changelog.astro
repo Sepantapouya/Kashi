@@ -21,8 +21,11 @@ const kindOf = (v: string, i: number) => {
   return patch ? "رفع اشکال و بهبود" : "نسخهٔ تازه";
 };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-// `کد` در یادداشت‌ها
-const rich = (s: string) => esc(s).replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>');
+// `کد`، **درشت** و پیوند در یادداشت‌ها
+const rich = (s: string) => esc(s)
+  .replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\[([^\]]+)\]\((https?:[^)\s"]+|\/[^)\s"]*)\)/g, '<a href="$2">$1</a>');
 
 const headings = [
   { depth: 2, slug: "summary", text: "خلاصه" },
