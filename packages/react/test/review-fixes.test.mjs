@@ -193,3 +193,7 @@ test("Invoice: مقدار اعشاری کسر ریال نمی‌سازد و جم
   assert.match(html, /۱۰۵٬۳۰۷/);
   assert.match(html, /صد و پنج هزار و سیصد و هفت/);
 });
+
+test("PersianInput: هر ۱۶ نوع فقط با kind رسم می‌شود", () => {
+  for (const kind of Object.keys(K.PERSIAN_INPUT_LABELS)) assert.doesNotThrow(() => render(h(K.PersianInput, { kind })), kind);
+});
