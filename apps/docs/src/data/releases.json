@@ -1,12 +1,87 @@
 {
- "generated": "2026-12-22T02:28:10+03:30",
+ "generated": "2026-12-22T03:01:26+03:30",
  "totals": {
-  "commits": 734,
-  "versions": 88,
-  "added": 1307035,
+  "commits": 743,
+  "versions": 89,
+  "added": 1313054,
   "first": "2026-10-26T23:11:45+03:30"
  },
  "unreleased": [
+  {
+   "sha": "7c265bdadb5238bd04ba67aab3e4bfcbf948da13",
+   "short": "7c265bda",
+   "date": "2026-12-22T03:01:26+03:30",
+   "author": "sepantapouya",
+   "subject": "Merge remote-tracking branch 'kashi/site-redesign' into fix/site-sweep",
+   "details": [],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "10f96ee10093cb8e2d79bbc55e85ca3bedb2f3d5",
+   "short": "10f96ee1",
+   "date": "2026-12-22T03:00:40+03:30",
+   "author": "sepantapouya",
+   "subject": "fix(site): readable code and hints, reachable scroll boxes, unique ids",
+   "details": [
+    "Checked all 217 pages with axe in both themes on phone and desktop."
+   ],
+   "files": 31,
+   "added": 5737,
+   "removed": 1395
+  },
+  {
+   "sha": "11080f49d6895e17bc42a8e811df9f58cb833eb5",
+   "short": "11080f49",
+   "date": "2026-12-22T03:00:39+03:30",
+   "author": "sepantapouya",
+   "subject": "fix(css): give hint texts a readable contrast in dark theme",
+   "details": [],
+   "files": 8,
+   "added": 12,
+   "removed": 7
+  },
+  {
+   "sha": "724d7724c326b6eed740e017c2e6005086ef7de5",
+   "short": "724d7724",
+   "date": "2026-12-22T03:00:39+03:30",
+   "author": "sepantapouya",
+   "subject": "fix: show rial amounts once converted, not ten times too large",
+   "details": [
+    "Money and kashi-money converted to the display unit and then called",
+    "formatMoney without `from`, which converted again: 1,000 toman showed as",
+    "100,000 rial on screen while screen readers heard the right amount. React's",
+    "PaymentReceipt with unit=\"rial\" had it too.",
+    "Also: amounts from 10^15 up crashed Money and Invoice, and «۱۲/۵» was read",
+    "as 125."
+   ],
+   "files": 12,
+   "added": 76,
+   "removed": 13
+  },
+  {
+   "sha": "5f1a6b4defd17e49740846ba5af8741e3e993879",
+   "short": "5f1a6b4d",
+   "date": "2026-12-21T23:28:23Z",
+   "author": "github-actions[bot]",
+   "subject": "test(visual): Linux baselines",
+   "details": [],
+   "files": 1124,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "9ab9691b1b1a81c1fa69fa86858d36d146b8fe73",
+   "short": "9ab9691b",
+   "date": "2026-12-21T23:09:58Z",
+   "author": "github-actions[bot]",
+   "subject": "Merge remote-tracking branch 'origin/main' into feat/site-redesign",
+   "details": [],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
   {
    "sha": "955f135cf35e4ffe4b1af7932b9515e6c6d0b5b2",
    "short": "955f135c",
@@ -61,6 +136,32 @@
    "removed": 509
   },
   {
+   "sha": "16298af0f2385c5b2f8740d111d3ac76999757f5",
+   "short": "16298af0",
+   "date": "2026-12-22T01:13:07+03:30",
+   "author": "Sepanta Pouya",
+   "subject": "Merge pull request #131 from Sepantapouya/feat/home-redesign",
+   "details": [
+    "Feat/home redesign"
+   ],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "400653df2719f3adb3aec8361c6677977f02cc26",
+   "short": "400653df",
+   "date": "2026-12-22T00:43:03+03:30",
+   "author": "Sepanta Pouya",
+   "subject": "Merge pull request #130 from Sepantapouya/changeset-release/main",
+   "details": [
+    "نسخهٔ جدید کاشی"
+   ],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
    "sha": "c8923e1a986515b29e9f1009708916c4bfd1f2b8",
    "short": "c8923e1a",
    "date": "2026-12-22T00:38:38+03:30",
@@ -90,59 +191,92 @@
    "files": 7,
    "added": 126,
    "removed": 8
-  },
-  {
-   "sha": "03d1c5506d593ca5ac933cd5f91fbdb22ad7163f",
-   "short": "03d1c550",
-   "date": "2026-12-21T17:34:14+03:30",
-   "author": "Sepanta Pouya",
-   "subject": "Merge pull request #128 from Sepantapouya/feat/a11y-gaps",
-   "details": [
-    "feat(a11y): close the remaining accessibility report gaps"
-   ],
-   "files": 0,
-   "added": 0,
-   "removed": 0
-  },
-  {
-   "sha": "f480fe13b283a09087b5dfcc8ca24dd3cf171a1c",
-   "short": "f480fe13",
-   "date": "2026-12-21T16:51:17+03:30",
-   "author": "sepantapouya",
-   "subject": "feat(a11y): close the remaining accessibility report gaps",
-   "details": [
-    "- 1.3.1: headingLevel on Kanban, NotificationList/NotificationCenter,",
-    "Scheduler, Invoice and PaymentReceipt, heading-level on their Web",
-    "Components (sub-headings follow one level below; changing it later",
-    "retags the built headings). HeadingLevel type exported.",
-    "- 1.1.1 / 4.1.2: kashi-button and kashi-toggle with icon-only and no",
-    "label, title or text log a console warning once, like React.",
-    "- 1.3.5: Input and kashi-input set autocomplete from type (email, tel,",
-    "url); any value the developer passes, including off, wins.",
-    "ACR: 1.3.1 is now Supports; 1.1.1 and 1.3.5 remarks updated (still",
-    "partial where the developer supplies text or tokens); known gaps list",
-    "is empty and says so. Docs, element attributes, WordPress labels,",
-    "English translations, size budgets and the plugin zip are updated."
-   ],
-   "files": 40,
-   "added": 348,
-   "removed": 96
-  },
-  {
-   "sha": "72973bb9e087f04704d4b7a47851f59ce8c08b2e",
-   "short": "72973bb9",
-   "date": "2026-12-21T16:43:03+03:30",
-   "author": "Sepanta Pouya",
-   "subject": "Merge pull request #127 from Sepantapouya/changeset-release/main",
-   "details": [
-    "نسخهٔ جدید کاشی"
-   ],
-   "files": 0,
-   "added": 0,
-   "removed": 0
   }
  ],
  "versions": [
+  {
+   "version": "2.37.0",
+   "date": "2026-12-21T14:05:53Z",
+   "releaseCommit": "de6afb8a",
+   "commits": [
+    {
+     "sha": "de6afb8a0d62dc74fb7a75f4b58f5105bbc464e0",
+     "short": "de6afb8a",
+     "date": "2026-12-21T14:05:53Z",
+     "author": "github-actions[bot]",
+     "subject": "chore: version packages",
+     "details": [],
+     "files": 38,
+     "added": 194,
+     "removed": 86
+    },
+    {
+     "sha": "03d1c5506d593ca5ac933cd5f91fbdb22ad7163f",
+     "short": "03d1c550",
+     "date": "2026-12-21T17:34:14+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #128 from Sepantapouya/feat/a11y-gaps",
+     "details": [
+      "feat(a11y): close the remaining accessibility report gaps"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "f480fe13b283a09087b5dfcc8ca24dd3cf171a1c",
+     "short": "f480fe13",
+     "date": "2026-12-21T16:51:17+03:30",
+     "author": "sepantapouya",
+     "subject": "feat(a11y): close the remaining accessibility report gaps",
+     "details": [
+      "- 1.3.1: headingLevel on Kanban, NotificationList/NotificationCenter,",
+      "Scheduler, Invoice and PaymentReceipt, heading-level on their Web",
+      "Components (sub-headings follow one level below; changing it later",
+      "retags the built headings). HeadingLevel type exported.",
+      "- 1.1.1 / 4.1.2: kashi-button and kashi-toggle with icon-only and no",
+      "label, title or text log a console warning once, like React.",
+      "- 1.3.5: Input and kashi-input set autocomplete from type (email, tel,",
+      "url); any value the developer passes, including off, wins.",
+      "ACR: 1.3.1 is now Supports; 1.1.1 and 1.3.5 remarks updated (still",
+      "partial where the developer supplies text or tokens); known gaps list",
+      "is empty and says so. Docs, element attributes, WordPress labels,",
+      "English translations, size budgets and the plugin zip are updated."
+     ],
+     "files": 40,
+     "added": 348,
+     "removed": 96
+    },
+    {
+     "sha": "72973bb9e087f04704d4b7a47851f59ce8c08b2e",
+     "short": "72973bb9",
+     "date": "2026-12-21T16:43:03+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #127 from Sepantapouya/changeset-release/main",
+     "details": [
+      "نسخهٔ جدید کاشی"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    }
+   ],
+   "notes": [
+    {
+     "kind": "minor",
+     "text": "سه کمبود باقی‌ماندهٔ گزارش دسترس‌پذیری رفع شد:",
+     "sub": [
+      "**سطح عنوان (WCAG 1.3.1):** prop تازهٔ `headingLevel` در `Kanban`، `NotificationList`/`NotificationCenter`، `Scheduler`، `Invoice` و `PaymentReceipt`، و ویژگی `heading-level` در وب کامپوننت‌های همین‌ها. پیش‌فرض‌ها همان قبلی است و زیرعنوان‌ها یک سطح پایین‌تر می‌آیند. نوع `HeadingLevel` هم export شده است.",
+      "**دکمهٔ فقط‌آیکون بی‌نام (1.1.1، 4.1.2):** `<kashi-button icon-only>` و `<kashi-toggle icon-only>` بدون `label`، `title` یا متن، یک بار در کنسول هشدار می‌دهند، مثل `<Button iconOnly>` در React.",
+      "**autocomplete (1.3.5):** `Input` و `<kashi-input>` با `type` ایمیل، تلفن و نشانی وب خودشان `autocomplete` می‌گذارند (`email`، `tel`، `url`). مقداری که خودتان بدهید، حتی `off`، برنده است."
+     ],
+     "packages": [
+      "react",
+      "elements"
+     ]
+    }
+   ]
+  },
   {
    "version": "2.36.0",
    "date": "2026-12-21T12:44:56Z",

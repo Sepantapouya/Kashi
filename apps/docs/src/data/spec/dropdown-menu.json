@@ -222,29 +222,29 @@
     {
      "k": "color",
      "value": [
-      104,
-      116,
-      145,
+      83,
+      93,
+      120,
       255
      ],
      "tokens": [
-      "--k-text-quaternary"
+      "--k-text-tertiary"
      ],
      "hooks": [],
-     "source": "color: var(--k-text-quaternary)"
+     "source": "color: var(--k-text-tertiary)"
     }
    ],
    "contrast": {},
    "colors": {
     "light": {
-     "color": "#687491",
+     "color": "#535d78",
      "bg": "#f6f7f9",
-     "border": "#687491"
+     "border": "#535d78"
     },
     "dark": {
-     "color": "#687491",
+     "color": "#8792ab",
      "bg": "#101216",
-     "border": "#687491"
+     "border": "#8792ab"
     }
    }
   },
@@ -331,5 +331,5 @@
    "h": 36
   }
  },
- "bytes": 136055
+ "bytes": 132394
 }
