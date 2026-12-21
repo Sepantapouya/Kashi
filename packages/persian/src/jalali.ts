@@ -141,6 +141,8 @@ export interface FormatJalaliOptions {
 export function formatJalali(date: Date, { style = "numeric", locale = "fa", digits = locale === "en" ? "latin" : "fa" }: FormatJalaliOptions = {}): string {
   // تاریخ نامعتبر (مثلاً new Date("") از دادهٔ سرور) متن خالی می‌شود، نه خطا
   if (Number.isNaN(date.getTime())) return "";
+  // بیرون از تقویم هم همین‌طور: ۰۰۰۱-۰۱-۰۱ مقدار پیش‌فرض تاریخ در ‎.NET است و یعنی «ندارد»
+  if (date.getFullYear() < 562 || date.getFullYear() > 3797) return "";
   const { jy, jm, jd } = toJalali(date);
   const pad = (n: number) => String(n).padStart(2, "0");
   const en = locale === "en";

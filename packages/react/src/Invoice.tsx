@@ -40,9 +40,12 @@ export interface InvoiceTotals {
   payable: number;
 }
 
+/** مبلغ ردیف به واحد کامل: ۲٫۵ کیلو × ۳۳٬۳۳۳ ریال کسر ریال ندارد، و جمع ردیف‌ها با جمع کل و «به حروف» یکی می‌ماند */
+const lineTotal = (i: InvoiceItem) => Math.round(i.quantity * i.unitPrice);
+
 /** جمع‌های فاکتور: جمع ردیف‌ها، تخفیف، پایهٔ مالیات، مالیات بر ارزش افزوده (گرد به نزدیک‌ترین واحد) و مبلغ قابل پرداخت */
 export function invoiceTotals(items: InvoiceItem[], vatRate = 10): InvoiceTotals {
-  const subtotal = items.reduce((s, i) => s + i.quantity * i.unitPrice, 0);
+  const subtotal = items.reduce((s, i) => s + lineTotal(i), 0);
   const discount = items.reduce((s, i) => s + (i.discount ?? 0), 0);
   const taxable = subtotal - discount;
   const vat = Math.round((taxable * vatRate) / 100);
@@ -154,7 +157,7 @@ export function Invoice({
                 <td className="k-invoice__n">{money(it.quantity)}{it.unit && <span className="k-invoice__unit"> {it.unit}</span>}</td>
                 <td className="k-invoice__n">{money(it.unitPrice)}</td>
                 {hasDiscount && <td className="k-invoice__n">{it.discount ? money(it.discount) : "—"}</td>}
-                <td className="k-invoice__n">{money(it.quantity * it.unitPrice - (it.discount ?? 0))}</td>
+                <td className="k-invoice__n">{money(lineTotal(it) - (it.discount ?? 0))}</td>
               </tr>
             ))}
           </tbody>

@@ -127,3 +127,16 @@ test("kashi-money: ریال یک بار تبدیل می‌شود", () => {
   assert.equal(amount('<kashi-money value="1000" unit="rial" from="rial"></kashi-money>'), "۱٬۰۰۰");
   assert.equal(amount('<kashi-money value="1000" from="rial"></kashi-money>'), "۱۰۰");
 });
+
+test("تاریخ ۰۰۰۱-۰۱-۰۱ (پیش‌فرض ‎.NET) خالی است، نه خطا", () => {
+  for (const html of ['<kashi-date value="0001-01-01T00:00:00"></kashi-date>', '<kashi-relative-time datetime="0001-01-01T00:00:00"></kashi-relative-time>', '<kashi-receipt status="success" amount="1000" date="0001-01-01T00:00:00"></kashi-receipt>']) {
+    assert.doesNotMatch(mount(html).textContent, /NaN|undefined|۶۲۰/);
+  }
+});
+
+test("kashi-event-calendar: زمان سرور با منطقهٔ زمانی به ساعت کاربر تبدیل می‌شود", () => {
+  const at = (iso) => { const d = new Date(iso); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`.replace(/\d/g, (c) => "۰۱۲۳۴۵۶۷۸۹"[c]); };
+  const html = (start) => mount(`<kashi-event-calendar date="2026-11-07" events='[{"id":"1","title":"جلسه","start":"${start}"}]'></kashi-event-calendar>`).textContent;
+  assert.match(html("2026-11-07T09:00:00Z"), new RegExp(at("2026-11-07T09:00:00Z")));
+  assert.match(html("2026-11-07T09:00:00"), /۰۹:۰۰/);
+});

@@ -334,7 +334,7 @@ export function DataTable<T extends Record<string, unknown>>({
                     </td>
                   )}
                   {columns.map((c) => {
-                    const content = c.render ? c.render(r) : (r[c.key] as ReactNode);
+                    const content = c.render ? c.render(r) : Number.isNaN(r[c.key]) ? null : (r[c.key] as ReactNode);
                     const editHere = canEdit(c, r);
                     const isEditing = editing?.row === rid && editing.key === c.key;
                     const ck = `${rid}:${c.key}`;

@@ -436,7 +436,12 @@ export interface CalendarEventData {
 
 const parseWhen = (v: string | Date | undefined): Date | null => {
   if (!v) return null;
-  if (v instanceof Date) return v;
+  if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v;
+  // زمان سرور با منطقهٔ زمانی (‎…Z یا ‎+03:30) به ساعت کاربر برمی‌گردد؛ پیش‌تر منطقه نادیده گرفته می‌شد
+  if (/T.*(?:Z|[+-]\d{2}:?\d{2})$/i.test(v)) {
+    const at = new Date(v);
+    return Number.isNaN(at.getTime()) ? null : at;
+  }
   const m = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/.exec(v);
   return m ? new Date(+m[1], +m[2] - 1, +m[3], +(m[4] ?? 0), +(m[5] ?? 0)) : null;
 };

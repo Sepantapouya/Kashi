@@ -3,6 +3,7 @@
 import type { ReactNode } from "react";
 import { formatNumber, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { finite } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faMeter } from "@kashi-ui/persian";
 
@@ -29,7 +30,7 @@ export function Meter({ label, value, max = 100, warning = max * 0.8, critical =
   const { n, digits: D } = useKashiLocale();
   format ??= (x: number) => formatNumber(x, { digits: D });
   const { ok = M.meter.ok, warning: warnText = M.meter.warning, critical: critText = M.meter.critical, of } = labels;
-  const v = Math.min(max, Math.max(0, value));
+  const v = Math.min(max, Math.max(0, finite(value)));
   const status = v >= critical ? "critical" : v >= warning ? "warning" : "ok";
   const pct = Math.round((v / max) * 100);
   const text = { ok, warning: warnText, critical: critText }[status];

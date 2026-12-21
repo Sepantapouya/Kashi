@@ -9,7 +9,7 @@ import { ErrorIcon, SuccessIcon, WarningIcon } from "./icons.js";
 import { Money } from "./Money.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faBankCard, faCommon, faMoney, faReceipt } from "@kashi-ui/persian";
-import { headingTag, type HeadingLevel } from "./utils.js";
+import { headingTag, type HeadingLevel, validDate } from "./utils.js";
 
 export type ReceiptStatus = "success" | "failed" | "pending";
 
@@ -59,7 +59,7 @@ export const PaymentReceipt = forwardRef<HTMLElement, PaymentReceiptProps>(funct
     ...(trackingCode ? [[R.tracking, <span className="k-receipt__code"><span dir="ltr">{n(trackingCode)}</span><CopyButton value={trackingCode} iconOnly size="xs" variant="tertiary" labels={{ copy: R.copyTracking }} /></span>] as [ReactNode, ReactNode]] : []),
     ...(referenceId ? [[R.reference, <span dir="ltr">{n(referenceId)}</span>] as [ReactNode, ReactNode]] : []),
     ...(card ? [[R.card, <span className="k-receipt__card">{logo && <img src={logo} alt="" width={20} height={20} />}<span dir="ltr" aria-label={`${bank ? bankName(bank, locale) : R.card} ${M.bankCard.endingIn(n(card.slice(-4)))}`}>{n(`${card.slice(0, 4)}-${card.slice(4, 6)}**-****-${card.slice(-4)}`)}</span></span>] as [ReactNode, ReactNode]] : []),
-    ...(date ? [[R.date, `${formatJalali(date, { style: "long", digits: D, locale })}${M.common.list}${R.at(n(formatTime({ hours: date.getHours(), minutes: date.getMinutes() })))}`] as [ReactNode, ReactNode]] : []),
+    ...(validDate(date) ? [[R.date, `${formatJalali(date!, { style: "long", digits: D, locale })}${M.common.list}${R.at(n(formatTime({ hours: date!.getHours(), minutes: date!.getMinutes() })))}`] as [ReactNode, ReactNode]] : []),
     ...rows,
   ];
   return (
