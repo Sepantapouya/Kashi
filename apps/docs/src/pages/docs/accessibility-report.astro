@@ -3,7 +3,7 @@
 // همهٔ عددها و سطح‌ها از data/acr.mjs و data/acr-results.json می‌آیند؛ دستی چیزی ننویسید.
 import Docs from "../../layouts/Docs.astro";
 import { CRITERIA, results as r } from "../../data/acr.mjs";
-import { FA, GAPS, summarize } from "../../data/acr-text.mjs";
+import { FA, GAPS, NO_GAPS, summarize } from "../../data/acr-text.mjs";
 import { toFaDigits } from "@kashi-ui/persian";
 
 const fa = (x: number | string) => toFaDigits(String(x));
@@ -61,8 +61,10 @@ const headings = [
   <ul>{FA.fixed.map((f) => <li>{f}</li>)}</ul>
 
   <h2 id="gaps">کمبودهای شناخته‌شده</h2>
-  <p>اشکال‌هایی که در این بررسی پیدا شدند و در نسخهٔ {fa(r.version)} هنوز رفع نشده‌اند:</p>
-  <ul>{GAPS.map((g) => <li><strong dir="ltr">{g.sc}</strong> {g.fa}</li>)}</ul>
+  {GAPS.length ? <>
+    <p>اشکال‌هایی که در این بررسی پیدا شدند و در نسخهٔ {fa(r.version)} هنوز رفع نشده‌اند:</p>
+    <ul>{GAPS.map((g) => <li><strong dir="ltr">{g.sc}</strong> {g.fa}</li>)}</ul>
+  </> : <p>{NO_GAPS.fa}</p>}
 
   <h2 id="scope">خارج از دامنه</h2>
   <ul>{FA.scope.map((p) => <li set:html={md(p)} />)}</ul>

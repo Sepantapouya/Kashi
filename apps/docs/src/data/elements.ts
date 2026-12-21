@@ -1544,6 +1544,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["kashi-notification-list", "خود فهرست، مثلاً در صفحهٔ اعلان‌ها"],
     ],
     attrs: [
+      ["heading-level", "۱ تا ۶", "2", "سطح عنوان فهرست؛ گروه‌ها یک سطح پایین‌تر، تا با ساختار عنوان‌های صفحه جور شود"],
       ["items", "JSON", "", "[{ id, title, body?, time, read?, tone?, href?, image? }]"],
       ["heading", "متن", "اعلان‌ها", "عنوان فهرست"],
       ["view-all-href", "نشانی", "", "پیوند «دیدن همه»"],
@@ -1654,6 +1655,7 @@ toFaDigits("1405"); // ۱۴۰۵</template>
 </kashi-kanban>`,
     note: "کارت‌ها را بین ستون‌ها بکشید، یا با کیبورد: فاصله برداشتن، بالا و پایین در ستون، چپ و راست بین ستون‌ها، فاصله رها کردن و Escape لغو.",
     attrs: [
+      ["heading-level", "۱ تا ۶", "3", "سطح عنوان ستون‌ها، تا با ساختار عنوان‌های صفحه جور شود"],
       ["label", "متن", "تابلو", "نام تابلو برای صفحه‌خوان"],
       ["addable / add-label", "بولی / متن", "افزودن کارت", "دکمهٔ افزودن پایین هر ستون"],
       ["data-column / data-title / data-limit / data-color", "روی section", "", "شناسه، عنوان، سقف کارت و رنگ ستون"],
@@ -1666,6 +1668,7 @@ toFaDigits("1405"); // ۱۴۰۵</template>
     html: `<kashi-invoice data='{"number":"۱۴۰۵-۰۴۷","date":"2026-11-30","seller":{"name":"شرکت نرم‌افزاری کاشی","economicCode":"10380284790"},"buyer":{"name":"فروشگاه آفتاب","economicCode":"10103265743"},"items":[{"description":"طراحی رابط کاربری","quantity":40,"unit":"ساعت","unitPrice":4500000},{"description":"پیاده‌سازی","quantity":60,"unit":"ساعت","unitPrice":5000000,"discount":15000000}]}'></kashi-invoice>`,
     note: "داده با ویژگی `data` (JSON) یا `element.data`؛ تاریخ‌ها `YYYY-MM-DD`. دکمهٔ چاپ پنجرهٔ چاپ و «ذخیره به PDF» مرورگر را باز می‌کند.",
     attrs: [
+      ["heading-level", "۱ تا ۶", "2", "سطح عنوان فاکتور؛ فروشنده، خریدار و توضیحات یک سطح پایین‌تر، تا با ساختار عنوان‌های صفحه جور شود"],
       ["data", "JSON", "", "{ variant?, number, date, validUntil?, taxId?, seller, buyer, items, vatRate?, currency?, notes? }"],
       ["signatures / print-button", "false", "", "بدون جای امضا و دکمهٔ چاپ"],
     ],
@@ -1759,6 +1762,7 @@ toFaDigits("1405"); // ۱۴۰۵</template>
     html: `<kashi-scheduler date="2026-11-30" now="2026-11-30T11:20:00" start-hour="9" end-hour="17" events='[{"id":"1","title":"جلسهٔ تیم","start":"2026-11-30T10:00:00","end":"2026-11-30T11:00:00","description":"اتاق ۲"},{"id":"2","title":"دمو برای مشتری","start":"2026-12-01T13:00:00","end":"2026-12-01T14:30:00","color":"var(--k-chart-3)"}]'></kashi-scheduler>`,
     note: "خانهٔ خالی با کلیک یا Enter رویداد `kashi-slot` می‌فرستد و کلیدهای جهت بین خانه‌ها می‌روند؛ کلیک روی رویداد `kashi-event`.",
     attrs: [
+      ["heading-level", "۱ تا ۶", "2", "سطح عنوان بازهٔ زمانی، تا با ساختار عنوان‌های صفحه جور شود"],
       ["events", "JSON", "", "[{ id, title, start, end, color?, description? }]"],
       ["date / view", "YYYY-MM-DD / week | day", "امروز / week", "روز و نما"],
       ["start-hour / end-hour / step", "عدد / دقیقه", "8 / 20 / 30", "ساعت‌های جدول و طول خانه"],
@@ -1852,6 +1856,7 @@ toFaDigits("1405"); // ۱۴۰۵</template>
 </kashi-receipt>`,
     note: "محتوای خود عنصر دکمه‌های پایین رسید است.",
     attrs: [
+      ["heading-level", "۱ تا ۶", "2", "سطح عنوان رسید، تا با ساختار عنوان‌های صفحه جور شود"],
       ["status", "success | failed | pending", "success", "وضعیت"],
       ["amount / unit", "عدد / toman | rial", "— / toman", "مبلغ، با مبلغ به حروف"],
       ["heading / description", "متن", "بر اساس وضعیت", "عنوان و توضیح"],

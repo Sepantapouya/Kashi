@@ -1,4 +1,4 @@
-import { afterParse, define, emit, esc, HTMLBase, msg, num, placeTip, unplaceTip, uid, type TipPlacement } from "./base.js";
+import { afterParse, define, emit, esc, HTMLBase, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
 import { jsonAttr } from "./parts.js";
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([disabled])';
@@ -98,6 +98,7 @@ export class KashiToggle extends HTMLBase {
     const label = this.getAttribute("label");
     if (label) b.setAttribute("aria-label", label);
     else b.removeAttribute("aria-label");
+    warnIfUnnamed(this, b);
     if (this.getAttribute("value") !== null) b.dataset.value = this.getAttribute("value")!;
   }
 }

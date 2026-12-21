@@ -1,7 +1,7 @@
 // ابزارهای کار: فهرست کشیدنی، تابلوی کانبان و برنامهٔ هفتگی.
 // موارد واقعی DOM جابه‌جا می‌شوند (نه ساخته شدن دوباره)، پس محتوای کاربر و رویدادهایش سر جایشان می‌مانند.
 import { formatJalali, formatTime, getIranHoliday, jalaliWeekday, toJalali } from "@kashi-ui/persian";
-import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, num, uid } from "./base.js";
+import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, num, uid, headingTag, retagHeadings } from "./base.js";
 import { closeMoveMenu, flip, GRIP, icon, isRtl, jsonAttr, moveMenu, numAttr, shaped, toDate, toList } from "./parts.js";
 
 /** ترتیب تازه بدون جدا کردن عنصر فعال از DOM (تا فوکوس و pointer capture از دست نرود) */
@@ -268,7 +268,7 @@ const PLUS = icon('<path d="M10 5v10M5 10h10"/>', 1.8);
  */
 export class KashiKanban extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["label", "addable", "add-label"];
+  static observedAttributes = ["label", "addable", "add-label", "heading-level"];
   private root: HTMLDivElement | null = null;
   private live!: HTMLElement;
   private active: HTMLElement | null = null;
@@ -288,8 +288,10 @@ export class KashiKanban extends HTMLBase {
   disconnectedCallback() {
     this.stopWindow();
   }
-  attributeChangedCallback() {
-    if (this.root) this.update();
+  attributeChangedCallback(n?: string) {
+    if (!this.root) return;
+    if (n === "heading-level") retagHeadings(this, ".k-kanban__title", 3);
+    this.update();
   }
   private get cols() {
     return [...this.root!.querySelectorAll<HTMLElement>(":scope > .k-kanban__col")];
@@ -334,7 +336,7 @@ export class KashiKanban extends HTMLBase {
       for (const a of ["title", "limit", "color"]) if (sec.dataset[a] !== undefined) col.dataset[a] = sec.dataset[a];
       const headId = `${this.key}-${id}`;
       col.setAttribute("aria-labelledby", headId);
-      col.innerHTML = `<header class="k-kanban__head">${sec.dataset.color ? `<span class="k-kanban__dot" style="background: ${esc(sec.dataset.color)}" aria-hidden="true"></span>` : ""}<h3 class="k-kanban__title" id="${headId}">${esc(sec.dataset.title ?? id)}</h3><span class="k-kanban__count"></span></header><ul class="k-kanban__list"></ul><span id="${headId}-hint" hidden></span>`;
+      col.innerHTML = `<header class="k-kanban__head">${sec.dataset.color ? `<span class="k-kanban__dot" style="background: ${esc(sec.dataset.color)}" aria-hidden="true"></span>` : ""}<${headingTag(this, 3)} class="k-kanban__title" id="${headId}">${esc(sec.dataset.title ?? id)}</${headingTag(this, 3)}><span class="k-kanban__count"></span></header><ul class="k-kanban__list"></ul><span id="${headId}-hint" hidden></span>`;
       const list = col.querySelector(".k-kanban__list")!;
       for (const child of [...sec.children] as HTMLElement[]) {
         const li = document.createElement("li");
@@ -646,7 +648,7 @@ function layout(list: Ev[]) {
  * خانهٔ خالی با کلیک یا Enter رویداد kashi-slot (detail.start) می‌فرستد و کلید جهت بین خانه‌ها می‌رود؛ کلیک روی رویداد kashi-event.
  */
 export class KashiScheduler extends HTMLBase {
-  static observedAttributes = ["events", "date", "view", "start-hour", "end-hour", "step", "holidays", "now", "hour-height", "digits"];
+  static observedAttributes = ["events", "date", "view", "start-hour", "end-hour", "step", "holidays", "now", "hour-height", "digits", "heading-level"];
   private data: SchedulerEvent[] | null = null;
   private anchor = day0(new Date());
   private mode: "week" | "day" = "week";
@@ -679,6 +681,7 @@ export class KashiScheduler extends HTMLBase {
       if (d) this.anchor = day0(d);
     }
     if (n === "view") this.mode = next === "day" ? "day" : "week";
+    if (n === "heading-level") retagHeadings(this, ".k-sched__title", 2);
     if (this.root) this.render();
   }
   get events(): SchedulerEvent[] {
@@ -721,7 +724,7 @@ export class KashiScheduler extends HTMLBase {
   private build() {
     const root = document.createElement("div");
     root.className = "k-sched";
-    root.innerHTML = `<div class="k-sched__bar"><div class="k-sched__nav"><button type="button" class="k-sched__icon" data-act="prev">${icon('<path d="m8 5 5 5-5 5"/>', 1.8)}</button><button type="button" class="k-btn k-btn--secondary k-btn--sm" data-act="today"></button><button type="button" class="k-sched__icon" data-act="next">${icon('<path d="m12 5-5 5 5 5"/>', 1.8)}</button></div><h2 class="k-sched__title" aria-live="polite"></h2><div class="k-segmented k-segmented--sm k-sched__views" role="radiogroup"><label class="k-segmented__item"><input type="radio" class="k-sr-only" name="${this.key}" value="week"><span></span></label><label class="k-segmented__item"><input type="radio" class="k-sr-only" name="${this.key}" value="day"><span></span></label></div></div><div class="k-sched__scroll" tabindex="-1"></div>`;
+    root.innerHTML = `<div class="k-sched__bar"><div class="k-sched__nav"><button type="button" class="k-sched__icon" data-act="prev">${icon('<path d="m8 5 5 5-5 5"/>', 1.8)}</button><button type="button" class="k-btn k-btn--secondary k-btn--sm" data-act="today"></button><button type="button" class="k-sched__icon" data-act="next">${icon('<path d="m12 5-5 5 5 5"/>', 1.8)}</button></div><${headingTag(this, 2)} class="k-sched__title" aria-live="polite"></${headingTag(this, 2)}><div class="k-segmented k-segmented--sm k-sched__views" role="radiogroup"><label class="k-segmented__item"><input type="radio" class="k-sr-only" name="${this.key}" value="week"><span></span></label><label class="k-segmented__item"><input type="radio" class="k-sr-only" name="${this.key}" value="day"><span></span></label></div></div><div class="k-sched__scroll" tabindex="-1"></div>`;
     this.replaceChildren(root);
     this.root = root;
     root.querySelector(".k-sched__bar")!.addEventListener("click", (e) => {
