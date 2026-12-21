@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/icons",
-  "version": "2.35.3",
+  "version": "2.36.0",
   "description": "آیکون‌های کاشی در شش سبک؛ SVG، اسپرایت و کامپوننت React، Vue و Svelte",
   "type": "module",
   "main": "./dist/index.js",
