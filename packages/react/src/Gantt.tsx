@@ -7,6 +7,7 @@ import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faGantt } from "@kashi-ui/persian";
 import { validDate } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
+import { MoveMenu } from "./MoveMenu.js";
 
 export interface GanttTask {
   id: string;
@@ -36,6 +37,11 @@ export interface GanttProps {
   /** جابه‌جا یا کشیدن نوار؛ بدون آن نمودار فقط‌خواندنی است */
   onTaskChange?: (task: GanttTask, change: { start: Date; end: Date }) => void;
   onTaskClick?: (task: GanttTask) => void;
+  /**
+   * در حالت ویرایش، کلیک یا لمس نوار منوی «یک روز زودتر/دیرتر، کوتاه‌تر/بلندتر» را باز می‌کند تا بدون کشیدن هم
+   * بشود زمان را عوض کرد (WCAG 2.5.7). اگر با onTaskClick ویرایشگر خودتان را باز می‌کنید، false بدهید. @default true
+   */
+  rescheduleMenu?: boolean;
   /** تعطیلات رسمی ایران را هم مثل جمعه رنگ بزن @default true */
   holidays?: boolean;
   /** عنوان ستون کارها */
@@ -56,7 +62,7 @@ export function Gantt(props: GanttProps) {
   return <ClockBoundary fixed={props.today !== undefined}><GanttView {...props} /></ClockBoundary>;
 }
 
-function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskChange, onTaskClick, holidays = true, taskHeader, className }: GanttProps) {
+function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskChange, onTaskClick, rescheduleMenu = true, holidays = true, taskHeader, className }: GanttProps) {
   // کاری با تاریخ شروع یا پایان نامعتبر کنار گذاشته می‌شود؛ وگرنه نوار و بازهٔ نمودار NaN می‌شد
   const tasks = allTasks.filter((t) => validDate(t.start) && validDate(t.end));
   const M = useMessages({ common: faCommon, gantt: faGantt });
@@ -105,6 +111,7 @@ function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskC
     setLive(G.moved(t.name, fmt(start), fmt(end)));
   };
 
+  const [menu, setMenu] = useState<{ id: string; anchor: HTMLElement } | null>(null);
   const todayIdx = diffDays(range.a, today);
   const rowIndex = new Map(tasks.map((t, i) => [t.id, i]));
 
@@ -166,7 +173,16 @@ function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskC
                     style={{ "--start": startIdx, "--len": len, "--progress": `${p}%`, ...(t.color ? { "--k-gantt-color": t.color } : {}) } as CSSProperties}
                     aria-label={desc}
                     aria-describedby={editable ? `${id}-hint` : undefined}
-                    onClick={() => { if (!dragRef.current?.moved) onTaskClick?.(t); }}
+                    aria-haspopup={editable && rescheduleMenu ? "menu" : undefined}
+                    aria-expanded={editable && rescheduleMenu ? menu?.id === t.id : undefined}
+                    onClick={(e) => {
+                      if (dragRef.current?.moved) return;
+                      onTaskClick?.(t);
+                      if (editable && rescheduleMenu) {
+                        const anchor = e.currentTarget;
+                        setMenu((m) => (m?.id === t.id ? null : { id: t.id, anchor }));
+                      }
+                    }}
                     onKeyDown={(e) => {
                       if (!editable || !["ArrowLeft", "ArrowRight"].includes(e.key)) return;
                       e.preventDefault();
@@ -221,6 +237,29 @@ function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskC
       </div>
       {editable && <span className="k-sr-only" id={`${id}-hint`}>{G.hint}</span>}
       <span className="k-sr-only" aria-live="polite">{live}</span>
+      {menu && (() => {
+        const t = byId.get(menu.id);
+        if (!t) return null;
+        const len = diffDays(t.start, t.end);
+        return (
+          <MoveMenu
+            anchor={menu.anchor}
+            label={G.menu(t.name)}
+            onClose={(focus) => {
+              setMenu(null);
+              if (focus) menu.anchor.focus();
+            }}
+            actions={[
+              { label: G.earlier, onSelect: () => commit(t, addDays(t.start, -1), addDays(t.end, -1)) },
+              { label: G.later, onSelect: () => commit(t, addDays(t.start, 1), addDays(t.end, 1)) },
+              ...(t.milestone ? [] : [
+                { label: G.shorter, disabled: len <= 0, onSelect: () => commit(t, t.start, addDays(t.end, -1)) },
+                { label: G.longer, onSelect: () => commit(t, t.start, addDays(t.end, 1)) },
+              ]),
+            ]}
+          />
+        );
+      })()}
     </div>
   );
 }

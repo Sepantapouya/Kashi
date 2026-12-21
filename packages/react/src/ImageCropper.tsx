@@ -4,6 +4,7 @@ import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffec
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faCropper } from "@kashi-ui/persian";
+import { MoveMenu } from "./MoveMenu.js";
 
 /** ناحیهٔ برش به پیکسل تصویر اصلی (بعد از چرخش) */
 export interface CropArea {
@@ -113,6 +114,9 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
   const [box, setBox] = useState({ w: 0, h: 0 });
   const [live, setLive] = useState("");
   const drag = useRef<{ id: number; x: number; y: number; start: CropState } | null>(null);
+  // کلیک یا لمس بدون کشیدن منوی جابه‌جایی را باز می‌کند (WCAG 2.5.7)
+  const moved = useRef(false);
+  const [menu, setMenu] = useState<HTMLElement | null>(null);
   const pinch = useRef<{ d: number; zoom: number } | null>(null);
   const pointers = useRef(new Map<number, { x: number; y: number }>());
 
@@ -184,6 +188,11 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
 
   const zoomBy = (f: number) => { const z = latest.current.zoom * f; set({ ...latest.current, zoom: z }, C.zoomed(n(Math.round(clampN(z, 1, maxZoom) * 100)))); };
 
+  const nudge = (dx: number, dy: number) => {
+    const next = clampState({ ...latest.current, x: latest.current.x + dx, y: latest.current.y + dy });
+    set(next, C.moved(n(Math.round((0.5 - next.x) * 100)), n(Math.round((0.5 - next.y) * 100))));
+  };
+
   const tx = box.w / 2 + state.x * fw - (iw * scale) / 2;
   const ty = box.h / 2 + state.y * fh - (ih * scale) / 2;
 
@@ -206,6 +215,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
             pinch.current = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: latest.current.zoom };
             drag.current = null;
           } else drag.current = { id: e.pointerId, x: e.clientX, y: e.clientY, start: latest.current };
+          moved.current = pointers.current.size > 1;
         }}
         onPointerMove={(e) => {
           if (!pointers.current.has(e.pointerId)) return;
@@ -215,6 +225,8 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
             set({ ...latest.current, zoom: (pinch.current.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / pinch.current.d });
           } else if (drag.current?.id === e.pointerId) {
             const d = drag.current;
+            if (!moved.current && Math.hypot(e.clientX - d.x, e.clientY - d.y) < 4) return;
+            moved.current = true;
             set({ ...d.start, x: d.start.x + (e.clientX - d.x) / fw, y: d.start.y + (e.clientY - d.y) / fh });
           }
         }}
@@ -224,6 +236,13 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
           if (drag.current?.id === e.pointerId) drag.current = null;
         }}
         onPointerCancel={(e) => { pointers.current.delete(e.pointerId); drag.current = null; pinch.current = null; }}
+        onClick={(e) => {
+          if (moved.current) return;
+          const anchor = e.currentTarget;
+          setMenu((m) => (m ? null : anchor));
+        }}
+        aria-haspopup="menu"
+        aria-expanded={!!menu}
         onWheel={(e) => {
           if (!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
           e.preventDefault();
@@ -235,8 +254,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
           if (moves[e.key]) {
             e.preventDefault();
             const [dx, dy] = moves[e.key];
-            const next = clampState({ ...latest.current, x: latest.current.x + dx, y: latest.current.y + dy });
-            set(next, C.moved(n(Math.round((0.5 - next.x) * 100)), n(Math.round((0.5 - next.y) * 100))));
+            nudge(dx, dy);
           } else if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomBy(1.1); }
           else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomBy(1 / 1.1); }
           else if (e.key === "0") { e.preventDefault(); set(START, C.reset); }
@@ -259,6 +277,23 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
           <span className="k-cropper__grid" />
         </div>
       </div>
+      {menu && (
+        <MoveMenu
+          anchor={menu}
+          label={C.menu}
+          onClose={(focus) => {
+            setMenu(null);
+            if (focus) menu.focus();
+          }}
+          actions={[
+            { label: C.up, keepOpen: true, onSelect: () => nudge(0, 0.1) },
+            { label: C.down, keepOpen: true, onSelect: () => nudge(0, -0.1) },
+            { label: C.right, keepOpen: true, onSelect: () => nudge(-0.1, 0) },
+            { label: C.left, keepOpen: true, onSelect: () => nudge(0.1, 0) },
+            { label: C.center, onSelect: () => set({ ...latest.current, x: 0, y: 0 }, C.reset) },
+          ]}
+        />
+      )}
       <div className="k-cropper__controls">
         <button type="button" className="k-cropper__btn" onClick={() => zoomBy(1 / 1.2)} aria-label={`${C.zoom} −`} disabled={state.zoom <= 1}>
           <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>

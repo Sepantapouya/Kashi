@@ -5713,6 +5713,10 @@
     {
      "name": "task-header",
      "description": "مقدار: متن · پیش‌فرض: نمودار گانت / کار"
+    },
+    {
+     "name": "reschedule-menu",
+     "description": "بدون منوی تغییر زمان با کلیک (وقتی ویرایشگر خودتان را دارید) · مقدار: false"
     }
    ],
    "references": [

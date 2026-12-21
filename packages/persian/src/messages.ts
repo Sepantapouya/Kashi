@@ -252,7 +252,7 @@ export const enMessages: KashiMessages = {
   searchSuggest: { label: "Search", recent: "Recent searches", popular: "Popular searches", clear: "Clear", remove: (q) => `Remove “${q}” from recent searches`, suggestions: "Suggestions" },
   swatch: { selected: "selected" },
   slider: { from: "Minimum", to: "Maximum" },
-  splitter: { label: "Resize panels" },
+  splitter: { label: "Resize panels", menu: "Panel size", smaller: "Make first panel smaller", larger: "Make first panel larger", reset: "Default size" },
   stat: { up: "Up", down: "Down", flat: "No change" },
   stepper: { label: "Steps", complete: "completed", current: "current step" },
   tagInput: { label: "Tags", duplicate: "This item has already been added." },
@@ -296,6 +296,7 @@ export const enMessages: KashiMessages = {
     grabbed: (item, pos, total) => `Picked up ${item}; position ${pos} of ${total}.`,
     moved: (item, pos, total) => `${item}, position ${pos} of ${total}`,
     dropped: (item, pos, total) => `Dropped ${item} at position ${pos} of ${total}.`,
+    menu: (item) => `Move ${item}`, up: "Move up", down: "Move down", first: "Move to top", last: "Move to bottom",
     cancelled: (item) => `Move of ${item} cancelled.`,
   },
   kanban: {
@@ -304,6 +305,7 @@ export const enMessages: KashiMessages = {
     grabbed: (item, col) => `Picked up ${item} from ${col}.`,
     moved: (item, col, pos) => `${item}, ${col}, position ${pos}`,
     dropped: (item, col, pos) => `Dropped ${item} in ${col}, position ${pos}.`,
+    menu: (item) => `Move ${item}`, up: "Move up", down: "Move down", toColumn: (col) => `Move to ${col}`,
     cancelled: (item) => `Move of ${item} cancelled.`,
   },
   lightbox: {
@@ -347,13 +349,15 @@ export const enMessages: KashiMessages = {
   cropper: {
     label: "Crop image", zoom: "Zoom", rotate: "Rotate 90°", reset: "Reset", apply: "Crop",
     area: "Crop area; move it with the arrow keys and zoom with + and −.", moved: (x, y) => `Crop at ${x}% and ${y}%`,
+    menu: "Move image", up: "Up", down: "Down", left: "Left", right: "Right", center: "Center",
     zoomed: (z) => `Zoom ${z}%`,
   },
   gantt: {
     label: "Gantt chart", task: "Task", start: "Start", end: "End", today: "Today", days: (n) => `${n} ${n === "1" ? "day" : "days"}`,
     progress: (p) => `${p}% done`, bar: (name, from, to, p) => `${name}, ${from} to ${to}, ${p}% done`,
     moved: (name, from, to) => `${name} moved to ${from} – ${to}.`, dependsOn: (name) => `Depends on ${name}`,
-    hint: "Move with the arrow keys; hold Shift to change the length.",
+    menu: (name) => `Reschedule ${name}`, earlier: "One day earlier", later: "One day later", shorter: "One day shorter", longer: "One day longer",
+    hint: "Move with the arrow keys; hold Shift to change the length; click for a reschedule menu.",
   },
   infinite: {
     loading: "Loading more items", end: "You've reached the end.", error: "Couldn't load more items.", retry: "Try again",

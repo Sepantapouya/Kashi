@@ -1,6 +1,6 @@
 // امضا و برش تصویر: کادر امضا با ماوس، قلم و لمس، و برش عکس پروفایل با کشیدن، چرخ ماوس، دو انگشت و کیبورد.
 import { bool, define, emit, esc, HTMLBase, msg, num, syncHidden, uid } from "./base.js";
-import { numAttr } from "./parts.js";
+import { closeMoveMenu, moveMenu, numAttr } from "./parts.js";
 
 type Pt = [number, number, number];
 type CropS = { x: number; y: number; zoom: number; rotation: number };
@@ -237,6 +237,8 @@ export class KashiImageCropper extends HTMLBase {
   private ro: ResizeObserver | null = null;
   private pointers = new Map<number, { x: number; y: number }>();
   private drag: { id: number; x: number; y: number; sx: number; sy: number } | null = null;
+  // کلیک یا لمس بدون کشیدن منوی جابه‌جایی را باز می‌کند (WCAG 2.5.7)
+  private moved = false;
   private pinch: { d: number; zoom: number } | null = null;
 
   connectedCallback() {
@@ -293,6 +295,7 @@ export class KashiImageCropper extends HTMLBase {
         this.pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), zoom: this.s.zoom };
         this.drag = null;
       } else this.drag = { id: e.pointerId, x: e.clientX, y: e.clientY, sx: this.s.x, sy: this.s.y };
+      this.moved = this.pointers.size > 1;
     });
     st.addEventListener("pointermove", (e) => {
       if (!this.pointers.has(e.pointerId)) return;
@@ -302,6 +305,9 @@ export class KashiImageCropper extends HTMLBase {
         const [a, b] = [...this.pointers.values()];
         this.move({ ...this.s, zoom: (this.pinch.zoom * Math.hypot(a.x - b.x, a.y - b.y)) / this.pinch.d });
       } else if (this.drag?.id === e.pointerId) {
+        if (!this.moved && Math.hypot(e.clientX - this.drag.x, e.clientY - this.drag.y) < 4) return;
+        if (!this.moved) closeMoveMenu();
+        this.moved = true;
         this.move({ ...this.s, x: this.drag.sx + (e.clientX - this.drag.x) / g.fw, y: this.drag.sy + (e.clientY - this.drag.y) / g.fh });
       }
     });
@@ -312,6 +318,22 @@ export class KashiImageCropper extends HTMLBase {
     };
     st.addEventListener("pointerup", end);
     st.addEventListener("pointercancel", end);
+    st.setAttribute("aria-haspopup", "menu");
+    st.setAttribute("aria-expanded", "false");
+    st.addEventListener("click", () => {
+      if (this.moved) return;
+      const nudge = (dx: number, dy: number) => {
+        this.move({ ...this.s, x: this.s.x + dx, y: this.s.y + dy });
+        this.say(C.moved(num(this, Math.round((0.5 - this.s.x) * 100)), num(this, Math.round((0.5 - this.s.y) * 100))));
+      };
+      moveMenu(this, st, C.menu, () => [
+        { label: C.up, keepOpen: true, run: () => nudge(0, 0.1) },
+        { label: C.down, keepOpen: true, run: () => nudge(0, -0.1) },
+        { label: C.right, keepOpen: true, run: () => nudge(-0.1, 0) },
+        { label: C.left, keepOpen: true, run: () => nudge(0.1, 0) },
+        { label: C.center, run: () => { this.move({ ...this.s, x: 0, y: 0 }); this.say(C.reset); } },
+      ]);
+    });
     st.addEventListener("wheel", (e) => {
       if (!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
       e.preventDefault();

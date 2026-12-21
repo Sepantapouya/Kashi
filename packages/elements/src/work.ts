@@ -2,7 +2,7 @@
 // موارد واقعی DOM جابه‌جا می‌شوند (نه ساخته شدن دوباره)، پس محتوای کاربر و رویدادهایش سر جایشان می‌مانند.
 import { formatJalali, formatTime, getIranHoliday, jalaliWeekday, toJalali } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, num, uid } from "./base.js";
-import { flip, GRIP, icon, isRtl, jsonAttr, numAttr, shaped, toDate, toList } from "./parts.js";
+import { closeMoveMenu, flip, GRIP, icon, isRtl, jsonAttr, moveMenu, numAttr, shaped, toDate, toList } from "./parts.js";
 
 /** ترتیب تازه بدون جدا کردن عنصر فعال از DOM (تا فوکوس و pointer capture از دست نرود) */
 function arrange(order: HTMLElement[], active: HTMLElement) {
@@ -23,6 +23,7 @@ const tr = (el: HTMLElement) => {
 /**
  * فهرست کشیدنی: هر فرزند یک مورد است (data-id شناسه، data-label نام برای صفحه‌خوان). با ماوس و لمس از دستگیره بکشید،
  * یا با کیبورد: فاصله برداشتن، کلیدهای جهت و Home/End حرکت، فاصلهٔ دوباره رها کردن و Escape لغو.
+ * کلیک یا لمس دستگیره (بدون کشیدن) منوی «یکی بالاتر، یکی پایین‌تر، اول، آخر» را باز می‌کند (WCAG 2.5.7).
  * پس از رها کردن kashi-change با detail.value (شناسه‌ها به ترتیب تازه).
  */
 export class KashiSortable extends HTMLBase {
@@ -33,7 +34,8 @@ export class KashiSortable extends HTMLBase {
   private active: HTMLElement | null = null;
   private mode: "pointer" | "keyboard" | null = null;
   private saved: HTMLElement[] = [];
-  private drag: { grabY: number; pointer: number } | null = null;
+  private drag: { grabY: number; pointer: number; sy: number; moved: boolean } | null = null;
+  private dragged = false;
   private pending: string[] | null = null;
   connectedCallback() {
     afterParse(() => {
@@ -99,8 +101,23 @@ export class KashiSortable extends HTMLBase {
     ul.addEventListener("keydown", (e) => this.onKey(e));
     ul.addEventListener("pointerdown", (e) => this.onDown(e));
     ul.addEventListener("pointermove", (e) => this.onMove(e));
-    ul.addEventListener("pointerup", (e) => this.drag?.pointer === e.pointerId && this.finish(true));
+    ul.addEventListener("pointerup", (e) => {
+      if (this.drag?.pointer !== e.pointerId) return;
+      // بدون کشیدن یعنی کلیک: حالت کشیدن بی‌صدا پاک می‌شود و رویداد click منو را باز می‌کند
+      this.dragged = this.drag.moved;
+      this.finish(true, !this.drag.moved);
+    });
     ul.addEventListener("pointercancel", () => this.drag && this.finish(false));
+    ul.addEventListener("click", (e) => {
+      const h = (e.target as Element).closest<HTMLButtonElement>(".k-sortable__handle");
+      if (!h) return;
+      if (this.dragged) {
+        this.dragged = false;
+        return;
+      }
+      if (bool(this, "disabled") || this.mode === "keyboard") return;
+      this.openMenu(h.parentElement as HTMLElement, h);
+    });
     ul.addEventListener("focusout", () => {
       if (this.mode !== "keyboard") return;
       setTimeout(() => {
@@ -117,6 +134,8 @@ export class KashiSortable extends HTMLBase {
     for (const it of this.items) {
       const h = it.querySelector<HTMLButtonElement>(":scope > .k-sortable__handle")!;
       h.setAttribute("aria-label", S.handle(this.label(it)));
+      h.setAttribute("aria-haspopup", "menu");
+      if (!h.hasAttribute("aria-expanded")) h.setAttribute("aria-expanded", "false");
       h.title = S.instructions;
       h.disabled = disabled;
     }
@@ -133,7 +152,26 @@ export class KashiSortable extends HTMLBase {
     this.list!.setAttribute("data-dragging", "");
     if (mode === "keyboard") it.querySelector(".k-sortable__handle")!.setAttribute("aria-pressed", "true");
   }
-  private finish(commit: boolean) {
+  private openMenu(it: HTMLElement, h: HTMLElement) {
+    const S = msg().sortable;
+    const step = (to: number) => {
+      const from = this.items.indexOf(it);
+      if (to === from) return;
+      this.moveTo(it, to);
+      this.say(S.dropped, it);
+      emit(this, "kashi-change", { value: this.value });
+    };
+    moveMenu(this, h, S.menu(this.label(it)), () => {
+      const i = this.items.indexOf(it), last = this.items.length - 1;
+      return [
+        { label: S.up, disabled: i === 0, run: () => step(i - 1) },
+        { label: S.down, disabled: i === last, run: () => step(i + 1) },
+        { label: S.first, disabled: i === 0, run: () => step(0) },
+        { label: S.last, disabled: i === last, run: () => step(last) },
+      ];
+    });
+  }
+  private finish(commit: boolean, quiet = false) {
     const it = this.active;
     if (!it) return;
     if (!commit) {
@@ -150,6 +188,7 @@ export class KashiSortable extends HTMLBase {
     this.active = null;
     this.mode = null;
     this.drag = null;
+    if (quiet) return;
     if (commit) {
       this.say(msg().sortable.dropped, it);
       if (changed) emit(this, "kashi-change", { value: this.value });
@@ -195,12 +234,18 @@ export class KashiSortable extends HTMLBase {
     if (!h || bool(this, "disabled") || e.button !== 0) return;
     const it = h.parentElement as HTMLElement;
     h.setPointerCapture?.(e.pointerId);
-    this.drag = { grabY: e.clientY - it.getBoundingClientRect().top, pointer: e.pointerId };
+    this.drag = { grabY: e.clientY - it.getBoundingClientRect().top, pointer: e.pointerId, sy: e.clientY, moved: false };
+    this.dragged = false;
     this.start(it, "pointer");
   }
   private onMove(e: PointerEvent) {
     const d = this.drag, it = this.active;
     if (!d || !it || d.pointer !== e.pointerId) return;
+    if (!d.moved) {
+      if (Math.abs(e.clientY - d.sy) < 4) return;
+      d.moved = true;
+      closeMoveMenu();
+    }
     const base = it.getBoundingClientRect().top - tr(it)[1];
     it.style.translate = `0 ${e.clientY - d.grabY - base}px`;
     const center = e.clientY - d.grabY + it.offsetHeight / 2;
@@ -219,7 +264,7 @@ const PLUS = icon('<path d="M10 5v10M5 10h10"/>', 1.8);
 /**
  * تابلوی کانبان: هر فرزند <section data-column="شناسه" data-title="عنوان"> یک ستون است (data-limit سقف کارت، data-color رنگ نشانگر)
  * و فرزندان آن کارت‌ها (data-id، data-label). کارت‌ها را بین ستون‌ها بکشید یا با کیبورد: فاصله برداشتن، بالا و پایین در ستون،
- * چپ و راست بین ستون‌ها، فاصله رها کردن و Escape لغو. kashi-change با detail.value ({ ستون: [شناسه‌ها] }). addable دکمهٔ افزودن (kashi-add).
+ * چپ و راست بین ستون‌ها، فاصله رها کردن و Escape لغو. کلیک یا لمس دستگیره منوی «یکی بالاتر، یکی پایین‌تر، انتقال به ستون…» را باز می‌کند. kashi-change با detail.value ({ ستون: [شناسه‌ها] }). addable دکمهٔ افزودن (kashi-add).
  */
 export class KashiKanban extends HTMLBase {
   static slotted = true;
@@ -231,6 +276,7 @@ export class KashiKanban extends HTMLBase {
   private saved: Map<HTMLElement, HTMLElement[]> = new Map();
   private drag: { gx: number; gy: number; sx: number; sy: number; started: boolean; pointer: number; card: HTMLElement } | null = null;
   private refocusing = false;
+  private dragged = false;
   private key = uid("kashi-kanban");
   connectedCallback() {
     afterParse(() => {
@@ -315,6 +361,13 @@ export class KashiKanban extends HTMLBase {
     root.addEventListener("click", (e) => {
       const add = (e.target as Element).closest<HTMLElement>(".k-kanban__add");
       if (add) emit(this, "kashi-add", { column: add.closest<HTMLElement>(".k-kanban__col")!.dataset.column });
+      const h = (e.target as Element).closest<HTMLElement>(".k-kanban__handle");
+      if (!h) return;
+      if (this.dragged) {
+        this.dragged = false;
+        return;
+      }
+      if (this.mode !== "keyboard") this.openMenu(h.closest<HTMLElement>(".k-kanban__card")!, h);
     });
     root.addEventListener("focusout", () => {
       if (this.mode !== "keyboard") return;
@@ -343,7 +396,12 @@ export class KashiKanban extends HTMLBase {
       const empty = list.querySelector(".k-kanban__empty");
       if (!cards.length && !empty) list.insertAdjacentHTML("beforeend", `<li class="k-kanban__empty">${esc(K.empty)}</li>`);
       else if (cards.length) empty?.remove();
-      for (const c of cards) c.querySelector(".k-kanban__handle")!.setAttribute("aria-label", `${this.label(c)}${M.common.list}${this.colName(col)}`);
+      for (const c of cards) {
+        const h = c.querySelector(".k-kanban__handle")!;
+        h.setAttribute("aria-label", `${this.label(c)}${M.common.list}${this.colName(col)}`);
+        h.setAttribute("aria-haspopup", "menu");
+        if (!h.hasAttribute("aria-expanded")) h.setAttribute("aria-expanded", "false");
+      }
       let add = col.querySelector<HTMLButtonElement>(":scope > .k-kanban__add");
       if (bool(this, "addable")) {
         if (!add) {
@@ -395,6 +453,23 @@ export class KashiKanban extends HTMLBase {
       this.live.textContent = K.dropped(this.label(card), this.colName(col), num(this, this.cards(col).indexOf(card) + 1));
       if (changed) emit(this, "kashi-change", { value: this.value, id: card.dataset.id, column: col.dataset.column });
     } else this.live.textContent = K.cancelled(this.label(card));
+  }
+  private openMenu(card: HTMLElement, h: HTMLElement) {
+    const K = msg().kanban;
+    const go = (col: HTMLElement, index: number) => {
+      this.place(card, col, index);
+      this.live.textContent = K.dropped(this.label(card), this.colName(col), num(this, this.cards(col).indexOf(card) + 1));
+      emit(this, "kashi-change", { value: this.value, id: card.dataset.id, column: col.dataset.column });
+    };
+    moveMenu(this, h, K.menu(this.label(card)), () => {
+      const col = card.closest<HTMLElement>(".k-kanban__col")!;
+      const i = this.cards(col).indexOf(card), size = this.cards(col).length;
+      return [
+        { label: K.up, disabled: i === 0, run: () => go(col, i - 1) },
+        { label: K.down, disabled: i === size - 1, run: () => go(col, i + 1) },
+        ...this.cols.filter((c) => c !== col).map((c) => ({ label: K.toColumn(this.colName(c)), run: () => go(c, this.cards(c).length) })),
+      ];
+    });
   }
   /** کارت را به ستون col و جای index می‌برد */
   private place(card: HTMLElement, col: HTMLElement, index: number) {
@@ -461,6 +536,7 @@ export class KashiKanban extends HTMLBase {
     if (!card || t.closest("a, input, textarea, select, button:not(.k-kanban__handle), [contenteditable]")) return;
     const r = card.getBoundingClientRect();
     this.drag = { gx: e.clientX - r.left, gy: e.clientY - r.top, sx: e.clientX, sy: e.clientY, started: false, pointer: e.pointerId, card };
+    this.dragged = false;
     addEventListener("pointermove", this.onWinMove, { passive: false });
     addEventListener("pointerup", this.onWinUp);
     addEventListener("pointercancel", this.onWinCancel);
@@ -476,6 +552,7 @@ export class KashiKanban extends HTMLBase {
     if (!d.started) {
       if (Math.hypot(e.clientX - d.sx, e.clientY - d.sy) < 5) return;
       d.started = true;
+      closeMoveMenu();
       this.start(d.card, "pointer");
     }
     e.preventDefault();
@@ -510,6 +587,7 @@ export class KashiKanban extends HTMLBase {
     const d = this.drag;
     if (!d || e.pointerId !== d.pointer) return;
     this.stopWindow();
+    this.dragged = d.started;
     if (d.started) this.finish(!cancel);
     else this.drag = null;
   }

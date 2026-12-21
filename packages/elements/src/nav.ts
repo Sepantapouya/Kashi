@@ -1,5 +1,6 @@
 import { normalizePersian, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, uid, showModal } from "./base.js";
+import { closeMoveMenu, moveMenu } from "./parts.js";
 
 const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCase();
 const items = (menu: Element) => [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])')];
@@ -872,13 +873,14 @@ export class KashiTour extends HTMLBase {
 }
 
 /**
- * دو پنل با جداکنندهٔ قابل کشیدن: دو فرزند اول پنل‌ها هستند؛ با کیبورد ←→ (یا ↑↓ در حالت vertical) و دوبار کلیک برای اندازهٔ اولیه.
+ * دو پنل با جداکنندهٔ قابل کشیدن (کلیک یا لمس جداکننده منوی اندازه را باز می‌کند): دو فرزند اول پنل‌ها هستند؛ با کیبورد ←→ (یا ↑↓ در حالت vertical) و دوبار کلیک برای اندازهٔ اولیه.
  */
 export class KashiSplitter extends HTMLBase {
   static slotted = true;
   static observedAttributes = ["size", "min", "max", "orientation", "label", "height"];
   private current = 40;
   private built = false;
+  private press: { x: number; y: number; moved: boolean } | null = null;
   private dragging = false;
 
   connectedCallback() {
@@ -925,13 +927,19 @@ export class KashiSplitter extends HTMLBase {
     this.replaceChildren(box);
     this.built = true;
     handle.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
       handle.setPointerCapture?.(e.pointerId);
+      this.press = { x: e.clientX, y: e.clientY, moved: false };
       this.dragging = true;
       box.toggleAttribute("data-dragging", true);
       handle.toggleAttribute("data-dragging", true);
     });
     handle.addEventListener("pointermove", (e) => {
-      if (!this.dragging) return;
+      const p = this.press;
+      if (!this.dragging || !p) return;
+      if (!p.moved && Math.hypot(e.clientX - p.x, e.clientY - p.y) < 4) return;
+      if (!p.moved) closeMoveMenu();
+      p.moved = true;
       const r = box.getBoundingClientRect();
       if (this.vertical) return this.set(((e.clientY - r.top) / r.height) * 100);
       const rtl = getComputedStyle(box).direction === "rtl";
@@ -945,6 +953,16 @@ export class KashiSplitter extends HTMLBase {
     handle.addEventListener("pointerup", end);
     handle.addEventListener("pointercancel", end);
     handle.addEventListener("dblclick", () => this.set(this.num("size", 40)));
+    // کلیک یا لمس بدون کشیدن: منوی «کوچک‌تر، بزرگ‌تر، اندازهٔ پیش‌فرض» (WCAG 2.5.7)
+    handle.addEventListener("click", () => {
+      if (this.press?.moved) return;
+      const S = msg().splitter, min = this.num("min", 15), max = this.num("max", 85);
+      moveMenu(this, handle, S.menu, () => [
+        { label: S.smaller, keepOpen: true, disabled: this.current <= min, run: () => this.set(this.current - 5) },
+        { label: S.larger, keepOpen: true, disabled: this.current >= max, run: () => this.set(this.current + 5) },
+        { label: S.reset, run: () => this.set(this.num("size", 40)) },
+      ]);
+    });
     handle.addEventListener("keydown", (e) => {
       const rtl = getComputedStyle(handle).direction === "rtl";
       const keys: Record<string, number> = this.vertical ? { ArrowUp: -5, ArrowDown: 5 } : { ArrowLeft: rtl ? 5 : -5, ArrowRight: rtl ? -5 : 5 };

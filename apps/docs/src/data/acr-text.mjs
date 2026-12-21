@@ -44,11 +44,6 @@ export const DISCLAIMER =
 // کمبودهای واقعی که در این بررسی پیدا شد (هم‌زمان در docs-plan/a11y-gaps.md)
 export const GAPS = [
   {
-    sc: "2.5.7",
-    en: "SortableList, Kanban, editable Gantt, ImageCropper (pan) and Splitter need dragging for pointer users. Keyboard alternatives exist and are tested; a single-pointer alternative (for example \"move up/down\" or \"move to column\" buttons or menu items, nudge buttons for the cropper, collapse buttons for the splitter) is still missing in both React and Web Components.",
-    fa: "مرتب‌سازی در SortableList و Kanban، جابه‌جایی نوار در Gantt ویرایش‌پذیر، جابه‌جا کردن تصویر در ImageCropper و تغییر اندازهٔ Splitter برای کاربر موس و لمس فقط با کشیدن انجام می‌شود. راه کیبوردی هست و تست شده، ولی معیار 2.5.7 راه تک‌اشاره‌ای (مثلاً دکمه یا منوی «بالا/پایین» و «انتقال به ستون») می‌خواهد. هم در React و هم در وب کامپوننت.",
-  },
-  {
     sc: "1.3.1",
     en: "Fixed heading levels: Kanban column titles (h3), NotificationCenter (h2/h3), Scheduler (h2), Invoice (h2/h3) and PaymentReceipt (h2) cannot be re-levelled. Add a headingLevel (or as) prop like CardTitle has.",
     fa: "سطح عنوان ثابت: عنوان ستون Kanban (h3)، NotificationCenter (h2/h3)، Scheduler (h2)، Invoice (h2/h3) و PaymentReceipt (h2) قابل تغییر نیستند و در صفحه‌ای با ساختار دیگر، ترتیب عنوان‌ها را به هم می‌زنند. راه‌حل: prop سطح عنوان، مثل as در CardTitle.",
@@ -104,7 +99,6 @@ export const FA = {
     "**ساختار (1.3.1):** چند کامپوننت ترکیبی سطح عنوان ثابت دارند.",
     "**autocomplete (1.3.5):** فیلدهای ویژه (موبایل، کارت، کد پستی، OTP، رمز) خودشان دارند؛ Input عمومی را شما باید تنظیم کنید.",
     "**کنتراست (1.4.3، 1.4.11):** رنگ‌های خود کاشی در بیلد سنجیده می‌شوند؛ رنگ برند سفارشی شما نه.",
-    "**کشیدن (2.5.7):** چند کامپوننت برای موس و لمس فقط با کشیدن کار می‌کنند. این کمبود واقعی کاشی است.",
     "**پرش از بلوک‌ها و زبان بخش‌ها (2.4.1، 3.1.2):** کاشی ابزارش را دارد (k-skip-link، لندمارک‌ها، dir)، ولی گذاشتنش در صفحه کار برنامهٔ شماست.",
   ],
   scope: [

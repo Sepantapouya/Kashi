@@ -5,6 +5,7 @@ import { cx } from "./cx.js";
 import { isRtl, useFlip } from "./dnd.js";
 import { useIsomorphicLayoutEffect } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { MoveMenu } from "./MoveMenu.js";
 import { faCommon, faKanban } from "@kashi-ui/persian";
 
 export interface KanbanColumn<T> {
@@ -55,6 +56,7 @@ const tr = (el: HTMLElement) => {
 /**
  * تابلوی کانبان: کارت‌ها را بین ستون‌ها بکشید، یا با کیبورد: فاصله برای برداشتن، بالا و پایین در ستون،
  * چپ و راست بین ستون‌ها (در راست‌به‌چپ، چپ یعنی ستون بعد)، فاصله برای رها کردن و Escape برای لغو.
+ * کلیک یا لمس دستگیره (بدون کشیدن) منوی «یکی بالاتر، یکی پایین‌تر، انتقال به ستون…» را باز می‌کند (WCAG 2.5.7).
  */
 export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAdd, addLabel, "aria-label": ariaLabel, className }: KanbanProps<T>) {
   const M = useMessages({ common: faCommon, kanban: faKanban });
@@ -66,6 +68,8 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
   const [mode, setMode] = useState<"pointer" | "keyboard" | null>(null);
   const [live, setLive] = useState("");
   const drag = useRef<{ id: string; gx: number; gy: number; pointer: number; sx: number; sy: number; started: boolean } | null>(null);
+  const [menu, setMenu] = useState<{ id: string; anchor: HTMLElement } | null>(null);
+  const dragged = useRef(false);
   const cols = preview ?? columns;
   useFlip(root, cols.map((c) => c.items.map(getId).join(",")).join("|"));
 
@@ -105,6 +109,15 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
     setPreview(null);
     setActive(null);
     setMode(null);
+  };
+  // جابه‌جایی از منو: یک‌باره، مثل رها کردن
+  const moveTo = (id: string, to: Pos) => {
+    const from = find(columns, id);
+    if (from.col < 0) return;
+    const item = columns[from.col].items[from.index];
+    const next = relocate(columns, from, to);
+    onChange(next);
+    setLive(K.dropped(getLabel(item), colName(next[to.col]), n(to.index + 1)));
   };
   const finishRef = useRef(finish);
   finishRef.current = finish;
@@ -163,6 +176,7 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
     if (t.closest("a, input, textarea, select, button:not(.k-kanban__handle), [contenteditable]")) return;
     const r = e.currentTarget.getBoundingClientRect();
     const pid = e.pointerId;
+    dragged.current = false;
     drag.current = { id: getId(item), gx: e.clientX - r.left, gy: e.clientY - r.top, pointer: pid, sx: e.clientX, sy: e.clientY, started: false };
     const move = (ev: globalThis.PointerEvent) => {
       if (ev.pointerId !== pid) return;
@@ -174,7 +188,10 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerup", up);
       window.removeEventListener("pointercancel", onCancel);
-      if (drag.current?.started) finishRef.current(!cancel);
+      if (drag.current?.started) {
+        dragged.current = true;
+        finishRef.current(!cancel);
+      }
       else drag.current = null;
     };
     const up = (ev: globalThis.PointerEvent) => stop(ev);
@@ -248,6 +265,17 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
                     aria-pressed={dragging && mode === "keyboard"}
                     aria-describedby={`${headId}-hint`}
                     onKeyDown={(e) => onKeyDown(e, item)}
+                    aria-haspopup="menu"
+                    aria-expanded={menu?.id === id}
+                    onClick={(e) => {
+                      if (dragged.current) {
+                        dragged.current = false;
+                        return;
+                      }
+                      if (mode === "keyboard") return;
+                      const anchor = e.currentTarget;
+                      setMenu((m) => (m?.id === id ? null : { id, anchor }));
+                    }}
                     onBlur={() =>
                       mode === "keyboard" && dragging &&
                       setTimeout(() => {
@@ -284,6 +312,28 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
         );
       })}
       <span className="k-sr-only" aria-live="assertive">{live}</span>
+      {menu && (() => {
+        const p = find(columns, menu.id);
+        if (p.col < 0) return null;
+        const item = columns[p.col].items[p.index];
+        const size = columns[p.col].items.length;
+        return (
+          <MoveMenu
+            anchor={menu.anchor}
+            label={K.menu(getLabel(item))}
+            onClose={(focus) => {
+              setMenu(null);
+              // کارتی که به ستون دیگر رفته دوباره ساخته می‌شود؛ فوکوس پس از رندر به دستگیرهٔ تازه‌اش می‌رود
+              if (focus) setTimeout(() => cardEl(menu.id)?.querySelector<HTMLElement>(".k-kanban__handle")?.focus());
+            }}
+            actions={[
+              { label: K.up, disabled: p.index === 0, onSelect: () => moveTo(menu.id, { col: p.col, index: p.index - 1 }) },
+              { label: K.down, disabled: p.index === size - 1, onSelect: () => moveTo(menu.id, { col: p.col, index: p.index + 1 }) },
+              ...columns.flatMap((c, ci) => (ci === p.col ? [] : [{ label: K.toColumn(colName(c)), onSelect: () => moveTo(menu.id, { col: ci, index: c.items.length }) }])),
+            ]}
+          />
+        );
+      })()}
     </div>
   );
 }

@@ -198,7 +198,7 @@ export const faSwatch = { selected: "انتخاب شده" };
 
 export const faSlider = { from: "حداقل", to: "حداکثر" };
 
-export const faSplitter = { label: "تغییر اندازهٔ پنل‌ها" };
+export const faSplitter = { label: "تغییر اندازهٔ پنل‌ها", menu: "اندازهٔ پنل‌ها", smaller: "پنل اول کوچک‌تر", larger: "پنل اول بزرگ‌تر", reset: "اندازهٔ پیش‌فرض" };
 
 export const faStat = { up: "افزایش", down: "کاهش", flat: "بدون تغییر" };
 
@@ -256,6 +256,7 @@ export const faSortable = {
     grabbed: (item: string, pos: string, total: string) => `${item} برداشته شد؛ جای ${pos} از ${total}.`,
     moved: (item: string, pos: string, total: string) => `${item}، جای ${pos} از ${total}`,
     dropped: (item: string, pos: string, total: string) => `${item} در جای ${pos} از ${total} گذاشته شد.`,
+    menu: (item: string) => `جابه‌جا کردن ${item}`, up: "یکی بالاتر", down: "یکی پایین‌تر", first: "اول فهرست", last: "آخر فهرست",
     cancelled: (item: string) => `جابه‌جایی ${item} لغو شد.`,
   };
 
@@ -265,6 +266,7 @@ export const faKanban = {
     grabbed: (item: string, col: string) => `${item} از ستون ${col} برداشته شد.`,
     moved: (item: string, col: string, pos: string) => `${item}، ستون ${col}، جای ${pos}`,
     dropped: (item: string, col: string, pos: string) => `${item} در ستون ${col}، جای ${pos} گذاشته شد.`,
+    menu: (item: string) => `جابه‌جا کردن ${item}`, up: "یکی بالاتر", down: "یکی پایین‌تر", toColumn: (col: string) => `انتقال به ستون ${col}`,
     cancelled: (item: string) => `جابه‌جایی ${item} لغو شد.`,
   };
 
@@ -317,6 +319,7 @@ export const faSignature = {
 export const faCropper = {
     label: "برش تصویر", zoom: "بزرگ‌نمایی", rotate: "چرخش ۹۰ درجه", reset: "بازنشانی", apply: "برش",
     area: "کادر برش؛ با کلیدهای جهت جابه‌جا کنید و با + و − بزرگ و کوچک کنید.", moved: (x: string, y: string) => `کادر در ${x}٪ و ${y}٪`,
+    menu: "جابه‌جایی تصویر", up: "بالا", down: "پایین", left: "چپ", right: "راست", center: "وسط",
     zoomed: (z: string) => `بزرگ‌نمایی ${z}٪`,
   };
 
@@ -324,7 +327,8 @@ export const faGantt = {
     label: "نمودار گانت", task: "کار", start: "شروع", end: "پایان", today: "امروز", days: (n: string) => `${n} روز`,
     progress: (p: string) => `${p}٪ انجام‌شده`, bar: (name: string, from: string, to: string, p: string) => `${name}، از ${from} تا ${to}، ${p}٪ انجام‌شده`,
     moved: (name: string, from: string, to: string) => `${name} به ${from} تا ${to} منتقل شد.`, dependsOn: (name: string) => `وابسته به ${name}`,
-    hint: "با کلیدهای جهت جابه‌جا کنید و با Shift طول را تغییر دهید.",
+    menu: (name: string) => `تغییر زمان ${name}`, earlier: "یک روز زودتر", later: "یک روز دیرتر", shorter: "یک روز کوتاه‌تر", longer: "یک روز بلندتر",
+    hint: "با کلیدهای جهت جابه‌جا کنید و با Shift طول را تغییر دهید؛ با کلیک منوی تغییر زمان باز می‌شود.",
   };
 
 export const faInfinite = {

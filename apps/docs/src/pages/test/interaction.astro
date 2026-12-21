@@ -14,5 +14,14 @@ import InteractionFixtures from "../../components/InteractionFixtures";
 </head>
 <body>
   <InteractionFixtures client:load />
+  <!-- همان کامپوننت‌ها در نسخهٔ وب کامپوننت -->
+  <main id="elements" style="display: grid; gap: 32px; padding: 24px; max-inline-size: 40rem">
+    <kashi-sortable label="ترتیب وب" id="el-sortable"><li data-id="a">الف</li><li data-id="b">ب</li><li data-id="c">پ</li></kashi-sortable>
+    <kashi-kanban id="el-kanban"><section data-column="todo" data-title="انجام"><div data-id="k1">کارت یک</div></section><section data-column="done" data-title="تمام"></section></kashi-kanban>
+    <kashi-gantt id="el-gantt" editable from="2026-10-30" to="2026-11-12" today="2026-11-01" tasks='[{"id":"g1","name":"طراحی","start":"2026-11-03","end":"2026-11-05"}]'></kashi-gantt>
+    <kashi-splitter id="el-splitter" size="40" height="120px"><div>یک</div><div>دو</div></kashi-splitter>
+    <kashi-image-cropper id="el-cropper" src="/og.png" alt="نمونه" aspect="1"></kashi-image-cropper>
+  </main>
+  <script>import "@kashi-ui/elements";</script>
 </body>
 </html>
