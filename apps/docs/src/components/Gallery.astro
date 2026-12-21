@@ -44,15 +44,9 @@ const persian = mode === "persian";
 >
   <Header />
   <main id="main" tabindex="-1" class:list={["gallery", { "gallery--persian": persian }]}>
-    <header class="gallery__head">
-      {persian && (
-        <svg class="gallery__pattern" aria-hidden="true">
-          <defs><pattern id="g-shamseh" width="64" height="64" patternUnits="userSpaceOnUse"><path transform="translate(16 16)" d="M16 1 11.61 5.39H5.39v6.22L1 16l4.39 4.39v6.22h6.22L16 31l4.39-4.39h6.22v-6.22L31 16l-4.39-4.39V5.39h-6.22Z" /></pattern></defs>
-          <rect width="100%" height="100%" fill="url(#g-shamseh)" />
-        </svg>
-      )}
-      <p class="gallery__eyebrow" data-enter style="--d: 0">{persian ? "@kashi-ui/persian" : "کتابخانهٔ کامپوننت"}</p>
-      <h1 data-enter style="--d: 1">{persian ? <>ساخته‌شده برای <span class="gallery__accent">فارسی</span>، نه ترجمه‌شده</> : <>{fa(total)} کامپوننت، آمادهٔ استفاده</>}</h1>
+    <header class="gallery__head wide-head">
+      <canvas class="head-wall" data-wall="head" data-tile="72" aria-hidden="true"></canvas>
+      <h1 data-enter style="--d: 1">{persian ? <>ساخته‌شده برای فارسی، نه ترجمه‌شده</> : <>{fa(total)} کامپوننت، آمادهٔ استفاده</>}</h1>
       <p class="gallery__lead" data-enter style="--d: 2">
         {persian
           ? `${fa(total)} کامپوننت و ابزار برای داده‌هایی که فقط در ایران وجود دارد. ارقام فارسی و انگلیسی را می‌پذیرند و خطا را به زبان کاربر می‌گویند.`
@@ -92,7 +86,6 @@ const persian = mode === "persian";
       cats.map((c, ci) => (
         <section class="gsection" aria-labelledby={`cat-${c.key}`} data-section={c.key}>
           <div class="gsection__head" data-enter style={`--d: ${ci + 3}`}>
-            <span class="gsection__n" aria-hidden="true">{fa(String(ci + 1).padStart(2, "0"))}</span>
             <div>
               <h2 id={`cat-${c.key}`}>{c.label} <span class="gsection__count">{fa(c.items.length)}</span></h2>
               <p>{c.text}</p>
@@ -109,7 +102,6 @@ const persian = mode === "persian";
     {persian && (
       <section class="gutil" aria-labelledby="util-title">
         <div>
-          <p class="gallery__eyebrow">بدون رابط کاربری هم</p>
           <h2 id="util-title">ابزارهای فارسی برای هر جای کد</h2>
           <p>همهٔ اعتبارسنجی‌ها و تبدیل‌ها به‌شکل تابع‌های مستقل هم هستند؛ در سرور، فرم‌های خودتان یا هر فریم‌ورکی.</p>
           <a class="k-btn k-btn--secondary" href="/docs/persian/utilities/">همهٔ ابزارها</a>
@@ -126,18 +118,17 @@ numberToWords(<span class="t-n">2500000</span>);                     <span class
 </Base>
 
 <style is:global>
-  .gfacts { display: flex; flex-wrap: wrap; justify-content: center; gap: 1px; margin: var(--k-space-8) auto 0; padding: 0; list-style: none; overflow: hidden; inline-size: fit-content; max-inline-size: 100%; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-border-secondary); }
+  .gfacts { display: flex; flex-wrap: wrap; gap: 1px; margin: var(--k-space-8) 0 0; padding: 0; list-style: none; overflow: hidden; inline-size: fit-content; max-inline-size: 100%; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-border-secondary); }
   .gfacts li { display: grid; justify-items: center; gap: 2px; min-inline-size: 8.5rem; padding: var(--k-space-4) var(--k-space-5); background: color-mix(in srgb, var(--k-bg-primary) 92%, transparent); }
   .gfacts b { color: var(--k-text-primary); font-size: var(--k-text-xl); font-weight: var(--k-weight-black); }
   .gfacts span { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
   @media (max-width: 40rem) { .gfacts li { min-inline-size: 7rem; flex: 1 1 40%; } }
-  .gallery { overflow-x: clip; max-inline-size: 84rem; margin-inline: auto; padding: clamp(3rem, 7vw, 5rem) var(--gutter) clamp(4rem, 8vw, 6rem); }
-  .gallery__head { position: relative; isolation: isolate; max-inline-size: 48rem; margin: 0 auto clamp(2.5rem, 5vw, 3.5rem); text-align: center; }
-  .gallery__head::before { content: ""; position: absolute; inset: -6rem 10% auto; block-size: 16rem; z-index: -1; border-radius: 50%; background: var(--k-brand-500); filter: blur(90px); opacity: 0.16; pointer-events: none; }
-  .gallery__eyebrow { margin: 0; color: var(--k-text-brand); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
+  .gallery { max-inline-size: 84rem; margin-inline: auto; padding: clamp(3rem, 7vw, 5rem) var(--gutter) clamp(4rem, 8vw, 6rem); }
+  .gallery__head { position: relative; isolation: isolate; margin: 0 0 clamp(2.5rem, 5vw, 3.5rem); padding-block-end: var(--k-space-4); }
   .gallery h1 { margin: var(--k-space-3) 0 0; font-size: clamp(var(--k-text-3xl), 5vw, 3.25rem); font-weight: var(--k-weight-black); line-height: 1.3; }
-  .gallery__lead { margin: var(--k-space-4) auto 0; max-inline-size: 36rem; color: var(--k-text-tertiary); font-size: var(--k-text-lg); line-height: 1.9; }
-  .gallery__tools { display: grid; justify-items: center; gap: var(--k-space-4); margin-block-start: var(--k-space-8); }
+  .gallery__head h1 { max-inline-size: 38rem; }
+  .gallery__lead { margin: var(--k-space-4) 0 0; max-inline-size: 36rem; color: var(--k-text-secondary); font-size: var(--k-text-lg); line-height: 1.9; }
+  .gallery__tools { display: grid; justify-items: start; gap: var(--k-space-4); margin-block-start: var(--k-space-8); }
   .gallery__search { inline-size: min(100%, 30rem); cursor: text; }
 
   .gallery__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); gap: var(--k-space-4); margin: 0; padding: 0; list-style: none; }
@@ -150,7 +141,7 @@ numberToWords(<span class="t-n">2500000</span>);                     <span class
     overflow: clip;
     transition: border-color var(--k-duration-normal), translate 0.35s var(--k-ease-standard), box-shadow 0.35s var(--k-ease-standard);
   }
-  .gcard:hover { border-color: var(--k-border-primary); translate: 0 -4px; box-shadow: var(--k-shadow-xl), var(--k-highlight); }
+  .gcard:hover { border-color: var(--k-border-primary); box-shadow: var(--k-shadow-lg); }
   .gcard:has(a:focus-visible) { box-shadow: var(--k-ring-brand); }
   .gcard[hidden] { display: none; }
   .gcard__preview {
@@ -292,15 +283,9 @@ numberToWords(<span class="t-n">2500000</span>);                     <span class
   .gallery__switch:hover { color: var(--k-text-brand); }
 
   /* مرکز ابزارهای فارسی */
-  .gallery--persian .gallery__head { max-inline-size: 56rem; padding-block: var(--k-space-6) var(--k-space-4); }
-  .gallery__pattern { position: absolute; inset: -4rem 0 -2rem; z-index: -2; inline-size: 100%; block-size: calc(100% + 6rem); fill: none; stroke: var(--k-border-secondary); stroke-width: 1; mask-image: radial-gradient(ellipse 45% 60% at 50% 40%, #000 20%, transparent 75%); pointer-events: none; }
-  .gallery--persian .gallery__eyebrow { display: inline-block; padding: 0.25rem 0.75rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-full); background: var(--k-bg-secondary); font-family: var(--k-font-mono); direction: ltr; }
-  .gallery--persian h1 { font-size: clamp(var(--k-text-3xl), 6vw, 3.75rem); }
-  .gallery__accent { background: linear-gradient(100deg, var(--k-brand-300), var(--k-brand-500) 50%, var(--k-lajvard-400)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   [data-theme="light"] .gallery__accent { background-image: linear-gradient(100deg, var(--k-brand-600), var(--k-brand-700) 50%, var(--k-lajvard-600)); }
   .gsection { margin-block-start: clamp(3rem, 6vw, 4.5rem); }
   .gsection__head { display: flex; align-items: flex-start; gap: var(--k-space-4); margin-block-end: var(--k-space-6); padding-block-end: var(--k-space-4); border-block-end: 1px solid var(--k-border-secondary); }
-  .gsection__n { color: var(--k-text-brand); font: 700 var(--k-text-sm) var(--k-font-mono); padding-block-start: 0.45rem; }
   .gsection__head h2 { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-2xl); font-weight: var(--k-weight-bold); }
   .gsection__head p { margin: var(--k-space-1) 0 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
   .gsection__count { margin-inline-start: var(--k-space-1); padding: 0.0625rem 0.5rem; border-radius: var(--k-radius-full); background: var(--k-bg-tertiary); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); vertical-align: middle; }

@@ -220,12 +220,11 @@
 /* نوار دعوت */
 .ft__cta {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-5);
-  margin-block-start: var(--k-space-12); padding: var(--k-space-6) var(--k-space-8);
-  border: 1px solid color-mix(in srgb, var(--k-text-brand) 28%, transparent); border-radius: var(--k-radius-2xl);
-  background: radial-gradient(60% 140% at 100% 0%, color-mix(in srgb, var(--k-text-brand) 15%, transparent), transparent 70%), var(--k-bg-secondary);
+  margin-block-start: var(--k-space-12); padding: 0 var(--k-space-8) var(--k-space-8); overflow: clip;
+  border-radius: var(--k-radius-2xl); background: color-mix(in srgb, var(--k-brand-500) var(--gl-mix), var(--k-bg-primary));
 }
-.ft__cta-title { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-xl); font-weight: var(--k-weight-black); }
-.ft__cta-text { margin: var(--k-space-1) 0 0; color: var(--k-text-tertiary); }
+.ft__cta-title { margin: 0; color: var(--k-text-primary); font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: var(--k-weight-black); line-height: 1.5; }
+.ft__cta-text { margin: var(--k-space-1) 0 0; color: var(--k-text-secondary); }
 .ft__cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-3); }
 .ft__cta-actions .install { min-inline-size: 18rem; }
 
@@ -285,7 +284,7 @@
 @media (max-width: 64rem) { .ft__main { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ft__brand { grid-column: 1 / -1; } }
 @media (max-width: 40rem) {
   .ft__main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .ft__cta { padding: var(--k-space-5); }
+  .ft__cta { padding: 0 var(--k-space-5) var(--k-space-6); }
   .ft__cta-actions, .ft__cta-actions .install { inline-size: 100%; min-inline-size: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ft__channel-dot { animation: none; } }

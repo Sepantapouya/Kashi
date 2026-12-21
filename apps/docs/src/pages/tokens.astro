@@ -73,10 +73,8 @@ const ic = (n: string, size = 20) => iconSvg(n, { size }) ?? iconSvg("sparkle", 
   <main id="main" class="tk">
     <!-- ───── هیرو و صحنهٔ سه‌بعدی ───── -->
     <section class="tk-hero" aria-labelledby="tk-title">
-      <div class="tk-hero__bg" aria-hidden="true"></div>
       <div class="tk-wrap tk-hero__head">
-        <p class="tk-eyebrow"><span class="tk-eyebrow__dot" aria-hidden="true"></span>معماری توکن‌ها <bdi dir="ltr" class="tk-eyebrow__pkg">@kashi-ui/tokens</bdi></p>
-        <h1 id="tk-title">از یک رنگ تا یک دکمه،<br /><span class="tk-grad">لایه‌به‌لایه.</span></h1>
+        <h1 id="tk-title">از یک رنگ تا یک دکمه،<br /><span>لایه‌به‌لایه.</span></h1>
         <p class="tk-lead">هر کامپوننت کاشی روی چهار لایه توکن ساخته شده. رنگ برند را عوض کنید و ببینید تغییر از پایین‌ترین لایه تا دکمهٔ بالایی می‌رود.</p>
       </div>
 
@@ -175,7 +173,6 @@ const ic = (n: string, size = 20) => iconSvg(n, { size }) ?? iconSvg("sparkle", 
     <section class="tk-band" aria-labelledby="tk-layers-title">
       <div class="tk-wrap">
         <header class="tk-head">
-          <p class="tk-kicker"><span>۰۱</span>چهار لایه</p>
           <h2 id="tk-layers-title">هر لایه فقط با لایهٔ زیرش حرف می‌زند</h2>
           <p class="tk-band__lead">برای همین یک تغییر در پایین، بدون دست زدن به هیچ کامپوننتی، همه‌جا اعمال می‌شود.</p>
         </header>
@@ -199,7 +196,6 @@ const ic = (n: string, size = 20) => iconSvg(n, { size }) ?? iconSvg("sparkle", 
     <section class="tk-band tk-band--alt" aria-labelledby="tk-out-title">
       <div class="tk-wrap">
         <header class="tk-head">
-          <p class="tk-kicker"><span>۰۲</span>خروجی‌ها</p>
           <h2 id="tk-out-title">یک منبع، هر جا که کار می‌کنید</h2>
           <p class="tk-band__lead">توکن‌ها یک بار تعریف می‌شوند و با هر انتشار به همهٔ این قالب‌ها ساخته می‌شوند.</p>
         </header>
@@ -239,23 +235,9 @@ const ic = (n: string, size = 20) => iconSvg(n, { size }) ?? iconSvg("sparkle", 
 
   /* ── هیرو ── */
   .tk-hero { position: relative; padding-block: clamp(3.5rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4rem); border-block-end: 1px solid var(--k-border-secondary); isolation: isolate; }
-  .tk-hero__bg {
-    position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background:
-      radial-gradient(50rem 26rem at 50% 62%, color-mix(in srgb, var(--k-brand-500) 18%, transparent), transparent 70%),
-      radial-gradient(36rem 20rem at 15% 20%, color-mix(in srgb, var(--k-lajvard-500) 10%, transparent), transparent 70%),
-      linear-gradient(var(--k-border-secondary) 1px, transparent 1px) 0 0 / 48px 48px,
-      linear-gradient(90deg, var(--k-border-secondary) 1px, transparent 1px) 0 0 / 48px 48px;
-    mask-image: radial-gradient(70% 70% at 50% 45%, #000 30%, transparent 85%);
-    opacity: 0.9;
-  }
-  .tk-hero__head { text-align: center; }
-  .tk-eyebrow { display: inline-flex; align-items: center; gap: var(--k-space-2); margin: 0; padding: var(--k-space-1) var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-full); background: var(--k-bg-elevated); color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
-  .tk-eyebrow__dot { inline-size: 0.5rem; block-size: 0.5rem; border-radius: 50%; background: var(--k-brand-400); box-shadow: 0 0 0 4px var(--k-bg-brand-subtle); }
-  .tk-eyebrow__pkg { color: var(--k-text-brand); font-family: var(--k-font-mono); font-size: var(--k-text-xs); }
+  .tk-hero__head { position: relative; }
   .tk h1 { margin: var(--k-space-5) 0 0; color: var(--k-text-primary); font-size: clamp(2.2rem, 5.6vw, 4.2rem); font-weight: var(--k-weight-black); line-height: 1.25; letter-spacing: -0.02em; }
-  .tk-grad { background: linear-gradient(90deg, #3d8bf0, #2fd3c0); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tk-lead { max-inline-size: 40rem; margin: var(--k-space-4) auto 0; color: var(--k-text-tertiary); font-size: var(--k-text-lg); line-height: 1.95; }
+  .tk-lead { max-inline-size: 40rem; margin: var(--k-space-4) 0 0; color: var(--k-text-secondary); font-size: var(--k-text-lg); line-height: 1.95; }
 
   .tk-scene-wrap { margin-block-start: clamp(2rem, 4vw, 3rem); }
   .tk-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--k-space-3); }
@@ -379,9 +361,7 @@ const ic = (n: string, size = 20) => iconSvg(n, { size }) ?? iconSvg("sparkle", 
   .tk-band { padding-block: clamp(4rem, 8vw, 6rem); border-block-end: 1px solid var(--k-border-secondary); }
   .tk-band--alt { background: var(--k-bg-secondary); }
   .tk-head { max-inline-size: 44rem; margin-block-end: clamp(2rem, 4vw, 3rem); }
-  .tk-kicker { display: flex; align-items: center; gap: var(--k-space-2); margin: 0; color: var(--k-text-brand); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
-  .tk-kicker span { padding-inline-end: var(--k-space-2); border-inline-end: 1px solid var(--k-border-primary); color: var(--k-text-quaternary); font-family: var(--k-font-mono); font-size: var(--k-text-xs); }
-  .tk-head h2 { margin: var(--k-space-3) 0 0; color: var(--k-text-primary); font-size: clamp(1.6rem, 3.4vw, 2.3rem); font-weight: var(--k-weight-bold); line-height: 1.4; }
+  .tk-head h2 { margin: var(--k-space-3) 0 0; color: var(--k-text-primary); font-size: clamp(1.75rem, 3.9vw, 3.1rem); font-weight: var(--k-weight-black); line-height: 1.4; }
   .tk-band__lead { margin: var(--k-space-3) 0 0; color: var(--k-text-tertiary); line-height: 1.9; }
 
   .tk-rows { display: grid; gap: var(--k-space-3); margin: 0; padding: 0; list-style: none; }

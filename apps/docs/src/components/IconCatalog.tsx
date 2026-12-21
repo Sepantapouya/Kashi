@@ -175,10 +175,10 @@ export function IconCatalog({ fresh }: { fresh?: FreshIcons }) {
 
   return (
     <div className="ix">
-      <section className="ix-hero" aria-label="جستجو و سبک آیکون‌ها">
+      <section className="ix-hero glazed" aria-label="جستجو و سبک آیکون‌ها">
         <div className="ix-hero__main">
           <span className="ix-pill"><Icon name="sparkle" size={14} />رایگان و متن‌باز</span>
-          <h2 className="ix-hero__title">آیکون مناسب را <span className="ix-grad">در یک ثانیه</span> پیدا کنید</h2>
+          <h2 className="ix-hero__title">آیکون مناسب را <span>در یک ثانیه</span> پیدا کنید</h2>
           <div className="ix-search">
             <Input
               ref={searchRef}

@@ -189,23 +189,11 @@
   gap: var(--k-space-8);
   align-items: center;
   padding: clamp(1.25rem, 3.5vw, 2.25rem);
-  border: 1px solid var(--k-border-secondary);
   border-radius: var(--k-radius-2xl);
-  background: var(--k-bg-secondary);
-}
-.ix-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(28rem 18rem at 85% 0%, rgb(15 168 155 / 0.16), transparent 70%),
-    radial-gradient(22rem 16rem at 0% 100%, rgb(61 139 240 / 0.12), transparent 70%);
 }
 .ix-hero__main { display: grid; gap: var(--k-space-4); justify-items: start; min-inline-size: 0; }
-.ix-pill { display: inline-flex; align-items: center; gap: var(--k-space-1); padding: 0.25rem 0.625rem; border: 1px solid var(--k-border-brand); border-radius: var(--k-radius-full); background: var(--k-bg-brand-subtle); color: var(--k-text-brand); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
-.ix-hero__title { color: var(--k-text-primary); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: var(--k-weight-bold, 700); line-height: 1.45; letter-spacing: -0.01em; }
-.ix-grad { background: linear-gradient(90deg, #3d8bf0, #2fd3c0); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.ix-pill { display: inline-flex; align-items: center; gap: var(--k-space-2); color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+.ix-hero__title { color: var(--k-text-primary); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: var(--k-weight-black); line-height: 1.45; letter-spacing: -0.01em; }
 .ix-search { inline-size: 100%; }
 .ix-search .k-input { background: var(--k-bg-primary); box-shadow: var(--k-shadow-sm); }
 .ix-search .k-kbd { font-size: var(--k-text-xs); }
@@ -252,7 +240,7 @@
 /* ویژهٔ ایران */
 .ix-iran__list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-space-3); }
 .ix-feature { position: relative; display: grid; block-size: 100%; overflow: hidden; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); transition: border-color var(--k-duration-fast) var(--k-ease-standard), translate var(--k-duration-fast) var(--k-ease-standard), box-shadow var(--k-duration-fast) var(--k-ease-standard); }
-.ix-feature__art { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--k-space-2); padding: var(--k-space-5) var(--k-space-4); background: radial-gradient(14rem 7rem at 50% 0%, rgb(15 168 155 / 0.14), transparent 75%), var(--k-bg-secondary); color: var(--k-text-primary); }
+.ix-feature__art { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--k-space-2); padding: var(--k-space-5) var(--k-space-4); background: color-mix(in srgb, var(--k-brand-500) var(--gl-mix), var(--k-bg-primary)); color: var(--k-text-primary); }
 .ix-feature__art span { display: grid; place-items: center; aspect-ratio: 1; }
 .ix-feature__body { display: grid; gap: 0.125rem; padding: var(--k-space-3) var(--k-space-4) var(--k-space-4); border-block-start: 1px solid var(--k-border-secondary); }
 .ix-feature__body strong { font-size: var(--k-text-sm); }
@@ -354,7 +342,6 @@
 }
 @keyframes ix-pop { from { opacity: 0; scale: 0.7; } }
 @media (forced-colors: active) {
-  .ix-grad { color: CanvasText; background: none; }
   .ix-style[data-shown], .ix-jump__chip[aria-current] { outline: 1px solid Highlight; }
 }
 
@@ -392,7 +379,7 @@
 .ix-browse[hidden] { display: none; }
 
 /* آیکون‌های تازهٔ آخرین نسخه: نوار صفحهٔ اصلی و صفحهٔ /docs/icons/new/ */
-.ix-new { position: relative; padding: var(--k-space-5); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: radial-gradient(30rem 12rem at 100% 0%, rgb(15 168 155 / 0.1), transparent 70%), var(--k-bg-secondary); }
+.ix-new { position: relative; padding: var(--k-space-5); border-radius: var(--k-radius-xl); background: color-mix(in srgb, var(--k-brand-500) var(--gl-mix), var(--k-bg-primary)); }
 .ix-new__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-3); margin-block-end: var(--k-space-4); }
 .ix-new__head .ix-h { margin-block-end: 0 !important; }
 .ix-new__all { gap: var(--k-space-1); }

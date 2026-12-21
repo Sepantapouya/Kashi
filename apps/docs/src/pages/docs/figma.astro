@@ -83,7 +83,7 @@ const mockStyles: [string, string][] = [["light", "خطی"], ["bold", "توپر"
     <article class="fg-card">
       <div class="fg-card__art fg-kit" aria-hidden="true">
         <div class="fg-kit__window">
-          <div class="fg-kit__bar"><i></i><i></i><i></i></div>
+          <div class="fg-kit__bar"></div>
           <div class="fg-kit__body">
             <ul class="fg-kit__pages"><li>🎨 Colors</li><li>🧩 Icons</li><li class="on">🔘 Button</li><li>📝 Input</li><li>🇮🇷 Card</li></ul>
             <div class="fg-kit__canvas">
@@ -335,8 +335,8 @@ const mockStyles: [string, string][] = [["light", "خطی"], ["bold", "توپر"
     box-shadow: var(--k-shadow-xs), var(--k-highlight);
     transition: border-color var(--k-duration-fast), transform var(--k-duration-normal) var(--k-ease-standard), box-shadow var(--k-duration-normal);
   }
-  .fg-card:hover { border-color: var(--k-border-primary); transform: translateY(-2px); box-shadow: var(--k-shadow-lg), var(--k-highlight); }
-  .fg-card--new { border-color: var(--k-border-brand); box-shadow: 0 0 0 4px var(--k-bg-brand-subtle), var(--k-shadow-xs); }
+  .fg-card:hover { border-color: var(--k-border-primary); box-shadow: var(--k-shadow-lg), var(--k-highlight); }
+  .fg-card--new { border-color: var(--k-border-brand); }
   .fg-card__art {
     display: grid;
     place-items: center;
@@ -344,8 +344,6 @@ const mockStyles: [string, string][] = [["light", "خطی"], ["bold", "توپر"
     padding: var(--k-space-5);
     border-block-end: 1px solid var(--k-border-secondary);
     background:
-      radial-gradient(90% 120% at 100% 0%, color-mix(in srgb, var(--k-brand-500) 16%, transparent), transparent 60%),
-      radial-gradient(80% 100% at 0% 100%, color-mix(in srgb, var(--k-lajvard-500) 12%, transparent), transparent 60%),
       var(--k-bg-secondary);
   }
   .fg-card__body { display: grid; align-content: start; gap: var(--k-space-2); padding: var(--k-space-5) var(--k-space-6) var(--k-space-6); }
