@@ -180,9 +180,9 @@ function syncSheet(el: PopEl) {
 export function openAsSheet(el: HTMLElement | null | undefined, onDismiss?: () => void): boolean {
   if (!el || !el.isConnected) return false;
   if (!sheetMode(el)) { closeSheet(el); return false; }
-  if (!el.hasAttribute("data-sheet")) {
-    el.setAttribute("data-sheet", "");
-    if (!el.hasAttribute("popover")) { el.setAttribute("popover", "manual"); el.setAttribute("data-sheet-popover", ""); }
+  if (!el.hasAttribute("data-kashi-sheet")) {
+    el.setAttribute("data-kashi-sheet", "");
+    if (!el.hasAttribute("popover")) { el.setAttribute("popover", "manual"); el.setAttribute("data-kashi-sheet-popover", ""); }
     // پنجره‌هایی که با hidden باز و بسته می‌شوند
     const mo = new MutationObserver(() => syncSheet(el));
     mo.observe(el, { attributes: true, attributeFilter: ["hidden"] });
@@ -195,15 +195,15 @@ export function openAsSheet(el: HTMLElement | null | undefined, onDismiss?: () =
 
 /** حالت برگه را برمی‌دارد (مثلاً وقتی صفحه پهن شد) */
 export function closeSheet(el: HTMLElement | null | undefined) {
-  if (!el?.hasAttribute("data-sheet")) return;
+  if (!el?.hasAttribute("data-kashi-sheet")) return;
   sheetWatch.get(el)?.disconnect();
   sheetWatch.delete(el);
   if (scrimFor === el) hideScrim();
-  el.removeAttribute("data-sheet");
-  if (el.hasAttribute("data-sheet-popover")) {
+  el.removeAttribute("data-kashi-sheet");
+  if (el.hasAttribute("data-kashi-sheet-popover")) {
     try { if (el.matches(":popover-open")) (el as PopEl).hidePopover?.(); } catch { /* */ }
     el.removeAttribute("popover");
-    el.removeAttribute("data-sheet-popover");
+    el.removeAttribute("data-kashi-sheet-popover");
   }
 }
 

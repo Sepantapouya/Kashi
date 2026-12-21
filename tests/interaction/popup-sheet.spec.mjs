@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 
 const PHONE = { viewport: { width: 390, height: 844 }, hasTouch: true };
 const sheet = (page) => page.evaluate(() => {
-  const s = [...document.querySelectorAll("[data-sheet]")].find((x) => x.matches(":popover-open") && !x.hidden);
+  const s = [...document.querySelectorAll("[data-kashi-sheet]")].find((x) => x.matches(":popover-open") && !x.hidden);
   if (!s) return null;
   const r = s.getBoundingClientRect();
   return { left: Math.round(r.left), right: Math.round(r.right), bottom: Math.round(r.bottom), scrim: !!document.querySelector(".k-popup-sheet-scrim:popover-open") };
@@ -53,7 +53,7 @@ test("برگهٔ موبایل: انتخاب گزینه در Select مقدار ر
   await page.goto("/docs/components/select/");
   const t = page.locator('main [aria-haspopup="listbox"]').first();
   await t.click();
-  const opt = page.locator('[data-sheet] [role="option"]').nth(1);
+  const opt = page.locator('[data-kashi-sheet] [role="option"]').nth(1);
   expect((await opt.boundingBox()).height, "هدف لمسی دست‌کم ۴۸ پیکسل").toBeGreaterThanOrEqual(48);
   const text = (await opt.textContent()).trim();
   await opt.click();
@@ -67,7 +67,7 @@ test("دسکتاپ: پنجره‌ها همان پنجرهٔ کنار فیلدن�
     await page.goto(url);
     await page.locator(`main :is(${sel})`).first().click();
     await page.waitForTimeout(200);
-    expect(await page.evaluate(() => document.querySelectorAll("[data-sheet]").length), url).toBe(0);
+    expect(await page.evaluate(() => document.querySelectorAll("[data-kashi-sheet]").length), url).toBe(0);
   }
 });
 
@@ -77,7 +77,7 @@ test('data-k-sheet="never" برگه را خاموش و "always" روشن می‌
   await page.evaluate(() => document.documentElement.setAttribute("data-k-sheet", "never"));
   await page.locator('main [aria-haspopup="listbox"]').first().click();
   await page.waitForTimeout(200);
-  expect(await page.evaluate(() => document.querySelectorAll("[data-sheet]").length)).toBe(0);
+  expect(await page.evaluate(() => document.querySelectorAll("[data-kashi-sheet]").length)).toBe(0);
   await page.close();
 
   const desk = await browser.newPage();
