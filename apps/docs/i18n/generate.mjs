@@ -78,7 +78,6 @@ const PATCHES = {
     [/it\.description\.split\([^)]*\)\[0\]\.trim\(\)/, '(it.meta!.exports[0] ?? it.name.replace(/-/g, " ").replace(/^./, (c) => c.toUpperCase())).replace(/(?<=[a-z])[A-Z]/g, (c) => ` ${c.toLowerCase()}`)'],
     ["${faName(it)} ${it.description}`", "${faName(it)}`"],
   ],
-  "pages/index.astro": [["۱۲ ب ۳۴۵ — ۶۷", "12 ب 345 — 67"]],
   "data/nav.ts": [["const flat = nav.flatMap((g) => g.items);", 'const flat = nav.flatMap((g) => g.items).filter((i) => i.href.startsWith("/en/"));'], ['title: "card"', 'title: "Card"']],
   "lib/demo-source.ts": [["${process.cwd()}/src/components", "${process.cwd()}/.en-src/components"]],
 };
