@@ -1,0 +1,151 @@
+---
+// صفحهٔ دیزاین اتمیک: نردبان پنج لایه با یک مثال واحد (ورود با موبایل) و فهرست کامپوننت‌های هر لایه
+import { Button, Checkbox, OtpInput, PersianInput } from "@kashi-ui/react";
+import LevelMark from "./LevelMark.astro";
+import Logo from "./Logo.astro";
+import { LEVELS, pagesOf, partsOf, type Level } from "../data/atomic";
+
+interface Props { part: "stage" | "ladder" | "list"; level?: Level }
+const { part, level = "atom" } = Astro.props;
+const STEPS = [
+  { level: "atom", name: "اتم", note: "یک کاشی. کوچک‌ترین چیزی که هنوز معنا دارد." },
+  { level: "molecule", name: "مولکول", note: "چند کاشی کنار هم؛ نقش تازه‌ای پیدا شد که در هیچ‌کدام نبود." },
+  { level: "organism", name: "ارگانیسم", note: "یک قاب کامل که می‌شود روی هر دیواری نصبش کرد." },
+  { level: "template", name: "قالب", note: "طرح خالی دیوار: جای هر کاشی معلوم است، رنگش نه." },
+  { level: "page", name: "صفحه", note: "دیوار تمام‌شده، با رنگ و محتوای واقعی." },
+] as const;
+---
+{part === "stage" && (
+  <div class="at-scene" data-atomic-stage>
+    <canvas aria-hidden="true"></canvas>
+    <div class="at-scene__steps" role="group" aria-label="لایه‌ها">
+      {STEPS.map((s, i) => <button type="button" data-step={i} data-l={s.level} aria-pressed={i === 0 ? "true" : "false"}><LevelMark level={s.level} size={22} />{s.name}</button>)}
+    </div>
+    <div class="at-scene__notes" aria-live="polite">{STEPS.map((s, i) => <p data-note={i} hidden={i > 0}>{s.note}</p>)}</div>
+  </div>
+)}
+{part === "ladder" && (
+  <ol class="at-ladder" role="list">
+    <li class="at-step" data-l="atom">
+      <div class="at-step__text"><LevelMark level="atom" size={36} /><h3>اتم</h3><p>فیلد موبایل، دکمه و چک‌باکس. هر کدام یک کار دارد و اگر بشکنیدش دیگر به کاری نمی‌آید.</p></div>
+      <div class="at-stage" inert aria-hidden="true">
+        <div class="at-solid at-solid--apart"><div class="at-lift"><PersianInput kind="mobile" label="شمارهٔ موبایل" defaultValue="09121234567" /></div><div class="at-lift at-lift--2"><Button variant="primary">دریافت کد</Button></div><div class="at-lift at-lift--3"><Checkbox label="مرا به خاطر بسپار" defaultChecked /></div></div>
+      </div>
+    </li>
+    <li class="at-step" data-l="molecule">
+      <div class="at-step__text"><LevelMark level="molecule" size={36} /><h3>مولکول</h3><p>فیلد و دکمه کنار هم یک کار تازه می‌کنند: «شماره بگیر و کد بفرست». هیچ‌کدام به‌تنهایی این کار را نمی‌کرد.</p></div>
+      <div class="at-stage" inert aria-hidden="true">
+        <div class="at-solid at-solid--slab at-solid--join"><div class="at-lift"><PersianInput kind="mobile" label="شمارهٔ موبایل" defaultValue="09121234567" /></div><div class="at-lift at-lift--2"><Button variant="primary">دریافت کد</Button></div></div>
+      </div>
+    </li>
+    <li class="at-step" data-l="organism">
+      <div class="at-step__text"><LevelMark level="organism" size={36} /><h3>ارگانیسم</h3><p>فرم ورود کامل: چند مولکول، با وضعیت خودش (در انتظار شماره، در انتظار کد، خطا). هر جای محصول بگذاریدش کار می‌کند.</p></div>
+      <div class="at-stage" inert aria-hidden="true">
+        <div class="at-solid at-solid--slab at-form">
+          <b>کد تأیید را وارد کنید</b>
+          <div class="at-lift"><OtpInput label="کد پیامک‌شده به ۰۹۱۲۱۲۳۴۵۶۷" length={5} defaultValue="482" /></div>
+          <Checkbox label="مرا به خاطر بسپار" defaultChecked />
+          <div class="at-lift at-lift--2"><Button variant="primary" block>ورود</Button></div>
+        </div>
+      </div>
+    </li>
+    <li class="at-step" data-l="template">
+      <div class="at-step__text"><LevelMark level="template" size={36} /><h3>قالب</h3><p>جای هر بخش در صفحه، بدون محتوای واقعی. اینجا دربارهٔ چیدمان تصمیم می‌گیرید: فرم کجا باشد، در موبایل چه شود.</p></div>
+      <div class="at-stage" inert aria-hidden="true">
+        <div class="at-solid at-solid--slab at-page at-page--blank"><i class="at-page__bar"></i><div><i style="inline-size: 70%"></i><i></i><i style="inline-size: 85%"></i></div><i class="at-page__form"></i></div>
+      </div>
+    </li>
+    <li class="at-step" data-l="page">
+      <div class="at-step__text"><LevelMark level="page" size={36} /><h3>صفحه</h3><p>همان قالب با محتوای واقعی. نام بلند، خطای پیامک و صفحهٔ کوچک همین‌جا خودشان را نشان می‌دهند و شما را به لایه‌های پایین برمی‌گردانند.</p></div>
+      <div class="at-stage" inert aria-hidden="true">
+        <div class="at-solid at-solid--slab at-page"><span class="at-page__bar"><Logo size={16} /><b>فروشگاه نمونه</b></span><div><strong>خوش آمدید</strong><small>برای دیدن سفارش‌ها و پیگیری ارسال وارد شوید.</small></div><div class="at-page__form"><PersianInput kind="mobile" label="شمارهٔ موبایل" /><Button variant="primary" block size="sm">دریافت کد</Button></div></div>
+      </div>
+    </li>
+  </ol>
+)}
+{part === "list" && (
+  <ul class="at-list" id={level} data-l={level} role="list">
+    {pagesOf(level).map((p) => {
+      const parts = level === "atom" ? [] : partsOf(p.href);
+      return <li><a href={p.href}><LevelMark level={level} size={18} /><span><b>{p.title}</b>{parts.length > 0 && <small>{parts.map((x) => x.title).join("، ")}</small>}</span></a></li>;
+    })}
+  </ul>
+)}
+
+<style>
+  .at-scene { display: grid; margin: var(--k-space-6) 0; border-radius: var(--k-radius-2xl); background: color-mix(in srgb, var(--k-brand-500) var(--gl-mix), var(--k-bg-primary)); overflow: clip; }
+  .at-scene canvas { inline-size: 100%; block-size: clamp(19rem, 52vw, 29rem); cursor: grab; touch-action: pan-y; }
+  .at-scene canvas:active { cursor: grabbing; }
+  .at-scene__steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--k-space-1); margin-inline: var(--k-space-3); }
+  .at-scene__steps button { --gl: var(--k-brand-500); display: grid; justify-items: center; gap: var(--k-space-1); min-block-size: 4rem; padding: var(--k-space-2); border: 0; border-radius: var(--k-radius-lg); background: none; color: var(--k-text-secondary); font: inherit; font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); cursor: pointer; transition: background-color var(--k-duration-normal), color var(--k-duration-fast); }
+  .at-scene__steps button:hover { color: var(--k-text-primary); }
+  .at-scene__steps button[aria-pressed="true"] { background: color-mix(in srgb, var(--gl) 26%, var(--k-bg-primary)); color: var(--k-text-primary); }
+  .at-scene__steps button:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+  .at-scene__steps :global(.lvl-mark) { color: color-mix(in srgb, var(--gl) 70%, var(--k-text-primary)); }
+  .at-scene__notes { display: grid; align-items: center; min-block-size: 5rem; padding: var(--k-space-3) var(--k-space-6) var(--k-space-4); text-align: center; }
+  .at-scene__notes p { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-lg); }
+  .at-ladder { display: grid; gap: var(--k-space-3); margin: var(--k-space-6) 0; padding: 0; list-style: none; }
+  .at-ladder [data-l], .at-list { --gl: var(--k-brand-500); }
+  [data-l="molecule"] { --gl: var(--k-lajvard-500) !important; }
+  [data-l="organism"] { --gl: var(--k-zafaran-500) !important; }
+  [data-l="template"], [data-l="helper"] { --gl: var(--k-shab-500) !important; }
+  [data-l="page"] { --gl: var(--k-pesteh-500) !important; }
+  .at-step { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: var(--k-space-6); align-items: center; margin: 0; padding: clamp(1.25rem, 3vw, 2rem); border-radius: var(--k-radius-2xl); background: color-mix(in srgb, var(--gl) var(--gl-mix), var(--k-bg-primary)); }
+  .at-step__text { display: grid; justify-items: start; gap: var(--k-space-2); }
+  .at-step__text :global(.lvl-mark) { color: color-mix(in srgb, var(--gl) 70%, var(--k-text-primary)); }
+  .at-step h3 { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-2xl); font-weight: var(--k-weight-black); }
+  .at-step p { margin: 0; color: var(--k-text-secondary); line-height: 1.95; }
+  /* نمونه‌ها: لوح‌هایی با ضخامت واقعی که قطعه‌ها رویشان برجسته‌اند؛ با اشاره صاف و خوانا می‌شوند */
+  .at-stage { display: grid; justify-items: center; align-items: center; min-block-size: 15rem; perspective: 1100px; --lean: 1; }
+  :global([dir="ltr"]) .at-stage { --lean: -1; }
+  .at-solid { position: relative; inline-size: min(100%, 21rem); transform-style: preserve-3d; transform: rotateX(44deg) rotateZ(calc(var(--lean) * -24deg)) scale(0.92); }
+  .at-solid--slab { padding: var(--k-space-5); border-radius: var(--k-radius-xl); background: var(--k-bg-primary); --edge: color-mix(in srgb, var(--gl) 55%, var(--k-bg-primary)); box-shadow: 0 1px 0 var(--edge), 0 2px 0 var(--edge), 0 3px 0 var(--edge), 0 4px 0 var(--edge), 0 5px 0 var(--edge), 0 6px 0 var(--edge), 0 7px 0 var(--edge), 0 8px 0 var(--edge), 0 9px 0 var(--edge), 0 10px 0 var(--edge), 0 34px 30px -8px rgb(0 0 0 / 0.4); }
+  .at-solid--apart, .at-solid--join { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .at-solid--apart { gap: var(--k-space-6); }
+  .at-solid--join { gap: var(--k-space-2); }
+  .at-lift { min-inline-size: 0; transform: translateZ(1.6rem); filter: drop-shadow(0 14px 8px rgb(0 0 0 / 0.35)); }
+  .at-lift--2 { transform: translateZ(3rem); filter: drop-shadow(0 22px 10px rgb(0 0 0 / 0.4)); }
+  .at-lift--3 { transform: translateZ(0.8rem); }
+  @media (prefers-reduced-motion: no-preference) {
+    .at-solid, .at-lift { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s; }
+  }
+  @media (hover: hover) {
+    .at-step:hover .at-solid { transform: none; }
+    .at-step:hover .at-lift { transform: translateZ(0); filter: none; }
+  }
+  .at-solid--join { inline-size: min(100%, 24rem); }
+  .at-form { display: grid; gap: var(--k-space-4); }
+  .at-form > .at-lift { transform: translateZ(0.9rem); }
+  .at-form > b { color: var(--k-text-primary); font-size: var(--k-text-lg); }
+  .at-page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--k-space-4); align-items: center; inline-size: min(100%, 24rem); padding: 0 var(--k-space-4) var(--k-space-4); }
+  .at-page > .at-page__form { transform: translateZ(1.8rem); }
+  .at-page > div { display: grid; gap: var(--k-space-2); min-inline-size: 0; }
+  .at-page__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--k-space-2); margin-inline: calc(-1 * var(--k-space-4)); padding: var(--k-space-2) var(--k-space-4); border-block-end: 1px solid var(--k-border-secondary); color: var(--k-text-primary); font-size: var(--k-text-sm); }
+  .at-page strong { color: var(--k-text-primary); font-size: var(--k-text-xl); font-weight: var(--k-weight-black); }
+  .at-page small { color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: 1.8; }
+  .at-page--blank i { display: block; block-size: 0.7rem; border-radius: var(--k-radius-sm); background: var(--k-border-primary); }
+  .at-page--blank .at-page__bar { block-size: 2.1rem; border: 0; border-radius: var(--k-radius-xl) var(--k-radius-xl) 0 0; opacity: 0.6; }
+  .at-page--blank .at-page__form { block-size: 7rem; border: 1.5px dashed var(--k-border-primary); border-radius: var(--k-radius-lg); background: none; }
+
+
+  .at-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); gap: var(--k-space-2); margin: var(--k-space-5) 0 var(--k-space-8); padding: 0; list-style: none; scroll-margin-block-start: 11rem; }
+  .at-list li { margin: 0; }
+  .at-list a { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--k-space-3); align-items: start; block-size: 100%; padding: var(--k-space-3) var(--k-space-4); border-radius: var(--k-radius-lg); background: color-mix(in srgb, var(--gl) var(--gl-mix), var(--k-bg-primary)); color: inherit; text-decoration: none; transition: background-color var(--k-duration-normal); }
+  .at-list a:hover { background: color-mix(in srgb, var(--gl) calc(var(--gl-mix) + 9%), var(--k-bg-primary)); }
+  .at-list a:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+  .at-list :global(.lvl-mark) { margin-block-start: 0.3rem; color: color-mix(in srgb, var(--gl) 70%, var(--k-text-primary)); transition: rotate 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+  .at-list span { display: grid; min-inline-size: 0; }
+  .at-list b { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+  .at-list small { color: var(--k-text-secondary); font-size: var(--k-text-xs); line-height: 1.8; }
+  @media (prefers-reduced-motion: no-preference) { .at-list a:hover :global(.lvl-mark) { rotate: 90deg; } }
+  @media (max-width: 48rem) {
+    .at-stage { min-block-size: 17rem; }
+    .at-solid { transform: rotateX(38deg) rotateZ(calc(var(--lean) * -14deg)) scale(0.88); }
+    .at-step { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+
+<script>
+  import { tileStage } from "../scripts/tile3d";
+  document.querySelectorAll<HTMLElement>("[data-atomic-stage]").forEach(tileStage);
+</script>

@@ -7,6 +7,7 @@ export const PAGES = [
   "docs/index.mdx",
   "docs/installation.mdx",
   "docs/theming.mdx",
+  "docs/atomic.mdx",
   "docs/figma.astro",
   "docs/components/index.astro",
   "docs/components/button.mdx",
