@@ -20,7 +20,7 @@ export default [
   // کد کاشی چند «eslint-disable react-hooks/exhaustive-deps» برای ویرایشگر توسعه‌دهنده دارد؛ پلاگین ثبت می‌شود تا آن
   // توضیح‌ها معتبر بمانند، ولی خود قانون این‌جا بررسی نمی‌شود (این پیکربندی فقط لینتر فارسی و RTL است)
   {
-    files: [`packages/react/src/**/*.tsx`],
+    files: [`packages/react/src/**/*.tsx`, `packages/miniapp/src/**/*.tsx`],
     plugins: { "react-hooks": reactHooks },
     rules: { "react-hooks/exhaustive-deps": "off" },
     linterOptions: { reportUnusedDisableDirectives: "off" },

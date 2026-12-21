@@ -1,0 +1,29 @@
+---
+// نمونهٔ زندهٔ کیت مینی‌اپ تلگرام و بله؛ همین نشانی را در BotFather یا ربات بله به‌عنوان Mini App بدهید.
+import "../../styles/layers.css";
+import "@kashi-ui/css";
+import "@kashi-ui/font";
+import "@kashi-ui/miniapp/style.css";
+import MiniAppDemo from "../../components/MiniAppDemo";
+---
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="robots" content="noindex" />
+  <title>نمونهٔ مینی‌اپ کاشی</title>
+  <!-- اسکریپت هر دو پیام‌رسان، async: telegram.org در ایران فیلتر است و نباید صفحهٔ کاربر بله را معطل کند؛
+       useMiniApp با waitForMiniApp تا بار شدنشان (حداکثر ۳ ثانیه) صبر می‌کند -->
+  <script is:inline async src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script is:inline async src="https://tapi.bale.ai/miniapp.js"></script>
+  <script is:inline>
+    // تم پیش از اولین رنگ‌آمیزی، تا صفحه سفید چشمک نزند
+    document.documentElement.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  </script>
+  <style>body { margin: 0; font-family: var(--k-font-sans); }</style>
+</head>
+<body>
+  <MiniAppDemo client:load />
+</body>
+</html>
