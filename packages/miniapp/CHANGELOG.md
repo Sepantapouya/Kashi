@@ -1,0 +1,20 @@
+# @kashi-ui/miniapp
+
+## 2.36.0
+
+### Minor Changes
+
+- 8305570: پکیج تازهٔ `@kashi-ui/miniapp`: کیت مینی‌اپ تلگرام و بله با کاشی.
+  
+  - **تم پیام‌رسان:** رنگ‌ها و حالت تیره یا روشن کاربر روی توکن‌های کاشی می‌نشیند و با تغییر تم همان لحظه عوض می‌شود. فقط رنگ معتبر `#hex` وارد CSS می‌شود. با `brand: false` رنگ برند خودتان می‌ماند.
+  - **یک API برای هر دو:** `waitForMiniApp()` و `connect()` تلگرام، بله یا مرورگر را تشخیص می‌دهند. دکمهٔ اصلی، دکمهٔ بازگشت، لرزش، `alert` و `confirm` در هر سه کار می‌کنند و هر جا پیام‌رسان چیزی ندارد (مثلاً دکمهٔ اصلی در بله)، جایگزین کاشی یا مرورگر می‌آید.
+  - **React:** `useMiniApp`، `<MainButton>`، `<BackButton>` و `useHaptic` از `@kashi-ui/miniapp/react`.
+  - **فاصلهٔ امن و ارتفاع:** `--k-miniapp-safe-*` و `--k-miniapp-height` و کلاس‌های `k-miniapp` و `k-miniapp-bar` در `@kashi-ui/miniapp/style.css`.
+  - **سرور:** `validateInitData` در `@kashi-ui/miniapp/server` امضای initData را با توکن ربات بررسی می‌کند، با مقایسهٔ زمان ثابت و بررسی قدیمی بودن، روی Web Crypto (Node، Deno، Bun، Workers، Edge).
+  - اسکریپت پیام‌رسان‌ها را می‌شود `async` گذاشت تا فیلتر بودن telegram.org صفحهٔ کاربر بله را معطل نکند.
+  
+  راهنما: /docs/miniapp/ و نمونهٔ زنده: /demo/miniapp/
+
+### Patch Changes
+
+- @kashi-ui/css@2.36.0

@@ -1,5 +1,12 @@
 # @kashi-ui/eslint-plugin
 
+## 2.36.0
+
+### Patch Changes
+
+- Updated dependencies [cde9501]
+  - @kashi-ui/persian@2.36.0
+
 ## 2.35.3
 
 ### Patch Changes
