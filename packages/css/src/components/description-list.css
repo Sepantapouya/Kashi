@@ -51,7 +51,7 @@
   overflow-wrap: anywhere;
 }
 .k-dl__text { min-inline-size: 0; }
-.k-dl__empty { color: var(--k-text-quaternary); }
+.k-dl__empty { color: var(--k-text-tertiary); }
 .k-dl__hint { display: block; margin-block-start: var(--k-space-0_5); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 
 /* دکمهٔ کپی کنار مقدار؛ فقط با hover یا فوکوس پررنگ می‌شود ولی همیشه در دسترس است */

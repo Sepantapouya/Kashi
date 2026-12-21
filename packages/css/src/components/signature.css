@@ -36,7 +36,7 @@
   text-align: center;
   outline: none;
 }
-.k-signature__typed-input::placeholder { color: var(--k-text-quaternary); font-family: var(--k-font-sans); font-size: var(--k-text-md); font-weight: var(--k-weight-regular); }
+.k-signature__typed-input::placeholder { color: var(--k-text-tertiary); font-family: var(--k-font-sans); font-size: var(--k-text-md); font-weight: var(--k-weight-regular); }
 .k-signature__tools { position: absolute; inset-block-start: var(--k-space-2); inset-inline-end: var(--k-space-2); display: flex; gap: var(--k-space-1); opacity: 0; transition: opacity var(--k-duration-fast); }
 .k-signature:not([data-empty]) .k-signature__tools, .k-signature__pad:hover .k-signature__tools, .k-signature__pad:focus-within .k-signature__tools { opacity: 1; }
 .k-signature__tool { display: inline-flex; align-items: center; justify-content: center; gap: var(--k-space-1); min-inline-size: 2rem; block-size: 2rem; padding-inline: var(--k-space-2); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-md); background: var(--k-bg-elevated); color: var(--k-text-secondary); font: inherit; font-size: var(--k-text-sm); cursor: pointer; transition: background-color var(--k-duration-fast), scale var(--k-duration-fast) var(--k-ease-spring); }

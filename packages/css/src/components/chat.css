@@ -133,7 +133,7 @@
   resize: none;
   outline: none;
 }
-.k-composer__input::placeholder { color: var(--k-text-quaternary); }
+.k-composer__input::placeholder { color: var(--k-text-tertiary); }
 .k-composer__bar { display: flex; align-items: center; gap: var(--k-space-1); }
 .k-composer__tool {
   display: grid;
