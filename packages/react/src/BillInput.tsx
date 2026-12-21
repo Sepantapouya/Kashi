@@ -88,7 +88,7 @@ export interface PaymentIdInputProps extends Base {
  * شناسهٔ پرداخت قبض: هر دو رقم کنترل بررسی می‌شوند (دومی همراه شناسهٔ قبض) و مبلغ قبض کنار فیلد می‌آید.
  */
 export const PaymentIdInput = forwardRef<HTMLInputElement, PaymentIdInputProps>(function PaymentIdInput(
-  { billId, value, defaultValue, onValueChange, showAmount = true, unit = "toman", digits, invalidMessage, error, hint, name, onBlur, placeholder, ...rest },
+  { billId = "", value, defaultValue, onValueChange, showAmount = true, unit = "toman", digits, invalidMessage, error, hint, name, onBlur, placeholder, ...rest },
   ref,
 ) {
   const M = useMessages({ bill: faBill, invalid: faInvalid });

@@ -3,12 +3,13 @@ const AR = "٠١٢٣٤٥٦٧٨٩";
 
 /** ارقام لاتین را فارسی می‌کند: 1403 → ۱۴۰۳ */
 export function toFaDigits(value: string | number): string {
-  return String(value).replace(/\d/g, (d) => FA[Number(d)]);
+  return String(value ?? "").replace(/\d/g, (d) => FA[Number(d)]);
 }
 
 /** ارقام فارسی و عربی را لاتین می‌کند: ۱۴۰۳ → 1403 */
 export function toEnDigits(value: string): string {
-  return value.replace(/[۰-۹٠-٩]/g, (d) => {
+  // مقدار هنوز نیامده (undefined از سرور) خالی است، نه خطا
+  return String(value ?? "").replace(/[۰-۹٠-٩]/g, (d) => {
     const fa = FA.indexOf(d);
     return String(fa >= 0 ? fa : AR.indexOf(d));
   });
