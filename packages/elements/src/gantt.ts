@@ -1,7 +1,7 @@
 // نمودار گانت با تقویم شمسی: همان نشانه‌گذاری k-gantt نسخهٔ React.
 import { formatJalali, getIranHoliday, toJalali } from "@kashi-ui/persian";
 import { bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, num } from "./base.js";
-import { isRtl, jsonAttr, toDate, toList } from "./parts.js";
+import { closeMoveMenu, isRtl, jsonAttr, moveMenu, toDate, toList } from "./parts.js";
 
 export interface GanttTaskInput {
   id: string;
@@ -26,11 +26,13 @@ const diff = (a: Date, b: Date) => Math.round((mid(b).getTime() - mid(a).getTime
 /**
  * نمودار گانت شمسی: کارها از ویژگی tasks (JSON) یا element.tasks، با from و to و today اختیاری.
  * با editable نوارها با ماوس و کیبورد جابه‌جا و کشیده می‌شوند و رویداد kashi-change با { id, start, end } می‌آید
- * (تاریخ کار در خود عنصر هم به‌روز می‌شود). holidays="false" تعطیلات رسمی را رنگ نمی‌زند.
+ * (تاریخ کار در خود عنصر هم به‌روز می‌شود). کلیک یا لمس نوار منوی «یک روز زودتر/دیرتر، کوتاه‌تر/بلندتر» را باز می‌کند
+ * (WCAG 2.5.7)؛ reschedule-menu="false" آن را خاموش می‌کند. holidays="false" تعطیلات رسمی را رنگ نمی‌زند.
  */
 export class KashiGantt extends HTMLBase {
-  static observedAttributes = ["tasks", "from", "to", "today", "editable", "holidays", "label", "task-header"];
+  static observedAttributes = ["tasks", "from", "to", "today", "editable", "holidays", "label", "task-header", "reschedule-menu"];
   private data: Task[] | null = null;
+  private moved = false;
   private drag: { id: string; x: number; kind: "move" | "end"; start: Date; end: Date; px: number; dir: number; moved: boolean; delta: number } | null = null;
 
   connectedCallback() {
@@ -164,11 +166,30 @@ export class KashiGantt extends HTMLBase {
         const d = this.drag;
         this.drag = null;
         if (!d?.moved) return;
+        // click پس از کشیدن منو باز نکند
+        this.moved = true;
+        setTimeout(() => (this.moved = false));
+        closeMoveMenu();
         const start = d.kind === "move" ? add(d.start, d.delta) : d.start;
         const end = d.kind === "move" ? add(d.end, d.delta) : add(d.end, Math.max(d.delta, -diff(d.start, d.end)));
         this.change(id, start, end);
       });
       bar.addEventListener("pointercancel", () => { this.drag = null; this.render(); });
+      if (this.getAttribute("reschedule-menu") === "false") return;
+      bar.setAttribute("aria-haspopup", "menu");
+      bar.setAttribute("aria-expanded", "false");
+      bar.addEventListener("click", () => {
+        if (this.moved) return void (this.moved = false);
+        const G = msg().gantt, k = t();
+        moveMenu(this, bar, G.menu(k.name), () => [
+          { label: G.earlier, run: () => this.change(id, add(t().start, -1), add(t().end, -1)) },
+          { label: G.later, run: () => this.change(id, add(t().start, 1), add(t().end, 1)) },
+          ...(k.milestone ? [] : [
+            { label: G.shorter, disabled: diff(k.start, k.end) <= 0, run: () => this.change(id, t().start, add(t().end, -1)) },
+            { label: G.longer, run: () => this.change(id, t().start, add(t().end, 1)) },
+          ]),
+        ]);
+      });
     });
   }
 }

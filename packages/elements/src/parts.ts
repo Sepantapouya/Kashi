@@ -138,3 +138,114 @@ export function closeAnimated(d: HTMLDialogElement, returnValue?: string) {
     finish();
   });
 }
+
+// ---------- منوی جایگزین کشیدن (WCAG 2.5.7) ----------
+export interface MoveAction {
+  label: string;
+  run: () => void;
+  disabled?: boolean;
+  /** منو پس از انتخاب باز می‌ماند (قدم‌های پشت‌سرهم) */
+  keepOpen?: boolean;
+}
+let openMove: { anchor: HTMLElement; close: (focus: boolean) => void } | null = null;
+
+/**
+ * منویی که با کلیک یا لمس دستگیره (بدون کشیدن) باز می‌شود و همان کار کشیدن را با دکمه انجام می‌دهد؛ مثل MoveMenu در React.
+ * در لایهٔ بالایی مرورگر (popover) و با position: fixed کنار دستگیره می‌نشیند. کلیک دوباره روی همان دستگیره، Escape،
+ * Tab یا کلیک بیرون می‌بندد؛ با اسکرول همراه دستگیره می‌ماند. actions تابع است تا پس از هر قدم (keepOpen) گزینه‌ها دوباره ساخته شوند.
+ */
+export function moveMenu(host: HTMLElement, anchor: HTMLElement, label: string, actions: () => MoveAction[]) {
+  if (openMove?.anchor === anchor) return openMove.close(false);
+  openMove?.close(false);
+  const ul = document.createElement("ul") as HTMLUListElement & { showPopover?: () => void };
+  ul.className = "k-menu k-menu--context k-move-menu";
+  ul.setAttribute("role", "menu");
+  ul.setAttribute("aria-label", label);
+  ul.setAttribute("popover", "manual");
+  let list: MoveAction[] = [];
+  // aria-expanded فقط روی دستگیره‌ای که aria-haspopup دارد (روی role="separator" مجاز نیست)
+  const popup = anchor.hasAttribute("aria-haspopup");
+  const buttons = () => [...ul.querySelectorAll<HTMLButtonElement>('[role="menuitem"]')];
+  const enabled = () => buttons().filter((b) => b.getAttribute("aria-disabled") !== "true");
+  const paint = () => {
+    const at = buttons().indexOf(document.activeElement as HTMLButtonElement);
+    list = actions();
+    ul.replaceChildren(...list.map((a, i) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "none");
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "menuitem");
+      b.tabIndex = -1;
+      b.className = "k-menu__item";
+      b.dataset.i = String(i);
+      if (a.disabled) b.setAttribute("aria-disabled", "true");
+      const s = document.createElement("span");
+      s.textContent = a.label;
+      b.append(s);
+      li.append(b);
+      return li;
+    }));
+    if (at >= 0) buttons()[Math.min(at, buttons().length - 1)]?.focus({ preventScroll: true });
+  };
+  const place = () => {
+    const r = anchor.getBoundingClientRect();
+    const W = document.documentElement.clientWidth || innerWidth, H = document.documentElement.clientHeight || innerHeight, m = 8;
+    const w = ul.offsetWidth, h = ul.offsetHeight;
+    const x = Math.max(m, Math.min(isRtl(anchor) ? r.right - w : r.left, W - w - m));
+    let y = r.bottom + 4;
+    if (y + h > H - m && r.top - h - 4 > m) y = r.top - h - 4;
+    ul.style.setProperty("--_x", `${Math.round(x)}px`);
+    ul.style.setProperty("--_y", `${Math.round(y)}px`);
+  };
+  const close = (focus: boolean) => {
+    if (openMove?.close !== close) return;
+    openMove = null;
+    document.removeEventListener("pointerdown", down, true);
+    window.removeEventListener("scroll", scroll, true);
+    window.removeEventListener("resize", scroll);
+    ul.remove();
+    if (popup) anchor.setAttribute("aria-expanded", "false");
+    if (focus && anchor.isConnected) anchor.focus();
+  };
+  const down = (e: PointerEvent) => {
+    const t = e.target as Node;
+    if (!ul.contains(t) && !anchor.contains(t)) close(false);
+  };
+  // با اسکرول صفحه یا ظرف، منو همراه دستگیره جابه‌جا می‌شود
+  const scroll = () => place();
+  ul.addEventListener("click", (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('[role="menuitem"]');
+    const a = b && list[Number(b.dataset.i)];
+    if (!a || a.disabled) return;
+    a.run();
+    if (a.keepOpen && openMove?.close === close) paint();
+    else close(true);
+  });
+  ul.addEventListener("keydown", (e) => {
+    e.stopPropagation();
+    const items = enabled();
+    const i = items.indexOf(document.activeElement as HTMLButtonElement);
+    const go = (j: number) => items[(j + items.length) % items.length]?.focus();
+    if (e.key === "ArrowDown") go(i + 1);
+    else if (e.key === "ArrowUp") go(i - 1);
+    else if (e.key === "Home") go(0);
+    else if (e.key === "End") go(items.length - 1);
+    else if (e.key === "Escape") close(true);
+    else if (e.key === "Tab") return close(false);
+    else return;
+    e.preventDefault();
+  });
+  openMove = { anchor, close };
+  paint();
+  host.append(ul);
+  try { ul.showPopover?.(); } catch { /* بدون Popover API همان fixed */ }
+  if (popup) anchor.setAttribute("aria-expanded", "true");
+  place();
+  enabled()[0]?.focus({ preventScroll: true });
+  document.addEventListener("pointerdown", down, true);
+  window.addEventListener("scroll", scroll, true);
+  window.addEventListener("resize", scroll);
+}
+/** منوی باز (اگر هست) بسته می‌شود؛ مثلاً وقتی کشیدن واقعی شروع شد */
+export const closeMoveMenu = () => openMove?.close(false);

@@ -304,6 +304,7 @@ rotatable=Rotate button|دکمهٔ چرخش
 tasks=Tasks|کارها
 editable=Editable by visitors|قابل تغییر توسط بازدیدکننده
 task-header=Title of the task column|عنوان ستون کارها
+reschedule-menu=Click menu to change dates|منوی تغییر زمان با کلیک
 signatures=Place for signatures|جای امضا
 print-button=Print button|دکمهٔ چاپ
 estimate-size=Estimated row height|ارتفاع تخمینی ردیف

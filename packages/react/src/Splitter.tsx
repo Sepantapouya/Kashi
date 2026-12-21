@@ -5,6 +5,7 @@ import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faSplitter } from "@kashi-ui/persian";
+import { MoveMenu } from "./MoveMenu.js";
 
 export interface SplitterProps {
   /** دقیقاً دو فرزند: پنل ابتدا و پنل انتها */
@@ -26,7 +27,10 @@ export interface SplitterProps {
   className?: string;
 }
 
-/** دو پنل با مرز قابل‌کشیدن؛ با کیبورد: ←→ (یا ↑↓) پنج درصد، Home/End کمینه و بیشینه */
+/**
+ * دو پنل با مرز قابل‌کشیدن؛ با کیبورد: ←→ (یا ↑↓) پنج درصد، Home/End کمینه و بیشینه.
+ * کلیک یا لمس مرز (بدون کشیدن) منوی «کوچک‌تر، بزرگ‌تر، اندازهٔ پیش‌فرض» را باز می‌کند (WCAG 2.5.7).
+ */
 export function Splitter({ children, orientation = "horizontal", size, defaultSize = 40, onSizeChange, min = 15, max = 85, label, height, className }: SplitterProps) {
   const M = useMessages({ common: faCommon, splitter: faSplitter });
   const { n } = useKashiLocale();
@@ -34,6 +38,8 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
   const [inner, setInner] = useState(defaultSize);
   const current = size ?? inner;
   const [dragging, setDragging] = useState(false);
+  const start = useRef<{ x: number; y: number; moved: boolean } | null>(null);
+  const [menu, setMenu] = useState<HTMLElement | null>(null);
   const box = useRef<HTMLDivElement>(null);
   const vertical = orientation === "vertical";
   const set = (p: number) => {
@@ -80,15 +86,43 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
         data-dragging={dragging ? "" : undefined}
         onKeyDown={onKey}
         onPointerDown={(e) => {
+          if (e.button !== 0) return;
           e.currentTarget.setPointerCapture(e.pointerId);
+          start.current = { x: e.clientX, y: e.clientY, moved: false };
           setDragging(true);
         }}
-        onPointerMove={(e) => dragging && fromPointer(e)}
+        onPointerMove={(e) => {
+          const s = start.current;
+          if (!dragging || !s) return;
+          if (!s.moved && Math.hypot(e.clientX - s.x, e.clientY - s.y) < 4) return;
+          s.moved = true;
+          fromPointer(e);
+        }}
         onPointerUp={() => setDragging(false)}
-        onPointerCancel={() => setDragging(false)}
+        onPointerCancel={() => { setDragging(false); start.current = null; }}
+        onClick={(e) => {
+          if (start.current?.moved) return;
+          const anchor = e.currentTarget;
+          setMenu((m) => (m ? null : anchor));
+        }}
         onDoubleClick={() => set(defaultSize)}
       />
       <div className="k-splitter__pane">{children[1]}</div>
+      {menu && (
+        <MoveMenu
+          anchor={menu}
+          label={M.splitter.menu}
+          onClose={(focus) => {
+            setMenu(null);
+            if (focus) menu.focus();
+          }}
+          actions={[
+            { label: M.splitter.smaller, keepOpen: true, disabled: current <= min, onSelect: () => set(current - 5) },
+            { label: M.splitter.larger, keepOpen: true, disabled: current >= max, onSelect: () => set(current + 5) },
+            { label: M.splitter.reset, onSelect: () => set(defaultSize) },
+          ]}
+        />
+      )}
     </div>
   );
 }

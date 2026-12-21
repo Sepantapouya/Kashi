@@ -4,7 +4,7 @@ import { useState } from "react";
 import {
   Accordion, AccordionItem, Button, Combobox, Dialog, Drawer, DropdownMenu, Input, MenuItem,
   Radio, RadioGroup, Select, Tab, TabList, TabPanel, Tabs,
-  ChatComposer, Gallery, Kanban, Scheduler, SortableList, type KanbanColumn,
+  ChatComposer, Gallery, Gantt, ImageCropper, Kanban, Scheduler, SortableList, Splitter, type GanttTask, type KanbanColumn,
   CardNumberInput, CommandPalette, DatePicker, NationalIdInput, NumberInput, OtpInput, PlateInput, Popover, PriceInput, Rating,
   Slider, TagInput, TaxIdInput, Tooltip, TreeView,
 } from "@kashi-ui/react";
@@ -26,6 +26,8 @@ export default function InteractionFixtures() {
     { id: "todo", title: "انجام", items: [{ id: "k1", t: "کارت یک" }] },
     { id: "done", title: "تمام", items: [] },
   ]);
+  const [task, setTask] = useState<GanttTask>({ id: "g1", name: "طراحی", start: new Date(2026, 10, 3), end: new Date(2026, 10, 5) });
+  const [split, setSplit] = useState(40);
   const [sent, setSent] = useState("");
   const [slot, setSlot] = useState("");
   const [date, setDate] = useState<Date | null>(new Date(2026, 10, 7));
@@ -50,6 +52,17 @@ export default function InteractionFixtures() {
       <section data-fixture="kanban">
         <Kanban columns={cols} onChange={setCols} getId={(x) => x.id} getLabel={(x) => x.t} />
         <output id="kanban-value">{cols.map((c) => c.items.map((x) => x.id).join(",")).join("|")}</output>
+      </section>
+      <section data-fixture="gantt">
+        <Gantt tasks={[task]} today={new Date(2026, 10, 1)} from={new Date(2026, 9, 30)} to={new Date(2026, 10, 12)} onTaskChange={(t, c) => setTask({ ...t, ...c })} />
+        <output id="gantt-value">{`${task.start.getDate()}-${task.end.getDate()}`}</output>
+      </section>
+      <section data-fixture="splitter">
+        <Splitter size={split} onSizeChange={setSplit} height="120px">{[<div key="a">یک</div>, <div key="b">دو</div>]}</Splitter>
+        <output id="splitter-value">{split}</output>
+      </section>
+      <section data-fixture="cropper">
+        <ImageCropper src="/og.png" alt="نمونه" aspect={1} />
       </section>
       <section data-fixture="composer">
         <ChatComposer onSend={({ text }) => setSent(text)} />

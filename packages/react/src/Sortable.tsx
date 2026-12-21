@@ -5,6 +5,7 @@ import { cx } from "./cx.js";
 import { move, useFlip } from "./dnd.js";
 import { useIsomorphicLayoutEffect } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { MoveMenu } from "./MoveMenu.js";
 import { faSortable } from "@kashi-ui/persian";
 
 export interface SortableRenderState {
@@ -39,6 +40,7 @@ const Grip = () => (
 /**
  * فهرست کشیدنی: با ماوس و لمس از دستگیره بکشید، یا با کیبورد: فاصله برای برداشتن، کلیدهای جهت برای حرکت،
  * فاصلهٔ دوباره برای رها کردن و Escape برای لغو. هر حرکت برای صفحه‌خوان اعلام می‌شود.
+ * کلیک یا لمس دستگیره (بدون کشیدن) منوی «یکی بالاتر، یکی پایین‌تر، اول، آخر» را باز می‌کند (WCAG 2.5.7).
  */
 export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem, "aria-label": ariaLabel, disabled, className }: SortableListProps<T>) {
   const M = useMessages({ sortable: faSortable });
@@ -50,7 +52,10 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
   const [active, setActive] = useState<string | null>(null);
   const [mode, setMode] = useState<"pointer" | "keyboard" | null>(null);
   const [live, setLive] = useState("");
-  const drag = useRef<{ id: string; grabY: number; pointer: number } | null>(null);
+  const drag = useRef<{ id: string; grabY: number; pointer: number; sy: number; moved: boolean } | null>(null);
+  // منوی جایگزین کشیدن: شناسهٔ مورد و دستگیره‌اش
+  const [menu, setMenu] = useState<{ id: string; anchor: HTMLElement } | null>(null);
+  const dragged = useRef(false);
   const list = preview ?? items;
   useFlip(root, list.map(getId).join("|"));
 
@@ -74,6 +79,24 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
     setMode(null);
   };
 
+  // کلیک بدون کشیدن: حالت کشیدن بی‌صدا پاک می‌شود و منو باز می‌شود
+  const release = () => {
+    const el = active ? root.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(active)}"]`) : null;
+    if (el) el.style.translate = "";
+    drag.current = null;
+    setPreview(null);
+    setActive(null);
+    setMode(null);
+  };
+
+  const moveTo = (item: T, to: number) => {
+    const from = items.indexOf(item);
+    if (from < 0 || to === from || to < 0 || to >= items.length) return;
+    const next = move(items, from, to);
+    onReorder(next);
+    say(S.dropped, item, to);
+  };
+
   const finishRef = useRef(finish);
   finishRef.current = finish;
   const refocusing = useRef(false);
@@ -94,6 +117,10 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
     const d = drag.current;
     const el = d && root.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(d.id)}"]`);
     if (!d || !el || !preview) return;
+    if (!d.moved) {
+      if (Math.abs(clientY - d.sy) < 4) return;
+      d.moved = true;
+    }
     const base = el.getBoundingClientRect().top - (parseFloat(el.style.translate.split(" ")[1] ?? "0") || 0);
     el.style.translate = `0 ${clientY - d.grabY - base}px`;
     // جای تازه: مورد زیر مرکز مورد کشیده‌شده
@@ -110,14 +137,45 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
     if (to !== from) setPreview(move(preview, from, to));
   };
 
+  const followRef = useRef(follow);
+  followRef.current = follow;
+  const releaseRef = useRef(release);
+  releaseRef.current = release;
+
+  // رویدادها روی window گوش داده می‌شوند، نه روی دستگیره: موردی که جابه‌جا می‌شود در DOM جابه‌جا می‌شود و
+  // مرورگر pointer capture را پس می‌گیرد؛ وگرنه رها کردن بیرون از دستگیره کشیدن را نیمه‌کاره می‌گذاشت
   const onPointerDown = (e: PointerEvent<HTMLButtonElement>, item: T) => {
-    if (disabled || e.button !== 0) return;
+    if (disabled || e.button !== 0 || drag.current) return;
     const el = (e.currentTarget.closest("[data-flip]") as HTMLElement)!;
-    e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { id: getId(item), grabY: e.clientY - el.getBoundingClientRect().top, pointer: e.pointerId };
+    const pid = e.pointerId;
+    drag.current = { id: getId(item), grabY: e.clientY - el.getBoundingClientRect().top, pointer: pid, sy: e.clientY, moved: false };
+    dragged.current = false;
     setPreview(items);
     setActive(getId(item));
     setMode("pointer");
+    const move = (ev: globalThis.PointerEvent) => {
+      if (ev.pointerId !== pid) return;
+      if (drag.current?.moved) ev.preventDefault();
+      followRef.current(ev.clientY);
+    };
+    const stop = (ev: globalThis.PointerEvent, cancel = false) => {
+      if (ev.pointerId !== pid) return;
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", onCancel);
+      const d = drag.current;
+      if (!d) return;
+      if (cancel) finishRef.current(false);
+      else if (d.moved) {
+        dragged.current = true;
+        finishRef.current(true);
+      } else releaseRef.current();
+    };
+    const up = (ev: globalThis.PointerEvent) => stop(ev);
+    const onCancel = (ev: globalThis.PointerEvent) => stop(ev, true);
+    window.addEventListener("pointermove", move, { passive: false });
+    window.addEventListener("pointerup", up);
+    window.addEventListener("pointercancel", onCancel);
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, item: T) => {
@@ -166,9 +224,18 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
               title={S.instructions}
               disabled={disabled}
               onPointerDown={(e) => onPointerDown(e, item)}
-              onPointerMove={(e) => drag.current?.pointer === e.pointerId && follow(e.clientY)}
-              onPointerUp={(e) => drag.current?.pointer === e.pointerId && finish(true)}
-              onPointerCancel={() => drag.current && finish(false)}
+              onClick={(e) => {
+                // کلیکی که پایان کشیدن است منو باز نمی‌کند
+                if (dragged.current) {
+                  dragged.current = false;
+                  return;
+                }
+                if (disabled || mode === "keyboard") return;
+                const anchor = e.currentTarget;
+                setMenu((m) => (m?.id === id ? null : { id, anchor }));
+              }}
+              aria-haspopup="menu"
+              aria-expanded={menu?.id === id}
               onKeyDown={(e) => onKeyDown(e, item)}
               onBlur={() => mode === "keyboard" && dragging && onBlur()}
             >
@@ -183,6 +250,28 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
         })}
       </ul>
       <span className="k-sr-only" aria-live="assertive">{live}</span>
+      {menu && (() => {
+        const item = items.find((x) => getId(x) === menu.id);
+        if (item === undefined) return null;
+        const i = items.indexOf(item);
+        const last = items.length - 1;
+        return (
+          <MoveMenu
+            anchor={menu.anchor}
+            label={S.menu(getLabel(item))}
+            onClose={(focus) => {
+              setMenu(null);
+              if (focus) menu.anchor.focus();
+            }}
+            actions={[
+              { label: S.up, disabled: i === 0, onSelect: () => moveTo(item, i - 1) },
+              { label: S.down, disabled: i === last, onSelect: () => moveTo(item, i + 1) },
+              { label: S.first, disabled: i === 0, onSelect: () => moveTo(item, 0) },
+              { label: S.last, disabled: i === last, onSelect: () => moveTo(item, last) },
+            ]}
+          />
+        );
+      })()}
     </>
   );
 }
