@@ -330,6 +330,8 @@ export function showModal(d: HTMLDialogElement) {
  */
 export function keepInView(el: HTMLElement | null | undefined) {
   if (!el) return;
+  // در صفحهٔ باریک برگهٔ پایین صفحه می‌شود و جابه‌جایی افقی لازم نیست
+  if (openAsSheet(el)) return;
   el.style.translate = "";
   const w = el.offsetWidth, W = document.documentElement.clientWidth || innerWidth, m = 8;
   if (!w || w > W) return;
@@ -385,4 +387,113 @@ export function unplaceTip(tip: HTMLElement) {
   try {
     if (pop.hidePopover && tip.matches(":popover-open")) pop.hidePopover();
   } catch { /* */ }
+}
+
+/** عرضی که پنجره‌های بازشونده در آن به‌شکل برگهٔ پایین صفحه باز می‌شوند */
+export const SHEET_QUERY = "(max-width: 40rem)";
+
+/** آیا این پنجره باید برگه شود؟ data-k-sheet="never" یا "always" روی هر والد، وگرنه عرض صفحه */
+export function sheetMode(el: Element): boolean {
+  const pref = el.closest("[data-k-sheet]")?.getAttribute("data-k-sheet");
+  if (pref === "never") return false;
+  if (pref === "always") return true;
+  return typeof matchMedia === "function" && matchMedia(SHEET_QUERY).matches;
+}
+
+type PopEl = HTMLElement & { showPopover?: () => void; hidePopover?: () => void };
+const sheetWatch = new WeakMap<HTMLElement, MutationObserver>();
+const sheetDismiss = new WeakMap<HTMLElement, (() => void) | undefined>();
+
+// پردهٔ پشت برگه: عنصری واقعی در لایهٔ بالا که لمس را می‌گیرد. ::backdrop پاپ‌اور لمس را به صفحهٔ زیر رد می‌کند
+// و ممکن بود دکمه یا پیوندی را زیرش بزند. لمس پرده برگه را می‌بندد و فوکوس به فیلد برمی‌گردد
+let scrim: PopEl | null = null;
+let scrimFor: HTMLElement | null = null;
+let scrimWatch: MutationObserver | null = null;
+
+function dismissSheet(el: HTMLElement) {
+  const dismiss = sheetDismiss.get(el);
+  if (dismiss) dismiss();
+  else el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
+}
+
+function hideScrim() {
+  scrimWatch?.disconnect();
+  scrimWatch = null;
+  scrimFor = null;
+  try { if (scrim?.matches(":popover-open")) scrim.hidePopover?.(); } catch { /* */ }
+}
+
+function showScrim(el: PopEl) {
+  if (typeof HTMLElement.prototype.showPopover !== "function") return;
+  if (!scrim) {
+    scrim = document.createElement("div") as PopEl;
+    scrim.className = "k-popup-sheet-scrim";
+    scrim.setAttribute("popover", "manual");
+    scrim.setAttribute("aria-hidden", "true");
+    // فوکوس جابه‌جا نشود و بستن «کلیک بیرون» خود کامپوننت‌ها (که فوکوس را برنمی‌گرداند) اجرا نشود
+    scrim.addEventListener("pointerdown", (e) => { e.preventDefault(); e.stopPropagation(); });
+    scrim.addEventListener("click", (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      if (scrimFor) dismissSheet(scrimFor);
+    });
+  }
+  if (!scrim.isConnected) document.body.append(scrim);
+  scrimFor = el;
+  try {
+    if (!scrim.matches(":popover-open")) scrim.showPopover?.();
+    // برگه باید بالای پرده باشد و لایهٔ بالا به ترتیب باز شدن است
+    if (el.matches(":popover-open")) el.hidePopover?.();
+    el.showPopover?.();
+  } catch { /* */ }
+  // برگه‌ای که از صفحه برداشته شود (پنجرهٔ شرطی React) رویدادی نمی‌دهد؛ تا باز است صفحه را می‌پاییم
+  scrimWatch?.disconnect();
+  scrimWatch = new MutationObserver(() => {
+    if (scrimFor && (!scrimFor.isConnected || scrimFor.hidden || !scrimFor.matches(":popover-open"))) hideScrim();
+  });
+  scrimWatch.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["hidden", "popover"] });
+}
+
+function syncSheet(el: PopEl) {
+  try {
+    if (el.hidden) {
+      if (el.matches(":popover-open")) el.hidePopover?.();
+      if (scrimFor === el) hideScrim();
+    } else if (typeof el.showPopover === "function") showScrim(el);
+  } catch { /* مرورگر بدون Popover API: همان position: fixed */ }
+}
+
+/**
+ * در صفحهٔ باریک، پنجرهٔ بازشونده (فهرست Select، تقویم، ساعت، منو…) را برگهٔ پایین صفحه می‌کند: لایهٔ بالا، پهنای کامل،
+ * پردهٔ تیره که با لمس می‌بندد و گزینه‌های بلندتر برای انگشت. اگر برگه شد true برمی‌گرداند.
+ * onDismiss برای لمس پرده؛ پیش‌فرض یک Escape روی خود پنجره است که پنجره‌های کاشی با آن بسته می‌شوند و فوکوس برمی‌گردد.
+ */
+export function openAsSheet(el: HTMLElement | null | undefined, onDismiss?: () => void): boolean {
+  if (!el || !el.isConnected) return false;
+  if (!sheetMode(el)) { closeSheet(el); return false; }
+  if (!el.hasAttribute("data-sheet")) {
+    el.setAttribute("data-sheet", "");
+    if (!el.hasAttribute("popover")) { el.setAttribute("popover", "manual"); el.setAttribute("data-sheet-popover", ""); }
+    // پنجره‌هایی که با hidden باز و بسته می‌شوند
+    const mo = new MutationObserver(() => syncSheet(el));
+    mo.observe(el, { attributes: true, attributeFilter: ["hidden"] });
+    sheetWatch.set(el, mo);
+  }
+  sheetDismiss.set(el, onDismiss);
+  syncSheet(el);
+  return true;
+}
+
+/** حالت برگه را برمی‌دارد (مثلاً وقتی صفحه پهن شد) */
+export function closeSheet(el: HTMLElement | null | undefined) {
+  if (!el?.hasAttribute("data-sheet")) return;
+  sheetWatch.get(el)?.disconnect();
+  sheetWatch.delete(el);
+  if (scrimFor === el) hideScrim();
+  el.removeAttribute("data-sheet");
+  if (el.hasAttribute("data-sheet-popover")) {
+    try { if (el.matches(":popover-open")) (el as PopEl).hidePopover?.(); } catch { /* */ }
+    el.removeAttribute("popover");
+    el.removeAttribute("data-sheet-popover");
+  }
 }

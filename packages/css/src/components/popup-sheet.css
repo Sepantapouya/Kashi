@@ -1,0 +1,61 @@
+/* حالت برگه برای پنجره‌های بازشونده (Select، تاریخ، ساعت، منو، پاپ‌اور و…) در صفحهٔ باریک.
+ * JS کاشی در عرض ۴۰rem و کمتر روی پنجره data-sheet می‌گذارد و آن را در لایهٔ بالای صفحه باز می‌کند؛
+ * پنجره از پایین صفحه با پهنای کامل بالا می‌آید، گزینه‌ها برای لمس بلندترند و لمس پس‌زمینه می‌بندد.
+ * خاموش کردن: data-k-sheet="never" روی html یا هر والد؛ همیشه روشن: data-k-sheet="always".
+ * متغیرها: --k-popup-sheet-max-height */
+[data-sheet] {
+  position: fixed !important;
+  inset: auto 0 0 0 !important;
+  translate: none !important;
+  inline-size: auto !important;
+  min-inline-size: 0 !important;
+  max-inline-size: none !important;
+  block-size: auto !important;
+  max-block-size: var(--k-popup-sheet-max-height, min(85dvh, 40rem)) !important;
+  margin: 0 !important;
+  box-sizing: border-box;
+  overflow: auto !important;
+  overscroll-behavior: contain;
+  padding-block-start: 1.75rem !important;
+  padding-block-end: max(var(--k-space-3), env(safe-area-inset-bottom)) !important;
+  border: 1px solid var(--k-border-secondary) !important;
+  border-block-end: 0 !important;
+  border-radius: var(--k-radius-2xl) var(--k-radius-2xl) 0 0 !important;
+  background-color: var(--k-bg-elevated, var(--k-bg-primary)) !important;
+  /* دستگیرهٔ برگه، بدون ::before که خود کامپوننت ممکن است داشته باشد */
+  background-image: linear-gradient(var(--k-border-primary), var(--k-border-primary)) !important;
+  background-size: 2.5rem 4px !important;
+  background-position: 50% 0.75rem !important;
+  background-repeat: no-repeat !important;
+  box-shadow: var(--k-shadow-xl, 0 -8px 32px rgb(0 0 0 / 0.18)) !important;
+  z-index: 1000;
+  animation: k-popup-sheet-in var(--k-duration-slow) var(--k-ease-emphasized) !important;
+  color: var(--k-text-primary);
+}
+/* پردهٔ پشت برگه؛ عنصری واقعی که لمس را می‌گیرد (::backdrop پاپ‌اور لمس را به صفحهٔ زیر رد می‌کند) */
+.k-popup-sheet-scrim {
+  position: fixed;
+  inset: 0;
+  inline-size: auto;
+  block-size: auto;
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--k-dialog-backdrop, var(--k-backdrop));
+  animation: k-fade-in var(--k-duration-normal) var(--k-ease-standard);
+}
+@keyframes k-popup-sheet-in { from { translate: 0 100%; } }
+
+/* هدف لمسی بزرگ‌تر: خطای انتخاب با انگشت کمتر می‌شود */
+[data-sheet] :is([role="option"], [role^="menuitem"]) { min-block-size: 3rem; }
+[data-sheet] :is([role="listbox"], [role="menu"]) { max-block-size: none; }
+
+/* صفحهٔ زیر برگه اسکرول نمی‌شود */
+html:has(.k-popup-sheet-scrim:popover-open) { overflow: hidden; }
+
+/* مرورگر بدون Popover API: برگه همان‌جا با سایهٔ تمام‌صفحه */
+@supports not selector(:popover-open) {
+  [data-sheet] { box-shadow: 0 0 0 100vmax var(--k-dialog-backdrop, var(--k-backdrop)) !important; }
+}
