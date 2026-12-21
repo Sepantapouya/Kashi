@@ -25,11 +25,11 @@ export interface FormatNumberOptions {
 }
 
 /**
- * متن عددی را می‌خواند: ارقام فارسی و عربی، جداکنندهٔ هزارگان (٬ یا ,)، ممیز (٫ یا .) و علامت منفی (- یا −).
+ * متن عددی را می‌خواند: ارقام فارسی و عربی، جداکنندهٔ هزارگان (٬ یا ,)، ممیز (٫ یا . یا یک «/» میان دو رقم، مثل ۱۲/۵) و علامت منفی (- یا −).
  * «۱٬۲۵۰٫۵» → 1250.5؛ متن بدون رقم → null
  */
 export function parseNumber(value: string): number | null {
-  const s = toEnDigits(value).replace(/٫/g, ".").replace(/−/g, "-");
+  const s = toEnDigits(value).replace(/٫/g, ".").replace(/−/g, "-").replace(/^([^/.]*\d)\/(\d[^/.]*)$/, "$1.$2");
   const neg = /^\s*-/.test(s);
   const parts = s.replace(/[^\d.]/g, "").split(".");
   // بیش از یک نقطه یعنی نقطه جداکنندهٔ هزارگان است (1.250.000)

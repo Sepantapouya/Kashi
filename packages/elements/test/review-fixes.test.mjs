@@ -109,3 +109,21 @@ test("kashi-slider: min برابر max نوار NaN ندارد و مقدار ب�
   const t = mount('<kashi-slider label="s" min="0" max="100" value="150"></kashi-slider>');
   assert.doesNotMatch(t.innerHTML, /--_to:\s*1[1-9]\d%/);
 });
+
+test("kashi-number-input: «۱۲/۵» دوازده و نیم است، نه ۱۲۵", () => {
+  const num = mount('<kashi-number-input step="0.5"></kashi-number-input>');
+  type(num.querySelector("input.k-input__control"), "۱۲/۵");
+  assert.equal(num.value, 12.5);
+});
+
+test("kashi-money: مبلغ هزار تریلیونی به بالا خطا نمی‌دهد", () => {
+  const el = mount('<kashi-money value="2500000000000000" unit="rial" from="rial"></kashi-money>');
+  assert.match(el.textContent, /۲٬۵۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰/);
+});
+
+test("kashi-money: ریال یک بار تبدیل می‌شود", () => {
+  const amount = (html) => mount(html).querySelector(".k-money__amount").textContent;
+  assert.equal(amount('<kashi-money value="1000" unit="rial"></kashi-money>'), "۱۰٬۰۰۰");
+  assert.equal(amount('<kashi-money value="1000" unit="rial" from="rial"></kashi-money>'), "۱٬۰۰۰");
+  assert.equal(amount('<kashi-money value="1000" from="rial"></kashi-money>'), "۱۰۰");
+});

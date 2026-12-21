@@ -151,3 +151,18 @@ test("FileUpload: سقف تعداد با فایل‌های پذیرفته‌شد
   assert.deepEqual(last.filter((x) => x.status !== "error").map((x) => x.file.name), ["a.png", "b.png"]);
   await act(async () => root.unmount());
 });
+
+test("Money و Invoice: مبلغ هزار تریلیونی به بالا صفحه را نمی‌اندازد", () => {
+  assert.match(render(h(K.Money, { value: 2.5e15, unit: "rial", from: "rial" })), /۲٬۵۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰/);
+  const html = render(h(K.Invoice, { number: "1", date: new Date(2026, 0, 1), seller: { name: "الف" }, buyer: { name: "ب" }, items: [{ description: "پروژه", quantity: 1000, unitPrice: 5e12 }] }));
+  assert.doesNotMatch(html, /k-invoice__words/);
+  assert.match(render(h(K.PriceInput, { value: 3e15, "aria-label": "مبلغ" })), /input/);
+});
+
+test("Money: ریال یک بار تبدیل می‌شود، و آنچه دیده و خوانده می‌شود یکی است", () => {
+  const text = (p) => render(h(K.Money, p)).replace(/<[^>]+>/g, "|").replace(/\|+/g, "|");
+  assert.equal(text({ value: 1000, unit: "rial" }), "|۱۰٬۰۰۰|ریال|ده هزار ریال|");
+  assert.equal(text({ value: 1000, unit: "rial", from: "rial" }), "|۱٬۰۰۰|ریال|هزار ریال|");
+  assert.equal(text({ value: 1000, from: "rial" }), "|۱۰۰|تومان|صد تومان|");
+  assert.equal(text({ value: 2_500_000, unit: "rial", from: "rial", compact: true }).split("|")[1], "۲٫۵ میلیون");
+});

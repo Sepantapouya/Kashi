@@ -168,7 +168,7 @@ export function Invoice({
           <div><dt>{I.vat(n(vatRate))}</dt><dd>{money(t.vat)}</dd></div>
           <div className="k-invoice__payable"><dt>{I.payable}</dt><dd>{money(t.payable)} <span className="k-invoice__cur">{unitName}</span></dd></div>
         </dl>
-        <p className="k-invoice__words">{I.inWords(numberToWords(t.payable, { locale }), unitName)}</p>
+        {Math.abs(t.payable) < 1e15 && <p className="k-invoice__words">{I.inWords(numberToWords(t.payable, { locale }), unitName)}</p>}
       </div>
 
       {notes && <section className="k-invoice__notes"><H2 className="k-invoice__party-title">{I.notes}</H2><div>{notes}</div></section>}
