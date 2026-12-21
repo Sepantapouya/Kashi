@@ -2,7 +2,7 @@
 // Kashi Accessibility Conformance Report (VPAT® 2.5Rev, WCAG edition), rendered from data/acr.mjs.
 // Used by /en/docs/accessibility-report/, which is also the source of the PDF (npm run acr:pdf).
 import { ACR, PRODUCT, CRITERIA, TERMS, EVIDENCE, results as r, fill } from "../data/acr.mjs";
-import { NOTES, METHODS, SCOPE_OUT, DISCLAIMER, GAPS, evidenceLine, summarize } from "../data/acr-text.mjs";
+import { NOTES, METHODS, SCOPE_OUT, DISCLAIMER, GAPS, NO_GAPS, evidenceLine, summarize } from "../data/acr-text.mjs";
 
 const tables = [
   { lvl: "A", id: "table-1", title: "Table 1: Success Criteria, Level A", note: "" },
@@ -93,8 +93,10 @@ const understanding = (name: string) => `https://www.w3.org/WAI/WCAG22/Understan
   ))}
 
   <h2 id="gaps">Known gaps</h2>
-  <p>Accessibility issues found during this evaluation that are not fixed in version {r.version}. They are tracked in <code>docs-plan/a11y-gaps.md</code> in the repository.</p>
-  <ul>{GAPS.map((g) => <li><strong><a href={`#sc-${g.sc}`}>{g.sc}</a></strong> {g.en}</li>)}</ul>
+  {GAPS.length ? <>
+    <p>Accessibility issues found during this evaluation that are not fixed in version {r.version}. They are tracked in <code>docs-plan/a11y-gaps.md</code> in the repository.</p>
+    <ul>{GAPS.map((g) => <li><strong><a href={`#sc-${g.sc}`}>{g.sc}</a></strong> {g.en}</li>)}</ul>
+  </> : <p>{NO_GAPS.en}</p>}
 
   <h2 id="scope">Out of scope</h2>
   <ul>{SCOPE_OUT.map((x) => <li>{x}</li>)}</ul>

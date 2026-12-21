@@ -5,6 +5,8 @@ const EYE = (off: boolean) => `<svg viewBox="0 0 20 20" fill="none" stroke="curr
 const X = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg>';
 
 /** ویژگی‌هایی که مستقیم روی input یا textarea داخلی می‌روند */
+/** autocomplete حدسی از روی type (WCAG 1.3.5)؛ ویژگی autocomplete خودتان (حتی off) جایش را می‌گیرد */
+const INFER: Partial<Record<string, string>> = { email: "email", tel: "tel", url: "url" };
 const PASS = ["name", "placeholder", "autocomplete", "inputmode", "maxlength", "minlength", "pattern", "min", "max", "step", "dir", "spellcheck"];
 
 /**
@@ -60,7 +62,7 @@ export class KashiInput extends HTMLBase {
     const flags = `${this.hasAttribute("required") ? " required" : ""}${disabled ? " disabled" : ""}${this.hasAttribute("readonly") ? " readonly" : ""}${!label && ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : ""}`;
     const control = this.multiline
       ? `<textarea id="${id}" class="k-input__control" rows="${Number(this.getAttribute("rows")) || 4}"${attrs}${flags}></textarea>`
-      : `<input id="${id}" class="k-input__control" type="${esc(type === "password" && this.revealed ? "text" : type)}"${attrs}${flags}${code && !this.hasAttribute("spellcheck") ? ' spellcheck="false" autocapitalize="off" autocorrect="off"' : ""}${code && !this.hasAttribute("autocomplete") ? ' autocomplete="off"' : ""}>`;
+      : `<input id="${id}" class="k-input__control" type="${esc(type === "password" && this.revealed ? "text" : type)}"${attrs}${flags}${code && !this.hasAttribute("spellcheck") ? ' spellcheck="false" autocapitalize="off" autocorrect="off"' : ""}${code && !this.hasAttribute("autocomplete") ? ' autocomplete="off"' : ""}${!code && !this.hasAttribute("autocomplete") && INFER[type] ? ` autocomplete="${INFER[type]}"` : ""}>`;
     const box = `<div class="k-input${code ? " k-input--code" : ""}${this.multiline ? " k-input--textarea" : ""}${bool(this, "autoresize") ? " k-input--autoresize" : ""}${size === "sm" || size === "lg" ? ` k-input--${size}` : ""}" data-size="${size ?? "md"}"${disabled ? ' data-state="disabled"' : ""}>${control}<span class="k-input__end"></span></div>`;
     const optional = this.getAttribute("optional");
     this.querySelector(":scope > .k-field")?.remove();

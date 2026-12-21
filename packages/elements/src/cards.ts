@@ -3,7 +3,7 @@ import {
   bankName, formatCardNumber, formatJalali, formatMoney, formatTime, getBankByCard, getIranHoliday, jalaliWeekday, numberToWords, onlyDigits,
   toISODate, toJalali, type Bank,
 } from "@kashi-ui/persian";
-import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
+import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, headingTag } from "./base.js";
 import { copyText, cx, hasContent, icon, jsonAttr, toDate, unslotted } from "./parts.js";
 import { toEnDigits } from "@kashi-ui/persian";
 
@@ -68,7 +68,7 @@ const CHECK = icon('<path d="m5 10.5 3.2 3L15 7"/>', 2);
  */
 export class KashiReceipt extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["status", "amount", "unit", "heading", "description", "merchant", "tracking-code", "reference-id", "card-number", "date", "rows", "digits"];
+  static observedAttributes = ["status", "amount", "unit", "heading", "description", "merchant", "tracking-code", "reference-id", "card-number", "date", "rows", "digits", "heading-level"];
   private actions: Node[] = [];
   private root: HTMLElement | null = null;
   private key = uid("kashi-receipt");
@@ -127,7 +127,7 @@ export class KashiReceipt extends HTMLBase {
     root.dataset.status = status;
     root.setAttribute("aria-labelledby", `${this.key}-t`);
     const desc = this.getAttribute("description");
-    root.innerHTML = `<div class="k-receipt__head"><span class="k-receipt__icon">${RECEIPT_ICON[status]}</span><h2 class="k-receipt__title" id="${this.key}-t">${esc(this.getAttribute("heading") ?? R[status])}</h2>${desc ? `<p class="k-receipt__desc">${esc(desc)}</p>` : ""}<data value="${amount}" class="k-money k-money--xl k-receipt__amount"><span class="k-money__amount">${esc(formatMoney(amount, { unit, from: unit, digits, locale, showUnit: false }))}</span><span class="k-money__unit">${esc(unitName)}</span></data>${Math.abs(amount) < 1e15 ? `<p class="k-receipt__words">${esc(`${numberToWords(Math.round(amount), { locale })} ${unitName}`)}</p>` : ""}</div>${rows.length ? `<dl class="k-receipt__rows">${rows.map(([k, v]) => `<div class="k-receipt__row"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}`;
+    root.innerHTML = `<div class="k-receipt__head"><span class="k-receipt__icon">${RECEIPT_ICON[status]}</span><${headingTag(this, 2)} class="k-receipt__title" id="${this.key}-t">${esc(this.getAttribute("heading") ?? R[status])}</${headingTag(this, 2)}>${desc ? `<p class="k-receipt__desc">${esc(desc)}</p>` : ""}<data value="${amount}" class="k-money k-money--xl k-receipt__amount"><span class="k-money__amount">${esc(formatMoney(amount, { unit, from: unit, digits, locale, showUnit: false }))}</span><span class="k-money__unit">${esc(unitName)}</span></data>${Math.abs(amount) < 1e15 ? `<p class="k-receipt__words">${esc(`${numberToWords(Math.round(amount), { locale })} ${unitName}`)}</p>` : ""}</div>${rows.length ? `<dl class="k-receipt__rows">${rows.map(([k, v]) => `<div class="k-receipt__row"><dt>${k}</dt><dd>${v}</dd></div>`).join("")}</dl>` : ""}`;
     if (hasContent(this.actions)) {
       const a = document.createElement("div");
       a.className = "k-receipt__actions";

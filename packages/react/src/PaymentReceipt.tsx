@@ -9,6 +9,7 @@ import { ErrorIcon, SuccessIcon, WarningIcon } from "./icons.js";
 import { Money } from "./Money.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faBankCard, faCommon, faMoney, faReceipt } from "@kashi-ui/persian";
+import { headingTag, type HeadingLevel } from "./utils.js";
 
 export type ReceiptStatus = "success" | "failed" | "pending";
 
@@ -21,6 +22,8 @@ export interface PaymentReceiptProps extends Omit<HTMLAttributes<HTMLElement>, "
   title?: ReactNode;
   /** توضیح کوتاه زیر عنوان، مثل علت خطا */
   description?: ReactNode;
+  /** سطح عنوان اصلی (۱ تا ۶)؛ با جای کامپوننت در ساختار عنوان‌های صفحه جور کنید @default 2 */
+  headingLevel?: HeadingLevel;
   merchant?: ReactNode;
   /** کد پیگیری؛ دکمهٔ کپی دارد */
   trackingCode?: string;
@@ -39,13 +42,14 @@ const ICONS = { success: SuccessIcon, failed: ErrorIcon, pending: WarningIcon };
 
 /** رسید پرداخت: وضعیت، مبلغ به عدد و حروف، کد پیگیری با دکمهٔ کپی، کارت پوشانده با لوگوی بانک و تاریخ شمسی */
 export const PaymentReceipt = forwardRef<HTMLElement, PaymentReceiptProps>(function PaymentReceipt(
-  { status, amount, unit = "toman", title, description, merchant, trackingCode, referenceId, cardNumber, date, rows = [], children, className, ...rest },
+  { status, amount, unit = "toman", title, description, merchant, trackingCode, referenceId, cardNumber, date, rows = [], children, headingLevel, className, ...rest },
   ref,
 ) {
   const M = useMessages({ bankCard: faBankCard, common: faCommon, money: faMoney, receipt: faReceipt });
   const { digits: D, locale, n } = useKashiLocale();
   const R = M.receipt;
   const id = useId();
+  const H = headingTag(headingLevel, 2);
   const card = cardNumber ? onlyDigits(cardNumber) : "";
   const bank = card ? getBankByCard(card) : null;
   const logo = useBankLogo(bank?.slug, Boolean(bank));
@@ -62,7 +66,7 @@ export const PaymentReceipt = forwardRef<HTMLElement, PaymentReceiptProps>(funct
     <section ref={ref} className={cx("k-receipt", className)} data-status={status} aria-labelledby={`${id}-t`} {...rest}>
       <div className="k-receipt__head">
         <span className="k-receipt__icon"><Icon /></span>
-        <h2 className="k-receipt__title" id={`${id}-t`}>{title ?? R[status]}</h2>
+        <H className="k-receipt__title" id={`${id}-t`}>{title ?? R[status]}</H>
         {description && <p className="k-receipt__desc">{description}</p>}
         <Money className="k-receipt__amount" value={amount} unit={unit} from={unit} size="xl" words={false} />
         {/* مبلغ نامعتبر یا بیرون از حد «به حروف» صفحه را نمی‌شکند؛ فقط آن خط نمایش داده نمی‌شود */}

@@ -5,6 +5,7 @@ import { formatJalali, formatNumber, numberToWords } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faInvoice } from "@kashi-ui/persian";
+import { headingTag, type HeadingLevel } from "./utils.js";
 
 export interface InvoiceParty {
   name: string;
@@ -67,6 +68,8 @@ export interface InvoiceProps {
   notes?: ReactNode;
   /** لوگو یا مهر فروشنده بالای فاکتور */
   logo?: ReactNode;
+  /** سطح عنوان اصلی (۱ تا ۶)؛ با جای کامپوننت در ساختار عنوان‌های صفحه جور کنید (فروشنده، خریدار و توضیحات یک سطح پایین‌تر) @default 2 */
+  headingLevel?: HeadingLevel;
   /** جای مهر و امضا @default true */
   signatures?: boolean;
   /** دکمهٔ «چاپ یا ذخیرهٔ PDF» (در چاپ دیده نمی‌شود) @default true */
@@ -82,8 +85,10 @@ export interface InvoiceProps {
  */
 export function Invoice({
   variant = "official", number, date, validUntil, taxId, seller, buyer, items, vatRate = 10, currency = "rial",
-  notes, logo, signatures = true, printButton = true, footer, className,
+  notes, logo, signatures = true, printButton = true, footer, headingLevel, className,
 }: InvoiceProps) {
+  const H = headingTag(headingLevel, 2);
+  const H2 = headingTag(headingLevel, 2, 1);
   const M = useMessages({ invoice: faInvoice });
   const { locale, digits, n } = useKashiLocale();
   const I = M.invoice;
@@ -96,7 +101,7 @@ export function Invoice({
 
   const party = (title: string, p: InvoiceParty) => (
     <section className="k-invoice__party" aria-label={title}>
-      <h3 className="k-invoice__party-title">{title}</h3>
+      <H2 className="k-invoice__party-title">{title}</H2>
       <dl className="k-invoice__dl">
         <div><dt>{I.name}</dt><dd>{p.name}</dd></div>
         {p.economicCode && <div><dt>{I.economicCode}</dt><dd className="k-invoice__num">{n(p.economicCode)}</dd></div>}
@@ -112,7 +117,7 @@ export function Invoice({
     <article className={cx("k-invoice", className)} data-variant={variant} aria-labelledby={titleId}>
       <header className="k-invoice__head">
         {logo && <div className="k-invoice__logo">{logo}</div>}
-        <h2 className="k-invoice__title" id={titleId}>{variant === "proforma" ? I.proforma : I.official}</h2>
+        <H className="k-invoice__title" id={titleId}>{variant === "proforma" ? I.proforma : I.official}</H>
         <dl className="k-invoice__meta">
           <div><dt>{I.number}</dt><dd>{n(number)}</dd></div>
           <div><dt>{I.date}</dt><dd>{dateText(date)}</dd></div>
@@ -166,7 +171,7 @@ export function Invoice({
         <p className="k-invoice__words">{I.inWords(numberToWords(t.payable, { locale }), unitName)}</p>
       </div>
 
-      {notes && <section className="k-invoice__notes"><h3 className="k-invoice__party-title">{I.notes}</h3><div>{notes}</div></section>}
+      {notes && <section className="k-invoice__notes"><H2 className="k-invoice__party-title">{I.notes}</H2><div>{notes}</div></section>}
 
       {signatures && (
         <div className="k-invoice__signs">

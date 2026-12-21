@@ -3,7 +3,7 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { isRtl, useFlip } from "./dnd.js";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { headingTag, useIsomorphicLayoutEffect, type HeadingLevel } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { MoveMenu } from "./MoveMenu.js";
 import { faCommon, faKanban } from "@kashi-ui/persian";
@@ -37,6 +37,8 @@ export interface KanbanProps<T> {
   onAdd?: (columnId: string) => void;
   /** متن دکمهٔ افزودن */
   addLabel?: string;
+  /** سطح عنوان ستون‌ها (۱ تا ۶)؛ با جای کامپوننت در ساختار عنوان‌های صفحه جور کنید @default 3 */
+  headingLevel?: HeadingLevel;
   "aria-label"?: string;
   className?: string;
 }
@@ -58,7 +60,8 @@ const tr = (el: HTMLElement) => {
  * چپ و راست بین ستون‌ها (در راست‌به‌چپ، چپ یعنی ستون بعد)، فاصله برای رها کردن و Escape برای لغو.
  * کلیک یا لمس دستگیره (بدون کشیدن) منوی «یکی بالاتر، یکی پایین‌تر، انتقال به ستون…» را باز می‌کند (WCAG 2.5.7).
  */
-export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAdd, addLabel, "aria-label": ariaLabel, className }: KanbanProps<T>) {
+export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAdd, addLabel, headingLevel, "aria-label": ariaLabel, className }: KanbanProps<T>) {
+  const H = headingTag(headingLevel, 3);
   const M = useMessages({ common: faCommon, kanban: faKanban });
   const { n } = useKashiLocale();
   const K = M.kanban;
@@ -248,7 +251,7 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
           <section key={c.id} className="k-kanban__col" aria-labelledby={headId} data-over={over ? "" : undefined} data-target={active && find(cols, active).col === ci ? "" : undefined}>
             <header className="k-kanban__head">
               {c.color && <span className="k-kanban__dot" style={{ background: c.color }} aria-hidden="true" />}
-              <h3 className="k-kanban__title" id={headId}>{c.title}</h3>
+              <H className="k-kanban__title" id={headId}>{c.title}</H>
               <span className="k-kanban__count" aria-label={K.count(n(c.items.length))}>
                 {n(c.items.length)}{c.limit !== undefined ? `/${n(c.limit)}` : ""}
               </span>
