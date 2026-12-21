@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/elements",
-  "version": "2.35.2",
+  "version": "2.35.3",
   "description": "وب کامپوننت‌های کاشی: فیلدهای فارسی، تقویم شمسی و کامپوننت‌های تعاملی بدون React؛ برای HTML، Vue، Svelte، Angular و وردپرس",
   "type": "module",
   "main": "./dist/index.js",
@@ -30,11 +30,11 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@kashi-ui/bank-logos": "^2.35.2",
-    "@kashi-ui/persian": "^2.35.2"
+    "@kashi-ui/bank-logos": "^2.35.3",
+    "@kashi-ui/persian": "^2.35.3"
   },
   "peerDependencies": {
-    "@kashi-ui/css": "^2.35.2"
+    "@kashi-ui/css": "^2.35.3"
   },
   "devDependencies": {
     "happy-dom": "^21.0.4",

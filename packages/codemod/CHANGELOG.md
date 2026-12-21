@@ -1,5 +1,9 @@
 # @kashi-ui/codemod
 
+## 2.35.3
+
+No changes in this release.
+
 ## 2.35.2
 
 No changes in this release.
