@@ -178,7 +178,11 @@ export function MotionIcons() {
 
   const copy = async () => {
     if (!icon) return;
-    await navigator.clipboard.writeText(icon.s);
+    try {
+      await navigator.clipboard.writeText(icon.s);
+    } catch {
+      return; // مرورگر اجازهٔ کلیپ‌بورد نداده
+    }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   };

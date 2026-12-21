@@ -264,7 +264,7 @@ ${todayLabel ? `<div class="k-calendar__footer"><button type="button" class="k-b
  * با name، تاریخ میلادی به شکل YYYY-MM-DD در فرم ارسال می‌شود.
  */
 export class KashiDatePicker extends HTMLBase {
-  static observedAttributes = ["label", "hint", "error", "required", "disabled", "value", "min", "max", "digits", "holidays", "name", "placeholder", "invalid-message", "aria-label"];
+  static observedAttributes = ["label", "hint", "error", "required", "disabled", "value", "min", "max", "digits", "holidays", "name", "placeholder", "open-label", "today-label", "invalid-message", "aria-label"];
   isDateDisabled?: (date: Date) => boolean;
   private selected: Date | null = null;
   private valueSet = false;

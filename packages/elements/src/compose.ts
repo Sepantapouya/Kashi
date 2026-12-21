@@ -3,6 +3,7 @@ import {
   persianFilter, searchEmoji, toGregorian, toISODate, toJalali, type EmojiCategory, type EmojiItem,
 } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
+import { jsonAttr } from "./parts.js";
 
 // ---------- Mention ----------
 
@@ -159,9 +160,10 @@ export class KashiMentionInput extends HTMLBase {
     this.query = null;
     if (!this.list) return;
     this.list.hidden = true;
-    this.area!.setAttribute("aria-expanded", "false");
-    this.area!.removeAttribute("aria-controls");
-    this.area!.removeAttribute("aria-activedescendant");
+    // وقتی فیلدِ فوکوس‌شده دوباره ساخته می‌شود، blur پیش از آمدن textarea تازه می‌رسد
+    this.area?.setAttribute("aria-expanded", "false");
+    this.area?.removeAttribute("aria-controls");
+    this.area?.removeAttribute("aria-activedescendant");
   }
   private insert(o: MentionOptionData) {
     if (!this.query) return;
@@ -470,12 +472,7 @@ export class KashiEventCalendar extends HTMLBase {
     if (this.built) this.render();
   }
   get events(): CalendarEventData[] {
-    if (this.data) return this.data;
-    try {
-      return JSON.parse(this.getAttribute("events") ?? "[]");
-    } catch {
-      return [];
-    }
+    return this.data ?? jsonAttr<CalendarEventData[]>(this, "events", []);
   }
   set events(v: CalendarEventData[]) {
     this.data = v;
@@ -504,8 +501,11 @@ export class KashiEventCalendar extends HTMLBase {
     const max = Number(this.getAttribute("max-per-day")) || 3;
     const level = Math.min(4, Math.max(2, Number(this.getAttribute("heading-level")) || 2));
     const evs = this.events
-      .map((e) => ({ e, s: parseWhen(e.start)!, en: parseWhen(e.end) ?? (e.allDay ? parseWhen(e.start)! : new Date(parseWhen(e.start)!.getTime() + 3_600_000)) }))
-      .filter((x) => x.s)
+      // رویدادی که تاریخ شروعش خوانا نیست کنار می‌رود، نه اینکه کل تقویم از کار بیفتد
+      .flatMap((e) => {
+        const s = parseWhen(e?.start);
+        return s ? [{ e, s, en: parseWhen(e.end) ?? (e.allDay ? s : new Date(s.getTime() + 3_600_000)) }] : [];
+      })
       .sort((a, b) => Number(!!b.e.allDay) - Number(!!a.e.allDay) || a.s.getTime() - b.s.getTime());
     const onDay = (d: Date) => evs.filter((x) => sod(x.s) <= d && sod(x.en) >= d);
     const fmt = (d: Date, style: "long" | "full" = "full") => formatJalali(d, { style, locale, digits });

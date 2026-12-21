@@ -11,7 +11,7 @@ type CropS = { x: number; y: number; zoom: number; rotation: number };
  * رویداد kashi-change با { value } (data URL یا null). متدها: clear()، undo()، toDataURL()، isEmpty().
  */
 export class KashiSignaturePad extends HTMLBase {
-  static observedAttributes = ["label", "hint", "error", "disabled", "readonly", "allow-typed"];
+  static observedAttributes = ["label", "hint", "error", "name", "required", "disabled", "readonly", "allow-typed", "pen-width", "export-color"];
   private strokes: Pt[][] = [];
   private current: Pt[] | null = null;
   private mode: "draw" | "type" = "draw";
@@ -78,6 +78,8 @@ export class KashiSignaturePad extends HTMLBase {
     }
     this.redraw();
     this.paintState();
+    // innerHTML بالا input پنهان را هم پاک می‌کند؛ بدون این، نشان‌دادن خطای سرور امضای کشیده‌شده را از فرم حذف می‌کرد
+    syncHidden(this, this.getAttribute("name"), this.isEmpty() ? "" : this.toDataURL() ?? "");
   }
 
   private wireCanvas(c: HTMLCanvasElement) {

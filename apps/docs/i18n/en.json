@@ -263,6 +263,8 @@
  "تم تیره فعال شد": "Dark theme is on",
  "تم روشن فعال شد": "Light theme is on",
  "کپی شد": "Copied",
+ "کپی نشد؛ متن را انتخاب و دستی کپی کنید": "Copy failed; select the text and copy it yourself",
+ "کپی نشد؛ پیوند را دستی کپی کنید": "Copy failed; copy the link yourself",
  "پیوند بخش کپی شد": "Section link copied",
  "نمای کلی": "Overview",
  "مشخصات": "Specs",

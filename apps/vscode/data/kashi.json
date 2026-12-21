@@ -8159,6 +8159,9 @@
      "description": "پیشوند نام فیلدها در فرم · مقدار: متن"
     },
     {
+     "name": "value"
+    },
+    {
      "name": "map",
      "description": "نقشهٔ ایران کنار فرم · مقدار: بولی"
     },
@@ -8169,6 +8172,24 @@
     {
      "name": "disabled",
      "description": "غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "label-province"
+    },
+    {
+     "name": "label-city"
+    },
+    {
+     "name": "label-street"
+    },
+    {
+     "name": "label-plaque"
+    },
+    {
+     "name": "label-unit"
+    },
+    {
+     "name": "label-postal-code"
     }
    ],
    "events": [
@@ -8273,6 +8294,12 @@
     },
     {
      "name": "placeholder"
+    },
+    {
+     "name": "open-label"
+    },
+    {
+     "name": "today-label"
     },
     {
      "name": "invalid-message",
@@ -8431,6 +8458,10 @@
      "description": "کشوی کناری یا برگهٔ پایین · مقدار: start | end | bottom · پیش‌فرض: center"
     },
     {
+     "name": "dismissible",
+     "description": "بسته نشدن با کلیک روی پس‌زمینه · مقدار: false"
+    },
+    {
      "name": "close-label"
     }
    ],
@@ -8500,6 +8531,14 @@
      "description": "میان‌بر کیبورد، مثل Ctrl+S · مقدار: متن"
     },
     {
+     "name": "delay",
+     "description": "تأخیر نمایش با hover · مقدار: میلی‌ثانیه · پیش‌فرض: 300"
+    },
+    {
+     "name": "close-delay",
+     "description": "تأخیر بستن پس از خروج · مقدار: میلی‌ثانیه · پیش‌فرض: 100"
+    },
+    {
      "name": "disabled",
      "description": "خاموش، بدون aria-describedby · مقدار: boolean"
     },
@@ -8536,6 +8575,9 @@
      "description": "فقط آیکون · مقدار: بولی"
     },
     {
+     "name": "timeout"
+    },
+    {
      "name": "variant",
      "description": "ظاهر دکمه · پیش‌فرض: secondary / sm"
     },
@@ -8562,6 +8604,13 @@
     },
     {
      "name": "label"
+    },
+    {
+     "name": "max",
+     "description": "kashi-toaster: بیشترین تعداد هم‌زمان · مقدار: عدد · پیش‌فرض: 5"
+    },
+    {
+     "name": "close-label"
     }
    ],
    "events": []
@@ -10205,6 +10254,10 @@
     {
      "name": "close-label",
      "description": "نام‌ها برای صفحه‌خوان · مقدار: متن · پیش‌فرض: اطلاعیه / بستن اطلاعیه"
+    },
+    {
+     "name": "remember",
+     "description": "پس از بستن، دیگر نمایش داده نشود (localStorage) · مقدار: کلید"
     }
    ],
    "events": [
@@ -11660,6 +11713,10 @@
      "description": "پهنا · مقدار: sm | md | lg | full · پیش‌فرض: md"
     },
     {
+     "name": "dismissible",
+     "description": "باز بودن؛ dismissible=\"false\" با کلیک روی پس‌زمینه بسته نمی‌شود · مقدار: بولی / false"
+    },
+    {
      "name": "close-label"
     }
    ],
@@ -11698,6 +11755,10 @@
     {
      "name": "snap",
      "description": "ایست اولیه · مقدار: عدد · پیش‌فرض: 0"
+    },
+    {
+     "name": "dismissible",
+     "description": "باز بودن و بسته نشدن با کشیدن یا کلیک بیرون · مقدار: بولی / false"
     },
     {
      "name": "show-close",
@@ -12511,6 +12572,14 @@
      "description": "مقدار: متن"
     },
     {
+     "name": "name",
+     "description": "مثل بقیهٔ فیلدها"
+    },
+    {
+     "name": "required",
+     "description": "مثل بقیهٔ فیلدها"
+    },
+    {
      "name": "disabled",
      "description": "مثل بقیهٔ فیلدها"
     },
@@ -12521,6 +12590,14 @@
     {
      "name": "allow-typed",
      "description": "بدون حالت «تایپ امضا» · مقدار: false"
+    },
+    {
+     "name": "pen-width",
+     "description": "قلم و جوهر خروجی · مقدار: عدد / رنگ · پیش‌فرض: 2.5 / #0b0c0f"
+    },
+    {
+     "name": "export-color",
+     "description": "قلم و جوهر خروجی · مقدار: عدد / رنگ · پیش‌فرض: 2.5 / #0b0c0f"
     }
    ],
    "events": [
@@ -12713,6 +12790,9 @@
     {
      "name": "label",
      "description": "پیش‌فرض: 320px /  / همهٔ موارد نمایش داده شد."
+    },
+    {
+     "name": "role-items"
     }
    ],
    "events": [

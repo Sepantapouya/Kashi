@@ -20,8 +20,8 @@ import { emojiList, searchEmoji } from "@kashi-ui/persian";
 <Demo html={false} code={`<EmojiPicker inline onSelect={(e) => setText((t) => t + e.emoji)} />
 
 // داخل Popover کنار دکمهٔ اموجی:
-<Popover content={<EmojiPicker autoFocus onSelect={insert} />}>
-  <Button variant="tertiary" iconOnly aria-label="اموجی">😊</Button>
+<Popover aria-label="اموجی" trigger={<Button variant="tertiary" iconOnly aria-label="اموجی">😊</Button>}>
+  <EmojiPicker autoFocus onSelect={insert} />
 </Popover>`}>
   <EmojiDemo client:load />
 </Demo>
