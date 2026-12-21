@@ -23,7 +23,7 @@
   .ab-card h2, .ab-card h3 { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-lg); line-height: 1.6; }
   .ab-card:hover :is(h2, h3) { color: var(--k-text-brand); }
   .ab-card p { margin: 0; color: var(--k-text-tertiary); line-height: 1.85; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .ab-card__tags { display: flex; flex-wrap: wrap; gap: var(--k-space-2); color: var(--k-text-quaternary); font-size: var(--k-text-xs); }
+  .ab-card__tags { display: flex; flex-wrap: wrap; gap: var(--k-space-2); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
   .ab__empty { padding-block: var(--k-space-12); }
 
   /* مقاله */

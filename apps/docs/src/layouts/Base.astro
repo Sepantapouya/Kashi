@@ -95,7 +95,9 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
 
     <script>
       import { glazeWall } from "../scripts/glaze-wall";
+      import { reachScrollers } from "../scripts/reach-scrollers";
       document.querySelectorAll<HTMLCanvasElement>("canvas[data-wall]").forEach(glazeWall);
+      reachScrollers();
     </script>
 
     <script>

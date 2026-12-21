@@ -84,7 +84,7 @@ code, pre, kbd {
 .sidebar__title {
   margin: 0 0 var(--k-space-2);
   padding-inline: var(--k-space-3);
-  color: var(--k-text-quaternary);
+  color: var(--k-text-tertiary);
   font-size: var(--k-text-xs);
   font-weight: var(--k-weight-bold);
 }
@@ -121,7 +121,7 @@ code, pre, kbd {
 }
 
 /* فهرست صفحه */
-.toc__title { margin: 0 0 var(--k-space-3); color: var(--k-text-quaternary); font-size: var(--k-text-xs); font-weight: var(--k-weight-bold); }
+.toc__title { margin: 0 0 var(--k-space-3); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-bold); }
 .toc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--k-space-1); border-inline-start: 1px solid var(--k-border-secondary); }
 .toc a {
   display: block;
@@ -407,7 +407,7 @@ code, pre, kbd {
 .ref-table tbody th { font-weight: inherit; white-space: nowrap; }
 .ref-table tbody th code { color: var(--k-text-primary); font-size: 0.8125rem; }
 .ref-table code.type { color: var(--k-text-info); font-size: 0.8125rem; }
-.ref-table .muted { color: var(--k-text-quaternary); }
+.ref-table .muted { color: var(--k-text-tertiary); }
 
 /* ───────── پیمایش پایین صفحه ───────── */
 .pager {

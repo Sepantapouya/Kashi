@@ -410,7 +410,7 @@ main.home .icx__name { color: var(--k-text-primary); font-size: var(--k-text-lg)
 main.home .icx__code { padding: 0.3rem 0.75rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-md); background: rgb(0 0 0 / 0.25); color: var(--k-text-brand); font-size: 0.75rem; }
 [data-theme="light"] main.home .icx__code { background: var(--k-bg-secondary); }
 main.home .icx__sizes { display: flex; align-items: flex-end; gap: var(--k-space-4); margin: 0; padding: 0; list-style: none; }
-main.home .icx__sizes li { display: grid; justify-items: center; gap: var(--k-space-1); color: var(--k-text-quaternary); font-size: 0.6875rem; }
+main.home .icx__sizes li { display: grid; justify-items: center; gap: var(--k-space-1); color: var(--k-text-tertiary); font-size: 0.6875rem; }
 main.home .icx__size { display: grid; place-items: center; color: var(--k-text-secondary); }
 main.home .icx__size svg { inline-size: var(--px); block-size: var(--px); }
 main.home .icx__side { display: grid; grid-template-rows: auto 1fr auto; min-inline-size: 0; }
