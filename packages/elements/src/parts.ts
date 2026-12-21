@@ -1,5 +1,7 @@
 // ابزارهای کوچک مشترک عنصرهایی که محتوای خود کاربر را در ساختار کاشی می‌چینند (نشان، کارت، هشدار، فهرست‌ها…).
 
+import { fromISODate } from "@kashi-ui/persian";
+
 /** کلاس‌ها بدون مقدارهای خالی */
 export const cx = (...list: (string | false | null | undefined)[]) => list.filter(Boolean).join(" ");
 
@@ -72,7 +74,8 @@ export function toDate(v: unknown): Date | null {
   // تاریخ بیرون از تقویم شمسی هم «ندارد» است: ۰۰۰۱-۰۱-۰۱ پیش‌فرض ‎.NET
   if (v instanceof Date) return v.getFullYear() >= 562 && v.getFullYear() <= 3797 ? v : null;
   if (typeof v !== "string" && typeof v !== "number") return null;
-  return toDate(new Date(v));
+  // «2026-03-21» همان روز به وقت کاربر است؛ new Date آن را نیمه‌شب UTC می‌گیرد و در آمریکا یک روز عقب می‌افتد
+  return toDate((typeof v === "string" && fromISODate(v.trim())) || new Date(v));
 }
 
 export const icon = (body: string, width = 1.7) =>
