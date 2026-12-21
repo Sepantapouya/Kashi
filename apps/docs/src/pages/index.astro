@@ -10,6 +10,7 @@ import Iso3D from "../components/Iso3D.astro";
 import { BentoCalendar, BentoDirection, BentoPlate } from "../components/HomeBento";
 import { nav } from "../data/nav";
 import { author } from "../data/author";
+import { testimonials } from "../data/testimonials";
 import * as tokens from "@kashi-ui/tokens";
 import { icons, iconSvg, categories, variants } from "@kashi-ui/icons";
 import pkg from "@kashi-ui/react/package.json";
@@ -717,12 +718,41 @@ const chips = [
       </div>
     </section>
 
-    <!-- ───── ۰۸ متن‌باز ───── -->
-    <section class="band band--alt community" aria-labelledby="community-title">
+    <!-- ───── نظر کاربران ───── -->
+    <section class="band band--alt" aria-labelledby="voices-title">
+      <div class="wrap">
+        <header class="band__head" data-reveal>
+          <div>
+            <p class="kicker"><span class="kicker__n">۰۹</span>نظر شما</p>
+            <h2 id="voices-title">کاشی از زبان جامعهٔ فارسی‌زبان</h2>
+          </div>
+          <p class="band__lead">بخشی از پیام‌هایی که توسعه‌دهنده‌ها و طراح‌ها در تلگرام برایمان نوشته‌اند. شما هم تجربه‌تان را <a class="text-link" href={author.telegram.href} target="_blank" rel="noopener">برایمان بنویسید<span class="k-sr-only"> (در پنجرهٔ جدید)</span></a>.</p>
+        </header>
+
+        <ul class="voices" role="list" data-reveal>
+          {testimonials.map((t) => (
+            <li class:list={["voice", t.featured && "voice--lead"]}>
+              <figure>
+                <blockquote>{t.quote.map((q) => <p>{q}</p>)}</blockquote>
+                <figcaption>
+                  {t.photo
+                    ? <img class="voice__photo" src={t.photo} alt="" width="160" height="160" loading="lazy" decoding="async" />
+                    : <span class="voice__photo voice__photo--text" aria-hidden="true">{t.initials}</span>}
+                  <span class="voice__who"><b>{t.latin ? <bdi dir="ltr" lang="en">{t.name}</bdi> : t.name}</b><small>{t.role}</small></span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- ───── متن‌باز ───── -->
+    <section class="band community" aria-labelledby="community-title">
       <div class="wrap">
         <header class="band__head band__head--center" data-reveal>
           <div>
-            <p class="kicker"><span class="kicker__n">۰۹</span>متن‌باز</p>
+            <p class="kicker"><span class="kicker__n">۱۰</span>متن‌باز</p>
             <h2 id="community-title">ساخته‌شده در فضای باز، با همراهی شما</h2>
           </div>
           <p class="band__lead">کد، نقشهٔ راه و همهٔ تصمیم‌ها در GitHub است. عددهای زیر زنده از خود GitHub می‌آیند؛ ستاره‌ها لحظه‌ای و کلون‌ها روزانه.</p>
@@ -785,10 +815,10 @@ const chips = [
     </section>
 
     <!-- ───── پرسش‌های رایج ───── -->
-    <section class="band" aria-labelledby="faq-title">
+    <section class="band band--alt" aria-labelledby="faq-title">
       <div class="wrap faq">
         <header class="faq__head" data-reveal>
-          <p class="kicker"><span class="kicker__n">۱۰</span>پرسش‌های رایج</p>
+          <p class="kicker"><span class="kicker__n">۱۱</span>پرسش‌های رایج</p>
           <h2 id="faq-title">پیش از انتخاب کاشی</h2>
           <p class="band__lead">پاسخ پرسش‌هایی که تیم‌ها معمولاً پیش از استفاده می‌پرسند. پرسش دیگری دارید؟ <a href={author.telegram.href} target="_blank" rel="noopener">در تلگرام بپرسید<span class="k-sr-only"> (در پنجرهٔ جدید)</span></a>.</p>
         </header>
@@ -1276,6 +1306,23 @@ const chips = [
   .step__code { justify-self: stretch; margin-block-start: var(--k-space-4); padding: var(--k-space-2) var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-sm); background: var(--k-bg-secondary); color: var(--k-text-secondary); font-size: 0.8125rem; text-align: left; white-space: nowrap; overflow-x: auto; }
 
   /* ───── نگه‌دارنده و حمایت ───── */
+  .voices { display: grid; grid-template-columns: minmax(0, 1.25fr) repeat(2, minmax(0, 1fr)); gap: var(--k-space-4); margin: 0; padding: 0; list-style: none; }
+  .voice { padding: clamp(1.25rem, 2.4vw, 1.75rem); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); }
+  .voice--lead { grid-row: span 2; }
+  .voice figure { display: flex; flex-direction: column; justify-content: space-between; gap: var(--k-space-6); block-size: 100%; margin: 0; }
+  .voice blockquote { margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: 2; text-wrap: pretty; }
+  .voice blockquote p { margin: 0; }
+  .voice blockquote p + p { margin-block-start: var(--k-space-4); }
+  .voice--lead blockquote { color: var(--k-text-primary); font-size: clamp(var(--k-text-lg), 1.7vw, var(--k-text-xl)); line-height: 1.95; }
+  .voice figcaption { display: flex; align-items: center; gap: var(--k-space-3); }
+  .voice__photo { flex: none; inline-size: 2.75rem; block-size: 2.75rem; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 1px var(--k-border-secondary); }
+  .voice__photo--text { display: grid; place-items: center; background: var(--k-bg-brand-subtle); color: var(--k-text-brand); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
+  .voice--lead .voice__photo { inline-size: 3.5rem; block-size: 3.5rem; }
+  .voice__who { display: grid; min-inline-size: 0; }
+  .voice__who b { color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
+  .voice__who small { color: var(--k-text-tertiary); font-size: var(--k-text-xs); line-height: 1.8; }
+  @media (max-width: 64rem) { .voices { grid-template-columns: repeat(2, minmax(0, 1fr)); } .voice--lead { grid-column: 1 / -1; grid-row: auto; } }
+  @media (max-width: 40rem) { .voices { grid-template-columns: minmax(0, 1fr); } }
   .community .people { margin-block-start: 0; }
   .people { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--k-space-6); }
   .author, .support { padding: clamp(1.5rem, 3vw, 2rem); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); }
