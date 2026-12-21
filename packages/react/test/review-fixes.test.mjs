@@ -185,3 +185,11 @@ test("دادهٔ خراب سرور صفحه را نمی‌اندازد و NaN ن
     h(K.LineChart, { title: "روند", labels: ["الف", "ب"], series: [{ name: "س", values: [1, NaN] }] }), h(K.NumberInput, { defaultValue: NaN, "aria-label": "تعداد" }),
   ]) assert.doesNotMatch(render(el), /NaN|Infinity|∞/);
 });
+
+test("Invoice: مقدار اعشاری کسر ریال نمی‌سازد و جمع ردیف‌ها با جمع کل یکی است", () => {
+  const items = [{ description: "زعفران", quantity: 2.5, unitPrice: 33333 }, { description: "چای", quantity: 1.25, unitPrice: 10001, discount: 100 }];
+  assert.deepEqual(K.invoiceTotals(items), { subtotal: 95834, discount: 100, taxable: 95734, vat: 9573, payable: 105307 });
+  const html = render(h(K.Invoice, { number: "1", date: new Date(2026, 0, 1), seller: { name: "الف" }, buyer: { name: "ب" }, items }));
+  assert.match(html, /۱۰۵٬۳۰۷/);
+  assert.match(html, /صد و پنج هزار و سیصد و هفت/);
+});
