@@ -17,6 +17,7 @@
     "@kashi-ui/elements": "*",
     "@kashi-ui/font": "*",
     "@kashi-ui/icons": "*",
+    "@kashi-ui/miniapp": "*",
     "@kashi-ui/persian": "*",
     "@kashi-ui/react": "*",
     "@kashi-ui/tokens": "*",

@@ -1,0 +1,140 @@
+---
+layout: ../../layouts/Docs.astro
+title: مینی‌اپ تلگرام و بله
+description: مینی‌اپ تلگرام و بله با کاشی؛ تم و حالت تیره از خود پیام‌رسان، فاصلهٔ امن، دکمهٔ اصلی و بازگشت، لرزش، و اعتبارسنجی کاربر در سرور. یک کد برای هر دو پیام‌رسان.
+---
+
+مینی‌اپ یک صفحهٔ وب است که داخل پیام‌رسان باز می‌شود: فروشگاه، رزرو نوبت، فرم ثبت‌نام یا پنل کاربری، بدون نصب برنامه. با `@kashi-ui/miniapp` همان کامپوننت‌های کاشی را در تلگرام و بله می‌آورید و کیت چهار کار را برایتان انجام می‌دهد:
+
+- **تم پیام‌رسان:** رنگ‌ها و حالت تیره یا روشن کاربر روی توکن‌های کاشی می‌نشیند، پس دکمه‌ها و کارت‌ها شبیه خود پیام‌رسان می‌شوند و با عوض شدن تم کاربر، همان لحظه عوض می‌شوند.
+- **یک API برای دو پیام‌رسان:** تلگرام شیء `Telegram.WebApp` دارد و بله `Bale.WebApp`، با تفاوت‌هایی (مثلاً بله دکمهٔ اصلی ندارد). کد شما یکی است و کیت تفاوت‌ها را پر می‌کند.
+- **بیرون از پیام‌رسان هم کار می‌کند:** همان صفحه در مرورگر معمولی با جایگزین‌های کاشی باز می‌شود، پس برای توسعه و تست لازم نیست هر بار ربات را باز کنید.
+- **اعتبارسنجی در سرور:** اطلاعات کاربر را پیام‌رسان امضا می‌کند و `validateInitData` آن امضا را با توکن ربات بررسی می‌کند.
+
+[نمونهٔ زنده را ببینید](/demo/miniapp/): یک سفارش کوچک کافه. در مرورگر دکمهٔ اصلی کاشی پایین صفحه می‌آید. اگر همین نشانی را به ربات خودتان بدهید، در تلگرام تم و دکمه‌های خود پیام‌رسان را می‌بینید.
+
+## نصب
+
+```bash
+npm i @kashi-ui/miniapp @kashi-ui/css @kashi-ui/react
+```
+
+در `<head>` صفحه، اسکریپت پیام‌رسانی را که می‌خواهید بگذارید. اگر برای هر دو می‌سازید، هر دو را با `async` بگذارید: `telegram.org` در ایران فیلتر است و اسکریپت همگام، صفحهٔ کاربر بله را تا خطا گرفتن معطل می‌کند. کیت خودش صبر می‌کند تا اسکریپت‌ها بار شوند (حداکثر ۳ ثانیه).
+
+```html
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<script async src="https://telegram.org/js/telegram-web-app.js"></script>
+<script async src="https://tapi.bale.ai/miniapp.js"></script>
+```
+
+## با React
+
+```tsx
+import "@kashi-ui/css";
+import "@kashi-ui/miniapp/style.css";
+import { useState } from "react";
+import { Card, CardBody, CardTitle } from "@kashi-ui/react";
+import { BackButton, MainButton, useHaptic, useMiniApp } from "@kashi-ui/miniapp/react";
+
+export function Shop() {
+  const app = useMiniApp();
+  const haptic = useHaptic();
+  const [step, setStep] = useState<"list" | "pay">("list");
+
+  return (
+    <main className="k-miniapp">
+      <h1>سلام {app?.user?.first_name}</h1>
+      {step === "pay" && <BackButton onBack={() => setStep("list")} />}
+      <Card><CardBody><CardTitle>لاته</CardTitle></CardBody></Card>
+      <MainButton onClick={() => { haptic.impact(); setStep("pay"); }}>ادامه</MainButton>
+    </main>
+  );
+}
+```
+
+- `useMiniApp()` اتصال مشترک را می‌دهد. در سرور و اولین رندر `null` است تا HTML سرور و مرورگر یکی بماند (مثل Next.js و Astro).
+- `<MainButton>` در تلگرام دکمهٔ خود پیام‌رسان را پایین صفحه نشان می‌دهد. در بله و مرورگر که این دکمه را ندارند، دکمهٔ اصلی کاشی را در نوار پایین می‌گذارد (با `fallback={false}` نمی‌گذارد). `disabled` و `loading` روی هر دو کار می‌کنند.
+- `<BackButton>` تا وقتی در صفحه است، دکمهٔ بازگشت بالای پیام‌رسان را نشان می‌دهد. بله توصیه می‌کند مسیریابی در حافظه باشد (مثل `MemoryRouter`)، نه با تاریخچهٔ مرورگر.
+- `useHaptic()` لرزش می‌دهد: `impact()`، `notify("success")` و `select()`. در مرورگرِ اندروید Vibration API جایش را می‌گیرد.
+- کلاس `k-miniapp` روی ظرف صفحه، فاصلهٔ امن (ناچ، نوار پیام‌رسان) و ارتفاع کامل را می‌گذارد.
+
+## بدون React
+
+```js
+import "@kashi-ui/miniapp/style.css";
+import { waitForMiniApp } from "@kashi-ui/miniapp";
+
+const app = await waitForMiniApp();
+app.platform;                      // "telegram" | "bale" | "web"
+app.user?.first_name;              // فقط برای نمایش
+const main = app.mainButton({ text: "پرداخت", onClick: pay });
+if (!main) document.querySelector("#pay").hidden = false; // بله و مرورگر: دکمهٔ خودتان
+const off = app.backButton(() => history.back());
+if (await app.confirm("سفارش ثبت شود؟")) app.haptic.notify("success");
+```
+
+با [وب کامپوننت‌های کاشی](/docs/web-components/) هم همین است: کیت فقط تم و متغیرها را روی `<html>` می‌گذارد و هر کامپوننتی که از توکن‌های کاشی رنگ می‌گیرد، تم پیام‌رسان را می‌گیرد.
+
+## تم
+
+`connect()` و `waitForMiniApp()` این‌ها را روی `<html>` می‌گذارند و با هر تغییر به‌روز می‌کنند:
+
+| چه | از کجا |
+|---|---|
+| `data-theme="dark"` یا `light` | `colorScheme` پیام‌رسان |
+| `--k-bg-primary`، `--k-bg-secondary`، `--k-bg-elevated` | `bg_color`، `secondary_bg_color`، `section_bg_color` |
+| `--k-text-primary`، `--k-text-secondary`، `--k-text-tertiary` | `text_color`، `subtitle_text_color`، `hint_color` |
+| `--k-bg-brand`، `--k-text-on-brand`، `--k-text-brand` | `button_color`، `button_text_color`، `accent_text_color` |
+| `--k-text-error`، `--k-border-secondary` | `destructive_text_color`، `section_separator_color` |
+| `--k-miniapp-height` | ارتفاع پایدار صفحه (`viewportStableHeight`) |
+| `--k-miniapp-safe-top` و بقیهٔ جهت‌ها | فاصلهٔ امن دستگاه به‌اضافهٔ نوار پیام‌رسان |
+| `data-miniapp="telegram"`، `bale` یا `web` | پیام‌رسان |
+
+فقط رنگ‌های معتبر `#hex` وارد CSS می‌شوند. اگر می‌خواهید رنگ برند خودتان بماند و فقط پس‌زمینه و متن از پیام‌رسان بیاید، `waitForMiniApp({ brand: false })`. برای نگه داشتن کامل تم کاشی، `theme: false`.
+
+## اعتبارسنجی در سرور
+
+`app.user` از `initDataUnsafe` می‌آید و هر کسی می‌تواند آن را جعل کند. برای هر کاری که مهم است (ثبت سفارش، دیدن اطلاعات حساب)، `app.initData` را به سرور بفرستید و آنجا بررسی کنید:
+
+```ts
+// سرور: Node 18+، Deno، Bun، Cloudflare Workers یا Vercel Edge
+import { validateInitData, InitDataError } from "@kashi-ui/miniapp/server";
+
+const token = platform === "bale" ? process.env.BALE_BOT_TOKEN! : process.env.TELEGRAM_BOT_TOKEN!;
+try {
+  const data = await validateInitData(req.headers["x-init-data"], token, { maxAge: 3600 });
+  data.user?.id;      // حالا قابل اعتماد
+  data.startParam;    // پارامتر شروع امضاشده
+} catch (e) {
+  if (e instanceof InitDataError) return res.status(401).end(); // e.code: bad-hash، expired، …
+  throw e;
+}
+```
+
+الگوریتم همان است که تلگرام و بله در مستنداتشان نوشته‌اند: کلید مخفی HMAC-SHA256 توکن ربات با رشتهٔ `WebAppData` است و `hash` روی همهٔ فیلدهای دیگر، مرتب و با خط تازه جداشده، بررسی می‌شود. مقایسه با زمان ثابت انجام می‌شود و `auth_date` قدیمی‌تر از `maxAge` (پیش‌فرض یک روز) رد می‌شود. توکن ربات را هرگز در کد مرورگر نگذارید.
+
+پرداخت را هم از روی پیام سرور تأیید کنید، نه از جواب مرورگر: در بله رویداد `invoiceClosed` فقط برای رابط کاربر است و پرداخت با `successful_payment` در آپدیت ربات قطعی می‌شود.
+
+## تفاوت تلگرام و بله
+
+| | تلگرام | بله |
+|---|---|---|
+| شیء | `Telegram.WebApp` | `Bale.WebApp` |
+| دکمهٔ اصلی پایین | دارد | ندارد؛ کیت دکمهٔ کاشی می‌گذارد |
+| دکمهٔ بازگشت و تنظیمات | دارد | دارد |
+| لرزش | دارد | از نسخهٔ ۱.۵ |
+| `showAlert` و `showConfirm` | دارد | از نسخهٔ ۱.۵؛ قبل از آن کیت پنجرهٔ مرورگر را نشان می‌دهد |
+| فاصلهٔ امن و ارتفاع صفحه | دارد | در مستندات نیست؛ کیت `env(safe-area-inset-*)` و `100dvh` را می‌گذارد |
+| دکمهٔ `web_app` | همه‌جا | فقط گفت‌وگوی خصوصی؛ در گروه و کانال لینک مینی‌اپ |
+
+`app.app` شیء خام پیام‌رسان است، برای چیزهایی که کیت نپوشانده: مثلاً `requestContact`، `showScanQrPopup` یا `openInvoice` در بله.
+
+## راه‌اندازی ربات
+
+- **تلگرام:** در [@BotFather](https://t.me/BotFather) با `/newapp` یا در تنظیمات ربات، بخش Menu Button، نشانی HTTPS صفحه را بدهید.
+- **بله:** در ربات سازندهٔ بله، مینی‌اپ را با نشانی HTTPS صفحه بسازید. راهنمای کامل در [مستندات مینی‌اپ بله](https://docs.bale.ai/miniapp) است.
+
+## محدودیت‌ها
+
+- کیت روی مستندات رسمی تلگرام و بله ساخته و با شیء ساختگی هر دو تست شده است. داخل خود اپ‌های تلگرام و بله با ربات واقعی هنوز آزموده نشده؛ اگر رفتاری با این صفحه نمی‌خواند، [گزارش دهید](https://github.com/Sepantapouya/Kashi/issues).
+- مستندات بله ترتیب ورودی‌های HMAC کلید مخفی را با شبه‌کد مبهم نوشته است. `validateInitData` ترتیب تلگرام را به کار می‌برد. پیش از اعتماد در محیط واقعی، یک initData واقعی بله را با آن بیازمایید.

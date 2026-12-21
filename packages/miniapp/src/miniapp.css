@@ -1,0 +1,33 @@
+/* کیت مینی‌اپ کاشی (تلگرام و بله). connect() روی <html> این‌ها را می‌گذارد:
+ * data-miniapp="telegram|bale|web"، data-theme، --k-miniapp-height و --k-miniapp-safe-top/right/bottom/left
+ *
+ * <main class="k-miniapp">…</main>  ظرف صفحه با فاصلهٔ امن و ارتفاع کامل
+ * <div class="k-miniapp-bar">…</div> نوار پایین (جای دکمهٔ اصلی وقتی پیام‌رسان ندارد)
+ */
+html[data-miniapp]:not([data-miniapp="web"]) {
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-miniapp]:not([data-miniapp="web"]) body { background: var(--k-bg-primary); }
+
+.k-miniapp {
+  box-sizing: border-box;
+  min-block-size: var(--k-miniapp-height, 100dvh);
+  padding-block: var(--k-miniapp-safe-top, env(safe-area-inset-top, 0px)) var(--k-miniapp-safe-bottom, env(safe-area-inset-bottom, 0px));
+  padding-inline: max(var(--k-space-4), var(--k-miniapp-safe-right, env(safe-area-inset-right, 0px))) max(var(--k-space-4), var(--k-miniapp-safe-left, env(safe-area-inset-left, 0px)));
+  background: var(--k-bg-primary);
+  color: var(--k-text-primary);
+}
+/* جا برای نوار پایین، تا آخرین محتوا زیرش نماند */
+.k-miniapp:has(.k-miniapp-bar) { padding-block-end: calc(var(--k-miniapp-bar-height, 4.5rem) + var(--k-miniapp-safe-bottom, env(safe-area-inset-bottom, 0px))); }
+
+.k-miniapp-bar {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--k-z-sticky, 10);
+  padding: var(--k-space-3) var(--k-space-4) calc(var(--k-space-3) + var(--k-miniapp-safe-bottom, env(safe-area-inset-bottom, 0px)));
+  border-block-start: 1px solid var(--k-border-secondary);
+  background: var(--k-bg-primary);
+}
+.k-miniapp-bar__button { inline-size: 100%; }
