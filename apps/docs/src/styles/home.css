@@ -1,0 +1,330 @@
+/* صفحهٔ اصلی: دیوار کاشی، عددهای غلتان، کارت‌های لعابی و کتیبهٔ پایانی.
+   شکل پایه همه‌جا شمسهٔ هشت‌پر است؛ همان هندسهٔ لوگو و src/scripts/glaze-wall.ts */
+
+main.home { --khatam: polygon(50% 0, 64.64% 14.64%, 85.36% 14.64%, 85.36% 35.36%, 100% 50%, 85.36% 64.64%, 85.36% 85.36%, 64.64% 85.36%, 50% 100%, 35.36% 85.36%, 14.64% 85.36%, 14.64% 64.64%, 0 50%, 14.64% 35.36%, 14.64% 14.64%, 35.36% 14.64%); }
+main.home .khatam { clip-path: var(--khatam); }
+body:has(> main.home)::before { display: none; }
+
+/* ───── ظاهر شدن با اسکرول ───── */
+@media (prefers-reduced-motion: no-preference) {
+  .js main.home [data-reveal] { opacity: 0; translate: 0 1.25rem; transition: opacity 0.55s var(--k-ease-standard), translate 0.7s var(--k-ease-standard); transition-delay: calc(var(--i, 0) * 70ms); }
+  .js main.home [data-reveal].is-in { opacity: 1; translate: none; }
+  .js main.home [data-enter] { animation: home-enter 0.6s var(--k-ease-standard) both; animation-delay: calc(120ms + var(--d, 0) * 55ms); }
+}
+@keyframes home-enter { from { opacity: 0; translate: 0 0.75rem; } }
+
+/* ───── هیرو ───── */
+main.home .hero { position: relative; isolation: isolate; overflow: clip; padding-block-end: clamp(3rem, 6vw, 5rem); }
+main.home .hero__wall { position: absolute; inset: 0 0 auto; z-index: -1; inline-size: 100%; block-size: 62rem; }
+main.home .hero__grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; min-block-size: min(44rem, calc(100svh - 9rem)); padding-block: clamp(3rem, 7vw, 5.5rem) clamp(3rem, 5vw, 4.5rem); }
+main.home .hero__copy { align-self: center; }
+main.home .hero__badge {
+  display: inline-flex; align-items: center; gap: var(--k-space-2); color: var(--k-text-secondary); font-size: var(--k-text-sm); text-decoration: none;
+}
+main.home .hero__badge:hover { color: var(--k-text-primary); text-decoration: underline; text-underline-offset: 0.35em; }
+main.home .hero__badge-tag { padding: 0 var(--k-space-2); border-radius: var(--k-radius-sm); background: var(--k-bg-brand-subtle); color: var(--k-text-brand); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); line-height: 1.9; }
+main.home .hero__title { margin: var(--k-space-5) 0 var(--k-space-5); color: var(--k-text-primary); font-size: clamp(2.1rem, 4.1vw, 3.75rem); font-weight: var(--k-weight-black); line-height: 1.3; letter-spacing: -0.015em; }
+/* هر خط از پشت لبهٔ خودش بالا می‌آید */
+main.home .hero__line { display: block; overflow: clip; overflow-clip-margin: 0.1em; }
+main.home .hero__line > span { display: block; }
+@media (prefers-reduced-motion: no-preference) {
+  .js main.home .hero__line > span { animation: home-rise 0.85s cubic-bezier(0.16, 1, 0.3, 1) both; }
+  .js main.home .hero__line + .hero__line > span { animation-delay: 110ms; }
+}
+@keyframes home-rise { from { translate: 0 105%; } }
+main.home .hero__lead { max-inline-size: 35rem; margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-lg); line-height: 2; text-wrap: pretty; }
+main.home .hero__actions { display: flex; flex-wrap: wrap; gap: var(--k-space-3); margin-block-start: var(--k-space-8); }
+main.home .hero__cta svg { transition: translate var(--k-duration-slow) var(--k-ease-spring); }
+main.home .hero__cta:hover svg { translate: -0.3rem 0; }
+[dir="ltr"] main.home .hero__cta:hover svg { translate: 0.3rem 0; }
+main.home .hero__install { inline-size: min(100%, 27rem); margin-block-start: var(--k-space-4); }
+main.home .proof { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2) var(--k-space-6); margin-block-start: var(--k-space-6); color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+main.home .proof b { color: var(--k-text-primary); font-weight: var(--k-weight-bold); }
+main.home .proof a { display: inline-flex; align-items: center; gap: var(--k-space-2); min-block-size: 1.75rem; color: inherit; text-decoration: none; }
+main.home .proof a:hover { color: var(--k-text-primary); }
+main.home .proof__gh svg { inline-size: 1.05rem; block-size: 1.05rem; color: var(--k-text-primary); transition: rotate 0.6s var(--k-ease-spring); }
+main.home .proof__gh:hover svg { rotate: 360deg; }
+main.home .proof__play { display: grid; place-items: center; inline-size: 1.4rem; block-size: 1.4rem; border-radius: 50%; background: var(--k-bg-brand); color: var(--k-text-on-brand); transition: scale var(--k-duration-slow) var(--k-ease-spring); }
+main.home .proof__play svg { inline-size: 0.75rem; block-size: 0.75rem; }
+main.home .proof__film:hover .proof__play { scale: 1.2; }
+main.home .proof__item { display: inline-flex; align-items: center; gap: var(--k-space-2); }
+main.home .proof__item[data-gh-wait], main.home .proof__dot { display: none; }
+
+/* انتخاب رنگ لعاب، روی خود دیوار */
+main.home .glaze { justify-self: center; display: grid; justify-items: center; gap: var(--k-space-3); padding: var(--k-space-4) var(--k-space-5) var(--k-space-3); border-radius: var(--k-radius-xl); background: var(--k-bg-primary); box-shadow: var(--k-shadow-xl); }
+main.home .glaze p { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
+main.home .glaze__row { display: flex; gap: var(--k-space-1); }
+main.home .glaze__pick { display: grid; place-items: center; inline-size: 2.75rem; block-size: 2.75rem; padding: 0; border: 0; border-radius: var(--k-radius-md); background: none; cursor: pointer; }
+main.home .glaze__pick:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+main.home .glaze__pick .khatam { position: relative; inline-size: 1.75rem; block-size: 1.75rem; background: var(--sw); transition: scale var(--k-duration-slow) var(--k-ease-spring), rotate 0.5s var(--k-ease-spring); }
+main.home .glaze__pick .khatam::after { content: ""; position: absolute; inset: 31%; clip-path: var(--khatam); background: #fff; scale: 0; transition: scale var(--k-duration-slow) var(--k-ease-spring); }
+main.home .glaze__pick:hover .khatam { rotate: 45deg; scale: 1.12; }
+main.home .glaze__pick:active .khatam { scale: 0.9; }
+main.home .glaze__pick[aria-pressed="true"] .khatam { scale: 1.3; }
+main.home .glaze__pick[aria-pressed="true"] .khatam::after { scale: 1; }
+
+/* نمای محصول */
+main.home .product { position: relative; margin: 0; border-radius: var(--k-radius-2xl); background: var(--k-bg-primary); box-shadow: 0 0 0 1px var(--k-border-primary), 0 0 0 0.5rem color-mix(in srgb, var(--k-bg-primary) 82%, transparent), 0 3rem 5rem -2rem rgb(0 0 0 / 0.45); overflow: clip; text-align: start; }
+[data-theme="light"] main.home .product { box-shadow: 0 0 0 1px var(--k-border-primary), 0 0 0 0.5rem color-mix(in srgb, var(--k-bg-primary) 70%, transparent), 0 3rem 5rem -2.5rem rgb(20 40 50 / 0.35); }
+main.home .product__caption { margin: var(--k-space-6) 0 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) and (min-width: 64rem) {
+    main.home .product { animation: home-settle linear both; animation-timeline: view(); animation-range: entry 0% cover 32%; }
+  }
+}
+@keyframes home-settle { from { scale: 0.94; translate: 0 2.5rem; } }
+/* خط نمودار کارت‌ها از یک سر باز می‌شود */
+@media (prefers-reduced-motion: no-preference) {
+  main.home .product .spark { animation: home-wipe 1.1s 0.25s var(--k-ease-standard) both; }
+  main.home .product .app__table tbody tr { animation: home-enter 0.4s var(--k-ease-standard) both; }
+  main.home .product .app__table tbody tr:nth-child(2) { animation-delay: 50ms; }
+  main.home .product .app__table tbody tr:nth-child(3) { animation-delay: 100ms; }
+  main.home .product .app__table tbody tr:nth-child(4) { animation-delay: 150ms; }
+}
+@keyframes home-wipe { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+main.home .product .app { display: grid; grid-template-columns: 14rem minmax(0, 1fr); min-block-size: 34rem; background: var(--k-bg-primary); }
+main.home .product .app__nav { --k-sidenav-width: 100%; }
+main.home .product .app__brand { font-size: var(--k-text-md); }
+main.home .product .app__me { display: flex; align-items: center; gap: var(--k-space-2); padding-inline: var(--k-space-2); color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
+main.home .product .app__main { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--k-space-5); padding: var(--k-space-6); min-inline-size: 0; }
+main.home .product .app__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-3); }
+main.home .product .app__title { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-xl); font-weight: var(--k-weight-semibold); }
+main.home .product .app__sub { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+main.home .product .app__actions { display: flex; align-items: center; gap: var(--k-space-2); }
+main.home .product .app__stats { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+main.home .product .k-stat { --k-stat-padding: var(--k-space-4) var(--k-space-5); --k-stat-value-size: var(--k-text-2xl); gap: var(--k-space-2); }
+main.home .product .spark { inline-size: 100%; block-size: 2rem; }
+main.home .product .app__card { border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); box-shadow: var(--k-shadow-xs), var(--k-highlight); overflow: clip; }
+main.home .product .app__card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-3); padding: var(--k-space-4) var(--k-space-5); border-block-end: 1px solid var(--k-border-secondary); }
+main.home .product .app__card-title { margin: 0; color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+main.home .product .app__table { inline-size: 100%; }
+main.home .product .app__cust { display: inline-flex; align-items: center; gap: var(--k-space-2); color: var(--k-text-primary); font-weight: var(--k-weight-medium); }
+main.home .product .k-chip { block-size: 1.75rem; font-size: var(--k-text-xs); }
+@media (max-width: 64rem) {
+  main.home .product .app { grid-template-columns: minmax(0, 1fr); }
+  main.home .product .app__nav { display: none; }
+}
+@media (max-width: 48rem) {
+  main.home .product .app__stats { grid-template-columns: minmax(0, 1fr); }
+  main.home .product .app__table :is(th, td):nth-child(2) { display: none; }
+  main.home .product .app__main { padding: var(--k-space-4); }
+  main.home .product .app__head { flex-direction: column; align-items: stretch; }
+  main.home .product .app__actions { flex-wrap: wrap; justify-content: space-between; }
+  main.home .product .app__card-head { padding: var(--k-space-3); }
+  main.home .product .app__table { font-size: var(--k-text-xs); }
+  main.home .product .app__table :is(th, td) { padding-inline: var(--k-space-2); }
+}
+
+/* ───── عددها ───── */
+main.home .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--k-space-6); margin: clamp(3.5rem, 7vw, 6rem) 0 0; }
+main.home .metrics__item { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+main.home .metrics dt { color: var(--k-text-tertiary); font-size: var(--k-text-md); }
+main.home .metrics dd { margin: 0; color: var(--k-text-primary); font-size: clamp(2.5rem, 5.6vw, 4.75rem); font-weight: var(--k-weight-black); line-height: 1.35; letter-spacing: -0.02em; }
+.roll { display: inline-flex; line-height: inherit; }
+.roll__cell { position: relative; display: inline-block; overflow: clip; }
+.roll__size { visibility: hidden; }
+.roll__strip { position: absolute; inset: 0 0 auto; display: grid; justify-items: center; }
+.roll__strip i { font-style: normal; block-size: 1lh; }
+.roll.is-on .roll__strip { translate: 0 calc(var(--n) * -1lh); transition: translate 1.25s cubic-bezier(0.2, 0.9, 0.2, 1); transition-delay: calc(var(--k) * 80ms); }
+
+/* نوار اکوسیستم */
+main.home .eco { margin-block-start: clamp(3rem, 6vw, 5rem); }
+main.home .eco__title { margin: 0 0 var(--k-space-5); color: var(--k-text-tertiary); font-size: var(--k-text-sm); text-align: center; }
+main.home .eco__title bdi { margin-inline-start: var(--k-space-1); color: var(--k-text-primary); font-family: var(--k-font-mono); font-size: 0.8125rem; }
+
+/* ───── بخش‌ها ───── */
+main.home .band { padding-block: clamp(4.5rem, 10vw, 8.5rem); }
+main.home .band--alt { background: var(--k-bg-secondary); }
+main.home :is(.band__head h2, .faq__head h2, .aiband__copy h2, .film h2) { margin: 0; color: var(--k-text-primary); font-size: clamp(1.75rem, 3.9vw, 3.1rem); font-weight: var(--k-weight-black); line-height: 1.4; letter-spacing: -0.01em; text-wrap: balance; }
+main.home .band__head { display: grid; gap: var(--k-space-4); max-inline-size: 46rem; margin-block-end: clamp(2.5rem, 5vw, 4rem); }
+main.home .band__lead { max-inline-size: 42rem; margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-lg); line-height: 2; text-wrap: pretty; }
+main.home :is(.aiband__copy, .film__text, .faq__head) .band__lead { margin-block-start: var(--k-space-4); font-size: var(--k-text-md); }
+
+/* ───── قابلیت‌ها: پنج کارت، هر کدام با لعاب خودش ───── */
+main.home .bento { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-flow: row dense; gap: var(--k-space-4); }
+main.home .panel { --gl: var(--k-brand-500); position: relative; isolation: isolate; display: grid; grid-template-rows: auto 1fr; gap: var(--k-space-6); min-inline-size: 0; padding: clamp(1.5rem, 3vw, 2.25rem); overflow: clip; border-radius: var(--k-radius-2xl); background: color-mix(in srgb, var(--gl) 17%, var(--k-bg-primary)); }
+[data-theme="light"] main.home .panel { background: color-mix(in srgb, var(--gl) 11%, var(--k-bg-primary)); }
+main.home .panel--calendar { --gl: var(--k-lajvard-500); grid-column: span 5; grid-row: span 2; }
+main.home .panel--persian { grid-column: span 7; }
+main.home .panel--rtl { --gl: var(--k-zafaran-500); grid-column: span 7; }
+main.home .panel--a11y { --gl: var(--k-pesteh-500); grid-column: span 5; }
+main.home .panel--theme { --gl: var(--k-brand-500); grid-column: span 7; }
+main.home :is(.panel--persian, .panel--rtl) { grid-template: none / minmax(0, 1fr) minmax(0, 1.15fr); align-items: center; }
+/* نقش گوشه: با دیده شدن کشیده می‌شود، با نشانگر یک‌هشتم می‌چرخد و دوباره سر جای خودش می‌افتد */
+main.home .panel__motif { position: absolute; inset-block-end: -9rem; inset-inline-end: -9rem; z-index: -1; inline-size: 24rem; block-size: 24rem; color: var(--gl); opacity: 0.4; transition: rotate 1.1s cubic-bezier(0.16, 1, 0.3, 1); }
+main.home :is(.panel--persian, .panel--rtl) .panel__motif { inset-block: auto -12rem; }
+main.home .panel--calendar .panel__motif { inline-size: 34rem; block-size: 34rem; inset-block-end: -14rem; inset-inline-end: -14rem; }
+main.home .panel__motif path { fill: none; stroke: currentColor; stroke-width: 0.7; stroke-dasharray: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .js main.home .panel__motif path { stroke-dashoffset: 1; transition: stroke-dashoffset 2.4s 0.2s cubic-bezier(0.4, 0, 0.1, 1); }
+  .js main.home .panel.is-in .panel__motif path { stroke-dashoffset: 0; }
+  main.home .panel:hover .panel__motif { rotate: 45deg; }
+}
+main.home .panel h3 { margin: 0 0 var(--k-space-3); color: var(--k-text-primary); font-size: var(--k-text-xl); font-weight: var(--k-weight-bold); line-height: 1.6; text-wrap: balance; }
+main.home .panel__text > p { margin: 0 0 var(--k-space-4); color: var(--k-text-secondary); font-size: var(--k-text-md); line-height: 1.95; text-wrap: pretty; }
+main.home .panel .text-link { color: var(--k-text-primary); text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); text-underline-offset: 0.4em; transition: text-decoration-color var(--k-duration-normal); }
+main.home .panel .text-link:hover { text-decoration-color: currentColor; }
+main.home .text-link [aria-hidden] { transition: translate var(--k-duration-slow) var(--k-ease-spring); }
+main.home .text-link:hover [aria-hidden] { translate: -0.25rem 0; }
+[dir="ltr"] main.home .text-link:hover [aria-hidden] { translate: 0.25rem 0; }
+main.home .panel__demo { display: grid; place-items: center; min-inline-size: 0; }
+main.home .panel--calendar .panel__demo { align-items: end; }
+main.home .panel__cal { inline-size: min(100%, 23rem); padding: var(--k-space-4); border-radius: var(--k-radius-xl); background: var(--k-bg-primary); box-shadow: var(--k-shadow-lg); }
+main.home .panel__cal .bento-cal { --k-calendar-day-size: 2.4rem; inline-size: 100%; }
+main.home .panel__demo .bento-dir { display: grid; gap: var(--k-space-3); justify-items: start; inline-size: min(100%, 21rem); }
+main.home .panel__demo .bento-dir__card { display: grid; gap: var(--k-space-3); inline-size: 100%; padding: var(--k-space-5); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); box-shadow: var(--k-shadow-md); }
+main.home .audit { display: grid; gap: var(--k-space-3); inline-size: 100%; align-self: end; }
+main.home .audit__score strong { font-size: clamp(3.5rem, 6vw, 5rem); font-weight: var(--k-weight-black); line-height: 1.35; }
+main.home .audit__score span:not(.roll, .roll *) { color: var(--k-text-secondary); }
+main.home .audit__label { margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+main.home .audit__bar { background: color-mix(in srgb, var(--gl) 22%, transparent); }
+main.home .audit__rows { border-block-start-color: color-mix(in srgb, var(--gl) 30%, transparent); }
+main.home .audit__rows li { color: var(--k-text-secondary); }
+main.home .audit__rows b { color: var(--k-text-primary); }
+@media (prefers-reduced-motion: no-preference) {
+  .js main.home .audit__bar span { scale: 0 1; transform-origin: 100% 50%; transition: scale 1.5s 0.35s cubic-bezier(0.2, 0.9, 0.2, 1); }
+  .js [dir="ltr"] main.home .audit__bar span, .js[dir="ltr"] main.home .audit__bar span { transform-origin: 0 50%; }
+  .js main.home .panel.is-in .audit__bar span { scale: 1; }
+}
+main.home .panel--theme .snippet { align-self: end; border: 0; box-shadow: var(--k-shadow-md); }
+main.home .swatch { transition: border-color var(--k-duration-fast), color var(--k-duration-fast), scale var(--k-duration-normal) var(--k-ease-spring); }
+main.home .swatch:active { scale: 0.96; }
+main.home .swatch__dot { inline-size: 1.1rem; block-size: 1.1rem; border-radius: 0; clip-path: var(--khatam); transition: rotate 0.5s var(--k-ease-spring); }
+main.home .swatch:hover .swatch__dot { rotate: 45deg; }
+
+/* ───── ویدیو ───── */
+main.home .film__stage { position: relative; display: grid; place-items: center; }
+main.home .film__phone { position: relative; inline-size: min(100%, 20rem); aspect-ratio: 9 / 16; overflow: hidden; border-radius: 2.4rem; background: #000; box-shadow: 0 0 0 0.5rem var(--k-bg-primary), 0 0 0 calc(0.5rem + 1px) var(--k-border-primary), 0 2.5rem 4rem -1.5rem rgb(0 0 0 / 0.5); }
+main.home .film__chapters { display: grid; margin: var(--k-space-8) 0 0; padding: 0; list-style: none; }
+main.home .film__chapter { position: relative; display: flex; align-items: center; gap: var(--k-space-5); inline-size: 100%; min-block-size: 3.25rem; padding: var(--k-space-3) 0; border: 0; background: none; color: var(--k-text-tertiary); font: inherit; text-align: start; cursor: pointer; transition: color var(--k-duration-normal), padding-inline-start var(--k-duration-slow) var(--k-ease-spring); }
+main.home .film__chapter:hover { color: var(--k-text-primary); padding-inline-start: var(--k-space-2); }
+main.home .film__chapter[aria-pressed="true"] { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+main.home .film__chapter:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; border-radius: var(--k-radius-sm); }
+main.home .film__time { min-inline-size: 2.5rem; color: inherit; font-family: var(--k-font-mono); font-size: var(--k-text-sm); }
+main.home .film__chapter::after, main.home .film__fill { content: ""; position: absolute; inset: auto 0 0; block-size: 2px; background: var(--k-border-secondary); }
+main.home .film__fill { z-index: 1; background: var(--k-text-brand); scale: 0 1; transform-origin: 100% 50%; }
+[dir="ltr"] main.home .film__fill { transform-origin: 0 50%; }
+main.home .film__chapter[aria-pressed="true"] .film__fill { scale: var(--p, 0) 1; transition: scale 0.26s linear; }
+
+/* ───── هوش مصنوعی ───── */
+main.home .aiband__bar { display: flex; padding: var(--k-space-3) var(--k-space-5); border-block-end: 1px solid var(--k-border-secondary); direction: ltr; }
+main.home .aiband__bar span { color: var(--k-text-tertiary); font: 0.75rem var(--k-font-mono); }
+
+/* ───── پلتفرم ───── */
+main.home .tkteaser { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--k-space-6); margin-block-end: var(--k-space-6); padding: var(--k-space-4) clamp(1.5rem, 4vw, 3rem); overflow: hidden; color: inherit; text-decoration: none; border-radius: var(--k-radius-2xl); background: color-mix(in srgb, var(--k-brand-500) 14%, var(--k-bg-primary)); transition: background-color var(--k-duration-slow); }
+main.home .tkteaser:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+main.home .tkteaser:hover { background: color-mix(in srgb, var(--k-brand-500) 20%, var(--k-bg-primary)); }
+main.home .tkteaser__text > span:not(.tkteaser__tag, .tkteaser__more) { color: var(--k-text-secondary); }
+main.home .tkteaser__more { color: var(--k-text-primary); }
+main.home .tkteaser__more [aria-hidden] { display: inline-block; transition: translate var(--k-duration-slow) var(--k-ease-spring); }
+main.home .tkteaser:hover .tkteaser__more [aria-hidden] { translate: -0.3rem 0; }
+/* هر لایه از لایهٔ بالایی‌اش تغذیه می‌شود: با نشانگر روی یکی، سرچشمه‌هایش هم روشن می‌شوند */
+main.home .arch__layer:has(~ .arch__layer :is(a:hover, a:focus-visible)) .pkg { border-color: color-mix(in srgb, var(--k-text-brand) 55%, transparent); }
+
+/* ───── نکته‌ها: سازمان‌ها و کیفیت ───── */
+main.home .points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem); margin: 0; padding: 0; list-style: none; }
+main.home .points--two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+main.home .point__icon { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; background: color-mix(in srgb, var(--k-brand-500) 20%, var(--k-bg-primary)); color: var(--k-text-brand); transition: rotate 0.7s cubic-bezier(0.34, 1.4, 0.64, 1), background-color var(--k-duration-slow), color var(--k-duration-slow); }
+main.home .point__icon svg { inline-size: 1.25rem; block-size: 1.25rem; transition: rotate 0.7s cubic-bezier(0.34, 1.4, 0.64, 1); }
+main.home .point:hover .point__icon { rotate: 90deg; background: var(--k-bg-brand); color: var(--k-text-on-brand); }
+main.home .point:hover .point__icon svg { rotate: -90deg; }
+main.home .point h3 { margin: var(--k-space-4) 0 var(--k-space-2); color: var(--k-text-primary); font-size: var(--k-text-lg); font-weight: var(--k-weight-bold); line-height: 1.6; }
+main.home .point p { margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-md); line-height: 1.95; text-wrap: pretty; }
+main.home .quality { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+
+/* مسیر چهارگامی: خط بین گام‌ها با دیده شدن پر می‌شود */
+main.home .path { margin-block-start: clamp(3.5rem, 7vw, 5.5rem); padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--k-radius-2xl); background: var(--k-bg-secondary); }
+main.home .path__head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: var(--k-space-5); }
+main.home .path h3 { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-2xl); font-weight: var(--k-weight-bold); line-height: 1.5; }
+main.home .path__talk { display: grid; justify-items: start; gap: var(--k-space-2); }
+main.home .path__talk p { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+main.home .path__steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--k-space-10) 0 0; padding: 0; list-style: none; }
+main.home .path__steps li { position: relative; display: grid; justify-items: start; padding-inline-end: var(--k-space-6); }
+main.home .path__steps li:not(:last-child)::before, main.home .path__steps li:not(:last-child)::after { content: ""; position: absolute; inset-block-start: calc(1.5rem - 1px); inset-inline: 3.5rem 0.5rem; block-size: 2px; background: var(--k-border-primary); }
+main.home .path__steps li:not(:last-child)::after { background: var(--k-text-brand); transform-origin: 100% 50%; }
+[dir="ltr"] main.home .path__steps li:not(:last-child)::after { transform-origin: 0 50%; }
+main.home .path__n { display: grid; place-items: center; inline-size: 3rem; block-size: 3rem; background: var(--k-bg-brand); color: var(--k-text-on-brand); font-weight: var(--k-weight-bold); }
+main.home .path__steps b { margin-block-start: var(--k-space-4); color: var(--k-text-primary); font-size: var(--k-text-lg); }
+main.home .path__steps small { color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: 1.9; }
+@media (prefers-reduced-motion: no-preference) {
+  .js main.home .path:not(.is-in) .path__steps li::after { scale: 0 1; }
+  .js main.home .path .path__steps li::after { transition: scale 0.5s linear; transition-delay: calc(0.35s + var(--i) * 0.5s); }
+  .js main.home .path:not(.is-in) .path__n { scale: 0; rotate: -90deg; }
+  .js main.home .path .path__n { transition: scale 0.45s var(--k-ease-spring), rotate 0.6s var(--k-ease-spring); transition-delay: calc(0.25s + var(--i) * 0.5s); }
+}
+
+/* ───── مقایسه: نشان‌های ستون کاشی یکی‌یکی می‌نشینند ───── */
+@media (prefers-reduced-motion: no-preference) {
+  .js main.home .vs:not(.is-in) .is-us .mk { scale: 0; rotate: -60deg; }
+  .js main.home .vs .is-us .mk { transition: scale 0.4s var(--k-ease-spring), rotate 0.4s var(--k-ease-spring); }
+  .js main.home .vs tr:nth-child(1) .mk { transition-delay: 250ms; } .js main.home .vs tr:nth-child(2) .mk { transition-delay: 330ms; }
+  .js main.home .vs tr:nth-child(3) .mk { transition-delay: 410ms; } .js main.home .vs tr:nth-child(4) .mk { transition-delay: 490ms; }
+  .js main.home .vs tr:nth-child(5) .mk { transition-delay: 570ms; } .js main.home .vs tr:nth-child(6) .mk { transition-delay: 650ms; }
+  .js main.home .vs tr:nth-child(7) .mk { transition-delay: 730ms; }
+}
+
+/* ───── نظرها ───── */
+main.home .voice { border: 0; border-radius: var(--k-radius-xl); transition: background-color var(--k-duration-slow); }
+main.home .voice--lead { background: color-mix(in srgb, var(--k-brand-500) 17%, var(--k-bg-primary)); }
+main.home .voice__photo { transition: scale var(--k-duration-slow) var(--k-ease-spring); }
+main.home .voice:hover .voice__photo { scale: 1.12; }
+
+/* ───── متن‌باز ───── */
+@media (prefers-reduced-motion: no-preference) {
+  .js main.home .live__svg { clip-path: inset(-10% 100% -10% 0); transition: clip-path 1.8s 0.3s cubic-bezier(0.3, 0, 0.1, 1); }
+  .js main.home .live.is-in .live__svg { clip-path: inset(-10% -5% -10% -5%); }
+}
+
+main.home .tgcard__icon { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; clip-path: var(--khatam); background: var(--k-bg-brand); color: var(--k-text-on-brand); transition: rotate 0.7s var(--k-ease-spring); }
+main.home .tgcard:hover .tgcard__icon { rotate: 45deg; }
+main.home .tgcard__icon svg { inline-size: 1.25rem; block-size: 1.25rem; transition: rotate 0.7s var(--k-ease-spring); }
+main.home .tgcard:hover .tgcard__icon svg { rotate: -45deg; }
+
+/* ───── پرسش‌ها: باز و بسته شدن نرم ───── */
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    main.home .faq__item { interpolate-size: allow-keywords; }
+    main.home .faq__item::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size 0.36s var(--k-ease-standard), opacity 0.3s, content-visibility 0.36s allow-discrete; }
+    main.home .faq__item[open]::details-content { block-size: auto; opacity: 1; }
+  }
+}
+
+/* ───── کتیبهٔ پایانی: متن در میان دیوار ───── */
+main.home .cta { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(5rem, 11vw, 9rem); }
+main.home .cta__wall { position: absolute; inset: 0; z-index: -1; inline-size: 100%; block-size: 100%; }
+main.home .cta__card { display: grid; gap: clamp(2rem, 4vw, 3rem); padding: clamp(1.5rem, 5vw, 4rem); border-radius: var(--k-radius-2xl); background: var(--k-bg-primary); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--k-bg-primary) 55%, transparent), 0 2rem 5rem -1rem rgb(0 0 0 / 0.5); }
+main.home .cta__head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: var(--k-space-6); }
+main.home .cta h2 { margin: 0; color: var(--k-text-primary); font-size: clamp(1.75rem, 3.9vw, 3.1rem); font-weight: var(--k-weight-black); line-height: 1.4; text-wrap: balance; }
+main.home .cta__head p { max-inline-size: 38rem; margin: var(--k-space-4) 0 0; color: var(--k-text-secondary); font-size: var(--k-text-md); line-height: 1.95; }
+main.home .cta__actions { display: flex; flex-wrap: wrap; gap: var(--k-space-3); }
+main.home .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); margin: 0; padding: var(--k-space-8) 0 0; border-block-start: 1px solid var(--k-border-secondary); list-style: none; }
+main.home .step { display: grid; align-content: start; gap: var(--k-space-2); min-inline-size: 0; }
+main.home .step__n { color: var(--k-text-brand); font-size: var(--k-text-2xl); font-weight: var(--k-weight-black); line-height: 1.4; }
+main.home .step h3 { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-lg); font-weight: var(--k-weight-bold); }
+main.home .step p { margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: 1.95; }
+main.home .step__code { margin-block-start: var(--k-space-3); padding: var(--k-space-3); overflow-x: auto; border-radius: var(--k-radius-md); background: var(--k-bg-secondary); color: var(--k-text-primary); font-size: 0.8125rem; direction: ltr; text-align: left; white-space: nowrap; scrollbar-width: none; }
+
+/* ───── واکنش‌گرا ───── */
+@media (max-width: 64rem) {
+  main.home .hero__wall { block-size: 20rem; }
+  main.home .hero__grid { grid-template-columns: minmax(0, 1fr); gap: var(--k-space-8); min-block-size: 0; padding-block-start: 19rem; }
+  main.home .glaze { justify-self: start; justify-items: start; padding: 0; background: none; box-shadow: none; }
+  main.home .glaze__row { margin-inline-start: -0.5rem; }
+  main.home :is(.panel--calendar, .panel--a11y, .panel--persian, .panel--rtl, .panel--theme) { grid-column: 1 / -1; grid-row: auto; }
+  main.home .points { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main.home :is(.quality, .tkteaser) { grid-template-columns: minmax(0, 1fr); }
+  main.home .path__steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--k-space-8); }
+  main.home .path__steps li::before, main.home .path__steps li::after { display: none; }
+}
+@media (max-width: 48rem) {
+  main.home .hero__wall { block-size: 13.5rem; }
+  main.home .hero__grid { padding-block-start: 13rem; }
+  main.home .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main.home :is(.panel--persian, .panel--rtl) { grid-template: auto auto / minmax(0, 1fr); }
+  main.home .steps { grid-template-columns: minmax(0, 1fr); }
+  main.home .cta .wrap { padding-inline: var(--k-space-4); }
+}
+@media (max-width: 40rem) {
+  main.home .points, main.home .path__steps { grid-template-columns: minmax(0, 1fr); }
+  main.home .hero__actions .k-btn { flex: 1 1 auto; justify-content: center; }
+}

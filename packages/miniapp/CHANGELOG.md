@@ -1,5 +1,11 @@
 # @kashi-ui/miniapp
 
+## 2.37.0
+
+### Patch Changes
+
+- @kashi-ui/css@2.37.0
+
 ## 2.36.0
 
 ### Minor Changes
