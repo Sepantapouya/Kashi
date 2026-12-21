@@ -25,18 +25,19 @@ export class KashiMoney extends Display {
   protected render() {
     const value = Number(this.getAttribute("value") ?? 0);
     const unit = this.getAttribute("unit") === "rial" ? "rial" : "toman";
-    const from = this.getAttribute("from") === "rial" ? "rial" : this.getAttribute("from") === "toman" ? "toman" : unit;
+    const from = this.getAttribute("from") === "rial" ? "rial" : "toman"; // پیش‌فرض تومان، مثل Money در React
     const compact = this.hasAttribute("compact");
     const digits = digitsOf(this);
     const signed = this.hasAttribute("signed");
     const size = this.getAttribute("size") ?? "md";
+    // n دیگر به واحد نمایش است؛ from: unit نگه می‌دارد که formatMoney دوباره تبدیل نکند
     const n = from === unit ? value : from === "rial" ? rialToToman(value) : tomanToRial(value);
     const locale = lang(), M = msg();
-    const amount = formatMoney(n, { unit, compact, digits, locale, showUnit: false });
-    const full = formatMoney(n, { unit, compact, locale });
+    const amount = formatMoney(n, { unit, from: unit, compact, digits, locale, showUnit: false });
+    const full = formatMoney(n, { unit, from: unit, compact, locale });
     const unitName = unit === "toman" ? M.money.toman : M.money.rial;
     const unitText = full.endsWith("همت") ? null : unitName;
-    const spoken = this.getAttribute("words") !== "false" && Number.isSafeInteger(Math.round(n))
+    const spoken = this.getAttribute("words") !== "false" && Math.abs(Math.round(n)) < 1e15
       ? `${numberToWords(Math.round(n), { locale })} ${unitName}`
       : null;
     const tone = signed ? (n > 0 ? "positive" : n < 0 ? "negative" : null) : null;

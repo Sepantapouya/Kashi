@@ -186,7 +186,7 @@ export class KashiDataTable extends HTMLBase {
       input.remove();
       box.hidden = false;
       if (save) {
-        const n = numeric && /^[\s\d۰-۹٠-٩٬,٫.\-−]+$/.test(input.value) ? parseNumber(input.value) : null;
+        const n = numeric && /^(?!.*\/.*\/)[\s\d۰-۹٠-٩٬,٫./\-−]+$/.test(input.value) ? parseNumber(input.value) : null;
         const value: string | number = n !== null && Number.isFinite(n) ? n : numeric ? input.value.trim() : input.value;
         td.dataset.value = String(value);
         box.textContent = numeric && typeof value === "number" ? formatNumber(value, { digits: digitsOf(this) }) : String(value);
