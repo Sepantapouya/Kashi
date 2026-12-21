@@ -1,4 +1,4 @@
-import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, placeTip, uid, unplaceTip, type TipPlacement } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, placeTip, uid, unplaceTip, type TipPlacement, isModal, showModal } from "./base.js";
 
 /**
  * پنجرهٔ گفتگو روی <dialog> بومی با showModal: فوکوس داخل پنجره می‌ماند، Esc می‌بندد،
@@ -7,7 +7,7 @@ import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, placeTip, ui
  */
 export class KashiDialog extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["open", "heading", "description", "tone", "size", "placement", "close-label"];
+  static observedAttributes = ["open", "heading", "description", "tone", "size", "placement", "dismissible", "close-label"];
   private dialog: HTMLDialogElement | null = null;
   private opener: Element | null = null;
   private key = uid("kashi-dialog");
@@ -100,9 +100,9 @@ export class KashiDialog extends HTMLBase {
   private sync() {
     const d = this.dialog;
     if (!d || !this.isConnected) return;
-    if (this.open && !d.open) {
+    if (this.open && !isModal(d)) {
       this.opener = document.activeElement;
-      d.showModal?.();
+      showModal(d);
       emit(this, "kashi-open", {});
     } else if (!this.open && d.open) d.close();
   }
@@ -260,7 +260,7 @@ export class KashiTabs extends HTMLBase {
  */
 export class KashiTooltip extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["content", "placement", "heading", "shortcut", "disabled", "open"];
+  static observedAttributes = ["content", "placement", "heading", "shortcut", "delay", "close-delay", "disabled", "open"];
   private tip: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
   private key = uid("kashi-tip");
@@ -361,7 +361,7 @@ export class KashiTooltip extends HTMLBase {
 
 /** دکمهٔ کپی در کلیپ‌بورد با بازخورد «کپی شد» برای چشم و صفحه‌خوان */
 export class KashiCopyButton extends HTMLBase {
-  static observedAttributes = ["value", "target", "label", "copied-label", "icon-only", "variant", "size"];
+  static observedAttributes = ["value", "target", "label", "copied-label", "icon-only", "timeout", "variant", "size"];
   private state: "idle" | "copied" | "failed" = "idle";
   private timer: ReturnType<typeof setTimeout> | undefined;
   private built = false;

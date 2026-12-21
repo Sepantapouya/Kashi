@@ -59,7 +59,7 @@ toast.promise = <T>(promise: Promise<T>, msgs: { loading: string; success: strin
 
 /** محل نمایش اعلان‌ها؛ ناحیهٔ زنده از قبل در صفحه است تا صفحه‌خوان اعلان‌های جدید را بخواند */
 export class KashiToaster extends HTMLBase {
-  static observedAttributes = ["placement", "label"];
+  static observedAttributes = ["placement", "label", "max", "close-label"];
   private list: HTMLOListElement | null = null;
 
   connectedCallback() {
@@ -88,7 +88,7 @@ export class KashiToaster extends HTMLBase {
       old.replaceWith(li);
     } else this.list!.append(li);
     // بیشترین تعداد اعلان هم‌زمان؛ قدیمی‌ترها حذف می‌شوند
-    const max = Number(this.getAttribute("max")) || 5;
+    const max = Math.max(1, Number(this.getAttribute("max")) || 5);
     while (this.list!.children.length > max) (this.list!.firstElementChild as ToastEl).stop?.(), this.list!.firstElementChild!.remove();
   }
 

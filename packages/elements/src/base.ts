@@ -23,6 +23,45 @@ const ALL_TAGS: string[] = [];
 let sheet: CSSStyleSheet | null = null;
 let style: HTMLStyleElement | null = null;
 
+const FOCUS_EVENTS = ["blur", "focusout", "focus", "focusin", "change"] as const;
+const swallow = (e: Event) => e.stopImmediatePropagation();
+/** با این ویژگی‌ها متن فیلد عمداً عوض می‌شود؛ نوشتهٔ نیمه‌کارهٔ کاربر برگردانده نمی‌شود */
+const SETS_TEXT = new Set(["value", "province", "digits"]);
+
+/**
+ * بیشتر عنصرها با عوض شدن یک ویژگی خودشان را از نو می‌سازند. اگر کاربر همان لحظه داخل عنصر باشد (فرمی که هنگام تایپ error را
+ * عوض می‌کند، یا :hint در Vue)، فوکوس و نشانگر و نوشته‌اش باید بماند؛ بدون این با هر پیام خطا از فیلد بیرون می‌افتاد.
+ */
+function keepFocus(ctor: CustomElementConstructor) {
+  const proto = ctor.prototype as { attributeChangedCallback?: (this: HTMLElement, name: string, old: string | null, next: string | null) => void };
+  const changed = proto.attributeChangedCallback;
+  if (!changed) return;
+  proto.attributeChangedCallback = function (name, old, next) {
+    const before = this.isConnected ? (document.activeElement as HTMLInputElement | null) : null;
+    if (!before || before === (this as HTMLElement) || !this.contains(before)) return changed.call(this, name, old, next);
+    const tag = before.tagName;
+    const cls = before.classList[0];
+    const at = [...this.getElementsByTagName(tag)].indexOf(before);
+    const text = /^(INPUT|TEXTAREA)$/.test(tag) && !/^(checkbox|radio|range|color|file|button|submit)$/.test(before.type);
+    const typed = before.value;
+    let caret: [number | null, number | null] | null = null;
+    if (text) try { caret = [before.selectionStart, before.selectionEnd]; } catch { /* email و number نشانگر ندارند */ }
+    // برداشتن فیلد از صفحه blur می‌فرستد؛ کاربر جایی نرفته است، پس نه فیلد و نه فرم نباید آن را ببینند
+    for (const e of FOCUS_EVENTS) document.addEventListener(e, swallow, true);
+    try {
+      changed.call(this, name, old, next);
+      if (document.activeElement === before) return;
+      const now = before.isConnected ? before : ((before.id && this.querySelector<HTMLInputElement>(`[id="${sel(before.id)}"]`)) || (this.getElementsByTagName(tag)[at] as HTMLInputElement | undefined));
+      if (!now || !this.contains(now) || now.tagName !== tag || now.classList[0] !== cls) return;
+      if (text && now !== before && now.value !== typed && !SETS_TEXT.has(name)) now.value = typed;
+      now.focus({ preventScroll: true });
+      if (caret && caret[0] !== null) try { now.setSelectionRange(caret[0], caret[1]); } catch { /* همان */ }
+    } finally {
+      for (const e of FOCUS_EVENTS) document.removeEventListener(e, swallow, true);
+    }
+  };
+}
+
 /** ثبت عنصر، فقط در مرورگر و فقط یک بار (اگر پکیج دو بار بارگذاری شود خطا نمی‌دهد) */
 export function define(tag: string, ctor: CustomElementConstructor, display: "block" | "inline" | "contents" = "inline") {
   if (typeof customElements === "undefined" || customElements.get(tag)) return;
@@ -30,6 +69,7 @@ export function define(tag: string, ctor: CustomElementConstructor, display: "bl
   if (display === "block") BLOCK_TAGS.push(tag);
   if (display === "contents") CONTENTS_TAGS.push(tag);
   upgradeProperties(ctor);
+  keepFocus(ctor);
   customElements.define(tag, ctor);
   if (typeof document === "undefined") return;
   // در Cascade Layer و با :where تا CSS خود کاربر همیشه برنده باشد
@@ -266,6 +306,22 @@ export function syncHidden(host: Element, name: string | null, value: string) {
   }
   hidden.name = name;
   hidden.value = value;
+}
+
+/** پنجره واقعاً modal است؛ dialog بازی که در صفحه جابه‌جا شده open می‌ماند ولی دیگر روی صفحه نیست */
+export function isModal(d: HTMLDialogElement) {
+  if (!d.open) return false;
+  try {
+    return d.matches(":modal");
+  } catch {
+    return true;
+  }
+}
+/** showModal که پس از جابه‌جا شدن عنصر در صفحه هم کار می‌کند (پیش‌تر InvalidStateError می‌داد و پنجره دیگر باز نمی‌شد) */
+export function showModal(d: HTMLDialogElement) {
+  if (isModal(d) || !d.isConnected) return;
+  d.removeAttribute("open");
+  d.showModal?.();
 }
 
 /**

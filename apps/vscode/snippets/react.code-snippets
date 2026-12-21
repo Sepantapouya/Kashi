@@ -1244,7 +1244,7 @@
    "<StatGrid>",
    "  <StatCard label=\"فروش این ماه\" value=\"۱۸۴٬۵۰۰٬۰۰۰\" unit=\"تومان\" icon={<WalletIcon />\\}",
    "    change={12.4\\} caption=\"نسبت به ماه قبل\">",
-   "    <Sparkline points={…\\} />",
+   "    <Sparkline values={…\\} />",
    "  </StatCard>",
    "  <StatCard label=\"کاربران فعال\" value=\"۳٬۸۲۰\" unit=\"نفر\" change={-2\\} caption=\"نسبت به هفتهٔ قبل\" />",
    "  <StatCard label=\"نرخ خطا\" value=\"۰٫۸٪\" change={-35\\} invertTrend />",

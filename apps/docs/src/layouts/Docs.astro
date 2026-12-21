@@ -9,7 +9,7 @@ import PageInstall from "../components/PageInstall.astro";
 import ElementSection from "../components/ElementSection.astro";
 import UsageSection from "../components/UsageSection.astro";
 import SpecSections from "../components/SpecSections.astro";
-import { SPECS } from "../data/specs";
+import { SPECS, specSlug } from "../data/specs";
 
 // تب‌های صفحه‌های کامپوننتی که مشخصات دارند (مثل Material): نمای کلی، مشخصات، دسترس‌پذیری
 const DOC_TABS = [["overview", "نمای کلی"], ["spec", "مشخصات"], ["a11y", "دسترس‌پذیری"]] as const;
@@ -35,10 +35,12 @@ interface Props {
 }
 const fm = Astro.props.frontmatter ?? { title: Astro.props.title ?? "", description: Astro.props.description, seoTitle: Astro.props.seoTitle };
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+// جدول مشخصات فقط وقتی هست که scripts/spec-media.mjs کامپوننت را اندازه گرفته باشد؛ وگرنه پیوند فهرست به جایی نمی‌رسید
+const measured = Object.keys(import.meta.glob("../data/spec/*.json")).some((f) => f.endsWith(`/${specSlug(path)}.json`));
 // بخش «وب کامپوننت» که ElementSection در پایان صفحه می‌سازد در فهرست «در این صفحه» هم بیاید
 const headings = [
   ...(Astro.props.headings ?? []),
-  ...(SPECS[path] ? [["آناتومی", "آناتومی"], ["مشخصات", "مشخصات"], ...(SPECS[path].states.length ? [["حالت‌های-تعامل", "حالت‌های تعامل"]] : []), ...(SPECS[path].motion.length ? [["حرکت-و-تعامل", "حرکت و تعامل"]] : []), ["مشخصات-دسترس‌پذیری", "مشخصات دسترس‌پذیری"]].map(([slug, text]) => ({ depth: 2, slug, text })) : []),
+  ...(SPECS[path] ? [["آناتومی", "آناتومی"], ...(measured ? [["مشخصات", "مشخصات"]] : []), ...(measured && SPECS[path].states.length ? [["حالت‌های-تعامل", "حالت‌های تعامل"]] : []), ...(measured && SPECS[path].motion.length ? [["حرکت-و-تعامل", "حرکت و تعامل"]] : []), ["مشخصات-دسترس‌پذیری", "مشخصات دسترس‌پذیری"]].map(([slug, text]) => ({ depth: 2, slug, text })) : []),
   ...(GUIDELINES[path] ? [{ depth: 2, slug: "راهنمای-استفاده", text: "راهنمای استفاده" }] : []),
   ...(ELEMENT_DOCS[path] ? [{ depth: 2, slug: "وب-کامپوننت", text: "وب کامپوننت" }] : []),
 ];
@@ -211,7 +213,7 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
       const live = document.getElementById("live-region");
       if (live) live.textContent = "پیوند صفحه کپی شد";
       setTimeout(() => delete b.dataset.copied, 1600);
-    });
+    }, () => {}); // مرورگر اجازهٔ کلیپ‌بورد نداده
   });
 
   // «این صفحه به کارتان آمد؟»: یک رأی برای هر صفحه، در مرورگر خود کاربر و رویداد آمار

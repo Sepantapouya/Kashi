@@ -53,7 +53,9 @@ export class KashiInvoice extends HTMLBase {
     if (this.isConnected) this.render();
   }
   get data(): InvoiceData | null {
-    return this.value ?? jsonAttr<InvoiceData | null>(this, "data", null);
+    const d = this.value ?? jsonAttr<InvoiceData | null>(this, "data", null);
+    // پیش‌نویس فاکتور ممکن است هنوز فروشنده، خریدار یا ردیف نداشته باشد
+    return d && { ...d, seller: d.seller ?? { name: "" }, buyer: d.buyer ?? { name: "" }, items: Array.isArray(d.items) ? d.items.filter(Boolean) : [] };
   }
   set data(v: InvoiceData | null) {
     this.value = v;
