@@ -127,6 +127,18 @@ fix-on-blur=Fix the text when leaving the field|اصلاح متن هنگام خ�
 fix-digits=Fix the digits|اصلاح رقم‌ها
 suggest=When to suggest|زمان پیشنهاد
 open-label=Text of the open button|متن دکمهٔ باز کردن
+delay=Delay before opening (ms)|تأخیر باز شدن (میلی‌ثانیه)
+pen-width=Pen width (px)|ضخامت قلم امضا (پیکسل)
+label-province=Label of the province field|برچسب فیلد استان
+label-city=Label of the city field|برچسب فیلد شهر
+label-street=Label of the address field|برچسب فیلد نشانی
+label-plaque=Label of the building number field|برچسب فیلد پلاک
+label-unit=Label of the unit field|برچسب فیلد واحد
+label-postal-code=Label of the postal code field|برچسب فیلد کد پستی
+timeout=How long “copied” stays (ms)|زمان نمایش «کپی شد» (میلی‌ثانیه)
+remember=Key for remembering it was closed|کلیدی برای یادآوری بسته‌شدن
+export-color=Ink color in the saved image|رنگ قلم در تصویر ذخیره‌شده
+role-items=ARIA role of the list|نقش ARIA فهرست
 no-now=Hide the Now button|بدون دکمهٔ اکنون
 view=View|نما
 start=Start|شروع
@@ -372,7 +384,7 @@ export const LABELS_FOR = {
 
 /** ویژگی‌های فنی که بیشتر کاربران لازم ندارند؛ در بخش «تنظیمات فنی» می‌آیند */
 export const TECHNICAL = new Set(
-  "name aria-label aria-describedby aria-controls aria-expanded aria-haspopup aria-pressed autocomplete inputmode pattern spellcheck dir form rel download title for minlength storage-key recent-key root-margin estimate-size overscan now refresh trigger level scroll-root container headings open-delay close-delay close-label remove-label open-label expand-label more-label up-label down-label flat-label ok-label warning-label critical-label complete-label current-label status-label loading-label copied-label level-labels hour-height native".split(" "),
+  "label-province label-city label-street label-plaque label-unit label-postal-code delay timeout remember role-items name aria-label aria-describedby aria-controls aria-expanded aria-haspopup aria-pressed autocomplete inputmode pattern spellcheck dir form rel download title for minlength storage-key recent-key root-margin estimate-size overscan now refresh trigger level scroll-root container headings open-delay close-delay close-label remove-label open-label expand-label more-label up-label down-label flat-label ok-label warning-label critical-label complete-label current-label status-label loading-label copied-label level-labels hour-height native".split(" "),
 );
 
 // ---------- گزینه‌ها ----------

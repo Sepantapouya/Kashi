@@ -62,6 +62,7 @@ const PATCHES = {
     [/"([\w -]+)": "(spec|a11y)"/g, (_, id, tab) => `"${slug(id)}": "${tab}"`],
     [/\["([A-Z][\w ]+)", "\1"\]/g, (_, t) => `["${slug(t)}", "${t}"]`],
     ['getElementById("Anatomy")', 'getElementById("anatomy")'],
+    ['import.meta.glob("../data/spec/', 'import.meta.glob("../../src/data/spec/'],
   ],
   "components/SpecSections.astro": [['import.meta.glob<{ default: SpecData }>("../data/', 'import.meta.glob<{ default: SpecData }>("../../src/data/'], ["files[`../data/", "files[`../../src/data/"], [/<h2 id="([^"]+)">/g, (_, id) => `<h2 id="${slug(id)}">`]],
   "components/Demo.astro": [['preview.setAttribute("dir", "ltr")', 'preview.setAttribute("dir", "rtl")']],

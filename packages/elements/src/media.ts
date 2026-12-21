@@ -1,5 +1,5 @@
 // گالری تصاویر با نمایش تمام‌صفحه، و کد QR بدون کتابخانهٔ جانبی.
-import { afterParse, bool, define, emit, esc, HTMLBase, msg, num } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, showModal } from "./base.js";
 import { closeAnimated, icon, isRtl, jsonAttr, numAttr, shaped, takeSlot, toList } from "./parts.js";
 import { encodeQr, type QrLevel } from "./qr.js";
 
@@ -97,7 +97,7 @@ export class KashiGallery extends HTMLBase {
     this.paintBox(0);
     const d = this.box!;
     d.removeAttribute("data-closing");
-    if (!d.open) d.showModal?.();
+    showModal(d);
     d.querySelector<HTMLElement>("[data-act=close]")!.focus();
     emit(this, "kashi-open", { index: this.index });
   }
@@ -207,6 +207,7 @@ export class KashiGallery extends HTMLBase {
     const count = images.length;
     const i = this.index;
     const img = images[i];
+    if (!img) return this.close(); // عکس‌ها در حالی که پنجره باز است عوض یا خالی شده‌اند
     const loop = bool(this, "loop");
     d.querySelector("h2")!.textContent = L.label;
     d.querySelector(".k-lightbox__counter")!.textContent = L.counter(num(this, i + 1), num(this, count));
@@ -291,7 +292,7 @@ export class KashiQrCode extends HTMLBase {
   private render() {
     const M = msg();
     const value = this.value;
-    const size = numAttr(this, "size", 160);
+    const size = Math.max(1, numAttr(this, "size", 160));
     const margin = Math.max(0, numAttr(this, "margin", 4));
     const rounded = this.getAttribute("rounded") !== "false";
     const lvl = (this.logo ? "H" : ((this.getAttribute("level") ?? "M").toUpperCase() as QrLevel));

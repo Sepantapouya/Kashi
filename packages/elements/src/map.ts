@@ -247,7 +247,7 @@ const LABELS = (): Record<Field, string> => {
  * با name="shipping" فیلدها به‌شکل shipping[province]، shipping[city]، … در فرم HTML ارسال می‌شوند.
  */
 export class KashiAddressForm extends HTMLBase {
-  static observedAttributes = ["legend", "name", "map", "required", "disabled"];
+  static observedAttributes = ["legend", "name", "value", "map", "required", "disabled", "label-province", "label-city", "label-street", "label-plaque", "label-unit", "label-postal-code"];
   private address: IranAddress = { ...EMPTY_ADDRESS };
   private built = false;
   private key = uid("kashi-address");
@@ -258,16 +258,23 @@ export class KashiAddressForm extends HTMLBase {
       if (!this.built) {
         const v = Object.prototype.hasOwnProperty.call(this, "value") ? (this as { value?: Partial<IranAddress> }).value : null;
         delete (this as { value?: unknown }).value;
-        const attr = this.getAttribute("value");
-        let initial: Partial<IranAddress> = v ?? {};
-        if (!v && attr) try { initial = JSON.parse(attr); } catch { /* قالب نادرست نادیده گرفته می‌شود */ }
-        this.address = { ...EMPTY_ADDRESS, ...initial };
+        this.address = { ...EMPTY_ADDRESS, ...(v ?? this.fromAttribute()) };
       }
       this.render();
     });
   }
-  attributeChangedCallback(_n: string, old: string | null, next: string | null) {
-    if (this.built && old !== next) this.render();
+  attributeChangedCallback(n: string, old: string | null, next: string | null) {
+    if (!this.built || old === next) return;
+    if (n === "value") this.address = { ...EMPTY_ADDRESS, ...this.fromAttribute() };
+    this.render();
+  }
+  /** value='{"city":"کاشان"}' در HTML؛ قالب نادرست نادیده گرفته می‌شود */
+  private fromAttribute(): Partial<IranAddress> {
+    try {
+      return JSON.parse(this.getAttribute("value") || "{}") ?? {};
+    } catch {
+      return {};
+    }
   }
 
   /** نشانی کامل؛ مثل { province: "اصفهان", city: "کاشان", street, plaque, unit, postalCode } */
