@@ -1,11 +1,12 @@
 import { formatJalali, formatMoney, formatRelative, fromISODate, numberToWords, rialToToman, toFaDigits, tomanToRial } from "@kashi-ui/persian";
 import { define, digitsOf, emit, esc, HTMLBase, lang, msg } from "./base.js";
+import { toDate } from "./parts.js";
 
 /** «2026-03-21» به نیمه‌شب محلی، و بقیهٔ قالب‌ها (با ساعت) با Date */
 const parseDateTime = (text: string | null): Date | null => {
   if (!text) return null;
   const d = fromISODate(text.trim()) ?? new Date(text);
-  return Number.isNaN(d.getTime()) ? null : d;
+  return toDate(d);
 };
 
 /** پایهٔ عناصر نمایشی: با هر تغییر ویژگی دوباره رسم می‌شوند */

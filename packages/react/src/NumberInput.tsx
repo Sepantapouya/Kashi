@@ -50,7 +50,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const autoId = useId();
   const inputId = id ?? autoId;
   const [inner, setInner] = useState<number | null>(defaultValue);
-  const current = value !== undefined ? value : inner;
+  const given = value !== undefined ? value : inner;
+  const current = Number.isFinite(given) ? given : null;
   const [draft, setDraft] = useState<string | null>(null);
   const { increment = M.numberInput.increment, decrement = M.numberInput.decrement } = labels;
 

@@ -39,6 +39,8 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(function StatC
   const M = useMessages({ common: faCommon, stat: faStat });
   const { n } = useKashiLocale();
   const { up = M.stat.up, down = M.stat.down, flat = M.stat.flat } = labels;
+  // رشد نسبت به صفر بی‌نهایت است و درصد معناداری ندارد
+  if (!Number.isFinite(change)) change = undefined;
   const dir = change === undefined ? null : change > 0 ? "up" : change < 0 ? "down" : "flat";
   // رنگ بر اساس خوب یا بد بودن، نه جهت
   const good = dir === "flat" ? "flat" : (dir === "up") !== Boolean(invertTrend) ? "up" : "down";

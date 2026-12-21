@@ -166,3 +166,22 @@ test("Money: ریال یک بار تبدیل می‌شود، و آنچه دید�
   assert.equal(text({ value: 1000, from: "rial" }), "|۱۰۰|تومان|صد تومان|");
   assert.equal(text({ value: 2_500_000, unit: "rial", from: "rial", compact: true }).split("|")[1], "۲٫۵ میلیون");
 });
+
+test("دادهٔ خراب سرور صفحه را نمی‌اندازد و NaN نشان نمی‌دهد", () => {
+  const net = new Date("0001-01-01T00:00:00"), bad = new Date(NaN), ok = new Date(2026, 0, 1);
+  for (const d of [net, bad]) {
+    for (const el of [
+      h(K.RelativeTime, { date: d }), h(K.DateTile, { date: d }), h(K.DatePicker, { value: d, "aria-label": "تاریخ" }), h(K.Calendar, { value: d }),
+      h(K.PaymentReceipt, { status: "success", amount: 1000, date: d }),
+      h(K.NotificationList, { items: [{ id: "1", title: "خراب", time: d }, { id: "2", title: "سالم", time: ok }], now: ok }),
+    ]) assert.doesNotMatch(render(el), /NaN|Invalid/);
+  }
+  const list = render(h(K.NotificationList, { items: [{ id: "1", title: "خراب", time: net }, { id: "2", title: "سالم", time: ok }], now: ok }));
+  assert.ok(list.indexOf("سالم") < list.indexOf("خراب"));
+  for (const el of [
+    h(K.Progress, { value: 0 / 0, showValue: true, label: "پیشرفت" }), h(K.Meter, { value: NaN, label: "فضا" }), h(K.StatCard, { label: "رشد", value: "۱۰", change: 5 / 0 }),
+    h(K.BarChart, { title: "فروش", data: [{ label: "الف", value: NaN }, { label: "ب", value: 5 }] }), h(K.PieChart, { title: "سهم", data: [{ label: "الف", value: NaN }, { label: "ب", value: 5 }] }),
+    h(K.BarList, { title: "رتبه", data: [{ label: "الف", value: NaN }] }), h(K.ProportionBar, { title: "سهم", data: [{ label: "الف", value: NaN }] }), h(K.Sparkline, { values: [1, NaN, 3] }),
+    h(K.LineChart, { title: "روند", labels: ["الف", "ب"], series: [{ name: "س", values: [1, NaN] }] }), h(K.NumberInput, { defaultValue: NaN, "aria-label": "تعداد" }),
+  ]) assert.doesNotMatch(render(el), /NaN|Infinity|∞/);
+});

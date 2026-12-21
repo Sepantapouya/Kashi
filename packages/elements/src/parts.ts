@@ -69,10 +69,10 @@ export const isRtl = (el: Element | null) => !!el && getComputedStyle(el).direct
 
 /** تاریخ از رشتهٔ ISO یا Date */
 export function toDate(v: unknown): Date | null {
-  if (v instanceof Date) return Number.isNaN(v.getTime()) ? null : v;
+  // تاریخ بیرون از تقویم شمسی هم «ندارد» است: ۰۰۰۱-۰۱-۰۱ پیش‌فرض ‎.NET
+  if (v instanceof Date) return v.getFullYear() >= 562 && v.getFullYear() <= 3797 ? v : null;
   if (typeof v !== "string" && typeof v !== "number") return null;
-  const d = new Date(v);
-  return Number.isNaN(d.getTime()) ? null : d;
+  return toDate(new Date(v));
 }
 
 export const icon = (body: string, width = 1.7) =>

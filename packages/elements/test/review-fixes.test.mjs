@@ -127,3 +127,9 @@ test("kashi-money: ریال یک بار تبدیل می‌شود", () => {
   assert.equal(amount('<kashi-money value="1000" unit="rial" from="rial"></kashi-money>'), "۱٬۰۰۰");
   assert.equal(amount('<kashi-money value="1000" from="rial"></kashi-money>'), "۱۰۰");
 });
+
+test("تاریخ ۰۰۰۱-۰۱-۰۱ (پیش‌فرض ‎.NET) خالی است، نه خطا", () => {
+  for (const html of ['<kashi-date value="0001-01-01T00:00:00"></kashi-date>', '<kashi-relative-time datetime="0001-01-01T00:00:00"></kashi-relative-time>', '<kashi-receipt status="success" amount="1000" date="0001-01-01T00:00:00"></kashi-receipt>']) {
+    assert.doesNotMatch(mount(html).textContent, /NaN|undefined|۶۲۰/);
+  }
+});

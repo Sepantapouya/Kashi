@@ -3,6 +3,7 @@
 import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { formatNumber } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { finite } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faChart, faCommon } from "@kashi-ui/persian";
 
@@ -34,6 +35,10 @@ function niceTicks(max: number, count = 4): number[] {
   const step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw)!;
   return Array.from({ length: Math.ceil(max / step) + 1 }, (_, i) => i * step);
 }
+
+/** دادهٔ ناقص (NaN یا بدون value) صفر رسم می‌شود، مثل وب‌کامپوننت؛ وگرنه کل نمودار ناپدید می‌شد */
+const cleanPoints = <P extends { value: number }>(list: P[]): P[] => list.map((p) => ({ ...p, value: finite(p.value) }));
+const cleanSeries = (list: LineSeries[]): LineSeries[] => list.map((s) => ({ ...s, values: s.values.map(finite) }));
 
 export interface TipRow { name?: string; value: string; color?: string }
 /** راهنمای شناور مشترک نمودارها؛ x و y نسبت به ظرف نمودار */
@@ -134,7 +139,8 @@ export function BarChart({ title, data, series, labels, format, labelMax = true,
   const M = T.M;
   format ??= T.fmt;
   const id = useId();
-  const stacked = series?.slice(0, 4);
+  data = data && cleanPoints(data);
+  const stacked = series && cleanSeries(series.slice(0, 4));
   const cats = stacked ? labels ?? [] : (data ?? []).map((d) => d.label);
   const totals = cats.map((_, i) => (stacked ? stacked.reduce((n, s) => n + (s.values[i] ?? 0), 0) : data![i].value));
   const max = Math.max(0, ...totals);
@@ -236,6 +242,7 @@ export function BarList({ title, data, format, className, loading, emptyMessage 
   const M = T.M;
   format ??= T.fmt;
   const id = useId();
+  data = cleanPoints(data);
   const max = Math.max(1, ...data.map((d) => d.value));
   const total = data.reduce((n, d) => n + d.value, 0) || 1;
   const share = (v: number) => T.pct(v, total);
@@ -288,7 +295,7 @@ export function ProportionBar({ title, data, percent = true, format, className, 
   const M = T.M;
   format ??= T.fmt;
   const id = useId();
-  const parts = data.slice(0, 4);
+  const parts = cleanPoints(data.slice(0, 4));
   const total = parts.reduce((n, d) => n + d.value, 0) || 1;
   const pct = (v: number) => T.pct(v, total);
   const color = (i: number) => ({ "--_c": chartColor(i) }) as CSSProperties;
@@ -355,7 +362,7 @@ export function PieChart({ title, data, variant = "donut", format, totalLabel, s
   format ??= T.fmt;
   totalLabel ??= M.common.total;
   const id = useId();
-  const sorted = [...data].sort((a, b) => b.value - a.value);
+  const sorted = cleanPoints(data).sort((a, b) => b.value - a.value);
   const parts = sorted.length > 5 ? [...sorted.slice(0, 4), { label: M.common.other, value: sorted.slice(4).reduce((n, d) => n + d.value, 0) }] : sorted;
   const total = parts.reduce((n, d) => n + d.value, 0) || 1;
   const pct = (v: number) => T.pct(v, total);
@@ -445,6 +452,7 @@ export interface SparklineProps {
 
 /** خط روند کوچک برای کارت آمار و جدول؛ بدون محور، فقط شکل روند */
 export function Sparkline({ values, "aria-label": ariaLabel, tone = "brand", area = true, className }: SparklineProps) {
+  values = values.map(finite);
   const hi = Math.max(...values), lo = Math.min(...values);
   // حداقل دامنه ۲۵٪ مقدار تا تغییر کوچک، زیگزاگ بزرگ دیده نشود
   const span = Math.max(hi - lo, Math.abs(hi) * 0.25) || 1;
@@ -495,7 +503,7 @@ export function LineChart({ title, labels, series, format, area, height, classNa
   const [size, setSize] = useState({ w: 600, h: 220, rtl: true });
   const [active, setActive] = useState<number | null>(null);
   // سری می‌تواند از برچسب‌ها کوتاه‌تر باشد (ماه جاری هنوز نیامده) یا بلندتر؛ نقطهٔ بی‌برچسب رسم نمی‌شود
-  const shown = (series ?? []).slice(0, 4).map((s) => ({ ...s, values: s.values.slice(0, labels?.length ?? 0) }));
+  const shown = cleanSeries((series ?? []).slice(0, 4)).map((s) => ({ ...s, values: s.values.slice(0, labels?.length ?? 0) }));
 
   useLayoutEffect(() => {
     const el = plot.current;

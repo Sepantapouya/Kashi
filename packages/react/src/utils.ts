@@ -93,8 +93,11 @@ export function unplaceTip(tip: HTMLElement) {
   } catch { /* */ }
 }
 
-/** Date نامعتبر (new Date("")) را null می‌کند تا کامپوننت‌های تاریخ به‌جای خطا، خالی نشان داده شوند */
-export const validDate = (d: Date | null | undefined): Date | null => (d instanceof Date && !Number.isNaN(d.getTime()) ? d : null);
+/** Date نامعتبر (new Date("")) یا بیرون از تقویم شمسی (۰۰۰۱-۰۱-۰۱ پیش‌فرض ‎.NET) را null می‌کند تا کامپوننت‌های تاریخ به‌جای خطا، خالی نشان داده شوند */
+export const validDate = (d: Date | null | undefined): Date | null => (d instanceof Date && d.getFullYear() >= 562 && d.getFullYear() <= 3797 ? d : null);
+
+/** عدد نامعتبر (۰/۰ یا بی‌نهایت) صفر می‌شود تا «NaN» به چیدمان و متن نرسد */
+export const finite = (n: unknown): number => (Number.isFinite(Number(n)) ? Number(n) : 0);
 
 /** سطح عنوان (h1 تا h6) برای کامپوننت‌هایی که عنوان می‌سازند (WCAG 1.3.1) */
 export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;

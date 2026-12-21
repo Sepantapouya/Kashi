@@ -54,7 +54,7 @@ export class KashiGantt extends HTMLBase {
   private norm(list: GanttTaskInput[]): Task[] {
     return list.map((t) => ({
       id: String(t.id), name: t.name, start: mid(dt(t.start) ?? new Date()), end: mid(dt(t.end) ?? dt(t.start) ?? new Date()),
-      progress: Math.max(0, Math.min(100, t.progress ?? 0)), color: t.color, dependsOn: t.dependsOn ?? [], milestone: !!t.milestone,
+      progress: Math.max(0, Math.min(100, Number.isFinite(t.progress) ? t.progress! : 0)), color: t.color, dependsOn: t.dependsOn ?? [], milestone: !!t.milestone,
     }));
   }
 
