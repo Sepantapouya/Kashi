@@ -497,3 +497,36 @@ export function closeSheet(el: HTMLElement | null | undefined) {
     el.removeAttribute("data-sheet-popover");
   }
 }
+
+/** تگ عنوان از ویژگی heading-level (۱ تا ۶) یا پیش‌فرض، به‌اضافهٔ عمق برای زیرعنوان‌ها (WCAG 1.3.1) */
+export const headingTag = (el: Element, fallback: number, depth = 0) => {
+  const v = parseInt(el.getAttribute("heading-level") ?? "", 10);
+  return `h${Math.min(6, Math.max(1, (Number.isFinite(v) ? v : fallback) + depth))}`;
+};
+
+const unnamedWarned = new WeakSet<Element>();
+/**
+ * دکمهٔ فقط‌آیکون بدون نام برای صفحه‌خوان بی‌نام است (WCAG 1.1.1 و 4.1.2)؛ یک بار برای هر عنصر هشدار می‌دهد،
+ * مثل هشدار <Button iconOnly> در React. نام از label، aria-label، aria-labelledby، title، متن (حتی k-sr-only) یا alt تصویر می‌آید.
+ */
+export function warnIfUnnamed(host: Element, inner: Element) {
+  if (!host.hasAttribute("icon-only") || unnamedWarned.has(host)) return;
+  if (["aria-label", "aria-labelledby", "title"].some((a) => inner.getAttribute(a)?.trim())) return;
+  const text = (n: Node): string =>
+    n.nodeType === 3 ? n.textContent ?? "" : n.nodeType === 1 && (n as Element).getAttribute("aria-hidden") !== "true" ? [...n.childNodes].map(text).join("") : "";
+  if (text(inner).trim() || inner.querySelector('img[alt]:not([alt=""]), [role="img"][aria-label]')) return;
+  unnamedWarned.add(host);
+  console.warn(`[kashi] <${host.tagName.toLowerCase()} icon-only> بدون label برای صفحه‌خوان‌ها بی‌نام است؛ ویژگی label="…" بگذارید.`);
+}
+
+/** برای عنصرهایی که عنوان را یک بار می‌سازند: با تغییر heading-level، تگ عنوان‌ها را با همان ویژگی‌ها و فرزندان عوض می‌کند */
+export function retagHeadings(host: Element, selector: string, fallback: number, depth = 0) {
+  const t = headingTag(host, fallback, depth);
+  for (const h of host.querySelectorAll(selector)) {
+    if (h.tagName.toLowerCase() === t) continue;
+    const n = document.createElement(t);
+    for (const a of h.attributes) n.setAttribute(a.name, a.value);
+    n.append(...h.childNodes);
+    h.replaceWith(n);
+  }
+}

@@ -15,6 +15,8 @@ export type { CheckboxProps, SwitchProps, CheckClassNames } from "./Checkbox.js"
 export { cx } from "./cx.js";
 export { toFaDigits } from "./utils.js";
 export { openAsSheet, closeSheet, SHEET_QUERY } from "./utils.js";
+
+export type { HeadingLevel } from "./utils.js";
 export { NationalIdInput } from "./NationalIdInput.js";
 export type { NationalIdInputProps } from "./NationalIdInput.js";
 export { CardNumberInput } from "./CardNumberInput.js";

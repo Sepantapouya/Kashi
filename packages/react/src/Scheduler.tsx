@@ -6,7 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faScheduler } from "@kashi-ui/persian";
 import { SegmentedControl } from "./SegmentedControl.js";
-import { validDate } from "./utils.js";
+import { headingTag, validDate, type HeadingLevel } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface SchedulerEvent {
@@ -45,6 +45,8 @@ export interface SchedulerProps {
   now?: Date;
   /** ارتفاع هر ساعت @default "3.5rem" */
   hourHeight?: string;
+  /** سطح عنوان بازهٔ زمانی (۱ تا ۶)؛ با جای کامپوننت در ساختار عنوان‌های صفحه جور کنید @default 2 */
+  headingLevel?: HeadingLevel;
   className?: string;
 }
 
@@ -93,8 +95,9 @@ export function Scheduler(props: SchedulerProps) {
 
 function SchedulerView({
   events, date, defaultDate, onDateChange, view, defaultView = "week", onViewChange, startHour = 8, endHour = 20, step = 30,
-  onSlotClick, onEventClick, holidays = true, now: nowProp, hourHeight = "3.5rem", className,
+  onSlotClick, onEventClick, holidays = true, now: nowProp, hourHeight = "3.5rem", headingLevel, className,
 }: SchedulerProps) {
+  const H = headingTag(headingLevel, 2);
   const M = useMessages({ common: faCommon, scheduler: faScheduler });
   const { locale, digits, weekdays, weekdaysShort, months, n } = useKashiLocale();
   const S = M.scheduler;
@@ -173,7 +176,7 @@ function SchedulerView({
           <button type="button" className="k-btn k-btn--secondary k-btn--sm" onClick={() => setDate(new Date())} aria-pressed={days.some((d) => same(d, now))}>{M.common.today}</button>
           <button type="button" className="k-sched__icon" aria-label={mode === "week" ? S.nextWeek : S.nextDay} onClick={() => shift(1)}>{svg("m12 5-5 5 5 5")}</button>
         </div>
-        <h2 className="k-sched__title" aria-live="polite">{title}</h2>
+        <H className="k-sched__title" aria-live="polite">{title}</H>
         <SegmentedControl
           className="k-sched__views"
           size="sm"

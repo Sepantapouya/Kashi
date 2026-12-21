@@ -28,6 +28,7 @@ import { PaymentReceipt } from "@kashi-ui/react";
   ["amount", "number", "", ""],
   ["unit", '"toman" | "rial"', '"toman"', ""],
   ["title / description", "ReactNode", "", "پیش‌فرض بر اساس وضعیت"],
+  ["headingLevel", "1–6", "2", "سطح عنوان تا با ساختار عنوان‌های صفحه جور شود (وب کامپوننت: heading-level)"],
   ["merchant", "ReactNode", "", "پذیرنده"],
   ["trackingCode", "string", "", "با دکمهٔ کپی"],
   ["referenceId", "string", "", ""],
@@ -39,4 +40,4 @@ import { PaymentReceipt } from "@kashi-ui/react";
 
 ## دسترس‌پذیری
 
-رسید یک `section` است که عنوانش نام آن است. وضعیت با آیکون، رنگ و متن عنوان بیان می‌شود، نه فقط با رنگ. دکمهٔ کپی کد پیگیری پس از کپی «کپی شد» را اعلام می‌کند.
+رسید یک `section` است که عنوانش نام آن است. عنوان پیش‌فرض `h2` است و با `headingLevel` عوض می‌شود. وضعیت با آیکون، رنگ و متن عنوان بیان می‌شود، نه فقط با رنگ. دکمهٔ کپی کد پیگیری پس از کپی «کپی شد» را اعلام می‌کند.

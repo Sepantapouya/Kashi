@@ -13,6 +13,12 @@ import { faInput } from "@kashi-ui/persian";
 
 export type InputSize = "sm" | "md" | "lg";
 
+/**
+ * مقدار autocomplete که از روی type حدس زده می‌شود (WCAG 1.3.5)؛ با autoComplete خودتان (حتی "off") عوض می‌شود.
+ * رمز حدس زده نمی‌شود، چون current-password و new-password به فرم بستگی دارد.
+ */
+const INFER_AUTOCOMPLETE: Partial<Record<string, string>> = { email: "email", tel: "tel", url: "url" };
+
 /** کلاس دلخواه برای هر بخش داخلی فیلد */
 export interface InputClassNames extends FieldClassNames {
   /** کادر دور فیلد (k-input) */
@@ -167,7 +173,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           readOnly={readOnly}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(inputId, hint, error, [ariaDescribedBy, showCount ? counterId : undefined].filter(Boolean).join(" ") || undefined)}
-          {...(variant === "code" ? { spellCheck: false, autoCapitalize: "off", autoCorrect: "off", autoComplete: "off" } : {})}
+          {...(variant === "code" ? { spellCheck: false, autoCapitalize: "off", autoCorrect: "off", autoComplete: "off" } : { autoComplete: INFER_AUTOCOMPLETE[type] })}
           onChange={(e: ChangeEvent<HTMLInputElement>) => {
             trackLength(e);
             onChange?.(e);

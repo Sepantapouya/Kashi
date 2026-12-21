@@ -42,23 +42,12 @@ export const DISCLAIMER =
   "This report describes the accessibility of the stated version of Kashi as evaluated on the stated date, to the best of the maintainers' knowledge. Kashi is provided under the MIT License \"as is\", without warranty of any kind. The report is not a guarantee that an application built with Kashi conforms to WCAG; that depends on the application. Corrections are welcome through the contact above.";
 
 // کمبودهای واقعی که در این بررسی پیدا شد (هم‌زمان در docs-plan/a11y-gaps.md)
-export const GAPS = [
-  {
-    sc: "1.3.1",
-    en: "Fixed heading levels: Kanban column titles (h3), NotificationCenter (h2/h3), Scheduler (h2), Invoice (h2/h3) and PaymentReceipt (h2) cannot be re-levelled. Add a headingLevel (or as) prop like CardTitle has.",
-    fa: "سطح عنوان ثابت: عنوان ستون Kanban (h3)، NotificationCenter (h2/h3)، Scheduler (h2)، Invoice (h2/h3) و PaymentReceipt (h2) قابل تغییر نیستند و در صفحه‌ای با ساختار دیگر، ترتیب عنوان‌ها را به هم می‌زنند. راه‌حل: prop سطح عنوان، مثل as در CardTitle.",
-  },
-  {
-    sc: "1.1.1",
-    en: "Web Components do not warn when an icon-only button has no accessible name (React <Button iconOnly> does, in development).",
-    fa: "وب کامپوننت‌ها برای دکمهٔ فقط‌آیکونِ بدون نام هشدار نمی‌دهند (React در حالت توسعه هشدار می‌دهد).",
-  },
-  {
-    sc: "1.3.5",
-    en: "Input does not infer autocomplete from type (type=\"email\" → email, type=\"tel\" → tel). Developers must add it.",
-    fa: "Input از روی type مقدار autocomplete را حدس نمی‌زند (مثلاً email برای type=\"email\")؛ توسعه‌دهنده باید خودش بگذارد.",
-  },
-];
+export const GAPS = [];
+/** وقتی GAPS خالی است */
+export const NO_GAPS = {
+  en: "None open. The gaps found during this evaluation (single-pointer alternative to dragging, fixed heading levels, unnamed icon-only Web Component buttons, autocomplete on the generic Input) have been fixed; the remarks on 2.5.7, 1.3.1, 1.1.1 and 1.3.5 describe the fixed behavior.",
+  fa: "کمبود بازی نمانده. کمبودهایی که در این بررسی پیدا شدند (جایگزین تک‌اشاره‌ای برای کشیدن، سطح عنوان ثابت، دکمهٔ فقط‌آیکون بی‌نام در وب کامپوننت و autocomplete در Input عمومی) رفع شده‌اند و توضیح معیارهای 2.5.7، 1.3.1، 1.1.1 و 1.3.5 رفتار تازه را می‌گوید.",
+};
 
 /** شمارش سطح‌ها برای خلاصه */
 export function summarize(criteria) {
@@ -96,8 +85,7 @@ export const FA = {
   ],
   partial: [
     "**متن جایگزین، برچسب و متن لینک (1.1.1، 2.4.4، 3.3.2، 2.4.6):** کامپوننت جایش را دارد، ولی متن را شما می‌دهید.",
-    "**ساختار (1.3.1):** چند کامپوننت ترکیبی سطح عنوان ثابت دارند.",
-    "**autocomplete (1.3.5):** فیلدهای ویژه (موبایل، کارت، کد پستی، OTP، رمز) خودشان دارند؛ Input عمومی را شما باید تنظیم کنید.",
+    "**autocomplete (1.3.5):** فیلدهای ویژه (موبایل، کارت، کد پستی، OTP، رمز) و Input با type ایمیل، تلفن و نشانی وب خودشان دارند؛ برای فیلدهای دیگر، مثل نام و نشانی، autocomplete را شما بگذارید.",
     "**کنتراست (1.4.3، 1.4.11):** رنگ‌های خود کاشی در بیلد سنجیده می‌شوند؛ رنگ برند سفارشی شما نه.",
     "**پرش از بلوک‌ها و زبان بخش‌ها (2.4.1، 3.1.2):** کاشی ابزارش را دارد (k-skip-link، لندمارک‌ها، dir)، ولی گذاشتنش در صفحه کار برنامهٔ شماست.",
   ],

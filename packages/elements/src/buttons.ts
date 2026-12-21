@@ -1,5 +1,5 @@
 // دکمه، گروه دکمه، کنترل تکه‌ای، مسیر صفحه و آکاردئون.
-import { afterParse, bool, define, emit, esc, HTMLBase, msg, uid } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, msg, uid, warnIfUnnamed } from "./base.js";
 import { cx } from "./parts.js";
 
 // ---------- دکمه ----------
@@ -89,6 +89,7 @@ export class KashiButton extends HTMLBase {
     const status = el.querySelector(":scope > [data-kashi-loading]");
     if (loading && !status) el.insertAdjacentHTML("beforeend", `<span class="k-sr-only" role="status" data-kashi-loading>${esc(this.getAttribute("loading-label") ?? msg().common.loading)}</span>`);
     else if (!loading) status?.remove();
+    if (!loading) warnIfUnnamed(this, el);
   }
 }
 

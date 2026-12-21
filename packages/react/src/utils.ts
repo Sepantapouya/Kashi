@@ -206,3 +206,9 @@ export function closeSheet(el: HTMLElement | null | undefined) {
     el.removeAttribute("data-sheet-popover");
   }
 }
+
+/** سطح عنوان (h1 تا h6) برای کامپوننت‌هایی که عنوان می‌سازند (WCAG 1.3.1) */
+export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
+/** تگ عنوان: سطح داده‌شده یا پیش‌فرض، به‌اضافهٔ عمق (برای زیرعنوان‌ها)، محدود به h1 تا h6 */
+export const headingTag = (level: number | undefined, fallback: HeadingLevel, depth = 0) =>
+  `h${Math.min(6, Math.max(1, Math.round(level ?? fallback) + depth))}` as "h2";

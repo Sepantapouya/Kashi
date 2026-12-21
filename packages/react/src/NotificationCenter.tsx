@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faNotifications } from "@kashi-ui/persian";
 import { Popover } from "./Popover.js";
+import { headingTag, type HeadingLevel } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface NotificationItem {
@@ -33,6 +34,8 @@ export interface NotificationListProps {
   viewAllHref?: string;
   /** عنوان بالای فهرست @default "اعلان‌ها" */
   title?: ReactNode;
+  /** سطح عنوان اصلی (۱ تا ۶)؛ با جای کامپوننت در ساختار عنوان‌های صفحه جور کنید (گروه‌های امروز و دیروز یک سطح پایین‌تر) @default 2 */
+  headingLevel?: HeadingLevel;
   /** لحظهٔ مقایسه برای زمان نسبی و گروه امروز و دیروز @default اکنون */
   now?: Date;
   className?: string;
@@ -49,7 +52,9 @@ export function NotificationList(props: NotificationListProps) {
   return <ClockBoundary fixed={props.now !== undefined}><NotificationListView {...props} /></ClockBoundary>;
 }
 
-function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, viewAllHref, title, now, className }: NotificationListProps) {
+function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, viewAllHref, title, headingLevel, now, className }: NotificationListProps) {
+  const H = headingTag(headingLevel, 2);
+  const H2 = headingTag(headingLevel, 2, 1);
   const M = useMessages({ notifications: faNotifications });
   const { locale, digits, n } = useKashiLocale();
   const N = M.notifications;
@@ -67,7 +72,7 @@ function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, 
   return (
     <div className={cx("k-notif", className)}>
       <div className="k-notif__head">
-        <h2 className="k-notif__title">{title ?? N.label}</h2>
+        <H className="k-notif__title">{title ?? N.label}</H>
         {onReadAll && unread > 0 && (
           <button type="button" className="k-notif__link" onClick={onReadAll}><CheckAll />{N.markAll}</button>
         )}
@@ -90,7 +95,7 @@ function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, 
         <div className="k-notif__scroll" tabIndex={-1}>
           {groups.filter(([, g]) => g.length).map(([name, g]) => (
             <section key={name} className="k-notif__group" aria-label={name}>
-              <h3 className="k-notif__group-title">{name}</h3>
+              <H2 className="k-notif__group-title">{name}</H2>
               <ul className="k-notif__list">
                 {g.map((it) => {
                   const inner = (

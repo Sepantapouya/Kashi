@@ -1,7 +1,7 @@
 // نسخهٔ Markdown گزارش (docs/accessibility/ACR.md و ACR.fa.md) از همان داده‌ای که صفحهٔ سایت می‌خواند
 import { toFaDigits } from "@kashi-ui/persian";
 import { ACR, PRODUCT, CRITERIA, TERMS, EVIDENCE, fill } from "../../apps/docs/src/data/acr.mjs";
-import { NOTES, METHODS, SCOPE_OUT, DISCLAIMER, FA, GAPS, evidenceLine, summarize } from "../../apps/docs/src/data/acr-text.mjs";
+import { NOTES, METHODS, SCOPE_OUT, DISCLAIMER, FA, GAPS, NO_GAPS, evidenceLine, summarize } from "../../apps/docs/src/data/acr-text.mjs";
 
 const cell = (s) => String(s).replace(/\|/g, "\\|").replace(/\n/g, " ");
 const SITE = "https://kashi.sepantapouya.com";
@@ -36,7 +36,7 @@ export async function markdown() {
     }
     L.push("");
   }
-  L.push("## Known gaps", "", ...GAPS.map((g) => `- **${g.sc}** ${g.en}`), "");
+  L.push("## Known gaps", "", ...(GAPS.length ? GAPS.map((g) => `- **${g.sc}** ${g.en}`) : [NO_GAPS.en]), "");
   L.push("## Out of scope", "", ...SCOPE_OUT.map((s) => `- ${s}`), "");
   L.push("## Legal Disclaimer (Kashi)", "", DISCLAIMER, "");
   L.push("---", "", "VPAT® is a registered service mark of the Information Technology Industry Council (ITI). This report follows the VPAT® 2.5Rev WCAG edition template; ITI does not review, approve or certify Accessibility Conformance Reports.", "");
@@ -57,7 +57,7 @@ export async function markdownFa() {
   L.push("", "## شواهد", "", ...FA.evidence(r).map((e) => `- ${e}`), "");
   L.push("## کجا «پشتیبانی بخشی» است و چرا", "", ...FA.partial.map((p) => `- ${p}`), "");
   L.push("## رفع‌شده در همین بررسی", "", "این‌ها در همین تغییر درست شدند و برای هر کدام تست جلوگیری از بازگشت نوشته شد (tests/interaction/a11y-regressions.spec.mjs). در انتشار بعد از 2.32.2 می‌آیند.", "", ...FA.fixed.map((f) => `- ${f}`), "");
-  L.push("## کمبودهای شناخته‌شده", "", ...GAPS.map((g) => `- **${g.sc}** ${g.fa}`), "");
+  L.push("## کمبودهای شناخته‌شده", "", ...(GAPS.length ? GAPS.map((g) => `- **${g.sc}** ${g.fa}`) : [NO_GAPS.fa]), "");
   L.push("## خارج از دامنه", "", ...FA.scope.map((p) => `- ${p}`), "");
   L.push("## سند کامل", "", `- گزارش کامل انگلیسی: ${SITE}/en/docs/accessibility-report/`, `- PDF: ${SITE}/accessibility/kashi-acr.pdf`, `- Markdown: docs/accessibility/ACR.md`, "");
   L.push("VPAT® علامت خدماتی ثبت‌شدهٔ Information Technology Industry Council (ITI) است. این گزارش بر پایهٔ قالب VPAT® 2.5Rev نسخهٔ WCAG نوشته شده و ITI آن را بررسی یا تأیید نمی‌کند.", "");
