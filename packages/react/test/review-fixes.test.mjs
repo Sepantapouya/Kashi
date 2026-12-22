@@ -197,3 +197,18 @@ test("Invoice: مقدار اعشاری کسر ریال نمی‌سازد و جم
 test("PersianInput: هر ۱۶ نوع فقط با kind رسم می‌شود", () => {
   for (const kind of Object.keys(K.PERSIAN_INPUT_LABELS)) assert.doesNotThrow(() => render(h(K.PersianInput, { kind })), kind);
 });
+
+test("StatCard و Meter: عدد گردشده با متن کنارش می‌خواند", () => {
+  const text = (el) => render(el).replace(/<[^>]+>/g, " ");
+  const tiny = text(h(K.StatCard, { label: "فروش", value: "۱۰", change: 0.04 }));
+  assert.match(tiny, /بدون تغییر/);
+  assert.doesNotMatch(tiny, /افزایش/);
+  assert.match(text(h(K.StatCard, { label: "فروش", value: "۱۰", change: -0.06 })), /۰٫۱٪ کاهش/);
+  assert.match(text(h(K.Meter, { label: "فضا", value: 100 / 3 })), /۳۳٫۳۳ /);
+});
+
+test("PieChart: همهٔ مقدارها صفر، جمع ۰ است نه ۱", () => {
+  const html = render(h(K.PieChart, { title: "سهم", data: [{ label: "الف", value: 0 }, { label: "ب", value: 0 }] }));
+  assert.match(html, /<strong>۰<\/strong>/);
+  assert.doesNotMatch(html, /NaN/);
+});

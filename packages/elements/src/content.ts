@@ -340,7 +340,8 @@ export class KashiStatCard extends Wrap {
   }
   protected update() {
     const M = msg();
-    const change = numAttr(this, "change");
+    // اول گرد، بعد جهت: تغییر ۰٫۰۴ درصدی «بدون تغییر» است، نه «۰٪ افزایش»
+    const given = numAttr(this, "change"), change = given === undefined ? undefined : Math.round(given * 10) / 10;
     this.box.querySelector(".k-stat__label")!.textContent = this.getAttribute("label") ?? "";
     const raw = this.getAttribute("value") ?? "";
     this.box.querySelector(".k-stat__value > span")!.textContent = /^-?[\d.,]+$/.test(raw) ? num(this, raw) : raw;
@@ -352,7 +353,7 @@ export class KashiStatCard extends Wrap {
     const dir = change === undefined ? null : change > 0 ? "up" : change < 0 ? "down" : "flat";
     const good = dir === "flat" ? "flat" : (dir === "up") !== bool(this, "invert-trend") ? "up" : "down";
     const up = this.getAttribute("up-label") ?? M.stat.up, down = this.getAttribute("down-label") ?? M.stat.down, flat = this.getAttribute("flat-label") ?? M.stat.flat;
-    const pct = change === undefined ? "" : M.common.percent(num(this, Math.abs(Math.round(change * 10) / 10)).replace(".", M.common.decimal));
+    const pct = change === undefined ? "" : M.common.percent(num(this, Math.abs(change)).replace(".", M.common.decimal));
     const caption = this.getAttribute("caption");
     const foot = this.box.querySelector<HTMLElement>(".k-stat__foot")!;
     foot.hidden = !dir && !caption;

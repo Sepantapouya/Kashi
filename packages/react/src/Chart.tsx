@@ -1,9 +1,9 @@
 "use client";
 
-import { useId, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { formatNumber } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { finite } from "./utils.js";
+import { finite, useIsomorphicLayoutEffect } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faChart, faCommon } from "@kashi-ui/persian";
 
@@ -156,7 +156,7 @@ export function BarChart({ title, data, series, labels, format, labelMax = true,
   const [labelStep, setLabelStep] = useState(1);
   const show = (e: { currentTarget: HTMLElement }, i: number) => setTip(tipAt(e.currentTarget, box.current, i, e.currentTarget.querySelector<HTMLElement>(".k-bars__bar, .k-bars__stack")));
   const catsKey = cats.join("\u0000");
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = bars.current;
     if (!el) return;
     const fit = () => setLabelStep(barLabelStep(el));
@@ -364,7 +364,9 @@ export function PieChart({ title, data, variant = "donut", format, totalLabel, s
   const id = useId();
   const sorted = cleanPoints(data).sort((a, b) => b.value - a.value);
   const parts = sorted.length > 5 ? [...sorted.slice(0, 4), { label: M.common.other, value: sorted.slice(4).reduce((n, d) => n + d.value, 0) }] : sorted;
-  const total = parts.reduce((n, d) => n + d.value, 0) || 1;
+  // جمع واقعی نشان داده می‌شود؛ ۱ فقط برای تقسیم است تا همهٔ مقدارهای صفر NaN نشود
+  const sum = parts.reduce((n, d) => n + d.value, 0);
+  const total = sum || 1;
   const pct = (v: number) => T.pct(v, total);
   // چهار برش رنگی، بقیه در «سایر» با رنگ خنثی جمع می‌شوند
   const slot = (i: number) => (i < 4 ? chartColor(i) : "var(--k-text-quaternary)");
@@ -416,7 +418,7 @@ export function PieChart({ title, data, variant = "donut", format, totalLabel, s
           </svg>
           {donut && (
             <div className="k-pie__center" aria-hidden="true">
-              <strong>{active === null ? format(total) : pct(parts[active].value)}</strong>
+              <strong>{active === null ? format(sum) : pct(parts[active].value)}</strong>
               <span>{active === null ? totalLabel : parts[active].label}</span>
             </div>
           )}
@@ -505,7 +507,7 @@ export function LineChart({ title, labels, series, format, area, height, classNa
   // سری می‌تواند از برچسب‌ها کوتاه‌تر باشد (ماه جاری هنوز نیامده) یا بلندتر؛ نقطهٔ بی‌برچسب رسم نمی‌شود
   const shown = cleanSeries((series ?? []).slice(0, 4)).map((s) => ({ ...s, values: s.values.slice(0, labels?.length ?? 0) }));
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const el = plot.current;
     if (!el) return;
     const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight, rtl: getComputedStyle(el).direction === "rtl" });
