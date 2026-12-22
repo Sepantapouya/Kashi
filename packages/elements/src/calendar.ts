@@ -38,8 +38,12 @@ export class KashiCalendar extends HTMLBase {
   }
   set range(r: { start: Date | null; end: Date | null } | null) {
     this.rangeValue = r;
-    if (r?.start) this.focused = this.clamp(startOfDay(r.start));
-    if (this.rendered) this.render();
+    const last = r?.end ?? r?.start;
+    if (last) this.focused = this.clamp(startOfDay(last));
+    if (!this.rendered) return;
+    // روز انتخاب‌شده با صفحه‌کلید فوکوس را نگه دارد؛ وگرنه روز دوم بازه را نمی‌شد انتخاب کرد
+    this.refocus = !!(document.activeElement as HTMLElement | null)?.classList.contains("k-calendar__day") && this.contains(document.activeElement);
+    this.render();
   }
   /** نام تعطیلی هر روز؛ اگر ویژگی holidays گذاشته شود، تعطیلات ثابت ایران و جمعه‌ها */
   holidayOf?: (date: Date) => string | null | false | undefined;
