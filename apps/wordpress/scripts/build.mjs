@@ -411,7 +411,8 @@ function strong(css, boost) {
   }
   return out;
 }
-const RAW = `${SCOPE} :where([class^="k-"], [class*=" k-"], :is(.k-table, .k-invoice, .k-calendar__grid, .k-diff__table, .k-sr-only) :is(table, thead, tbody, tfoot, tr, th, td, caption, dl, dt, dd), summary.k-accordion__trigger):where(:not(svg, svg *, img, iframe, video, canvas))`;
+// خود عنصرهای کاشی کنار می‌مانند: پوسته به آن‌ها استایل نمی‌دهد و revert، عنصر تودرتو (ردیف داخل فهرست) را از block به inline برمی‌گرداند
+const RAW = `${SCOPE} :where([class^="k-"], [class*=" k-"], :is(.k-table, .k-invoice, .k-calendar__grid, .k-diff__table, .k-sr-only) :is(table, thead, tbody, tfoot, tr, th, td, caption, dl, dt, dd), summary.k-accordion__trigger):where(:not(svg, svg *, img, iframe, video, canvas, ${defs.map((d) => d.tag).join(", ")}))`;
 const wpBase =
   strong(`${RAW} { all: revert; }`, ":not(#_)") +
   strong(base, ":not(#_)") +

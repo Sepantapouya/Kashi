@@ -29,7 +29,11 @@ test("هر راهنما کِی بله، کِی نه و دست‌کم یک نمو
 });
 
 test("هر صفحهٔ کامپوننت دستگاه مناسب خودش را دارد", () => {
-  for (const p of pages) {
+  // تنها صفحه‌ای که تابع دارد، نه کامپوننت
+  const utilities = "/docs/persian/utilities/";
+  assert.ok(pages.includes(utilities));
+  assert.equal(devicesOf(utilities), undefined);
+  for (const p of pages.filter((x) => x !== utilities)) {
     const d = devicesOf(p);
     assert.equal(d.devices.length, 3, p);
     assert.ok(d.devices.some((x) => x.fit === 2), `${p}: هیچ دستگاهی «بهترین جا» نیست`);

@@ -144,7 +144,6 @@ const LIST: Record<string, Row> = {
   "/docs/persian/receipt/": ["2 full", "2 center", "2 center", "در گوشی ذخیره یا فرستاده می‌شود."],
   "/docs/persian/date-tile/": ["2 list", "2 cards", "2 cards", "کنار رویداد یا نوبت."],
   "/docs/persian/bank-logos/": ["2 text", "2 text", "2 text", "کنار شمارهٔ کارت، از ۱۶ پیکسل."],
-  "/docs/persian/utilities/": ["2 text", "2 text", "2 text", "تابع‌اند و به اندازهٔ صفحه کاری ندارند."],
 };
 
 export interface DeviceFit { device: Device; name: string; fit: Fit; zone: Zone }
@@ -162,8 +161,10 @@ const HEADLINE: Record<string, string> = {
 
 export function devicesOf(href: string): { headline: string; note: string; devices: DeviceFit[] } | undefined {
   const key = /\/docs\/(?:components|persian)\/[\w-]+\//.exec(href)?.[0];
-  if (!key) return undefined;
-  const row = LIST[key];
+  // صفحهٔ ابزارها تابع دارد، نه کامپوننت
+  if (!key || key.endsWith("/utilities/")) return undefined;
+  // در نسخهٔ انگلیسی، i18n/generate.mjs پیوندهای این فایل (و کلیدهای LIST) را به /en/… برمی‌گرداند
+  const row = LIST[key] ?? LIST[`/en${key}`];
   if (!row) throw new Error(`devices: ${key} has no device fit; add it to src/data/devices.ts`);
   const devices = KEYS.map((device, i) => {
     const [fit, zone] = row[i].split(" ");

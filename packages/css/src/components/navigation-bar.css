@@ -40,9 +40,9 @@
   background: transparent;
   color: var(--k-text-tertiary);
   font: inherit;
-  font-size: var(--k-text-xs);
-  font-weight: var(--k-weight-medium);
-  line-height: var(--k-leading-tight);
+  font-size: var(--k-type-caption-size);
+  font-weight: var(--k-type-caption-weight);
+  line-height: var(--k-type-caption-leading);
   text-decoration: none;
   cursor: pointer;
   outline: none;

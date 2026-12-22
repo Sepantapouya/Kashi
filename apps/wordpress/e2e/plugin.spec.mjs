@@ -76,6 +76,14 @@ test("every widget works with its default fields: upgraded, visible and not touc
   await expect(button).toHaveCSS("color", "rgb(255, 255, 255)");
 });
 
+test("Kashi elements nested in other Kashi elements keep their own display", async ({ page }) => {
+  await page.goto("/kashi-all/");
+  const row = page.locator("kashi-list > kashi-list-item").first();
+  await expect(row).toHaveClass(/k-list__item/);
+  // The reset once turned nested elements back to inline, and the lines between rows vanished.
+  expect(await row.evaluate((el) => [getComputedStyle(el).display, parseFloat(getComputedStyle(el, "::after").inlineSize) > 50])).toEqual(["block", true]);
+});
+
 test("Style tab, rows without code, Persian dates and pages saved by older versions", async ({ page }) => {
   await page.goto("/kashi-style/");
   const button = page.locator(".elementor-element-ksty001 .k-btn");

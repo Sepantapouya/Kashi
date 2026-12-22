@@ -1316,7 +1316,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     attrs: [
       ["header / label", "متن", "", "عنوان بالای فهرست؛ نام فقط برای صفحه‌خوان"],
       ["variant", "plain | card", "plain", "با قاب یا بدون آن"],
-      ["divided / size", "بولی / sm | md", "true / md", "خط بین ردیف‌ها و فشردگی"],
+      ["divided", "true | false", "true", "خط بین ردیف‌ها"],
+      ["size", "sm | md", "md", "فشردگی ردیف‌ها"],
       ["heading / description", "متن", "", "خط اول و دوم ردیف"],
       ["href / interactive", "متن / بولی", "", "کل ردیف پیوند یا دکمه"],
       ["removable / selected / disabled / chevron", "بولی", "", "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش"],
