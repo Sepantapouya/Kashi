@@ -1,5 +1,13 @@
 # @kashi-ui/stylelint-plugin
 
+## 2.37.2
+
+### Patch Changes
+
+- Updated dependencies [a8cb0d7]
+- Updated dependencies [4d7909e]
+  - @kashi-ui/persian@2.37.2
+
 ## 2.37.1
 
 ### Patch Changes
