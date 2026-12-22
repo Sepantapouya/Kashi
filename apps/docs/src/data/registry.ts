@@ -53,7 +53,7 @@ function docsPages() {
     for (const e of readdirSync(dir, { withFileTypes: true })) {
       const p = `${dir}/${e.name}`;
       if (e.isDirectory()) walk(p);
-      else if (e.name.endsWith(".mdx")) {
+      else if (e.name.endsWith(".mdx") && e.name !== "atomic.mdx") { // آموزش است، نه صفحهٔ مرجع کامپوننت‌هایی که مثال می‌زند
         const text = readFileSync(p, "utf8");
         const href = `/docs/${p.slice(DOCS.length + 1).replace(/(index)?\.mdx$/, "")}`.replace(/([^/])$/, "$1/");
         for (const m of text.matchAll(/import \{([^}]+)\} from "@kashi-ui\/react"/g))

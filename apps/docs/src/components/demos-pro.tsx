@@ -1,6 +1,6 @@
 // نمونه‌های زندهٔ ابزارهای ایرانی و کامپوننت‌های حرفه‌ای: قبض، سال مالی، جستجوی فارسی، فاکتور، امضا، برش تصویر، گانت،
 // جدول حرفه‌ای، بارگذاری پیوسته و فهرست مجازی. همهٔ تاریخ‌ها ثابت‌اند تا تست تصویری به روز اجرا وابسته نباشد.
-import { useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import {
   BillIdInput, PaymentIdInput, Combobox, DataTable, DateRangePicker, Gantt, ImageCropper, InfiniteScroll, Invoice, SignaturePad, VirtualList,
   type Column, type GanttTask, type ImageCropperHandle, type InvoiceItem,
@@ -145,6 +145,7 @@ export function DataTableProDemo() {
 /* ---------- بارگذاری پیوسته ---------- */
 const POSTS = Array.from({ length: 30 }, (_, i) => ({ id: i + 1, title: `خبر شمارهٔ ${formatNumber(i + 1)}`, text: "کاشی نسخهٔ تازه‌ای منتشر کرد با ابزارهای ایرانی و کامپوننت‌های حرفه‌ای." }));
 export function InfiniteDemo({ mode = "auto" as "auto" | "button" }) {
+  const base = useId();
   const [count, setCount] = useState(5);
   const [loading, setLoading] = useState(false);
   const [failedOnce, setFailedOnce] = useState(false);
@@ -163,8 +164,8 @@ export function InfiniteDemo({ mode = "auto" as "auto" | "button" }) {
     <div style={{ inlineSize: "min(100%, 30rem)" }}>
       <InfiniteScroll hasMore={count < POSTS.length} loading={loading} error={error} onLoadMore={more} itemCount={count} maxHeight="22rem" label="خبرها" mode={mode}>
         {POSTS.slice(0, count).map((p) => (
-          <article key={p.id} className="k-card" style={{ padding: "0.875rem 1rem" }} aria-labelledby={`post-${p.id}`}>
-            <h3 id={`post-${p.id}`} style={{ margin: 0, fontSize: "var(--k-text-md)" }}>{p.title}</h3>
+          <article key={p.id} className="k-card" style={{ padding: "0.875rem 1rem" }} aria-labelledby={`${base}-${p.id}`}>
+            <h3 id={`${base}-${p.id}`} style={{ margin: 0, fontSize: "var(--k-text-md)" }}>{p.title}</h3>
             <p style={{ ...muted, marginBlockStart: "0.25rem" }}>{p.text}</p>
           </article>
         ))}

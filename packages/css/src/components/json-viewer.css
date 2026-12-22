@@ -29,7 +29,7 @@
 .k-json__boolean { color: var(--k-text-warning); }
 .k-json__null { color: var(--k-text-tertiary); }
 .k-json__summary { color: var(--k-text-tertiary); font-family: var(--k-font-sans); }
-.k-json__copy { margin-inline-start: auto; padding: 0 var(--k-space-1); border: 0; border-radius: var(--k-radius-sm); background: transparent; color: var(--k-text-quaternary); font: inherit; font-family: var(--k-font-sans); cursor: pointer; opacity: 0; }
+.k-json__copy { margin-inline-start: auto; padding: 0 var(--k-space-1); border: 0; border-radius: var(--k-radius-sm); background: transparent; color: var(--k-text-tertiary); font: inherit; font-family: var(--k-font-sans); cursor: pointer; opacity: 0; }
 .k-json__row:hover .k-json__copy, .k-json__copy:focus-visible { opacity: 1; }
 .k-json__copy:hover { color: var(--k-text-primary); background: var(--k-bg-tertiary); }
 .k-json__copy:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }

@@ -1,0 +1,23 @@
+---
+// نشان هر لایهٔ اتمیک با شمسهٔ کاشی: یک کاشی، سه کاشی به‌هم‌چسبیده، یک تکه دیوار، طرح خالی دیوار، دیوار رنگی
+interface Props { level: "atom" | "molecule" | "organism" | "helper" | "template" | "page"; size?: number }
+const { level, size = 20 } = Astro.props;
+const star = (cx: number, cy: number, r: number) => {
+  const p = Array.from({ length: 16 }, (_, k) => { const a = (k * Math.PI) / 8, d = k % 2 ? r * 0.7654 : r; return `${(cx + Math.cos(a) * d).toFixed(2)} ${(cy + Math.sin(a) * d).toFixed(2)}`; });
+  return `M${p.join("L")}Z`;
+};
+const grid = (r: number, step: number, n: number) => Array.from({ length: n * n }, (_, i) => star(16 + ((i % n) - (n - 1) / 2) * step, 16 + (Math.floor(i / n) - (n - 1) / 2) * step, r)).join("");
+const D = {
+  atom: star(16, 16, 11),
+  molecule: star(16, 8.6, 7.4) + star(8.6, 21.6, 7.4) + star(23.4, 21.6, 7.4),
+  organism: grid(5, 10, 3),
+  helper: star(16, 16, 12),
+  template: grid(7.2, 15, 2),
+  page: grid(7.2, 15, 2),
+};
+const line = level === "helper" || level === "template";
+---
+<svg class="lvl-mark" viewBox="0 0 32 32" width={size} height={size} aria-hidden="true">
+  <path d={D[level]} fill={line ? "none" : "currentColor"} stroke={line ? "currentColor" : "none"} stroke-width="1.8" stroke-linejoin="round" stroke-dasharray={level === "helper" ? "3 2.4" : undefined} />
+  {level === "page" && <path d={grid(2.8, 15, 2)} fill="var(--k-bg-primary)" />}
+</svg>

@@ -82,7 +82,7 @@
 .kf-license ul{list-style:none;padding:0;margin:16px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 24px;font-size:var(--k-text-sm)}
 .kf-license li{display:flex;gap:10px;line-height:1.9;color:var(--k-text-secondary)}.kf-license li:before{flex:none;font-weight:800}
 .kf-license li.ok:before{content:"✓";color:var(--k-text-brand)}.kf-license li.no:before{content:"✕";color:var(--k-text-error)}
-.kf-license p{font-size:var(--k-text-sm);line-height:2;color:var(--k-text-tertiary)}.kf-license a{color:var(--k-text-brand)}
+.kf-license p{font-size:var(--k-text-sm);line-height:2;color:var(--k-text-tertiary)}.kf-license a{color:var(--k-text-brand);text-decoration:underline;text-underline-offset:.3em}
 
 /* faq and cta */
 .kf-faq{display:grid;grid-template-columns:1fr 1.6fr;gap:64px;margin-top:var(--kf-gap)}.kf-faq h2{font-size:var(--k-text-2xl);line-height:1.6;margin-top:6px}

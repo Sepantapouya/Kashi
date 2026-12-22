@@ -110,7 +110,7 @@
   margin-inline: auto;
   padding: var(--k-space-6) var(--gutter) var(--k-space-8);
 }
-.hd__col-title { margin: 0 0 var(--k-space-2); padding-inline: var(--k-space-3); color: var(--k-text-quaternary); font-size: var(--k-text-xs); font-weight: var(--k-weight-bold); }
+.hd__col-title { margin: 0 0 var(--k-space-2); padding-inline: var(--k-space-3); color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-bold); }
 .hd__col ul { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
 .hd__item {
   display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--k-space-3);
@@ -297,7 +297,7 @@
 html[lang="en"] .sidebar__group a[href^="/docs/"]::after {
   content: "FA" / "(in Persian)";
   margin-inline-start: auto;
-  color: var(--k-text-quaternary);
+  color: var(--k-text-tertiary);
   font: 500 0.625rem/1 var(--k-font-mono);
   letter-spacing: 0.04em;
 }

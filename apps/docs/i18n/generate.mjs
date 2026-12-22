@@ -133,6 +133,11 @@ export function generate({ write = true, dict = JSON.parse(readFileSync(DICT, "u
       result = next;
     }
     // جزیره‌ای که مستقیم از پکیج می‌آید (client:load) باید نسخهٔ انگلیسی کتابخانه را بگیرد
+    if (path.endsWith(".mdx")) {
+      // عنوان انگلیسی گاهی همان شناسهٔ نشانگر بالای خودش را می‌گیرد («National ID» ← national-id)؛ یکی کافی است
+      const titles = new Set([...result.matchAll(/^#{2,4} (.+)$/gm)].map((m) => slug(m[1])));
+      result = result.replace(/^<span id="([^"]+)" (class="kind-anchor"><\/span>)$/gm, (all, id, rest) => (titles.has(id) ? `<span ${rest}` : all));
+    }
     if (path.endsWith(".mdx")) result = esm(result, `${relative(dirname(join(OUT, path)), join(OUT, "_lib/react"))}/index.js`);
     out.set(path, result);
   }

@@ -78,7 +78,7 @@
 .pm-nav__link[data-done] .pm-nav__check { opacity: 1; scale: 1; }
 .pm-nav__text { display: grid; gap: 1px; min-inline-size: 0; }
 .pm-nav__title { font-size: var(--k-text-sm); line-height: 1.6; overflow-wrap: anywhere; }
-.pm-nav__meta { color: var(--k-text-quaternary); font-size: var(--k-text-xs); }
+.pm-nav__meta { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .pm-nav__done { display: none; }
 .pm-nav__link[data-done] .pm-nav__done { display: inline; color: var(--k-text-brand); }
 
@@ -195,7 +195,7 @@
 .pm-tree__icon { display: grid; place-items: center; inline-size: 1.75rem; block-size: 1.75rem; border-radius: var(--k-radius-md); background: var(--k-bg-brand-subtle); color: var(--k-text-brand); }
 .pm-tree__name { color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
 .pm-tree__metric { color: var(--k-text-secondary); font-size: var(--k-text-xs); line-height: 1.7; }
-.pm-tree__src { color: var(--k-text-quaternary); font-size: 0.6875rem; }
+.pm-tree__src { color: var(--k-text-tertiary); font-size: 0.6875rem; }
 
 /* ───── نقشهٔ راه ───── */
 .pm-roadmap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-space-3); margin: var(--k-space-8) 0; }
@@ -204,7 +204,7 @@
 .pm-lane__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--k-space-2); margin-block-end: var(--k-space-3); }
 .pm-lane__when { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
 .pm-lane:first-child .pm-lane__when { color: var(--k-text-brand); }
-.pm-lane__hint { color: var(--k-text-quaternary); font-size: var(--k-text-xs); }
+.pm-lane__hint { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .pm-lane__items { display: grid; gap: var(--k-space-2); margin: 0; padding: 0; list-style: none; }
 .pm-item { padding: var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); }
 .pm-lane:nth-child(2) .pm-item { opacity: 0.92; }
@@ -214,7 +214,7 @@
 
 /* ───── پایان درس ───── */
 .pm-finish { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-4); max-inline-size: 46rem; margin-block: var(--k-space-12) var(--k-space-8); padding-block-start: var(--k-space-8); border-block-start: 1px solid var(--k-border-secondary); }
-.pm-finish__hint { margin: 0; color: var(--k-text-quaternary); font-size: var(--k-text-sm); }
+.pm-finish__hint { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
 .pm-finish__btn svg { transition: scale var(--k-duration-normal) var(--k-ease-spring); }
 .pm-finish__btn[aria-pressed="true"] svg { color: var(--k-text-brand); }
 .pm-finish__btn[data-pop] svg { animation: pm-pop 420ms var(--k-ease-spring); }
@@ -271,12 +271,12 @@
 .pm-card__body { display: grid; gap: var(--k-space-1); min-inline-size: 0; }
 .pm-card__title { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
 .pm-card__text { color: var(--k-text-tertiary); font-size: var(--k-text-sm); line-height: 1.8; }
-.pm-card__meta { display: flex; flex-wrap: wrap; gap: var(--k-space-1) var(--k-space-4); margin-block-start: var(--k-space-1); color: var(--k-text-quaternary); font-size: var(--k-text-xs); }
+.pm-card__meta { display: flex; flex-wrap: wrap; gap: var(--k-space-1) var(--k-space-4); margin-block-start: var(--k-space-1); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .pm-card__status:empty { display: none; }
 .pm-card__status { color: var(--k-text-brand); font-weight: var(--k-weight-medium); }
 .pm-card__go { align-self: center; color: var(--k-text-quaternary); transition: translate var(--k-duration-normal) var(--k-ease-spring), color var(--k-duration-normal); }
 .pm-card:hover .pm-card__go { translate: -4px 0; color: var(--k-text-brand); }
-.pm-foot { max-inline-size: 46rem; margin: var(--k-space-10) 0 0; color: var(--k-text-quaternary); font-size: var(--k-text-sm); line-height: 1.9; }
+.pm-foot { max-inline-size: 46rem; margin: var(--k-space-10) 0 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); line-height: 1.9; }
 
 /* ───── ورود ───── */
 .pm-login { display: grid; place-items: center; min-block-size: 100dvh; padding: var(--k-space-6) var(--gutter); background: var(--k-bg-primary); outline: none; }

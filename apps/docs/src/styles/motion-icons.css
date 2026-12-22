@@ -66,7 +66,7 @@
   position: absolute;
   inset-block-end: var(--k-space-2);
   inset-inline-start: var(--k-space-3);
-  color: var(--k-text-quaternary);
+  color: var(--k-text-tertiary);
   font-size: var(--k-text-xs);
   font-variant-numeric: tabular-nums;
 }
@@ -110,7 +110,7 @@
 .mi-track[data-kind="fade"] { color: var(--mi-fade); }
 .mi-track__label { overflow: hidden; color: var(--k-text-secondary); font-size: var(--k-text-xs); white-space: nowrap; text-overflow: ellipsis; }
 .mi-track__label::before { content: ""; display: inline-block; inline-size: 0.5rem; block-size: 0.5rem; margin-inline-end: 0.4rem; border-radius: 50%; background: currentColor; vertical-align: 0.05em; }
-.mi-track__label small { color: var(--k-text-quaternary); font-size: inherit; }
+.mi-track__label small { color: var(--k-text-tertiary); font-size: inherit; }
 .mi-track__lane { position: relative; block-size: 0.875rem; border-radius: var(--k-radius-full); background: var(--k-bg-secondary); }
 .mi-track__bar {
   position: absolute;
@@ -160,7 +160,7 @@
 .mi-cat__title { display: flex; align-items: baseline; gap: var(--k-space-2); margin: 0 0 var(--k-space-2); font-size: var(--k-text-sm); }
 .mi-cat__title a { color: var(--k-text-secondary); font-weight: var(--k-weight-semibold); text-decoration: none; }
 .mi-cat__title a:hover { color: var(--k-text-brand); }
-.mi-cat__title span { color: var(--k-text-quaternary); font-size: var(--k-text-xs); }
+.mi-cat__title span { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .mi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(6.25rem, 1fr)); gap: var(--k-space-2); margin: 0; padding: 0; list-style: none; }
 .mi-tile {
   display: grid;

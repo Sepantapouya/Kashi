@@ -21,8 +21,11 @@ const kindOf = (v: string, i: number) => {
   return patch ? "رفع اشکال و بهبود" : "نسخهٔ تازه";
 };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-// `کد` در یادداشت‌ها
-const rich = (s: string) => esc(s).replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>');
+// `کد`، **درشت** و پیوند در یادداشت‌ها
+const rich = (s: string) => esc(s)
+  .replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')
+  .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+  .replace(/\[([^\]]+)\]\((https?:[^)\s"]+|\/[^)\s"]*)\)/g, '<a href="$2">$1</a>');
 
 const headings = [
   { depth: 2, slug: "summary", text: "خلاصه" },
@@ -148,7 +151,7 @@ const removed = [...unreleased, ...versions.flatMap((v) => v.commits)].reduce((a
   .rl-title h2 { margin: 0; scroll-margin-block-start: 5rem; font-size: var(--k-text-xl); }
   .rl-meta { display: flex; flex-wrap: wrap; gap: var(--k-space-1) var(--k-space-4); margin: var(--k-space-1) 0 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
 
-  .rl-notes { display: grid; gap: var(--k-space-3); margin: var(--k-space-3) 0; padding-inline-start: var(--k-space-5); color: var(--k-text-secondary); line-height: 1.9; }
+  .rl-notes { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-3); margin: var(--k-space-3) 0; padding-inline-start: var(--k-space-5); color: var(--k-text-secondary); line-height: 1.9; overflow-wrap: anywhere; }
   .rl-notes ul { margin: var(--k-space-2) 0 0; padding-inline-start: var(--k-space-5); }
   .rl-pkgs { display: flex; flex-wrap: wrap; gap: var(--k-space-1); margin-block-start: var(--k-space-1); }
   .rl-pkgs code { font-size: var(--k-text-xs); }

@@ -2,7 +2,7 @@
 // هر کامیت به نسخه‌ای تعلق می‌گیرد که در همان لحظه در packages/react/package.json بود.
 // روی کلون کم‌عمق (مثل Vercel) تاریخچهٔ کامل نیست؛ آن‌وقت فایل موجود دست نمی‌خورد.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, readdirSync, writeFileSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -62,19 +62,31 @@ for (const chunk of raw.split(END)) {
   commits.push({ sha, short, date, author, subject, details, files: 0, added: 0, removed: 0 });
 }
 
-const versionAt = (sha) => {
-  try { return JSON.parse(git("show", `${sha}:packages/react/package.json`)).version; } catch { return null; }
-};
-for (const c of commits) c.version = versionAt(c.sha);
+// نسخهٔ هر کامیت، همه با یک بار صدا زدن گیت (برای هر کامیت جدا، یک دقیقه از بیلد را می‌گرفت)
+const blobs = execFileSync("git", ["cat-file", "--batch"], { cwd: root, input: commits.map((c) => `${c.sha}:packages/react/package.json\n`).join(""), maxBuffer: 1 << 28 });
+let at = 0;
+for (const c of commits) {
+  const eol = blobs.indexOf(10, at), size = /^[0-9a-f]+ blob (\d+)$/.exec(blobs.toString("utf8", at, eol))?.[1];
+  at = eol + 1;
+  c.version = null;
+  if (size === undefined) continue; // این کامیت هنوز پکیج را نداشت
+  try { c.version = JSON.parse(blobs.toString("utf8", at, at + +size)).version ?? null; } catch { /* فایل ناقص در آن کامیت */ }
+  at += +size + 1;
+}
 
 // ---------- CHANGELOG ها ----------
-const PACKAGES = ["react", "css", "persian", "tokens", "bank-logos"];
+// همهٔ پکیج‌هایی که با یک شماره منتشر می‌شوند؛ اول آن‌ها که خواننده بیشتر می‌شناسد (یادداشت یکسان یک بار می‌آید)
+const FIRST = ["react", "css", "persian", "tokens", "bank-logos"];
+const fixed = new Set(JSON.parse(readFileSync(join(root, ".changeset/config.json"), "utf8")).fixed.flat().map((n) => n.replace("@kashi-ui/", "")));
+const PACKAGES = [...FIRST, ...readdirSync(join(root, "packages")).filter((p) => fixed.has(p) && !FIRST.includes(p)).sort()];
 const notes = {};
 for (const pkg of PACKAGES) {
   const file = join(root, "packages", pkg, "CHANGELOG.md");
   if (!existsSync(file)) continue;
-  let version = null, kind = null, bullet = null;
+  let version = null, kind = null, bullet = null, code = false;
   for (const line of readFileSync(file, "utf8").split("\n")) {
+    if (/^\s*```/.test(line)) { code = !code; continue; }
+    if (code) continue;
     const v = /^## (\d+\.\d+\.\d+)/.exec(line);
     if (v) { version = v[1]; kind = null; bullet = null; continue; }
     const k = /^### (Major|Minor|Patch) Changes/.exec(line);
@@ -90,25 +102,33 @@ for (const pkg of PACKAGES) {
     } else if (/^\s+- /.test(line) && bullet) {
       const sub = line.trim().slice(2);
       if (!/^@kashi-ui\//.test(sub)) bullet.sub.push(sub);
-    }
+    } else if (/^\s+[^\s|]/.test(line) && bullet) bullet.sub.push(line.trim()); // پاراگراف‌های بعدی همان یادداشت
   }
 }
 
 // ---------- گروه‌بندی بر اساس نسخه ----------
-// هر کامیت مال اولین انتشاری است که بعد از آن آمد (کامیتی که نسخه را عوض کرد)؛
-// کامیت‌های بعد از آخرین انتشار «منتشرنشده» هستند.
+// انتشار هر نسخه، اولین کامیتی است که نسخه را از همهٔ قبلی‌ها بالاتر برد. شاخه‌های موازی در فهرست زمانی قاطی می‌شوند و
+// نسخهٔ قدیمی‌تر را دوباره نشان می‌دهند (۲٫۲۴٫۰ پنج بار در صفحه آمده بود)، پس برگشت به نسخهٔ قبلی انتشار حساب نمی‌شود.
+// هر کامیت مال اولین انتشاری است که در تاریخچهٔ خودش آن را دارد؛ بقیه «منتشرنشده» هستند.
+const newer = (a, b) => {
+  const [x, y] = [a, b].map((v) => v.split(/[.-]/).map(Number));
+  for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return x[i] > y[i];
+  return false;
+};
 const versions = [];
-let buffer = [];
-let prev = null;
+const left = new Map(commits.map((c) => [c.sha, c]));
+let top = null;
 for (const c of commits) {
-  buffer.push(c);
-  if (c.version && c.version !== prev) {
-    versions.push({ version: c.version, date: c.date, releaseCommit: c.short, commits: buffer });
-    buffer = [];
-  }
-  prev = c.version || prev;
+  if (!c.version || (top && !newer(c.version, top))) continue;
+  const before = versions.at(-1)?.sha;
+  const inside = new Set(git("rev-list", c.sha, ...(before ? [`^${before}`] : [])).split("\n"));
+  const own = [...left.values()].filter((x) => inside.has(x.sha));
+  own.forEach((x) => left.delete(x.sha));
+  versions.push({ version: c.version, date: c.date, releaseCommit: c.short, commits: own, sha: c.sha });
+  top = c.version;
 }
-const unreleased = buffer;
+versions.forEach((v) => delete v.sha);
+const unreleased = [...left.values()];
 for (const v of versions) v.notes = notes[v.version] || [];
 
 const slim = (c) => ({ sha: c.sha, short: c.short, date: c.date, author: c.author, subject: c.subject, details: c.details, files: c.files, added: c.added, removed: c.removed });
