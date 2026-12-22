@@ -28,7 +28,7 @@ const cur = lessons.find((l) => l.slug === current);
             <Fragment set:html={iconSvg("sun", { size: 18, className: "icon-sun" })} />
             <Fragment set:html={iconSvg("moon", { size: 18, className: "icon-moon" })} />
           </button>
-          <a class="k-btn k-btn--secondary k-btn--sm pm-logout" href="/learn/pm/logout/"><Fragment set:html={iconSvg("logout", { size: 16 })} /><span>خروج</span></a>
+          <a class="k-btn k-btn--secondary k-btn--sm pm-logout" href="/learn/pm/logout/" aria-label="خروج"><Fragment set:html={iconSvg("logout", { size: 16 })} /><span>خروج</span></a>
         </div>
       </div>
     </header>

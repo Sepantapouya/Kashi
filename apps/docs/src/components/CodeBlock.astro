@@ -1,6 +1,7 @@
 ---
 import { iconSvg } from "@kashi-ui/icons";
 import { Code } from "astro:components";
+import { readableCode } from "../lib/code-colors.mjs";
 interface Props { code: string; lang?: string; label?: string }
 const { code, lang = "tsx", label } = Astro.props;
 // هر عبارت فارسی داخل کد جدا جهت‌یابی می‌شود (k-bidi)؛ وگرنه در خط چپ‌به‌راست، عدد کنار متن فارسی
@@ -10,7 +11,7 @@ const bidi = { postprocess: (html: string) => html.replace(/>([^<]+)</g, (_m, te
 ---
 <div class="codeblock">
   {label && <span class="codeblock__label">{label}</span>}
-  <Code code={code.trim()} lang={lang as any} themes={{ light: "github-light", dark: "github-dark-default" }} defaultColor={false} transformers={[bidi]} />
+  <Code code={code.trim()} lang={lang as any} themes={{ light: "github-light", dark: "github-dark-default" }} defaultColor={false} transformers={[bidi, readableCode]} />
   <button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm copy-btn" aria-label="کپی کد" data-copy={code.trim()}>
     <Fragment set:html={iconSvg("copy")} />
   </button>

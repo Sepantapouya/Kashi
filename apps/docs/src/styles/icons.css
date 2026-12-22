@@ -87,7 +87,7 @@
   font-size: var(--k-text-sm);
   font-weight: var(--k-weight-semibold);
 }
-.ib-group__title span { color: var(--k-text-quaternary); font-weight: var(--k-weight-regular, 400); }
+.ib-group__title span { color: var(--k-text-tertiary); font-weight: var(--k-weight-regular, 400); }
 
 .ib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(8.75rem, 1fr)); gap: var(--k-space-2); margin: 0; padding: 0; list-style: none; }
 .ib-cell {

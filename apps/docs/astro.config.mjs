@@ -5,6 +5,7 @@ import { pmGateDev } from "./src/lib/pm-gate-dev.ts";
 import stripNul from "./integrations/strip-nul.mjs";
 import english from "./i18n/integration.mjs";
 import sitemap from "./integrations/sitemap.mjs";
+import { readableCode } from "./src/lib/code-colors.mjs";
 import { articleDates } from "./integrations/article-dates.mjs";
 import { aliases as iconAliases } from "@kashi-ui/icons";
 
@@ -36,6 +37,7 @@ export default defineConfig({
       // دو تم؛ رنگ نهایی با data-theme در CSS انتخاب می‌شود
       themes: { light: "github-light", dark: "github-dark-default" },
       defaultColor: false,
+      transformers: [readableCode],
     },
   },
 });

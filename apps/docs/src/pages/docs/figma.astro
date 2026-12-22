@@ -371,7 +371,7 @@ const mockStyles: [string, string][] = [["light", "خطی"], ["bold", "توپر"
 
   /* نمونهٔ کوچک پنل آیکون‌ها؛ با توکن‌ها تا همراه تم سایت باشد */
   .fg-ip__panel { display: grid; gap: 8px; inline-size: min(100%, 16.5rem); padding: 10px; border: 1px solid var(--k-border-primary); border-radius: 14px; background: var(--k-bg-primary); box-shadow: var(--k-shadow-lg); }
-  .fg-ip__search { display: flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--k-border-secondary); border-radius: 8px; background: var(--k-bg-secondary); color: var(--k-text-quaternary); font-size: 10.5px; }
+  .fg-ip__search { display: flex; align-items: center; gap: 6px; padding: 5px 9px; border: 1px solid var(--k-border-secondary); border-radius: 8px; background: var(--k-bg-secondary); color: var(--k-text-tertiary); font-size: 10.5px; }
   .fg-ip__styles { display: flex; gap: 4px; }
   .fg-ip__styles span { display: inline-flex; align-items: center; gap: 3px; padding: 2px 6px; border: 1px solid var(--k-border-secondary); border-radius: 6px; color: var(--k-text-tertiary); font-size: 9.5px; }
   .fg-ip__styles span.on { border-color: var(--k-text-primary); background: var(--k-text-primary); color: var(--k-bg-primary); }
@@ -415,10 +415,10 @@ const mockStyles: [string, string][] = [["light", "خطی"], ["bold", "توپر"
   }
   .fg-ipl { display: grid; gap: 10px; inline-size: min(100%, 19rem); padding: 12px; border: 1px solid var(--k-border-primary); border-radius: 16px; background: var(--k-bg-primary); box-shadow: var(--k-shadow-xl); font-size: 11px; }
   .fg-ipl__top { display: flex; align-items: center; gap: 7px; color: var(--k-text-primary); font-weight: var(--k-weight-bold); }
-  .fg-ipl__top em { margin-inline-start: auto; color: var(--k-text-quaternary); font-style: normal; font-weight: var(--k-weight-regular); font-size: 10px; }
+  .fg-ipl__top em { margin-inline-start: auto; color: var(--k-text-tertiary); font-style: normal; font-weight: var(--k-weight-regular); font-size: 10px; }
   .fg-ipl__logo { inline-size: 18px; block-size: 18px; border-radius: 6px; background: linear-gradient(135deg, var(--k-brand-500), var(--k-lajvard-600)); }
   .fg-ipl__search { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--k-border-brand); border-radius: 9px; box-shadow: var(--k-ring-brand); color: var(--k-text-primary); }
-  .fg-ipl__search { color: var(--k-text-quaternary); }
+  .fg-ipl__search { color: var(--k-text-tertiary); }
   .fg-ipl__search span { display: inline-grid; }
   .fg-ipl__search kbd { margin-inline-start: auto; padding: 0 5px; border: 1px solid var(--k-border-secondary); border-radius: 4px; font: 9.5px/16px var(--k-font-mono); }
   .fg-ipl__styles { display: flex; gap: 4px; }
@@ -463,13 +463,15 @@ const mockStyles: [string, string][] = [["light", "خطی"], ["bold", "توپر"
   .fg-steps__links a:hover { border-color: var(--k-border-brand); background: var(--k-bg-brand-subtle); }
   .fg-steps__links span { display: inline-grid; color: var(--k-text-brand); }
   .fg-path { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; justify-content: flex-end; }
-  .fg-path span { color: var(--k-text-quaternary); }
+  .fg-path span { color: var(--k-text-tertiary); }
   .fg-path .k-kbd { font-size: 10.5px; }
 
   /* ── به‌روزرسانی ── */
   .fg-update { display: grid; grid-template-columns: auto auto 1fr; gap: var(--k-space-5); align-items: center; margin: var(--k-space-5) 0; padding: var(--k-space-5); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-secondary); }
   .fg-update__main { position: relative; display: grid; justify-items: center; gap: var(--k-space-2); padding: var(--k-space-4) var(--k-space-5); border: 1.5px dashed #9747ff; border-radius: var(--k-radius-lg); background: var(--k-bg-primary); }
-  .fg-update__label { color: #9747ff; font-size: var(--k-text-xs); }
+  /* بنفش فیگما؛ روی زمینهٔ تیره کمی روشن‌تر تا خوانا باشد */
+  .fg-update__label { color: #a868ff; font-size: var(--k-text-xs); }
+  :global([data-theme="light"]) .fg-update__label { color: #9747ff; }
   .fg-update__tag { position: absolute; inset-block-start: -0.7rem; inset-inline-start: -0.7rem; padding: 1px 8px; border-radius: var(--k-radius-full); background: var(--k-bg-brand); color: var(--k-text-on-brand); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
   .fg-update__links { display: flex; gap: 6px; }
   .fg-update__links i { inline-size: 8px; block-size: 8px; border-radius: 50%; background: var(--k-border-brand); opacity: 0.35; }

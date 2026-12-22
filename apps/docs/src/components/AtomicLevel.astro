@@ -1,0 +1,39 @@
+---
+// زیر عنوان هر صفحهٔ کامپوننت: کدام لایهٔ دیزاین اتمیک است و با چه کامپوننت‌هایی نسبت دارد (از کد، data/atomic.ts)
+import { toFaDigits } from "@kashi-ui/persian";
+import LevelMark from "./LevelMark.astro";
+import { LEVELS, levelOf, partsOf, usedIn } from "../data/atomic";
+
+const path = Astro.url.pathname;
+const level = levelOf(path);
+const SHOW = 4;
+const rows = level ? [{ label: "ساخته‌شده با", items: level === "atom" ? [] : partsOf(path) }, { label: "به کار رفته در", items: usedIn(path) }].filter((r) => r.items.length) : [];
+---
+{level && (
+  <div class="lvl" data-level={level}>
+    <a class="lvl__name" href={`/docs/atomic/#${level}`}><LevelMark level={level} /><span class="k-sr-only">لایه در دیزاین اتمیک: </span>{LEVELS[level].label}</a>
+    {rows.length === 0 && <p>{LEVELS[level].text}</p>}
+    {rows.map((r) => (
+      <p>{r.label} {r.items.slice(0, SHOW).map((u, i) => <Fragment>{i > 0 && "، "}<a href={u.href}>{u.title}</a></Fragment>)}{r.items.length > SHOW && ` (+${toFaDigits(r.items.length - SHOW)})`}</p>
+    ))}
+  </div>
+)}
+
+<style>
+  .lvl { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2) var(--k-space-4); margin-block-start: var(--k-space-4); font-size: var(--k-text-sm); line-height: 1.9; }
+  .lvl[data-level="atom"] { --gl: var(--k-brand-500); }
+  .lvl[data-level="molecule"] { --gl: var(--k-lajvard-500); }
+  .lvl[data-level="organism"] { --gl: var(--k-zafaran-500); }
+  .lvl[data-level="helper"] { --gl: var(--k-shab-500); }
+  .lvl p { margin: 0; color: var(--k-text-secondary); }
+  .lvl p a { color: var(--k-text-primary); }
+  .lvl__name { display: inline-flex; align-items: center; gap: var(--k-space-2); min-block-size: 2rem; padding-inline: var(--k-space-2) var(--k-space-3); border-radius: var(--k-radius-md); background: color-mix(in srgb, var(--gl) calc(var(--gl-mix) + 6%), var(--k-bg-primary)); color: var(--k-text-primary); font-weight: var(--k-weight-semibold); text-decoration: none; }
+  .lvl__name:hover { background: color-mix(in srgb, var(--gl) calc(var(--gl-mix) + 16%), var(--k-bg-primary)); }
+  .lvl__name:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+  .lvl__name :global(.lvl-mark) { color: color-mix(in srgb, var(--gl) 70%, var(--k-text-primary)); }
+  @media (prefers-reduced-motion: no-preference) {
+    .lvl__name :global(.lvl-mark) { transition: rotate 0.7s cubic-bezier(0.16, 1, 0.3, 1); }
+    .lvl__name:hover :global(.lvl-mark) { rotate: 90deg; }
+    .lvl[data-level="molecule"] .lvl__name:hover :global(.lvl-mark) { rotate: 120deg; }
+  }
+</style>
