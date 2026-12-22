@@ -1,4 +1,4 @@
-## Unreleased
+## 0.2.1
 
 - `formatJalali` returns an empty string for dates outside the calendar's range (`0001-01-01` from some servers) instead of throwing.
 
