@@ -1,5 +1,5 @@
 import { JALALI_MONTHS, fiscalYearOf, fiscalYearRange, formatJalali, fromISODate, jalaliSeason, parseJalali, seasonRange, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
-import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, localeDigits, msg, num, setMessages, uid, keepInView } from "./base.js";
+import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, returnFocus, lang, localeDigits, msg, num, setMessages, uid, keepInView } from "./base.js";
 import type { KashiCalendar } from "./calendar.js";
 import "./calendar.js";
 
@@ -252,13 +252,17 @@ export class KashiMonthPicker extends HTMLBase {
     const t = toJalali(new Date());
     const min = this.parse(this.getAttribute("min")), max = this.parse(this.getAttribute("max"));
     const y = this.year;
-    this.innerHTML = `<div class="k-monthpicker" role="group" aria-label="${esc(this.getAttribute("label") ?? msg().monthPicker.label)}"><div class="k-monthpicker__header"><button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm" data-year="-1" aria-label="${esc(msg().monthPicker.prevYear)}"${min && y <= min.year ? " disabled" : ""}>${ARROW(false)}</button><span class="k-monthpicker__year" aria-live="polite">${f(y)}</span><button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm" data-year="1" aria-label="${esc(msg().monthPicker.nextYear)}"${max && y >= max.year ? " disabled" : ""}>${ARROW(true)}</button></div><div class="k-monthpicker__grid">${calendarNames().months.map((name, i) => `<button type="button" data-month="${i + 1}" class="k-monthpicker__month" tabindex="${this.focusMonth === i + 1 ? 0 : -1}" aria-pressed="${this.selected?.year === y && this.selected.month === i + 1}" aria-label="${name} ${f(y)}"${t.jy === y && t.jm === i + 1 ? ' aria-current="date"' : ""}${this.out(y, i + 1) ? " disabled" : ""}>${name}</button>`).join("")}</div></div>`;
+    // اگر ماه فعلی بیرون از min و max باشد، Tab به اولین ماه مجاز می‌رسد؛ وگرنه جدول دست‌نیافتنی می‌شد
+    const tabMonth = this.out(y, this.focusMonth) ? (calendarNames().months.findIndex((_, i) => !this.out(y, i + 1)) + 1 || this.focusMonth) : this.focusMonth;
+    this.innerHTML = `<div class="k-monthpicker" role="group" aria-label="${esc(this.getAttribute("label") ?? msg().monthPicker.label)}"><div class="k-monthpicker__header"><button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm" data-year="-1" aria-label="${esc(msg().monthPicker.prevYear)}"${min && y <= min.year ? " disabled" : ""}>${ARROW(false)}</button><span class="k-monthpicker__year" aria-live="polite">${f(y)}</span><button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm" data-year="1" aria-label="${esc(msg().monthPicker.nextYear)}"${max && y >= max.year ? " disabled" : ""}>${ARROW(true)}</button></div><div class="k-monthpicker__grid">${calendarNames().months.map((name, i) => `<button type="button" data-month="${i + 1}" class="k-monthpicker__month" tabindex="${tabMonth === i + 1 ? 0 : -1}" aria-pressed="${this.selected?.year === y && this.selected.month === i + 1}" aria-label="${name} ${f(y)}"${t.jy === y && t.jm === i + 1 ? ' aria-current="date"' : ""}${this.out(y, i + 1) ? " disabled" : ""}>${name}</button>`).join("")}</div></div>`;
     const name = this.getAttribute("name");
     if (name) this.insertAdjacentHTML("beforeend", `<input type="hidden" name="${esc(name)}" value="${this.value}">`);
     this.rendered = true;
     this.querySelectorAll<HTMLButtonElement>("[data-year]").forEach((b) => b.addEventListener("click", () => {
+      const held = this.contains(document.activeElement);
       this.year += Number(b.dataset.year);
       this.render();
+      if (held) returnFocus(this, `[data-year="${b.dataset.year}"]`, '[data-month][tabindex="0"]');
     }));
     const grid = this.querySelector<HTMLElement>(".k-monthpicker__grid")!;
     grid.addEventListener("click", (e) => {

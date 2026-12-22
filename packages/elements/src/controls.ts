@@ -1,5 +1,5 @@
 import { formatNumber, normalizePersian, parseNumber, toEnDigits, toFaDigits } from "@kashi-ui/persian";
-import { bool, define, digitsOf, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, uid } from "./base.js";
+import { bool, define, digitsOf, emit, esc, fieldHTML, HTMLBase, returnFocus, msg, num, setMessages, uid } from "./base.js";
 
 const REMOVE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg>';
 
@@ -386,20 +386,21 @@ export class KashiPagination extends HTMLBase {
     const n = (v: number) => (digitsOf(this) === "latin" ? String(v) : toFaDigits(v));
     const href = this.getAttribute("href");
     const focused = this.contains(document.activeElement) ? (document.activeElement as HTMLElement).dataset.to : null;
-    const item = (to: number, body: string, cls: string, { current = false, disabled = false, aria = "" } = {}) =>
+    const item = (to: number, body: string, cls: string, { current = false, disabled = false, aria = "", step = "" } = {}) =>
       href && !disabled
         ? `<a class="${cls}" href="${esc(href.replace("{page}", String(to)))}" data-to="${to}"${current ? ' aria-current="page"' : ""}${aria ? ` aria-label="${esc(aria)}"` : ""}>${body}</a>`
-        : `<button type="button" class="${cls}" data-to="${to}"${disabled ? " disabled" : ""}${current ? ' aria-current="page"' : ""}${aria ? ` aria-label="${esc(aria)}"` : ""}>${body}</button>`;
+        : `<button type="button" class="${cls}" data-to="${to}"${step ? ` data-step="${step}"` : ""}${disabled ? " disabled" : ""}${current ? ' aria-current="page"' : ""}${aria ? ` aria-label="${esc(aria)}"` : ""}>${body}</button>`;
     const summary = this.getAttribute("summary");
-    this.innerHTML = `<nav class="k-pagination" aria-label="${esc(this.getAttribute("label") ?? msg().pagination.nav)}">${item(page - 1, `${chevron("m12 5-5 5 5 5")}${esc(msg().common.prev)}`, "k-btn k-btn--secondary k-btn--sm", { disabled: page <= 1 })}${summary ? `<span class="k-pagination__summary">${esc(summary)}</span>` : ""}<ul class="k-pagination__pages" role="list">${pageRange(page, total, Number(this.getAttribute("siblings") ?? 1)).map((p) => `<li>${p === null ? '<span class="k-pagination__ellipsis" aria-hidden="true">…</span>' : item(p, n(p), "k-pagination__page", { current: p === page, aria: msg().pagination.page(n(p)) })}</li>`).join("")}</ul>${item(page + 1, `${esc(msg().common.next)}${chevron("m8 5 5 5-5 5")}`, "k-btn k-btn--secondary k-btn--sm", { disabled: page >= total })}</nav>`;
+    this.innerHTML = `<nav class="k-pagination" aria-label="${esc(this.getAttribute("label") ?? msg().pagination.nav)}">${item(page - 1, `${chevron("m12 5-5 5 5 5")}${esc(msg().common.prev)}`, "k-btn k-btn--secondary k-btn--sm", { disabled: page <= 1, step: "prev" })}${summary ? `<span class="k-pagination__summary">${esc(summary)}</span>` : ""}<ul class="k-pagination__pages" role="list">${pageRange(page, total, Number(this.getAttribute("siblings") ?? 1)).map((p) => `<li>${p === null ? '<span class="k-pagination__ellipsis" aria-hidden="true">…</span>' : item(p, n(p), "k-pagination__page", { current: p === page, aria: msg().pagination.page(n(p)) })}</li>`).join("")}</ul>${item(page + 1, `${esc(msg().common.next)}${chevron("m8 5 5 5-5 5")}`, "k-btn k-btn--secondary k-btn--sm", { disabled: page >= total, step: "next" })}</nav>`;
     this.querySelector("nav")!.addEventListener("click", (e) => {
       const b = (e.target as Element).closest<HTMLButtonElement>("button[data-to]");
       if (!b || b.disabled) return;
-      const to = Number(b.dataset.to);
+      const to = Number(b.dataset.to), step = b.dataset.step;
       this.setAttribute("page", String(to));
       emit(this, "kashi-change", { page: to });
-      // فوکوس روی شمارهٔ صفحهٔ تازه بماند
-      this.querySelector<HTMLElement>(`.k-pagination__page[data-to="${to}"]`)?.focus();
+      // «قبلی» و «بعدی» پشت‌سرهم زده می‌شوند، پس فوکوس همان‌جا می‌ماند؛ در صفحهٔ اول و آخر روی شمارهٔ صفحه
+      const page = `.k-pagination__page[data-to="${to}"]`;
+      returnFocus(this, step ? `[data-step="${step}"]` : page, page);
     });
     if (focused) this.querySelector<HTMLElement>(`[data-to="${focused}"]`)?.focus();
   }

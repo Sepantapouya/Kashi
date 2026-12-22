@@ -39,10 +39,13 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(function StatC
   const M = useMessages({ common: faCommon, stat: faStat });
   const { n } = useKashiLocale();
   const { up = M.stat.up, down = M.stat.down, flat = M.stat.flat } = labels;
+  // رشد نسبت به صفر بی‌نهایت است و درصد معناداری ندارد
+  // اول گرد، بعد جهت: تغییر ۰٫۰۴ درصدی «بدون تغییر» است، نه «۰٪ افزایش»
+  change = Number.isFinite(change) ? Math.round(change! * 10) / 10 : undefined;
   const dir = change === undefined ? null : change > 0 ? "up" : change < 0 ? "down" : "flat";
   // رنگ بر اساس خوب یا بد بودن، نه جهت
   const good = dir === "flat" ? "flat" : (dir === "up") !== Boolean(invertTrend) ? "up" : "down";
-  const pct = change === undefined ? "" : M.common.percent(n(Math.abs(Math.round(change * 10) / 10)).replace(".", M.common.decimal));
+  const pct = change === undefined ? "" : M.common.percent(n(Math.abs(change)).replace(".", M.common.decimal));
 
   return (
     <div ref={ref} className={cx("k-stat", className)} aria-busy={loading || undefined} {...rest}>

@@ -72,7 +72,10 @@ test("Persian utilities", async () => {
   assert.match((await call("kashi_persian", { action: "validate_national_id", value: "0013542419" })).text, /"valid": true/);
   assert.match((await call("kashi_persian", { action: "validate_national_id", value: "0013542418" })).text, /"valid": false/);
   assert.match((await call("kashi_persian", { action: "to_gregorian", value: "۱۴۰۵/۰۸/۱۰" })).text, /"gregorian": "2026-11-01"/);
-  assert.match((await call("kashi_persian", { action: "to_jalali", value: "2026-11-01" })).text, /آبان/);
+  assert.match((await call("kashi_persian", { action: "to_jalali", value: "2026-11-01" })).text, /۱۰ آبان/);
+  assert.match((await call("kashi_persian", { action: "format_money", value: "۱٬۲۵۰٬۰۰۰" })).text, /۱٬۲۵۰٬۰۰۰ تومان/);
+  assert.match((await call("kashi_persian", { action: "number_to_words", value: "۱۲٫۹" })).text, /دوازده/);
+  assert.ok((await call("kashi_persian", { action: "format_money", value: "متن" })).isError);
   assert.match((await call("kashi_persian", { action: "number_to_words", value: "۱۲۵۰۰" })).text, /دوازده هزار و پانصد/);
   assert.equal((await call("kashi_persian", { action: "to_gregorian", value: "نه" })).isError, true);
 });

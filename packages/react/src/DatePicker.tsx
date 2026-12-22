@@ -39,7 +39,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   {
     value, defaultValue = null, onChange, min, max, isDateDisabled, holidays, digits, yearRange,
     invalidMessage, openLabel,
-    todayLabel, calendarLabels, error, name, onBlur, placeholder, readOnly, ...rest
+    todayLabel, calendarLabels, error, name, onBlur, onKeyDown, placeholder, readOnly, ...rest
   },
   ref,
 ) {
@@ -92,6 +92,15 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     if (!sameDay(d, selected) || (d === null) !== (selected === null)) onChange?.(d);
   };
 
+  /** متن تایپ‌شده را ثبت می‌کند؛ با بیرون رفتن از فیلد و با Enter، تا فرم با مقدار قبلی ارسال نشود */
+  const settle = (typed: string) => {
+    const t = typed.trim();
+    if (!t) return commit(null);
+    const d = parseJalali(t);
+    if (d && !(min && d < min) && !(max && d > max) && !isDateDisabled?.(d)) commit(d);
+    else setInvalid(true);
+  };
+
   const close = () => {
     setOpen(false);
     button.current?.focus();
@@ -108,14 +117,12 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
         value={text}
         onChange={(e) => setText(e.target.value)}
         onBlur={(e) => {
-          const t = e.target.value.trim();
-          if (!t) commit(null);
-          else {
-            const d = parseJalali(t);
-            if (d && !(min && d < min) && !(max && d > max) && !isDateDisabled?.(d)) commit(d);
-            else setInvalid(true);
-          }
+          settle(e.target.value);
           onBlur?.(e);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Enter" && !readOnly) settle(e.currentTarget.value);
+          onKeyDown?.(e);
         }}
         error={error ?? (invalid ? invalidMessage : undefined)}
         readOnly={readOnly}

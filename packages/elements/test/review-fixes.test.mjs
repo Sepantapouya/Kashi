@@ -109,3 +109,81 @@ test("kashi-slider: min برابر max نوار NaN ندارد و مقدار ب�
   const t = mount('<kashi-slider label="s" min="0" max="100" value="150"></kashi-slider>');
   assert.doesNotMatch(t.innerHTML, /--_to:\s*1[1-9]\d%/);
 });
+
+test("kashi-number-input: «۱۲/۵» دوازده و نیم است، نه ۱۲۵", () => {
+  const num = mount('<kashi-number-input step="0.5"></kashi-number-input>');
+  type(num.querySelector("input.k-input__control"), "۱۲/۵");
+  assert.equal(num.value, 12.5);
+});
+
+test("kashi-money: مبلغ هزار تریلیونی به بالا خطا نمی‌دهد", () => {
+  const el = mount('<kashi-money value="2500000000000000" unit="rial" from="rial"></kashi-money>');
+  assert.match(el.textContent, /۲٬۵۰۰٬۰۰۰٬۰۰۰٬۰۰۰٬۰۰۰/);
+});
+
+test("kashi-money: ریال یک بار تبدیل می‌شود", () => {
+  const amount = (html) => mount(html).querySelector(".k-money__amount").textContent;
+  assert.equal(amount('<kashi-money value="1000" unit="rial"></kashi-money>'), "۱۰٬۰۰۰");
+  assert.equal(amount('<kashi-money value="1000" unit="rial" from="rial"></kashi-money>'), "۱٬۰۰۰");
+  assert.equal(amount('<kashi-money value="1000" from="rial"></kashi-money>'), "۱۰۰");
+});
+
+test("تاریخ ۰۰۰۱-۰۱-۰۱ (پیش‌فرض ‎.NET) خالی است، نه خطا", () => {
+  for (const html of ['<kashi-date value="0001-01-01T00:00:00"></kashi-date>', '<kashi-relative-time datetime="0001-01-01T00:00:00"></kashi-relative-time>', '<kashi-receipt status="success" amount="1000" date="0001-01-01T00:00:00"></kashi-receipt>']) {
+    assert.doesNotMatch(mount(html).textContent, /NaN|undefined|۶۲۰/);
+  }
+});
+
+test("kashi-event-calendar: زمان سرور با منطقهٔ زمانی به ساعت کاربر تبدیل می‌شود", () => {
+  const at = (iso) => { const d = new Date(iso); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`.replace(/\d/g, (c) => "۰۱۲۳۴۵۶۷۸۹"[c]); };
+  const html = (start) => mount(`<kashi-event-calendar date="2026-11-07" events='[{"id":"1","title":"جلسه","start":"${start}"}]'></kashi-event-calendar>`).textContent;
+  assert.match(html("2026-11-07T09:00:00Z"), new RegExp(at("2026-11-07T09:00:00Z")));
+  assert.match(html("2026-11-07T09:00:00"), /۰۹:۰۰/);
+});
+
+test("kashi-stat-card: تغییر ۰٫۰۴ درصدی «بدون تغییر» است", async () => {
+  const el = mount('<kashi-stat-card label="فروش" value="۱۰" change="0.04"></kashi-stat-card>');
+  await new Promise((r) => setTimeout(r)); // محتوای عنصر پس از خوانده‌شدن ساخته می‌شود
+  assert.match(el.textContent, /بدون تغییر/);
+  assert.doesNotMatch(el.textContent, /افزایش/);
+});
+
+test("نمودارها: بدون داده پیام «داده‌ای نیست» دارند و عدد نمی‌سازند", () => {
+  for (const t of ["bar-chart", "bar-list", "pie-chart", "proportion-bar", "line-chart"]) {
+    const el = mount(`<kashi-${t} label="فروش"></kashi-${t}>`);
+    assert.equal(el.querySelector(".k-chart__empty")?.textContent, "داده‌ای برای نمایش نیست.", t);
+    assert.doesNotMatch(el.textContent, /[۰-۹]/, t);
+  }
+  const pie = mount('<kashi-pie-chart label="سهم"></kashi-pie-chart>');
+  pie.data = [{ label: "الف", value: 0 }];
+  assert.equal(pie.querySelector(".k-pie__center strong").textContent, "۰");
+  pie.data = [];
+  assert.ok(pie.querySelector(".k-chart__empty"));
+});
+
+test("تقویم، انتخابگر ماه و صفحه‌بندی: فوکوس پس از «قبلی» و «بعدی» گم نمی‌شود", () => {
+  const press = (el, s) => { const b = el.querySelector(s); b.focus(); b.click(); return document.activeElement; };
+  const cal = mount('<kashi-calendar value="2026-11-07" min="2026-09-10"></kashi-calendar>');
+  assert.equal(press(cal, '[data-nav="prev"]').dataset.nav, "prev");
+  assert.ok(press(cal, '[data-nav="prev"]').matches(".k-calendar__day"), "در مرز min، روی روز");
+  const month = mount('<kashi-month-picker value="1405-02" min="1404-05"></kashi-month-picker>');
+  assert.equal(press(month, '[data-year="1"]').dataset.year, "1");
+  press(month, '[data-year="-1"]');
+  assert.equal(press(month, '[data-year="-1"]').dataset.month, "5", "ماه ۲ مجاز نیست؛ اولین ماه مجاز");
+  const pages = mount('<kashi-pagination page="3" total="5"></kashi-pagination>');
+  assert.equal(press(pages, '[data-step="prev"]').dataset.step, "prev");
+  assert.equal(press(pages, '[data-step="prev"]').getAttribute("aria-current"), "page");
+});
+
+test("kashi-date-range-picker: هر دو روز بازه با صفحه‌کلید انتخاب می‌شوند", () => {
+  const el = mount('<kashi-date-range-picker label="بازه" name="d"></kashi-date-range-picker>');
+  el.querySelector(".k-daterange__trigger").click();
+  document.activeElement.click();
+  assert.ok(document.activeElement.classList.contains("k-calendar__day"), "پس از روز اول");
+  key(document.activeElement, "ArrowDown");
+  document.activeElement.click();
+  assert.ok(document.activeElement.classList.contains("k-calendar__day"), "پس از روز دوم");
+  el.querySelector("[data-apply]").click();
+  const [a, b] = ["d_start", "d_end"].map((n) => new Date(el.querySelector(`input[name=${n}]`).value));
+  assert.equal((b - a) / 864e5, 7);
+});

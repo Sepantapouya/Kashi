@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { JALALI_MONTHS, toFaDigits, toJalali } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { useHeldFocus } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faMonthPicker } from "@kashi-ui/persian";
 import { ClockBoundary } from "./ClockBoundary.js";
@@ -27,6 +28,7 @@ export interface MonthPickerProps {
   labels?: { prevYear?: string; nextYear?: string };
 }
 
+const MONTHS_12 = Array.from({ length: 12 }, (_, i) => i + 1);
 const key = (m: JalaliMonth) => m.year * 12 + m.month;
 const Arrow = ({ next }: { next?: boolean }) => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-k-mirror="">
@@ -51,6 +53,7 @@ function MonthPickerView({ value, defaultValue = null, onChange, min, max, digit
   const [year, setYear] = useState(selected?.year ?? today.jy);
   const [focus, setFocus] = useState(selected?.year === year ? selected.month : today.jy === year ? today.jm : 1);
   const grid = useRef<HTMLDivElement>(null);
+  const root = useHeldFocus<HTMLDivElement>('[data-month][tabindex="0"]');
   // پس از رندر سال یا ماه تازه، فوکوس به همان ماه برود (با کیبورد)
   const pendingFocus = useRef(false);
   useEffect(() => {
@@ -60,6 +63,9 @@ function MonthPickerView({ value, defaultValue = null, onChange, min, max, digit
   }, [year, focus]);
   const f = (n: number) => (digits === "fa" ? toFaDigits(String(n)) : String(n));
   const out = (m: JalaliMonth) => (min && key(m) < key(min)) || (max && key(m) > key(max));
+
+  // ماهی که Tab به آن می‌رسد: اگر ماه فعلی بیرون از min و max باشد، اولین ماه مجاز؛ وگرنه جدول با Tab دست‌نیافتنی می‌شد
+  const tabMonth = out({ year, month: focus }) ? MONTHS_12.find((m) => !out({ year, month: m })) ?? focus : focus;
 
   const pick = (m: JalaliMonth) => {
     if (out(m)) return;
@@ -88,7 +94,7 @@ function MonthPickerView({ value, defaultValue = null, onChange, min, max, digit
   };
 
   return (
-    <div className={cx("k-monthpicker", className)} role="group" aria-label={ariaLabel}>
+    <div ref={root} className={cx("k-monthpicker", className)} role="group" aria-label={ariaLabel}>
       <div className="k-monthpicker__header">
         <button type="button" className="k-btn k-btn--tertiary k-btn--icon k-btn--sm" aria-label={prevYear} onClick={() => setYear(year - 1)} disabled={!!min && year <= min.year}><Arrow /></button>
         <span className="k-monthpicker__year" aria-live="polite">{f(year)}</span>
@@ -104,7 +110,7 @@ function MonthPickerView({ value, defaultValue = null, onChange, min, max, digit
               type="button"
               data-month={i + 1}
               className="k-monthpicker__month"
-              tabIndex={focus === i + 1 ? 0 : -1}
+              tabIndex={tabMonth === i + 1 ? 0 : -1}
               aria-pressed={isSel}
               aria-label={`${name} ${f(year)}`}
               aria-current={today.jy === year && today.jm === i + 1 ? "date" : undefined}

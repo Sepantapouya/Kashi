@@ -201,7 +201,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
             aria-autocomplete="list"
             aria-expanded={open}
             aria-controls={listId}
-            aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
+            aria-activedescendant={open && filtered[active] ? `${listId}-${active}` : undefined}
             aria-invalid={error ? true : undefined}
             aria-describedby={describedBy(inputId, hint, error)}
             autoComplete="off"

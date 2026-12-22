@@ -61,6 +61,16 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
     if (v !== current) onChange?.(v);
   };
 
+  /** متن تایپ‌شده را ثبت می‌کند؛ با بیرون رفتن از فیلد و با Enter، تا فرم با مقدار قبلی ارسال نشود */
+  const settle = (typed: string) => {
+    const t = typed.trim();
+    if (!t) return commit(null);
+    const p = parseTime(t);
+    if (!p) setInvalid("format");
+    else if (toMin(p) < lo || toMin(p) > hi) setInvalid("range");
+    else commit(p);
+  };
+
   return (
     <>
       <Input
@@ -75,14 +85,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
         error={error ?? (invalid === "range" ? rangeMessage(show(formatTime(fromMin(lo))), show(formatTime(fromMin(hi)))) : invalid ? invalidMessage : undefined)}
         onChange={(e) => setText(e.target.value)}
         onBlur={(e) => {
-          const t = e.target.value.trim();
-          if (!t) commit(null);
-          else {
-            const p = parseTime(t);
-            if (!p) setInvalid("format");
-            else if (toMin(p) < lo || toMin(p) > hi) setInvalid("range");
-            else commit(p);
-          }
+          settle(e.target.value);
           onBlur?.(e);
         }}
         onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
@@ -93,7 +96,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
             // به نزدیک‌ترین گام بعدی یا قبلی می‌پرد
             const next = e.key === "ArrowUp" ? Math.floor(m / step) * step + step : Math.ceil(m / step) * step - step;
             commit(fromMin(Math.min(hi, Math.max(lo, next))));
-          }
+          } else if (e.key === "Enter") settle(e.currentTarget.value);
           onKeyDown?.(e);
         }}
         {...rest}

@@ -6,7 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faNotifications } from "@kashi-ui/persian";
 import { Popover } from "./Popover.js";
-import { headingTag, type HeadingLevel } from "./utils.js";
+import { headingTag, type HeadingLevel, validDate } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface NotificationItem {
@@ -60,12 +60,14 @@ function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, 
   const N = M.notifications;
   const [tab, setTab] = useState<"all" | "unread">("all");
   const unread = items.filter((x) => !x.read).length;
+  // اعلانی که زمانش خراب است ته فهرست می‌آید و بی‌زمان نشان داده می‌شود
+  const ms = (t: Date) => validDate(t)?.getTime() ?? 0;
   const list = tab === "unread" ? items.filter((x) => !x.read) : items;
   const ref = now ?? new Date();
   const today = day(ref);
   const groups: [string, NotificationItem[]][] = [[N.today, []], [N.yesterday, []], [N.earlier, []]];
-  for (const it of [...list].sort((a, b) => b.time.getTime() - a.time.getTime())) {
-    const d = day(it.time);
+  for (const it of [...list].sort((a, b) => ms(b.time) - ms(a.time))) {
+    const d = validDate(it.time) ? day(it.time) : 0;
     groups[d >= today ? 0 : d >= today - 86_400_000 ? 1 : 2][1].push(it);
   }
 
@@ -106,7 +108,7 @@ function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, 
                         {/* خوانده‌نشده بودن فقط با نقطهٔ رنگی دیده می‌شد؛ صفحه‌خوان آن را در نام خود اعلان می‌شنود */}
                         {!it.read && <span className="k-sr-only"> {N.unreadDot}</span>}
                         {it.body && <span className="k-notif__body">{it.body}</span>}
-                        <time className="k-notif__time" dateTime={it.time.toISOString()}>{formatRelative(it.time, { now: ref, locale, digits })}</time>
+                        {validDate(it.time) && <time className="k-notif__time" dateTime={it.time.toISOString()}>{formatRelative(it.time, { now: ref, locale, digits })}</time>}
                       </span>
                     </>
                   );
