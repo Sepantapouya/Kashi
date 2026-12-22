@@ -90,6 +90,7 @@ export {
 export { KashiDigitsInput } from "./inputs.js";
 /** زبان متن‌های داخلی همهٔ عنصرها: setLocale("en") */
 export { setLocale } from "./base.js";
+export { openAsSheet, closeSheet, SHEET_QUERY } from "./base.js";
 export { faMessages, enMessages } from "@kashi-ui/persian";
 export type { KashiMessages, KashiMessagesInput, KashiLocale } from "@kashi-ui/persian";
 export type { ToastOptions, ToastTone } from "./toast.js";

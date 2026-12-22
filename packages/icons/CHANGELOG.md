@@ -1,5 +1,13 @@
 # @kashi-ui/icons
 
+## 2.38.0
+
+No changes in this release.
+
+## 2.37.2
+
+No changes in this release.
+
 ## 2.37.1
 
 No changes in this release.

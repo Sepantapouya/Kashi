@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/react",
-  "version": "2.37.1",
+  "version": "2.38.0",
   "description": "کامپوننت‌های React دیزاین‌سیستم کاشی",
   "type": "module",
   "main": "./dist/index.js",
@@ -24,7 +24,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "peerDependencies": {
-    "@kashi-ui/css": "^2.37.1",
+    "@kashi-ui/css": "^2.38.0",
     "react": ">=18"
   },
   "devDependencies": {
@@ -61,7 +61,7 @@
     }
   },
   "dependencies": {
-    "@kashi-ui/bank-logos": "^2.37.1",
-    "@kashi-ui/persian": "^2.37.1"
+    "@kashi-ui/bank-logos": "^2.38.0",
+    "@kashi-ui/persian": "^2.38.0"
   }
 }
