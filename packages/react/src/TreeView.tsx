@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
@@ -70,9 +71,10 @@ export const treeArrowKeys = (el: Element) => {
  * درخت پوشه‌ها یا دسته‌بندی‌ها با الگوی Tree در WAI-ARIA:
  * ↑↓ حرکت، → و ← (در RTL برعکس) باز و بسته کردن، Home/End، Enter یا Space انتخاب.
  */
-export function TreeView({ items, selected, defaultSelected = null, onSelect, expanded, defaultExpanded = [], onExpandedChange, "aria-label": ariaLabel, className }: TreeViewProps) {
+export function TreeView({ items: itemsProp, selected, defaultSelected = null, onSelect, expanded, defaultExpanded = [], onExpandedChange, "aria-label": ariaLabel, className }: TreeViewProps) {
+  const items = arr(itemsProp);
   const [innerSel, setInnerSel] = useState(defaultSelected);
-  const [innerExp, setInnerExp] = useState(defaultExpanded);
+  const [innerExp, setInnerExp] = useState(() => arr(defaultExpanded));
   const sel = selected !== undefined ? selected : innerSel;
   const exp = expanded ?? innerExp;
   const [focusId, setFocusId] = useState<string | null>(null);

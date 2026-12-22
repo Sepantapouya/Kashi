@@ -134,7 +134,7 @@ export function RichTextEditor({
   const area = useRef<HTMLDivElement>(null);
   const bar = useRef<HTMLDivElement>(null);
   const saved = useRef<Range | null>(null);
-  const [html, setHtml] = useState(() => sanitizeRichText(value ?? defaultValue));
+  const [html, setHtml] = useState(() => sanitizeRichText(value ?? defaultValue ?? ""));
   // محتوای اولیه یک بار (و در رندر سرور) نوشته می‌شود؛ بعد از آن DOM دست خود کاربر است
   const initial = useRef(html);
   const [text, setText] = useState("");
@@ -243,6 +243,12 @@ export function RichTextEditor({
     }
   };
 
+  const applyLink = () => {
+    setLinkOpen(false);
+    if (/^(https?:\/\/|mailto:)\S+$/i.test(url.trim())) exec("createLink", url.trim());
+    else area.current?.focus();
+  };
+
   const buttons = tools.filter((t) => t !== "|");
   const onBarKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
@@ -293,32 +299,31 @@ export function RichTextEditor({
           })}
         </div>
         {linkOpen && (
-          <form
-            className="k-rte__link"
-            onSubmit={(e) => {
-              e.preventDefault();
-              setLinkOpen(false);
-              if (/^(https?:\/\/|mailto:)\S+$/i.test(url.trim())) exec("createLink", url.trim());
-            }}
-          >
+          // form نیست: ارسالش به فرم والد حباب می‌زد و افزودن پیوند، فرم صفحه را هم ارسال می‌کرد
+          <div className="k-rte__link">
             <input
               className="k-rte__link-input"
-              type="url"
+              type="text"
+              inputMode="url"
+              enterKeyHint="done"
               dir="ltr"
               aria-label={R.linkUrl}
               value={url}
               autoFocus
               onChange={(e) => setUrl(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Escape") {
+                if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                  e.preventDefault();
+                  applyLink();
+                } else if (e.key === "Escape") {
                   e.preventDefault();
                   setLinkOpen(false);
                   area.current?.focus();
                 }
               }}
             />
-            <button type="submit" className="k-btn k-btn--primary k-btn--xs">{R.apply}</button>
-          </form>
+            <button type="button" onClick={applyLink} className="k-btn k-btn--primary k-btn--xs">{R.apply}</button>
+          </div>
         )}
         <div
           ref={area}

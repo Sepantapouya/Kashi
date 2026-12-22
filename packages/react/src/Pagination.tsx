@@ -109,9 +109,11 @@ export function Pagination({
             </label>
           )}
           {jumper && onChange && (
-            <form
+            // form نیست: صفحه‌بندی داخل فرم کاربر، فرم تودرتو می‌ساخت و پریدن به صفحه، فرم او را هم ارسال می‌کرد
+            <div
               className="k-pagination__tool"
-              onSubmit={(e) => {
+              onKeyDown={(e) => {
+                if (e.key !== "Enter" || e.nativeEvent.isComposing) return;
                 e.preventDefault();
                 const to = Number(toEnDigits(jumpText).replace(/\D/g, ""));
                 if (to >= 1 && to <= total) onChange(to);
@@ -120,9 +122,9 @@ export function Pagination({
             >
               <label className="k-pagination__tool">
                 <span>{jump}</span>
-                <span className="k-input k-input--sm k-pagination__jump"><input className="k-input__control" inputMode="numeric" dir="ltr" value={jumpText} placeholder={n(page)} aria-label={M.pagination.jumpRange(jump, n(1), n(total))} onChange={(e) => setJumpText(e.target.value)} /></span>
+                <span className="k-input k-input--sm k-pagination__jump"><input className="k-input__control" inputMode="numeric" enterKeyHint="go" dir="ltr" value={jumpText} placeholder={n(page)} aria-label={M.pagination.jumpRange(jump, n(1), n(total))} onChange={(e) => setJumpText(e.target.value)} /></span>
               </label>
-            </form>
+            </div>
           )}
         </div>
       )}

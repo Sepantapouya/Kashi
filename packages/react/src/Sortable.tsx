@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { move, useFlip } from "./dnd.js";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { useIsomorphicLayoutEffect, arr } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { MoveMenu } from "./MoveMenu.js";
 import { faSortable } from "@kashi-ui/persian";
@@ -42,7 +42,8 @@ const Grip = () => (
  * فاصلهٔ دوباره برای رها کردن و Escape برای لغو. هر حرکت برای صفحه‌خوان اعلام می‌شود.
  * کلیک یا لمس دستگیره (بدون کشیدن) منوی «یکی بالاتر، یکی پایین‌تر، اول، آخر» را باز می‌کند (WCAG 2.5.7).
  */
-export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem, "aria-label": ariaLabel, disabled, className }: SortableListProps<T>) {
+export function SortableList<T>({ items: itemsProp, getId, getLabel, onReorder, renderItem, "aria-label": ariaLabel, disabled, className }: SortableListProps<T>) {
+  const items = arr(itemsProp);
   const M = useMessages({ sortable: faSortable });
   const { n } = useKashiLocale();
   const S = M.sortable;
@@ -142,6 +143,10 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
   const releaseRef = useRef(release);
   releaseRef.current = release;
 
+  // اگر وسط کشیدن صفحه عوض شود، شنونده‌های window برداشته می‌شوند و onReorder پس از بسته شدن صدا نمی‌خورد
+  const detach = useRef<(() => void) | null>(null);
+  useEffect(() => () => detach.current?.(), []);
+
   // رویدادها روی window گوش داده می‌شوند، نه روی دستگیره: موردی که جابه‌جا می‌شود در DOM جابه‌جا می‌شود و
   // مرورگر pointer capture را پس می‌گیرد؛ وگرنه رها کردن بیرون از دستگیره کشیدن را نیمه‌کاره می‌گذاشت
   const onPointerDown = (e: PointerEvent<HTMLButtonElement>, item: T) => {
@@ -176,6 +181,12 @@ export function SortableList<T>({ items, getId, getLabel, onReorder, renderItem,
     window.addEventListener("pointermove", move, { passive: false });
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", onCancel);
+    detach.current = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", onCancel);
+      drag.current = null;
+    };
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, item: T) => {

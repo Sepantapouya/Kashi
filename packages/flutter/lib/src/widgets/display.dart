@@ -173,6 +173,9 @@ class _KashiTabsState extends State<KashiTabs> {
 
   @override
   Widget build(BuildContext context) {
+    // no tabs yet, or an index left over from a longer list, must not throw
+    if (widget.tabs.isEmpty) return const SizedBox.shrink();
+    final index = widget.index.clamp(0, widget.tabs.length - 1);
     final k = context.kashi, m = KashiMetrics.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final v = widget.variant, sm = widget.size == KashiTabsSize.sm;
@@ -187,7 +190,7 @@ class _KashiTabsState extends State<KashiTabs> {
     final over = widget.overflow && !widget.block;
 
     Widget tab(int i) {
-      final t = widget.tabs[i], selected = i == widget.index;
+      final t = widget.tabs[i], selected = i == index;
       return KashiPressable(
         key: _keys[i],
         focusNode: _nodes[i],
@@ -261,7 +264,7 @@ class _KashiTabsState extends State<KashiTabs> {
     final Widget row = over ? KashiOverflowRow(
       count: widget.tabs.length,
       gap: gap,
-      keep: widget.index,
+      keep: index,
       signature: Object.hashAll([MediaQuery.textScalerOf(context), widget.size, widget.variant, m.density, for (final t in widget.tabs) ...[t.label, t.badge, t.icon]]),
       onVisible: (v) => _visible = v,
       item: tab,
@@ -277,7 +280,7 @@ class _KashiTabsState extends State<KashiTabs> {
     );
     final indicator = _Indicator(
       stackKey: _stack,
-      targetKey: _keys[widget.index.clamp(0, widget.tabs.length - 1)],
+      targetKey: _keys[index],
       line: line,
       builder: (r) => line
           ? Align(alignment: Alignment.bottomCenter, child: Container(height: KashiSpace.s0_5, decoration: BoxDecoration(color: k.borderBrand, borderRadius: BorderRadius.circular(KashiSpace.s0_5))))
@@ -309,7 +312,7 @@ class _KashiTabsState extends State<KashiTabs> {
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       Semantics(container: true, explicitChildNodes: true, child: list),
       const SizedBox(height: KashiSpace.s4),
-      KeyedSubtree(key: ValueKey(widget.index), child: panels[widget.index]),
+      KeyedSubtree(key: ValueKey(index), child: panels[index]),
     ]);
   }
 }

@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useEffect, useLayoutEffect, useRef, useState, type ElementType, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { Drawer } from "./Drawer.js";
@@ -52,8 +53,9 @@ const useIsoLayout = typeof window === "undefined" ? useEffect : useLayoutEffect
  * و در گوشی منوی کشو با همان پیوندها. با اسکرول سایه می‌گیرد.
  */
 export function Navbar({
-  brand, brandHref = "/", links = [], actions, sticky = true, variant = "line", centered, floating, transparent, collapseBelow = "md", menuFooter, linkAs, "aria-label": ariaLabel, className,
+  brand, brandHref = "/", links: linksProp = [], actions, sticky = true, variant = "line", centered, floating, transparent, collapseBelow = "md", menuFooter, linkAs, "aria-label": ariaLabel, className,
 }: NavbarProps) {
+  const links = arr(linksProp);
   const M = useMessages({ navbar: faNavbar });
   const label = ariaLabel ?? M.navbar.label;
   const A = linkAs ?? "a";

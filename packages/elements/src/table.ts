@@ -1,3 +1,4 @@
+import { toList } from "./parts.js";
 import { formatNumber, normalizePersian, parseNumber, toFaDigits, toXlsx, type XlsxCell } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, msg, num, uid } from "./base.js";
 import { cellNumber } from "./controls.js";
@@ -50,7 +51,7 @@ export class KashiDataTable extends HTMLBase {
     return this.cols ?? [];
   }
   set columns(c: TableColumn[]) {
-    this.cols = c;
+    this.cols = toList(c);
     if (this.isConnected && this.data) this.setup();
   }
   /** ردیف‌ها در حالت JavaScript */

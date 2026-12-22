@@ -1,3 +1,4 @@
+import { toList } from "./parts.js";
 import {
   PLATE_LETTERS, plateColor, plateLetterFromKey, plateLetterLabel, fixKeyboardLayout, fixPersianText, formatNumber, formatPlate, formatTime, isValidPlate, looksLikeWrongLayout,
   onlyDigits, parseTime, plateType, toFaDigits, type Plate, type Time, type KashiMessages, matchRange } from "@kashi-ui/persian";
@@ -64,7 +65,7 @@ export class KashiMultiSelect extends HTMLBase {
     return this.list ?? [];
   }
   set options(o: ComboboxOption[]) {
-    this.list = [...o];
+    this.list = toList(o);
     if (this.box) this.paint();
   }
   /** مقدار گزینه‌های انتخاب‌شده */
@@ -73,7 +74,7 @@ export class KashiMultiSelect extends HTMLBase {
   }
   set value(v: string[]) {
     this.valueSet = true;
-    this.chosen = [...v];
+    this.chosen = toList(v);
     if (this.box) this.paint();
   }
 
@@ -256,7 +257,7 @@ export class KashiSlider extends HTMLBase {
     return this.hasAttribute("range");
   }
   private readValue(v: string | null) {
-    const parts = (v ?? "").split(/[,،]/).map((s) => Number(s.trim())).filter((n) => !Number.isNaN(n) && String(n) !== "");
+    const parts = (v ?? "").split(/[,،]/).filter((s) => s.trim() !== "").map((s) => Number(s.trim())).filter(Number.isFinite);
     if (this.isRange) [this.lo, this.hi] = [parts[0] ?? this.min, parts[1] ?? this.max];
     else [this.lo, this.hi] = [this.min, parts[0] ?? this.min];
   }
@@ -316,6 +317,8 @@ export class KashiChipGroup extends HTMLBase {
   static slotted = true;
   static observedAttributes = ["label", "single", "name"];
   private built = false;
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private pending: string[] | null = null;
 
   connectedCallback() {
     afterParse(() => this.isConnected && !this.built && this.build());
@@ -331,7 +334,12 @@ export class KashiChipGroup extends HTMLBase {
     return [...this.querySelectorAll<HTMLButtonElement>('.k-chip[aria-pressed="true"]')].map((b) => b.dataset.value ?? "");
   }
   set value(v: string[]) {
-    this.querySelectorAll<HTMLButtonElement>(".k-chip").forEach((b) => b.setAttribute("aria-pressed", String(v.includes(b.dataset.value ?? ""))));
+    const on = toList<string>(v);
+    if (!this.built) {
+      this.pending = on;
+      return;
+    }
+    this.querySelectorAll<HTMLButtonElement>(".k-chip").forEach((b) => b.setAttribute("aria-pressed", String(on.includes(b.dataset.value ?? ""))));
     this.sync(false);
   }
 
@@ -357,6 +365,7 @@ export class KashiChipGroup extends HTMLBase {
       b.setAttribute("aria-pressed", String(on));
       this.sync(true);
     });
+    if (this.pending) this.value = this.pending;
     this.sync(false);
   }
   private sync(fire: boolean) {

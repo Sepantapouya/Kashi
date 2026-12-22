@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { parseNumber } from "@kashi-ui/persian";
 import type { XlsxCell } from "@kashi-ui/persian";
@@ -98,10 +99,12 @@ function compareCells(x: unknown, y: unknown, dir: 1 | -1 = 1): number {
 
 /** جدول داده با مرتب‌سازی (aria-sort)، انتخاب ردیف‌ها و حالت خالی */
 export function DataTable<T extends Record<string, unknown>>({
-  columns, rows, getRowId, caption, description, hideCaption, selectable, selected, onSelectedChange,
+  columns: columnsProp, rows: rowsProp, getRowId, caption, description, hideCaption, selectable, selected, onSelectedChange,
   sort, defaultSort = null, onSortChange, empty, compact, striped, stickyHeader, maxHeight, loading, onRowClick, footer, virtual,
   onCellEdit, exportable, labels = {}, classNames = {}, className,
 }: DataTableProps<T>) {
+  const columns = arr(columnsProp);
+  const rows = arr(rowsProp);
   const id = useId();
   const [innerSort, setInnerSort] = useState<SortState>(defaultSort);
   const [innerSel, setInnerSel] = useState<string[]>([]);
@@ -281,7 +284,7 @@ export function DataTable<T extends Record<string, unknown>>({
               </th>
             )}
             {columns.map((c) => {
-              const s = activeSort?.key === c.key ? activeSort.direction : undefined;
+              const s = activeSort && activeSort.key === c.key ? activeSort.direction : undefined;
               return (
                 <th key={c.key} ref={(el) => { heads.current.set(c.key, el); }} scope="col" aria-sort={c.sortable ? (s ?? "none") : undefined} className={cx(cellCls(c), pinCls(c), classNames.header) || undefined} style={c.width || c.pin ? { inlineSize: c.width, ...pinStyle(c) } : undefined}>
                   {c.sortable ? <button type="button" className="k-table__sort" onClick={() => setSort(c.key)}>{c.header}</button> : c.header}
@@ -336,7 +339,7 @@ export function DataTable<T extends Record<string, unknown>>({
                   {columns.map((c) => {
                     const content = c.render ? c.render(r) : Number.isNaN(r[c.key]) ? null : (r[c.key] as ReactNode);
                     const editHere = canEdit(c, r);
-                    const isEditing = editing?.row === rid && editing.key === c.key;
+                    const isEditing = editing !== null && editing.row === rid && editing.key === c.key;
                     const ck = `${rid}:${c.key}`;
                     return (
                       <td key={c.key} className={cx(cellCls(c), pinCls(c), editHere && "k-table__cell--editable") || undefined} style={pinStyle(c)}>

@@ -1429,7 +1429,7 @@ export const PersianInputDemo = () => {
       <Chips single aria-label="نوع فیلد" options={(Object.keys(PERSIAN_INPUT_LABELS) as PersianInputKind[]).map((k) => ({ value: k, label: PERSIAN_INPUT_LABELS[k] }))} value={[kind]} onChange={(v) => { if (v[0]) { setKind(v[0] as PersianInputKind); setOut(""); } }} />
       <PersianInput
         key={kind}
-        {...({ kind, defaultValue: SAMPLES[kind], onValueChange: (v: unknown, ok?: boolean) => setOut(`${v ?? ""}${ok === undefined ? "" : ok ? " · معتبر" : " · نامعتبر"}`) } as never)}
+        {...({ kind, defaultValue: SAMPLES[kind], [kind === "time" || kind === "plate" ? "onChange" : "onValueChange"]: (v: unknown, ok?: boolean) => setOut(`${v ?? ""}${ok === undefined ? "" : ok ? " · معتبر" : " · نامعتبر"}`) } as never)}
       />
       <Out>{out ? `مقدار: ${out}` : `kind="${kind}"`}</Out>
     </div>

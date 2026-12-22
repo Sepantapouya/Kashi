@@ -1,0 +1,70 @@
+// باگ‌هایی که با دادن ورودی خراب و مقدار پیش از اتصال به هر وب کامپوننت پیدا شدند
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { mount } from "./setup.mjs";
+import "../dist/index.js";
+
+const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
+
+test("خانهٔ null در فهرست داده کنار می‌رود و بقیه نشان داده می‌شوند", async () => {
+  for (const [tag, prop, item, sel] of [
+    ["kashi-description-list", "items", { label: "نام", value: "عطیه" }, "dt"],
+    ["kashi-timeline", "items", { title: "ثبت شد" }, "li"],
+    ["kashi-stepper", "steps", { title: "نشانی" }, "li"],
+    ["kashi-tree-view", "items", { id: "a", label: "پوشه" }, "[role=treeitem]"],
+  ]) {
+    const el = mount(`<${tag} label="x"></${tag}>`);
+    await tick();
+    el[prop] = [null, item, undefined];
+    await tick();
+    assert.equal(el.querySelectorAll(sel).length, 1, tag);
+  }
+});
+
+test("داده‌ای که هنوز نرسیده (undefined یا null) خطا نمی‌دهد", async () => {
+  for (const [tag, prop] of [["kashi-description-list", "items"], ["kashi-timeline", "items"], ["kashi-data-table", "rows"], ["kashi-transfer-list", "items"], ["kashi-tree-view", "items"], ["kashi-gantt", "tasks"]]) {
+    const el = mount(`<${tag} label="x"></${tag}>`);
+    await tick();
+    for (const v of [undefined, null, []]) assert.doesNotThrow(() => { el[prop] = v; }, `${tag}.${prop} = ${v}`);
+  }
+});
+
+test("مقداری که پیش از اتصال داده شده می‌ماند (Vue و Svelte همین کار را می‌کنند)", async () => {
+  const build = (html, set) => {
+    const box = document.createElement("div");
+    box.innerHTML = html;
+    const el = box.firstElementChild;
+    customElements.upgrade?.(el);
+    set(el);
+    document.body.append(el);
+    return el;
+  };
+  const chips = build('<kashi-chip-group label="دسته"><button data-value="a">الف</button><button data-value="b">ب</button></kashi-chip-group>', (e) => { e.value = ["b"]; });
+  await tick();
+  assert.deepEqual(chips.value, ["b"]);
+  const range = build('<kashi-price-range label="قیمت" min="0" max="1000"></kashi-price-range>', (e) => { e.value = [200, 600]; });
+  await tick();
+  assert.deepEqual(range.value, [200, 600]);
+});
+
+test("kashi-code-block: بازهٔ عظیم highlight-lines صفحه را قفل نمی‌کند", async () => {
+  const t = Date.now();
+  const el = mount('<kashi-code-block highlight-lines="2-99999999999">الف\nب\nپ</kashi-code-block>');
+  await tick();
+  assert.ok(Date.now() - t < 1000);
+  assert.match(el.textContent, /پ/);
+});
+
+test("kashi-gantt: تاریخ 0001-01-01 دات‌نت ده‌ها هزار گره نمی‌سازد", async () => {
+  const el = mount(`<kashi-gantt label="برنامه" tasks='[{"id":"a","name":"طراحی","start":"0001-01-01","end":"2026-05-05"},{"id":"b","name":"ساخت","start":"2026-05-01","end":"2026-05-05"}]'></kashi-gantt>`);
+  await tick();
+  assert.ok(el.querySelectorAll("*").length < 2000);
+  assert.match(el.textContent, /ساخت/);
+});
+
+test("سهمیهٔ صفر «۰ از ۰» است، نه «۰ از ۱۰۰» و نه پرشده", () => {
+  const el = mount('<kashi-meter label="پیامک" value="0" max="0"></kashi-meter>');
+  assert.equal(el.querySelector(".k-meter__value").textContent.trim(), "۰ از ۰");
+  assert.equal(el.querySelector(".k-meter").dataset.status, "ok");
+  assert.doesNotMatch(el.innerHTML, /NaN|Infinity/);
+});

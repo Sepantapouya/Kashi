@@ -3,7 +3,7 @@
 import { useId, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { formatNumber } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { finite, useIsomorphicLayoutEffect } from "./utils.js";
+import { finite, useIsomorphicLayoutEffect, arr } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faChart, faCommon } from "@kashi-ui/persian";
 
@@ -38,7 +38,7 @@ function niceTicks(max: number, count = 4): number[] {
 
 /** دادهٔ ناقص (NaN یا بدون value) صفر رسم می‌شود، مثل وب‌کامپوننت؛ وگرنه کل نمودار ناپدید می‌شد */
 const cleanPoints = <P extends { value: number }>(list: P[]): P[] => list.map((p) => ({ ...p, value: finite(p.value) }));
-const cleanSeries = (list: LineSeries[]): LineSeries[] => list.map((s) => ({ ...s, values: s.values.map(finite) }));
+const cleanSeries = (list: LineSeries[]): LineSeries[] => list.map((s) => ({ ...s, values: (s.values ?? []).map(finite) }));
 
 export interface TipRow { name?: string; value: string; color?: string }
 /** راهنمای شناور مشترک نمودارها؛ x و y نسبت به ظرف نمودار */
@@ -134,12 +134,13 @@ function barLabelStep(bars: Element | null): number {
 }
 
 /** نمودار ستونی؛ تک‌سری یا انباشته تا چهار سری. با موس یا Tab روی هر ستون مقدار دقیق نمایش داده می‌شود */
-export function BarChart({ title, data, series, labels, format, labelMax = true, height, className, loading, emptyMessage }: BarChartProps) {
+export function BarChart({ title, data: dataProp, series: seriesProp, labels, format, labelMax = true, height, className, loading, emptyMessage }: BarChartProps) {
+  const series = seriesProp && arr(seriesProp);
   const T = useChartText();
   const M = T.M;
   format ??= T.fmt;
   const id = useId();
-  data = data && cleanPoints(data);
+  const data = dataProp && cleanPoints(arr(dataProp));
   const stacked = series && cleanSeries(series.slice(0, 4));
   const cats = stacked ? labels ?? [] : (data ?? []).map((d) => d.label);
   const totals = cats.map((_, i) => (stacked ? stacked.reduce((n, s) => n + (s.values[i] ?? 0), 0) : data![i].value));
@@ -237,12 +238,12 @@ export interface BarListProps {
 }
 
 /** میله‌های افقی برای رتبه‌بندی با نام‌های بلند، مثل پربازدیدترین صفحه‌ها */
-export function BarList({ title, data, format, className, loading, emptyMessage }: BarListProps) {
+export function BarList({ title, data: dataProp, format, className, loading, emptyMessage }: BarListProps) {
   const T = useChartText();
   const M = T.M;
   format ??= T.fmt;
   const id = useId();
-  data = cleanPoints(data);
+  const data = cleanPoints(arr(dataProp));
   const max = Math.max(1, ...data.map((d) => d.value));
   const total = data.reduce((n, d) => n + d.value, 0) || 1;
   const share = (v: number) => T.pct(v, total);
@@ -290,7 +291,8 @@ export interface ProportionBarProps {
 }
 
 /** سهم هر بخش از کل در یک میلهٔ افقی، مثل منبع ورود کاربران؛ جایگزین خواناتر نمودار دایره‌ای */
-export function ProportionBar({ title, data, percent = true, format, className, loading, emptyMessage }: ProportionBarProps) {
+export function ProportionBar({ title, data: dataProp, percent = true, format, className, loading, emptyMessage }: ProportionBarProps) {
+  const data = arr(dataProp);
   const T = useChartText();
   const M = T.M;
   format ??= T.fmt;
@@ -356,7 +358,8 @@ export interface PieChartProps {
  * نمودار دایره‌ای یا دونات تا پنج بخش، با فاصلهٔ کوچک بین بخش‌ها، راهنمای درصد و جدول هم‌ارز.
  * برای مقایسهٔ دقیق بخش‌ها ProportionBar خواناتر است.
  */
-export function PieChart({ title, data, variant = "donut", format, totalLabel, size = 176, className, loading, emptyMessage }: PieChartProps) {
+export function PieChart({ title, data: dataProp, variant = "donut", format, totalLabel, size = 176, className, loading, emptyMessage }: PieChartProps) {
+  const data = arr(dataProp);
   const T = useChartText();
   const M = T.M;
   format ??= T.fmt;
@@ -453,8 +456,8 @@ export interface SparklineProps {
 }
 
 /** خط روند کوچک برای کارت آمار و جدول؛ بدون محور، فقط شکل روند */
-export function Sparkline({ values, "aria-label": ariaLabel, tone = "brand", area = true, className }: SparklineProps) {
-  values = values.map(finite);
+export function Sparkline({ values: valuesProp, "aria-label": ariaLabel, tone = "brand", area = true, className }: SparklineProps) {
+  const values = (valuesProp ?? []).map(finite);
   const hi = Math.max(...values), lo = Math.min(...values);
   // حداقل دامنه ۲۵٪ مقدار تا تغییر کوچک، زیگزاگ بزرگ دیده نشود
   const span = Math.max(hi - lo, Math.abs(hi) * 0.25) || 1;
@@ -496,7 +499,9 @@ export interface LineChartProps {
  * نمودار خطی تا چهار سری: خط ۲ پیکسلی، برچسب نام در انتهای هر خط،
  * راهنمای عمودی با موس و ←→ روی کیبورد، و جدول هم‌ارز برای صفحه‌خوان.
  */
-export function LineChart({ title, labels, series, format, area, height, className, loading, emptyMessage }: LineChartProps) {
+export function LineChart({ title, labels: labelsProp, series: seriesProp, format, area, height, className, loading, emptyMessage }: LineChartProps) {
+  const labels = labelsProp ?? [];
+  const series = arr(seriesProp);
   const T = useChartText();
   const M = T.M;
   format ??= T.fmt;

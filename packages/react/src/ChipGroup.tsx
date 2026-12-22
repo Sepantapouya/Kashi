@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useState, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
@@ -32,8 +33,9 @@ const Check = () => (
 );
 
 /** چیپ‌های فیلتر روشن و خاموش‌شونده، مثل دسته‌بندی‌ها یا وضعیت سفارش */
-export function ChipGroup({ options, value, defaultValue = [], onChange, single, readOnly, "aria-label": ariaLabel, className }: ChipGroupProps) {
-  const [inner, setInner] = useState(defaultValue);
+export function ChipGroup({ options: optionsProp, value, defaultValue = [], onChange, single, readOnly, "aria-label": ariaLabel, className }: ChipGroupProps) {
+  const options = arr(optionsProp);
+  const [inner, setInner] = useState(() => arr(defaultValue));
   const current = value ?? inner;
   const toggle = (v: string) => {
     if (readOnly) return;

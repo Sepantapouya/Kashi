@@ -34,7 +34,7 @@ const words = (s: string) => s.match(/\S+\s*|\s+/g) ?? [];
  */
 export function StreamingText({ text, streaming = false, speed, onDone, cursor = true, as: Tag = "p", className }: StreamingTextProps) {
   const M = useMessages({ streaming: faStreaming });
-  const all = words(text);
+  const all = words(text ?? "");
   const [shown, setShown] = useState(() => (speed && !reduced() ? 0 : all.length));
   // کلمه‌هایی که پیش از این دیده شده‌اند انیمیشن نمی‌گیرند
   const seen = useRef(speed ? 0 : all.length);

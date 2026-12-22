@@ -1,3 +1,4 @@
+import { toList } from "./parts.js";
 import { matchRange, persianMatch } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, svg, syncHidden, uid, sel, lang } from "./base.js";
 
@@ -71,7 +72,7 @@ export class KashiCascader extends HTMLBase {
     return this.list ?? [];
   }
   set options(v: CascaderOption[]) {
-    this.list = v;
+    this.list = toList(v);
     this.loaded = {};
     if (this.rendered) this.sync();
   }

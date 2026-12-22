@@ -103,3 +103,26 @@ test("آرایه‌ها به شکل property می‌رسند (options)", async (
 });
 
 test.after(() => rmSync(out, { recursive: true, force: true }));
+
+test("bind:value که به undefined برگردد عنصر را پاک می‌کند، ولی undefinedِ آغازین مقدار خود عنصر را نگه می‌دارد", async () => {
+  const src = `<script>
+    import C from "../src/components/KashiInput.svelte";
+    let { start } = $props();
+    let v = $state(start);
+    export const set = (x) => { v = x; };
+  </script><C bind:value={v} label="نام" />`;
+  const file = join(out, "test/Host.svelte.js");
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, compile(src, { filename: "Host.svelte", generate: "client", runes: true }).js.code.replace(/(from\s+["'][^"']+)\.svelte(["'])/g, "$1.svelte.js$2"));
+  const { default: Host } = await import(pathToFileURL(file).href);
+  const target = document.createElement("div");
+  document.body.replaceChildren(target);
+  const app = mount(Host, { target, props: { start: "عطیه" } });
+  flushSync();
+  const el = target.firstElementChild;
+  assert.equal(el.value, "عطیه");
+  app.set(undefined);
+  flushSync();
+  assert.equal(el.value, "");
+  unmount(app);
+});

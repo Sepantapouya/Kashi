@@ -3,7 +3,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { formatNumber, faActivityRings } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { finite } from "./utils.js";
+import { finite, arr } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 
 export interface ActivityRing {
@@ -34,7 +34,8 @@ export interface ActivityRingsProps {
 const COLORS = ["var(--k-chart-1)", "var(--k-chart-2)", "var(--k-chart-3)", "var(--k-chart-4)"];
 
 /** حلقه‌های هم‌مرکز پیشرفت برای دو تا چهار هدف هم‌زمان؛ مقدارها در راهنما به‌صورت متن هم هستند */
-export function ActivityRings({ rings, "aria-label": ariaLabel, children, legend = "side", size, className }: ActivityRingsProps) {
+export function ActivityRings({ rings: ringsProp, "aria-label": ariaLabel, children, legend = "side", size, className }: ActivityRingsProps) {
+  const rings = arr(ringsProp);
   const M = useMessages({ activityRings: faActivityRings });
   const { digits } = useKashiLocale();
   const w = rings.length > 3 ? 8 : 10;

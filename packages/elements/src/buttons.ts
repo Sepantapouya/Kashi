@@ -102,6 +102,8 @@ export class KashiButtonGroup extends HTMLBase {
   static slotted = true;
   static observedAttributes = ["label", "toggle"];
   private box: HTMLDivElement | null = null;
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private pending: string[] | null = null;
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected) return;
@@ -112,6 +114,7 @@ export class KashiButtonGroup extends HTMLBase {
         this.box.append(...this.childNodes);
         this.append(this.box);
         this.box.addEventListener("click", (e) => this.onClick(e));
+        if (this.pending) this.press(this.pending);
       }
       this.update();
     });
@@ -128,8 +131,11 @@ export class KashiButtonGroup extends HTMLBase {
     return this.getAttribute("toggle") === "multiple" ? on : (on[0] ?? "");
   }
   set value(v: string | string[]) {
-    const list = Array.isArray(v) ? v : [v];
-    afterParse(() => this.box && this.buttons.forEach((b) => b.setAttribute("aria-pressed", String(list.includes(b.dataset.value ?? "")))));
+    this.pending = Array.isArray(v) ? v : [v];
+    if (this.box) this.press(this.pending);
+  }
+  private press(list: string[]) {
+    this.buttons.forEach((b) => b.setAttribute("aria-pressed", String(list.includes(b.dataset.value ?? b.textContent?.trim() ?? ""))));
   }
   private update() {
     const label = this.getAttribute("label");

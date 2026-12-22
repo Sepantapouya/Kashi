@@ -155,13 +155,17 @@ export class KashiListItem extends HTMLBase {
   private panel: HTMLDivElement | null = null;
   private drag: { x: number; y: number; from: number; dx: number; on: boolean } | null = null;
   private swallow = false;
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private wantOpen = false;
   private timer: ReturnType<typeof setTimeout> | undefined;
 
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected) return;
-      if (!this.row) this.build();
+      const first = !this.row;
+      if (first) this.build();
       this.update();
+      if (first && this.wantOpen) this.reveal(true);
     });
   }
   disconnectedCallback() {
@@ -177,7 +181,8 @@ export class KashiListItem extends HTMLBase {
     return this.hasAttribute("data-open");
   }
   set open(v: boolean) {
-    this.reveal(v);
+    this.wantOpen = !!v;
+    if (this.row) this.reveal(!!v);
   }
 
   private build() {

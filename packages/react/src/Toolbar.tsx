@@ -3,7 +3,7 @@
 import { createContext, forwardRef, useContext, useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { rovingKeyDown, syncRoving } from "./roving.js";
-import { fitRow, useIsomorphicLayoutEffect } from "./utils.js";
+import { fitRow, useIsomorphicLayoutEffect, arr } from "./utils.js";
 import { useMessages } from "./KashiProvider.js";
 import { faOverflow } from "@kashi-ui/persian";
 
@@ -171,7 +171,8 @@ const isItem = (e: MenubarEntry): e is MenubarItem => e !== "separator";
  * ← و → بین منوها (در RTL برعکس)، ↓ یا Enter منو را باز می‌کند و ↑ از آخر؛ وقتی منویی باز است، ← و →
  * منوی کناری را باز می‌کنند. Esc منو را می‌بندد و فوکوس را به عنوانش برمی‌گرداند؛ Tab از نوار بیرون می‌رود.
  */
-export function Menubar({ menus, "aria-label": label, className }: MenubarProps) {
+export function Menubar({ menus: menusProp, "aria-label": label, className }: MenubarProps) {
+  const menus = arr(menusProp).map((m) => (Array.isArray(m.items) ? m : { ...m, items: [] }));
   const id = useId();
   const [open, setOpen] = useState<number | null>(null);
   const [active, setActive] = useState(0);

@@ -30,9 +30,12 @@ export function Meter({ label, value, max = 100, warning = max * 0.8, critical =
   const { n, digits: D } = useKashiLocale();
   format ??= (x: number) => formatNumber(Math.round(x * 100) / 100, { digits: D });
   const { ok = M.meter.ok, warning: warnText = M.meter.warning, critical: critText = M.meter.critical, of } = labels;
+  // سهمیهٔ صفر (max=0) پیش‌تر «NaN٪» می‌داد
+  const share = (x: number) => (max > 0 ? Math.min(100, Math.max(0, finite((x / max) * 100))) : 0);
   const v = Math.min(max, Math.max(0, finite(value)));
-  const status = v >= critical ? "critical" : v >= warning ? "warning" : "ok";
-  const pct = Math.round((v / max) * 100);
+  // بدون سقف، «۰ از ۰» پر نیست؛ وضعیت فقط وقتی معنا دارد که سقفی باشد
+  const status = max > 0 && v >= critical ? "critical" : max > 0 && v >= warning ? "warning" : "ok";
+  const pct = Math.round(share(v));
   const text = { ok, warning: warnText, critical: critText }[status];
   return (
     <div className={cx("k-meter", className)} data-status={status}>
@@ -51,7 +54,7 @@ export function Meter({ label, value, max = 100, warning = max * 0.8, critical =
         aria-label={typeof label === "string" ? label : undefined}
       >
         <span className="k-meter__fill" style={{ inlineSize: `${pct}%` }} />
-        <span className="k-meter__mark" style={{ insetInlineStart: `${(warning / max) * 100}%` }} aria-hidden="true" />
+        <span className="k-meter__mark" style={{ insetInlineStart: `${share(warning)}%` }} aria-hidden="true" />
       </div>
       <p className="k-meter__status" aria-hidden="true">
         <Icon d={status === "ok" ? "m5 10.5 3.2 3L15 7" : "M10 3 2.5 16.5h15ZM10 8v4M10 14.5h.01"} />

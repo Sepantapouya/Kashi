@@ -315,3 +315,17 @@ export function useHeldFocus<T extends HTMLElement>(selector?: string) {
   });
   return root;
 }
+
+const EMPTY: never[] = [];
+const cleaned = new WeakMap<object, unknown[]>();
+/**
+ * فهرست داده‌ای که از سرور می‌آید: هنوز نرسیده (undefined یا null) فهرست خالی است و خانه‌های null کنار می‌روند؛
+ * پیش‌تر هر دو کل صفحهٔ React را سفید می‌کردند. آرایهٔ سالم همان مرجع می‌ماند تا memoها بی‌دلیل اجرا نشوند.
+ */
+export function arr<T>(v: readonly T[] | null | undefined): T[] {
+  if (!Array.isArray(v)) return EMPTY;
+  if (!v.some((x) => x == null)) return v as T[];
+  let out = cleaned.get(v);
+  if (!out) cleaned.set(v, (out = v.filter((x) => x != null)));
+  return out as T[];
+}

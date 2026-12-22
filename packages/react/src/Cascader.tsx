@@ -5,7 +5,7 @@ import { faCascader, faCommon, persianMatch } from "@kashi-ui/persian";
 import { highlight } from "./Combobox.js";
 import { Field, describedBy } from "./Field.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
-import { mergeRefs } from "./utils.js";
+import { mergeRefs, arr } from "./utils.js";
 
 export interface CascaderOption {
   value: string;
@@ -82,11 +82,12 @@ export function resolveCascaderPath(options: CascaderOption[], values: string[],
  */
 export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cascader(
   {
-    label, hint, error, options, value, defaultValue = null, onChange, loadChildren, changeOnSelect = false, searchable = true,
+    label, hint, error, options: optionsProp, value, defaultValue = null, onChange, loadChildren, changeOnSelect = false, searchable = true,
     levelLabels, displayRender, placeholder, emptyMessage, required, disabled, readOnly, name, id, className, "aria-label": ariaLabel,
   },
   ref,
 ) {
+  const options = arr(optionsProp);
   const M = useMessages({ cascader: faCascader, common: faCommon });
   const { n: N, locale } = useKashiLocale();
   // ویرگول صفحه‌خوان میان بخش‌های مسیر، به زبان رابط

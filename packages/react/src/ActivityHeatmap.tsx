@@ -21,7 +21,8 @@ export interface ActivityHeatmapProps {
 
 
 /** نقشهٔ فعالیت سالانه با ماه‌های شمسی؛ هفته از شنبه شروع می‌شود */
-export function ActivityHeatmap({ data, year: yearProp, label, unit, className }: ActivityHeatmapProps) {
+export function ActivityHeatmap({ data: dataProp, year: yearProp, label, unit, className }: ActivityHeatmapProps) {
+  const data = dataProp ?? {};
   // سال بیرون از بازهٔ تقویم پیش‌تر RangeError می‌داد و کل صفحه را می‌انداخت
   const year = yearProp !== undefined && isValidJalaliDate(yearProp, 1, 1) ? yearProp : toJalali(new Date()).jy;
   const M = useMessages({ heatmap: faHeatmap });

@@ -5,7 +5,7 @@ import { formatJalali, formatNumber, numberToWords } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faInvoice } from "@kashi-ui/persian";
-import { headingTag, type HeadingLevel } from "./utils.js";
+import { headingTag, type HeadingLevel, arr } from "./utils.js";
 
 export interface InvoiceParty {
   name: string;
@@ -87,9 +87,10 @@ export interface InvoiceProps {
  * مبلغ به حروف و جای مهر و امضا. برای چاپ و PDF آماده است (‎@media print‎): «چاپ» مرورگر و «ذخیره به PDF».
  */
 export function Invoice({
-  variant = "official", number, date, validUntil, taxId, seller, buyer, items, vatRate = 10, currency = "rial",
+  variant = "official", number, date, validUntil, taxId, seller, buyer, items: itemsProp, vatRate = 10, currency = "rial",
   notes, logo, signatures = true, printButton = true, footer, headingLevel, className,
 }: InvoiceProps) {
+  const items = arr(itemsProp);
   const H = headingTag(headingLevel, 2);
   const H2 = headingTag(headingLevel, 2, 1);
   const M = useMessages({ invoice: faInvoice });
@@ -102,7 +103,8 @@ export function Invoice({
   const hasDiscount = items.some((i) => i.discount);
   const titleId = useId();
 
-  const party = (title: string, p: InvoiceParty) => (
+  // پیش‌نویس ممکن است هنوز فروشنده یا خریدار نداشته باشد
+  const party = (title: string, p: InvoiceParty = { name: "" }) => (
     <section className="k-invoice__party" aria-label={title}>
       <H2 className="k-invoice__party-title">{title}</H2>
       <dl className="k-invoice__dl">
@@ -130,8 +132,8 @@ export function Invoice({
       </header>
 
       <div className="k-invoice__parties">
-        {party(I.seller, seller)}
-        {party(I.buyer, buyer)}
+        {party(I.seller, seller ?? undefined)}
+        {party(I.buyer, buyer ?? undefined)}
       </div>
 
       <div className="k-invoice__table-wrap" role="region" tabIndex={0} aria-label={I.description}>

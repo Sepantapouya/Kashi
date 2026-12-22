@@ -548,6 +548,8 @@ export class KashiNotificationCenter extends KashiNotificationList {
   private panel!: HTMLDivElement;
   private last = -1;
   private key = uid("kashi-notif");
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private wantOpen = false;
   protected mount(root: HTMLElement) {
     const anchor = document.createElement("span");
     anchor.className = "k-popover-anchor";
@@ -556,6 +558,7 @@ export class KashiNotificationCenter extends KashiNotificationList {
     this.panel = anchor.querySelector<HTMLDivElement>("[role=dialog]")!;
     this.panel.firstElementChild!.append(root);
     this.replaceChildren(anchor);
+    if (this.wantOpen) queueMicrotask(() => this.isConnected && this.show());
     this.bell.addEventListener("click", () => (this.open ? this.close(false) : this.show()));
     this.panel.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
@@ -575,6 +578,7 @@ export class KashiNotificationCenter extends KashiNotificationList {
     return !!this.panel && !this.panel.hidden;
   }
   set open(v: boolean) {
+    this.wantOpen = !!v;
     if (v) this.show();
     else this.close(false);
   }

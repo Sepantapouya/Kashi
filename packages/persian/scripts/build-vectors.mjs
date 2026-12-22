@@ -154,7 +154,7 @@ export function buildVectors() {
   const makeIban = (bban22) => `IR${pad(98 - mod97(bban22 + "182700"))}${bban22}`;
   const ibanBanks = [];
   for (let c = 0; c < 1000; c++) if (P.getBankByIban(`IR00${pad(c, 3)}`)) ibanBanks.push(pad(c, 3));
-  const ibans = ["", "IR12", "IR", "ir", "IR062960000000100324200001", "IR 06 2960 0000 0010 0324 2000 01", "XX062960000000100324200001", "062960000000100324200001"];
+  const ibans = ["", "IR12", "IR", "ir", "IR062960000000100324200001", "IR 06 2960 0000 0010 0324 2000 01", "\u{200e}IR062960000000100324200001\u{200f}", "IR06\u{200c}2960000000100324200001", "\u{2066}IR062960000000100324200001\u{2069}", "XX062960000000100324200001", "062960000000100324200001"];
   for (const code of [...ibanBanks, "000", "999"]) {
     const iban = makeIban(code + digits(19));
     ibans.push(iban, iban.toLowerCase(), iban.slice(2), iban.slice(0, -1) + ((Number(iban.at(-1)) + 1) % 10));

@@ -47,7 +47,8 @@ function mod97(numeric: string): number {
 
 /** اعتبارسنجی شماره شبا (IBAN ایران): IR + ۲۴ رقم با رقم‌های کنترل ISO 13616 */
 export function isValidIban(value: string): boolean {
-  const raw = toEnDigits(value).toUpperCase().replace(/[\s-]/g, "");
+  // نویسه‌های نامرئی (نیم‌فاصله، نشانه‌های جهت) همراه شبای کپی‌شده از صفحهٔ فارسی یا پیام‌رسان می‌آیند
+  const raw = toEnDigits(value).toUpperCase().replace(/[\s\-\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069]/g, "");
   const digits = raw.startsWith("IR") ? raw.slice(2) : raw;
   if (!/^\d{24}$/.test(digits)) return false;
   // I=18، R=27؛ دو حرف و رقم‌های کنترل به انتهای شماره منتقل می‌شوند

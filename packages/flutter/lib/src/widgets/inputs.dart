@@ -11,6 +11,18 @@ import 'controls.dart' show kashiLine;
 import 'fields.dart';
 import 'shared.dart';
 
+/// A field drawn by its parent box: the theme's own border, fill and padding must not show inside it.
+const _bare = InputDecoration(
+  isCollapsed: true,
+  filled: false,
+  border: InputBorder.none,
+  enabledBorder: InputBorder.none,
+  focusedBorder: InputBorder.none,
+  disabledBorder: InputBorder.none,
+  errorBorder: InputBorder.none,
+  focusedErrorBorder: InputBorder.none,
+);
+
 /// One choice in a [KashiSelect].
 class KashiOption<T> {
   const KashiOption(this.value, this.label, {this.disabled = false});
@@ -498,7 +510,7 @@ class _KashiOtpState extends State<KashiOtp> with SingleTickerProviderStateMixin
                     autofillHints: const [AutofillHints.oneTimeCode],
                     showCursor: false,
                     enableInteractiveSelection: false,
-                    decoration: const InputDecoration.collapsed(hintText: null),
+                    decoration: _bare,
                     inputFormatters: [_OtpFormatter(widget.length)],
                     onChanged: (v) {
                       setState(() {});
@@ -544,7 +556,7 @@ class KashiNumberInput extends StatefulWidget {
 }
 
 class _KashiNumberInputState extends State<KashiNumberInput> {
-  late num? _v = widget.value;
+  late num? _v = _given;
   late final TextEditingController _c = TextEditingController(text: _show(_v));
   final _node = FocusNode();
   bool _hover = false;
@@ -564,8 +576,8 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
   @override
   void didUpdateWidget(KashiNumberInput old) {
     super.didUpdateWidget(old);
-    if (widget.value != old.value && widget.value != _v) {
-      _v = widget.value;
+    if (widget.value != old.value && _given != _v) {
+      _v = _given;
       _c.text = _show(_v);
     }
   }
@@ -577,10 +589,24 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
     super.dispose();
   }
 
+  /// NaN and infinity (0/0 from an API) are "no value"
+  num? get _given => widget.value?.isFinite ?? false ? widget.value : null;
+
   String _show(num? n) {
     if (n == null) return '';
     final s = widget.thousands ? formatNumber(n.toInt(), persianDigits: false) : '$n';
     return widget.persianDigits ? toFaDigits(s).replaceAll(',', '٬') : s;
+  }
+
+  /// typed text to a number: Persian digits, «٫» or "." for decimals; more digits than an int holds become a double
+  static num? _parse(String raw) {
+    final t = toEnDigits(raw).replaceAll('٫', '.').replaceAll('−', '-').replaceAll(RegExp(r'[^0-9.\-]'), '');
+    final neg = t.startsWith('-');
+    final parts = t.replaceAll('-', '').split('.');
+    final whole = parts.first, frac = parts.skip(1).join();
+    if (whole.isEmpty && frac.isEmpty) return null;
+    final n = num.parse('${whole.isEmpty ? '0' : whole}${frac.isEmpty ? '' : '.$frac'}');
+    return neg ? -n : n;
   }
 
   num _clamp(num n) => math.min(widget.max ?? double.infinity, math.max(widget.min ?? -double.infinity, n));
@@ -624,8 +650,9 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
         child: Semantics(
           slider: true,
           value: _show(_v),
-          increasedValue: _show(_clamp((_v ?? 0) + widget.step)),
-          decreasedValue: _show(_clamp((_v ?? 0) - widget.step)),
+          // an empty field has no value to compare with; Flutter asserts on one without the other
+          increasedValue: _v == null ? '' : _show(_clamp(_v! + widget.step)),
+          decreasedValue: _v == null ? '' : _show(_clamp(_v! - widget.step)),
           onIncrease: () => _bump(1),
           onDecrease: () => _bump(-1),
           child: MouseRegion(
@@ -654,11 +681,9 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
                     textDirection: TextDirection.ltr,
                     keyboardType: const TextInputType.numberWithOptions(signed: true, decimal: true),
                     style: body,
-                    decoration: const InputDecoration.collapsed(hintText: null).copyWith(filled: false),
+                    decoration: _bare,
                     onChanged: (raw) {
-                      final neg = RegExp(r'^\s*[-−]').hasMatch(raw);
-                      final d = onlyDigits(raw);
-                      _set(d.isEmpty ? null : (neg ? -1 : 1) * int.parse(d), text: false);
+                      _set(_parse(raw), text: false);
                     },
                   ),
                 ),
@@ -734,10 +759,16 @@ class _KashiRangeSliderState extends State<KashiRangeSlider> {
   int? _drag;
   final _focus = [false, false];
 
-  num _snap(num v) => (((v - widget.min) / widget.step).round() * widget.step + widget.min).clamp(widget.min, widget.max);
+  num get _max => math.max(widget.min, widget.max);
+
+  /// a broken value sits on the nearest end instead of throwing
+  num _in(num v, num fallback) => (v.isNaN ? fallback : v).clamp(widget.min, _max);
+  (num, num) get _values => (_in(widget.values.$1, widget.min), _in(widget.values.$2, _max));
+
+  num _snap(num v) => widget.step > 0 ? (((v - widget.min) / widget.step).round() * widget.step + widget.min).clamp(widget.min, _max) : _in(v, widget.min);
 
   void _move(int which, num v) {
-    var (lo, hi) = widget.values;
+    var (lo, hi) = _values;
     v = _snap(v);
     if (which == 0) {
       lo = math.min(v, hi);
@@ -751,8 +782,8 @@ class _KashiRangeSliderState extends State<KashiRangeSlider> {
   Widget build(BuildContext context) {
     final k = context.kashi, m = KashiMetrics.of(context), s = KashiStrings.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
-    final (lo, hi) = widget.values;
-    final span = (widget.max - widget.min) == 0 ? 1 : widget.max - widget.min;
+    final (lo, hi) = _values;
+    final span = _max - widget.min == 0 ? 1 : _max - widget.min;
     final enabled = widget.onChanged != null;
     final names = widget.labels ?? (s.sliderFrom, s.sliderTo);
     String fmt(num v) => widget.semanticFormat?.call(v) ?? '$v';
@@ -905,8 +936,11 @@ class _KashiPriceRangeState extends State<KashiPriceRange> {
   void _commit(int which) {
     final (lo, hi) = widget.values;
     final d = onlyDigits(_c[which].text);
-    var n = ((d.isEmpty ? 0 : int.parse(d)) / widget.step).round() * widget.step;
-    n = n.clamp(widget.min, widget.max);
+    final top = math.max(widget.min, widget.max);
+    // more than 18 digits does not fit an int: take the top of the range
+    var n = d.isEmpty ? 0 : int.tryParse(d) ?? top;
+    if (widget.step > 0) n = (n / widget.step).round() * widget.step;
+    n = n.clamp(widget.min, top);
     final next = which == 0 ? (math.min(n, hi), hi) : (lo, math.max(n, lo));
     widget.onChanged?.call(next);
     _c[0].text = _fmt(next.$1);
@@ -944,11 +978,11 @@ class _KashiPriceRangeState extends State<KashiPriceRange> {
                     textDirection: TextDirection.ltr,
                     keyboardType: TextInputType.number,
                     style: m.text(KashiText.body, color: widget.enabled ? k.textPrimary : k.textQuaternary).copyWith(fontWeight: KashiWeight.semibold),
-                    decoration: const InputDecoration.collapsed(hintText: null).copyWith(filled: false),
+                    decoration: _bare,
                     onSubmitted: (_) => _commit(which),
                     onChanged: (raw) {
                       final d = onlyDigits(raw);
-                      final shown = d.isEmpty ? '' : _fmt(int.parse(d));
+                      final shown = d.isEmpty ? '' : _fmt(int.tryParse(d) ?? math.max(widget.min, widget.max));
                       _c[which].value = TextEditingValue(text: shown, selection: TextSelection.collapsed(offset: shown.length));
                     },
                   ),

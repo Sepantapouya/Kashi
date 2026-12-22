@@ -56,7 +56,8 @@ def iban_digits(value: str) -> str:
     return only_digits(value)[:24]
 
 
-_IBAN_STRIP = re.compile(f"[{WS_CLASS[1:-1]}-]")
+# نویسه‌های نامرئی همراه شبای کپی‌شده از صفحهٔ فارسی یا پیام‌رسان می‌آیند
+_IBAN_STRIP = re.compile(f"[{WS_CLASS[1:-1]}\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069-]")
 
 
 def is_valid_iban(value: str) -> bool:

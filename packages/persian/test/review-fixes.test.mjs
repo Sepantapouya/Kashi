@@ -16,7 +16,7 @@ test("formatMoney فشرده: گرد شدن به مقیاس بزرگ‌تر می
   assert.equal(P.formatMoney(999_999_999, { compact: true }), "۱ میلیارد تومان");
   assert.equal(P.formatMoney(999_999_999_999, { compact: true }), "۱ همت");
   // ریال «همت» ندارد، پس در میلیارد می‌ماند
-  assert.equal(P.formatMoney(999_999_999_999, { unit: "rial", from: "rial", compact: true }), "۱۰۰۰ میلیارد ریال");
+  assert.equal(P.formatMoney(999_999_999_999, { unit: "rial", from: "rial", compact: true }), "۱٬۰۰۰ میلیارد ریال");
   assert.equal(P.formatMoney(999_999, { compact: true, locale: "en" }), "1 million Toman");
   assert.equal(P.formatMoney(999_949, { compact: true }), "۹۹۹٫۹۵ هزار تومان");
 });

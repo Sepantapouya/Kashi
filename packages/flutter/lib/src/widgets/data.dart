@@ -213,9 +213,13 @@ class _KashiDataTableState<T> extends State<KashiDataTable<T>> {
     return '${neg ? '-' : ''}$int${parts.length > 1 ? '.${parts[1]}' : ''}';
   }
 
+  /// 0 or a negative page size means no paging
+  int? get _size => (widget.pageSize ?? 0) > 0 ? widget.pageSize : null;
+
   List<T> _sorted() {
     final s = _effectiveSort;
     if (s == null) return widget.rows;
+    if (widget.columns.isEmpty) return widget.rows;
     final c = widget.columns.firstWhere((c) => c.key == s.key, orElse: () => widget.columns.first);
     Comparable<Object?>? key(T r) => c.sortValue?.call(r) ?? (c.value?.call(r) as Comparable<Object?>?);
     final list = [...widget.rows];
@@ -231,10 +235,11 @@ class _KashiDataTableState<T> extends State<KashiDataTable<T>> {
   Widget build(BuildContext context) {
     final k = context.kashi, m = KashiMetrics.of(context), str = KashiStrings.of(context);
     final rtl = Directionality.of(context) == TextDirection.rtl;
+    if (widget.columns.isEmpty) return const SizedBox.shrink();
     final all = _sorted();
-    final pages = widget.pageSize == null ? 1 : math.max(1, (all.length / widget.pageSize!).ceil());
+    final pages = _size == null ? 1 : math.max(1, (all.length / _size!).ceil());
     final page = _page.clamp(1, pages);
-    final rows = widget.pageSize == null ? all : all.skip((page - 1) * widget.pageSize!).take(widget.pageSize!).toList();
+    final rows = _size == null ? all : all.skip((page - 1) * _size!).take(_size!).toList();
     final py = widget.compact ? KashiSpace.s2 : KashiSpace.s3;
     const px = KashiSpace.s6;
     final line = KashiFontSize.sm * m.textScale * KashiLeading.normal;
@@ -285,7 +290,7 @@ class _KashiDataTableState<T> extends State<KashiDataTable<T>> {
       TableRow(decoration: BoxDecoration(color: k.bgMuted, border: Border(bottom: rule)), children: head),
     ];
     if (widget.loading) {
-      for (var i = 0; i < (widget.pageSize ?? 3); i++) {
+      for (var i = 0; i < (_size ?? 3); i++) {
         tableRows.add(TableRow(
           decoration: BoxDecoration(border: Border(bottom: rule)),
           children: [
@@ -333,7 +338,7 @@ class _KashiDataTableState<T> extends State<KashiDataTable<T>> {
         if (isEmpty) widget.empty ?? Padding(padding: const EdgeInsets.all(KashiSpace.s6), child: Center(child: Text(str.tableEmpty, style: kashiLine(m, KashiText.bodySm, line, color: k.textTertiary)))),
       ]),
     );
-    if (widget.pageSize == null || pages <= 1) return Semantics(container: true, label: widget.caption, child: frame);
+    if (_size == null || pages <= 1) return Semantics(container: true, label: widget.caption, child: frame);
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       Semantics(container: true, label: widget.caption, child: frame),
       const SizedBox(height: KashiSpace.s4),

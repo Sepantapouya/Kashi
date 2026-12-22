@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   coerceRuleValue, createFilterRule, describeFilter, emptyFilter, faCommon, faFilter, faMoney, filterId, fromISODate, isFilterGroup, normalizeFilter, operatorArity,
@@ -58,8 +59,9 @@ function mapGroup(g: FilterGroup, id: string, fn: (g: FilterGroup) => FilterGrou
  * مقدار یک شیء سادهٔ JSON است؛ matchFilter از @kashi-ui/persian (یا همین پکیج) ردیف‌های DataTable را با آن فیلتر می‌کند.
  */
 export function FilterBuilder({
-  fields, value, defaultValue, onChange, maxDepth = 2, showSummary = true, symbols = false, disabled, name, id, className, "aria-label": ariaLabel,
+  fields: fieldsProp, value, defaultValue, onChange, maxDepth = 2, showSummary = true, symbols = false, disabled, name, id, className, "aria-label": ariaLabel,
 }: FilterBuilderProps) {
+  const fields = arr(fieldsProp);
   const M = useMessages({ filter: faFilter, common: faCommon, money: faMoney });
   const { n: N, locale, digits } = useKashiLocale();
   const auto = useId();

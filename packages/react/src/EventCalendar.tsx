@@ -5,7 +5,7 @@ import { faCommon, faEventCalendar, formatJalali, getIranHoliday, jalaliMonthLen
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { SegmentedControl } from "./SegmentedControl.js";
-import { validDate } from "./utils.js";
+import { validDate, arr } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
 export type EventTone = "brand" | "success" | "warning" | "error" | "info" | "neutral";
@@ -72,9 +72,11 @@ export function EventCalendar(props: EventCalendarProps) {
 }
 
 function EventCalendarView({
-  events, view: viewProp, defaultView = "month", onViewChange, date: dateProp, defaultDate, onDateChange, selected, onDateClick, onEventClick,
+  events: eventsProp, view: viewProp, defaultView = "month", onViewChange, date: dateProp, defaultDate, onDateChange, selected, onDateClick, onEventClick,
   maxPerDay = 3, holidays = true, hours = [8, 20], now: nowProp, headingLevel = 2, className,
 }: EventCalendarProps) {
+  // رویداد بی‌تاریخ یا با تاریخ نامعتبر جایی در تقویم ندارد
+  const events = useMemo(() => arr(eventsProp).filter((e) => validDate(e.start)), [eventsProp]);
   const M = useMessages({ common: faCommon, eventCalendar: faEventCalendar });
   const E = M.eventCalendar;
   const { locale, digits, n, weekdays, weekdaysShort, months } = useKashiLocale();

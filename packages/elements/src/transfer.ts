@@ -1,3 +1,4 @@
+import { toList } from "./parts.js";
 import { matchRange, persianMatch } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, svg, uid } from "./base.js";
 
@@ -64,7 +65,7 @@ export class KashiTransferList extends HTMLBase {
     return this.list ?? [];
   }
   set items(v: TransferItem[]) {
-    this.list = v;
+    this.list = toList(v);
     if (this.rendered) this.render();
   }
   /** کلید موردهای فهرست دوم، به ترتیب */

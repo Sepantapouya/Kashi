@@ -105,7 +105,7 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
         />
         {Array.from({ length }, (_, i) => (
           <span key={i} style={{ display: "contents" }}>
-            {groupAfter && i === groupAfter && <span className="k-otp__sep" aria-hidden="true" />}
+            {!!groupAfter && i === groupAfter && <span className="k-otp__sep" aria-hidden="true" />}
             <span className="k-otp__slot" aria-hidden="true" data-filled={code[i] ? "" : undefined} data-active={i === active ? "" : undefined}>
               {code[i] ? d(code[i]) : ""}
             </span>

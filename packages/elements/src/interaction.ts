@@ -1,5 +1,5 @@
 import { afterParse, define, emit, esc, fitRow, HTMLBase, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
-import { jsonAttr } from "./parts.js";
+import { jsonAttr, toList } from "./parts.js";
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([disabled])';
 
@@ -336,7 +336,7 @@ export class KashiMenubar extends HTMLBase {
     return this.data ?? jsonAttr<MenubarMenuData[]>(this, "menus", []).filter((m) => m && typeof m === "object").map((m) => (Array.isArray(m.items) ? m : { ...m, items: [] }));
   }
   set menus(v: MenubarMenuData[]) {
-    this.data = v;
+    this.data = toList(v);
     if (this.built) this.render();
   }
 
@@ -658,7 +658,7 @@ export class KashiToc extends HTMLBase {
   }
   set items(v: { id: string; label: string; level?: number }[]) {
     this.given = true;
-    this.list = v.map((x) => ({ ...x, level: x.level ?? 1 }));
+    this.list = toList<{ id: string; label: string; level?: number }>(v).map((x) => ({ ...x, level: x.level ?? 1 }));
     if (this.built) this.render();
   }
   private scan() {

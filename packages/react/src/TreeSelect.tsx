@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from "react";
 import { faCommon, faTreeSelect, persianMatch } from "@kashi-ui/persian";
 import { Badge } from "./Badge.js";
@@ -123,10 +124,11 @@ export function treeCheckedValue(items: TreeSelectNode[], leaves: ReadonlySet<st
  * فوکوس در فیلد می‌ماند: ↑↓ حرکت، ← (در RTL) باز کردن یا رفتن به زیرشاخه، → بستن یا رفتن به والد، Enter انتخاب یا تیک، Esc بستن.
  */
 export function TreeSelect({
-  label, hint, error, items, multiple = false, value, defaultValue = null, onChange, checkStrategy = "child", selectableParents = true,
+  label, hint, error, items: itemsProp, multiple = false, value, defaultValue = null, onChange, checkStrategy = "child", selectableParents = true,
   loadChildren, defaultExpanded = [], searchable = true, maxTags, placeholder, emptyMessage, required, disabled, readOnly, name, id, className,
   "aria-label": ariaLabel,
 }: TreeSelectProps) {
+  const items = arr(itemsProp);
   const M = useMessages({ treeSelect: faTreeSelect, common: faCommon });
   const { n: N } = useKashiLocale();
   placeholder ??= M.treeSelect.placeholder;
@@ -139,7 +141,7 @@ export function TreeSelect({
   const values: string[] = multiple ? (Array.isArray(current) ? current : current ? [current] : []) : current && !Array.isArray(current) ? [current] : [];
   const [loaded, setLoaded] = useState<Record<string, TreeSelectNode[]>>({});
   const [busy, setBusy] = useState<string | null>(null);
-  const [expanded, setExpanded] = useState<string[]>(defaultExpanded);
+  const [expanded, setExpanded] = useState<string[]>(() => arr(defaultExpanded));
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [activeId, setActiveId] = useState<string | null>(null);

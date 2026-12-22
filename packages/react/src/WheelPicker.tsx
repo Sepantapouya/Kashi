@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { formatTime, jalaliMonthLength, parseTime, toGregorian, toISODate, toJalali, faWheel } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { validDate } from "./utils.js";
+import { validDate, arr } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
@@ -41,19 +41,20 @@ export interface WheelPickerProps {
  * چرخ انتخاب برای گوشی: هر ستون با انگشت می‌چرخد و روی نزدیک‌ترین گزینه می‌ایستد.
  * هر ستون یک spinbutton است: ↑↓ یکی، PageUp/PageDown پنج‌تا، Home/End اول و آخر، و ← → بین ستون‌ها.
  */
-export function WheelPicker({ columns, value, onChange, "aria-label": label, visible = 5, separator, disabled, dir, className }: WheelPickerProps) {
+export function WheelPicker({ columns: columnsProp, value, onChange, "aria-label": label, visible = 5, separator, disabled, dir, className }: WheelPickerProps) {
+  const columns = arr(columnsProp);
   return (
     <div className={cx("k-wheels", className)} role="group" aria-label={label} aria-disabled={disabled || undefined} dir={dir} style={visible !== 5 ? ({ "--k-wheel-visible": visible } as CSSProperties) : undefined}>
       {columns.map((c, i) => [
         i > 0 && separator ? <span key={`${c.key}-s`} className="k-wheels__separator" aria-hidden="true">{separator}</span> : null,
-        <Wheel key={c.key} column={c} value={value[c.key]} disabled={disabled} onPick={(v) => onChange({ ...value, [c.key]: v })} />,
+        <Wheel key={c.key} column={c} value={value?.[c.key]} disabled={disabled} onPick={(v) => onChange({ ...value, [c.key]: v })} />,
       ])}
     </div>
   );
 }
 
 function Wheel({ column, value, disabled, onPick }: { column: WheelColumn; value: string; disabled?: boolean; onPick: (v: string) => void }) {
-  const { options, label } = column;
+  const { label } = column, options = arr(column.options);
   const root = useRef<HTMLDivElement>(null);
   const scroller = useRef<HTMLDivElement>(null);
   const first = useRef(true);

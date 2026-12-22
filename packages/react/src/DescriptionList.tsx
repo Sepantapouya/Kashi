@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { faDescriptionList } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
@@ -73,9 +74,10 @@ const isEmpty = (v: ReactNode) => v === null || v === undefined || v === "" || v
  * در ظرف باریک خودکار یک‌ستونه می‌شود؛ مقدار خالی «—» نشان داده و «ثبت نشده» خوانده می‌شود؛ مقدار قابل کپی دکمهٔ کپی دارد.
  */
 export function DescriptionList({
-  items, title, headingLevel = 3, extra, columns = 2, layout = "horizontal", variant = "plain", size = "md", labelWidth,
+  items: itemsProp, title, headingLevel = 3, extra, columns = 2, layout = "horizontal", variant = "plain", size = "md", labelWidth,
   collapseBelow = "md", empty, onCopy, labels = {}, className, style, id,
 }: DescriptionListProps) {
+  const items = arr(itemsProp);
   const M = useMessages({ descriptionList: faDescriptionList });
   const { copy = M.descriptionList.copy, copied = M.descriptionList.copied, emptyLabel = M.descriptionList.emptyLabel } = labels;
   empty ??= M.descriptionList.empty;

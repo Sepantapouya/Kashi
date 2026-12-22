@@ -1,9 +1,10 @@
+import { toDate } from "./parts.js";
 import { JALALI_MONTHS, fiscalYearOf, fiscalYearRange, formatJalali, fromISODate, jalaliSeason, parseJalali, seasonRange, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
 import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, returnFocus, lang, localeDigits, msg, num, setMessages, uid, keepInView } from "./base.js";
 import type { KashiCalendar } from "./calendar.js";
 import "./calendar.js";
 
-const parseDate = (t: string | null) => (t ? (fromISODate(t.trim()) ?? parseJalali(t)) : null);
+const parseDate = (t: string | null) => (t ? toDate(fromISODate(t.trim()) ?? parseJalali(t)) : null);
 const day = (d: Date, add = 0) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + add);
 const same = (a: Date | null, b: Date | null) => (!a && !b) || (!!a && !!b && a.getTime() === b.getTime());
 

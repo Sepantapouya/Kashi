@@ -288,9 +288,15 @@ export class KashiPopover extends HTMLBase {
   private panel: HTMLDivElement | null = null;
   private trigger: HTMLElement | null = null;
   private key = uid("kashi-pop");
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private wantOpen = false;
 
   connectedCallback() {
-    afterParse(() => this.isConnected && !this.panel && this.build());
+    afterParse(() => {
+      if (!this.isConnected || this.panel) return;
+      this.build();
+      if (this.wantOpen) this.show();
+    });
   }
   disconnectedCallback() {
     document.removeEventListener("pointerdown", this.onOutside);
@@ -303,6 +309,7 @@ export class KashiPopover extends HTMLBase {
     return !!this.panel && !this.panel.hidden;
   }
   set open(v: boolean) {
+    this.wantOpen = !!v;
     if (v) this.show();
     else this.close(false);
   }

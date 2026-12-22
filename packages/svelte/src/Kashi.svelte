@@ -7,8 +7,12 @@
   /** @type {{ tag: string, model?: { prop: string, events: string[] } | null, value?: unknown, element?: HTMLElement, children?: import("svelte").Snippet, [key: string]: unknown }} */
   let { tag, model = null, value = $bindable(), element = $bindable(), children, ...rest } = $props();
 
+  // undefinedِ آغازین یعنی مقدار داده نشده (ویژگی value عنصر می‌ماند)؛ undefined پس از یک مقدار یعنی پاک شدن
+  let given = false;
   $effect(() => {
-    if (model && element && value !== undefined && element[model.prop] !== value) element[model.prop] = value;
+    if (!model || !element || (value === undefined && !given)) return;
+    given = true;
+    if (element[model.prop] !== value) element[model.prop] = value;
   });
 
   $effect(() => {

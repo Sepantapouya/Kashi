@@ -30,7 +30,10 @@ export interface FormatNumberOptions {
  * «۱٬۲۵۰٫۵» → 1250.5؛ متن بدون رقم → null
  */
 export function parseNumber(value: string): number | null {
-  const s = toEnDigits(value).replace(/٫/g, ".").replace(/−/g, "-").replace(/^([^/.]*\d)\/(\d[^/.]*)$/, "$1.$2");
+  const en = toEnDigits(value).trim();
+  // «1.5e21» خروجی خود جاوااسکریپت برای عددهای خیلی بزرگ و خیلی کوچک است؛ حذف «e» آن را ۱٫۵۲۱ می‌کرد
+  if (/^[-+]?(\d+\.?\d*|\.\d+)e[-+]?\d+$/i.test(en)) return Number.isFinite(Number(en)) ? Number(en) : null;
+  const s = en.replace(/٫/g, ".").replace(/−/g, "-").replace(/^([^/.]*\d)\/(\d[^/.]*)$/, "$1.$2");
   const neg = /^\s*-/.test(s);
   const parts = s.replace(/[^\d.]/g, "").split(".");
   // بیش از یک نقطه یعنی نقطه جداکنندهٔ هزارگان است (1.250.000)
@@ -44,6 +47,7 @@ export function parseNumber(value: string): number | null {
 export function formatNumber(value: number | string, { digits = "fa" }: FormatNumberOptions = {}): string {
   const n = typeof value === "number" ? value : parseNumber(value);
   if (n === null || !Number.isFinite(n)) return "";
-  const out = new Intl.NumberFormat("en-US").format(n === 0 ? 0 : n);
+  // عددی که گرد می‌شود و صفر می‌ماند (0.0001-) علامت ندارد: «۰»، نه «-۰»
+  const out = new Intl.NumberFormat("en-US").format(n).replace(/^-0$/, "0");
   return digits === "fa" ? toFaDigits(out).replace(/,/g, "٬").replace(/\./g, "٫") : out;
 }

@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { useIsomorphicLayoutEffect, arr } from "./utils.js";
 
 export interface SegmentedOption {
   value: string;
@@ -34,9 +34,10 @@ export interface SegmentedControlProps {
 
 /** انتخاب یکی از چند گزینهٔ کوتاه، مثل «فهرست / جدول / کارت»؛ روی رادیوی بومی با پیمایش ↑↓←→ */
 export function SegmentedControl({
-  options, value, defaultValue, onChange, name, size = "md", block, disabled, readOnly, className,
+  options: optionsProp, value, defaultValue, onChange, name, size = "md", block, disabled, readOnly, className,
   "aria-label": ariaLabel, "aria-labelledby": labelledBy,
 }: SegmentedControlProps) {
+  const options = arr(optionsProp);
   const autoName = useId();
   const [inner, setInner] = useState(defaultValue ?? options.find((o) => !o.disabled)?.value);
   const current = value ?? inner;

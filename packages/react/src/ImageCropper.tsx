@@ -98,9 +98,11 @@ export async function cropImage(src: string, area: CropArea, rotation = 0, { wid
  * و همیشه کادر را پر نگه می‌دارد. خروجی با ref.crop() یا تابع cropImage.
  */
 export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(function ImageCropper(
-  { src, alt = "", aspect = 1, shape = "rect", maxZoom = 4, value, defaultValue, onChange, onCropComplete, rotatable = true, label, className },
+  { src, alt = "", aspect: aspectProp = 1, shape = "rect", maxZoom = 4, value, defaultValue, onChange, onCropComplete, rotatable = true, label, className },
   ref,
 ) {
+  // نسبت صفر یا نامعتبر کادر بی‌نهایت می‌ساخت
+  const aspect = aspectProp > 0 && Number.isFinite(aspectProp) ? aspectProp : 1;
   const M = useMessages({ common: faCommon, cropper: faCropper });
   const { n } = useKashiLocale();
   const C = M.cropper;

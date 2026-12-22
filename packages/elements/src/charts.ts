@@ -1,6 +1,6 @@
 import { formatJalali, formatNumber as fmtNumber, isValidJalaliDate, jalaliMonthLength, toEnDigits, toGregorian, toISODate, toJalali } from "@kashi-ui/persian";
 import { calendarNames, define, esc, HTMLBase, lang, localeDigits, msg, uid } from "./base.js";
-import { shaped } from "./parts.js";
+import { numAttr, shaped } from "./parts.js";
 
 // عددها با ارقام زبان فعلی (setLocale)
 const formatNumber = (n: number) => fmtNumber(n, { digits: localeDigits() });
@@ -275,7 +275,7 @@ export class KashiPieChart extends Chart {
     // چهار برش رنگی، بقیه در «سایر» با رنگ خنثی جمع می‌شوند
     const slot = (i: number) => (i < 4 ? chartColor(i) : "var(--k-text-quaternary)");
     const donut = this.getAttribute("variant") !== "pie";
-    const size = Number(this.getAttribute("size")) || 176;
+    const size = numAttr(this, "size", 0) || 176;
     const totalLabel = this.getAttribute("total-label") ?? msg().common.total;
     // هر بخش یک کمان با stroke-dasharray؛ برای pie، شعاع نصف و ضخامت برابر قطر
     const R = 50, r = donut ? 40 : 25, w = donut ? 16 : 50;

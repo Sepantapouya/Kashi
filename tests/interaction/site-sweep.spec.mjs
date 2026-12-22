@@ -20,3 +20,13 @@ test("جدول پهن در گوشی با کیبورد اسکرول می‌شود
   await page.setViewportSize({ width: 1440, height: 800 });
   await expect(page.locator("table[data-reach]")).toHaveCount(0);
 });
+
+test("جستجوی سایت نام‌های رایج کتابخانه‌های دیگر را هم پیدا می‌کند", async ({ page }) => {
+  for (const [q, path] of [["modal", "/docs/components/dialog/"], ["snackbar", "/docs/components/toast/"], ["autocomplete", "/docs/components/combobox/"]]) {
+    await page.goto("/docs/");
+    await page.locator(".search-btn").first().click();
+    await page.locator("dialog[open] input").fill(q);
+    await page.keyboard.press("Enter");
+    await expect(page, q).toHaveURL(new RegExp(`${path}$`));
+  }
+});

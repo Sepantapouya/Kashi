@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useState, type ElementType, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
@@ -43,7 +44,8 @@ export interface NavigationBarProps {
  * نوار پیمایش پایین برای گوشی: سه تا پنج مقصد اصلی اپ، همیشه در دسترس شست.
  * مقصد فعال aria-current="page" دارد؛ با href پیوند واقعی است و بدون آن دکمه.
  */
-export function NavigationBar({ items, value, defaultValue, onChange, labels = "always", fixed, mobileOnly, linkAs, "aria-label": ariaLabel, className }: NavigationBarProps) {
+export function NavigationBar({ items: itemsProp, value, defaultValue, onChange, labels = "always", fixed, mobileOnly, linkAs, "aria-label": ariaLabel, className }: NavigationBarProps) {
+  const items = arr(itemsProp);
   const M = useMessages({ navigationBar: faNavigationBar });
   const { n } = useKashiLocale();
   const [inner, setInner] = useState(defaultValue ?? items[0]?.value);
