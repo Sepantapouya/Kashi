@@ -60,7 +60,7 @@ const LETTER_ALIASES: Record<string, string> = { "ا": "الف", "آ": "الف",
  * «ي» و «ك» عربی ← «ی» و «ک». اگر حرف پلاک نباشد null.
  */
 export function plateLetterFromKey(key: string): string | null {
-  if ([...key].length !== 1) return null;
+  if ([...(key ?? "")].length !== 1) return null;
   const fa = /[a-z;'\[\],.`]/i.test(key) ? fixKeyboardLayout(key) : key;
   const letter = LETTER_ALIASES[fa] ?? fa;
   return (PLATE_LETTERS as readonly string[]).includes(letter) ? letter : null;

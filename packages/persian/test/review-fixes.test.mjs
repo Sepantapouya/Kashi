@@ -162,3 +162,19 @@ test("fixPersianText: عدد لاتین با جداکنندهٔ فارسی تب�
   assert.equal(P.fixPersianText("کد 12,34").text, "کد ۱۲,۳۴");
   assert.equal(P.fixPersianText("تاریخ 1403/05/12").text, "تاریخ ۱۴۰۳/۰۵/۱۲");
 });
+
+test("null و undefined در توابع متن، تاریخ و جستجو مثل متن خالی است", () => {
+  for (const v of [null, undefined]) {
+    assert.equal(P.parseJalali(v), null);
+    assert.equal(P.parseTime(v), null);
+    assert.equal(P.normalizePersian(v), "");
+    assert.equal(P.fixPersianText(v).text, "");
+    assert.equal(P.fixPersianText(v).count, 0);
+    assert.equal(P.fixKeyboardLayout(v), "");
+    assert.equal(P.looksLikeWrongLayout(v), false);
+    assert.deepEqual(P.findBidiControls(v), []);
+    assert.equal(P.searchEmoji(v).length, P.emojiList().length);
+    assert.equal(P.plateLetterFromKey(v), null);
+    assert.deepEqual(P.persianFilter(["الف", "ب"], v), ["الف", "ب"]);
+  }
+});

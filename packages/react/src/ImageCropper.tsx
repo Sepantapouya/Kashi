@@ -5,6 +5,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faCropper } from "@kashi-ui/persian";
 import { MoveMenu } from "./MoveMenu.js";
+import { useHeldFocus } from "./utils.js";
 
 /** ناحیهٔ برش به پیکسل تصویر اصلی (بعد از چرخش) */
 export interface CropArea {
@@ -103,6 +104,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
   const M = useMessages({ common: faCommon, cropper: faCropper });
   const { n } = useKashiLocale();
   const C = M.cropper;
+  const root = useHeldFocus<HTMLDivElement>();
   const stage = useRef<HTMLDivElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
   const [inner, setInner] = useState<CropState>({ ...START, ...defaultValue });
@@ -197,7 +199,7 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
   const ty = box.h / 2 + state.y * fh - (ih * scale) / 2;
 
   return (
-    <div className={cx("k-cropper", className)} data-shape={shape}>
+    <div ref={root} className={cx("k-cropper", className)} data-shape={shape}>
       {label && <span className="k-label">{label}</span>}
       <div
         ref={stage}

@@ -506,11 +506,14 @@ export class KashiNotificationList extends HTMLBase {
     const list = this.tab === "unread" ? items.filter((x) => !x.read) : items;
     const now = toDate(this.getAttribute("now")) ?? new Date();
     const today = day(now);
+    // روز تغییر ساعت ۲۳ یا ۲۵ ساعت است؛ «دیروز» از تقویم می‌آید، نه از کم کردن ۲۴ ساعت
+    const yesterday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1).getTime();
     const groups: [string, NotificationItem[]][] = [[N.today, []], [N.yesterday, []], [N.earlier, []]];
     const sorted = [...list].sort((a, b) => (toDate(b.time)?.getTime() ?? 0) - (toDate(a.time)?.getTime() ?? 0));
     for (const it of sorted) {
-      const d = day(toDate(it.time) ?? now);
-      groups[d >= today ? 0 : d >= today - 86_400_000 ? 1 : 2][1].push(it);
+      const time = toDate(it.time);
+      const d = time ? day(time) : 0; // اعلان بی‌زمان ته فهرست، نه در «امروز»
+      groups[d >= today ? 0 : d >= yesterday ? 1 : 2][1].push(it);
     }
     // فهرست دوباره ساخته می‌شود؛ فوکوس به همان دکمه (یا همان اعلان) برمی‌گردد
     const active = this.root!.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
@@ -521,8 +524,8 @@ export class KashiNotificationList extends HTMLBase {
     };
     const viewAll = this.getAttribute("view-all-href");
     const row = (it: NotificationItem) => {
-      const t = toDate(it.time) ?? now;
-      const inner = `${it.image ? `<span class="k-notif__media"${it.tone ? ` data-tone="${it.tone}"` : ""}><img src="${esc(it.image)}" alt=""></span>` : it.tone ? `<span class="k-notif__media" data-tone="${it.tone}">${BELL}</span>` : ""}<span class="k-notif__text"><span class="k-notif__item-title">${esc(it.title)}</span>${it.read ? "" : `<span class="k-sr-only"> ${esc(N.unreadDot)}</span>`}${it.body ? `<span class="k-notif__body">${esc(it.body)}</span>` : ""}<time class="k-notif__time" datetime="${t.toISOString()}">${esc(formatRelative(t, { now, locale: lang(), digits: digitsOf(this) }))}</time></span>`;
+      const t = toDate(it.time);
+      const inner = `${it.image ? `<span class="k-notif__media"${it.tone ? ` data-tone="${it.tone}"` : ""}><img src="${esc(it.image)}" alt=""></span>` : it.tone ? `<span class="k-notif__media" data-tone="${it.tone}">${BELL}</span>` : ""}<span class="k-notif__text"><span class="k-notif__item-title">${esc(it.title)}</span>${it.read ? "" : `<span class="k-sr-only"> ${esc(N.unreadDot)}</span>`}${it.body ? `<span class="k-notif__body">${esc(it.body)}</span>` : ""}${t ? `<time class="k-notif__time" datetime="${t.toISOString()}">${esc(formatRelative(t, { now, locale: lang(), digits: digitsOf(this) }))}</time>` : ""}</span>`;
       return `<li class="k-notif__item" data-id="${esc(it.id)}"${it.read ? "" : " data-unread"}>${it.href ? `<a class="k-notif__main" href="${esc(it.href)}">${inner}</a>` : `<button type="button" class="k-notif__main">${inner}</button>`}${it.read ? "" : `<button type="button" class="k-notif__dot" aria-label="${esc(N.markRead)}" title="${esc(N.markRead)}"><span aria-hidden="true"></span></button>`}</li>`;
     };
     this.root!.innerHTML = `<div class="k-notif__head"><${headingTag(this, 2)} class="k-notif__title">${esc(this.getAttribute("heading") ?? N.label)}</${headingTag(this, 2)}>${unread > 0 ? `<button type="button" class="k-notif__link" data-act="all">${CHECK_ALL}${esc(N.markAll)}</button>` : ""}${bool(this, "settings") ? `<button type="button" class="k-notif__icon" data-act="settings" aria-label="${esc(N.settings)}">${GEAR}</button>` : ""}</div><div class="k-notif__tabs" role="group">${(["all", "unread"] as const).map((t) => `<button type="button" class="k-notif__tab" data-tab="${t}" aria-pressed="${this.tab === t}">${esc(N[t])}${t === "unread" && unread > 0 ? `<span class="k-notif__count">${num(this, unread)}</span>` : ""}</button>`).join("")}</div>${list.length === 0 ? `<div class="k-notif__empty"><span class="k-notif__empty-icon">${BELL}</span><p>${esc(this.tab === "unread" ? N.emptyUnread : N.empty)}</p></div>` : `<div class="k-notif__scroll" tabindex="-1">${groups.filter(([, g]) => g.length).map(([name, g]) => `<section class="k-notif__group" aria-label="${esc(name)}"><${headingTag(this, 2, 1)} class="k-notif__group-title">${esc(name)}</${headingTag(this, 2, 1)}><ul class="k-notif__list">${g.map(row).join("")}</ul></section>`).join("")}</div>`}${viewAll ? `<a class="k-notif__all" href="${esc(viewAll)}">${esc(N.viewAll)}</a>` : ""}`;

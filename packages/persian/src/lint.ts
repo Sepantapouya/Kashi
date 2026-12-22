@@ -326,7 +326,7 @@ const BIDI: Record<string, [string, BidiControlKind]> = {
  */
 export function findBidiControls(text: string): BidiControl[] {
   const out: BidiControl[] = [];
-  for (const m of text.matchAll(/[\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]/g)) {
+  for (const m of (text ?? "").matchAll(/[\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]/g)) {
     const [name, kind] = BIDI[m[0]];
     out.push({ index: m.index!, char: m[0], name, kind, escape: "\\u" + m[0].charCodeAt(0).toString(16).toUpperCase().padStart(4, "0") });
   }

@@ -176,7 +176,7 @@ export function fromISODate(text: string): Date | null {
 
 /** «۱۴۰۳/۵/۱۲»، «1403-05-12» یا «۱۴۰۳ ۰۵ ۱۲» را می‌خواند؛ در صورت نامعتبر بودن null */
 export function parseJalali(text: string): Date | null {
-  const m = toEnDigits(text.trim()).match(/^(\d{4})\s*[/\-.\s]\s*(\d{1,2})\s*[/\-.\s]\s*(\d{1,2})$/);
+  const m = toEnDigits((text ?? "").trim()).match(/^(\d{4})\s*[/\-.\s]\s*(\d{1,2})\s*[/\-.\s]\s*(\d{1,2})$/);
   if (!m) return null;
   const [jy, jm, jd] = [Number(m[1]), Number(m[2]), Number(m[3])];
   return isValidJalaliDate(jy, jm, jd) ? toGregorian(jy, jm, jd) : null;

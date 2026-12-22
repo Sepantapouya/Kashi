@@ -187,3 +187,27 @@ test("kashi-date-range-picker: هر دو روز بازه با صفحه‌کلی�
   const [a, b] = ["d_start", "d_end"].map((n) => new Date(el.querySelector(`input[name=${n}]`).value));
   assert.equal((b - a) / 864e5, 7);
 });
+
+test("kashi-transfer-list: فوکوس فهرست را از نو نمی‌سازد (پیش‌تر اولین کلیک گم می‌شد)", async () => {
+  const el = mount('<kashi-transfer-list><option value="a">الف</option><option value="b">ب</option></kashi-transfer-list>');
+  await new Promise((r) => setTimeout(r));
+  const list = el.querySelector('[data-side="0"] [role="listbox"]');
+  const b = list.querySelector('[data-key="b"]');
+  list.focus();
+  assert.ok(b.isConnected, "مورد زیر نشانگر سر جایش است");
+  assert.equal(list.getAttribute("aria-activedescendant"), list.querySelector('[data-key="a"]').id);
+  b.click();
+  assert.equal(el.querySelector('[data-key="b"]').getAttribute("aria-selected"), "true");
+  key(el.querySelector('[data-side="0"] [role="listbox"]'), "Enter");
+  assert.deepEqual(el.value, ["b"], "همان موردی که انتخاب شد منتقل می‌شود");
+});
+
+test("kashi-notification-list: اعلان بی‌زمان در «پیش‌تر» است و زمان ساختگی ندارد", async () => {
+  const el = mount("<kashi-notification-list></kashi-notification-list>");
+  await new Promise((r) => setTimeout(r));
+  el.items = [{ id: "bad", title: "خراب", time: "x" }, { id: "ok", title: "سالم", time: new Date().toISOString() }];
+  const bad = el.querySelector('[data-id="bad"]'), ok = el.querySelector('[data-id="ok"]');
+  assert.equal(bad.querySelector("time"), null);
+  assert.ok(ok.querySelector("time"));
+  assert.notEqual(bad.parentElement, ok.parentElement, "در گروه «امروز» نیست");
+});

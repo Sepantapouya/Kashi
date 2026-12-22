@@ -5,6 +5,7 @@ import { faCommon, faTransfer, persianMatch } from "@kashi-ui/persian";
 import { highlight } from "./Combobox.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { useHeldFocus } from "./utils.js";
 
 export interface TransferItem {
   key: string;
@@ -75,6 +76,7 @@ export function TransferList({
   emptyMessage, name, id, className, "aria-label": ariaLabel,
 }: TransferListProps) {
   const M = useMessages({ transfer: faTransfer, common: faCommon });
+  const root = useHeldFocus<HTMLDivElement>();
   const { n: N } = useKashiLocale();
   const [sourceTitle, targetTitle] = titles ?? [M.transfer.source, M.transfer.target];
   emptyMessage ??= M.transfer.empty;
@@ -218,7 +220,7 @@ export function TransferList({
   };
 
   return (
-    <div id={id} className={cx("k-transfer", className)} role={ariaLabel ? "group" : undefined} aria-label={ariaLabel}>
+    <div ref={root} id={id} className={cx("k-transfer", className)} role={ariaLabel ? "group" : undefined} aria-label={ariaLabel}>
       <div className="k-transfer__body">
       {panel(0)}
       <div className="k-transfer__actions">

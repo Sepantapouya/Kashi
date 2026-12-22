@@ -6,7 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faScheduler } from "@kashi-ui/persian";
 import { SegmentedControl } from "./SegmentedControl.js";
-import { headingTag, validDate, type HeadingLevel } from "./utils.js";
+import { headingTag, validDate, type HeadingLevel, useHeldFocus } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface SchedulerEvent {
@@ -117,6 +117,7 @@ function SchedulerView({
   const slots = Math.max(1, Math.round(((endHour - startHour) * 60) / step));
   const total = (endHour - startHour) * 60;
   const [focus, setFocus] = useState<[number, number]>([0, 0]);
+  const root = useHeldFocus<HTMLDivElement>('[data-slot][tabindex="0"]');
   const grid = useRef<HTMLDivElement>(null);
 
   const setDate = (d: Date) => {
@@ -169,7 +170,7 @@ function SchedulerView({
   };
 
   return (
-    <div className={cx("k-sched", className)} data-view={mode} style={{ "--k-sched-hour": hourHeight } as CSSProperties}>
+    <div ref={root} className={cx("k-sched", className)} data-view={mode} style={{ "--k-sched-hour": hourHeight } as CSSProperties}>
       <div className="k-sched__bar">
         <div className="k-sched__nav">
           <button type="button" className="k-sched__icon" aria-label={mode === "week" ? S.prevWeek : S.prevDay} onClick={() => shift(-1)}>{svg("m8 5 5 5-5 5")}</button>

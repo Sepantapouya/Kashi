@@ -4,6 +4,7 @@ import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useRef,
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon, faSignature } from "@kashi-ui/persian";
+import { useHeldFocus } from "./utils.js";
 
 /** یک خط امضا: نقطه‌ها به نسبت کادر (۰ تا ۱) و فشار قلم، تا با تغییر اندازه دوباره کشیده شود */
 export type SignatureStroke = Array<[x: number, y: number, pressure: number]>;
@@ -54,6 +55,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
   const S = M.signature;
   const autoId = useId();
   const fieldId = id ?? autoId;
+  const root = useHeldFocus<HTMLDivElement>();
   const canvas = useRef<HTMLCanvasElement>(null);
   const strokes = useRef<SignatureStroke[]>(defaultStrokes);
   const current = useRef<SignatureStroke | null>(null);
@@ -177,7 +179,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
   const errId = `${fieldId}-err`;
 
   return (
-    <div className={cx("k-field k-signature", className)} data-disabled={disabled || undefined} data-empty={empty || undefined} data-invalid={error ? "" : undefined}>
+    <div ref={root} className={cx("k-field k-signature", className)} data-disabled={disabled || undefined} data-empty={empty || undefined} data-invalid={error ? "" : undefined}>
       {label && <span className="k-label" id={`${fieldId}-label`}>{label}{required && <span className="k-label__required" aria-hidden="true">*</span>}</span>}
       {allowTyped && !locked && (
         <div className="k-signature__modes" role="radiogroup" aria-label={typeof label === "string" ? label : S.label}>

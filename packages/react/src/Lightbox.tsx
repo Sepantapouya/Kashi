@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { cx } from "./cx.js";
 import { isRtl } from "./dnd.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faLightbox } from "@kashi-ui/persian";
 import { useModalDialog } from "./modal.js";
+import { mergeRefs, useHeldFocus } from "./utils.js";
 
 export interface LightboxImage {
   src: string;
@@ -44,6 +45,8 @@ export function Lightbox({ images, index, onIndexChange, thumbnails = true, loop
   const { n } = useKashiLocale();
   const L = M.lightbox;
   const ref = useRef<HTMLDialogElement>(null);
+  const held = useHeldFocus<HTMLDialogElement>();
+  const mergedRef = useMemo(() => mergeRefs(ref, held), [held]);
   const open = index !== null;
   const { restoreFocus } = useModalDialog(ref, open);
   const [zoom, setZoom] = useState<{ x: number; y: number } | null>(null);
@@ -100,7 +103,7 @@ export function Lightbox({ images, index, onIndexChange, thumbnails = true, loop
 
   return (
     <dialog
-      ref={ref}
+      ref={mergedRef}
       className={cx("k-lightbox", className)}
       aria-labelledby={titleId}
       onKeyDown={onKey}

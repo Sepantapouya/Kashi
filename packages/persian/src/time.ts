@@ -11,7 +11,7 @@ const AM = /ق[\s.\u200c]*ظ|قبل[\s\u200c]*از[\s\u200c]*ظهر|صبح|(?<![
 
 /** «۹:۵»، «0930»، «21:45» یا «۲:۳۰ بعدازظهر» → { hours, minutes }؛ نامعتبر → null */
 export function parseTime(value: string): Time | null {
-  const s = value.trim();
+  const s = (value ?? "").trim();
   // متنی بدون هیچ رقمی (مثل «ساعت») زمان نیست؛ نباید «۰۰:۰۰» برگردد
   if (!onlyDigits(s)) return null;
   const parts = s.split(/[:٫.،,\s]/).map(onlyDigits).filter(Boolean);
