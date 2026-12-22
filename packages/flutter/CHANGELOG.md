@@ -1,3 +1,7 @@
+## Unreleased
+
+- `formatJalali` returns an empty string for dates outside the calendar's range (`0001-01-01` from some servers) instead of throwing.
+
 ## 0.2.0
 
 Every component below is measured against the same markup on kashi.sepantapouya.com in the tests (`test/metrics_test.dart`); sizes, spacing, radii, colors, the focus ring and the keyboard match the web. The only difference left is that Flutter rounds each line of text to a whole pixel.
