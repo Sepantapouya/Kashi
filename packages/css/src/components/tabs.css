@@ -123,3 +123,13 @@
 .k-tabs--segmented .k-tabs__indicator { border-radius: var(--k-tab-radius, var(--k-tab-radius-default)); background: var(--k-bg-raised); }
 @media (prefers-reduced-motion: reduce) { .k-tabs__indicator { transition: none; } }
 @media (forced-colors: active) { .k-tabs__indicator { background: Highlight; } }
+
+/* زبانه‌هایی که جا نمی‌شوند در منوی «بیشتر» می‌آیند (data-overflow را اندازه‌گیری JavaScript می‌گذارد) */
+.k-tabs__bar { position: relative; display: flex; align-items: center; gap: var(--k-space-1); min-inline-size: 0; }
+.k-tabs__bar > .k-tabs__list { flex: 1; overflow: visible; }
+.k-tabs__bar [data-overflow] { position: absolute; visibility: hidden; pointer-events: none; }
+.k-tabs__more { flex-shrink: 0; }
+.k-tabs__more[data-empty] { position: absolute; visibility: hidden; }
+.k-tabs--line .k-tabs__bar { border-block-end: 1px solid var(--k-border-secondary); }
+.k-tabs--line .k-tabs__bar > .k-tabs__list { border-block-end: 0; }
+.k-tabs--segmented .k-tabs__bar > .k-tabs__list { flex: 0 1 auto; }

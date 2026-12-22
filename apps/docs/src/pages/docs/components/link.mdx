@@ -1,0 +1,40 @@
+---
+layout: ../../../layouts/Docs.astro
+title: پیوند
+description: "پیوند داخل متن، هم‌رنگ متن یا تنها؛ با نشان صفحهٔ تازه و زیرخطی که فقط به رنگ تکیه نمی‌کند."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { LinkDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { Link } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo code={`<p>با ثبت سفارش، <Link href="/terms">شرایط استفاده</Link> و <Link variant="subtle" href="/privacy">حریم خصوصی</Link> را می‌پذیرید.</p>
+
+<Link variant="standalone" href="/orders">همهٔ سفارش‌ها</Link>
+<Link variant="standalone" external href="https://enamad.ir">نماد اعتماد</Link>`}>
+  <LinkDemo />
+</Demo>
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["variant", '"inline" | "subtle" | "standalone"', '"inline"', "داخل متن، هم‌رنگ متن، یا تنها"],
+  ["size", '"sm" | "lg"', "هم‌اندازهٔ متن", ""],
+  ["external", "boolean", "false", "صفحهٔ تازه، با آیکون و rel امن"],
+  ["disabled", "boolean", "false", "href برداشته می‌شود"],
+  ["as", "ElementType", '"a"', "کامپوننت پیوند مسیریاب؛ مثلاً Link در Next.js"],
+]} />
+
+اگر `Link` مسیریاب هم در همان فایل است، یکی را با نام دیگر بیاورید: `import { Link as KashiLink } from "@kashi-ui/react"`.
+
+## دسترس‌پذیری
+
+- پیوند داخل متن همیشه زیرخط دارد؛ کسی که رنگ‌ها را تشخیص نمی‌دهد هم پیدایش می‌کند (WCAG 1.4.1).
+- `external` به صفحه‌خوان می‌گوید «در صفحهٔ تازه باز می‌شود».
+- متن پیوند باید بیرون از جمله هم معنا بدهد: «شرایط استفاده»، نه «اینجا».
+- چیزی که صفحه را عوض نمی‌کند [دکمه](/docs/components/button/) است، نه پیوند.

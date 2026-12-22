@@ -40,6 +40,10 @@ export type MotionStep =
   | ["press", string]
   | ["key", string]
   | ["type", string]
+  /** کشیدن از وسط جزء به اندازهٔ x و y پیکسل */
+  | ["drag", string, number, number]
+  /** اسکرول ظرف داخل جزء، به پیکسل */
+  | ["wheel", string, number]
   | ["wait", number];
 
 export interface SpecMotion {
@@ -2221,6 +2225,257 @@ export const SPECS: Record<string, Spec> = {
       keyboard: [["← → (در RTL جهت برعکس)", "مرحلهٔ بعد و قبل"], ["Esc", "بستن"], ["Tab", "دکمه‌های رد کردن، قبلی و بعدی"]],
       sr: ["شمارهٔ مرحله و عنوان با aria-labelledby و aria-describedby خوانده می‌شوند."],
       target: ".k-tour__card",
+    },
+  },
+  "/docs/components/navigation-bar/": {
+    parts: [
+      { name: "نوار", sel: ".k-navigation", pin: { side: "bottom", at: 0.05 }, desc: "<nav> با نام «پیمایش اصلی»؛ با fixed به پایین صفحه می‌چسبد و نوار خانهٔ آیفون را رد می‌کند.", css: [".k-navigation"], measure: ["height", "bg"] },
+      { name: "مقصد", sel: "li:nth-child(2) .k-navigation__item", pin: { side: "bottom" }, desc: "پیوند یا دکمه؛ کل ستون هدف لمس است.", css: [".k-navigation__item"], measure: ["height", "gap", "font-size", "font-weight", "color"], contrast: true },
+      { name: "مقصد فعال", sel: ".k-navigation__item[aria-current]", pin: { side: "bottom", at: 0.3 }, desc: "aria-current=page با رنگ برند، متن پررنگ‌تر و آیکون پُر.", css: [".k-navigation__item", ".k-navigation__item[aria-current]"], measure: ["color", "font-weight"], contrast: true },
+      { name: "قرص آیکون", sel: ".k-navigation__item[aria-current] .k-navigation__icon", pin: { side: "top" }, desc: "پشت آیکون مقصد فعال از وسط باز می‌شود.", css: [".k-navigation__icon"], measure: ["width", "height", "radius"] },
+      { name: "شمارنده", sel: ".k-navigation__badge", pin: { side: "top" }, desc: "تا ۹۹+؛ صفحه‌خوان «۳ مورد تازه» می‌خواند.", css: [".k-navigation__badge"], measure: ["height", "font-size", "color", "bg"], contrast: true },
+    ],
+    states: [
+      { key: "always", label: "متن همه", desc: "پیش‌فرض و خواناترین حالت." },
+      { key: "selected", label: "متن مقصد فعال", desc: "labels=\"selected\"؛ نام بقیه فقط برای صفحه‌خوان است." },
+      { key: "never", label: "فقط آیکون", desc: "labels=\"never\"؛ تنها برای آیکون‌های کاملاً آشنا." },
+      FOCUS,
+      { key: "disabled", label: "غیرفعال", desc: "aria-disabled؛ با کیبورد پیدا می‌شود ولی کاری نمی‌کند." },
+    ],
+    motion: [
+      { key: "switch", label: "رفتن به مقصد دیگر", desc: "قرص از وسط باز می‌شود و آیکون پُر می‌شود.", steps: [["wait", 300], ["click", "li:nth-child(2) button"], ["wait", 700], ["click", "li:nth-child(4) button"], ["wait", 700], ["click", "li:nth-child(1) button"], ["wait", 700]] },
+      { key: "label", label: "متن مقصد فعال", desc: "آیکون بالا می‌رود و متن زیرش می‌آید؛ جای بقیه تکان نمی‌خورد.", steps: [["wait", 300], ["click", "li:nth-child(2) button"], ["wait", 700], ["click", "li:nth-child(3) button"], ["wait", 700], ["click", "li:nth-child(1) button"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "navigation با فهرست <ul> و پیوند یا دکمه",
+      keyboard: [["Tab", "مقصد بعدی"], ["Enter", "رفتن به مقصد"], ["Space", "رفتن به مقصد، اگر دکمه باشد"]],
+      sr: ["مقصد فعال با aria-current=page اعلام می‌شود.", "شمارنده با متن خوانده می‌شود («۳ مورد تازه») و نقطه با «مورد تازه».", "اگر نوار دیگری هم در صفحه هست، aria-label متفاوت بدهید."],
+      target: ".k-navigation__item",
+    },
+  },
+  "/docs/components/list/": {
+    video: { width: 560, height: 320 },
+    parts: [
+      { name: "عنوان فهرست", sel: ".k-list__header", pin: { side: "top", at: 0.74 }, desc: "نام فهرست برای صفحه‌خوان هم همین است.", css: [".k-list__header"], measure: ["font-size", "color"], contrast: true },
+      { name: "ردیف", sel: ".k-list__item:last-child", pin: { side: "bottom", at: 0.92 }, desc: "<li>؛ کل ردیف پیوند یا دکمه می‌شود.", css: [".k-list__main"], measure: ["height"] },
+      { name: "ابتدا", sel: ".k-list__leading", pin: { side: "top" }, desc: "leading: آواتار یا آیکون.", css: [".k-list__leading"], measure: ["width", "color"] },
+      { name: "عنوان", sel: ".k-list__title", pin: { side: "top", at: 0.3 }, desc: "یک خط؛ بلندتر از ردیف با «…» کوتاه می‌شود.", css: [".k-list__title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "توضیح", sel: ".k-list__description", pin: { side: "bottom", at: 0.2 }, desc: "خط دوم، اختیاری.", css: [".k-list__description"], measure: ["font-size", "color"], contrast: true },
+      { name: "انتها", sel: ".k-list__trailing", pin: { side: "top" }, desc: "trailing: ساعت، نشان، سوییچ یا فلش.", css: [".k-list__trailing"], measure: ["font-size", "color"], contrast: true },
+      { name: "دکمهٔ کارها", sel: ".k-list__more", pin: { side: "bottom" }, desc: "جایگزین کشیدن برای ماوس و کیبورد؛ aria-expanded دارد.", css: [".k-list__more"], measure: ["width", "height", "radius", "color"], contrast: true },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "variant=\"card\" با خط بین ردیف‌ها." },
+      { ...HOVER, desc: "فقط ردیف‌هایی که پیوند یا دکمه‌اند زمینه می‌گیرند." },
+      FOCUS,
+      { key: "open", label: "کارها باز", desc: "پس از کشیدن یا زدن «⋯»." },
+      { key: "selected", label: "انتخاب‌شده", desc: "selected با aria-current=true." },
+      { key: "disabled", label: "غیرفعال", desc: "کم‌رنگ؛ با کیبورد پیدا می‌شود." },
+    ],
+    motion: [
+      { key: "swipe", label: "کشیدن ردیف", desc: "ردیف با انگشت می‌آید و کارها پشتش پیدا می‌شوند؛ حذف، ردیف را جمع می‌کند.", steps: [["wait", 400], ["drag", ".k-list__item:nth-child(2) .k-list__main", 150, 0], ["wait", 800], ["click", ".k-list__item:nth-child(2) .k-list__action--danger"], ["wait", 1000]] },
+      { key: "keyboard", label: "کیبورد", desc: "کارهای پشت ردیف با دکمهٔ «⋯» هم باز می‌شوند و Esc آن‌ها را می‌بندد.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "Tab"], ["wait", 400], ["key", "Enter"], ["wait", 700], ["key", "Tab"], ["wait", 500], ["key", "Escape"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "list و listitem؛ داخل هر ردیف پیوند یا دکمهٔ بومی",
+      keyboard: [["Tab", "ردیف بعدی و دکمهٔ کارها"], ["Enter / Space", "باز کردن ردیف یا کارهایش"], ["Esc", "بستن کارها و برگشت به دکمه"]],
+      sr: ["دکمهٔ «⋯» نام ردیف را دارد («کارهای عطیه عبائیان»).", "پس از حذف، فوکوس به ردیف بعدی می‌رود و گم نمی‌شود.", "کشیدن تنها راه هیچ کاری نیست (WCAG 2.5.7)."],
+      target: ".k-list__more",
+    },
+  },
+  "/docs/components/split-button/": {
+    video: { width: 560, height: 320 },
+    parts: [
+      { name: "کار اصلی", sel: ".k-split > .k-btn", pin: { side: "top", at: 0.7 }, desc: "پراستفاده‌ترین حالت؛ با یک کلیک انجام می‌شود.", css: [".k-btn", ".k-btn--primary"], measure: ["height", "padding-inline", "font-size", "color", "bg"], contrast: true },
+      { name: "دکمهٔ منو", sel: ".k-split .k-menu-anchor > .k-btn", pin: { side: "top", at: 0.3 }, desc: "نام خودش را دارد (menuLabel)؛ aria-haspopup و aria-expanded.", css: [".k-btn", ".k-btn--icon"], measure: ["width", "height"] },
+      { name: "منو", sel: ".k-menu", pin: { side: "bottom", at: 0.2 }, desc: "حالت‌های دیگر همان کار؛ همان DropdownMenu است.", css: [".k-menu"], measure: ["radius", "border", "bg"] },
+      { name: "زیرمنو", sel: ".k-menu__item[aria-haspopup]", pin: { side: "bottom", at: 0.8 }, desc: "SubMenu با فلش؛ بیش از یک سطح نگذارید.", css: [".k-menu__item"], measure: ["height", "font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "primary", label: "اصلی", desc: "یکی در هر صفحه." },
+      { key: "secondary", label: "ثانویه", desc: "variant=\"secondary\"." },
+      { key: "outline", label: "خطی", desc: "variant=\"outline\"." },
+      HOVER,
+      FOCUS,
+      { key: "loading", label: "در حال انجام", desc: "loading هر دو بخش را قفل می‌کند." },
+      { key: "disabled", label: "غیرفعال", desc: "هر دو بخش با هم." },
+    ],
+    motion: [
+      { key: "menu", label: "باز کردن منو", desc: "فلش می‌چرخد، منو زیر دکمه باز می‌شود و زیرمنو با hover کنارش.", steps: [["wait", 300], ["click", ".k-menu-anchor > .k-btn"], ["wait", 600], ["move", ".k-menu__item[aria-haspopup]"], ["wait", 900], ["key", "Escape"], ["key", "Escape"], ["wait", 600]] },
+    ],
+    a11y: {
+      role: "group با دو دکمه؛ دومی menu باز می‌کند",
+      keyboard: [["Tab", "کار اصلی، بعد دکمهٔ منو"], ["Enter / Space", "انجام کار یا باز کردن منو"], ["↓", "باز کردن منو از دکمهٔ منو"], ["← (در RTL)", "باز کردن زیرمنو"], ["→ (در RTL)", "بستن زیرمنو"], ["Esc", "بستن یک سطح"]],
+      sr: ["menuLabel بگوید منو چیست («گزینه‌های انتشار»)، نه فقط «بیشتر».", "با loading کار اصلی aria-busy دارد."],
+      target: ".k-split .k-menu-anchor > .k-btn",
+    },
+  },
+  "/docs/components/fab/": {
+    video: { width: 560, height: 320 },
+    parts: [
+      { name: "ظرف", sel: ".k-fab", pin: { side: "top", at: 0.8 }, desc: "سایه‌دار، بالاتر از محتوا؛ fixed آن را گوشهٔ پایین صفحه می‌گذارد.", css: [".k-fab", ".k-fab--extended"], measure: ["height", "padding-inline", "gap", "radius", "bg"] },
+      { name: "آیکون", sel: ".k-fab > svg", pin: { side: "bottom" }, desc: "یک آیکون آشنا.", css: [".k-fab svg"], measure: ["width", "height"] },
+      { name: "متن", sel: ".k-fab__label", pin: { side: "bottom" }, desc: "با extended دیده می‌شود؛ بدون آن فقط نام صفحه‌خوان است.", css: [".k-fab"], measure: ["font-size", "font-weight", "color"], contrast: true },
+    ],
+    states: [
+      { key: "menu", label: "منو باز", desc: "FabMenu: هر کار یک قرص جدا بالای دکمه." },
+      { key: "primary", label: "اصلی", desc: "۵۶ پیکسل." },
+      HOVER,
+      FOCUS,
+      { key: "pressed", label: "فشرده", desc: "۵٪ کوچک می‌شود.", act: "press" },
+      { key: "secondary", label: "ثانویه", desc: "variant=\"secondary\"." },
+      { key: "surface", label: "روی سطح", desc: "variant=\"surface\" و size=\"sm\"." },
+      { key: "disabled", label: "غیرفعال", desc: "بی‌سایه." },
+    ],
+    motion: [
+      { key: "menu", label: "باز شدن منو", desc: "آیکون «+» به «×» می‌چرخد و کارها یکی‌یکی از پایین می‌آیند.", steps: [["wait", 300], ["click", ".k-fab"], ["wait", 900], ["move", ".k-fab-menu li:nth-child(1) .k-menu__item"], ["wait", 500], ["key", "Escape"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "button (یا پیوند با href)؛ در FabMenu دکمهٔ menu",
+      keyboard: [["Enter / Space", "انجام کار یا باز کردن منو"], ["↑ ↓", "بین کارهای منو"], ["Esc", "بستن منو و برگشت به دکمه"]],
+      sr: ["label همیشه لازم است، حتی وقتی متن دیده نمی‌شود.", "دکمه در DOM نزدیک ابتدای محتوا باشد تا کاربر کیبورد مجبور نباشد از کل صفحه بگذرد."],
+      target: ".k-fab",
+    },
+  },
+  "/docs/components/gauge/": {
+    video: { width: 560, height: 320 },
+    parts: [
+      { name: "مسیر", sel: ".k-gauge__dial", pin: { side: "top", at: 0.1 }, desc: "role=meter؛ کمان ۲۷۰ درجه که در فارسی از راست پر می‌شود.", css: [".k-gauge"], measure: ["width", "height"] },
+      { name: "عدد", sel: ".k-gauge__value", pin: { side: "top" }, desc: "با ارقام فارسی و هم‌عرض.", css: [".k-gauge__value"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "واحد", sel: ".k-gauge__unit", pin: { side: "bottom", at: 0.5 }, desc: "اختیاری.", css: [".k-gauge__unit"], measure: ["font-size", "color"], contrast: true },
+      { name: "برچسب", sel: ".k-gauge__label", pin: { side: "bottom", at: 0.9 }, desc: "چه چیزی سنجیده شده.", css: [".k-gauge__label"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "وضعیت", sel: ".k-gauge__status", pin: { side: "bottom", at: 0.1 }, desc: "متن و آیکون، تا وضعیت فقط با رنگ گفته نشود.", css: [".k-gauge__status"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "ok", label: "عادی", desc: "پایین‌تر از warning." },
+      { key: "warning", label: "هشدار", desc: "از warning به بالا." },
+      { key: "critical", label: "بحرانی", desc: "از critical به بالا." },
+      { key: "low", label: "کم بودن بد است", desc: "اگر warning از critical بزرگ‌تر باشد جهت برعکس می‌شود، مثل شارژ باتری." },
+      { key: "half", label: "نیم‌دایره", desc: "shape=\"half\" برای جای کوتاه." },
+    ],
+    motion: [
+      { key: "change", label: "تغییر مقدار", desc: "کمان نرم به مقدار تازه می‌رود و رنگ و متن وضعیت با هم عوض می‌شوند.", steps: [["wait", 300], ["click", "[data-target]"], ["wait", 1000], ["click", "[data-target]"], ["wait", 1000], ["click", "[data-target]"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "meter با aria-valuenow، aria-valuemin، aria-valuemax و aria-valuetext",
+      keyboard: [],
+      sr: ["aria-valuetext عدد، واحد و وضعیت را با هم دارد: «۶۸ درصد، عادی».", "اگر مقدار زنده عوض می‌شود، فقط رد شدن از مرزها را با role=status اعلام کنید."],
+      target: ".k-gauge__dial",
+    },
+  },
+  "/docs/components/activity-rings/": {
+    parts: [
+      { name: "نمودار", sel: ".k-rings__chart", pin: { side: "bottom", at: 0.5 }, desc: "تزئینی برای صفحه‌خوان؛ اولین هدف بیرونی‌ترین حلقه است.", css: [".k-rings__chart"], measure: ["width", "height"] },
+      { name: "نقطهٔ رنگ", sel: ".k-rings__dot", pin: { side: "top" }, desc: "حلقه را به ردیف راهنما وصل می‌کند.", css: [".k-rings__dot"], measure: ["width", "radius"] },
+      { name: "نام هدف", sel: ".k-rings__label", pin: { side: "top", at: 0.3 }, desc: "کوتاه، یک یا دو کلمه.", css: [".k-rings__label"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "پیشرفت", sel: ".k-rings__item:last-child .k-rings__value", pin: { side: "bottom", at: 0.3 }, desc: "«۴ لیوان از ۸ لیوان»؛ مقدار دقیق همیشه متن است.", css: [".k-rings__value"], measure: ["font-size", "font-weight", "color"], contrast: true },
+    ],
+    states: [
+      { key: "side", label: "راهنما کنار", desc: "پیش‌فرض." },
+      { key: "bottom", label: "راهنما پایین", desc: "legend=\"bottom\" برای ستون باریک." },
+      { key: "center", label: "با متن وسط", desc: "children وسط حلقه‌ها." },
+      { key: "done", label: "کامل", desc: "بیشتر از هدف هم حلقهٔ کامل است؛ عدد واقعی در متن می‌ماند." },
+      { key: "empty", label: "شروع روز", desc: "مقدار صفر فقط مسیر را نشان می‌دهد." },
+    ],
+    motion: [
+      { key: "progress", label: "پیشرفت", desc: "حلقه‌ها با هم و آرام پر می‌شوند.", steps: [["wait", 300], ["click", "[data-target]"], ["wait", 1300], ["click", "[data-target]"], ["wait", 1300]] },
+    ],
+    a11y: {
+      role: "فهرست <ul> با نام؛ خود نمودار aria-hidden است",
+      keyboard: [],
+      sr: ["هر هدف با نام و مقدار خوانده می‌شود: «آب، ۴ لیوان از ۸ لیوان».", "با legend=\"hidden\" راهنما فقط از دید پنهان می‌شود و صفحه‌خوان آن را می‌خواند."],
+      target: ".k-rings__chart",
+    },
+  },
+  "/docs/components/wheel-picker/": {
+    parts: [
+      { name: "ستون", sel: ".k-wheel", pin: { side: "top" }, desc: "spinbutton؛ با انگشت، چرخ ماوس یا کیبورد می‌چرخد.", css: [".k-wheel"], measure: ["height", "width"] },
+      { name: "گزینهٔ وسط", sel: ".k-wheel:nth-child(2) .k-wheel__option[data-selected]", pin: { side: "bottom" }, desc: "مقدار انتخاب‌شده، روی نوار مشترک.", css: [".k-wheel__option", ".k-wheel__option[data-selected]"], measure: ["height", "font-size", "font-weight", "color"], contrast: true },
+      { name: "نوار انتخاب", sel: ".k-wheels", pin: { side: "bottom", at: 0.05 }, desc: "یک نوار پشت همهٔ ستون‌ها، تا کل تاریخ یک مقدار دیده شود.", css: [".k-wheels"], measure: ["gap", "padding-inline"] },
+    ],
+    states: [
+      { key: "date", label: "تاریخ", desc: "DateWheelPicker؛ طول ماه و کبیسه خودکار." },
+      { key: "time", label: "ساعت", desc: "TimeWheelPicker؛ همیشه از چپ به راست." },
+      { key: "decimal", label: "عدد اعشاری", desc: "dir=\"ltr\" با separator؛ «۶۸٫۵» مثل نوشتن." },
+      { ...FOCUS, desc: "حلقه دور ردیف وسط همان ستون." },
+      { key: "disabled", label: "غیرفعال", desc: "از Tab بیرون می‌رود." },
+    ],
+    motion: [
+      { key: "spin", label: "چرخاندن", desc: "روی نزدیک‌ترین گزینه می‌ایستد؛ گزینه‌های دورتر مثل استوانه خم می‌شوند.", steps: [["wait", 300], ["wheel", ".k-wheel:nth-child(1)", 160], ["wait", 900], ["wheel", ".k-wheel:nth-child(2)", -120], ["wait", 900], ["click", ".k-wheel:nth-child(3) .k-wheel__option[data-selected] + .k-wheel__option"], ["wait", 900]] },
+      { key: "keyboard", label: "کیبورد", desc: "↑↓ یک گزینه، ← در راست‌به‌چپ ستون بعد.", steps: [["wait", 300], ["key", "Tab"], ["wait", 400], ["key", "ArrowDown"], ["wait", 500], ["key", "ArrowDown"], ["wait", 500], ["key", "ArrowLeft"], ["wait", 400], ["key", "ArrowUp"], ["wait", 800]] },
+    ],
+    a11y: {
+      role: "group با یک spinbutton برای هر ستون",
+      keyboard: [["↑ ↓", "گزینهٔ قبلی و بعدی"], ["PageUp / PageDown", "پنج گزینه"], ["Home / End", "اول و آخر"], ["← →", "ستون کناری"], ["Tab", "ستون بعدی"]],
+      sr: ["هر ستون نام و مقدار خودش را می‌گوید: «ماه، تیر».", "برای کاربری که تایپ را ترجیح می‌دهد، فیلد تاریخ را هم در دسترس بگذارید."],
+      target: ".k-wheel__option[data-selected]",
+    },
+  },
+  "/docs/components/persona/": {
+    parts: [
+      { name: "آواتار", sel: ".k-avatar", pin: { side: "top" }, desc: "تصویر یا حرف اول نام؛ برای صفحه‌خوان پنهان، چون نام کنارش هست.", css: [".k-avatar"], measure: ["width", "radius"] },
+      { name: "نام", sel: ".k-persona__name", pin: { side: "top", at: 0.3 }, desc: "تنها متن لازم.", css: [".k-persona__name"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "خط دوم", sel: ".k-persona__secondary", pin: { side: "bottom", at: 0.3 }, desc: "سمت یا نام کاربری.", css: [".k-persona__secondary"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "sm", label: "کوچک", desc: "ردیف جدول." },
+      { key: "md", label: "متوسط", desc: "پیش‌فرض." },
+      { key: "lg", label: "بزرگ و ستونی", desc: "size=\"lg\" با vertical و خط سوم." },
+      { key: "hover", label: "پیوند، hover", desc: "با href نام زیرخط می‌گیرد.", act: "hover" },
+      FOCUS,
+    ],
+    motion: [],
+    a11y: {
+      role: "متن ساده؛ با href یک پیوند",
+      keyboard: [["Tab", "رفتن به پیوند (فقط با href)"], ["Enter", "باز کردن"]],
+      sr: ["نام یک بار خوانده می‌شود، نه یک بار برای آواتار و یک بار برای متن.", "وضعیت با متن خوانده می‌شود: «آنلاین»."],
+      target: ".k-persona",
+    },
+  },
+  "/docs/components/info-label/": {
+    video: { width: 560, height: 300 },
+    parts: [
+      { name: "برچسب", sel: ".k-label", pin: { side: "top", at: 0.7 }, desc: "<label> فیلد؛ زدنش فیلد را فوکوس می‌کند.", css: [".k-label"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "دکمهٔ توضیح", sel: ".k-info-label__button", pin: { side: "top" }, desc: "نامش «توضیح نام صاحب حساب» است.", css: [".k-info-label__button"], measure: ["width", "height", "radius", "color"], contrast: true },
+      { name: "پنجره", sel: ".k-popover", pin: { side: "bottom", at: 0.2 }, desc: "همان Popover؛ می‌تواند پیوند داشته باشد.", css: [".k-popover"], measure: ["width", "radius", "bg"] },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "آیکون کنار متن." },
+      { key: "required", label: "لازم", desc: "ستاره پیش از آیکون." },
+      { key: "hover", label: "hover", desc: "آیکون پررنگ می‌شود.", act: "hover" },
+      FOCUS,
+    ],
+    motion: [
+      { key: "open", label: "باز و بسته", desc: "با کلیک یا لمس باز می‌شود، نه با hover؛ Esc فوکوس را به آیکون برمی‌گرداند.", steps: [["wait", 300], ["click", ".k-info-label__button"], ["wait", 1100], ["key", "Escape"], ["wait", 700]] },
+    ],
+    a11y: {
+      role: "label و دکمه‌ای که dialog غیرمودال باز می‌کند",
+      keyboard: [["Tab", "رفتن به دکمهٔ توضیح"], ["Enter / Space", "باز کردن"], ["Esc", "بستن و برگشت به دکمه"]],
+      sr: ["دکمه بیرون از <label> است تا نام فیلد شلوغ نشود.", "چیزی که بدون آن فیلد پر نمی‌شود را زیر فیلد بنویسید، نه داخل پنجره."],
+      target: ".k-info-label__button",
+    },
+  },
+  "/docs/components/link/": {
+    parts: [
+      { name: "داخل متن", sel: "p .k-link", pin: { side: "top" }, desc: "همیشه زیرخط دارد؛ فقط با رنگ از متن جدا نمی‌شود.", css: [".k-link"], measure: ["color", "font-weight"], contrast: true },
+      { name: "هم‌رنگ متن", sel: ".k-link--subtle", pin: { side: "top" }, desc: "variant=\"subtle\" برای پانویس.", css: [".k-link", ".k-link--subtle"], measure: ["color"], contrast: true },
+      { name: "تنها", sel: ".k-link--standalone", pin: { side: "bottom" }, desc: "variant=\"standalone\"؛ بیرون از متن، زیرخط با hover.", css: [".k-link", ".k-link--standalone"], measure: ["color", "font-weight", "gap"], contrast: true },
+      { name: "آیکون بیرونی", sel: ".k-link svg", pin: { side: "bottom" }, desc: "external؛ صفحه‌خوان «در صفحهٔ تازه باز می‌شود» می‌خواند.", css: [".k-link svg"], measure: ["width"] },
+    ],
+    states: [
+      { key: "inline", label: "داخل متن", desc: "پیش‌فرض." },
+      { key: "standalone", label: "تنها", desc: "بدون زیرخط تا hover." },
+      { key: "hover", label: "hover", desc: "رنگ یک پله پررنگ‌تر.", act: "hover" },
+      FOCUS,
+      { key: "external", label: "بیرونی", desc: "target=_blank و rel=\"noopener noreferrer\"." },
+      { key: "disabled", label: "غیرفعال", desc: "href برداشته و aria-disabled گذاشته می‌شود." },
+    ],
+    motion: [],
+    a11y: {
+      role: "پیوند بومی <a href>",
+      keyboard: [["Tab", "پیوند بعدی"], ["Enter", "باز کردن"]],
+      sr: ["متن پیوند بدون جملهٔ اطراف هم معنا داشته باشد؛ نه «این‌جا».", "کاری که صفحه را عوض نمی‌کند دکمه است، نه پیوند."],
+      target: ".k-link--standalone",
     },
   },
 };

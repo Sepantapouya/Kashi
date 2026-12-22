@@ -1,0 +1,479 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/list/anatomy-light.webp",
+  "ratio": "544 / 400",
+  "dark": "/spec/list/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "عنوان فهرست",
+   "box": {
+    "x": 0.14705882352941177,
+    "y": 0.2798032633304708,
+    "w": 0.7058823529411765,
+    "h": 0.1011788586150363
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#07080a",
+     "ratio": 6.42
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#07080a",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "ردیف",
+   "box": {
+    "x": 0.1488970588235294,
+    "y": 0.5505894293075182,
+    "w": 0.7022058823529411,
+    "h": 0.1671090639394176
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 66.890625,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "ابتدا",
+   "box": {
+    "x": 0.7481617647058824,
+    "y": 0.41705051135920057,
+    "w": 0.07352941176470588,
+    "h": 0.09992973690373956
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 40,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.3230411305147059,
+    "y": 0.4084627995940354,
+    "w": 0.4030618106617647,
+    "h": 0.0562104770083535
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-weight-medium"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-medium)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "توضیح",
+   "box": {
+    "x": 0.3230411305147059,
+    "y": 0.46966976344757594,
+    "w": 0.4030618106617647,
+    "h": 0.05593723163400734
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#101216",
+     "ratio": 6.01
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "انتها",
+   "box": {
+    "x": 0.25183823529411764,
+    "y": 0.4364118978843001,
+    "w": 0.05649701286764706,
+    "h": 0.06120696385354048
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#101216",
+     "ratio": 6.01
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "دکمهٔ کارها",
+   "box": {
+    "x": 0.17830882352941177,
+    "y": 0.4270434850495745,
+    "w": 0.058823529411764705,
+    "h": 0.07994378952299165
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 32,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 2rem"
+    },
+    {
+     "k": "height",
+     "value": 32,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 2rem"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-md"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-md)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#101216",
+     "ratio": 6.01
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/list/state-default-light.webp",
+    "dark": "/spec/list/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/list/state-hover-light.webp",
+    "dark": "/spec/list/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/list/state-focus-light.webp",
+    "dark": "/spec/list/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "open",
+   "img": {
+    "light": "/spec/list/state-open-light.webp",
+    "dark": "/spec/list/state-open-dark.webp"
+   }
+  },
+  {
+   "key": "selected",
+   "img": {
+    "light": "/spec/list/state-selected-light.webp",
+    "dark": "/spec/list/state-selected-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/list/state-disabled-light.webp",
+    "dark": "/spec/list/state-disabled-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "swipe",
+   "dur": 4.5,
+   "src": {
+    "light": {
+     "webm": "/spec/list/motion-swipe-light.webm",
+     "mp4": "/spec/list/motion-swipe-light.mp4",
+     "poster": "/spec/list/motion-swipe-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/list/motion-swipe-dark.webm",
+     "mp4": "/spec/list/motion-swipe-dark.mp4",
+     "poster": "/spec/list/motion-swipe-dark.webp"
+    }
+   }
+  },
+  {
+   "key": "keyboard",
+   "dur": 3.1,
+   "src": {
+    "light": {
+     "webm": "/spec/list/motion-keyboard-light.webm",
+     "mp4": "/spec/list/motion-keyboard-light.mp4",
+     "poster": "/spec/list/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/list/motion-keyboard-dark.webm",
+     "mp4": "/spec/list/motion-keyboard-dark.mp4",
+     "poster": "/spec/list/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 32,
+   "h": 32
+  }
+ },
+ "bytes": 467089
+}

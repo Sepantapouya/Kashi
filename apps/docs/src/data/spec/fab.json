@@ -1,0 +1,280 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/fab/anatomy-light.webp",
+  "ratio": "307 / 184",
+  "dark": "/spec/fab/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ظرف",
+   "box": {
+    "x": 0.26065264979891056,
+    "y": 0.34782608695652173,
+    "w": 0.4786947004021789,
+    "h": 0.30434782608695654
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 56,
+     "tokens": [
+      "--k-fab-size-md"
+     ],
+     "hooks": [
+      "--k-fab-size"
+     ],
+     "source": "block-size: var(--k-fab-size, var(--k-fab-size-md))"
+    },
+    {
+     "k": "padding-inline",
+     "value": 20,
+     "tokens": [
+      "--k-space-5"
+     ],
+     "hooks": [],
+     "source": "padding-inline: var(--k-space-5)"
+    },
+    {
+     "k": "gap",
+     "value": 8,
+     "tokens": [
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-2)"
+    },
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [
+      "--k-radius-lg"
+     ],
+     "hooks": [
+      "--k-fab-radius"
+     ],
+     "source": "border-radius: var(--k-fab-radius, var(--k-radius-lg))"
+    },
+    {
+     "k": "bg",
+     "value": [
+      11,
+      128,
+      119,
+      255
+     ],
+     "tokens": [
+      "--k-bg-brand"
+     ],
+     "hooks": [
+      "--k-fab-bg"
+     ],
+     "source": "background: var(--k-fab-bg, var(--k-bg-brand))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    }
+   }
+  },
+  {
+   "name": "آیکون",
+   "box": {
+    "x": 0.5927302346892023,
+    "y": 0.43478260869565216,
+    "w": 0.07819579493967317,
+    "h": 0.13043478260869565
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 24,
+     "tokens": [],
+     "hooks": [],
+     "source": "inline-size: 1.5rem"
+    },
+    {
+     "k": "height",
+     "value": 24,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 1.5rem"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "متن",
+   "box": {
+    "x": 0.32907397037112457,
+    "y": 0.42866847826086957,
+    "w": 0.23759099933818664,
+    "h": 0.14266304347826086
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-text-on-brand"
+     ],
+     "hooks": [
+      "--k-fab-fg"
+     ],
+     "source": "color: var(--k-fab-fg, var(--k-text-on-brand))"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    },
+    "dark": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#ffffff"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "menu",
+   "img": {
+    "light": "/spec/fab/state-menu-light.webp",
+    "dark": "/spec/fab/state-menu-dark.webp"
+   }
+  },
+  {
+   "key": "primary",
+   "img": {
+    "light": "/spec/fab/state-primary-light.webp",
+    "dark": "/spec/fab/state-primary-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/fab/state-hover-light.webp",
+    "dark": "/spec/fab/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/fab/state-focus-light.webp",
+    "dark": "/spec/fab/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "pressed",
+   "img": {
+    "light": "/spec/fab/state-pressed-light.webp",
+    "dark": "/spec/fab/state-pressed-dark.webp"
+   }
+  },
+  {
+   "key": "secondary",
+   "img": {
+    "light": "/spec/fab/state-secondary-light.webp",
+    "dark": "/spec/fab/state-secondary-dark.webp"
+   }
+  },
+  {
+   "key": "surface",
+   "img": {
+    "light": "/spec/fab/state-surface-light.webp",
+    "dark": "/spec/fab/state-surface-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/fab/state-disabled-light.webp",
+    "dark": "/spec/fab/state-disabled-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "menu",
+   "dur": 3.8,
+   "src": {
+    "light": {
+     "webm": "/spec/fab/motion-menu-light.webm",
+     "mp4": "/spec/fab/motion-menu-light.mp4",
+     "poster": "/spec/fab/motion-menu-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/fab/motion-menu-dark.webm",
+     "mp4": "/spec/fab/motion-menu-dark.mp4",
+     "poster": "/spec/fab/motion-menu-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 146.9,
+   "h": 56
+  }
+ },
+ "bytes": 141056
+}

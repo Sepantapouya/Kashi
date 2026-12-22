@@ -115,5 +115,12 @@
   "Border color": "رنگ خط دور",
   "Padding": "فاصلهٔ داخلی",
   "Margin": "فاصلهٔ بیرونی",
-  "Add them from the block inserter or the Elementor panel (the “Kashi” categories), or paste a shortcode anywhere.": "از افزودن بلوک یا پنل المنتور (دسته‌های «کاشی») اضافه کنید، یا شورت‌کد را هر جا بگذارید."
+  "Add them from the block inserter or the Elementor panel (the “Kashi” categories), or paste a shortcode anywhere.": "از افزودن بلوک یا پنل المنتور (دسته‌های «کاشی») اضافه کنید، یا شورت‌کد را هر جا بگذارید.",
+  "List": "فهرست",
+  "List Item": "ردیف فهرست",
+  "Fab": "دکمهٔ شناور",
+  "Fab Menu": "دکمهٔ شناور با منو",
+  "Wheel Picker": "چرخ انتخاب",
+  "Date Wheel Picker": "چرخ تاریخ شمسی",
+  "Time Wheel Picker": "چرخ ساعت"
 }

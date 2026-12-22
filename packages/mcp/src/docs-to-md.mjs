@@ -161,8 +161,14 @@ export function guidelineMarkdown(g) {
   return out.join("\n");
 }
 
+/** بخش «دستگاه مناسب» از روی apps/docs/src/data/devices.ts: گوشی، تبلت و دسکتاپ، با دلیل */
+export function deviceMarkdown(d) {
+  const fit = { 2: "بهترین جا", 1: "خوب کار می‌کند", 0: "پیشنهاد نمی‌شود" };
+  return `## دستگاه مناسب\n\n${d.headline}. ${d.note}\n\n${d.devices.map((x) => `- ${x.name}: ${fit[x.fit]}`).join("\n")}`;
+}
+
 /** همهٔ صفحه‌های MDX یک پوشه با عنوان و گروه از فهرست ناوبری سایت؛ elements بخش وب کامپوننت هر صفحه را اضافه می‌کند */
-export function collectDocs(root, nav, site = "https://kashi.sepantapouya.com", elements = {}, guidelines = {}) {
+export function collectDocs(root, nav, site = "https://kashi.sepantapouya.com", elements = {}, guidelines = {}, devicesOf = () => undefined) {
   const groupOf = {};
   for (const g of nav) for (const item of g.items) groupOf[item.href] = { group: g.title, title: item.title };
   return globSync(`${root}/**/*.mdx`).sort().map((file) => {
@@ -174,7 +180,8 @@ export function collectDocs(root, nav, site = "https://kashi.sepantapouya.com", 
     const components = /^(components|persian)\//.test(rel) ? d.components : [];
     const el = elements[href];
     const g = guidelines[href];
-    const markdown = [d.markdown, g && guidelineMarkdown(g), el && elementMarkdown(el)].filter(Boolean).join("\n\n");
+    const dev = devicesOf(href);
+    const markdown = [d.markdown, dev && deviceMarkdown(dev), g && guidelineMarkdown(g), el && elementMarkdown(el)].filter(Boolean).join("\n\n");
     return { slug: rel || "intro", url: site + href, title: d.title || (n && n.title) || rel, description: d.description, group: n ? n.group : "", components, markdown };
   });
 }

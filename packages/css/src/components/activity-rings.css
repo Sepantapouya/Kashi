@@ -1,0 +1,22 @@
+/* حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب
+ * .k-rings > .k-rings__chart (svg با دایره‌ها، و .k-rings__center) + ul.k-rings__legend — k-rings--stacked راهنما زیر نمودار
+ * متغیر: --k-activity-size
+ */
+.k-rings { display: inline-flex; align-items: center; gap: var(--k-space-5); max-inline-size: 100%; }
+.k-rings--stacked { flex-direction: column; gap: var(--k-space-4); }
+.k-rings__chart { position: relative; flex-shrink: 0; inline-size: var(--k-activity-size, var(--k-activity-size-default)); aspect-ratio: 1; }
+.k-rings__chart > svg { display: block; inline-size: 100%; block-size: 100%; rotate: -90deg; }
+.k-rings__track, .k-rings__fill { fill: none; stroke: var(--_c); stroke-linecap: round; }
+.k-rings__track { opacity: 0.18; }
+.k-rings__fill { stroke-dasharray: var(--_v) 200; transition: stroke-dasharray calc(var(--k-duration-slow) * 2) var(--k-ease-standard); }
+.k-rings__fill[data-empty] { stroke: transparent; }
+.k-rings__center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; color: var(--k-text-primary); font-size: var(--k-text-lg); font-weight: var(--k-weight-bold); }
+.k-rings__center svg { inline-size: 1.5rem; block-size: 1.5rem; }
+.k-rings__legend { display: grid; gap: var(--k-space-3); margin: 0; padding: 0; list-style: none; }
+.k-rings__item { display: grid; grid-template-columns: auto 1fr; column-gap: var(--k-space-2); align-items: center; }
+.k-rings__dot { inline-size: 0.625rem; block-size: 0.625rem; border-radius: var(--k-radius-full); background: var(--_c); }
+.k-rings__label { color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
+.k-rings__value { grid-column: 2; color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
+.k-rings--stacked .k-rings__legend { grid-auto-flow: column; }
+@media (prefers-reduced-motion: reduce) { .k-rings__fill { transition: none; } }
+@media (forced-colors: active) { .k-rings__fill { stroke: Highlight; } .k-rings__track { stroke: GrayText; opacity: 1; } .k-rings__dot { background: Highlight; forced-color-adjust: none; } }

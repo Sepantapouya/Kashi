@@ -6,6 +6,7 @@ description: "نوار ابزار با role=toolbar و نوار منوی «فا�
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import { ToolbarDemo, MenubarDemo } from "../../../components/demos-interaction";
+import { ToolbarOverflowDemo } from "../../../components/demos-mobile";
 
 ```tsx
 import { Toolbar, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, Menubar } from "@kashi-ui/react";
@@ -39,10 +40,23 @@ import { Toolbar, ToolbarGroup, ToolbarSeparator, ToolbarSpacer, Menubar } from 
   ["aria-label", "string", "", "نام نوار برای صفحه‌خوان (لازم)"],
   ["orientation", "\"horizontal\" | \"vertical\"", "\"horizontal\"", "جهت و کلیدهای پیمایش"],
   ["plain", "boolean", "false", "بدون قاب و پس‌زمینه"],
+  ["overflow", "\"wrap\" | \"menu\"", "\"wrap\"", "وقتی جا نمی‌شوند: خط بعد، یا پشت دکمهٔ «بیشتر»"],
   ["loop", "boolean", "true", "از آخر به اول برگردد"],
 ]} />
 
 `ToolbarGroup` گروهی با `role="group"` است (به آن `aria-label` بدهید)، `ToolbarSeparator` خط جداکننده با `role="separator"` و `ToolbarSpacer` بقیهٔ کنترل‌ها را به انتهای نوار می‌برد.
+
+## ابزارهایی که جا نمی‌شوند
+
+با `overflow="menu"` ابزارهای آخر پشت دکمهٔ «ابزارهای بیشتر» می‌روند و با زدنش، نوار روی محتوا به پایین باز می‌شود. ابزارها همان‌ها هستند (دوباره ساخته نمی‌شوند)، پس وضعیت روشن و خاموششان حفظ می‌شود. گوشهٔ قاب زیر را بکشید تا باریک و پهن شود.
+
+<Demo html={false} code={`<Toolbar aria-label="ویرایش" overflow="menu">
+  …
+</Toolbar>`}>
+  <ToolbarOverflowDemo client:load />
+</Demo>
+
+مهم‌ترین ابزارها را اول بگذارید؛ یک `ToolbarGroup` همیشه یکجا پنهان یا دیده می‌شود.
 
 ## نوار منو
 

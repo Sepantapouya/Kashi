@@ -6,7 +6,7 @@ const SELECTOR = 'button:not([disabled]), a[href], input:not([disabled]):not([ty
 export function rovingItems(root: HTMLElement | null, selector = SELECTOR): HTMLElement[] {
   if (!root) return [];
   return [...root.querySelectorAll<HTMLElement>(selector)].filter(
-    (el) => !el.closest("[role=menu], [role=dialog], [role=listbox]") && !el.closest("[hidden]") && el.getAttribute("aria-disabled") !== "true" && el.dataset.roving !== "skip",
+    (el) => !el.closest("[role=menu], [role=dialog], [role=listbox]") && !el.closest("[hidden]") && !el.closest("[role=toolbar]:not([data-expanded]) [data-overflow]") && el.getAttribute("aria-disabled") !== "true" && el.dataset.roving !== "skip",
   );
 }
 

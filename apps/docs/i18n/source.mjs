@@ -9,7 +9,7 @@ import { PAGES, ROUTES } from "./pages.mjs";
 export const DOCS = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 export const SRC = join(DOCS, "src");
 const EXT = ["", ".ts", ".tsx", ".astro", ".mjs", ".js", "/index.ts"];
-const BY_ROUTE = /data\/(specs|guidelines|elements)\.ts$/;
+const BY_ROUTE = /data\/(specs|guidelines|elements|devices)\.ts$/;
 const BY_USE = /components\/(demos[\w-]*|Previews)\.tsx$/;
 
 const parse = (path, text) => ts.createSourceFile("x.tsx", text, ts.ScriptTarget.Latest, true, path.endsWith(".ts") ? ts.ScriptKind.TS : ts.ScriptKind.TSX);

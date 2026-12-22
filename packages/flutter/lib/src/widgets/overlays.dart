@@ -1038,7 +1038,7 @@ sealed class KashiMenuEntry {
 }
 
 class KashiMenuItem extends KashiMenuEntry {
-  const KashiMenuItem(this.label, {this.onSelected, this.icon, this.shortcut, this.danger = false, this.checked});
+  const KashiMenuItem(this.label, {this.onSelected, this.icon, this.shortcut, this.danger = false, this.checked, this.children});
   final String label;
 
   /// null disables it
@@ -1049,6 +1049,12 @@ class KashiMenuItem extends KashiMenuEntry {
 
   /// a check column (`.k-menu__check`) for toggles: true / false; null for a plain item
   final bool? checked;
+
+  /// a submenu: a tap, Enter or the arrow key towards the end opens these rows under this one, and the other
+  /// arrow closes them. [onSelected] is not used.
+  final List<KashiMenuItem>? children;
+
+  bool get _enabled => children?.isNotEmpty ?? onSelected != null;
 }
 
 class KashiMenuDivider extends KashiMenuEntry {
@@ -1078,6 +1084,24 @@ class _KashiMenuState extends State<KashiMenu> {
   int _active = -1;
   final _node = FocusNode();
 
+  // open submenus, by the path of labels
+  final _expanded = <String>{};
+
+  // the rows on screen: an open submenu's items come right after it
+  List<({KashiMenuEntry e, int depth, String path})> get _rows {
+    final out = <({KashiMenuEntry e, int depth, String path})>[];
+    void add(List<KashiMenuEntry> list, int depth, String at) {
+      for (final (i, e) in list.indexed) {
+        final path = '$at/$i';
+        out.add((e: e, depth: depth, path: path));
+        if (e is KashiMenuItem && e.children != null && _expanded.contains(path)) add(e.children!, depth + 1, path);
+      }
+    }
+
+    add(widget.items, 0, '');
+    return out;
+  }
+
   @override
   void dispose() {
     _node.dispose();
@@ -1085,13 +1109,14 @@ class _KashiMenuState extends State<KashiMenu> {
   }
 
   List<int> get _items => [
-        for (final (i, e) in widget.items.indexed)
-          if (e is KashiMenuItem && e.onSelected != null) i
+        for (final (i, r) in _rows.indexed)
+          if (r.e case final KashiMenuItem e when e._enabled) i
       ];
 
   void _toggle() {
     setState(() {
       _open = !_open;
+      _expanded.clear();
       _active = _open && _items.isNotEmpty ? _items.first : -1;
     });
     if (_open) WidgetsBinding.instance.addPostFrameCallback((_) => _node.requestFocus());
@@ -1100,11 +1125,18 @@ class _KashiMenuState extends State<KashiMenu> {
   void _close() => setState(() => _open = false);
 
   void _pick(int i) {
-    final e = widget.items[i];
-    if (e is! KashiMenuItem || e.onSelected == null) return;
+    final r = _rows[i], e = r.e;
+    if (e is! KashiMenuItem || !e._enabled) return;
+    if (e.children != null) return _expand(i, !_expanded.contains(r.path));
     _close();
     e.onSelected!();
   }
+
+  void _expand(int i, bool open) => setState(() {
+        final path = _rows[i].path;
+        open ? _expanded.add(path) : _expanded.removeWhere((p) => p == path || p.startsWith('$path/'));
+        _active = i;
+      });
 
   KeyEventResult _key(FocusNode _, KeyEvent e) {
     if (e is KeyUpEvent) return KeyEventResult.ignored;
@@ -1112,7 +1144,23 @@ class _KashiMenuState extends State<KashiMenu> {
     if (list.isEmpty) return KeyEventResult.ignored;
     final at = list.indexOf(_active);
     final k = e.logicalKey;
-    if (k == LogicalKeyboardKey.arrowDown) {
+    final rows = _rows;
+    if (k == LogicalKeyboardKey.arrowLeft || k == LogicalKeyboardKey.arrowRight) {
+      if (at < 0) return KeyEventResult.ignored;
+      final into = (k == LogicalKeyboardKey.arrowLeft) == (Directionality.of(context) == TextDirection.rtl);
+      final r = rows[_active], item = r.e as KashiMenuItem;
+      final open = _expanded.contains(r.path);
+      if (into && item.children != null) {
+        // opens it, and from an open one goes to its first row
+        open ? setState(() => _active = list.firstWhere((i) => i > _active, orElse: () => _active)) : _expand(_active, true);
+      } else if (!into && item.children != null && open) {
+        _expand(_active, false);
+      } else if (!into && r.depth > 0) {
+        _expand(rows.lastIndexWhere((x) => x.path == r.path.substring(0, r.path.lastIndexOf('/'))), false);
+      } else {
+        return KeyEventResult.ignored;
+      }
+    } else if (k == LogicalKeyboardKey.arrowDown) {
       setState(() => _active = list[(at + 1) % list.length]);
     } else if (k == LogicalKeyboardKey.arrowUp) {
       setState(() => _active = list[(at - 1 + list.length) % list.length]);
@@ -1128,7 +1176,7 @@ class _KashiMenuState extends State<KashiMenu> {
       final ch = e.character!.toLowerCase();
       for (var j = 1; j <= list.length; j++) {
         final i = list[(at + j) % list.length];
-        if ((widget.items[i] as KashiMenuItem).label.toLowerCase().startsWith(ch)) {
+        if ((rows[i].e as KashiMenuItem).label.toLowerCase().startsWith(ch)) {
           setState(() => _active = i);
           break;
         }
@@ -1143,9 +1191,11 @@ class _KashiMenuState extends State<KashiMenu> {
   Widget build(BuildContext context) {
     final k = context.kashi, m = KashiMetrics.of(context);
     final itemH = m.controlHeightSm;
-    final anyCheck = widget.items.any((e) => e is KashiMenuItem && e.checked != null);
+    final rows = _rows;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    final anyCheck = rows.any((r) => r.e is KashiMenuItem && (r.e as KashiMenuItem).checked != null);
     Widget entry(int i) {
-      final e = widget.items[i];
+      final e = rows[i].e;
       switch (e) {
         case KashiMenuDivider():
           // .k-menu__separator: 1px, margin 6px -6px
@@ -1156,7 +1206,7 @@ class _KashiMenuState extends State<KashiMenu> {
             child: Semantics(header: true, child: Text(label, style: m.text(KashiText.label, color: k.textTertiary).copyWith(height: KashiLeading.normal))),
           );
         case KashiMenuItem():
-          final off = e.onSelected == null, act = i == _active && !off;
+          final off = !e._enabled, sub = e.children != null, open = sub && _expanded.contains(rows[i].path), act = i == _active && !off;
           final color = off
               ? k.textQuaternary
               : e.danger
@@ -1166,6 +1216,7 @@ class _KashiMenuState extends State<KashiMenu> {
             button: true,
             enabled: !off,
             checked: e.checked,
+            expanded: sub ? open : null,
             label: e.label,
             child: MouseRegion(
               cursor: off ? SystemMouseCursors.forbidden : SystemMouseCursors.click,
@@ -1175,7 +1226,7 @@ class _KashiMenuState extends State<KashiMenu> {
                 onTap: () => _pick(i),
                 child: Container(
                   constraints: BoxConstraints(minHeight: itemH),
-                  padding: const EdgeInsets.symmetric(horizontal: KashiSpace.s2_5),
+                  padding: EdgeInsetsDirectional.only(start: KashiSpace.s2_5 + rows[i].depth * KashiSpace.s4, end: KashiSpace.s2_5),
                   decoration: BoxDecoration(color: act ? (e.danger ? k.bgErrorSubtle : k.bgHover) : null, borderRadius: BorderRadius.circular(m.radiusMd)),
                   child: Row(children: [
                     if (anyCheck) ...[
@@ -1188,6 +1239,7 @@ class _KashiMenuState extends State<KashiMenu> {
                       const SizedBox(width: KashiSpace.s2),
                       Text(e.shortcut!, textDirection: TextDirection.ltr, style: m.text(KashiText.caption, color: k.textQuaternary).copyWith(fontWeight: KashiWeight.regular)),
                     ],
+                    if (sub) ...[const SizedBox(width: KashiSpace.s2), KashiGlyph(open ? GlyphShape.chevronDown : rtl ? GlyphShape.chevronLeft : GlyphShape.chevronRight, size: KashiSpace.s4, color: k.textQuaternary)],
                   ]),
                 ),
               ),
@@ -1201,7 +1253,7 @@ class _KashiMenuState extends State<KashiMenu> {
       onClose: _close,
       matchWidth: false,
       alignEnd: widget.alignEnd,
-      maxHeight: math.min(KashiComponent.menuMaxHeight, widget.items.length * itemH + 2 * KashiSpace.s1_5 + 2),
+      maxHeight: math.min(KashiComponent.menuMaxHeight, rows.length * itemH + 2 * KashiSpace.s1_5 + 2),
       target: widget.builder(context, _toggle, _open),
       panel: (ctx, _) => Focus(
         focusNode: _node,
@@ -1217,7 +1269,7 @@ class _KashiMenuState extends State<KashiMenu> {
               child: IntrinsicWidth(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(KashiSpace.s1_5),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (var i = 0; i < widget.items.length; i++) entry(i)]),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (var i = 0; i < rows.length; i++) entry(i)]),
                 ),
               ),
             ),

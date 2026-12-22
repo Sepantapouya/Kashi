@@ -1,0 +1,84 @@
+---
+layout: ../../../layouts/Docs.astro
+title: چرخ انتخاب
+description: "انتخاب تاریخ شمسی و ساعت با چرخاندن ستون‌ها در گوشی، مثل iOS؛ با کیبورد و صفحه‌خوان هم کار می‌کند."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { DateWheelDemo, TimeWheelDemo, WheelCustomDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { DateWheelPicker, TimeWheelPicker, WheelPicker } from "@kashi-ui/react";
+```
+
+## تاریخ شمسی
+
+برای تاریخ دور مثل تولد، چرخاندن سریع‌تر از ورق زدن تقویم است. طول ماه و سال کبیسه خودکار حساب می‌شود: از «۳۱ شهریور» به «مهر» که بروید، روز ۳۰ می‌شود.
+
+<Demo html={false} code={`<DateWheelPicker
+  aria-label="تاریخ تولد"
+  value={birth}
+  onChange={setBirth}
+  min={toGregorian(1310, 1, 1)}
+  max={new Date()}
+/>`}>
+  <DateWheelDemo client:load />
+</Demo>
+
+## ساعت
+
+<Demo html={false} code={`<TimeWheelPicker aria-label="ساعت یادآوری" value={time} onChange={setTime} step={5} />`}>
+  <TimeWheelDemo client:load />
+</Demo>
+
+برای تاریخ و ساعت با هم، هر دو را کنار هم در یک [برگهٔ پایین](/docs/components/bottom-sheet/) بگذارید؛ `DateWheelPicker` ساعت مقدار قبلی را نگه می‌دارد.
+
+## ستون‌های دلخواه
+
+<Demo html={false} code={`<WheelPicker
+  aria-label="وزن"
+  visible={3}
+  dir="ltr"
+  separator="٫"
+  value={weight}
+  onChange={setWeight}
+  columns={[
+    { key: "kg", label: "کیلوگرم", options: kilos },
+    { key: "g", label: "دهم کیلوگرم", options: tenths },
+  ]}
+/>`}>
+  <WheelCustomDemo client:load />
+</Demo>
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["value / defaultValue", 'Date | "HH:MM"', "", "بدون مقدار، تاریخ از امروز و ساعت از ۰۰:۰۰ شروع می‌شود"],
+  ["onChange", "(value) => void", "", "پس از ایستادن چرخ"],
+  ["min / max", "Date", "۱۰۰ سال پیش / ۱۰ سال بعد", "مرز تاریخ؛ چرخ به نزدیک‌ترین تاریخ مجاز برمی‌گردد (DateWheelPicker)"],
+  ["step", "number", "1", "گام دقیقه‌ها (TimeWheelPicker)"],
+  ["name", "string", "", "نام فیلد فرم؛ تاریخ میلادی YYYY-MM-DD یا HH:MM"],
+  ["visible", "3 | 5 | 7", "5", "تعداد گزینه‌های دیده‌شده"],
+  ["disabled", "boolean", "false", ""],
+  ["digits", '"fa" | "latin"', '"fa"', "ارقام"],
+  ["columns", "WheelColumn[]", "", "{ key, label, options: { value, label }[] } (WheelPicker)"],
+  ["separator", "string", "", "متن بین ستون‌ها (WheelPicker)"],
+  ["dir", '"rtl" | "ltr"', "", "جهت ستون‌ها؛ برای عدد اعشاری و ساعت ltr بدهید، چون عدد فارسی هم از چپ خوانده می‌شود (WheelPicker)"],
+]} />
+
+متغیرهای CSS: `--k-wheel-item-height`، `--k-wheel-column-width`.
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>↑</kbd> / <kbd>↓</kbd> | گزینهٔ قبل / بعد |
+| <kbd>PageUp</kbd> / <kbd>PageDown</kbd> | پنج گزینه عقب / جلو |
+| <kbd>Home</kbd> / <kbd>End</kbd> | اولین / آخرین گزینه |
+| <kbd>←</kbd> / <kbd>→</kbd> | ستون کناری |
+
+## دسترس‌پذیری
+
+- هر ستون یک `spinbutton` با نام و مقدار است: «ماه، تیر».
+- چرخاندن تنها راه نیست؛ با یک ضربه روی گزینه یا کلیدها هم انتخاب می‌شود (WCAG 2.5.7).
+- در دسکتاپ و برای تاریخ نزدیک، [تاریخ شمسی](/docs/persian/date-picker/) بهتر است: تایپ می‌شود و روز هفته را نشان می‌دهد.

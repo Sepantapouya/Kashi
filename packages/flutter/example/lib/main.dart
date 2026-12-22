@@ -49,10 +49,11 @@ class _KashiExampleState extends State<KashiExample> {
                 constraints: const BoxConstraints(maxWidth: 720),
                 child: ListView(padding: const EdgeInsets.all(KashiSpace.s5), children: [
                   KashiTabs(
+                    overflow: true,
                     index: _tab,
                     onChanged: (i) => setState(() => _tab = i),
-                    tabs: [KashiTab(t('فرم‌ها', 'Forms')), KashiTab(t('پنجره‌ها', 'Overlays')), KashiTab(t('نمایش', 'Display')), KashiTab(t('داده', 'Data'))],
-                    children: [_Forms(en: _en), _Overlays(en: _en), _Display(en: _en), _Data(en: _en)],
+                    tabs: [KashiTab(t('فرم‌ها', 'Forms')), KashiTab(t('پنجره‌ها', 'Overlays')), KashiTab(t('نمایش', 'Display')), KashiTab(t('داده', 'Data')), KashiTab(t('گوشی', 'Phone'))],
+                    children: [_Forms(en: _en), _Overlays(en: _en), _Display(en: _en), _Data(en: _en), _Phone(en: _en)],
                   ),
                 ]),
               ),
@@ -271,6 +272,67 @@ class _Data extends StatelessWidget {
           KashiColumn(key: 'amount', header: t('مبلغ (تومان)', 'Amount (Toman)'), value: (r) => r.amount, numeric: true, sortable: true),
         ],
       ),
+    ]);
+  }
+}
+
+class _Phone extends StatefulWidget {
+  const _Phone({required this.en});
+  final bool en;
+  @override
+  State<_Phone> createState() => _PhoneState();
+}
+
+class _PhoneState extends State<_Phone> {
+  var _at = 0;
+  DateTime? _date;
+  TimeOfDay? _time = const TimeOfDay(hour: 9, minute: 30);
+  var _chats = [0, 1, 2];
+
+  @override
+  Widget build(BuildContext context) {
+    String t(String fa, String en) => widget.en ? en : fa;
+    final chats = [(t('عطیه عبائیان', 'Atiyeh Abaeian'), t('فایل را فرستادم', 'Sent the file')), (t('پشتیبانی', 'Support'), t('سفارش رسید', 'Your order arrived')), (t('تیم طراحی', 'Design team'), t('جلسه ساعت ۱۰', 'Meeting at 10'))];
+    return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+      _Section(t('نوار پیمایش و دکمهٔ شناور', 'Navigation bar and FAB'), [
+        KashiNavigationBar(
+          index: _at,
+          onChanged: (i) => setState(() => _at = i),
+          labels: KashiNavigationLabels.selected,
+          items: [
+            KashiDestination(t('خانه', 'Home'), icon: Icons.home_outlined, activeIcon: Icons.home),
+            KashiDestination(t('پیام‌ها', 'Chats'), icon: Icons.chat_outlined, activeIcon: Icons.chat, badge: 12),
+            KashiDestination(t('پروفایل', 'Profile'), icon: Icons.person_outline, activeIcon: Icons.person, dot: true),
+          ],
+        ),
+        Wrap(spacing: KashiSpace.s3, runSpacing: KashiSpace.s3, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          KashiFabMenu(alignEnd: false, label: t('افزودن', 'Add'), items: [KashiMenuItem(t('عکس', 'Photo'), icon: Icons.image_outlined, onSelected: () {}), KashiMenuItem(t('فایل', 'File'), icon: Icons.attach_file, onSelected: () {})]),
+          KashiSplitButton(label: t('انتشار', 'Publish'), onPressed: () {}, items: [
+            KashiMenuItem(t('زمان‌بندی', 'Schedule'), onSelected: () {}),
+            KashiMenuItem(t('اشتراک', 'Share'), children: [KashiMenuItem(t('ایمیل', 'Email'), onSelected: () {}), KashiMenuItem(t('لینک', 'Link'), onSelected: () {})]),
+          ]),
+        ]),
+      ]),
+      _Section(t('فهرست؛ ردیف را بکشید', 'List; swipe a row'), [
+        KashiList(variant: KashiListVariant.card, children: [
+          for (final i in _chats) KashiListItem(key: ValueKey(i), title: chats[i].$1, description: chats[i].$2, leading: KashiAvatar(name: chats[i].$1), onTap: () {}, onDelete: () => setState(() => _chats = [..._chats]..remove(i))),
+        ]),
+      ]),
+      _Section(t('چرخ تاریخ و ساعت', 'Date and time wheels'), [
+        Center(child: JalaliWheelPicker(value: _date, onChanged: (d) => setState(() => _date = d))),
+        Center(child: KashiTimeWheelPicker(value: _time, step: 5, visible: 3, onChanged: (v) => setState(() => _time = v))),
+      ]),
+      _Section(t('سنجه‌ها', 'Gauges'), [
+        Wrap(spacing: KashiSpace.s8, runSpacing: KashiSpace.s4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+          KashiGauge(label: t('امتیاز اعتباری', 'Credit score'), value: 640, max: 900, warning: 500, critical: 350),
+          KashiActivityRings(rings: [KashiActivityRing(t('قدم', 'Steps'), value: 6200, max: 8000), KashiActivityRing(t('خواب', 'Sleep'), value: 7, max: 8), KashiActivityRing(t('آب', 'Water'), value: 3, max: 8)]),
+        ]),
+      ]),
+      _Section(t('شخص، برچسب و پیوند', 'Persona, label and link'), [
+        KashiPersona(name: t('عطیه عبائیان', 'Atiyeh Abaeian'), secondary: t('مدیر محصول', 'Product manager'), status: KashiAvatarStatus.online),
+        KashiInfoLabel(t('نرخ سود', 'Interest rate'), info: t('سالانه حساب می‌شود.', 'Calculated yearly.')),
+        Text.rich(TextSpan(text: t('با ', 'I accept the '), children: [KashiLink.span(t('شرایط استفاده', 'terms of use'), onTap: () {}), TextSpan(text: t(' موافقم.', '.'))])),
+      ]),
     ]);
   }
 }

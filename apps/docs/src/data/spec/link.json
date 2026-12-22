@@ -1,0 +1,264 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/link/anatomy-light.webp",
+  "ratio": "530 / 309",
+  "dark": "/spec/link/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "داخل متن",
+   "box": {
+    "x": 0.49380713653789443,
+    "y": 0.36628849270664504,
+    "w": 0.1721026245945149,
+    "h": 0.07455429497568881
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-brand)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-weight-medium"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-medium)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0a6b65",
+     "bg": "#ffffff",
+     "ratio": 6.36
+    },
+    "dark": {
+     "fg": "#4fd8cb",
+     "bg": "#07080a",
+     "ratio": 11.47
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#ffffff",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#4fd8cb"
+    }
+   }
+  },
+  {
+   "name": "هم‌رنگ متن",
+   "box": {
+    "x": 0.2959304040106163,
+    "y": 0.36628849270664504,
+    "w": 0.1687997640813919,
+    "h": 0.07455429497568881
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "color: inherit"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#07080a",
+     "ratio": 18.69
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "تنها",
+   "box": {
+    "x": 0.41804777351813627,
+    "y": 0.5518638573743923,
+    "w": 0.16390445296372752,
+    "h": 0.08508914100486224
+   },
+   "metrics": [
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-brand)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-weight-medium"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-medium)"
+    },
+    {
+     "k": "gap",
+     "value": 4,
+     "tokens": [
+      "--k-space-1"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0a6b65",
+     "bg": "#ffffff",
+     "ratio": 6.36
+    },
+    "dark": {
+     "fg": "#4fd8cb",
+     "bg": "#07080a",
+     "ratio": 11.47
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#ffffff",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#4fd8cb"
+    }
+   }
+  },
+  {
+   "name": "آیکون بیرونی",
+   "box": {
+    "x": 0.41804777351813627,
+    "y": 0.570097244732577,
+    "w": 0.02831023296962548,
+    "h": 0.04862236628849271
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 15,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#ffffff",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#07080a",
+     "border": "#4fd8cb"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "inline",
+   "img": {
+    "light": "/spec/link/state-inline-light.webp",
+    "dark": "/spec/link/state-inline-dark.webp"
+   }
+  },
+  {
+   "key": "standalone",
+   "img": {
+    "light": "/spec/link/state-standalone-light.webp",
+    "dark": "/spec/link/state-standalone-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/link/state-hover-light.webp",
+    "dark": "/spec/link/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/link/state-focus-light.webp",
+    "dark": "/spec/link/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "external",
+   "img": {
+    "light": "/spec/link/state-external-light.webp",
+    "dark": "/spec/link/state-external-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/link/state-disabled-light.webp",
+    "dark": "/spec/link/state-disabled-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 86.8,
+   "h": 26.3
+  }
+ },
+ "bytes": 54736
+}

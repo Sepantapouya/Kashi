@@ -70,7 +70,7 @@
   box-shadow: var(--_shadow), var(--_ring);
 }
 
-.k-btn:disabled,
+.k-btn:disabled:not(:where(.k-split > [aria-busy="true"] + .k-menu-anchor > .k-btn)),
 .k-btn[aria-disabled="true"]:not([aria-busy="true"]) {
   --_bg: var(--k-bg-secondary);
   --_fg: var(--k-text-quaternary);

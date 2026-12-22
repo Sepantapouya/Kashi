@@ -1,0 +1,350 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/split-button/anatomy-light.webp",
+  "ratio": "544 / 408",
+  "dark": "/spec/split-button/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "کار اصلی",
+   "box": {
+    "x": 0.47736672794117646,
+    "y": 0.27450980392156865,
+    "w": 0.11879595588235294,
+    "h": 0.09803921568627451
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [
+      "--k-control-height-md"
+     ],
+     "hooks": [
+      "--k-btn-height-md"
+     ],
+     "source": "block-size: var(--k-btn-height-md, var(--k-control-height-md))"
+    },
+    {
+     "k": "padding-inline",
+     "value": 14,
+     "tokens": [
+      "--k-control-padding-x-md"
+     ],
+     "hooks": [
+      "--k-btn-padding-md"
+     ],
+     "source": "padding-inline: var(--k-btn-padding-md, var(--k-control-padding-x-md))"
+    },
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-type-button-size"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-type-button-size)"
+    },
+    {
+     "k": "color",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-text-on-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-on-brand)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      11,
+      128,
+      119,
+      255
+     ],
+     "tokens": [
+      "--k-bg-brand"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-brand)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    },
+    "dark": {
+     "fg": "#ffffff",
+     "bg": "#0b8077",
+     "ratio": 4.81
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    }
+   }
+  },
+  {
+   "name": "دکمهٔ منو",
+   "box": {
+    "x": 0.40383731617647056,
+    "y": 0.27450980392156865,
+    "w": 0.07352941176470588,
+    "h": 0.09803921568627451
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 40,
+     "tokens": [
+      "--k-control-height-md"
+     ],
+     "hooks": [
+      "--k-btn-height-md"
+     ],
+     "source": "inline-size: var(--k-btn-height-md, var(--k-control-height-md))"
+    },
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [
+      "--k-control-height-md"
+     ],
+     "hooks": [
+      "--k-btn-height-md"
+     ],
+     "source": "block-size: var(--k-btn-height-md, var(--k-control-height-md))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    }
+   }
+  },
+  {
+   "name": "منو",
+   "box": {
+    "x": 0.40383731617647056,
+    "y": 0.3872549019607843,
+    "w": 0.35294117647058826,
+    "h": 0.29901960784313725
+   },
+   "metrics": [
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [
+      "--k-menu-radius"
+     ],
+     "source": "border-radius: var(--k-menu-radius, var(--k-radius-xl))"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-secondary)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [
+      "--k-menu-bg"
+     ],
+     "source": "background: var(--k-menu-bg, var(--k-bg-elevated))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "زیرمنو",
+   "box": {
+    "x": 0.4167049632352941,
+    "y": 0.5808823529411765,
+    "w": 0.3272058823529412,
+    "h": 0.08823529411764706
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 36,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "primary",
+   "img": {
+    "light": "/spec/split-button/state-primary-light.webp",
+    "dark": "/spec/split-button/state-primary-dark.webp"
+   }
+  },
+  {
+   "key": "secondary",
+   "img": {
+    "light": "/spec/split-button/state-secondary-light.webp",
+    "dark": "/spec/split-button/state-secondary-dark.webp"
+   }
+  },
+  {
+   "key": "outline",
+   "img": {
+    "light": "/spec/split-button/state-outline-light.webp",
+    "dark": "/spec/split-button/state-outline-dark.webp"
+   }
+  },
+  {
+   "key": "hover",
+   "img": {
+    "light": "/spec/split-button/state-hover-light.webp",
+    "dark": "/spec/split-button/state-hover-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/split-button/state-focus-light.webp",
+    "dark": "/spec/split-button/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "loading",
+   "img": {
+    "light": "/spec/split-button/state-loading-light.webp",
+    "dark": "/spec/split-button/state-loading-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/split-button/state-disabled-light.webp",
+    "dark": "/spec/split-button/state-disabled-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "menu",
+   "dur": 3.8,
+   "src": {
+    "light": {
+     "webm": "/spec/split-button/motion-menu-light.webm",
+     "mp4": "/spec/split-button/motion-menu-light.mp4",
+     "poster": "/spec/split-button/motion-menu-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/split-button/motion-menu-dark.webm",
+     "mp4": "/spec/split-button/motion-menu-dark.mp4",
+     "poster": "/spec/split-button/motion-menu-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 40,
+   "h": 40
+  }
+ },
+ "bytes": 159760
+}

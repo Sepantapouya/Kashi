@@ -185,6 +185,8 @@ export const control = {
  *  فقط چیزی که با تراکم یا گردی عوض می‌شود d() یا r() دارد؛ بقیه عمداً ثابت‌اند (همان رفتار قبلی).
  *  Flutter (KashiComponent)، فیگما و DTCG از همین ساخته می‌شوند؛ packages/tokens/test/component.test.mjs جلوی عدد دستی را می‌گیرد. */
 export const component = {
+  // حلقه‌های فعالیت: قطر
+  activity: { size: "10rem" },
   alert: { padding: { sm: d(0.75) } },
   appt: { "day-width": "4.75rem", "time-width": "5.25rem" },
   avatar: { size: { xs: "1.5rem", sm: "2rem", md: "2.5rem", lg: "3rem", xl: "3.5rem", "2xl": "4rem" } },
@@ -203,6 +205,8 @@ export const component = {
   clock: { size: "16rem" },
   // فهرست مشخصات: پهنای ستون برچسب در چیدمان افقی
   dl: { "label-width": "9rem" },
+  // دکمهٔ شناور (FAB) و فاصله‌اش تا لبهٔ صفحه
+  fab: { size: { sm: "2.5rem", md: "3.5rem", lg: "4.5rem" }, offset: "1rem" },
   // سازندهٔ فیلتر: پهنای فیلد و عملگر در هر شرط، و تورفتگی گروه تودرتو
   filter: { "field-width": "10rem", "operator-width": "9rem", indent: "1.25rem" },
   // ارتفاع صحنهٔ برش تصویر
@@ -221,16 +225,22 @@ export const component = {
   empty: { icon: { sm: "2.25rem", md: "3rem", lg: "3.5rem" }, "max-width": { md: "22rem", lg: "26rem" }, rings: "20rem", "ring-gap": "2.4rem" },
   // پهنای هر روز، ارتفاع هر ردیف و پهنای ستون نام کارها در گانت
   gantt: { day: "2.5rem", row: "2.75rem", "label-width": "11rem" },
+  // سنجهٔ عقربه‌ای: پهنا
+  gauge: { width: { sm: "7rem", md: "11rem", lg: "15rem" } },
   heatmap: { cell: "0.75rem" },
   // کارت پیش‌نمایش با hover
   hovercard: { width: "20rem" },
   // نمایش JSON: تورفتگی هر سطح
   json: { indent: "1.25rem", "max-height": "28rem" },
+  // فهرست: کمینهٔ ارتفاع ردیف یک‌خطی و پهنای هر دکمهٔ پشت ردیف
+  list: { "row-height": d(3), "action-width": "4.5rem" },
   listbox: { "max-height": "18rem" },
   // پیشنهادهای اشاره (@)
   mention: { width: "18rem" },
   menu: { "min-width": "12rem", "max-height": "22rem" },
   monthpicker: { width: "18rem" },
+  // نوار پیمایش پایین گوشی
+  navigation: { height: "4rem", "max-width": "40rem" },
   // md: نوار عادی؛ floating: نوار شناور
   navbar: { height: { md: "4rem", floating: "3.5rem" }, "max-width": { md: "80rem", floating: "64rem" } },
   notif: { height: "26rem" },
@@ -268,6 +278,8 @@ export const component = {
   tree: { indent: "1.25rem", "row-height": "2.25rem" },
   // ارتفاع پیش‌فرض فهرست مجازی
   vlist: { height: "24rem" },
+  // چرخ انتخاب: ارتفاع هر گزینه (دست‌کم ناحیهٔ لمس) و پهنای هر ستون
+  wheel: { "item-height": "2.5rem", "column-width": "4.5rem" },
 };
 
 

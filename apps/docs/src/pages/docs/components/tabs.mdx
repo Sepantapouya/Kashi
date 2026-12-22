@@ -6,6 +6,7 @@ description: نمایش بخش‌های مرتبط یک محتوا در یک ف�
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import { TabsDemo, TabsVerticalDemo } from "../../../components/demos";
+import { TabsOverflowDemo } from "../../../components/demos-mobile";
 
 ```tsx
 import { Tabs, TabList, Tab, TabPanel } from "@kashi-ui/react";
@@ -42,6 +43,18 @@ import { Tabs, TabList, Tab, TabPanel } from "@kashi-ui/react";
 ## زبانه‌های زیاد در صفحهٔ باریک
 
 زبانه‌ها هیچ‌وقت ظرفشان را پهن‌تر نمی‌کنند: اگر در عرض جا نشوند، فهرست زبانه‌ها داخل کادر خودش افقی اسکرول می‌خورد و صفحه در موبایل اسکرول افقی نمی‌گیرد. محتوای پهن پنل (کد، جدول) هم باید اسکرول خودش را داشته باشد، مثل `overflow-x: auto`.
+
+### زبانه‌های بیشتر در منو
+
+با `overflow="menu"` زبانه‌هایی که جا نمی‌شوند به‌جای اسکرول، در منوی «بیشتر» می‌آیند و زبانهٔ فعال همیشه دیده می‌شود. گوشهٔ قاب زیر را بکشید تا باریک و پهن شود.
+
+<Demo html={false} code={`<TabList aria-label="وضعیت سفارش‌ها" overflow="menu">
+  <Tab value="all">همهٔ سفارش‌ها</Tab>
+  <Tab value="new">تازه</Tab>
+  …
+</TabList>`}>
+  <TabsOverflowDemo client:load />
+</Demo>
 
 ## کیبورد
 

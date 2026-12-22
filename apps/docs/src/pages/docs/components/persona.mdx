@@ -1,0 +1,40 @@
+---
+layout: ../../../layouts/Docs.astro
+title: معرفی شخص
+description: "آواتار کنار نام، سمت و وضعیت؛ برای ردیف جدول، سرصفحهٔ پروفایل و فهرست اعضا."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { PersonaDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { Persona } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<Persona name="عطیه عبائیان" secondary="مدیر محصول" status="online" />
+<Persona size="sm" name="سپنتا پویا" secondary="طراح محصول" href="/team/sepanta" />
+<Persona size="lg" vertical name="عطیه عبائیان" secondary="مدیر محصول" tertiary="تهران، از ۱۴۰۲" status="away" />`}>
+  <PersonaDemo client:load />
+</Demo>
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["name", "string", "", "نام؛ حروف اول آواتار هم از آن می‌آید"],
+  ["secondary", "ReactNode", "", "خط دوم، مثل سمت"],
+  ["tertiary", "ReactNode", "", "خط سوم"],
+  ["src", "string", "", "تصویر آواتار"],
+  ["status", '"online" | "offline" | "busy" | "away"', "", "وضعیت حضور"],
+  ["color", "مثل Avatar", '"auto"', "رنگ آواتار بدون تصویر"],
+  ["size", '"sm" | "md" | "lg"', '"md"', ""],
+  ["vertical", "boolean", "false", "متن زیر آواتار"],
+  ["href / linkAs", "string / ElementType", "", "کل معرفی پیوند می‌شود"],
+]} />
+
+## دسترس‌پذیری
+
+- نام یک بار خوانده می‌شود؛ [آواتار](/docs/components/avatar/) کنارش برای صفحه‌خوان پنهان است.
+- وضعیت حضور به‌صورت متن هم هست: «عطیه عبائیان، مدیر محصول، آنلاین».
+- نام بلند با «…» کوتاه می‌شود؛ در جای باریک `vertical` یا اندازهٔ کوچک‌تر بگذارید.

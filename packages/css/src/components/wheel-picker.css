@@ -1,0 +1,69 @@
+/* چرخ انتخاب (Wheel picker): ستون‌هایی که با انگشت می‌چرخند، برای تاریخ و ساعت در گوشی
+ * .k-wheels > .k-wheel (role="spinbutton") > .k-wheel__scroll > .k-wheel__option[data-selected]
+ * متغیرها: --k-wheel-item-height  --k-wheel-column-width  --k-wheel-visible (تعداد گزینه‌های دیده‌شده؛ فرد)
+ */
+.k-wheels {
+  --_h: var(--k-wheel-item-height, var(--k-wheel-item-height-default));
+  --_n: var(--k-wheel-visible, 5);
+
+  position: relative;
+  display: inline-flex;
+  justify-content: center;
+  gap: var(--k-space-1);
+  max-inline-size: 100%;
+  padding-inline: var(--k-space-2);
+  isolation: isolate;
+}
+/* نوار وسط: ردیف انتخاب‌شدهٔ همهٔ ستون‌ها */
+.k-wheels::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - var(--_h) / 2);
+  block-size: var(--_h);
+  z-index: -1;
+  border-radius: var(--k-radius-md);
+  background: var(--k-bg-tertiary);
+}
+.k-wheels__separator { align-self: center; color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+.k-wheel { position: relative; min-inline-size: var(--k-wheel-column-width, var(--k-wheel-column-width-default)); border-radius: var(--k-radius-md); outline: none; }
+.k-wheel:focus-visible::after { content: ""; position: absolute; inset-inline: 0; inset-block-start: calc(50% - var(--_h) / 2); block-size: var(--_h); border-radius: var(--k-radius-md); box-shadow: var(--k-ring-brand); pointer-events: none; }
+.k-wheel__scroll {
+  block-size: calc(var(--_h) * var(--_n));
+  padding-block: calc(var(--_h) * (var(--_n) - 1) / 2);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  mask-image: linear-gradient(transparent, #000 35%, #000 65%, transparent);
+  box-sizing: border-box;
+}
+.k-wheel__scroll::-webkit-scrollbar { display: none; }
+.k-wheel__option {
+  display: grid;
+  place-items: center;
+  block-size: var(--_h);
+  padding-inline: var(--k-space-2);
+  color: var(--k-text-tertiary);
+  font-size: var(--k-text-lg);
+  line-height: 1;
+  white-space: nowrap;
+  scroll-snap-align: center;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--k-duration-fast);
+}
+.k-wheel__option[data-selected] { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+.k-wheels[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
+/* خمیدگی استوانه، فقط در مرورگرهایی که انیمیشن وابسته به اسکرول دارند */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .k-wheel__option { animation: k-wheel-turn linear both; animation-timeline: view(block); }
+  }
+}
+@keyframes k-wheel-turn {
+  from { transform: perspective(20rem) rotateX(-55deg) scale(0.86); }
+  50% { transform: none; }
+  to { transform: perspective(20rem) rotateX(55deg) scale(0.86); }
+}
+@media (forced-colors: active) { .k-wheels::before { border: 1px solid CanvasText; } .k-wheel:focus-visible::after { outline: 2px solid Highlight; } }

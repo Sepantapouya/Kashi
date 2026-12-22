@@ -61,3 +61,10 @@
 /* سبک پیش‌فرض مرورگر برای popover را خنثی می‌کند */
 .k-menu--context[popover] { margin: 0; padding: var(--k-space-1_5); border: 1px solid var(--k-border-secondary); color: inherit; overflow: visible; }
 .k-menu--context:popover-open { position: fixed; inset: auto; top: var(--_y); left: var(--_x); }
+
+/* منو بالای دکمه، وقتی دکمه پایین صفحه است */
+.k-menu--top { inset-block: auto calc(100% + 6px); }
+/* زیرمنو در لایهٔ بالایی مرورگر: اسکرول منوی پدر آن را نمی‌برد؛ جایش را placeSubmenu حساب می‌کند */
+.k-menu--sub, .k-menu--sub[popover] { position: fixed; inset: auto; left: var(--_x, 0); top: var(--_y, 0); margin: 0; padding: var(--k-space-1_5); overflow-y: auto; color: inherit; }
+.k-menu__item[aria-haspopup="menu"][aria-expanded="true"] { background: var(--k-bg-hover); }
+.k-menu__item > .k-menu__arrow { inline-size: 1rem; block-size: 1rem; margin-inline-start: auto; }

@@ -49,6 +49,10 @@ import { KashiCascader } from "./cascader.js";
 import { KashiTreeSelect } from "./tree-select.js";
 import { KashiTransferList } from "./transfer.js";
 import { KashiFilterBuilder } from "./filter-builder.js";
+import { KashiNavigationBar, KashiList, KashiListItem } from "./navigation.js";
+import { KashiSplitButton, KashiFab, KashiFabMenu, KashiLink, KashiInfoLabel } from "./actions.js";
+import { KashiGauge, KashiActivityRings, KashiPersona } from "./gauges.js";
+import { KashiWheelPicker, KashiDateWheelPicker, KashiTimeWheelPicker } from "./wheel.js";
 
 export {
   KashiCardNumber, KashiIban, KashiLandline, KashiLegalId, KashiMobile, KashiNationalId, KashiPostalCode, KashiPrice, KashiSayad, KashiEconomicCode, KashiTaxId,
@@ -78,6 +82,10 @@ export {
   KashiToggle, KashiToggleGroup, KashiToolbar, KashiMenubar, KashiHoverCard, KashiResult, KashiToc,
   KashiMentionInput, KashiEmojiPicker, KashiDateTimePicker, KashiEventCalendar, KashiDiffViewer, KashiJsonViewer,
   KashiDescriptionList, KashiCascader, KashiTreeSelect, KashiTransferList, KashiFilterBuilder,
+  KashiNavigationBar, KashiList, KashiListItem,
+  KashiSplitButton, KashiFab, KashiFabMenu, KashiLink, KashiInfoLabel,
+  KashiGauge, KashiActivityRings, KashiPersona,
+  KashiWheelPicker, KashiDateWheelPicker, KashiTimeWheelPicker,
 };
 export { KashiDigitsInput } from "./inputs.js";
 /** زبان متن‌های داخلی همهٔ عنصرها: setLocale("en") */
@@ -104,6 +112,8 @@ export type { DescriptionItem } from "./description-list.js";
 export type { CascaderOption } from "./cascader.js";
 export type { TreeSelectNode } from "./tree-select.js";
 export type { TransferItem } from "./transfer.js";
+export type { ActivityRingData } from "./gauges.js";
+export type { WheelColumn, WheelOption } from "./wheel.js";
 export type { FilterField, FilterGroup, FilterRule } from "./filter-builder.js";
 
 /** نام همهٔ عنصرها؛ مثلاً برای isCustomElement در Vue */
@@ -135,6 +145,10 @@ export const KASHI_ELEMENTS = [
   "kashi-toggle", "kashi-toggle-group", "kashi-toolbar", "kashi-menubar", "kashi-hover-card", "kashi-result", "kashi-toc",
   "kashi-mention-input", "kashi-emoji-picker", "kashi-date-time-picker", "kashi-event-calendar", "kashi-diff-viewer", "kashi-json-viewer",
   "kashi-description-list", "kashi-cascader", "kashi-tree-select", "kashi-transfer-list", "kashi-filter-builder",
+  "kashi-navigation-bar", "kashi-list", "kashi-list-item",
+  "kashi-split-button", "kashi-fab", "kashi-fab-menu", "kashi-link", "kashi-info-label",
+  "kashi-gauge", "kashi-activity-rings", "kashi-persona",
+  "kashi-wheel-picker", "kashi-date-wheel-picker", "kashi-time-wheel-picker",
 ] as const;
 
 declare global {
@@ -170,6 +184,20 @@ declare global {
     "kashi-tree-select": KashiTreeSelect;
     "kashi-transfer-list": KashiTransferList;
     "kashi-filter-builder": KashiFilterBuilder;
+    "kashi-navigation-bar": KashiNavigationBar;
+    "kashi-list": KashiList;
+    "kashi-list-item": KashiListItem;
+    "kashi-split-button": KashiSplitButton;
+    "kashi-fab": KashiFab;
+    "kashi-fab-menu": KashiFabMenu;
+    "kashi-link": KashiLink;
+    "kashi-info-label": KashiInfoLabel;
+    "kashi-gauge": KashiGauge;
+    "kashi-activity-rings": KashiActivityRings;
+    "kashi-persona": KashiPersona;
+    "kashi-wheel-picker": KashiWheelPicker;
+    "kashi-date-wheel-picker": KashiDateWheelPicker;
+    "kashi-time-wheel-picker": KashiTimeWheelPicker;
     "kashi-mobile": KashiMobile;
     "kashi-landline": KashiLandline;
     "kashi-card-number": KashiCardNumber;

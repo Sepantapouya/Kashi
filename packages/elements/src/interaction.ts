@@ -1,4 +1,4 @@
-import { afterParse, define, emit, esc, HTMLBase, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
+import { afterParse, define, emit, esc, fitRow, HTMLBase, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
 import { jsonAttr } from "./parts.js";
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([disabled])';
@@ -6,7 +6,7 @@ const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([t
 /** کنترل‌های یک نوار، بدون آن‌هایی که داخل منو یا پنجرهٔ باز هستند */
 function rovingItems(root: Element, selector = FOCUSABLE): HTMLElement[] {
   return [...root.querySelectorAll<HTMLElement>(selector)].filter(
-    (el) => !el.closest("[role=menu], [role=dialog], [role=listbox]") && !el.closest("[hidden]") && el.getAttribute("aria-disabled") !== "true",
+    (el) => !el.closest("[role=menu], [role=dialog], [role=listbox]") && !el.closest("[hidden]") && !el.closest("[role=toolbar]:not([data-expanded]) [data-overflow]") && el.getAttribute("aria-disabled") !== "true",
   );
 }
 function syncRoving(root: Element, current?: Element | null, selector = FOCUSABLE) {
@@ -167,23 +167,33 @@ const nextFrame = (f: () => void): number => (typeof requestAnimationFrame === "
 const cancelFrame = (id: number) => (typeof cancelAnimationFrame === "function" ? cancelAnimationFrame(id) : clearTimeout(id));
 
 // ---------- Toolbar ----------
+const DOTS = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>';
 
 /**
  * نوار ابزار با role="toolbar": کل نوار یک توقف Tab است و کلیدهای جهت بین دکمه‌ها، kashi-toggle و فیلدها می‌روند
  * (در RTL «راست» یعنی قبلی؛ Home/End). label نام نوار است. فیلد متنی کلیدهای چپ و راست را برای خودش نگه می‌دارد.
  * گروه: <div class="k-toolbar__group" role="group">، جداکننده: <div class="k-toolbar__separator" role="separator">.
+ * با overflow="menu" کنترل‌هایی که جا نمی‌شوند پشت دکمهٔ «بیشتر» می‌روند و با زدنش زیر نوار باز می‌شوند.
  */
 export class KashiToolbar extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["label", "orientation", "plain"];
+  static observedAttributes = ["label", "orientation", "plain", "overflow"];
   private ready = false;
+  private strip: HTMLDivElement | null = null;
+  private more: HTMLButtonElement | null = null;
+  private ro: ResizeObserver | null = null;
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected) return;
       if (!this.ready) {
         this.ready = true;
         this.addEventListener("keydown", (e) => {
-          if (!e.defaultPrevented) rovingKey(e, this, this.getAttribute("orientation") ?? "horizontal");
+          if (e.defaultPrevented) return;
+          if (e.key === "Escape" && this.hasAttribute("data-expanded")) {
+            e.preventDefault();
+            this.expand(false);
+            this.more?.focus();
+          } else rovingKey(e, this, this.getAttribute("orientation") ?? "horizontal");
         });
         this.addEventListener("focusin", (e) => {
           const t = e.target as HTMLElement;
@@ -195,16 +205,82 @@ export class KashiToolbar extends HTMLBase {
       queueMicrotask(() => syncRoving(this));
     });
   }
+  disconnectedCallback() {
+    this.ro?.disconnect();
+    this.ro = null;
+    document.removeEventListener("pointerdown", this.onOutside);
+  }
   attributeChangedCallback() {
     if (this.ready) this.sync();
   }
+
+  private onOutside = (e: PointerEvent) => {
+    if (!this.contains(e.target as Node)) this.expand(false);
+  };
+  private expand(open: boolean) {
+    // جای نوار در صفحه می‌ماند تا محتوای زیرش نپرد
+    if (open) this.style.setProperty("--_bar", `${this.offsetHeight}px`);
+    this.toggleAttribute("data-expanded", open);
+    this.more?.setAttribute("aria-expanded", String(open));
+    if (open) document.addEventListener("pointerdown", this.onOutside);
+    else document.removeEventListener("pointerdown", this.onOutside);
+    syncRoving(this, document.activeElement);
+  }
+  private fit() {
+    const { strip, more } = this;
+    if (!strip || !more) return;
+    const s = getComputedStyle(this);
+    const room = this.clientWidth - (parseFloat(s.paddingLeft) || 0) - (parseFloat(s.paddingRight) || 0);
+    more.hidden = false;
+    // پیش از چیده شدن صفحه اندازه‌ها صفرند؛ چیزی پنهان نمی‌شود
+    const out = room > 0 ? fitRow([...strip.children] as HTMLElement[], room, parseFloat(getComputedStyle(strip).columnGap) || 0, more.offsetWidth) : [];
+    more.hidden = !out.length;
+    if (!out.length && this.hasAttribute("data-expanded")) this.expand(false);
+    syncRoving(this, document.activeElement);
+  }
+  private collapse(on: boolean) {
+    if (on && !this.strip) {
+      this.strip = document.createElement("div");
+      this.strip.className = "k-toolbar__strip";
+      this.strip.append(...this.childNodes);
+      this.more = document.createElement("button");
+      this.more.type = "button";
+      this.more.className = "k-btn k-btn--tertiary k-btn--sm k-btn--icon k-toolbar__more";
+      this.more.setAttribute("aria-label", msg().overflow.tools);
+      this.more.setAttribute("aria-expanded", "false");
+      this.more.innerHTML = DOTS;
+      this.more.hidden = true;
+      this.more.addEventListener("click", () => this.expand(!this.hasAttribute("data-expanded")));
+      this.append(this.strip, this.more);
+    } else if (!on && this.strip) {
+      this.expand(false);
+      for (const el of this.strip.querySelectorAll("[data-overflow]")) el.removeAttribute("data-overflow");
+      this.append(...this.strip.childNodes);
+      this.strip.remove();
+      this.more!.remove();
+      this.strip = this.more = null;
+      this.ro?.disconnect();
+      this.ro = null;
+    }
+    if (!on) return;
+    this.fit();
+    if (!this.ro && typeof ResizeObserver !== "undefined") {
+      this.ro = new ResizeObserver(() => this.fit());
+      this.ro.observe(this);
+      // آیکون و kashi-toggle پس از ساخته شدن پهن‌تر می‌شوند
+      for (const k of this.strip!.children) this.ro.observe(k);
+    }
+  }
+
   private sync() {
     this.setAttribute("role", "toolbar");
     const label = this.getAttribute("label");
     if (label) this.setAttribute("aria-label", label);
     const o = this.getAttribute("orientation") === "vertical" ? "vertical" : "horizontal";
     this.setAttribute("aria-orientation", o);
-    this.className = ["k-toolbar", o === "vertical" && "k-toolbar--vertical", this.hasAttribute("plain") && "k-toolbar--plain"].filter(Boolean).join(" ");
+    const collapse = o === "horizontal" && this.getAttribute("overflow") === "menu";
+    this.className = ["k-toolbar", o === "vertical" && "k-toolbar--vertical", this.hasAttribute("plain") && "k-toolbar--plain", collapse && "k-toolbar--overflow"].filter(Boolean).join(" ");
+    this.collapse(collapse);
     // جداکننده عمود بر جهت نوار است
     for (const sep of this.querySelectorAll(".k-toolbar__separator")) {
       sep.setAttribute("role", "separator");

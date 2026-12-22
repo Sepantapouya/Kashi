@@ -114,7 +114,7 @@ const defs = manifest.elements.map((e) => {
     else if (def === true) def = "";
     else def ??= "";
     if (d.type === "select" && def && !d.options.includes(def)) d.options = [...d.options, def];
-    attributes[a] = { label: LABELS_FOR[key] ?? ATTR_LABELS[a] ?? null, technical: TECHNICAL.has(a), type: d.type, ...(d.type === "select" ? { options: ["", ...d.options.filter((o) => o !== "")] } : {}), default: def, help: d.help };
+    attributes[a] = { label: LABELS_FOR[key] ?? ATTR_LABELS[a] ?? null, technical: TECHNICAL.has(a) && !(key in LABELS_FOR), type: d.type, ...(d.type === "select" ? { options: ["", ...d.options.filter((o) => o !== "")] } : {}), default: def, help: d.help };
   }
   // ویژگی‌هایی که فقط با JavaScript گذاشته می‌شوند (columns، rows، options…): به‌شکل JSON در «ویژگی‌های پیشرفته»
   const attrProps = new Set(e.attributes.map((a) => a.replace(/-([a-z])/g, (_, c) => c.toUpperCase())));

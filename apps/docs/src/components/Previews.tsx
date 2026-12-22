@@ -10,7 +10,7 @@ import {
   NumberInput, OtpInput, Pagination, PasswordStrength, PlateInput, PostalCodeInput, PriceInput, Progress, Radio, RadioGroup, Rating,
   SegmentedControl, Select, Skeleton, Slider, StatCard, Stepper, Switch, Tab, TabList, Tabs, TagInput, Textarea, Timeline,
   PriceRange, SwatchGroup, QRCode, WeekdayPicker, TimeClock,
-  Result, Toggle, ToggleGroup, DiffViewer, JsonViewer, TableOfContents,
+  ActivityRings, Fab, Gauge, Link, List, ListItem, NavigationBar, Persona, Result, Toggle, ToggleGroup, DiffViewer, JsonViewer, TableOfContents,
 } from "@kashi-ui/react";
 
 const I = ({ d }: { d: IconName }) => <Icon name={d} />;
@@ -253,6 +253,16 @@ export const previews: Record<string, ReactNode> = {
   province: <Box cls="pv--field"><div className="k-input"><input className="k-input__control" defaultValue="مشه" readOnly /></div><ul className="k-listbox k-listbox--inline pv-list"><li className="k-option" data-active=""><span className="k-option__body"><span>خراسان رضوی</span><span className="k-option__desc">مرکز: <mark>مشه</mark>د</span></span></li></ul></Box>,
   charts: <Box cls="pv--field"><BarChart title="فروش" data={[3, 5, 4, 7, 6, 9, 8].map((v, i) => ({ label: String(i + 1), value: v }))} labelMax={false} height="6rem" /></Box>,
   "context-menu": <Box><div className="pv-ctx"><span className="pv-muted">راست‌کلیک</span><div className="k-menu pv-menu" role="presentation"><div className="k-menu__item">باز کردن</div><div className="k-menu__item" data-active="">تغییر نام</div><div className="k-menu__separator" /><div className="k-menu__item k-menu__item--danger">حذف</div></div></div></Box>,
+  "navigation-bar": <Box cls="pv--field"><NavigationBar value="home" items={[{ value: "home", label: "خانه", icon: <I d="home" /> }, { value: "search", label: "جستجو", icon: <I d="search" /> }, { value: "me", label: "من", icon: <I d="user" />, badge: true }]} /></Box>,
+  list: <Box cls="pv--field"><List variant="card" size="sm" aria-label="تنظیمات"><ListItem title="حساب" leading={<I d="user" />} href="#" /><ListItem title="اعلان‌ها" leading={<I d="bell" />} trailing="روشن" /></List></Box>,
+  "split-button": <Box><span className="k-split"><span className="k-btn k-btn--primary">انتشار</span><span className="k-menu-anchor"><span className="k-btn k-btn--primary k-btn--icon"><Icon name="chevron-down" size={18} /></span></span></span></Box>,
+  fab: <Box><Fab size="sm" variant="surface" icon={<I d="edit" />} label="نوشتن" /><Fab icon={<I d="plus" />} label="سفارش تازه" /></Box>,
+  link: <Box cls="pv--col"><span>متن <Link href="#">شرایط استفاده</Link></span><Link variant="standalone" href="#">همهٔ سفارش‌ها</Link></Box>,
+  "info-label": <Box><span className="k-info-label"><span className="k-label">نرخ سود</span><span className="k-info-label__button"><Icon name="info" size={18} /></span></span></Box>,
+  gauge: <Box><Gauge label="امتیاز" value={72} size="sm" /></Box>,
+  "activity-rings": <Box><ActivityRings size="6rem" legend="hidden" rings={[{ label: "قدم", value: 74 }, { label: "ورزش", value: 83 }, { label: "آب", value: 50 }]} /></Box>,
+  persona: <Box><Persona name="عطیه عبائیان" secondary="مدیر محصول" status="online" /></Box>,
+  "wheel-picker": <Box><div className="k-wheels" style={{ "--k-wheel-visible": 3 } as CSSProperties}>{[["۱۷", "۱۸", "۱۹"], ["خرداد", "تیر", "مرداد"], ["۱۳۷۴", "۱۳۷۵", "۱۳۷۶"]].map((c) => <div key={c[1]} className="k-wheel">{c.map((x, i) => <div key={x} className="k-wheel__option" data-selected={i === 1 ? "" : undefined}>{x}</div>)}</div>)}</div></Box>,
   meter: <Box cls="pv--field"><Meter label="فضای ذخیره" value={8.6} max={10} format={(n) => `${n.toLocaleString("fa")} گیگ`} /></Box>,
   carousel: <Box cls="pv--col pv--field"><div className="pv-car">{["#0b8077", "#2740ed", "#dd5e02"].map((c) => <span key={c} style={{ background: c }} />)}</div><div className="k-carousel__dots" style={{ justifyContent: "center" }}><span className="k-carousel__dot" aria-current="true" /><span className="k-carousel__dot" /><span className="k-carousel__dot" /></div></Box>,
   "search-suggest": <Box cls="pv--field"><div className="k-search-suggest__box"><Icon name="search" size={18} /><span className="pv-muted">جستجو در همهٔ کالاها</span></div><ul className="k-search-suggest__chips">{["باتری", "کمد", "میز آرایش"].map((t) => <li key={t}><span className="k-search-suggest__chip"><Icon name="history" size={14} />{t}</span></li>)}</ul></Box>,

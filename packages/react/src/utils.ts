@@ -86,6 +86,57 @@ export function placeTip(anchor: HTMLElement, tip: HTMLElement, placement: TipPl
   tip.style.setProperty("--_ay", px(Math.min(Math.max(a.top + a.height / 2 - y, 10), t.height - 10)));
 }
 
+/** زیرمنو کنار گزینه‌اش: سمت انتها (در RTL چپ)، اگر جا نبود سمت دیگر، و در گوشی روی منوی پدر و داخل صفحه */
+export function placeSubmenu(item: HTMLElement, menu: HTMLElement) {
+  const pop = menu as HTMLElement & { showPopover?: () => void };
+  try {
+    if (pop.showPopover && !menu.matches(":popover-open")) pop.showPopover();
+  } catch { /* بدون پشتیبانی کامل Popover */ }
+  const a = item.getBoundingClientRect();
+  const w = menu.offsetWidth, h = menu.offsetHeight, m = 8;
+  const W = document.documentElement.clientWidth || innerWidth, H = innerHeight;
+  const left = a.left - w, right = a.right;
+  const rtl = getComputedStyle(item).direction === "rtl";
+  const fits = (x: number) => x >= m && x + w <= W - m;
+  const [first, second] = rtl ? [left, right] : [right, left];
+  const x = fits(first) ? first : fits(second) ? second : Math.min(Math.max(first, m), Math.max(m, W - w - m));
+  // کنار منوی پدر، اولین گزینه هم‌تراز گزینهٔ بازکننده است؛ روی منوی پدر، زیر همان گزینه
+  const y = fits(first) || fits(second) ? a.top - 7 : a.bottom + 2;
+  menu.style.setProperty("--_x", `${Math.round(x)}px`);
+  menu.style.setProperty("--_y", `${Math.round(Math.min(Math.max(y, m), Math.max(m, H - h - m)))}px`);
+}
+
+/**
+ * سرریز یک ردیف (نوار ابزار یا زبانه‌ها): فرزندهایی که جا نمی‌شوند data-overflow می‌گیرند و CSS پنهانشان می‌کند.
+ * keep همیشه دیده می‌شود (زبانهٔ فعال). خروجی، فرزندهای پنهان به ترتیب صفحه است.
+ */
+export function fitRow<T extends HTMLElement>(kids: T[], room: number, gap: number, moreWidth: number, keep?: Element | null): T[] {
+  for (const k of kids) k.removeAttribute("data-overflow");
+  const widths = kids.map((k) => {
+    if (k.classList.contains("k-toolbar__spacer")) return 0;
+    const s = getComputedStyle(k);
+    return k.offsetWidth + (parseFloat(s.marginLeft) || 0) + (parseFloat(s.marginRight) || 0);
+  });
+  const total = widths.reduce((a, w) => a + w + gap, -gap);
+  if (!kids.length || total <= room + 0.5) return [];
+  const at = keep ? kids.indexOf(keep as T) : -1;
+  let left = room - moreWidth - gap - (at >= 0 ? widths[at] + gap : 0);
+  let full = false;
+  const out: T[] = [];
+  kids.forEach((k, i) => {
+    if (i === at) return;
+    if (!full && widths[i] <= left) left -= widths[i] + gap;
+    else {
+      full = true;
+      out.push(k);
+    }
+  });
+  // جداکنندهٔ بی‌همسایه در انتهای نوار نماند
+  for (let i = kids.indexOf(out[0]) - 1; i >= 0 && kids[i].getAttribute("role") === "separator"; i--) out.unshift(kids[i]);
+  for (const k of out) k.setAttribute("data-overflow", "");
+  return out;
+}
+
 export function unplaceTip(tip: HTMLElement) {
   const pop = tip as HTMLElement & { hidePopover?: () => void };
   try {

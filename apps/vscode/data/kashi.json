@@ -2495,6 +2495,59 @@
    "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
   },
   {
+   "name": "k-fab",
+   "kind": "block",
+   "doc": "دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  {
+   "name": "k-fab--extended",
+   "kind": "modifier",
+   "doc": "دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  {
+   "name": "k-fab--fixed",
+   "kind": "modifier",
+   "doc": "دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  {
+   "name": "k-fab--lg",
+   "kind": "modifier",
+   "doc": "دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  {
+   "name": "k-fab--secondary",
+   "kind": "modifier",
+   "doc": "دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  {
+   "name": "k-fab--sm",
+   "kind": "modifier",
+   "doc": "دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  {
+   "name": "k-fab--start",
+   "kind": "modifier",
+   "doc": "دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  {
+   "name": "k-fab--surface",
+   "kind": "modifier",
+   "doc": "دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  {
+   "name": "k-fab-menu",
+   "kind": "block",
+   "doc": ""
+  },
+  {
    "name": "k-field",
    "kind": "block",
    "doc": "فیلد: برچسب + کنترل + راهنما/خطا — مشترک بین Input، Checkbox و Switch"
@@ -2796,6 +2849,84 @@
    "href": "https://kashi.sepantapouya.com/docs/components/gantt/"
   },
   {
+   "name": "k-gauge",
+   "kind": "block",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge--half",
+   "kind": "modifier",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge--lg",
+   "kind": "modifier",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge--sm",
+   "kind": "modifier",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__center",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__dial",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__fill",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__label",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__mark",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__status",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__track",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__unit",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
+   "name": "k-gauge__value",
+   "kind": "part",
+   "doc": "سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
+  {
    "name": "k-heatmap",
    "kind": "block",
    "doc": "نقشهٔ فعالیت سالانه با ماه‌های شمسی — طیف تک‌رنگ برند از کم‌رنگ به پررنگ"
@@ -3031,6 +3162,18 @@
    "name": "k-infinite__sk",
    "kind": "part",
    "doc": "بارگذاری پیوسته و فهرست مجازی"
+  },
+  {
+   "name": "k-info-label",
+   "kind": "block",
+   "doc": "برچسب با توضیح (Info label): برچسب فیلد یا متن کوتاه، با دکمهٔ «i» که توضیح را باز می‌کند",
+   "href": "https://kashi.sepantapouya.com/docs/components/info-label/"
+  },
+  {
+   "name": "k-info-label__button",
+   "kind": "part",
+   "doc": "برچسب با توضیح (Info label): برچسب فیلد یا متن کوتاه، با دکمهٔ «i» که توضیح را باز می‌کند",
+   "href": "https://kashi.sepantapouya.com/docs/components/info-label/"
   },
   {
    "name": "k-inline-edit",
@@ -3583,6 +3726,150 @@
    "doc": "گالری و نمایش تمام‌صفحهٔ تصویر"
   },
   {
+   "name": "k-link",
+   "kind": "block",
+   "doc": "پیوند (Link): پیوند داخل متن یا تنها",
+   "href": "https://kashi.sepantapouya.com/docs/components/link/"
+  },
+  {
+   "name": "k-link--lg",
+   "kind": "modifier",
+   "doc": "پیوند (Link): پیوند داخل متن یا تنها",
+   "href": "https://kashi.sepantapouya.com/docs/components/link/"
+  },
+  {
+   "name": "k-link--sm",
+   "kind": "modifier",
+   "doc": "پیوند (Link): پیوند داخل متن یا تنها",
+   "href": "https://kashi.sepantapouya.com/docs/components/link/"
+  },
+  {
+   "name": "k-link--standalone",
+   "kind": "modifier",
+   "doc": "پیوند (Link): پیوند داخل متن یا تنها",
+   "href": "https://kashi.sepantapouya.com/docs/components/link/"
+  },
+  {
+   "name": "k-link--subtle",
+   "kind": "modifier",
+   "doc": "پیوند (Link): پیوند داخل متن یا تنها",
+   "href": "https://kashi.sepantapouya.com/docs/components/link/"
+  },
+  {
+   "name": "k-list",
+   "kind": "block",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list--card",
+   "kind": "modifier",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list--divided",
+   "kind": "modifier",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list--sm",
+   "kind": "modifier",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__action",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__action--brand",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__action--danger",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__actions",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__chevron",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__description",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__header",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__item",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__leading",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__main",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__more",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__row",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__text",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__title",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
+   "name": "k-list__trailing",
+   "kind": "part",
+   "doc": "فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  {
    "name": "k-listbox",
    "kind": "block",
    "doc": "جستجو و انتخاب (Combobox) و پالت فرمان — فهرست گزینه‌ها با الگوی listbox",
@@ -3658,8 +3945,23 @@
    "doc": "منوی کشویی (Dropdown menu) — ساختار ARIA را کامپوننت React می‌سازد"
   },
   {
+   "name": "k-menu--sub",
+   "kind": "modifier",
+   "doc": "منوی کشویی (Dropdown menu) — ساختار ARIA را کامپوننت React می‌سازد"
+  },
+  {
+   "name": "k-menu--top",
+   "kind": "modifier",
+   "doc": "منوی کشویی (Dropdown menu) — ساختار ARIA را کامپوننت React می‌سازد"
+  },
+  {
    "name": "k-menu-anchor",
    "kind": "block",
+   "doc": "منوی کشویی (Dropdown menu) — ساختار ARIA را کامپوننت React می‌سازد"
+  },
+  {
+   "name": "k-menu__arrow",
+   "kind": "part",
    "doc": "منوی کشویی (Dropdown menu) — ساختار ARIA را کامپوننت React می‌سازد"
   },
   {
@@ -4020,6 +4322,72 @@
    "href": "https://kashi.sepantapouya.com/docs/components/navbar/"
   },
   {
+   "name": "k-navigation",
+   "kind": "block",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation--fixed",
+   "kind": "modifier",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation--labels-none",
+   "kind": "modifier",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation--labels-selected",
+   "kind": "modifier",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation--mobile",
+   "kind": "modifier",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation__badge",
+   "kind": "part",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation__badge--dot",
+   "kind": "part",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation__icon",
+   "kind": "part",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation__item",
+   "kind": "part",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation__label",
+   "kind": "part",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
+   "name": "k-navigation__list",
+   "kind": "part",
+   "doc": "نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
+  },
+  {
    "name": "k-notif",
    "kind": "block",
    "doc": "مرکز اعلان‌ها",
@@ -4292,6 +4660,54 @@
    "kind": "part",
    "doc": "صفحه‌بندی",
    "href": "https://kashi.sepantapouya.com/docs/components/pagination/"
+  },
+  {
+   "name": "k-persona",
+   "kind": "block",
+   "doc": "معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
+  },
+  {
+   "name": "k-persona--lg",
+   "kind": "modifier",
+   "doc": "معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
+  },
+  {
+   "name": "k-persona--sm",
+   "kind": "modifier",
+   "doc": "معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
+  },
+  {
+   "name": "k-persona--vertical",
+   "kind": "modifier",
+   "doc": "معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
+  },
+  {
+   "name": "k-persona__name",
+   "kind": "part",
+   "doc": "معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
+  },
+  {
+   "name": "k-persona__secondary",
+   "kind": "part",
+   "doc": "معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
+  },
+  {
+   "name": "k-persona__tertiary",
+   "kind": "part",
+   "doc": "معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
+  },
+  {
+   "name": "k-persona__text",
+   "kind": "part",
+   "doc": "معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
   },
   {
    "name": "k-pie__abs",
@@ -4811,6 +5227,72 @@
    "kind": "part",
    "doc": "صفحهٔ نتیجه (Result) — پایان یک کار: «پرداخت موفق»، «پرداخت ناموفق»، خطای ۴۰۴ و ۴۰۳ و ۵۰۰، یا موفقیت و خطای عمومی.",
    "href": "https://kashi.sepantapouya.com/docs/components/result/"
+  },
+  {
+   "name": "k-rings",
+   "kind": "block",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings--stacked",
+   "kind": "modifier",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__center",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__chart",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__dot",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__fill",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__item",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__label",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__legend",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__track",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
+  },
+  {
+   "name": "k-rings__value",
+   "kind": "part",
+   "doc": "حلقه‌های فعالیت (Activity rings): پیشرفت دو تا چهار هدف هم‌زمان، مثل قدم، خواب و آب",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
   },
   {
    "name": "k-root",
@@ -5423,6 +5905,18 @@
    "href": "https://kashi.sepantapouya.com/docs/components/progress/"
   },
   {
+   "name": "k-split",
+   "kind": "block",
+   "doc": "دکمهٔ دوبخشی (Split button): کار اصلی و کنارش منوی حالت‌های دیگر همان کار",
+   "href": "https://kashi.sepantapouya.com/docs/components/split-button/"
+  },
+  {
+   "name": "k-split--block",
+   "kind": "modifier",
+   "doc": "دکمهٔ دوبخشی (Split button): کار اصلی و کنارش منوی حالت‌های دیگر همان کار",
+   "href": "https://kashi.sepantapouya.com/docs/components/split-button/"
+  },
+  {
    "name": "k-splitter",
    "kind": "block",
    "doc": "پنل‌های قابل‌تغییر اندازه (Splitter)",
@@ -5871,6 +6365,12 @@
    "href": "https://kashi.sepantapouya.com/docs/components/tabs/"
   },
   {
+   "name": "k-tabs__bar",
+   "kind": "part",
+   "doc": "زبانه‌ها (Tabs) — ساختار ARIA را کامپوننت React می‌سازد",
+   "href": "https://kashi.sepantapouya.com/docs/components/tabs/"
+  },
+  {
    "name": "k-tabs__indicator",
    "kind": "part",
    "doc": "زبانه‌ها (Tabs) — ساختار ARIA را کامپوننت React می‌سازد",
@@ -5878,6 +6378,12 @@
   },
   {
    "name": "k-tabs__list",
+   "kind": "part",
+   "doc": "زبانه‌ها (Tabs) — ساختار ARIA را کامپوننت React می‌سازد",
+   "href": "https://kashi.sepantapouya.com/docs/components/tabs/"
+  },
+  {
+   "name": "k-tabs__more",
    "kind": "part",
    "doc": "زبانه‌ها (Tabs) — ساختار ARIA را کامپوننت React می‌سازد",
    "href": "https://kashi.sepantapouya.com/docs/components/tabs/"
@@ -6161,6 +6667,12 @@
    "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
   },
   {
+   "name": "k-toolbar--overflow",
+   "kind": "modifier",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
    "name": "k-toolbar--plain",
    "kind": "modifier",
    "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
@@ -6185,6 +6697,12 @@
    "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
   },
   {
+   "name": "k-toolbar__more",
+   "kind": "part",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
    "name": "k-toolbar__separator",
    "kind": "part",
    "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
@@ -6192,6 +6710,12 @@
   },
   {
    "name": "k-toolbar__spacer",
+   "kind": "part",
+   "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
+   "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
+  },
+  {
+   "name": "k-toolbar__strip",
    "kind": "part",
    "doc": "نوار ابزار (Toolbar) و نوار منو (Menubar) — مثل بالای ویرایشگرها و پنل‌ها.",
    "href": "https://kashi.sepantapouya.com/docs/components/toolbar/"
@@ -6477,6 +7001,36 @@
    "name": "k-weekdays__day",
    "kind": "part",
    "doc": "ساعت کاری هفتگی و انتخاب روزهای هفته"
+  },
+  {
+   "name": "k-wheel",
+   "kind": "block",
+   "doc": "چرخ انتخاب (Wheel picker): ستون‌هایی که با انگشت می‌چرخند، برای تاریخ و ساعت در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/"
+  },
+  {
+   "name": "k-wheel__option",
+   "kind": "part",
+   "doc": "چرخ انتخاب (Wheel picker): ستون‌هایی که با انگشت می‌چرخند، برای تاریخ و ساعت در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/"
+  },
+  {
+   "name": "k-wheel__scroll",
+   "kind": "part",
+   "doc": "چرخ انتخاب (Wheel picker): ستون‌هایی که با انگشت می‌چرخند، برای تاریخ و ساعت در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/"
+  },
+  {
+   "name": "k-wheels",
+   "kind": "block",
+   "doc": "چرخ انتخاب (Wheel picker): ستون‌هایی که با انگشت می‌چرخند، برای تاریخ و ساعت در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/"
+  },
+  {
+   "name": "k-wheels__separator",
+   "kind": "part",
+   "doc": "چرخ انتخاب (Wheel picker): ستون‌هایی که با انگشت می‌چرخند، برای تاریخ و ساعت در گوشی",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/"
   }
  ],
  "components": {
@@ -6491,6 +7045,12 @@
    "description": "بخش‌های جمع‌شونده برای محتوای طولانی، مثل پرسش‌های متداول؛ روی details بومی.",
    "en": "Expandable sections on native details.",
    "href": "https://kashi.sepantapouya.com/docs/components/accordion/"
+  },
+  "ActivityRings": {
+   "title": "حلقه‌های فعالیت",
+   "description": "پیشرفت دو تا چهار هدف هم‌زمان با حلقه‌های هم‌مرکز، مثل قدم، ورزش و آب؛ مقدارها به‌صورت متن هم هستند.",
+   "en": "Progress of up to four goals at once, such as steps, exercise and water.",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/"
   },
   "Alert": {
    "title": "هشدار",
@@ -6762,6 +7322,12 @@
    "en": "Menus with shortcuts, checkable items and submenus.",
    "href": "https://kashi.sepantapouya.com/docs/components/dropdown-menu/"
   },
+  "SubMenu": {
+   "title": "دراپ‌داون",
+   "description": "فهرستی از عمل‌ها که با یک دکمه باز می‌شود؛ با الگوی Menu Button و پیمایش کامل کیبورد.",
+   "en": "Menus with shortcuts, checkable items and submenus.",
+   "href": "https://kashi.sepantapouya.com/docs/components/dropdown-menu/"
+  },
   "MenuLabel": {
    "title": "دراپ‌داون",
    "description": "فهرستی از عمل‌ها که با یک دکمه باز می‌شود؛ با الگوی Menu Button و پیمایش کامل کیبورد.",
@@ -6779,6 +7345,18 @@
    "description": "تقویم شمسی ماه و هفته با رویدادها، شروع هفته از شنبه و تعطیلات رسمی؛ با پیمایش کامل صفحه‌کلید.",
    "en": "Jalali month and week calendar with events and Iranian holidays.",
    "href": "https://kashi.sepantapouya.com/docs/components/event-calendar/"
+  },
+  "Fab": {
+   "title": "دکمهٔ شناور",
+   "description": "مهم‌ترین کار یک صفحهٔ موبایل، همیشه گوشهٔ پایین؛ تنها، با متن، یا با منوی چند کار مرتبط.",
+   "en": "The one main action of a mobile screen, with an optional action menu.",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
+  },
+  "FabMenu": {
+   "title": "دکمهٔ شناور",
+   "description": "مهم‌ترین کار یک صفحهٔ موبایل، همیشه گوشهٔ پایین؛ تنها، با متن، یا با منوی چند کار مرتبط.",
+   "en": "The one main action of a mobile screen, with an optional action menu.",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/"
   },
   "FileUpload": {
    "title": "آپلود فایل",
@@ -6810,6 +7388,12 @@
    "en": "Jalali Gantt chart with holidays, a today line, dependencies, progress and drag or keyboard editing.",
    "href": "https://kashi.sepantapouya.com/docs/components/gantt/"
   },
+  "Gauge": {
+   "title": "گیج عقربه‌ای",
+   "description": "یک عدد روی کمان، با مرز هشدار و بحرانی؛ برای مصرف پردازنده، امتیاز اعتباری یا شارژ باتری.",
+   "en": "One number on an arc with ok, warning and critical states.",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/"
+  },
   "HoverCard": {
    "title": "کارت پیش‌نمایش",
    "description": "کارت کوچکی که با نگه داشتن ماوس یا فوکوس روی پیوند یا نام کاربر باز می‌شود؛ با تأخیر، ماندگار و بسته‌شدنی با Esc.",
@@ -6827,6 +7411,12 @@
    "description": "بارگذاری صفحهٔ بعد با رسیدن به پایین فهرست یا دکمهٔ «نمایش بیشتر»؛ اسکلت هنگام بارگذاری، خطا با «تلاش دوباره»، پیام پایان و اعلام برای صفحه‌خوان.",
    "en": "Load the next page near the end or with a Show more button, with skeletons, retry and screen-reader announcements.",
    "href": "https://kashi.sepantapouya.com/docs/components/infinite-scroll/"
+  },
+  "InfoLabel": {
+   "title": "برچسب با توضیح",
+   "description": "برچسب فیلد با دکمهٔ «i»؛ توضیح با کلیک باز می‌شود و در گوشی و با کیبورد هم خواندنی است.",
+   "en": "Field label with a tap-to-open explanation that works on touch screens.",
+   "href": "https://kashi.sepantapouya.com/docs/components/info-label/"
   },
   "InlineEdit": {
    "title": "ویرایش درجا",
@@ -6858,6 +7448,24 @@
    "en": "Drag cards between columns with mouse, touch or keyboard; WIP limits.",
    "href": "https://kashi.sepantapouya.com/docs/components/kanban/"
   },
+  "Link": {
+   "title": "پیوند",
+   "description": "پیوند داخل متن، هم‌رنگ متن یا تنها؛ با نشان صفحهٔ تازه و زیرخطی که فقط به رنگ تکیه نمی‌کند.",
+   "en": "Inline, subtle and standalone links with an external-link notice for screen readers.",
+   "href": "https://kashi.sepantapouya.com/docs/components/link/"
+  },
+  "List": {
+   "title": "فهرست",
+   "description": "ردیف‌هایی با آیکون، توضیح و کنترل انتهایی، مثل صفحهٔ تنظیمات؛ با کشیدن برای حذف و جایگزین بدون کشیدن.",
+   "en": "Mobile rows with leading and trailing slots, swipe actions and delete.",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
+  "ListItem": {
+   "title": "فهرست",
+   "description": "ردیف‌هایی با آیکون، توضیح و کنترل انتهایی، مثل صفحهٔ تنظیمات؛ با کشیدن برای حذف و جایگزین بدون کشیدن.",
+   "en": "Mobile rows with leading and trailing slots, swipe actions and delete.",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/"
+  },
   "MentionInput": {
    "title": "ورودی با اشاره",
    "description": "نوشتن @ در نظر و گفتگو و انتخاب یک نفر با جستجوی فارسی؛ الگوی combobox، فهرست از سرور و برگرداندن اشاره‌ها.",
@@ -6881,6 +7489,12 @@
    "description": "نوار بالای سایت با لوگو، پیوندها و دکمه‌ها؛ نشانگر لغزان روی پیوندها، سایه هنگام اسکرول و منوی کشو در گوشی.",
    "en": "Top bar with line, pill, centered, floating and transparent models and a mobile drawer menu.",
    "href": "https://kashi.sepantapouya.com/docs/components/navbar/"
+  },
+  "NavigationBar": {
+   "title": "نوار پیمایش پایین",
+   "description": "سه تا پنج مقصد اصلی اپ در پایین گوشی، در دسترس شست؛ با شمارنده، آیکون فعال و فاصلهٔ امن آیفون.",
+   "en": "Bottom bar with three to five destinations for mobile apps.",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/"
   },
   "NotificationCenter": {
    "title": "مرکز اعلان‌ها",
@@ -6911,6 +7525,12 @@
    "description": "نوار قدرت رمز و فهرست شرط‌ها زیر فیلد رمز، با هشدار صفحه‌کلید فارسی.",
    "en": "Strength meter with requirement checklist.",
    "href": "https://kashi.sepantapouya.com/docs/components/password-strength/"
+  },
+  "Persona": {
+   "title": "معرفی شخص",
+   "description": "آواتار کنار نام، سمت و وضعیت؛ برای ردیف جدول، سرصفحهٔ پروفایل و فهرست اعضا.",
+   "en": "Avatar with name, role and presence for lists and profiles.",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/"
   },
   "Popover": {
    "title": "پاپ‌اور",
@@ -7008,6 +7628,12 @@
    "en": "Reorder by dragging or with the keyboard, with announcements.",
    "href": "https://kashi.sepantapouya.com/docs/components/sortable/"
   },
+  "SplitButton": {
+   "title": "دکمهٔ دوبخشی",
+   "description": "کار اصلی با یک کلیک و حالت‌های دیگر همان کار در منوی کنارش، مثل «انتشار» و «انتشار زمان‌بندی‌شده».",
+   "en": "A main action with a menu of related options beside it.",
+   "href": "https://kashi.sepantapouya.com/docs/components/split-button/"
+  },
   "Splitter": {
    "title": "اسپلیتر",
    "description": "دو پنل کنار هم یا زیر هم که کاربر اندازه‌شان را با کشیدن مرز تغییر می‌دهد.",
@@ -7065,25 +7691,25 @@
   "Tabs": {
    "title": "تب‌ها",
    "description": "نمایش بخش‌های مرتبط یک محتوا در یک فضا، با سه سبک و پیمایش کامل کیبورد.",
-   "en": "Line, pill and segmented tabs with RTL-aware arrow keys.",
+   "en": "Line, pill and segmented tabs with RTL-aware arrow keys and a More menu for tabs that do not fit.",
    "href": "https://kashi.sepantapouya.com/docs/components/tabs/"
   },
   "TabList": {
    "title": "تب‌ها",
    "description": "نمایش بخش‌های مرتبط یک محتوا در یک فضا، با سه سبک و پیمایش کامل کیبورد.",
-   "en": "Line, pill and segmented tabs with RTL-aware arrow keys.",
+   "en": "Line, pill and segmented tabs with RTL-aware arrow keys and a More menu for tabs that do not fit.",
    "href": "https://kashi.sepantapouya.com/docs/components/tabs/"
   },
   "Tab": {
    "title": "تب‌ها",
    "description": "نمایش بخش‌های مرتبط یک محتوا در یک فضا، با سه سبک و پیمایش کامل کیبورد.",
-   "en": "Line, pill and segmented tabs with RTL-aware arrow keys.",
+   "en": "Line, pill and segmented tabs with RTL-aware arrow keys and a More menu for tabs that do not fit.",
    "href": "https://kashi.sepantapouya.com/docs/components/tabs/"
   },
   "TabPanel": {
    "title": "تب‌ها",
    "description": "نمایش بخش‌های مرتبط یک محتوا در یک فضا، با سه سبک و پیمایش کامل کیبورد.",
-   "en": "Line, pill and segmented tabs with RTL-aware arrow keys.",
+   "en": "Line, pill and segmented tabs with RTL-aware arrow keys and a More menu for tabs that do not fit.",
    "href": "https://kashi.sepantapouya.com/docs/components/tabs/"
   },
   "TagInput": {
@@ -7181,6 +7807,24 @@
    "description": "فهرست مجازی برای ده‌ها هزار مورد؛ فقط موردهای دیده‌شده ساخته می‌شوند، ارتفاع هر مورد خودکار اندازه گرفته می‌شود، با scrollToIndex و onEndReached.",
    "en": "Windowed list for tens of thousands of items with measured heights and scrollToIndex.",
    "href": "https://kashi.sepantapouya.com/docs/components/virtual-list/"
+  },
+  "DateWheelPicker": {
+   "title": "چرخ انتخاب",
+   "description": "انتخاب تاریخ شمسی و ساعت با چرخاندن ستون‌ها در گوشی، مثل iOS؛ با کیبورد و صفحه‌خوان هم کار می‌کند.",
+   "en": "Jalali date and time wheels you spin with a thumb, with full keyboard support.",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/"
+  },
+  "TimeWheelPicker": {
+   "title": "چرخ انتخاب",
+   "description": "انتخاب تاریخ شمسی و ساعت با چرخاندن ستون‌ها در گوشی، مثل iOS؛ با کیبورد و صفحه‌خوان هم کار می‌کند.",
+   "en": "Jalali date and time wheels you spin with a thumb, with full keyboard support.",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/"
+  },
+  "WheelPicker": {
+   "title": "چرخ انتخاب",
+   "description": "انتخاب تاریخ شمسی و ساعت با چرخاندن ستون‌ها در گوشی، مثل iOS؛ با کیبورد و صفحه‌خوان هم کار می‌کند.",
+   "en": "Jalali date and time wheels you spin with a thumb, with full keyboard support.",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/"
   },
   "ActivityHeatmap": {
    "title": "هیت‌مپ فعالیت",
@@ -8500,6 +9144,10 @@
     {
      "name": "label",
      "description": "نام فهرست زبانه‌ها برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "overflow",
+     "description": "زبانه‌هایی که جا نمی‌شوند: اسکرول یا منوی «بیشتر» · مقدار: scroll | menu · پیش‌فرض: scroll"
     }
    ],
    "events": [
@@ -8627,6 +9275,10 @@
     {
      "name": "align",
      "description": "چسبیدن منو به سمت دیگر دکمه · مقدار: end"
+    },
+    {
+     "name": "side",
+     "description": "باز شدن بالای دکمه · مقدار: bottom | top · پیش‌فرض: bottom"
     }
    ],
    "events": [
@@ -12927,6 +13579,10 @@
     {
      "name": "plain",
      "description": "نوار ابزار بدون قاب · مقدار: بولی"
+    },
+    {
+     "name": "overflow",
+     "description": "کنترل‌هایی که جا نمی‌شوند: خط بعد یا پشت دکمهٔ «بیشتر» · مقدار: wrap | menu · پیش‌فرض: wrap"
     }
    ],
    "events": [
@@ -13613,6 +14269,593 @@
     {
      "name": "kashi-change",
      "description": "detail: { value, summary }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-navigation-bar",
+   "description": "سه تا پنج مقصد اصلی اپ در پایین گوشی، در دسترس شست؛ با شمارنده، آیکون فعال و فاصلهٔ امن آیفون.",
+   "href": "https://kashi.sepantapouya.com/docs/components/navigation-bar/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "value",
+     "description": "مقصد فعال، همان data-value · مقدار: متن · پیش‌فرض: اولین مقصد"
+    },
+    {
+     "name": "labels",
+     "description": "متن همه، فقط مقصد فعال یا هیچ‌کدام · مقدار: always | selected | never · پیش‌فرض: always"
+    },
+    {
+     "name": "fixed",
+     "description": "چسبیده به پایین صفحه؛ پنهان از ۴۸rem به بالا · مقدار: بولی"
+    },
+    {
+     "name": "mobile-only",
+     "description": "چسبیده به پایین صفحه؛ پنهان از ۴۸rem به بالا · مقدار: بولی"
+    },
+    {
+     "name": "label",
+     "description": "نام نوار برای صفحه‌خوان · مقدار: متن · پیش‌فرض: پیمایش اصلی"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "با { value } هنگام رفتن به مقصد"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-list",
+   "description": "فهرست و عنوانش",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "header",
+     "description": "عنوان بالای فهرست؛ نام فقط برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "label",
+     "description": "عنوان بالای فهرست؛ نام فقط برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "variant",
+     "description": "با قاب یا بدون آن · مقدار: plain | card · پیش‌فرض: plain"
+    },
+    {
+     "name": "divided",
+     "description": "خط بین ردیف‌ها و فشردگی · مقدار: بولی / sm | md · پیش‌فرض: true / md"
+    },
+    {
+     "name": "size",
+     "description": "خط بین ردیف‌ها و فشردگی · مقدار: بولی / sm | md · پیش‌فرض: true / md"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-select",
+     "description": "با { value } هنگام زدن ردیف"
+    },
+    {
+     "name": "kashi-action",
+     "description": "با { value } برای کارهای پشت ردیف"
+    },
+    {
+     "name": "kashi-remove",
+     "description": "قابل لغو، پیش از حذف ردیف"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-list-item",
+   "description": "یک ردیف",
+   "href": "https://kashi.sepantapouya.com/docs/components/list/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "value",
+     "description": "شناسهٔ ردیف در رویدادها · مقدار: متن · پیش‌فرض: عنوان ردیف"
+    },
+    {
+     "name": "heading",
+     "description": "خط اول و دوم ردیف · مقدار: متن"
+    },
+    {
+     "name": "description",
+     "description": "خط اول و دوم ردیف · مقدار: متن"
+    },
+    {
+     "name": "href",
+     "description": "کل ردیف پیوند یا دکمه · مقدار: متن / بولی"
+    },
+    {
+     "name": "interactive",
+     "description": "کل ردیف پیوند یا دکمه · مقدار: متن / بولی"
+    },
+    {
+     "name": "chevron",
+     "description": "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش · مقدار: بولی"
+    },
+    {
+     "name": "selected",
+     "description": "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش · مقدار: بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش · مقدار: بولی"
+    },
+    {
+     "name": "removable",
+     "description": "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش · مقدار: بولی"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-select",
+     "description": "با { value } هنگام زدن ردیف"
+    },
+    {
+     "name": "kashi-action",
+     "description": "با { value } برای کارهای پشت ردیف"
+    },
+    {
+     "name": "kashi-remove",
+     "description": "قابل لغو، پیش از حذف ردیف"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-split-button",
+   "description": "کار اصلی با یک کلیک و حالت‌های دیگر همان کار در منوی کنارش، مثل «انتشار» و «انتشار زمان‌بندی‌شده».",
+   "href": "https://kashi.sepantapouya.com/docs/components/split-button/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "متن کار اصلی و نام دکمهٔ منو · مقدار: متن"
+    },
+    {
+     "name": "menu-label",
+     "description": "متن کار اصلی و نام دکمهٔ منو · مقدار: متن"
+    },
+    {
+     "name": "variant",
+     "description": "ظاهر · مقدار: primary | secondary | outline | danger · پیش‌فرض: primary"
+    },
+    {
+     "name": "size",
+     "description": "اندازه · مقدار: xs | sm | md | lg | xl · پیش‌فرض: md"
+    },
+    {
+     "name": "disabled",
+     "description": "حالت‌ها · مقدار: بولی"
+    },
+    {
+     "name": "loading",
+     "description": "حالت‌ها · مقدار: بولی"
+    },
+    {
+     "name": "block",
+     "description": "حالت‌ها · مقدار: بولی"
+    },
+    {
+     "name": "side",
+     "description": "جهت باز شدن منو · مقدار: bottom | top · پیش‌فرض: bottom"
+    },
+    {
+     "name": "type"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-action",
+     "description": "کار اصلی زده شد"
+    },
+    {
+     "name": "kashi-select",
+     "description": "با { value } برای گزینه‌های منو"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-fab",
+   "description": "دکمهٔ یک کار",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "کار دکمه؛ لازم · مقدار: متن"
+    },
+    {
+     "name": "extended",
+     "description": "متن کنار آیکون · مقدار: بولی"
+    },
+    {
+     "name": "variant",
+     "description": "رنگ · مقدار: primary | secondary | surface · پیش‌فرض: primary"
+    },
+    {
+     "name": "size",
+     "description": "۴۰، ۵۶ یا ۷۲ پیکسل · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "fixed",
+     "description": "ثابت گوشهٔ پایین صفحه · مقدار: start | end"
+    },
+    {
+     "name": "href",
+     "description": "پیوند به‌جای دکمه؛ غیرفعال (kashi-fab) · مقدار: متن / بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "پیوند به‌جای دکمه؛ غیرفعال (kashi-fab) · مقدار: متن / بولی"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-select",
+     "description": "با { value } (kashi-fab-menu)"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-fab-menu",
+   "description": "دکمه با منوی چند کار",
+   "href": "https://kashi.sepantapouya.com/docs/components/fab/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "کار دکمه؛ لازم · مقدار: متن"
+    },
+    {
+     "name": "extended",
+     "description": "متن کنار آیکون · مقدار: بولی"
+    },
+    {
+     "name": "variant",
+     "description": "رنگ · مقدار: primary | secondary | surface · پیش‌فرض: primary"
+    },
+    {
+     "name": "size",
+     "description": "۴۰، ۵۶ یا ۷۲ پیکسل · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "fixed",
+     "description": "ثابت گوشهٔ پایین صفحه · مقدار: start | end"
+    },
+    {
+     "name": "align"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-select",
+     "description": "با { value } (kashi-fab-menu)"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-link",
+   "description": "پیوند داخل متن، هم‌رنگ متن یا تنها؛ با نشان صفحهٔ تازه و زیرخطی که فقط به رنگ تکیه نمی‌کند.",
+   "href": "https://kashi.sepantapouya.com/docs/components/link/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "href",
+     "description": "نشانی · مقدار: متن"
+    },
+    {
+     "name": "variant",
+     "description": "داخل متن، هم‌رنگ متن یا تنها · مقدار: inline | subtle | standalone · پیش‌فرض: inline"
+    },
+    {
+     "name": "size",
+     "description": "پیش‌فرض هم‌اندازهٔ متن اطراف · مقدار: sm | lg"
+    },
+    {
+     "name": "external",
+     "description": "صفحهٔ تازه با آیکون؛ غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "صفحهٔ تازه با آیکون؛ غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "target",
+     "description": "مثل پیوند معمولی · مقدار: متن"
+    },
+    {
+     "name": "rel",
+     "description": "مثل پیوند معمولی · مقدار: متن"
+    },
+    {
+     "name": "download",
+     "description": "مثل پیوند معمولی · مقدار: متن"
+    }
+   ],
+   "events": []
+  },
+  {
+   "tag": "kashi-info-label",
+   "description": "برچسب فیلد با دکمهٔ «i»؛ توضیح با کلیک باز می‌شود و در گوشی و با کیبورد هم خواندنی است.",
+   "href": "https://kashi.sepantapouya.com/docs/components/info-label/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "متن برچسب · مقدار: متن"
+    },
+    {
+     "name": "for",
+     "description": "id فیلد؛ بدون آن متن ساده است · مقدار: متن"
+    },
+    {
+     "name": "required",
+     "description": "ستارهٔ فیلد لازم · مقدار: بولی"
+    },
+    {
+     "name": "placement",
+     "description": "جای پنجره · مقدار: bottom-start | bottom-end | top-start | top-end · پیش‌فرض: bottom-start"
+    },
+    {
+     "name": "info-label",
+     "description": "نام دکمه برای صفحه‌خوان · مقدار: متن · پیش‌فرض: توضیح {برچسب}"
+    }
+   ],
+   "events": []
+  },
+  {
+   "tag": "kashi-gauge",
+   "description": "یک عدد روی کمان، با مرز هشدار و بحرانی؛ برای مصرف پردازنده، امتیاز اعتباری یا شارژ باتری.",
+   "href": "https://kashi.sepantapouya.com/docs/components/gauge/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "label",
+     "description": "نام، مقدار و دامنه · مقدار: متن / عدد · پیش‌فرض: — / — / 0 / 100"
+    },
+    {
+     "name": "value",
+     "description": "نام، مقدار و دامنه · مقدار: متن / عدد · پیش‌فرض: — / — / 0 / 100"
+    },
+    {
+     "name": "min",
+     "description": "نام، مقدار و دامنه · مقدار: متن / عدد · پیش‌فرض: — / — / 0 / 100"
+    },
+    {
+     "name": "max",
+     "description": "نام، مقدار و دامنه · مقدار: متن / عدد · پیش‌فرض: — / — / 0 / 100"
+    },
+    {
+     "name": "warning",
+     "description": "مرز وضعیت‌ها؛ اگر warning بزرگ‌تر باشد، «کم بودن» بد است · مقدار: عدد"
+    },
+    {
+     "name": "critical",
+     "description": "مرز وضعیت‌ها؛ اگر warning بزرگ‌تر باشد، «کم بودن» بد است · مقدار: عدد"
+    },
+    {
+     "name": "shape",
+     "description": "کمان یا نیم‌دایره · مقدار: arc | half · پیش‌فرض: arc"
+    },
+    {
+     "name": "size",
+     "description": "اندازه · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "unit",
+     "description": "واحد زیر عدد · مقدار: متن"
+    },
+    {
+     "name": "color",
+     "description": "رنگ کمان در وضعیت عادی · مقدار: متن"
+    },
+    {
+     "name": "ok-label",
+     "description": "متن وضعیت‌ها · مقدار: متن"
+    },
+    {
+     "name": "warning-label",
+     "description": "متن وضعیت‌ها · مقدار: متن"
+    },
+    {
+     "name": "critical-label",
+     "description": "متن وضعیت‌ها · مقدار: متن"
+    },
+    {
+     "name": "digits"
+    }
+   ],
+   "events": []
+  },
+  {
+   "tag": "kashi-activity-rings",
+   "description": "پیشرفت دو تا چهار هدف هم‌زمان با حلقه‌های هم‌مرکز، مثل قدم، ورزش و آب؛ مقدارها به‌صورت متن هم هستند.",
+   "href": "https://kashi.sepantapouya.com/docs/components/activity-rings/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "rings",
+     "description": "[{ label, value, max, unit, color }]؛ اولی بیرونی‌ترین حلقه · مقدار: JSON · پیش‌فرض: []"
+    },
+    {
+     "name": "label",
+     "description": "نام فهرست برای صفحه‌خوان · مقدار: متن · پیش‌فرض: پیشرفت"
+    },
+    {
+     "name": "legend",
+     "description": "جای راهنما · مقدار: side | bottom | hidden · پیش‌فرض: side"
+    },
+    {
+     "name": "size",
+     "description": "قطر، هر طول CSS · مقدار: متن"
+    },
+    {
+     "name": "digits"
+    }
+   ],
+   "events": []
+  },
+  {
+   "tag": "kashi-persona",
+   "description": "آواتار کنار نام، سمت و وضعیت؛ برای ردیف جدول، سرصفحهٔ پروفایل و فهرست اعضا.",
+   "href": "https://kashi.sepantapouya.com/docs/components/persona/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "name",
+     "description": "نام و دو خط زیرش · مقدار: متن"
+    },
+    {
+     "name": "secondary",
+     "description": "نام و دو خط زیرش · مقدار: متن"
+    },
+    {
+     "name": "tertiary",
+     "description": "نام و دو خط زیرش · مقدار: متن"
+    },
+    {
+     "name": "src",
+     "description": "نشانی تصویر · مقدار: متن"
+    },
+    {
+     "name": "status",
+     "description": "وضعیت؛ برای صفحه‌خوان هم خوانده می‌شود · مقدار: online | offline | busy | away"
+    },
+    {
+     "name": "color",
+     "description": "رنگ آواتار و پیوند · مقدار: متن · پیش‌فرض: auto / —"
+    },
+    {
+     "name": "size",
+     "description": "اندازه · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "vertical",
+     "description": "متن زیر آواتار · مقدار: بولی"
+    },
+    {
+     "name": "href",
+     "description": "رنگ آواتار و پیوند · مقدار: متن · پیش‌فرض: auto / —"
+    }
+   ],
+   "events": []
+  },
+  {
+   "tag": "kashi-wheel-picker",
+   "description": "ستون‌های دلخواه",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "columns",
+     "description": "ستون‌ها، متن بینشان و چیدن از چپ (kashi-wheel-picker) · مقدار: JSON / متن / بولی"
+    },
+    {
+     "name": "value",
+     "description": "تاریخ YYYY-MM-DD، ساعت HH:MM، یا JSON ستون‌ها · مقدار: متن"
+    },
+    {
+     "name": "label",
+     "description": "نام برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "visible",
+     "description": "تعداد گزینه‌های دیده‌شده · مقدار: 3 | 5 | 7 · پیش‌فرض: 5"
+    },
+    {
+     "name": "separator",
+     "description": "ستون‌ها، متن بینشان و چیدن از چپ (kashi-wheel-picker) · مقدار: JSON / متن / بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "ltr",
+     "description": "ستون‌ها، متن بینشان و چیدن از چپ (kashi-wheel-picker) · مقدار: JSON / متن / بولی"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "با { value } پس از ایستادن چرخ؛ تاریخ { value, date }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-date-wheel-picker",
+   "description": "تاریخ شمسی",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "value",
+     "description": "تاریخ YYYY-MM-DD، ساعت HH:MM، یا JSON ستون‌ها · مقدار: متن"
+    },
+    {
+     "name": "min",
+     "description": "مرز تاریخ، YYYY-MM-DD · مقدار: متن"
+    },
+    {
+     "name": "max",
+     "description": "مرز تاریخ، YYYY-MM-DD · مقدار: متن"
+    },
+    {
+     "name": "name",
+     "description": "نام فیلد در فرم · مقدار: متن"
+    },
+    {
+     "name": "label",
+     "description": "نام برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "visible",
+     "description": "تعداد گزینه‌های دیده‌شده · مقدار: 3 | 5 | 7 · پیش‌فرض: 5"
+    },
+    {
+     "name": "disabled",
+     "description": "غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "digits"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "با { value } پس از ایستادن چرخ؛ تاریخ { value, date }"
+    }
+   ]
+  },
+  {
+   "tag": "kashi-time-wheel-picker",
+   "description": "ساعت",
+   "href": "https://kashi.sepantapouya.com/docs/components/wheel-picker/#وب-کامپوننت",
+   "attributes": [
+    {
+     "name": "value",
+     "description": "تاریخ YYYY-MM-DD، ساعت HH:MM، یا JSON ستون‌ها · مقدار: متن"
+    },
+    {
+     "name": "step",
+     "description": "گام دقیقه‌ها · مقدار: عدد · پیش‌فرض: 1"
+    },
+    {
+     "name": "name",
+     "description": "نام فیلد در فرم · مقدار: متن"
+    },
+    {
+     "name": "label",
+     "description": "نام برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "visible",
+     "description": "تعداد گزینه‌های دیده‌شده · مقدار: 3 | 5 | 7 · پیش‌فرض: 5"
+    },
+    {
+     "name": "disabled",
+     "description": "غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "digits"
+    }
+   ],
+   "events": [
+    {
+     "name": "kashi-change",
+     "description": "با { value } پس از ایستادن چرخ؛ تاریخ { value, date }"
     }
    ]
   }
@@ -14583,6 +15826,10 @@
    "value": "calc(2rem * var(--k-density))"
   },
   {
+   "name": "--k-activity-size-default",
+   "value": "10rem"
+  },
+  {
    "name": "--k-alert-padding-sm",
    "value": "calc(0.75rem * var(--k-density))"
   },
@@ -14677,6 +15924,22 @@
   {
    "name": "--k-dl-label-width-default",
    "value": "9rem"
+  },
+  {
+   "name": "--k-fab-size-sm",
+   "value": "2.5rem"
+  },
+  {
+   "name": "--k-fab-size-md",
+   "value": "3.5rem"
+  },
+  {
+   "name": "--k-fab-size-lg",
+   "value": "4.5rem"
+  },
+  {
+   "name": "--k-fab-offset-default",
+   "value": "1rem"
   },
   {
    "name": "--k-filter-field-width-default",
@@ -14795,6 +16058,18 @@
    "value": "11rem"
   },
   {
+   "name": "--k-gauge-width-sm",
+   "value": "7rem"
+  },
+  {
+   "name": "--k-gauge-width-md",
+   "value": "11rem"
+  },
+  {
+   "name": "--k-gauge-width-lg",
+   "value": "15rem"
+  },
+  {
    "name": "--k-heatmap-cell-default",
    "value": "0.75rem"
   },
@@ -14809,6 +16084,14 @@
   {
    "name": "--k-json-max-height-default",
    "value": "28rem"
+  },
+  {
+   "name": "--k-list-row-height-default",
+   "value": "calc(3rem * var(--k-density))"
+  },
+  {
+   "name": "--k-list-action-width-default",
+   "value": "4.5rem"
   },
   {
    "name": "--k-listbox-max-height-default",
@@ -14829,6 +16112,14 @@
   {
    "name": "--k-monthpicker-width-default",
    "value": "18rem"
+  },
+  {
+   "name": "--k-navigation-height-default",
+   "value": "4rem"
+  },
+  {
+   "name": "--k-navigation-max-width-default",
+   "value": "40rem"
   },
   {
    "name": "--k-navbar-height-md",
@@ -15025,6 +16316,14 @@
   {
    "name": "--k-vlist-height-default",
    "value": "24rem"
+  },
+  {
+   "name": "--k-wheel-item-height-default",
+   "value": "2.5rem"
+  },
+  {
+   "name": "--k-wheel-column-width-default",
+   "value": "4.5rem"
   },
   {
    "name": "--k-bg-primary",

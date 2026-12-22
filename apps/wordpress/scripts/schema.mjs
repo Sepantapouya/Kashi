@@ -19,7 +19,7 @@ export const GROUPS = {
   date: {
     label: "Kashi: date and time|کاشی: تاریخ و زمان",
     help: "Persian calendar, date and time pickers, appointments, opening hours|تقویم شمسی، انتخاب تاریخ و ساعت، نوبت‌دهی و ساعت کاری",
-    items: "calendar date-picker date-range-picker month-picker date-time-picker time-input time-picker time-clock date relative-time date-tile appointment-picker business-hours event-calendar scheduler",
+    items: "calendar date-picker date-range-picker month-picker date-time-picker time-input time-picker time-clock date-wheel-picker time-wheel-picker wheel-picker date relative-time date-tile appointment-picker business-hours event-calendar scheduler",
   },
   form: {
     label: "Kashi: forms|کاشی: فرم",
@@ -29,12 +29,12 @@ export const GROUPS = {
   layout: {
     label: "Kashi: page design|کاشی: طراحی صفحه",
     help: "Button, tabs, accordion, card, dialog, menu, carousel and gallery|دکمه، تب، آکاردئون، کارت، پنجره، منو، اسلایدر و گالری",
-    items: "button button-group tabs accordion card dialog drawer bottom-sheet tooltip popover hover-card dropdown-menu context-menu navbar side-nav menubar breadcrumb pagination stepper timeline carousel gallery badge chip-group avatar avatar-group alert banner divider skeleton empty-state copy-button toggle toggle-group segmented-control toolbar splitter toc tour command-palette toaster infinite-scroll description-list",
+    items: "button button-group tabs accordion card dialog drawer bottom-sheet tooltip popover hover-card dropdown-menu context-menu navbar side-nav menubar breadcrumb pagination stepper timeline carousel gallery badge chip-group avatar avatar-group alert banner divider skeleton empty-state copy-button toggle toggle-group segmented-control toolbar split-button fab fab-menu navigation-bar list list-item link info-label persona splitter toc tour command-palette toaster infinite-scroll description-list",
   },
   data: {
     label: "Kashi: tables and charts|کاشی: جدول و نمودار",
     help: "Data table, charts, stat card, progress and tree|جدول، نمودار، کارت آمار، پیشرفت و درخت",
-    items: "data-table bar-chart line-chart pie-chart bar-list proportion-bar sparkline activity-heatmap stat-card meter progress tree-view virtual-list",
+    items: "data-table bar-chart line-chart pie-chart bar-list proportion-bar sparkline activity-heatmap stat-card gauge activity-rings meter progress tree-view virtual-list",
   },
   work: {
     label: "Kashi: work and chat|کاشی: کار و گفتگو",
@@ -46,6 +46,19 @@ export const GROUPS = {
 // ---------- برچسب ویژگی‌ها ----------
 
 const LABELS = `
+overflow=When it does not fit|وقتی جا نمی‌شود
+fixed=Fixed at the bottom of the page|چسبیده به پایین صفحه
+mobile-only=Only on phones|فقط در گوشی
+header=List title|عنوان فهرست
+divided=Lines between rows|خط بین ردیف‌ها
+chevron=Arrow at the end|فلش انتهای ردیف
+menu-label=Name of the menu button|نام دکمهٔ منو
+extended=Text next to the icon|متن کنار آیکون
+external=Opens a new page|باز شدن در صفحهٔ تازه
+secondary=Second line|خط دوم
+tertiary=Third line|خط سوم
+ltr=Columns from left to right|چیدن ستون‌ها از چپ
+visible=Visible options|تعداد گزینه‌های دیده‌شده
 label=Label|برچسب
 hint=Hint|راهنما
 error=Error message|پیام خطا
@@ -380,6 +393,9 @@ export const LABELS_FOR = {
   "address-form.legend": "Group title|عنوان گروه", "iran-map.legend": "Color legend|راهنمای رنگ", "invoice.data": "Invoice data|دادهٔ فاکتور",
   "password-strength.for": "ID of the password field|شناسهٔ فیلد رمز", "gallery.max": "Most visible images|بیشترین تصویر نمایش‌داده",
   "rating.max": "Number of stars|تعداد ستاره", "tag-input.max": "Most tags|بیشترین برچسب", "tag-input.tone": "Tag color|رنگ برچسب‌ها", "multi-select.max": "Most choices|بیشترین انتخاب",
+  "navigation-bar.value": "Current page at first|مقصد فعال در شروع", "gauge.value": "Value|مقدار", "gauge.max": "Top of the scale|بیشترین مقدار", "persona.name": "Person’s name|نام شخص",
+  "wheel-picker.columns": "Columns data|دادهٔ ستون‌ها", "activity-rings.rings": "Rings data|دادهٔ حلقه‌ها", "activity-rings.legend": "Place of the legend|جای راهنما", "activity-rings.size": "Diameter|قطر",
+  "info-label.info-label": "Button name for screen readers|نام دکمه برای صفحه‌خوان",
   "tabs.value": "Open tab at first|تب باز در شروع", "segmented-control.value": "Chosen value at first|گزینهٔ انتخاب‌شده در شروع",
 };
 
@@ -391,6 +407,19 @@ export const TECHNICAL = new Set(
 // ---------- گزینه‌ها ----------
 
 const OPTIONS_TEXT = `
+scroll=Scroll sideways|اسکرول افقی
+menu=“More” menu|منوی «بیشتر»
+wrap=Next line|رفتن به خط بعد
+subtle=Same color as the text|هم‌رنگ متن
+standalone=On its own|تنها
+selected=Only the current one|فقط مورد فعلی
+never=Never|هیچ‌وقت
+surface=White|سفید
+arc=Arc|کمان
+half=Half circle|نیم‌دایره
+side=Beside|کنار
+hidden=Hidden|پنهان
+card=Card|کارت
 fa=Persian|فارسی
 latin=Latin|لاتین
 xs=Very small|خیلی کوچک
@@ -519,7 +548,7 @@ export const OPTIONS = {
 /** مقدار شروع، وقتی نمونهٔ مستندات آن را ندارد و ویجت بدونش خالی می‌ماند */
 export const DEFAULTS = { "sparkline.values": "12, 18, 15, 22, 19, 27, 31" };
 
-export const NOT_OPTIONS = new Set(["pie-chart.size", "splitter.size", "qr-code.size"]);
+export const NOT_OPTIONS = new Set(["pie-chart.size", "splitter.size", "qr-code.size", "activity-rings.size"]);
 
 // ---------- فیلدهای بدون کد ----------
 //
@@ -601,6 +630,21 @@ const PARTY = (who, name, code) => ({ [`${who}_name`]: text("Name|نام", { def
 const partyMap = (who) => ({ [`${who}.name`]: `${who}_name`, [`${who}.economicCode`]: `${who}_code`, [`${who}.nationalId`]: `${who}_national`, [`${who}.postalCode`]: `${who}_postal`, [`${who}.phone`]: `${who}_phone`, [`${who}.address`]: `${who}_address` });
 const CELLS = [1, 2, 3, 4, 5, 6, 7, 8];
 
+/** آیکون‌های آماده برای نوار پیمایش و دکمهٔ شناور؛ کاربر از فهرست انتخاب می‌کند و SVG لازم ندارد */
+const ICON_SET = {
+  home: ["Home|خانه", '<path d="M3.5 8.5 10 3l6.5 5.5V16a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/>'],
+  search: ["Search|جستجو", '<circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/>'],
+  cart: ["Shopping bag|سبد خرید", '<path d="M4 6.5h12l-1 10H5ZM7 6.5a3 3 0 0 1 6 0"/>'],
+  user: ["Person|شخص", '<circle cx="10" cy="6.5" r="3"/><path d="M4 16.5c1-3 3.3-4 6-4s5 1 6 4"/>'],
+  chat: ["Chat|گفتگو", '<path d="M3.5 5.5a1.5 1.5 0 0 1 1.5-1.5h10a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 15 14H9l-3.5 3v-3H5a1.5 1.5 0 0 1-1.5-1.5Z"/>'],
+  phone: ["Phone|تلفن", '<path d="M6.5 3 8 6.5 6.2 8a9 9 0 0 0 5.8 5.8l1.5-1.8 3.5 1.5v2A1.5 1.5 0 0 1 15.5 17C9 17 3 11 3 4.5A1.5 1.5 0 0 1 4.5 3Z"/>'],
+  heart: ["Favorites|علاقه‌مندی", '<path d="M10 16.5S3.5 12.5 3.5 7.8A3.3 3.3 0 0 1 10 6.5a3.3 3.3 0 0 1 6.5 1.3c0 4.7-6.5 8.7-6.5 8.7Z"/>'],
+  grid: ["Categories|دسته‌ها", '<path d="M3.5 3.5h5v5h-5ZM11.5 3.5h5v5h-5ZM3.5 11.5h5v5h-5ZM11.5 11.5h5v5h-5Z"/>'],
+  plus: ["Plus|به‌علاوه", '<path d="M10 4v12M4 10h12"/>'],
+};
+const iconSel = (def) => sel("Icon|آیکون", Object.keys(ICON_SET), { default: def, optionLabels: Object.fromEntries(Object.entries(ICON_SET).map(([k, [l]]) => [k, l])) });
+const ICON_TPL = Object.entries(ICON_SET).map(([k, [, d]]) => `{{#icon=${k}}}<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>{{/icon=${k}}}`).join("");
+
 export const STRUCT = {
   accordion: [repeater("items", "Rows|ردیف‌ها", "title", { title: TITLE, content: html("Content|محتوا"), description: text("Text under the title|متن زیر عنوان"), open: sw("Open at first|باز در شروع") }, [
     { title: "ارسال چقدر طول می‌کشد؟", content: "تهران یک روز کاری، شهرستان دو تا چهار روز.", open: true }, { title: "می‌توانم سفارش را لغو کنم؟", content: "تا پیش از ارسال، از صفحهٔ سفارش‌ها." }, { title: "بازگشت کالا چطور است؟", content: "تا ۷ روز پس از تحویل." },
@@ -667,6 +711,15 @@ export const STRUCT = {
   toolbar: [repeater("items", "Buttons|دکمه‌ها", "text", { text: TEXT, kind: sel("Kind|نوع", ["button", "toggle", "line", "space"], { default: "button", optionLabels: { button: "Button|دکمه", toggle: "On and off|روشن و خاموش", line: "Line|خط جداکننده", space: "Empty space|فضای خالی" } }), value: VALUE, variant: sel("Style|ظاهر", ["primary", "secondary", "tertiary"], { default: "tertiary" }) }, [
     { text: "برگرداندن", kind: "button", variant: "tertiary" }, { text: "", kind: "line" }, { text: "پررنگ", value: "bold", kind: "toggle" }, { text: "", kind: "space" }, { text: "انتشار", kind: "button", variant: "primary" },
   ], { to: "html", tpl: '{{#kind=line}}<div class="k-toolbar__separator" role="separator"></div>{{/kind=line}}{{#kind=space}}<div class="k-toolbar__spacer"></div>{{/kind=space}}{{#kind=toggle}}<kashi-toggle value="{{value|text}}" size="sm">{{text}}</kashi-toggle>{{/kind=toggle}}{{#kind=button}}<button type="button" class="k-btn k-btn--{{variant|tertiary}} k-btn--sm" data-value="{{value|text}}">{{text}}</button>{{/kind=button}}' })],
+  "navigation-bar": [repeater("items", "Pages|مقصدها", "text", { text: TEXT, icon: iconSel("home"), link: LINK, value: VALUE, badge: num("Counter|شمارنده") }, [{ text: "خانه", icon: "home", value: "home" }, { text: "جستجو", icon: "search", value: "search" }, { text: "سبد خرید", icon: "cart", value: "cart", badge: 3 }, { text: "حساب من", icon: "user", value: "me" }], { to: "html", tpl: '<a href="{{link|#}}"{{#link_blank}} target="_blank" rel="noopener"{{/link_blank}} data-value="{{value|text}}"{{#badge}} data-badge="{{badge}}"{{/badge}}>' + ICON_TPL + "{{text}}</a>" })],
+  list: [repeater("items", "Rows|ردیف‌ها", "title", { title: TITLE, description: DESC, image: img("Image|تصویر"), link: LINK, trailing: text("Text at the end|متن انتهای ردیف"), off: OFF }, [{ title: "پیگیری سفارش", description: "با کد مرسولهٔ پست" }, { title: "شرایط بازگشت کالا", description: "تا ۷ روز پس از تحویل" }, { title: "تماس با پشتیبانی", trailing: "۰۲۱-۱۲۳۴" }], { to: "html", tpl: '<kashi-list-item heading="{{title}}"{{#description}} description="{{description}}"{{/description}}{{#link}} href="{{link}}"{{/link}}{{#off}} disabled{{/off}}>{{#image}}<img slot="leading" src="{{image}}" alt="" style="width:2.5rem;height:2.5rem;object-fit:cover;border-radius:.5rem">{{/image}}{{#trailing}}<span slot="trailing">{{trailing}}</span>{{/trailing}}</kashi-list-item>' })],
+  "list-item": [fields("body", "Row|ردیف", { trailing: text("Text at the end|متن انتهای ردیف", { default: "۱۰:۲۴" }) }, { to: "html", tpl: '{{#trailing}}<span slot="trailing">{{trailing}}</span>{{/trailing}}' })],
+  "split-button": [repeater("items", "Menu items|موردهای منو", "text", MENU_FIELDS, [{ text: "انتشار زمان‌بندی‌شده", value: "schedule" }, { text: "ذخیرهٔ پیش‌نویس", value: "draft" }, { text: "دور ریختن تغییرها", value: "discard", danger: true, line: true }], { to: "html", tpl: MENU_TPL })],
+  fab: [fields("body", "Icon|آیکون", { icon: iconSel("plus") }, { to: "html", tpl: ICON_TPL })],
+  "fab-menu": [repeater("items", "Menu items|موردهای منو", "text", MENU_FIELDS, [{ text: "تماس تلفنی", value: "call" }, { text: "گفتگوی آنلاین", value: "chat" }], { to: "html", tpl: MENU_TPL })],
+  link: [body("Text|متن", "شرایط استفاده", text)],
+  "info-label": [body("Explanation|توضیح", "۲۴ رقم پس از IR؛ در اپ بانک، بخش «مشخصات حساب».")],
+  "activity-rings": [repeater("items", "Rings|حلقه‌ها", "label", { label: text("Name|نام"), value: num("Value|مقدار"), max: num("Total|مقدار کامل", { default: 100 }), unit: text("Unit|واحد"), color: COLOR }, [{ label: "قدم", value: 7400, max: 10000 }, { label: "ورزش", value: 25, max: 30, unit: "دقیقه" }, { label: "آب", value: 4, max: 8, unit: "لیوان" }], { to: { attr: "rings" }, map: { label: "label", value: "value", max: "max", unit: "unit", color: "color" } })],
   splitter: [fields("panes", "Panes|دو بخش", { first: html("First pane|بخش اول", { default: "فهرست" }), second: html("Second pane|بخش دوم", { default: "جزئیات" }) }, { to: "html", tpl: '<div style="padding: 1rem">{{{first}}}</div><div style="padding: 1rem">{{{second}}}</div>' })],
   tour: [opener("شروع تور", "data-kashi-tour"), repeater("items", "Steps|مرحله‌ها", "title", { title: TITLE, content: area("Text|متن"), target: text("Selector of the element on the page|سلکتور بخش صفحه", { help: "For example #menu or .price. Give the element an ID in its Advanced tab.|مثلاً ‎#menu یا ‎.price. شناسه را در زبانهٔ پیشرفتهٔ همان المان بدهید." }) }, [{ title: "شروع از اینجا", content: "با این تور با صفحه آشنا می‌شوید.", target: "h1" }], { to: "html", tpl: '<div data-target="{{target}}" data-title="{{title}}">{{content}}</div>' })],
   "command-palette": [opener("جستجو", "data-kashi-command"), repeater("items", "Commands|دستورها", "text", { text: TEXT, link: LINK, value: VALUE, group: GROUP, description: DESC, keywords: text("Search words, separated by commas|کلیدواژه‌ها، جدا با ویرگول"), shortcut: text("Keyboard shortcut|میان‌بر صفحه‌کلید") }, [
@@ -782,6 +835,15 @@ const CHART = [["Chart title|عنوان نمودار", ".k-chart__title", "ct"],
 const POP = (sel) => ["Window|پنجره", sel, "bpors"];
 
 const PARTS = {
+  "navigation-bar": [BOX(".k-navigation"), ["Pages|مقصدها", ".k-navigation__item", "cta", ".k-navigation__item[aria-current]"], ["Counter|شمارنده", ".k-navigation__badge", "cb"]],
+  list: [BOX(".k-list"), ["Heading|عنوان فهرست", ".k-list__header", "ct"], ["Rows|ردیف‌ها", ".k-list__row", "cbph"], ["Row title|عنوان ردیف", ".k-list__title", "ct"], ["Description|توضیح", ".k-list__description", "ct"]],
+  "list-item": [["Row|ردیف", ".k-list__row", "cbph"], ["Row title|عنوان ردیف", ".k-list__title", "ct"], ["Description|توضیح", ".k-list__description", "ct"]],
+  "split-button": [BTN, POP(".k-menu"), ITEM(".k-menu__item")], fab: [["Button|دکمه", ".k-fab", "cbtprohs"]], "fab-menu": [["Button|دکمه", ".k-fab", "cbtprohs"], ITEM(".k-menu__item")],
+  link: [["Link|پیوند", ".k-link", "cth"]], "info-label": [LABEL_P, ["Button|دکمه", ".k-info-label__button", "cbh"], POP(".k-popover")],
+  gauge: [["Number|عدد", ".k-gauge__value", "ct"], ["Unit|واحد", ".k-gauge__unit", "ct"], TITLE_P(".k-gauge__label")],
+  "activity-rings": [["Names|نام‌ها", ".k-rings__label", "ct"], ["Numbers|عددها", ".k-rings__value", "ct"]],
+  persona: [["Avatar|آواتار", ".k-avatar", "cbtro"], ["Name|نام", ".k-persona__name", "ct"], TEXT_P(".k-persona__secondary, {{WRAPPER}} .k-persona__tertiary")],
+  "wheel-picker": [BOX(".k-wheels"), ["Options|گزینه‌ها", ".k-wheel__option", "ct"]], "date-wheel-picker": [BOX(".k-wheels"), ["Options|گزینه‌ها", ".k-wheel__option", "ct"]], "time-wheel-picker": [BOX(".k-wheels"), ["Options|گزینه‌ها", ".k-wheel__option", "ct"]],
   button: [BTN], "copy-button": [BTN], "button-group": [BTN, ["Chosen button|دکمهٔ انتخاب‌شده", '.k-btn[aria-pressed="true"]', "cb"]],
   accordion: [ITEM(".k-accordion__trigger", ".k-accordion__item[open] .k-accordion__trigger"), ["Content|محتوا", ".k-accordion__content", "cbtp"], ["Each row|هر ردیف", ".k-accordion__item", "borm"], ["Icon|آیکون", ".k-accordion__icon", "c"], BOX(".k-accordion")],
   tabs: [["Tabs|تب‌ها", ".k-tabs__tab", "ctprha", '.k-tabs__tab[aria-selected="true"]'], ["Tab bar|نوار تب‌ها", ".k-tabs__list", "bpror"], ["Indicator|نشانگر تب باز", ".k-tabs__indicator", "b"], ["Content|محتوا", ".k-tabs__panel", "cbtpro"]],
@@ -901,6 +963,20 @@ code-block=code
 json-viewer=code-bold
 diff-viewer=code
 avatar=person
+persona=person
+navigation-bar=nav-menu
+list=bullet-list
+list-item=bullet-list
+split-button=dual-button
+fab=plus-circle
+fab-menu=plus-circle
+link=link
+info-label=info-circle-o
+gauge=dashboard
+activity-rings=counter-circle
+wheel-picker=number-field
+date-wheel-picker=date
+time-wheel-picker=clock-o
 avatar-group=person
 chat=commenting-o
 chat-message=commenting-o

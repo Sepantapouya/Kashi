@@ -129,7 +129,7 @@ class KashiTab {
 /// slides like the web's indicator. ← → (mirrored in RTL), Home and End move the selection; the panel
 /// ([children]) sits 16px under the list.
 class KashiTabs extends StatefulWidget {
-  const KashiTabs({super.key, required this.tabs, required this.index, required this.onChanged, this.children, this.variant = KashiTabsVariant.line, this.size = KashiTabsSize.md, this.block = false});
+  const KashiTabs({super.key, required this.tabs, required this.index, required this.onChanged, this.children, this.variant = KashiTabsVariant.line, this.size = KashiTabsSize.md, this.block = false, this.overflow = false});
   final List<KashiTab> tabs;
   final int index;
   final ValueChanged<int> onChanged;
@@ -139,6 +139,8 @@ class KashiTabs extends StatefulWidget {
   final KashiTabsSize size;
   /// tabs share the full width (`.k-tabs--block`)
   final bool block;
+  /// tabs that do not fit go to a "more" menu instead of a sideways scroll; the selected one always stays
+  final bool overflow;
   @override
   State<KashiTabs> createState() => _KashiTabsState();
 }
@@ -147,6 +149,7 @@ class _KashiTabsState extends State<KashiTabs> {
   final _stack = GlobalKey();
   late List<GlobalKey> _keys = [for (final _ in widget.tabs) GlobalKey()];
   late List<FocusNode> _nodes = [for (final _ in widget.tabs) FocusNode()];
+  List<int> _visible = const [];
 
   @override
   void didUpdateWidget(KashiTabs old) {
@@ -181,6 +184,8 @@ class _KashiTabsState extends State<KashiTabs> {
     final tabRadius = seg ? m.radiusControl - inset : m.radiusMd;
     final fontRole = sm ? KashiText.caption : KashiText.label;
 
+    final over = widget.overflow && !widget.block;
+
     Widget tab(int i) {
       final t = widget.tabs[i], selected = i == widget.index;
       return KashiPressable(
@@ -193,7 +198,7 @@ class _KashiTabsState extends State<KashiTabs> {
                 widget.onChanged(i);
               },
         onKey: (e) {
-          final to = _rowKey(e, rtl: rtl, at: i, count: widget.tabs.length, enabled: (j) => !widget.tabs[j].disabled);
+          final to = _rowKey(e, rtl: rtl, at: i, count: widget.tabs.length, enabled: (j) => !widget.tabs[j].disabled && (!over || _visible.contains(j)));
           if (to == null) return KeyEventResult.ignored;
           widget.onChanged(to);
           _nodes[to].requestFocus();
@@ -229,7 +234,39 @@ class _KashiTabsState extends State<KashiTabs> {
       );
     }
 
-    final row = Row(
+    Widget more(List<int> hidden) {
+      final s = KashiStrings.of(context);
+      final name = hidden.isEmpty ? s.more : s.moreTabs(kashiDigits(context, '${hidden.length}'));
+      return KashiMenu(
+        alignEnd: true,
+        label: name,
+        items: [for (final i in hidden) KashiMenuItem(widget.tabs[i].label, icon: widget.tabs[i].icon, onSelected: widget.tabs[i].disabled ? null : () => widget.onChanged(i))],
+        builder: (_, toggle, open) => KashiPressable(
+          onTap: toggle,
+          semantics: (c) => Semantics(button: true, expanded: open, label: name, onTap: toggle, child: ExcludeSemantics(child: c)),
+          builder: (_, hover, focus, __) => Container(
+            constraints: BoxConstraints(minHeight: h),
+            padding: EdgeInsets.symmetric(horizontal: px),
+            decoration: BoxDecoration(borderRadius: BorderRadius.circular(tabRadius), boxShadow: focus ? kashiRing(k.ringBrand, m) : null),
+            child: Row(mainAxisSize: MainAxisSize.min, children: [
+              Text(s.more, maxLines: 1, style: m.text(fontRole, color: hover || open ? k.textPrimary : k.textTertiary).copyWith(fontWeight: KashiWeight.semibold, height: KashiLeading.normal)),
+              const SizedBox(width: KashiSpace.s1),
+              KashiGlyph(GlyphShape.chevronDown, size: KashiSpace.s4, color: hover || open ? k.textPrimary : k.textTertiary),
+            ]),
+          ),
+        ),
+      );
+    }
+
+    final Widget row = over ? KashiOverflowRow(
+      count: widget.tabs.length,
+      gap: gap,
+      keep: widget.index,
+      signature: Object.hashAll([MediaQuery.textScalerOf(context), widget.size, widget.variant, m.density, for (final t in widget.tabs) ...[t.label, t.badge, t.icon]]),
+      onVisible: (v) => _visible = v,
+      item: tab,
+      more: more,
+    ) : Row(
       mainAxisSize: widget.block ? MainAxisSize.max : MainAxisSize.min,
       children: [
         for (var i = 0; i < widget.tabs.length; i++) ...[
@@ -258,7 +295,7 @@ class _KashiTabsState extends State<KashiTabs> {
         child: list,
       );
     }
-    if (!widget.block) list = SingleChildScrollView(scrollDirection: Axis.horizontal, child: list);
+    if (!widget.block && !over) list = SingleChildScrollView(scrollDirection: Axis.horizontal, child: list);
     if (line) {
       // the bar sits on the list's 1px bottom border (inset-block-end: -1px)
       list = Container(

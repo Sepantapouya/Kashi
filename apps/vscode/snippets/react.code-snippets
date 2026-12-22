@@ -15,6 +15,25 @@
   "description": "آکاردئون — بخش‌های جمع‌شونده برای محتوای طولانی، مثل پرسش‌های متداول؛ روی details بومی.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi ActivityRings": {
+  "prefix": [
+   "k-activity-rings",
+   "kashi activity-rings",
+   "<ActivityRings"
+  ],
+  "body": [
+   "<ActivityRings",
+   "  aria-label=\"فعالیت امروز\"",
+   "  rings={[",
+   "    { label: \"قدم\", value: 7400, max: 10000 \\},",
+   "    { label: \"ورزش\", value: 25, max: 30, format: (n) => `\\${toFaDigits(n)\\} دقیقه` \\},",
+   "    { label: \"آب\", value: 4, max: 8, format: (n) => `\\${toFaDigits(n)\\} لیوان` \\},",
+   "  ]\\}",
+   "/>"
+  ],
+  "description": "حلقه‌های فعالیت — پیشرفت دو تا چهار هدف هم‌زمان با حلقه‌های هم‌مرکز، مثل قدم، ورزش و آب؛ مقدارها به‌صورت متن هم هستند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi Alert": {
   "prefix": [
    "k-alert",
@@ -600,6 +619,23 @@
   "description": "تقویم رویدادها — تقویم شمسی ماه و هفته با رویدادها، شروع هفته از شنبه و تعطیلات رسمی؛ با پیمایش کامل صفحه‌کلید.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi Fab": {
+  "prefix": [
+   "k-fab",
+   "kashi fab",
+   "<Fab"
+  ],
+  "body": [
+   "<Fab icon={<PlusIcon />\\} label=\"سفارش تازه\" />",
+   "<Fab extended icon={<PlusIcon />\\} label=\"سفارش تازه\" />",
+   "<Fab size=\"sm\" variant=\"surface\" icon={<PlusIcon />\\} label=\"افزودن\" />",
+   "",
+   "// ثابت گوشهٔ پایین صفحه",
+   "<Fab fixed=\"end\" icon={<PlusIcon />\\} label=\"سفارش تازه\" onClick={create\\} />"
+  ],
+  "description": "دکمهٔ شناور — مهم‌ترین کار یک صفحهٔ موبایل، همیشه گوشهٔ پایین؛ تنها، با متن، یا با منوی چند کار مرتبط.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi FileUpload": {
   "prefix": [
    "k-file-upload",
@@ -687,6 +723,23 @@
   "description": "نمودار گانت — نمودار گانت با تقویم شمسی؛ ماه و روز شمسی، جمعه و تعطیلات رسمی، خط امروز، وابستگی کارها، پیشرفت، نقطهٔ عطف و جابه‌جایی با ماوس و کیبورد.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi Gauge": {
+  "prefix": [
+   "k-gauge",
+   "kashi gauge",
+   "<Gauge"
+  ],
+  "body": [
+   "<Gauge label=\"مصرف پردازنده\" value={cpu\\} unit=\"درصد\" warning={70\\} critical={90\\} />",
+   "",
+   "// مرز بحرانی کوچک‌تر از هشدار یعنی «کم بودن» بد است",
+   "<Gauge label=\"شارژ باتری\" value={battery\\} unit=\"درصد\" warning={40\\} critical={20\\} shape=\"half\" />",
+   "",
+   "<Gauge label=\"امتیاز اعتباری\" value={612\\} max={900\\} size=\"sm\" />"
+  ],
+  "description": "گیج عقربه‌ای — یک عدد روی کمان، با مرز هشدار و بحرانی؛ برای مصرف پردازنده، امتیاز اعتباری یا شارژ باتری.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi HoverCard": {
   "prefix": [
    "k-hover-card",
@@ -741,6 +794,22 @@
    "</InfiniteScroll>"
   ],
   "description": "بارگذاری پیوسته — بارگذاری صفحهٔ بعد با رسیدن به پایین فهرست یا دکمهٔ «نمایش بیشتر»؛ اسکلت هنگام بارگذاری، خطا با «تلاش دوباره»، پیام پایان و اعلام برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi InfoLabel": {
+  "prefix": [
+   "k-info-label",
+   "kashi info-label",
+   "<InfoLabel"
+  ],
+  "body": [
+   "<InfoLabel htmlFor=\"owner\" required",
+   "  info={<>نامی که بانک برای این شبا ثبت کرده است. <Link href=\"/help\">راهنمای پیدا کردن شبا</Link></>\\}>",
+   "  نام صاحب حساب",
+   "</InfoLabel>",
+   "<Input id=\"owner\" />"
+  ],
+  "description": "برچسب با توضیح — برچسب فیلد با دکمهٔ «i»؛ توضیح با کلیک باز می‌شود و در گوشی و با کیبورد هم خواندنی است.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi InlineEdit": {
@@ -804,6 +873,39 @@
    "/>"
   ],
   "description": "کانبان — تابلوی کانبان با ستون‌های کار؛ کارت‌ها را بین ستون‌ها بکشید یا با کیبورد جابه‌جا کنید، با سقف کارت هر ستون و اعلام جابه‌جایی برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Link": {
+  "prefix": [
+   "k-link",
+   "kashi link",
+   "<Link"
+  ],
+  "body": [
+   "<p>با ثبت سفارش، <Link href=\"/terms\">شرایط استفاده</Link> و <Link variant=\"subtle\" href=\"/privacy\">حریم خصوصی</Link> را می‌پذیرید.</p>",
+   "",
+   "<Link variant=\"standalone\" href=\"/orders\">همهٔ سفارش‌ها</Link>",
+   "<Link variant=\"standalone\" external href=\"https://enamad.ir\">نماد اعتماد</Link>"
+  ],
+  "description": "پیوند — پیوند داخل متن، هم‌رنگ متن یا تنها؛ با نشان صفحهٔ تازه و زیرخطی که فقط به رنگ تکیه نمی‌کند.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi List": {
+  "prefix": [
+   "k-list",
+   "kashi list",
+   "<List"
+  ],
+  "body": [
+   "<List header=\"تنظیمات\" variant=\"card\">",
+   "  <ListItem leading={<UserIcon />\\} title=\"اطلاعات حساب\" description=\"نام، شمارهٔ موبایل و ایمیل\" href=\"/account\" />",
+   "  <ListItem leading={<LockIcon />\\} title=\"رمز و ورود دومرحله‌ای\" trailing={<Badge tone=\"success\">فعال</Badge>\\} href=\"/security\" />",
+   "  <ListItem leading={<BellIcon />\\} title=\"اعلان‌ها\" description=\"پیشنهادها و وضعیت سفارش\"",
+   "    trailing={<Switch aria-label=\"اعلان‌ها\" checked={on\\} onChange={toggle\\} />\\} />",
+   "  <ListItem leading={<GlobeIcon />\\} title=\"زبان\" trailing=\"فارسی\" href=\"/language\" />",
+   "</List>"
+  ],
+  "description": "فهرست — ردیف‌هایی با آیکون، توضیح و کنترل انتهایی، مثل صفحهٔ تنظیمات؛ با کشیدن برای حذف و جایگزین بدون کشیدن.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi MentionInput": {
@@ -878,6 +980,29 @@
   "description": "نوار ناوبری — نوار بالای سایت با لوگو، پیوندها و دکمه‌ها؛ نشانگر لغزان روی پیوندها، سایه هنگام اسکرول و منوی کشو در گوشی.",
   "scope": "javascriptreact,typescriptreact"
  },
+ "Kashi NavigationBar": {
+  "prefix": [
+   "k-navigation-bar",
+   "kashi navigation-bar",
+   "<NavigationBar"
+  ],
+  "body": [
+   "<NavigationBar",
+   "  fixed",
+   "  mobileOnly",
+   "  value={page\\}",
+   "  onChange={setPage\\}",
+   "  items={[",
+   "    { value: \"home\", label: \"خانه\", icon: <HomeIcon />, activeIcon: <HomeFilledIcon />, href: \"/\" \\},",
+   "    { value: \"search\", label: \"جستجو\", icon: <SearchIcon />, href: \"/search\" \\},",
+   "    { value: \"cart\", label: \"سبد خرید\", icon: <CartIcon />, badge: 3, href: \"/cart\" \\},",
+   "    { value: \"me\", label: \"حساب من\", icon: <UserIcon />, badge: true, href: \"/me\" \\},",
+   "  ]\\}",
+   "/>"
+  ],
+  "description": "نوار پیمایش پایین — سه تا پنج مقصد اصلی اپ در پایین گوشی، در دسترس شست؛ با شمارنده، آیکون فعال و فاصلهٔ امن آیفون.",
+  "scope": "javascriptreact,typescriptreact"
+ },
  "Kashi NotificationCenter": {
   "prefix": [
    "k-notifications",
@@ -939,6 +1064,20 @@
    "<PasswordStrength id=\"pw-strength\" password={p\\} />"
   ],
   "description": "قدرت رمز عبور — نوار قدرت رمز و فهرست شرط‌ها زیر فیلد رمز، با هشدار صفحه‌کلید فارسی.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi Persona": {
+  "prefix": [
+   "k-persona",
+   "kashi persona",
+   "<Persona"
+  ],
+  "body": [
+   "<Persona name=\"عطیه عبائیان\" secondary=\"مدیر محصول\" status=\"online\" />",
+   "<Persona size=\"sm\" name=\"سپنتا پویا\" secondary=\"طراح محصول\" href=\"/team/sepanta\" />",
+   "<Persona size=\"lg\" vertical name=\"عطیه عبائیان\" secondary=\"مدیر محصول\" tertiary=\"تهران، از ۱۴۰۲\" status=\"away\" />"
+  ],
+  "description": "معرفی شخص — آواتار کنار نام، سمت و وضعیت؛ برای ردیف جدول، سرصفحهٔ پروفایل و فهرست اعضا.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi Popover": {
@@ -1217,6 +1356,33 @@
    "/>"
   ],
   "description": "فهرست کشیدنی — فهرستی که ترتیبش را با کشیدن عوض می‌کنید؛ با ماوس، لمس و کیبورد، با حرکت نرم موارد و اعلام هر جابه‌جایی برای صفحه‌خوان.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi SplitButton": {
+  "prefix": [
+   "k-split-button",
+   "kashi split-button",
+   "<SplitButton"
+  ],
+  "body": [
+   "<SplitButton",
+   "  onClick={publish\\}",
+   "  menuLabel=\"گزینه‌های انتشار\"",
+   "  menu={<>",
+   "    <MenuItem onSelect={schedule\\}>انتشار زمان‌بندی‌شده…</MenuItem>",
+   "    <MenuItem onSelect={saveDraft\\}>ذخیرهٔ پیش‌نویس</MenuItem>",
+   "    <SubMenu label=\"انتشار در\">",
+   "      <MenuItem onSelect={toBlog\\}>وبلاگ</MenuItem>",
+   "      <MenuItem onSelect={toTelegram\\}>کانال تلگرام</MenuItem>",
+   "    </SubMenu>",
+   "    <MenuSeparator />",
+   "    <MenuItem tone=\"danger\" onSelect={discard\\}>دور ریختن تغییرها</MenuItem>",
+   "  </>\\}",
+   ">",
+   "  انتشار",
+   "</SplitButton>"
+  ],
+  "description": "دکمهٔ دوبخشی — کار اصلی با یک کلیک و حالت‌های دیگر همان کار در منوی کنارش، مثل «انتشار» و «انتشار زمان‌بندی‌شده».",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi Splitter": {
@@ -1640,6 +1806,24 @@
    "/>"
   ],
   "description": "فهرست مجازی — فهرست مجازی برای ده‌ها هزار مورد؛ فقط موردهای دیده‌شده ساخته می‌شوند، ارتفاع هر مورد خودکار اندازه گرفته می‌شود، با scrollToIndex و onEndReached.",
+  "scope": "javascriptreact,typescriptreact"
+ },
+ "Kashi DateWheelPicker": {
+  "prefix": [
+   "k-wheel-picker",
+   "kashi wheel-picker",
+   "<DateWheelPicker"
+  ],
+  "body": [
+   "<DateWheelPicker",
+   "  aria-label=\"تاریخ تولد\"",
+   "  value={birth\\}",
+   "  onChange={setBirth\\}",
+   "  min={toGregorian(1310, 1, 1)\\}",
+   "  max={new Date()\\}",
+   "/>"
+  ],
+  "description": "چرخ انتخاب — انتخاب تاریخ شمسی و ساعت با چرخاندن ستون‌ها در گوشی، مثل iOS؛ با کیبورد و صفحه‌خوان هم کار می‌کند.",
   "scope": "javascriptreact,typescriptreact"
  },
  "Kashi ActivityHeatmap": {

@@ -110,7 +110,7 @@ export function ContextMenu({ children, menu, label, className }: ContextMenuPro
     >
       {children}
       <span id={`${id}-hint`} className="k-sr-only">{M.contextMenu.hint}</span>
-      <MenuCtx.Provider value={{ close }}>
+      <MenuCtx.Provider value={{ close, open: !!pos }}>
         <ul
           ref={list}
           // لایهٔ بالایی مرورگر (Popover API): والدِ دارای transform جای position: fixed را عوض نمی‌کند

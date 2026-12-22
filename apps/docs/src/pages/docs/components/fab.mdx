@@ -1,0 +1,57 @@
+---
+layout: ../../../layouts/Docs.astro
+title: دکمهٔ شناور
+description: "مهم‌ترین کار یک صفحهٔ موبایل، همیشه گوشهٔ پایین؛ تنها، با متن، یا با منوی چند کار مرتبط."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { FabDemo, FabMenuDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { Fab, FabMenu, MenuItem } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<Fab icon={<PlusIcon />} label="سفارش تازه" />
+<Fab extended icon={<PlusIcon />} label="سفارش تازه" />
+<Fab size="sm" variant="surface" icon={<PlusIcon />} label="افزودن" />
+
+// ثابت گوشهٔ پایین صفحه
+<Fab fixed="end" icon={<PlusIcon />} label="سفارش تازه" onClick={create} />`}>
+  <FabDemo client:load />
+</Demo>
+
+## منوی کارها
+
+وقتی «افزودن» چند معنا دارد. دو تا شش کار، هر کدام با آیکون و متن.
+
+<Demo html={false} code={`<FabMenu fixed="end" icon={<PlusIcon />} label="افزودن">
+  <MenuItem icon={<InvoiceIcon />} onSelect={newInvoice}>فاکتور تازه</MenuItem>
+  <MenuItem icon={<BoxIcon />} onSelect={newProduct}>کالای تازه</MenuItem>
+  <MenuItem icon={<UserIcon />} onSelect={newCustomer}>مشتری تازه</MenuItem>
+</FabMenu>`}>
+  <FabMenuDemo client:load />
+</Demo>
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["icon", "ReactNode", "", "آیکون"],
+  ["label", "string", "", "کار دکمه؛ همیشه برای صفحه‌خوان، و با extended روی دکمه"],
+  ["extended", "boolean", "false", "متن کنار آیکون"],
+  ["variant", '"primary" | "secondary" | "surface"', '"primary"', "رنگ"],
+  ["size", '"sm" | "md" | "lg"', '"md"', "۴۰، ۵۶ یا ۷۲ پیکسل"],
+  ["fixed", '"start" | "end"', "", "ثابت گوشهٔ پایین صفحه؛ end در فارسی سمت چپ است"],
+  ["href / as", "string / ElementType", "", "پیوند به‌جای دکمه (Fab)"],
+  ["rotateIcon", "boolean", "true", "چرخش «+» به «×» هنگام باز بودن (FabMenu)"],
+]} />
+
+متغیرهای CSS: `--k-fab-size`، `--k-fab-offset`، `--k-fab-radius`، `--k-fab-bg`، `--k-fab-fg`. با [نوار پیمایش پایین](/docs/components/navigation-bar/) ثابت، دکمه خودش بالای نوار می‌نشیند.
+
+## دسترس‌پذیری
+
+- دکمهٔ بدون متن نامش را از `label` می‌گیرد؛ «افزودن» کافی نیست، «سفارش تازه» بنویسید.
+- منو همان الگوی کیبورد [دراپ‌داون](/docs/components/dropdown-menu/) را دارد؛ آیکون هر کار تزئینی است و متن خوانده می‌شود.
+- با «کاهش حرکت» سیستم، باز شدن منو و چرخش آیکون بدون حرکت است.
+- دکمه نباید آخرین ردیف فهرست را بپوشاند؛ انتهای محتوا جای خالی بگذارید.

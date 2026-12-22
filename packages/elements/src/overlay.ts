@@ -1,4 +1,5 @@
-import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, placeTip, uid, unplaceTip, type TipPlacement, isModal, showModal } from "./base.js";
+import { afterParse, bool, define, emit, esc, fitRow, HTMLBase, ICONS, msg, num, placeTip, svg, uid, unplaceTip, type TipPlacement, isModal, showModal } from "./base.js";
+import "./menu.js";
 
 /**
  * پنجرهٔ گفتگو روی <dialog> بومی با showModal: فوکوس داخل پنجره می‌ماند، Esc می‌بندد،
@@ -111,11 +112,15 @@ export class KashiDialog extends HTMLBase {
 /**
  * زبانه‌ها از روی بخش‌های داخل عنصر ساخته می‌شوند: هر فرزند با data-tab یک زبانه است.
  * الگوی Tabs در WAI-ARIA؛ کلیدهای جهت‌دار در راست‌به‌چپ برعکس عمل می‌کنند. بدون JavaScript همهٔ بخش‌ها دیده می‌شوند.
+ * با overflow="menu" زبانه‌هایی که جا نمی‌شوند در منوی «بیشتر» می‌آیند و زبانهٔ فعال همیشه دیده می‌شود.
  */
 export class KashiTabs extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["value", "variant", "block", "orientation", "size", "label"];
+  static observedAttributes = ["value", "variant", "block", "orientation", "size", "label", "overflow"];
   private list: HTMLElement | null = null;
+  private bar: HTMLElement | null = null;
+  private more: HTMLElement | null = null;
+  private hiddenKey = "";
   private key = uid("kashi-tabs");
   private ro: ResizeObserver | null = null;
 
@@ -129,6 +134,7 @@ export class KashiTabs extends HTMLBase {
     if (typeof ResizeObserver !== "undefined" && !this.ro) {
       this.ro = new ResizeObserver(() => this.measure());
       this.ro.observe(this.list!);
+      this.ro.observe(this);
     }
   }
   disconnectedCallback() {
@@ -201,7 +207,47 @@ export class KashiTabs extends HTMLBase {
     this.list!.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
     const label = this.getAttribute("label");
     if (label) this.list!.setAttribute("aria-label", label);
+    this.collapse(!vertical && this.getAttribute("overflow") === "menu");
     this.measure();
+  }
+
+  private collapse(on: boolean) {
+    if (on && !this.bar) {
+      this.bar = document.createElement("div");
+      this.bar.className = "k-tabs__bar";
+      this.list!.before(this.bar);
+      this.more = document.createElement("span");
+      this.more.className = "k-tabs__more";
+      this.bar.append(this.list!, this.more);
+      this.hiddenKey = "";
+      this.fillMore([]);
+    } else if (!on && this.bar) {
+      for (const t of this.list!.querySelectorAll("[data-overflow]")) t.removeAttribute("data-overflow");
+      this.bar.replaceWith(this.list!);
+      this.bar = this.more = null;
+    }
+  }
+  private fit() {
+    if (!this.bar || !this.more) return;
+    const tabs = [...this.list!.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const s = getComputedStyle(this.list!);
+    const room = this.bar.clientWidth - (parseFloat(s.paddingLeft) || 0) - (parseFloat(s.paddingRight) || 0);
+    this.fillMore(room > 0 ? fitRow(tabs, room, parseFloat(s.columnGap) || 0, this.more.offsetWidth, tabs.find((t) => t.getAttribute("aria-selected") === "true")) : []);
+  }
+  /** منوی «بیشتر»؛ فقط وقتی فهرست پنهان‌ها عوض شود از نو ساخته می‌شود */
+  private fillMore(out: HTMLButtonElement[]) {
+    const more = this.more!;
+    const key = out.map((t) => t.dataset.value).join("\n") || "-";
+    more.toggleAttribute("data-empty", !out.length);
+    if (key === this.hiddenKey) return;
+    this.hiddenKey = key;
+    const focused = more.contains(document.activeElement);
+    more.innerHTML = `<kashi-dropdown-menu align="end" label="${esc(msg().overflow.tabs(num(this, out.length)))}"><button type="button" class="k-tabs__tab">${esc(msg().overflow.more)}${svg('<path d="m5 8 5 5 5-5"/>').replace("<svg", '<svg width="16" height="16"')}</button>${out.map((t) => `<button type="button" data-value="${esc(t.dataset.value)}"${t.disabled ? " disabled" : ""}>${esc(t.textContent)}</button>`).join("")}</kashi-dropdown-menu>`;
+    more.firstElementChild!.addEventListener("kashi-select", (e) => {
+      e.stopPropagation();
+      this.select((e as CustomEvent<{ value: string }>).detail.value, true);
+    });
+    if (focused) more.querySelector<HTMLElement>(".k-tabs__tab")?.focus();
   }
 
   private select(value: string, user: boolean) {
@@ -224,6 +270,7 @@ export class KashiTabs extends HTMLBase {
   /** نشانگر زبانهٔ فعال که با تغییر زبانه می‌لغزد */
   private measure() {
     const list = this.list;
+    this.fit();
     const tab = list?.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
     if (!list || !tab || !tab.offsetWidth) {
       list?.removeAttribute("data-indicator");
@@ -248,6 +295,8 @@ export class KashiTabs extends HTMLBase {
     if (!(e.key in moves)) return;
     e.preventDefault();
     const next = tabs[(moves[e.key] + tabs.length) % tabs.length];
+    // زبانهٔ پنهان در «بیشتر» تا دیده نشود فوکوس نمی‌گیرد؛ پس از انتخاب، اندازه‌گیری دوباره جایش را نگه می‌دارد
+    next.removeAttribute("data-overflow");
     next.focus();
     this.select(next.dataset.value!, true);
   }

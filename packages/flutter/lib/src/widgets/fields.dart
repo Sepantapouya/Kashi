@@ -107,6 +107,24 @@ class KashiStrings {
   List<String> get emptyNoResults => en ? const ['No results found', 'Try a different search or filter.'] : const ['نتیجه‌ای پیدا نشد', 'عبارت یا فیلتر دیگری را امتحان کنید.'];
   List<String> get emptyError => en ? const ["Couldn't load this", 'Try again.'] : const ['بارگذاری انجام نشد', 'دوباره امتحان کنید.'];
   List<String> get emptyOffline => en ? const ["You're offline", 'Data refreshes once you reconnect.'] : const ['اتصال اینترنت قطع است', 'پس از اتصال، داده‌ها به‌روز می‌شوند.'];
+  // navigation bar, list, split button, overflow, gauge, rings, wheels, info label, link
+  String get listSeparator => en ? ', ' : '، ';
+  String get removeShort => en ? 'Remove' : 'حذف';
+  String get navigation => en ? 'Main navigation' : 'پیمایش اصلی';
+  String navigationBadge(String n) => en ? '$n new' : '$n مورد تازه';
+  String get navigationDot => en ? 'New' : 'مورد تازه';
+  String listActionsFor(String title) => en ? 'Actions for $title' : 'کارهای $title';
+  String get splitMore => en ? 'More options' : 'گزینه‌های بیشتر';
+  String get more => en ? 'More' : 'بیشتر';
+  String get moreTools => en ? 'More tools' : 'ابزارهای بیشتر';
+  String moreTabs(String n) => en ? '$n more ${n == '1' ? 'tab' : 'tabs'}' : '$n زبانهٔ دیگر';
+  String get gaugeOk => en ? 'Normal' : 'عادی';
+  String get gaugeWarning => en ? 'Warning' : 'هشدار';
+  String get gaugeCritical => en ? 'Critical' : 'بحرانی';
+  String get progress => en ? 'Progress' : 'پیشرفت';
+  String get day => en ? 'Day' : 'روز';
+  String about(String label) => en ? 'About $label' : 'توضیح $label';
+  String get newTab => en ? 'opens in a new tab' : 'در صفحهٔ تازه باز می‌شود';
   String get needBill => en ? 'Enter the bill ID first.' : 'اول شناسهٔ قبض را وارد کنید.';
 }
 

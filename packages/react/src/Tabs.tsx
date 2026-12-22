@@ -2,7 +2,10 @@
 
 import { createContext, useContext, useId, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { fitRow, useIsomorphicLayoutEffect } from "./utils.js";
+import { DropdownMenu, MenuItem } from "./DropdownMenu.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faOverflow } from "@kashi-ui/persian";
 
 interface Ctx { id: string; selected: string; select: (v: string) => void; orientation: "horizontal" | "vertical" }
 const TabsCtx = createContext<Ctx | null>(null);
@@ -57,28 +60,56 @@ export function Tabs({ value, defaultValue = "", onChange, variant = "line", blo
 export interface TabListProps extends HTMLAttributes<HTMLDivElement> {
   /** نام فهرست برای صفحه‌خوان، مثل «تنظیمات حساب» */
   "aria-label": string;
+  /**
+   * وقتی زبانه‌ها جا نمی‌شوند: «scroll» افقی اسکرول می‌شوند، «menu» بقیه در منوی «بیشتر» می‌آیند (زبانهٔ فعال همیشه دیده می‌شود).
+   * «menu» فقط برای زبانه‌های افقی است. @default "scroll"
+   */
+  overflow?: "scroll" | "menu";
 }
 
-export function TabList({ className, children, ...rest }: TabListProps) {
+interface HiddenTab { id: string; label: string; disabled: boolean }
+
+export function TabList({ className, children, overflow = "scroll", ...rest }: TabListProps) {
   const ref = useRef<HTMLDivElement>(null);
+  const bar = useRef<HTMLDivElement>(null);
+  const moreRef = useRef<HTMLSpanElement>(null);
   const { orientation, selected } = useTabs();
+  const { n } = useKashiLocale();
+  const M = useMessages({ overflow: faOverflow });
+  const collapse = overflow === "menu" && orientation === "horizontal";
+  const [hidden, setHidden] = useState<HiddenTab[]>([]);
+  const allTabs = () => [...(ref.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]') ?? [])];
+  const fit = () => {
+    const list = ref.current;
+    if (!collapse || !list || !bar.current || !moreRef.current) return;
+    const tabs = allTabs();
+    const s = getComputedStyle(list);
+    const room = bar.current.clientWidth - (parseFloat(s.paddingLeft) || 0) - (parseFloat(s.paddingRight) || 0);
+    const out = room > 0 ? fitRow(tabs, room, parseFloat(s.columnGap) || 0, moreRef.current.offsetWidth, tabs.find((t) => t.getAttribute("aria-selected") === "true")) : [];
+    const next = out.map((t) => ({ id: t.id, label: t.textContent?.trim() ?? "", disabled: t.disabled }));
+    setHidden((old) => (JSON.stringify(old) === JSON.stringify(next) ? old : next));
+  };
   // نشانگر زبانهٔ فعال که با تغییر زبانه می‌لغزد؛ تا اندازه‌گیری نشده، سبک ایستای CSS نمایش داده می‌شود
   const [box, setBox] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
+  const latest = useRef(fit);
+  latest.current = fit;
+  useIsomorphicLayoutEffect(() => { fit(); });
   useIsomorphicLayoutEffect(() => {
     const list = ref.current;
     if (!list) return;
     const measure = () => {
+      latest.current();
       const tab = list.querySelector<HTMLElement>('[role="tab"][aria-selected="true"]');
       if (!tab) return setBox(null);
       setBox({ x: tab.offsetLeft, y: tab.offsetTop, w: tab.offsetWidth, h: tab.offsetHeight });
     };
     measure();
     const ro = new ResizeObserver(measure);
-    ro.observe(list);
+    ro.observe(bar.current ?? list);
     return () => ro.disconnect();
-  }, [selected]);
+  }, [selected, collapse]);
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const tabs = [...(ref.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)') ?? [])];
+    const tabs = allTabs().filter((t) => !t.disabled);
     const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
     if (i < 0) return;
     const rtl = getComputedStyle(ref.current!).direction === "rtl";
@@ -89,10 +120,12 @@ export function TabList({ className, children, ...rest }: TabListProps) {
     if (!(e.key in moves)) return;
     e.preventDefault();
     const next = tabs[(moves[e.key] + tabs.length) % tabs.length];
+    // زبانهٔ پنهان در «بیشتر» تا دیده نشود فوکوس نمی‌گیرد؛ پس از انتخاب، اندازه‌گیری دوباره جایش را نگه می‌دارد
+    next.removeAttribute("data-overflow");
     next.focus();
     next.click(); // فعال‌سازی خودکار با فوکوس
   };
-  return (
+  const list = (
     <div
       ref={ref}
       role="tablist"
@@ -105,6 +138,28 @@ export function TabList({ className, children, ...rest }: TabListProps) {
     >
       {children}
       {box && <span className="k-tabs__indicator" aria-hidden="true" />}
+    </div>
+  );
+  if (!collapse) return list;
+  return (
+    <div ref={bar} className="k-tabs__bar">
+      {list}
+      <span ref={moreRef} className="k-tabs__more" data-empty={hidden.length ? undefined : ""}>
+        <DropdownMenu
+          align="end"
+          label={M.overflow.tabs(n(hidden.length))}
+          trigger={
+            <button type="button" className="k-tabs__tab">
+              {M.overflow.more}
+              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 8 5 5 5-5" /></svg>
+            </button>
+          }
+        >
+          {hidden.map((t) => (
+            <MenuItem key={t.id} disabled={t.disabled} onSelect={() => allTabs().find((el) => el.id === t.id)?.click()}>{t.label}</MenuItem>
+          ))}
+        </DropdownMenu>
+      </span>
     </div>
   );
 }

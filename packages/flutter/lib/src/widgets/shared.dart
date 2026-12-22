@@ -265,3 +265,81 @@ class KashiPressableState extends State<KashiPressable> {
     return widget.semantics?.call(child) ?? child;
   }
 }
+
+/// A row that shows what fits and gives the rest to [more], for tabs and toolbars. Every item is laid out once
+/// to know its width; [keep] is the one that always stays, such as the selected tab.
+class KashiOverflowRow extends StatefulWidget {
+  const KashiOverflowRow({super.key, required this.count, required this.gap, required this.signature, required this.item, required this.more, this.keep, this.onVisible});
+  final int count;
+  final double gap;
+
+  /// changes when the widths may have changed: labels, text scale
+  final Object signature;
+  final Widget Function(int i) item;
+  final Widget Function(List<int> hidden) more;
+  final int? keep;
+
+  /// told which items are shown, before they are built
+  final void Function(List<int> visible)? onVisible;
+
+  /// The indices of [widths] that fit in [room]; when some do not, room is left for the [more] button.
+  static List<int> fit(List<double> widths, double room, double gap, double more, int? keep) {
+    final all = [for (var i = 0; i < widths.length; i++) i];
+    double total(Iterable<int> l) => l.fold(0.0, (a, i) => a + widths[i]) + gap * (l.length - 1);
+    if (widths.isEmpty || total(all) <= room + 0.5) return all;
+    final out = [...all];
+    while (out.isNotEmpty && total(out) + gap + more > room + 0.5) {
+      final drop = out.lastIndexWhere((i) => i != keep);
+      if (drop < 0) break;
+      out.removeAt(drop);
+    }
+    return out;
+  }
+
+  @override
+  State<KashiOverflowRow> createState() => _KashiOverflowRowState();
+}
+
+class _KashiOverflowRowState extends State<KashiOverflowRow> {
+  late List<GlobalKey> _keys = [for (var i = 0; i < widget.count; i++) GlobalKey()];
+  final _moreKey = GlobalKey();
+  List<double>? _w;
+  double _more = 0;
+
+  @override
+  void didUpdateWidget(KashiOverflowRow old) {
+    super.didUpdateWidget(old);
+    if (old.count != widget.count) _keys = [for (var i = 0; i < widget.count; i++) GlobalKey()];
+    if (old.count != widget.count || old.signature != widget.signature) _w = null;
+  }
+
+  void _measure() {
+    if (!mounted || _w != null) return;
+    double w(GlobalKey k) => (k.currentContext?.findRenderObject() as RenderBox?)?.size.width ?? 0;
+    setState(() {
+      _w = [for (final k in _keys) w(k)];
+      _more = w(_moreKey);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(builder: (context, c) {
+        final all = [for (var i = 0; i < widget.count; i++) i];
+        final shown = _w == null ? all : KashiOverflowRow.fit(_w!, c.maxWidth, widget.gap, _more, widget.keep);
+        if (_w == null) WidgetsBinding.instance.addPostFrameCallback((_) => _measure());
+        widget.onVisible?.call(shown);
+        final hidden = [for (final i in all) if (!shown.contains(i)) i];
+        return SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          physics: const NeverScrollableScrollPhysics(),
+          clipBehavior: _w == null ? Clip.hardEdge : Clip.none,
+          child: Row(mainAxisSize: MainAxisSize.min, children: [
+            for (final (n, i) in shown.indexed) ...[
+              if (n > 0) SizedBox(width: widget.gap),
+              KeyedSubtree(key: _keys[i], child: widget.item(i)),
+            ],
+            if (_w == null || hidden.isNotEmpty) ...[SizedBox(width: widget.gap), KeyedSubtree(key: _moreKey, child: widget.more(hidden))],
+          ]),
+        );
+      });
+}

@@ -1,0 +1,86 @@
+---
+layout: ../../../layouts/Docs.astro
+title: فهرست
+description: "ردیف‌هایی با آیکون، توضیح و کنترل انتهایی، مثل صفحهٔ تنظیمات؛ با کشیدن برای حذف و جایگزین بدون کشیدن."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { ListDemo, ListSwipeDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { List, ListItem } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<List header="تنظیمات" variant="card">
+  <ListItem leading={<UserIcon />} title="اطلاعات حساب" description="نام، شمارهٔ موبایل و ایمیل" href="/account" />
+  <ListItem leading={<LockIcon />} title="رمز و ورود دومرحله‌ای" trailing={<Badge tone="success">فعال</Badge>} href="/security" />
+  <ListItem leading={<BellIcon />} title="اعلان‌ها" description="پیشنهادها و وضعیت سفارش"
+    trailing={<Switch aria-label="اعلان‌ها" checked={on} onChange={toggle} />} />
+  <ListItem leading={<GlobeIcon />} title="زبان" trailing="فارسی" href="/language" />
+</List>`}>
+  <ListDemo client:load />
+</Demo>
+
+## کشیدن برای حذف
+
+ردیف را به راست بکشید (در صفحهٔ چپ‌به‌راست، به چپ) تا کارهایش پیدا شوند. دکمهٔ «⋯» همان دکمه‌ها را بدون کشیدن باز می‌کند، پس کسی که نمی‌تواند بکشد یا با کیبورد کار می‌کند چیزی از دست نمی‌دهد.
+
+<Demo html={false} code={`<ListItem
+  title="عطیه عبائیان"
+  description="فایل نهایی را فرستادم؛ نگاه می‌کنید؟"
+  leading={<Avatar name="عطیه عبائیان" />}
+  trailing="۱۰:۲۴"
+  onClick={openChat}
+  actions={[{ label: "بایگانی", icon: <ArchiveIcon />, onSelect: archive }]}
+  onDelete={remove}
+/>`}>
+  <ListSwipeDemo client:load />
+</Demo>
+
+حذف بی‌بازگشت را با [دیالوگ](/docs/components/dialog/) تأیید بگیرید، یا بهتر، حذف کنید و در [توست](/docs/components/toast/) دکمهٔ «برگرداندن» بگذارید.
+
+## ویژگی‌ها
+
+### List
+
+<Props rows={[
+  ["header", "ReactNode", "", "عنوان بالای فهرست و نام آن برای صفحه‌خوان"],
+  ["variant", '"plain" | "card"', '"plain"', "با قاب یا بدون آن"],
+  ["divided", "boolean", "true", "خط بین ردیف‌ها"],
+  ["size", '"sm" | "md"', '"md"', "ارتفاع ردیف"],
+]} />
+
+### ListItem
+
+<Props rows={[
+  ["title", "ReactNode", "", "خط اول"],
+  ["description", "ReactNode", "", "خط دوم"],
+  ["leading", "ReactNode", "", "آیکون، آواتار یا تصویر ابتدای ردیف"],
+  ["trailing", "ReactNode", "", "متن، نشان یا کنترل انتهای ردیف"],
+  ["href / onClick", "string / () => void", "", "کل ردیف پیوند یا دکمه می‌شود"],
+  ["linkAs", "ElementType", '"a"', "کامپوننت پیوند مسیریاب"],
+  ["chevron", "boolean", "با href روشن", "فلش انتهای ردیف"],
+  ["selected", "boolean", "false", "ردیف انتخاب‌شده"],
+  ["disabled", "boolean", "false", "غیرفعال؛ صفحه‌خوان همچنان می‌خواند"],
+  ["actions", "ListAction[]", "", "{ label, icon?, tone?, onSelect }"],
+  ["onDelete", "() => void", "", "دکمهٔ قرمز «حذف» را به کارها اضافه می‌کند"],
+]} />
+
+متغیرهای CSS: `--k-list-row-height`، `--k-list-action-width`، `--k-list-bg`.
+
+## کیبورد
+
+| کلید | عمل |
+|---|---|
+| <kbd>Tab</kbd> | رفتن بین ردیف‌ها، کنترل‌های داخلشان و دکمهٔ «⋯» |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> روی «⋯» | باز و بسته کردن کارهای ردیف |
+| <kbd>Esc</kbd> | بستن کارها و برگشت به «⋯» |
+
+## دسترس‌پذیری
+
+- `ul` و `li` واقعی‌اند؛ صفحه‌خوان «فهرست، ۴ مورد» می‌گوید.
+- کنترل انتهای ردیف (مثل سوییچ) بیرون از پیوند ردیف است تا کنترل داخل کنترل نباشد.
+- کشیدن تنها راه نیست (WCAG 2.5.7)؛ نام دکمهٔ «⋯» «کارهای عطیه عبائیان» است.
+- پس از حذف ردیف، فوکوس به ردیف کناری می‌رود و کاربر کیبورد به اول صفحه پرت نمی‌شود.

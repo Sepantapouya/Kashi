@@ -6,6 +6,18 @@ K.setLocale("en");
 
 // ویژگی‌های کمینه برای هر عنصر تا متن‌های داخلی‌اش ساخته شوند
 const ATTRS = {
+  "kashi-list": 'header="Messages"',
+  "kashi-list-item": 'heading="Sara" removable',
+  "kashi-split-button": 'label="Publish"',
+  "kashi-fab": 'label="New order"',
+  "kashi-fab-menu": 'label="Add"',
+  "kashi-link": 'href="#" external',
+  "kashi-info-label": 'label="Rate"',
+  "kashi-gauge": 'label="CPU" value="68" warning="60" critical="90"',
+  "kashi-activity-rings": `rings='[{"label":"Steps","value":7400,"max":10000}]'`,
+  "kashi-persona": 'name="Sara" status="online"',
+  "kashi-date-wheel-picker": 'value="2026-11-07"',
+  "kashi-time-wheel-picker": 'value="14:30"',
   "kashi-bill-id": 'value="7748317800142"',
   "kashi-payment-id": 'bill-id="7748317800142" value="1770160"',
   "kashi-signature-pad": 'label="Signature"',
