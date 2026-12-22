@@ -174,3 +174,16 @@ test("تقویم، انتخابگر ماه و صفحه‌بندی: فوکوس پ
   assert.equal(press(pages, '[data-step="prev"]').dataset.step, "prev");
   assert.equal(press(pages, '[data-step="prev"]').getAttribute("aria-current"), "page");
 });
+
+test("kashi-date-range-picker: هر دو روز بازه با صفحه‌کلید انتخاب می‌شوند", () => {
+  const el = mount('<kashi-date-range-picker label="بازه" name="d"></kashi-date-range-picker>');
+  el.querySelector(".k-daterange__trigger").click();
+  document.activeElement.click();
+  assert.ok(document.activeElement.classList.contains("k-calendar__day"), "پس از روز اول");
+  key(document.activeElement, "ArrowDown");
+  document.activeElement.click();
+  assert.ok(document.activeElement.classList.contains("k-calendar__day"), "پس از روز دوم");
+  el.querySelector("[data-apply]").click();
+  const [a, b] = ["d_start", "d_end"].map((n) => new Date(el.querySelector(`input[name=${n}]`).value));
+  assert.equal((b - a) / 864e5, 7);
+});
