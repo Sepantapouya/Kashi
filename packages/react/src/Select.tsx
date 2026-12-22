@@ -6,7 +6,7 @@ import {
 } from "react";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { useIsomorphicLayoutEffect, openAsSheet } from "./utils.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 import { normalizePersian } from "@kashi-ui/persian";
@@ -160,6 +160,8 @@ function CustomSelect({
     const el = listRef.current as (HTMLUListElement & { showPopover?: () => void; hidePopover?: () => void }) | null;
     if (!open) { if (el?.matches?.(":popover-open")) el.hidePopover?.(); return; }
     if (el?.showPopover && !el.matches(":popover-open")) el.showPopover();
+    // در صفحهٔ باریک برگهٔ پایین صفحه با گزینه‌های بلندتر؛ لمس پس‌زمینه می‌بندد و فوکوس به فیلد برمی‌گردد
+    if (openAsSheet(el, () => close())) return;
     place();
     addEventListener("resize", place);
     addEventListener("scroll", place, true);
