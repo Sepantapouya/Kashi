@@ -160,3 +160,17 @@ test("نمودارها: بدون داده پیام «داده‌ای نیست» 
   pie.data = [];
   assert.ok(pie.querySelector(".k-chart__empty"));
 });
+
+test("تقویم، انتخابگر ماه و صفحه‌بندی: فوکوس پس از «قبلی» و «بعدی» گم نمی‌شود", () => {
+  const press = (el, s) => { const b = el.querySelector(s); b.focus(); b.click(); return document.activeElement; };
+  const cal = mount('<kashi-calendar value="2026-11-07" min="2026-09-10"></kashi-calendar>');
+  assert.equal(press(cal, '[data-nav="prev"]').dataset.nav, "prev");
+  assert.ok(press(cal, '[data-nav="prev"]').matches(".k-calendar__day"), "در مرز min، روی روز");
+  const month = mount('<kashi-month-picker value="1405-02" min="1404-05"></kashi-month-picker>');
+  assert.equal(press(month, '[data-year="1"]').dataset.year, "1");
+  press(month, '[data-year="-1"]');
+  assert.equal(press(month, '[data-year="-1"]').dataset.month, "5", "ماه ۲ مجاز نیست؛ اولین ماه مجاز");
+  const pages = mount('<kashi-pagination page="3" total="5"></kashi-pagination>');
+  assert.equal(press(pages, '[data-step="prev"]').dataset.step, "prev");
+  assert.equal(press(pages, '[data-step="prev"]').getAttribute("aria-current"), "page");
+});

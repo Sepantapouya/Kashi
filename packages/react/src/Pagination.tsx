@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { useHeldFocus } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faPagination } from "@kashi-ui/persian";
 import { toEnDigits } from "@kashi-ui/persian";
@@ -70,6 +71,7 @@ export function Pagination({
   page = Math.min(Math.max(1, Number.isFinite(page) ? Math.round(page) : 1), total);
   const n = (v: number) => (digits === "fa" ? toFaDigits(v) : String(v));
   const { nav = M.pagination.nav, prev = M.common.prev, next = M.common.next, page: pageLabel = (x: string) => M.pagination.page(x), perPage = M.pagination.perPage, jump = M.pagination.jump } = labels;
+  const root = useHeldFocus<HTMLElement>('[aria-current="page"]');
   const [jumpText, setJumpText] = useState("");
   // تابع معمولی، نه کامپوننت: تا دکمه‌ها با هر رندر دوباره ساخته نشوند و فوکوس کیبورد حفظ شود
   const item = ({ to, children, current, disabled, aria, className: c }: { to: number; children: ReactNode; current?: boolean; disabled?: boolean; aria?: string; className: string }) =>
@@ -79,7 +81,7 @@ export function Pagination({
       <button type="button" className={c} disabled={disabled} aria-current={current ? "page" : undefined} aria-label={aria} onClick={() => onChange?.(to)}>{children}</button>
     );
   return (
-    <nav className={cx("k-pagination", className)} aria-label={nav}>
+    <nav ref={root} className={cx("k-pagination", className)} aria-label={nav}>
       {item({ to: page - 1, disabled: page <= 1, className: "k-btn k-btn--secondary k-btn--sm", children: <><Chevron dir="prev" />{prev}</> })}
       {summary && <span className="k-pagination__summary">{summary}</span>}
       <ul className="k-pagination__pages" role="list">
