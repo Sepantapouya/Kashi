@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/miniapp",
-  "version": "2.37.2",
+  "version": "2.38.0",
   "description": "کیت مینی‌اپ تلگرام و بله برای کاشی: تم پیام‌رسان روی توکن‌های کاشی، فاصلهٔ امن، دکمهٔ اصلی و بازگشت، لرزش، و اعتبارسنجی initData در سرور",
   "type": "module",
   "main": "./dist/index.js",
@@ -19,7 +19,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "peerDependencies": {
-    "@kashi-ui/css": "^2.37.2",
+    "@kashi-ui/css": "^2.38.0",
     "react": ">=18"
   },
   "peerDependenciesMeta": {
