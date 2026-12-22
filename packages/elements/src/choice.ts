@@ -1,7 +1,7 @@
 // چک‌باکس، سوییچ، گروه رادیو و فهرست انتخاب.
 // کنترل‌های بومی داخل عنصرند، پس name، required و ارسال فرم مثل HTML معمولی کار می‌کنند.
 import { normalizePersian } from "@kashi-ui/persian";
-import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, setMessages, uid } from "./base.js";
+import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, setMessages, uid, openAsSheet } from "./base.js";
 import { cx, toList } from "./parts.js";
 
 /** ویژگی‌هایی که روی input داخلی می‌روند */
@@ -429,10 +429,12 @@ export class KashiSelect extends HTMLBase {
       const p = lb as HTMLElement & { showPopover?: () => void };
       if (p.showPopover && !lb.matches(":popover-open")) p.showPopover();
     } catch { /* بدون Popover API */ }
+    document.addEventListener("pointerdown", this.onOutside);
+    // در صفحهٔ باریک برگهٔ پایین صفحه با گزینه‌های بلندتر؛ لمس پس‌زمینه می‌بندد
+    if (openAsSheet(lb, () => this.close())) return;
     this.place();
     addEventListener("resize", this.place);
     addEventListener("scroll", this.place, true);
-    document.addEventListener("pointerdown", this.onOutside);
   }
 
   close(focus = true) {

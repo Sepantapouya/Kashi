@@ -29,6 +29,7 @@ const RAW: NavGroup[] = [
       { title: "حرکت و ریزتعامل‌ها", href: "/docs/motion/" },
       { title: "دیزاین اتمیک", href: "/docs/atomic/", badge: "جدید" },
       { title: "حالت‌های کامپوننت‌ها", href: "/docs/states/" },
+      { title: "موبایل و لمس", href: "/docs/mobile/", badge: "جدید" },
       { title: "فونت و تایپوگرافی", href: "/docs/typography/" },
       { title: "دسترس‌پذیری", href: "/docs/accessibility/" },
       { title: "گزارش رسمی دسترس‌پذیری (ACR)", href: "/docs/accessibility-report/", badge: "جدید" },

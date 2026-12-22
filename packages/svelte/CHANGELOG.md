@@ -1,5 +1,22 @@
 # @kashi-ui/svelte
 
+## 2.37.2
+
+### Patch Changes
+
+- 4d7909e: **باگ مهم در نمایش مبلغ ریالی:** `Money` و `kashi-money` با `unit="rial"` مبلغ را دو بار تبدیل می‌کردند و عدد روی صفحه ده برابر واقعی بود (۱۰۰۰ تومان «۱۰۰٬۰۰۰ ریال» دیده می‌شد)، در حالی که صفحه‌خوان عدد درست را می‌خواند. اگر جایی برای جبران، مقدار را خودتان بر ۱۰ تقسیم کرده‌اید، آن را بردارید. نمایش تومانی و تابع `formatMoney` مشکلی نداشتند.
+- Updated dependencies [a8cb0d7]
+- Updated dependencies [4d7909e]
+- Updated dependencies [5c89632]
+- Updated dependencies [37fef22]
+- Updated dependencies [8e6e14f]
+- Updated dependencies [4d7909e]
+- Updated dependencies [11080f4]
+- Updated dependencies [6257ab6]
+- Updated dependencies [5c89632]
+  - @kashi-ui/elements@2.37.2
+  - @kashi-ui/css@2.37.2
+
 ## 2.37.1
 
 ### Patch Changes
