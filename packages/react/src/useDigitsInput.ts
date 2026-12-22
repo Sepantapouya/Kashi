@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ChangeEvent, type RefObject } from "react";
+import { useReducer, useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { onlyDigits } from "@kashi-ui/persian";
 import { useIsomorphicLayoutEffect } from "./utils.js";
 
@@ -62,6 +62,8 @@ export function useDigitsInput({ value, defaultValue = "", maxDigits, format, no
   const { draft, track } = useComposition(inputRef);
   const shown = draft ?? (digits === "fa" ? fa(formatted) : formatted);
   const caret = useRef<number | null>(null);
+  // وقتی فقط جداکننده پاک می‌شود ارقام همان‌اند و React رسم نمی‌کند؛ بدون این رسم، مکان‌نما به ته فیلد می‌پرد
+  const [, redraw] = useReducer((n: number) => n + 1, 0);
 
   useIsomorphicLayoutEffect(() => {
     if (draft === null && caret.current !== null && inputRef.current === document.activeElement) {
@@ -79,6 +81,7 @@ export function useDigitsInput({ value, defaultValue = "", maxDigits, format, no
     const next = clean(el.value);
     caret.current = Math.min(onlyDigits(before).length, next.length);
     if (value === undefined) setInner(next);
+    redraw();
     return next;
   };
 
