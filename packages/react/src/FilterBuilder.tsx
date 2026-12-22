@@ -116,13 +116,13 @@ export function FilterBuilder({
     const set1 = (v: FilterRuleValue) => patchRule(gid, r.id!, { value: v });
     if (arity === "list") {
       return (
-        <ChipGroup aria-label={labelBase} options={(f.options ?? []).map((o) => ({ value: o.value, label: o.label }))}
+        <ChipGroup aria-label={labelBase} options={arr(f.options).map((o) => ({ value: o.value, label: o.label }))}
           value={Array.isArray(r.value) ? (r.value as string[]) : []} onChange={(v) => set1(v)} readOnly={disabled} />
       );
     }
     const one = (v: string | number | null | undefined, onV: (x: string | number | null) => void, aria: string) => {
       if (f.type === "select")
-        return <Select native aria-label={aria} placeholder={M.filter.pick} options={f.options ?? []} value={v === null || v === undefined ? "" : String(v)} disabled={disabled} onChange={(e) => onV(e.target.value || null)} />;
+        return <Select native aria-label={aria} placeholder={M.filter.pick} options={arr(f.options)} value={v === null || v === undefined ? "" : String(v)} disabled={disabled} onChange={(e) => onV(e.target.value || null)} />;
       if (f.type === "date")
         return <DatePicker aria-label={aria} value={typeof v === "string" ? fromISODate(v) : null} disabled={disabled} onChange={(d) => onV(d ? toISODate(d) : null)} />;
       if (f.type === "money")

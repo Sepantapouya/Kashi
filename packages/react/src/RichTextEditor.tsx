@@ -249,6 +249,7 @@ export function RichTextEditor({
     else area.current?.focus();
   };
 
+  tools ??= DEFAULT_TOOLS;
   const buttons = tools.filter((t) => t !== "|");
   const onBarKey = (e: KeyboardEvent<HTMLDivElement>) => {
     const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];

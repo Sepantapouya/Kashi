@@ -63,7 +63,7 @@ export function Gantt(props: GanttProps) {
 }
 
 function GanttView({ tasks: allTasksProp, label, from, to, today: todayProp, onTaskChange, onTaskClick, rescheduleMenu = true, holidays = true, taskHeader, className }: GanttProps) {
-  const allTasks = arr(allTasksProp);
+  const allTasks = arr(allTasksProp).map((t) => (t.name == null ? { ...t, name: "" } : t));
   // کاری با تاریخ شروع یا پایان نامعتبر کنار گذاشته می‌شود؛ وگرنه نوار و بازهٔ نمودار NaN می‌شد
   const tasks = allTasks.filter((t) => validDate(t.start) && validDate(t.end));
   const M = useMessages({ common: faCommon, gantt: faGantt });

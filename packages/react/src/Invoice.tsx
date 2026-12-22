@@ -124,7 +124,7 @@ export function Invoice({
         {logo && <div className="k-invoice__logo">{logo}</div>}
         <H className="k-invoice__title" id={titleId}>{variant === "proforma" ? I.proforma : I.official}</H>
         <dl className="k-invoice__meta">
-          <div><dt>{I.number}</dt><dd>{n(number)}</dd></div>
+          <div><dt>{I.number}</dt><dd>{n(number ?? "")}</dd></div>
           <div><dt>{I.date}</dt><dd>{dateText(date)}</dd></div>
           {variant === "proforma" && validUntil && <div><dt>{I.validUntil}</dt><dd>{dateText(validUntil)}</dd></div>}
           {taxId && <div><dt>{I.taxId}</dt><dd dir="ltr" className="k-invoice__mono">{taxId}</dd></div>}

@@ -41,7 +41,7 @@ const svg = (d: string, w = 1.8) => (
  * بزرگ‌نمایی با کلیک یا دوبار ضربه، و برگشت فوکوس به تصویر کوچک پس از بستن.
  */
 export function Lightbox({ images: imagesProp, index, onIndexChange, thumbnails = true, loop = false, className }: LightboxProps) {
-  const images = arr(imagesProp);
+  const images = arr(imagesProp).map((i) => (i.alt == null ? { ...i, alt: "" } : i));
   const M = useMessages({ lightbox: faLightbox });
   const { n } = useKashiLocale();
   const L = M.lightbox;
@@ -219,7 +219,7 @@ export interface GalleryProps {
 
 /** شبکهٔ تصویرهای کوچک که هر کدام با کلیک در نمایش تمام‌صفحه باز می‌شود */
 export function Gallery({ images: imagesProp, columns, aspect = "1 / 1", max, loop, "aria-label": ariaLabel, className }: GalleryProps) {
-  const images = arr(imagesProp);
+  const images = arr(imagesProp).map((i) => (i.alt == null ? { ...i, alt: "" } : i));
   const M = useMessages({ lightbox: faLightbox });
   const { n } = useKashiLocale();
   const [open, setOpen] = useState<number | null>(null);

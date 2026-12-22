@@ -36,7 +36,7 @@ type Flat = TreeFlatRow;
  * ردیف‌های قابل‌مشاهدهٔ درخت به ترتیب (فقط زیرشاخه‌های گره‌های باز)، برای پیمایش با کیبورد.
  * TreeView و TreeSelect هر دو از همین استفاده می‌کنند؛ children می‌تواند زیرشاخه‌های بارگذاری‌شده را هم برگرداند.
  */
-export function flattenTree<N extends TreeNode>(items: N[], expanded: readonly string[], children: (node: N) => N[] | undefined = (n) => n.children as N[] | undefined): TreeFlatRow<N>[] {
+export function flattenTree<N extends TreeNode>(items: N[], expanded: readonly string[], children: (node: N) => N[] | undefined = (n) => n.children && (arr(n.children) as N[])): TreeFlatRow<N>[] {
   const out: TreeFlatRow<N>[] = [];
   const open = new Set(expanded);
   const walk = (nodes: N[], level: number, parent: string | null) => {
@@ -51,7 +51,7 @@ export function flattenTree<N extends TreeNode>(items: N[], expanded: readonly s
 }
 
 /** گرهٔ یک شناسه در کل درخت */
-export function findTreeNode<N extends TreeNode>(items: N[], id: string, children: (node: N) => N[] | undefined = (n) => n.children as N[] | undefined): N | null {
+export function findTreeNode<N extends TreeNode>(items: N[], id: string, children: (node: N) => N[] | undefined = (n) => n.children && (arr(n.children) as N[])): N | null {
   for (const n of items) {
     if (n.id === id) return n;
     const c = children(n);
@@ -104,7 +104,7 @@ export function TreeView({ items: itemsProp, selected, defaultSelected = null, o
     const v = visible[i];
     if (!v) return;
     const { inKey, outKey } = treeArrowKeys(e.currentTarget);
-    const hasKids = !!v.node.children?.length;
+    const hasKids = !!arr(v.node.children).length;
     const open = exp.includes(v.node.id);
     let handled = true;
     if (e.key === "ArrowDown") visible[i + 1] && focus(visible[i + 1].node.id);
@@ -113,7 +113,7 @@ export function TreeView({ items: itemsProp, selected, defaultSelected = null, o
     else if (e.key === "End") focus(visible[visible.length - 1].node.id);
     else if (e.key === inKey) {
       if (hasKids && !open) toggle(v.node.id, true);
-      else if (hasKids) focus(v.node.children![0].id);
+      else if (hasKids) focus(arr(v.node.children)[0].id);
     } else if (e.key === outKey) {
       if (hasKids && open) toggle(v.node.id, false);
       else if (v.parent) focus(v.parent);
@@ -124,7 +124,7 @@ export function TreeView({ items: itemsProp, selected, defaultSelected = null, o
 
   const render = (nodes: TreeNode[], level: number): ReactNode =>
     nodes.map((n) => {
-      const hasKids = !!n.children?.length;
+      const hasKids = !!arr(n.children).length;
       const open = exp.includes(n.id);
       return (
         <li
@@ -154,7 +154,7 @@ export function TreeView({ items: itemsProp, selected, defaultSelected = null, o
             <span className="k-tree__label">{n.label}</span>
             {n.meta && <span className="k-tree__meta">{n.meta}</span>}
           </div>
-          {hasKids && open && <ul role="group">{render(n.children!, level + 1)}</ul>}
+          {hasKids && open && <ul role="group">{render(arr(n.children), level + 1)}</ul>}
         </li>
       );
     });

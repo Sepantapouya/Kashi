@@ -58,7 +58,7 @@ const keyOf = (values: string[]) => values.join("\u0000");
 
 /** زیرشاخه‌های یک گزینه: از خود گزینه یا از بارگذاری قبلی */
 function kids(o: CascaderOption, loaded: Record<string, CascaderOption[]>, pathValues: string[]) {
-  return o.children?.length ? o.children : loaded[keyOf(pathValues)];
+  return o.children?.length ? arr(o.children) : loaded[keyOf(pathValues)];
 }
 
 /** مسیر گزینه‌ها برای مقدارها؛ تا جایی که پیدا شود */

@@ -59,7 +59,7 @@ export class KashiDataTable extends HTMLBase {
     return this.data ?? [];
   }
   set rows(r: Record<string, unknown>[]) {
-    this.data = r;
+    this.data = Array.isArray(r) ? r.filter((x) => x != null) : r;
     if (this.isConnected && this.cols) this.setup();
   }
   /** شناسهٔ ردیف‌های انتخاب‌شده */

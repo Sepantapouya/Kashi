@@ -261,7 +261,7 @@ export interface DescribeFilterOptions {
 /** مقدار یک شرط به شکل خوانا: گزینه با نامش، تاریخ شمسی، مبلغ با واحد */
 export function formatFilterValue(field: FilterField, value: string | number | null | undefined, { locale = "fa", digits = locale === "en" ? "latin" : "fa", compactMoney = true }: DescribeFilterOptions = {}): string {
   if (blank(value)) return "";
-  if (field.type === "select") return field.options?.find((o) => o.value === String(value))?.label ?? String(value);
+  if (field.type === "select") return field.options?.find((o) => o?.value === String(value))?.label ?? String(value);
   if (field.type === "date") {
     const d = fromISODate(String(value));
     return d ? formatJalali(d, { locale, digits }) : String(value);

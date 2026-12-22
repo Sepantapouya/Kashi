@@ -68,3 +68,12 @@ test("سهمیهٔ صفر «۰ از ۰» است، نه «۰ از ۱۰۰» و ن�
   assert.equal(el.querySelector(".k-meter").dataset.status, "ok");
   assert.doesNotMatch(el.innerHTML, /NaN|Infinity/);
 });
+
+test("kashi-data-table: ردیف null کنار می‌رود و بقیهٔ جدول می‌ماند (یافتهٔ شکار خودکار)", async () => {
+  const el = mount('<kashi-data-table label="سفارش‌ها"></kashi-data-table>');
+  el.columns = [{ key: "name", header: "خریدار" }];
+  el.rows = [null, { id: "1", name: "عطاری" }];
+  await tick();
+  assert.equal(el.querySelectorAll("tbody tr").length, 1);
+  assert.match(el.textContent, /عطاری/);
+});

@@ -81,7 +81,7 @@ function EventCalendarView({
   const E = M.eventCalendar;
   const { locale, digits, n, weekdays, weekdaysShort, months } = useKashiLocale();
   const id = useId();
-  const now = useMemo(() => nowProp ?? new Date(), [nowProp?.getTime()]);
+  const now = useMemo(() => validDate(nowProp) ?? new Date(), [nowProp?.getTime()]);
   const [innerView, setInnerView] = useState(defaultView);
   const view = viewProp ?? innerView;
   const [innerDate, setInnerDate] = useState(() => startOfDay(validDate(defaultDate) ?? now));
@@ -184,7 +184,7 @@ function EventCalendarView({
       data-tone={ev.tone && ev.tone !== "brand" ? ev.tone : undefined}
       style={style}
       tabIndex={same(d, focus) ? 0 : -1}
-      aria-label={E.event(ev.title, when(ev))}
+      aria-label={E.event(ev.title ?? "", when(ev))}
       onClick={(e) => {
         e.stopPropagation();
         onEventClick?.(ev);

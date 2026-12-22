@@ -2,6 +2,7 @@
 
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { formatNumber } from "@kashi-ui/persian";
+import { arr } from "./utils.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faSlider } from "@kashi-ui/persian";
@@ -41,6 +42,9 @@ export function Slider<V extends Val>({
   label, value, defaultValue, onChange, min = 0, max = 100, step = 1, showValue = true,
   format, marks, disabled, readOnly, name, className, labels = {},
 }: SliderProps<V>) {
+  // مرز بی‌نهایت بازه نمی‌سازد؛ مثل نبودنش است
+  if (!Number.isFinite(min)) min = 0;
+  if (!Number.isFinite(max)) max = 100;
   const id = useId();
   const isRange = Array.isArray(value ?? defaultValue);
   const [inner, setInner] = useState<Val>(defaultValue ?? (isRange ? [min, max] : min));
@@ -107,7 +111,7 @@ export function Slider<V extends Val>({
       </div>
       {marks && (
         <div className="k-slider__marks" aria-hidden="true">
-          {marks.map((m) => <span key={m}>{format(m)}</span>)}
+          {arr(marks).map((m) => <span key={m}>{format(m)}</span>)}
         </div>
       )}
     </div>

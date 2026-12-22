@@ -62,7 +62,7 @@ const tr = (el: HTMLElement) => {
  */
 export function Kanban<T>({ columns: columnsProp, getId, getLabel, onChange, renderCard, onAdd, addLabel, headingLevel, "aria-label": ariaLabel, className }: KanbanProps<T>) {
   // ستونی که items آن هنوز نرسیده، خالی است
-  const columns = arr(columnsProp).map((c) => (Array.isArray(c.items) ? c : { ...c, items: [] }));
+  const columns = arr(columnsProp).map((c) => (arr(c.items) === c.items ? c : { ...c, items: arr(c.items) }));
   const H = headingTag(headingLevel, 3);
   const M = useMessages({ common: faCommon, kanban: faKanban });
   const { n } = useKashiLocale();

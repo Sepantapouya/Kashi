@@ -30,7 +30,7 @@ export interface QRCodeProps {
  */
 export function QRCode({ value, size = 160, level = "M", margin = 4, logo, rounded = true, "aria-label": ariaLabel, className }: QRCodeProps) {
   const M = useMessages({ qr: faQr });
-  const lvl = logo ? "H" : level;
+  const lvl = logo ? "H" : level || "M";
   const matrix = useMemo(() => encodeQr(value, lvl), [value, lvl]);
   if (!matrix) return <p className="k-hint k-hint--error">{M.qr.tooLong}</p>;
   const n = matrix.length;
@@ -57,7 +57,7 @@ export function QRCode({ value, size = 160, level = "M", margin = 4, logo, round
   };
   return (
     <span className={cx("k-qr", className)} style={{ inlineSize: size, blockSize: size }}>
-      <svg viewBox={`0 0 ${full} ${full}`} width={size} height={size} role="img" aria-label={ariaLabel ?? M.qr.label(value)} shapeRendering={rounded ? undefined : "crispEdges"}>
+      <svg viewBox={`0 0 ${full} ${full}`} width={size} height={size} role="img" aria-label={ariaLabel ?? M.qr.label(value ?? "")} shapeRendering={rounded ? undefined : "crispEdges"}>
         <rect width={full} height={full} className="k-qr__bg" rx={rounded ? 2 : 0} />
         <g className="k-qr__fg">
           <path d={d} />

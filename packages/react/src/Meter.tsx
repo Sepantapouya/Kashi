@@ -26,6 +26,7 @@ const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 20 20" fill="none" stro
 
 /** سنجهٔ یک مقدار در برابر سقف، مثل فضای ذخیره یا سهمیهٔ پیامک؛ وضعیت با متن و آیکون، نه فقط رنگ */
 export function Meter({ label, value, max = 100, warning = max * 0.8, critical = max * 0.95, format, className, labels = {} }: MeterProps) {
+  if (max == null || !Number.isFinite(max)) max = 100;
   const M = useMessages({ common: faCommon, meter: faMeter });
   const { n, digits: D } = useKashiLocale();
   format ??= (x: number) => formatNumber(Math.round(x * 100) / 100, { digits: D });

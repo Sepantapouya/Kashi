@@ -98,7 +98,7 @@ function setNativeValue(el: HTMLInputElement | HTMLTextAreaElement, value: strin
 function Counter({ id, length, max }: { id: string; length: number; max?: number }) {
   return (
     <span className="k-counter" id={id} data-over={max !== undefined && length > max ? "" : undefined}>
-      {max !== undefined ? `${toFaDigits(length)} / ${toFaDigits(max)}` : toFaDigits(length)}
+      {max !== undefined && Number.isFinite(max) ? `${toFaDigits(length)} / ${toFaDigits(max)}` : toFaDigits(length)}
     </span>
   );
 }
@@ -168,7 +168,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
           required={required}
           value={value}
           defaultValue={defaultValue}
-          maxLength={maxLength}
+          maxLength={maxLength === undefined || Number.isFinite(maxLength) ? maxLength : undefined}
           disabled={disabled}
           readOnly={readOnly}
           aria-invalid={error ? true : undefined}
@@ -230,7 +230,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
           rows={rows}
           value={value}
           defaultValue={defaultValue}
-          maxLength={maxLength}
+          maxLength={maxLength === undefined || Number.isFinite(maxLength) ? maxLength : undefined}
           style={maxRows ? { ...style, maxBlockSize: `${maxRows * 1.75 + 0.25}em` } : style}
           aria-invalid={error ? true : undefined}
           aria-describedby={describedBy(inputId, hint, error, [ariaDescribedBy, showCount ? counterId : undefined].filter(Boolean).join(" ") || undefined)}

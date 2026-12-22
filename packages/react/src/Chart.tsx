@@ -142,7 +142,7 @@ export function BarChart({ title, data: dataProp, series: seriesProp, labels, fo
   const id = useId();
   const data = dataProp && cleanPoints(arr(dataProp));
   const stacked = series && cleanSeries(series.slice(0, 4));
-  const cats = stacked ? labels ?? [] : (data ?? []).map((d) => d.label);
+  const cats = stacked ? labels ?? [] : (data ?? []).map((d) => d.label ?? "");
   const totals = cats.map((_, i) => (stacked ? stacked.reduce((n, s) => n + (s.values[i] ?? 0), 0) : data![i].value));
   const max = Math.max(0, ...totals);
   const ticks = niceTicks(max);
@@ -150,7 +150,7 @@ export function BarChart({ title, data: dataProp, series: seriesProp, labels, fo
   const maxIndex = totals.indexOf(max);
   const color = (i: number) => ({ "--_c": chartColor(i) }) as CSSProperties;
   const describe = (i: number) =>
-    stacked ? `${cats[i]}: ${stacked.map((s) => `${s.name} ${format!(s.values[i] ?? 0)}`).join(M.common.list)}${M.common.list}${M.common.total} ${format!(totals[i])}` : `${cats[i]}: ${format(totals[i])}`;
+    stacked ? `${cats[i]}: ${stacked.map((s) => `${s.name ?? ""} ${format!(s.values[i] ?? 0)}`.trim()).join(M.common.list)}${M.common.list}${M.common.total} ${format!(totals[i])}` : `${cats[i]}: ${format(totals[i])}`;
   const box = useRef<HTMLDivElement>(null);
   const bars = useRef<HTMLDivElement>(null);
   const [tip, setTip] = useState<Tip>(null);

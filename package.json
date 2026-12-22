@@ -37,6 +37,8 @@
     "test:a11y": "playwright test --project=a11y-light --project=a11y-dark --project=a11y-contrast",
     "test:layout": "playwright test --project=layout",
     "test:interaction": "playwright test --project=interaction",
+    "hunt": "node tests/hunt/run.mjs",
+    "hunt:test": "node --test tests/hunt/self.test.mjs",
     "dev": "npx --yes serve . -l 4321",
     "docs": "npm run dev -w @kashi-ui/docs",
     "docs:build": "npm run build && npm run build -w @kashi-ui/docs",

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { faToc } from "@kashi-ui/persian";
+import { arr } from "./utils.js";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 
@@ -47,7 +48,7 @@ export function TableOfContents({
 }: TableOfContentsProps) {
   const M = useMessages({ toc: faToc });
   const [found, setFound] = useState<TocItem[]>([]);
-  const items = given ?? found;
+  const items = given ? arr(given) : found;
   const [active, setActive] = useState<string | null>(null);
   const report = useRef(onActiveChange);
   report.current = onActiveChange;

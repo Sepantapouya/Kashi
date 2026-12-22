@@ -98,6 +98,9 @@ function SchedulerView({
   onSlotClick, onEventClick, holidays = true, now: nowProp, hourHeight = "3.5rem", headingLevel, className,
 }: SchedulerProps) {
   const events = arr(eventsProp).filter((e) => validDate(e.start) && validDate(e.end));
+  // ساعت‌ها در یک شبانه‌روزند؛ عدد خراب به پیش‌فرض برمی‌گردد
+  startHour = Number.isFinite(startHour) ? Math.min(23, Math.max(0, startHour)) : 8;
+  endHour = Number.isFinite(endHour) ? Math.min(24, Math.max(startHour + 1, endHour)) : Math.max(20, startHour + 1);
   const H = headingTag(headingLevel, 2);
   const M = useMessages({ common: faCommon, scheduler: faScheduler });
   const { locale, digits, weekdays, weekdaysShort, months, n } = useKashiLocale();
@@ -106,9 +109,9 @@ function SchedulerView({
   const [innerView, setInnerView] = useState(defaultView);
   const anchor = day0(validDate(date) ?? innerDate);
   const mode = view ?? innerView;
-  const [now, setNow] = useState(() => nowProp ?? new Date());
+  const [now, setNow] = useState(() => validDate(nowProp) ?? new Date());
   useEffect(() => {
-    if (nowProp) return setNow(nowProp);
+    if (validDate(nowProp)) return setNow(nowProp!);
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, [nowProp]);

@@ -69,6 +69,7 @@ tests/visual/  تست‌های تصویری Playwright
 ```bash
 npm test             # تست‌ها، بررسی متن انگلیسی و سقف حجم
 npm run figma:test   # اگر ظاهر کامپوننتی عوض شده
+npm run hunt         # شکار خودکار باگ (پس از npm run docs:build)؛ هر دوشنبه در CI هم اجرا می‌شود
 ```
 
 در توضیح PR بنویسید چه چیزی و چرا عوض شد و برای تغییر ظاهری، تصویر تم تیره و روشن بگذارید.
@@ -120,6 +121,7 @@ React and CSS, fa + en messages and a locale test case, unit tests, an MDX docs 
 ```bash
 npm test             # unit tests, English locale check and size budget
 npm run figma:test   # if a component's look changed
+npm run hunt         # automatic bug hunt (after npm run docs:build); CI also runs it every Monday
 ```
 
 Describe what changed and why; for visual changes add dark and light screenshots.

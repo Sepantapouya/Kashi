@@ -172,7 +172,7 @@ const isItem = (e: MenubarEntry): e is MenubarItem => e !== "separator";
  * منوی کناری را باز می‌کنند. Esc منو را می‌بندد و فوکوس را به عنوانش برمی‌گرداند؛ Tab از نوار بیرون می‌رود.
  */
 export function Menubar({ menus: menusProp, "aria-label": label, className }: MenubarProps) {
-  const menus = arr(menusProp).map((m) => (Array.isArray(m.items) ? m : { ...m, items: [] }));
+  const menus = arr(menusProp).map((m) => (arr(m.items) === m.items ? m : { ...m, items: arr(m.items) }));
   const id = useId();
   const [open, setOpen] = useState<number | null>(null);
   const [active, setActive] = useState(0);

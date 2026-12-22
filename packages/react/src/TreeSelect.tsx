@@ -74,7 +74,7 @@ function leavesOf(n: TreeSelectNode, kids: Kids): TreeSelectNode[] {
 /**
  * وضعیت تیک‌ها از روی مقدار: مجموعهٔ برگ‌های تیک‌خورده. گره‌ای که در مقدار است (هر strategyای) همهٔ برگ‌هایش را تیک می‌زند.
  */
-export function treeCheckedLeaves(items: TreeSelectNode[], value: readonly string[], kids: Kids = (n) => n.children): Set<string> {
+export function treeCheckedLeaves(items: TreeSelectNode[], value: readonly string[], kids: Kids = (n) => n.children && arr(n.children)): Set<string> {
   const out = new Set<string>();
   const want = new Set(value);
   const walk = (nodes: TreeSelectNode[], inherited: boolean) => {
@@ -90,14 +90,14 @@ export function treeCheckedLeaves(items: TreeSelectNode[], value: readonly strin
 }
 
 /** وضعیت یک گره: true، false یا "mixed" */
-export function treeCheckState(n: TreeSelectNode, leaves: ReadonlySet<string>, kids: Kids = (x) => x.children): boolean | "mixed" {
+export function treeCheckState(n: TreeSelectNode, leaves: ReadonlySet<string>, kids: Kids = (x) => x.children && arr(x.children)): boolean | "mixed" {
   const all = leavesOf(n, kids);
   const on = all.filter((l) => leaves.has(l.id)).length;
   return on === 0 ? false : on === all.length ? true : "mixed";
 }
 
 /** مقدار از روی برگ‌های تیک‌خورده، بر اساس strategy */
-export function treeCheckedValue(items: TreeSelectNode[], leaves: ReadonlySet<string>, strategy: TreeCheckStrategy, kids: Kids = (n) => n.children): string[] {
+export function treeCheckedValue(items: TreeSelectNode[], leaves: ReadonlySet<string>, strategy: TreeCheckStrategy, kids: Kids = (n) => n.children && arr(n.children)): string[] {
   const out: string[] = [];
   const walk = (nodes: TreeSelectNode[]) => {
     for (const n of nodes) {
@@ -149,7 +149,7 @@ export function TreeSelect({
   const input = useRef<HTMLInputElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
 
-  const kids: Kids = (n) => (n.children?.length ? n.children : loaded[n.id]);
+  const kids: Kids = (n) => (n.children?.length ? arr(n.children) : loaded[n.id]);
   const hasKids = (n: TreeSelectNode) => !n.isLeaf && (!!kids(n)?.length || (!!loadChildren && !n.children && !(n.id in loaded)));
   const find = (nid: string) => findTreeNode(items, nid, kids);
 

@@ -79,7 +79,7 @@ export function TransferList({
   const M = useMessages({ transfer: faTransfer, common: faCommon });
   const root = useHeldFocus<HTMLDivElement>();
   const { n: N } = useKashiLocale();
-  const [sourceTitle, targetTitle] = titles ?? [M.transfer.source, M.transfer.target];
+  const sourceTitle = titles?.[0] ?? M.transfer.source, targetTitle = titles?.[1] ?? M.transfer.target;
   emptyMessage ??= M.transfer.empty;
   const auto = useId();
   const base = id ?? auto;
