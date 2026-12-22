@@ -1,159 +1,114 @@
 {
- "generated": "2026-12-22T03:01:26+03:30",
+ "generated": "2026-12-22T14:57:47+03:30",
  "totals": {
-  "commits": 743,
-  "versions": 89,
-  "added": 1313054,
+  "commits": 801,
+  "versions": 92,
+  "added": 1330277,
   "first": "2026-10-26T23:11:45+03:30"
  },
  "unreleased": [
   {
-   "sha": "7c265bdadb5238bd04ba67aab3e4bfcbf948da13",
-   "short": "7c265bda",
-   "date": "2026-12-22T03:01:26+03:30",
+   "sha": "44d3c72a644e47626b26ca675ae66608fadc69fb",
+   "short": "44d3c72a",
+   "date": "2026-12-22T14:57:47+03:30",
    "author": "sepantapouya",
-   "subject": "Merge remote-tracking branch 'kashi/site-redesign' into fix/site-sweep",
-   "details": [],
-   "files": 0,
-   "added": 0,
-   "removed": 0
-  },
-  {
-   "sha": "10f96ee10093cb8e2d79bbc55e85ca3bedb2f3d5",
-   "short": "10f96ee1",
-   "date": "2026-12-22T03:00:40+03:30",
-   "author": "sepantapouya",
-   "subject": "fix(site): readable code and hints, reachable scroll boxes, unique ids",
+   "subject": "Fix wheel pickers shown from hidden panels, stale options, and list keyboard use; add behaviour tests",
    "details": [
-    "Checked all 217 pages with axe in both themes on phone and desktop."
-   ],
-   "files": 31,
-   "added": 5737,
-   "removed": 1395
-  },
-  {
-   "sha": "11080f49d6895e17bc42a8e811df9f58cb833eb5",
-   "short": "11080f49",
-   "date": "2026-12-22T03:00:39+03:30",
-   "author": "sepantapouya",
-   "subject": "fix(css): give hint texts a readable contrast in dark theme",
-   "details": [],
-   "files": 8,
-   "added": 12,
-   "removed": 7
-  },
-  {
-   "sha": "724d7724c326b6eed740e017c2e6005086ef7de5",
-   "short": "724d7724",
-   "date": "2026-12-22T03:00:39+03:30",
-   "author": "sepantapouya",
-   "subject": "fix: show rial amounts once converted, not ten times too large",
-   "details": [
-    "Money and kashi-money converted to the display unit and then called",
-    "formatMoney without `from`, which converted again: 1,000 toman showed as",
-    "100,000 rial on screen while screen readers heard the right amount. React's",
-    "PaymentReceipt with unit=\"rial\" had it too.",
-    "Also: amounts from 10^15 up crashed Money and Invoice, and «۱۲/۵» was read",
-    "as 125."
-   ],
-   "files": 12,
-   "added": 76,
-   "removed": 13
-  },
-  {
-   "sha": "5f1a6b4defd17e49740846ba5af8741e3e993879",
-   "short": "5f1a6b4d",
-   "date": "2026-12-21T23:28:23Z",
-   "author": "github-actions[bot]",
-   "subject": "test(visual): Linux baselines",
-   "details": [],
-   "files": 1124,
-   "added": 0,
-   "removed": 0
-  },
-  {
-   "sha": "9ab9691b1b1a81c1fa69fa86858d36d146b8fe73",
-   "short": "9ab9691b",
-   "date": "2026-12-21T23:09:58Z",
-   "author": "github-actions[bot]",
-   "subject": "Merge remote-tracking branch 'origin/main' into feat/site-redesign",
-   "details": [],
-   "files": 0,
-   "added": 0,
-   "removed": 0
-  },
-  {
-   "sha": "955f135cf35e4ffe4b1af7932b9515e6c6d0b5b2",
-   "short": "955f135c",
-   "date": "2026-12-22T02:28:10+03:30",
-   "author": "sepantapouya",
-   "subject": "fix(docs): list every release once in the changelog, with every package's notes",
-   "details": [
-    "Commits from parallel branches made the version jump back and forth, so",
-    "2.24.0 was listed five times and its links pointed at the first copy. A",
-    "release is now the first commit that raises the version, and commits belong",
-    "to it by ancestry. Notes come from all released packages, not five of them",
-    "(31 versions said they had none), bold text and later paragraphs are kept,",
-    "and git is asked once for all versions."
-   ],
-   "files": 2,
-   "added": 44,
-   "removed": 21
-  },
-  {
-   "sha": "8ccb39742c7ed3fba311797b4f3050339aaf1f70",
-   "short": "8ccb3974",
-   "date": "2026-12-22T02:04:13+03:30",
-   "author": "sepantapouya",
-   "subject": "feat(docs): atomic design page in 3D and a level on every component page",
-   "details": [
-    "- /docs/atomic explains atoms to pages with one sign-in example and a tile",
-    "scene drawn on canvas (no library, still under reduced motion)",
-    "- every component page shows its level, what it is built from and where it",
-    "is used; levels are ours, the relations are read from the package code",
-    "- a component page without a level stops the build"
+    "Also keeps kashi-json-viewer intact when it moves in the page, and device labels apart on narrow phones."
    ],
    "files": 13,
-   "added": 699,
-   "removed": 2
+   "added": 385,
+   "removed": 19
   },
   {
-   "sha": "0fbad975e93c056a84e469d4cc28997ade96fe80",
-   "short": "0fbad975",
-   "date": "2026-12-22T01:14:49+03:30",
+   "sha": "a3b37601cdd531be905bda4b6f8d09440d8c8945",
+   "short": "a3b37601",
+   "date": "2026-12-22T14:20:48+03:30",
    "author": "sepantapouya",
-   "subject": "feat(site): bring every page to the tile wall design",
-   "details": [
-    "One shared layer (tile.css) replaces the glow, gradient text, 3D tilt and",
-    "perspective floor: tile walls in page heads, glazed panels, eight-point icon",
-    "holders, a tile frieze above the footer and a 404 with one missing tile.",
-    "With the glow gone, axe could finally measure three real problems in the",
-    "components, now fixed: diff line numbers and event calendar text contrast,",
-    "and 6px event targets in narrow calendars."
-   ],
-   "files": 35,
-   "added": 191,
-   "removed": 509
+   "subject": "Merge branch 'main' of github-sepantapouya:Sepantapouya/Kashi into feat/mobile-essentials",
+   "details": [],
+   "files": 0,
+   "added": 0,
+   "removed": 0
   },
   {
-   "sha": "16298af0f2385c5b2f8740d111d3ac76999757f5",
-   "short": "16298af0",
-   "date": "2026-12-22T01:13:07+03:30",
+   "sha": "0fefdb0b78249d625b2ca368c09fee38d3288c56",
+   "short": "0fefdb0b",
+   "date": "2026-12-22T14:20:44+03:30",
+   "author": "sepantapouya",
+   "subject": "Fix English device-fit pages, nested elements in WordPress, and caption tokens in the navigation bar",
+   "details": [],
+   "files": 8,
+   "added": 26,
+   "removed": 10
+  },
+  {
+   "sha": "6575310aa22139ddf6d7429157b9c0bc46eab600",
+   "short": "6575310a",
+   "date": "2026-12-22T14:20:05+03:30",
    "author": "Sepanta Pouya",
-   "subject": "Merge pull request #131 from Sepantapouya/feat/home-redesign",
+   "subject": "Merge pull request #138 from Sepantapouya/fix/first-click",
    "details": [
-    "Feat/home redesign"
+    "Fix/first click"
    ],
    "files": 0,
    "added": 0,
    "removed": 0
   },
   {
-   "sha": "400653df2719f3adb3aec8361c6677977f02cc26",
-   "short": "400653df",
-   "date": "2026-12-22T00:43:03+03:30",
+   "sha": "a6ddc997c4ed8a4238cda66ca463e79edf91da98",
+   "short": "a6ddc997",
+   "date": "2026-12-22T13:42:09+03:30",
+   "author": "sepantapouya",
+   "subject": "Merge fix/first-click (with main 2.38.0) into feat/mobile-essentials",
+   "details": [],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "ba4c2b6e41f6307419485e658a59c4559bb9fb30",
+   "short": "ba4c2b6e",
+   "date": "2026-12-22T13:38:43+03:30",
+   "author": "sepantapouya",
+   "subject": "Add mobile essentials: navigation bar, list, FAB, split button, gauge, rings, wheel picker, persona, info label, link",
+   "details": [
+    "React, CSS, web components, Vue, Svelte, Flutter, Figma, VS Code and WordPress, with docs in Persian and English."
+   ],
+   "files": 329,
+   "added": 14539,
+   "removed": 183
+  },
+  {
+   "sha": "1a22ca0f770b2b9833048e85d81b08227cadf1bb",
+   "short": "1a22ca0f",
+   "date": "2026-12-22T13:33:43+03:30",
+   "author": "sepantapouya",
+   "subject": "Merge main (2.38.0) into fix/first-click",
+   "details": [],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d162bb92dd2dcd877a9bbfb23aa1f25ab37529ca",
+   "short": "d162bb92",
+   "date": "2026-12-22T13:32:19+03:30",
+   "author": "sepantapouya",
+   "subject": "Merge main into fix/first-click",
+   "details": [
+    "Sheets no longer flash the desktop size for one frame with reduced motion."
+   ],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8d4ef1c07d8cca172f402cf15df92576c5d0634b",
+   "short": "8d4ef1c0",
+   "date": "2026-12-22T13:20:50+03:30",
    "author": "Sepanta Pouya",
-   "subject": "Merge pull request #130 from Sepantapouya/changeset-release/main",
+   "subject": "Merge pull request #139 from Sepantapouya/changeset-release/main",
    "details": [
     "نسخهٔ جدید کاشی"
    ],
@@ -162,38 +117,999 @@
    "removed": 0
   },
   {
-   "sha": "c8923e1a986515b29e9f1009708916c4bfd1f2b8",
-   "short": "c8923e1a",
-   "date": "2026-12-22T00:38:38+03:30",
+   "sha": "16e8522fd3a5f90e90bd562da5300bd1d2b352cd",
+   "short": "16e8522f",
+   "date": "2026-12-22T11:57:02+03:30",
    "author": "sepantapouya",
-   "subject": "feat(site): redesign the home page around a live tile wall",
-   "details": [
-    "The hero is a star-and-cross tile wall drawn from the logo's geometry. It",
-    "assembles on load, reacts to the pointer and re-glazes, together with the",
-    "whole page, when a brand color is picked. Rolling numbers, glazed feature",
-    "cards, an adoption path and a closing inscription replace the old sections.",
-    "Motion only answers an action and is off with prefers-reduced-motion."
-   ],
-   "files": 7,
-   "added": 865,
-   "removed": 799
+   "subject": "fix: month picker stops at min and max, diff viewer keeps focus when lines unfold",
+   "details": [],
+   "files": 10,
+   "added": 65,
+   "removed": 15
   },
   {
-   "sha": "c08ff44b4bb86e2ac478e703646eef936d141864",
-   "short": "c08ff44b",
-   "date": "2026-12-22T00:04:29+03:30",
+   "sha": "0fc6c28c9386b4d53abfb5a7c5c97f3e1c0578d5",
+   "short": "0fc6c28c",
+   "date": "2026-12-22T11:48:32+03:30",
    "author": "sepantapouya",
-   "subject": "feat(site): testimonials section on the home page",
-   "details": [
-    "Excerpts from messages people sent on Telegram, with cuts marked,",
-    "in Persian and English."
-   ],
-   "files": 7,
-   "added": 126,
-   "removed": 8
+   "subject": "fix: first click in transfer list, focus after a button disables or removes itself, yesterday across DST, null text",
+   "details": [],
+   "files": 24,
+   "added": 196,
+   "removed": 34
+  },
+  {
+   "sha": "e51b67b618a481fd23a9886b383545687868c005",
+   "short": "e51b67b6",
+   "date": "2026-12-22T11:31:11+03:30",
+   "author": "sepantapouya",
+   "subject": "fix(ci): release Flutter with hand-written Unreleased notes; share one GitHub stats request between languages",
+   "details": [],
+   "files": 3,
+   "added": 36,
+   "removed": 11
   }
  ],
  "versions": [
+  {
+   "version": "2.38.0",
+   "date": "2026-12-22T09:25:08Z",
+   "releaseCommit": "1e3a3a30",
+   "commits": [
+    {
+     "sha": "1e3a3a3082e5969f140dd2aac1dc9b14ef5eae06",
+     "short": "1e3a3a30",
+     "date": "2026-12-22T09:25:08Z",
+     "author": "github-actions[bot]",
+     "subject": "chore: version packages",
+     "details": [],
+     "files": 38,
+     "added": 224,
+     "removed": 93
+    },
+    {
+     "sha": "48083e6e72e451908f32ef1be7179d753ae14e88",
+     "short": "48083e6e",
+     "date": "2026-12-22T12:43:01+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #132 from Sepantapouya/feat/mobile-sheets",
+     "details": [
+      "Feat/mobile sheets"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "5bde0edce6511b45e6d4153c979435665083a043",
+     "short": "5bde0edc",
+     "date": "2026-12-22T12:25:19+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #137 from Sepantapouya/changeset-release/main",
+     "details": [
+      "نسخهٔ جدید کاشی"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "8b27a0c4272d6c6fa67b6a84b9007c15df9c2f24",
+     "short": "8b27a0c4",
+     "date": "2026-12-22T12:06:31+03:30",
+     "author": "sepantapouya",
+     "subject": "chore(wordpress): rebuild the plugin zip after merging main",
+     "details": [],
+     "files": 1,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "3e52b708dd724987c5c460eadd2457c91b4f1663",
+     "short": "3e52b708",
+     "date": "2026-12-22T12:05:34+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge remote-tracking branch 'tmp/main' into sheets-merge",
+     "details": [
+      "# Conflicts:",
+      "#\tapps/docs/public/downloads/kashi-wordpress.zip",
+      "#\ttests/visual/__screenshots__/linux/dark/components-pagination-2.png",
+      "#\ttests/visual/__screenshots__/linux/dark/components-tour-1.png",
+      "#\ttests/visual/__screenshots__/linux/dark/open-components-gallery.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs-accessibility.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs-colors.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs-compare.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs-icons.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs-installation.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs-theming.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs-typography.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs-web-components.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-docs.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-en-docs-components-button.png",
+      "#\ttests/visual/__screenshots__/linux/dark/site-en-docs.png",
+      "#\ttests/visual/__screenshots__/linux/light/components-pagination-2.png",
+      "#\ttests/visual/__screenshots__/linux/light/components-progress-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-card-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-combobox-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-command-palette-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-divider-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-empty-state-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-empty-state-2.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-multi-select-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-multi-select-2.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-progress-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-radio-4.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-select-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-stat-card-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-table-5.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-components-timeline-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-persian-date-picker-5.png",
+      "#\ttests/visual/__screenshots__/linux/light/m375-persian-date-tile-1.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-components-gallery.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-components-card-3.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-components-cascader.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-components-date-time-picker.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-components-dropdown-menu-2.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-components-dropdown-menu.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-components-notifications.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-components-select.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-persian-date-picker.png",
+      "#\ttests/visual/__screenshots__/linux/light/open-m375-persian-date-range.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs-accessibility.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs-colors.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs-compare.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs-icons.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs-installation.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs-theming.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs-typography.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs-web-components.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-docs.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-en-docs-components-button.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-en-docs.png",
+      "#\ttests/visual/__screenshots__/linux/light/site-tokens.png"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "51fde878722a8d7d4f503b4577b71fce105ac157",
+     "short": "51fde878",
+     "date": "2026-12-22T08:33:59Z",
+     "author": "github-actions[bot]",
+     "subject": "test(visual): Linux baselines",
+     "details": [],
+     "files": 115,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "f3d3cb74fec7bad94e86a591b9db2f4011eec9c0",
+     "short": "f3d3cb74",
+     "date": "2026-12-22T11:07:31+03:30",
+     "author": "sepantapouya",
+     "subject": "chore(wordpress): rebuild the plugin zip after merging main",
+     "details": [],
+     "files": 1,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "010d908a9fac9ff687a552d291a403e05e897825",
+     "short": "010d908a",
+     "date": "2026-12-22T11:06:49+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge remote-tracking branch 'tmp/main' into sheets-merge",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "86895128fb3e9bc7d46384a51ba7ae9d86e218e8",
+     "short": "86895128",
+     "date": "2026-12-22T10:32:50+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge fix/money-rial into feat/mobile-sheets and rebuild the WordPress zip",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "cb8dbb15a9392f622429ccf207125baf60c8f854",
+     "short": "cb8dbb15",
+     "date": "2026-12-22T10:31:52+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge main into feat/mobile-sheets",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "bf017f6a937c211ee4a88e4251ea399ffe26f051",
+     "short": "bf017f6a",
+     "date": "2026-12-22T02:22:13+03:30",
+     "author": "sepantapouya",
+     "subject": "fix(mobile): namespace the bottom-sheet attribute as data-kashi-sheet",
+     "details": [
+      "popup-sheet.css styled a bare [data-sheet] with !important rules, so on a",
+      "WordPress site it could restyle a theme's or plugin's own element that",
+      "uses that attribute. The \"never styles the theme\" test caught it and",
+      "failed both the build and the WordPress jobs. The attribute React and the",
+      "web components set is now data-kashi-sheet; it was never released, so",
+      "nothing breaks. The WordPress download is rebuilt with it."
+     ],
+     "files": 5,
+     "added": 24,
+     "removed": 23
+    },
+    {
+     "sha": "1776f3078e946b653e565123c407897576eb0a64",
+     "short": "1776f307",
+     "date": "2026-12-21T22:36:43Z",
+     "author": "github-actions[bot]",
+     "subject": "test(visual): Linux baselines",
+     "details": [],
+     "files": 98,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "b4c443909d1d01ddea358959eca4a8a48d9ea505",
+     "short": "b4c44390",
+     "date": "2026-12-21T22:11:29Z",
+     "author": "github-actions[bot]",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/mobile-sheets",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "c0d23f3e779f049967cf12487e8ffcb47823c88a",
+     "short": "c0d23f3e",
+     "date": "2026-12-22T00:09:41+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge origin/main into feat/mobile-sheets",
+     "details": [
+      "Keep both sides: sheet helpers and heading helpers. Size budgets take",
+      "the larger value; the WordPress zip is rebuilt from the merged source."
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "a52788fc510f38630f8eb866281a10ab4ba73ea9",
+     "short": "a52788fc",
+     "date": "2026-12-21T17:26:50+03:30",
+     "author": "sepantapouya",
+     "subject": "feat(mobile): popups open as bottom sheets on narrow screens",
+     "details": [
+      "On screens 40rem wide or less, Select, DatePicker, DateRangePicker,",
+      "TimePicker, DropdownMenu, Popover and NotificationCenter (React and",
+      "Web Components) open as a full-width sheet from the bottom of the",
+      "screen: 48px options, a handle, safe-area padding and no page scroll",
+      "behind it. A real scrim layer catches the tap outside (a popover's",
+      "::backdrop lets taps through to whatever is underneath), closes the",
+      "sheet and returns focus to the field. Desktop is unchanged.",
+      "data-k-sheet=\"never\" or \"always\" on any ancestor turns it off or",
+      "forces it; openAsSheet and closeSheet are exported for custom popups.",
+      "Typing fields (Combobox, MultiSelect, Cascader, TreeSelect) keep the",
+      "dropdown, since the on-screen keyboard and a bottom sheet collide.",
+      "Guide at /docs/mobile/; tests in tests/interaction/popup-sheet.spec.mjs",
+      "(including a trap button under the scrim that must not be pressed)."
+     ],
+     "files": 14,
+     "added": 503,
+     "removed": 17
+    }
+   ],
+   "notes": [
+    {
+     "kind": "minor",
+     "text": "پنجره‌های بازشونده در گوشی برگهٔ پایین صفحه می‌شوند.",
+     "sub": [
+      "در صفحهٔ باریک (۴۰rem و کمتر)، فهرست `Select`، تقویم `DatePicker` و `DateRangePicker`، ساعت `TimePicker`، `DropdownMenu`، `Popover` و `NotificationCenter` (و وب کامپوننت‌های همین‌ها) از پایین صفحه با پهنای کامل باز می‌شوند:",
+      "گزینه‌ها دست‌کم ۴۸ پیکسل ارتفاع دارند تا انگشت گزینهٔ کناری را نزند؛",
+      "پرده‌ای تیره پشت برگه لمس را می‌گیرد، پنجره را می‌بندد و فوکوس را به فیلد برمی‌گرداند. لمس به دکمهٔ زیر پرده نمی‌رسد؛",
+      "صفحهٔ زیر برگه اسکرول نمی‌شود و فاصلهٔ امن پایین گوشی رعایت می‌شود.",
+      "در دسکتاپ چیزی عوض نمی‌شود. `data-k-sheet=\"never\"` روی هر والد این رفتار را خاموش می‌کند و `\"always\"` همیشه روشنش می‌کند. برای پنجره‌های خودتان `openAsSheet` و `closeSheet` از `@kashi-ui/react` و `@kashi-ui/elements` export شده‌اند.",
+      "راهنما: /docs/mobile/"
+     ],
+     "packages": [
+      "react",
+      "css",
+      "elements"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.37.2",
+   "date": "2026-12-22T08:19:41Z",
+   "releaseCommit": "f23c49dd",
+   "commits": [
+    {
+     "sha": "f23c49ddd6eb3ebedd6cb782b841bb57faf0688f",
+     "short": "f23c49dd",
+     "date": "2026-12-22T08:19:41Z",
+     "author": "github-actions[bot]",
+     "subject": "chore: version packages",
+     "details": [],
+     "files": 46,
+     "added": 274,
+     "removed": 154
+    },
+    {
+     "sha": "c5f536768d39017892c0b7348f5fc73c21bfd0eb",
+     "short": "c5f53676",
+     "date": "2026-12-22T11:48:15+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #136 from Sepantapouya/fix/site-sweep",
+     "details": [
+      "Fix/site sweep"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "b2403df91c666de3b12bb0027f5ecdee550a484f",
+     "short": "b2403df9",
+     "date": "2026-12-22T07:49:58Z",
+     "author": "github-actions[bot]",
+     "subject": "test(visual): Linux baselines",
+     "details": [],
+     "files": 307,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "520a3709c624e4149dce6fac92e7b8a9c1bbe384",
+     "short": "520a3709",
+     "date": "2026-12-22T11:06:14+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #134 from Sepantapouya/fix/money-rial",
+     "details": [
+      "Fix/money rial"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "ce0e1b910d582f9cfda113cf2f7496ea504d3262",
+     "short": "ce0e1b91",
+     "date": "2026-12-22T07:22:41Z",
+     "author": "github-actions[bot]",
+     "subject": "Merge remote-tracking branch 'origin/main' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "b4dd57ed6982ddc76252a40f98ea9edb0b1f9cb5",
+     "short": "b4dd57ed",
+     "date": "2026-12-22T10:40:22+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #135 from Sepantapouya/changeset-release/main",
+     "details": [
+      "نسخهٔ جدید کاشی"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "3c7d41de39095a51adc23d2b8c6cd5ef16698085",
+     "short": "3c7d41de",
+     "date": "2026-12-22T10:31:16+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge branch 'fix/money-rial' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "64660f08b278b2f5503baa7a5b8fb4b158eea7c7",
+     "short": "64660f08",
+     "date": "2026-12-22T10:31:11+03:30",
+     "author": "sepantapouya",
+     "subject": "chore: raise the size limit of the 11 modules the fixes made larger",
+     "details": [],
+     "files": 1,
+     "added": 11,
+     "removed": 11
+    },
+    {
+     "sha": "ad4480cb0e2d96deec0047f6626b2206ba21d297",
+     "short": "ad4480cb",
+     "date": "2026-12-22T09:40:21+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge fix/money-rial into fix/site-sweep and rebuild the WordPress zip",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "baad2ac347bb35b19a8e5117851a828318249ff7",
+     "short": "baad2ac3",
+     "date": "2026-12-22T09:36:27+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge main into fix/money-rial and rebuild the WordPress zip",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "c78c3f61d4d44b7c9e08cd0118dbfb7aae29379b",
+     "short": "c78c3f61",
+     "date": "2026-12-22T09:10:26+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge branch 'fix/money-rial' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "dd8d88504da477e1aeff6b76032b2e09bd8bafcb",
+     "short": "dd8d8850",
+     "date": "2026-12-22T09:10:25+03:30",
+     "author": "sepantapouya",
+     "subject": "fix: keep focus in the calendar while a range is picked",
+     "details": [],
+     "files": 5,
+     "added": 22,
+     "removed": 4
+    },
+    {
+     "sha": "3942a4091ef5a705cb866d507d85832bef58248f",
+     "short": "3942a409",
+     "date": "2026-12-22T03:48:26+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge branch 'fix/money-rial' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "8e6e14f4be00da8f7c34132718c03fed7d361bdd",
+     "short": "8e6e14f4",
+     "date": "2026-12-22T03:48:25+03:30",
+     "author": "sepantapouya",
+     "subject": "fix: commit typed dates on Enter and never lose keyboard focus",
+     "details": [],
+     "files": 16,
+     "added": 177,
+     "removed": 36
+    },
+    {
+     "sha": "c17c4e5b9bfa13c3e04b601b465036686ceada5d",
+     "short": "c17c4e5b",
+     "date": "2026-12-22T03:41:27+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge branch 'fix/money-rial' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "fdab5317121452466c102f7ad990f6b6e4d752b1",
+     "short": "fdab5317",
+     "date": "2026-12-22T03:41:27+03:30",
+     "author": "sepantapouya",
+     "subject": "fix(react): keep the caret in place when a separator is deleted",
+     "details": [],
+     "files": 3,
+     "added": 26,
+     "removed": 1
+    },
+    {
+     "sha": "e5fdb1d679c4a5a2e4aacb2873b4c2e52e3ad8f5",
+     "short": "e5fdb1d6",
+     "date": "2026-12-22T03:35:25+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge branch 'fix/money-rial' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "52ab151809e7f9d44ebbe4d68599ff63d13d6add",
+     "short": "52ab1518",
+     "date": "2026-12-22T03:35:24+03:30",
+     "author": "sepantapouya",
+     "subject": "fix(flutter): out-of-range dates format as empty text",
+     "details": [],
+     "files": 3,
+     "added": 10,
+     "removed": 0
+    },
+    {
+     "sha": "44ddaee11395d69815b7af58f67e01048df9bc96",
+     "short": "44ddaee1",
+     "date": "2026-12-22T03:31:00+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge branch 'fix/money-rial' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "5c896328a9d14ff35fafea4b9bd584d7dfea1096",
+     "short": "5c896328",
+     "date": "2026-12-22T03:30:59+03:30",
+     "author": "sepantapouya",
+     "subject": "fix: honest empty charts, zero totals and tiny changes",
+     "details": [],
+     "files": 11,
+     "added": 84,
+     "removed": 17
+    },
+    {
+     "sha": "811d49bf3e2a4c8d0680c2acc7264deaa7058f24",
+     "short": "811d49bf",
+     "date": "2026-12-22T03:15:57+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge branch 'fix/money-rial' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "e6373f5c8f7fdb272dd213723051b5d6c84da640",
+     "short": "e6373f5c",
+     "date": "2026-12-22T03:15:56+03:30",
+     "author": "sepantapouya",
+     "subject": "fix: treat values that have not arrived yet as empty",
+     "details": [],
+     "files": 8,
+     "added": 22,
+     "removed": 5
+    },
+    {
+     "sha": "9a4a7220220d52eaa169a9fa360a04506f5bf848",
+     "short": "9a4a7220",
+     "date": "2026-12-22T03:10:53+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge branch 'fix/money-rial' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "37fef22dcc5b0de7bfb0f72801199225b9198036",
+     "short": "37fef22d",
+     "date": "2026-12-22T03:10:14+03:30",
+     "author": "sepantapouya",
+     "subject": "fix: round invoice lines so totals match the amount in words",
+     "details": [],
+     "files": 5,
+     "added": 23,
+     "removed": 4
+    },
+    {
+     "sha": "6257ab6d6be41897bfa68d7bcd7bd47de9312bd3",
+     "short": "6257ab6d",
+     "date": "2026-12-22T03:09:19+03:30",
+     "author": "sepantapouya",
+     "subject": "fix(elements,mcp): respect time zones in server dates",
+     "details": [],
+     "files": 7,
+     "added": 39,
+     "removed": 6
+    },
+    {
+     "sha": "a8cb0d77918a6b1571bd8ae80edc92b3f73f8eda",
+     "short": "a8cb0d77",
+     "date": "2026-12-22T03:08:07+03:30",
+     "author": "sepantapouya",
+     "subject": "fix: bad server data no longer takes the page down",
+     "details": [
+      "0001-01-01, the .NET default date, threw in formatJalali and every date",
+      "component; an invalid time crashed NotificationCenter; NaN reached the",
+      "markup of charts, progress, meter, stat and receipt."
+     ],
+     "files": 18,
+     "added": 80,
+     "removed": 22
+    },
+    {
+     "sha": "633cdba20f15af6d1142d021e1ffdfb18d72d9eb",
+     "short": "633cdba2",
+     "date": "2026-12-22T03:03:06+03:30",
+     "author": "sepantapouya",
+     "subject": "chore(docs): refresh release data, plugin zip and the menu's measured spec",
+     "details": [],
+     "files": 11,
+     "added": 198,
+     "removed": 64
+    },
+    {
+     "sha": "7c265bdadb5238bd04ba67aab3e4bfcbf948da13",
+     "short": "7c265bda",
+     "date": "2026-12-22T03:01:26+03:30",
+     "author": "sepantapouya",
+     "subject": "Merge remote-tracking branch 'kashi/site-redesign' into fix/site-sweep",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "d88f295efd7d78b2dc76a8d32472db8cca58481c",
+     "short": "d88f295e",
+     "date": "2026-12-22T03:01:15+03:30",
+     "author": "sepantapouya",
+     "subject": "chore(wordpress): rebuild the plugin zip with the rial fix",
+     "details": [],
+     "files": 1,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "4d7909e780c2984bc3ed22c95e440cfbf0f98776",
+     "short": "4d7909e7",
+     "date": "2026-12-22T03:00:39+03:30",
+     "author": "sepantapouya",
+     "subject": "fix: show rial amounts once converted, not ten times too large",
+     "details": [
+      "Money and kashi-money converted to the display unit and then called",
+      "formatMoney without `from`, which converted again: 1,000 toman showed as",
+      "100,000 rial on screen while screen readers heard the right amount. React's",
+      "PaymentReceipt with unit=\"rial\" had it too.",
+      "Also: amounts from 10^15 up crashed Money and Invoice, and «۱۲/۵» was read",
+      "as 125."
+     ],
+     "files": 12,
+     "added": 76,
+     "removed": 13
+    },
+    {
+     "sha": "10f96ee10093cb8e2d79bbc55e85ca3bedb2f3d5",
+     "short": "10f96ee1",
+     "date": "2026-12-22T03:00:40+03:30",
+     "author": "sepantapouya",
+     "subject": "fix(site): readable code and hints, reachable scroll boxes, unique ids",
+     "details": [
+      "Checked all 217 pages with axe in both themes on phone and desktop."
+     ],
+     "files": 31,
+     "added": 5737,
+     "removed": 1395
+    },
+    {
+     "sha": "11080f49d6895e17bc42a8e811df9f58cb833eb5",
+     "short": "11080f49",
+     "date": "2026-12-22T03:00:39+03:30",
+     "author": "sepantapouya",
+     "subject": "fix(css): give hint texts a readable contrast in dark theme",
+     "details": [],
+     "files": 8,
+     "added": 12,
+     "removed": 7
+    },
+    {
+     "sha": "724d7724c326b6eed740e017c2e6005086ef7de5",
+     "short": "724d7724",
+     "date": "2026-12-22T03:00:39+03:30",
+     "author": "sepantapouya",
+     "subject": "fix: show rial amounts once converted, not ten times too large",
+     "details": [
+      "Money and kashi-money converted to the display unit and then called",
+      "formatMoney without `from`, which converted again: 1,000 toman showed as",
+      "100,000 rial on screen while screen readers heard the right amount. React's",
+      "PaymentReceipt with unit=\"rial\" had it too.",
+      "Also: amounts from 10^15 up crashed Money and Invoice, and «۱۲/۵» was read",
+      "as 125."
+     ],
+     "files": 12,
+     "added": 76,
+     "removed": 13
+    },
+    {
+     "sha": "955f135cf35e4ffe4b1af7932b9515e6c6d0b5b2",
+     "short": "955f135c",
+     "date": "2026-12-22T02:28:10+03:30",
+     "author": "sepantapouya",
+     "subject": "fix(docs): list every release once in the changelog, with every package's notes",
+     "details": [
+      "Commits from parallel branches made the version jump back and forth, so",
+      "2.24.0 was listed five times and its links pointed at the first copy. A",
+      "release is now the first commit that raises the version, and commits belong",
+      "to it by ancestry. Notes come from all released packages, not five of them",
+      "(31 versions said they had none), bold text and later paragraphs are kept,",
+      "and git is asked once for all versions."
+     ],
+     "files": 2,
+     "added": 44,
+     "removed": 21
+    },
+    {
+     "sha": "8ccb39742c7ed3fba311797b4f3050339aaf1f70",
+     "short": "8ccb3974",
+     "date": "2026-12-22T02:04:13+03:30",
+     "author": "sepantapouya",
+     "subject": "feat(docs): atomic design page in 3D and a level on every component page",
+     "details": [
+      "- /docs/atomic explains atoms to pages with one sign-in example and a tile",
+      "scene drawn on canvas (no library, still under reduced motion)",
+      "- every component page shows its level, what it is built from and where it",
+      "is used; levels are ours, the relations are read from the package code",
+      "- a component page without a level stops the build"
+     ],
+     "files": 13,
+     "added": 699,
+     "removed": 2
+    }
+   ],
+   "notes": [
+    {
+     "kind": "patch",
+     "text": "دادهٔ خراب سرور دیگر صفحه را نمی‌اندازد:",
+     "sub": [
+      "تاریخ `0001-01-01` (مقدار پیش‌فرض ‎.NET) و هر تاریخ بیرون از تقویم شمسی «ندارد» حساب می‌شود؛ پیش‌تر `formatJalali` و همهٔ کامپوننت‌های تاریخ خطا می‌دادند.",
+      "اعلان با زمان نامعتبر `NotificationCenter` را می‌انداخت؛ حالا ته فهرست و بدون زمان می‌آید. رسید هم «NaN:NaN» نشان نمی‌دهد.",
+      "مقدار هنوز‌نیامده (`undefined` یا `null`) در `toFaDigits`، `toEnDigits`، `formatJalali`، `formatRelative` و همهٔ اعتبارسنج‌ها خالی حساب می‌شود. `PersianInput kind=\"payment-id\"` بدون `billId` هم دیگر خطا نمی‌دهد.",
+      "در React، عدد نامعتبر در نمودارها، `Progress`، `Meter` و `Gantt` صفر رسم می‌شود (مثل وب‌کامپوننت‌ها)، و درصد رشد نسبت به صفر در کارت آمار «Infinity٪» نیست."
+     ],
+     "packages": [
+      "react",
+      "persian",
+      "elements"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "دو باگ عدد:",
+     "sub": [
+      "مبلغ‌های هزار تریلیون به بالا (مثل بودجه به ریال) در `Money` و `Invoice` خطا می‌داد و در React کل صفحه را می‌انداخت. حالا خود مبلغ نشان داده می‌شود و فقط «به حروف» کنار می‌رود، مثل `PaymentReceipt`.",
+      "`parseNumber(\"۱۲/۵\")` که در ایران ممیز رایج است ۱۲۵ خوانده می‌شد؛ حالا ۱۲٫۵ است، در فیلد عدد، جدول قابل ویرایش و فیلترساز هم."
+     ],
+     "packages": [
+      "react",
+      "persian",
+      "elements"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "فیلدهای شمارهٔ کارت، موبایل، تلفن ثابت، شبا، کد پستی، شناسهٔ صیادی و مبلغ: پاک کردن فاصله یا جداکنندهٔ وسط عدد دیگر مکان‌نما را به ته فیلد نمی‌برد. پیش‌تر رقم بعدی جای اشتباه می‌نشست.",
+     "sub": [],
+     "packages": [
+      "react"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "- نمودارهای وب‌کامپوننت بدون داده پیام «داده‌ای برای نمایش نیست» نشان می‌دهند، مثل React. پیش‌تر `kashi-pie-chart` خالی «جمع: ۱» می‌نوشت.",
+     "sub": [
+      "`PieChart` با همهٔ مقدارهای صفر، جمع را ۰ نشان می‌دهد، نه ۱ (هر دو نسخه).",
+      "`BarChart`، `LineChart` و `Tour` در React 18 هنگام رندر سمت سرور هشدار `useLayoutEffect` نمی‌دهند."
+     ],
+     "packages": [
+      "react",
+      "elements"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "`Invoice` و `invoiceTotals`: مبلغ هر ردیف به واحد کامل گرد می‌شود. پیش‌تر مقدار اعشاری (۲٫۵ کیلو) مبلغ قابل پرداخت را «۱۰۵٬۳۰۶٫۷۵ ریال» می‌کرد و با مبلغ به حروف یکی نبود.",
+     "sub": [],
+     "packages": [
+      "react",
+      "elements"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "- `DatePicker`، `DateTimePicker`، `TimeInput` و `TimePicker` در React: Enter تاریخ یا ساعت تایپ‌شده را ثبت می‌کند. پیش‌تر فرم با مقدار قبلی یا خالی ارسال می‌شد.",
+     "sub": [
+      "`kashi-calendar` و `kashi-month-picker`: پس از «ماه قبل» یا «سال بعد» فوکوس روی همان دکمه می‌ماند. پیش‌تر گم می‌شد و کاربر صفحه‌کلید به اول صفحه می‌رفت.",
+      "`kashi-date-range-picker`: پس از انتخاب روز اول با صفحه‌کلید، فوکوس در تقویم می‌ماند و روز دوم را می‌شود انتخاب کرد.",
+      "`kashi-pagination`: «قبلی» و «بعدی» را می‌شود پشت‌سرهم زد.",
+      "`Calendar`، `MonthPicker` و `Pagination`: وقتی دکمه در مرز غیرفعال می‌شود، فوکوس گم نمی‌شود.",
+      "`MultiSelect`، `Combobox` و `Cascader`: بدون نتیجه، `aria-activedescendant` به گزینهٔ ناموجود اشاره نمی‌کند."
+     ],
+     "packages": [
+      "react",
+      "elements"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "**باگ مهم در نمایش مبلغ ریالی:** `Money` و `kashi-money` با `unit=\"rial\"` مبلغ را دو بار تبدیل می‌کردند و عدد روی صفحه ده برابر واقعی بود (۱۰۰۰ تومان «۱۰۰٬۰۰۰ ریال» دیده می‌شد)، در حالی که صفحه‌خوان عدد درست را می‌خواند. اگر جایی برای جبران، مقدار را خودتان بر ۱۰ تقسیم کرده‌اید، آن را بردارید. نمایش تومانی و تابع `formatMoney` مشکلی نداشتند.",
+     "sub": [],
+     "packages": [
+      "react",
+      "elements",
+      "svelte",
+      "vue"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "`StatCard`: تغییر خیلی کوچک (۰٫۰۴ درصد) «بدون تغییر» نوشته می‌شود، نه «۰٪ افزایش». `Meter` در React عدد را مثل وب‌کامپوننت تا دو رقم اعشار نشان می‌دهد.",
+     "sub": [],
+     "packages": [
+      "react",
+      "elements"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "متن‌های کمکی که با رنگ «غیرفعال» نوشته شده بودند در تم تیره به کنتراست ۴٫۵ به ۱ نمی‌رسیدند: میانبر کنار گزینهٔ منو، ترکیب کلیدها، متن راهنمای ویرایشگر متن و کادر گفتگو و امضای تایپی، «ندارد» در فهرست مشخصات و دکمهٔ کپی نمایش JSON. حالا همه خوانا هستند.",
+     "sub": [],
+     "packages": [
+      "css"
+     ]
+    },
+    {
+     "kind": "patch",
+     "text": "- `kashi-event-calendar`: زمان سرور با منطقهٔ زمانی (`2026-11-07T09:00:00Z`) به ساعت کاربر نشان داده می‌شود؛ پیش‌تر `Z` نادیده گرفته می‌شد و در ایران سه ساعت و نیم اختلاف داشت.",
+     "sub": [
+      "تاریخ بدون ساعت (`2026-03-21`) در وب‌کامپوننت‌ها و ابزار `to_jalali` در MCP همان روز است، در هر منطقهٔ زمانی.",
+      "MCP: «۱٫۵» و «۱۲/۵» خوانده می‌شود، و متن بدون عدد پیام خطای روشن می‌گیرد."
+     ],
+     "packages": [
+      "elements",
+      "mcp"
+     ]
+    }
+   ]
+  },
+  {
+   "version": "2.37.1",
+   "date": "2026-12-22T06:07:00Z",
+   "releaseCommit": "a91e2754",
+   "commits": [
+    {
+     "sha": "a91e27540c3ca72a8d95c9f9535ac49788db054c",
+     "short": "a91e2754",
+     "date": "2026-12-22T06:07:00Z",
+     "author": "github-actions[bot]",
+     "subject": "chore: version packages",
+     "details": [],
+     "files": 37,
+     "added": 183,
+     "removed": 81
+    },
+    {
+     "sha": "db9933237a38ccc6e4bcf0e232f378a659b0479f",
+     "short": "db993323",
+     "date": "2026-12-22T09:35:12+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #133 from Sepantapouya/feat/site-redesign",
+     "details": [
+      "feat(site): bring every page to the tile wall design"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "5f1a6b4defd17e49740846ba5af8741e3e993879",
+     "short": "5f1a6b4d",
+     "date": "2026-12-21T23:28:23Z",
+     "author": "github-actions[bot]",
+     "subject": "test(visual): Linux baselines",
+     "details": [],
+     "files": 1124,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "9ab9691b1b1a81c1fa69fa86858d36d146b8fe73",
+     "short": "9ab9691b",
+     "date": "2026-12-21T23:09:58Z",
+     "author": "github-actions[bot]",
+     "subject": "Merge remote-tracking branch 'origin/main' into feat/site-redesign",
+     "details": [],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "0fbad975e93c056a84e469d4cc28997ade96fe80",
+     "short": "0fbad975",
+     "date": "2026-12-22T01:14:49+03:30",
+     "author": "sepantapouya",
+     "subject": "feat(site): bring every page to the tile wall design",
+     "details": [
+      "One shared layer (tile.css) replaces the glow, gradient text, 3D tilt and",
+      "perspective floor: tile walls in page heads, glazed panels, eight-point icon",
+      "holders, a tile frieze above the footer and a 404 with one missing tile.",
+      "With the glow gone, axe could finally measure three real problems in the",
+      "components, now fixed: diff line numbers and event calendar text contrast,",
+      "and 6px event targets in narrow calendars."
+     ],
+     "files": 35,
+     "added": 191,
+     "removed": 509
+    },
+    {
+     "sha": "16298af0f2385c5b2f8740d111d3ac76999757f5",
+     "short": "16298af0",
+     "date": "2026-12-22T01:13:07+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #131 from Sepantapouya/feat/home-redesign",
+     "details": [
+      "Feat/home redesign"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "400653df2719f3adb3aec8361c6677977f02cc26",
+     "short": "400653df",
+     "date": "2026-12-22T00:43:03+03:30",
+     "author": "Sepanta Pouya",
+     "subject": "Merge pull request #130 from Sepantapouya/changeset-release/main",
+     "details": [
+      "نسخهٔ جدید کاشی"
+     ],
+     "files": 0,
+     "added": 0,
+     "removed": 0
+    },
+    {
+     "sha": "c8923e1a986515b29e9f1009708916c4bfd1f2b8",
+     "short": "c8923e1a",
+     "date": "2026-12-22T00:38:38+03:30",
+     "author": "sepantapouya",
+     "subject": "feat(site): redesign the home page around a live tile wall",
+     "details": [
+      "The hero is a star-and-cross tile wall drawn from the logo's geometry. It",
+      "assembles on load, reacts to the pointer and re-glazes, together with the",
+      "whole page, when a brand color is picked. Rolling numbers, glazed feature",
+      "cards, an adoption path and a closing inscription replace the old sections.",
+      "Motion only answers an action and is off with prefers-reduced-motion."
+     ],
+     "files": 7,
+     "added": 865,
+     "removed": 799
+    },
+    {
+     "sha": "c08ff44b4bb86e2ac478e703646eef936d141864",
+     "short": "c08ff44b",
+     "date": "2026-12-22T00:04:29+03:30",
+     "author": "sepantapouya",
+     "subject": "feat(site): testimonials section on the home page",
+     "details": [
+      "Excerpts from messages people sent on Telegram, with cuts marked,",
+      "in Persian and English."
+     ],
+     "files": 7,
+     "added": 126,
+     "removed": 8
+    }
+   ],
+   "notes": [
+    {
+     "kind": "patch",
+     "text": "خوانایی دو کامپوننت بهتر شد: شمارهٔ خط در «نمایش تفاوت» کنتراست ۴٫۵ به ۱ دارد، و در تقویم رویداد وقتی جا کم است ساعت روی نوار باریک رویداد نمی‌افتد و جای لمس هر رویداد ۲۴ پیکسل است.",
+     "sub": [],
+     "packages": [
+      "css"
+     ]
+    }
+   ]
+  },
   {
    "version": "2.37.0",
    "date": "2026-12-21T14:05:53Z",
