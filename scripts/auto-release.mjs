@@ -39,10 +39,18 @@ export function plan({ repo, published = null, tagged = null, changed }) {
 export function sections(changelog) {
   return changelog.split(/^(?=## )/m).filter((s) => s.startsWith("## ")).map((s) => ({ version: s.match(/^## (\S+)/)[1], text: `${s.trim()}\n` }));
 }
-/** CHANGELOG مخزن + بخش نسخه‌های patch خودکار قبلی (که فقط در تگشان هستند) + بخش نسخهٔ تازه */
+/**
+ * CHANGELOG مخزن + بخش نسخه‌های patch خودکار قبلی (که فقط در تگشان هستند) + بخش نسخهٔ تازه.
+ * «## Unreleased» یادداشت دستی نسخهٔ تازه است و به‌جای فهرست commitها می‌نشیند. چون نسخهٔ خودکار فقط در تگ نوشته می‌شود،
+ * همان متن در مخزن می‌ماند؛ اگر پیش‌تر منتشر شده باشد دوباره نمی‌آید.
+ */
 export function mergeChangelog(current, previous, version, notes) {
-  const byVersion = new Map([...sections(previous), ...sections(current)].map((s) => [s.version, s.text]));
-  if (!byVersion.has(version)) byVersion.set(version, `## ${version}\n\n${(notes.length ? notes : ["Maintenance release."]).map((n) => `- ${n}`).join("\n")}\n`);
+  const all = [...sections(previous), ...sections(current)];
+  const byVersion = new Map(all.filter((s) => SEMVER.test(s.version)).map((s) => [s.version, s.text]));
+  const body = (text) => text.replace(/^## .*\n+/, "").trim();
+  const released = new Set([...byVersion.values()].map(body));
+  const written = sections(current).filter((s) => /^\[?unreleased\]?$/i.test(s.version)).map((s) => body(s.text)).find((t) => t && !released.has(t));
+  if (!byVersion.has(version)) byVersion.set(version, `## ${version}\n\n${written ?? (notes.length ? notes : ["Maintenance release."]).map((n) => `- ${n}`).join("\n")}\n`);
   return [...byVersion.keys()].sort(compare).reverse().map((v) => byVersion.get(v)).join("\n");
 }
 
