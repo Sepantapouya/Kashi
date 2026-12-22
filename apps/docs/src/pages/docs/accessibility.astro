@@ -127,7 +127,7 @@ const issue = "https://github.com/Sepantapouya/Kashi/issues/new?labels=a11y";
 ---
 <Docs title="دسترس‌پذیری" description="کاشی چه چیزی را تضمین می‌کند، چطور آن را می‌سنجد و چه بخشی بر عهدهٔ شماست." headings={headings}>
   <!-- ── معرفی ─────────────────────────────────────────────── -->
-  <section class="ax-hero" aria-label="معرفی">
+  <section class="ax-hero glazed glazed--pesteh" aria-label="معرفی">
     <div class="ax-hero__copy">
       <span class="k-badge k-badge--brand k-badge--sm" dir="ltr">WCAG 2.2 · AA</span>
       <p class="ax-hero__title">دسترس‌پذیری از پایه، نه وصله‌ای در آخر کار</p>
@@ -324,16 +324,10 @@ const issue = "https://github.com/Sepantapouya/Kashi/issues/new?labels=a11y";
     margin-block: var(--k-space-2) var(--k-space-5);
     padding: var(--k-space-8) var(--k-space-6);
     overflow: hidden;
-    border: 1px solid var(--k-border-secondary);
     border-radius: var(--k-radius-2xl);
-    background:
-      radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--k-brand-500) 16%, transparent), transparent 55%),
-      radial-gradient(90% 90% at 0% 100%, color-mix(in srgb, var(--k-lajvard-500) 10%, transparent), transparent 60%),
-      var(--k-bg-elevated);
-    box-shadow: var(--k-shadow-sm), var(--k-highlight);
   }
   .ax-hero__copy { display: grid; justify-items: start; gap: var(--k-space-3); }
-  .ax-hero__title { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-3xl); font-weight: var(--k-weight-bold); line-height: 1.35; text-wrap: balance; }
+  .ax-hero__title { margin: 0; color: var(--k-text-primary); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: var(--k-weight-black); line-height: 1.35; text-wrap: balance; }
   .ax-hero__text { margin: 0; color: var(--k-text-secondary); line-height: 1.9; }
   .ax-hero__actions { display: flex; flex-wrap: wrap; gap: var(--k-space-3); margin-block-start: var(--k-space-2); }
   .ax-hero__actions :global(svg) { inline-size: 1.15em; block-size: 1.15em; }

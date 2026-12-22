@@ -2,12 +2,11 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import Logo from "../components/Logo.astro";
 ---
 <Base title="صفحه پیدا نشد">
   <Header />
   <main id="main" tabindex="-1" class="not-found">
-    <Logo size={56} />
+    <canvas class="not-found__wall" data-wall="gap" data-tile="96" aria-hidden="true"></canvas>
     <p class="not-found__code" dir="ltr">404</p>
     <h1>این کاشی سر جایش نیست</h1>
     <p class="not-found__lead">صفحه‌ای که دنبالش هستید وجود ندارد یا جابه‌جا شده است.</p>
@@ -21,6 +20,7 @@ import Logo from "../components/Logo.astro";
 
 <style>
   .not-found {
+    position: relative; isolation: isolate;
     display: grid;
     justify-items: center;
     align-content: center;
@@ -28,8 +28,9 @@ import Logo from "../components/Logo.astro";
     padding: var(--k-space-16) var(--gutter);
     text-align: center;
   }
+  .not-found__wall { position: absolute; inset: 0; z-index: -1; inline-size: 100%; block-size: 100%; }
   .not-found__code { margin: var(--k-space-6) 0 0; color: var(--k-text-brand); font-family: var(--k-font-mono); font-weight: var(--k-weight-semibold); }
-  h1 { margin-block: var(--k-space-2) var(--k-space-3); font-size: clamp(var(--k-text-2xl), 4vw, var(--k-text-4xl)); }
-  .not-found__lead { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-lg); }
+  h1 { margin-block: var(--k-space-2) var(--k-space-3); font-size: clamp(1.75rem, 3.9vw, 3.1rem); }
+  .not-found__lead { margin: 0; color: var(--k-text-secondary); font-size: var(--k-text-lg); }
   .not-found__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--k-space-3); margin-block-start: var(--k-space-8); }
 </style>
