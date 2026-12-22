@@ -212,3 +212,51 @@ test("PieChart: همهٔ مقدارها صفر، جمع ۰ است نه ۱", () =
   assert.match(html, /<strong>۰<\/strong>/);
   assert.doesNotMatch(html, /NaN/);
 });
+
+test("فوکوس پس از غیرفعال یا حذف شدن دکمهٔ زده‌شده در همان کامپوننت می‌ماند", async () => {
+  const press = async (b) => { b.focus(); await act(async () => b.click()); };
+  // «حذف این بازه» خودش حذف می‌شود
+  const week = Array.from({ length: 7 }, (_, i) => ({ open: i === 0, ranges: i === 0 ? [{ from: "09:00", to: "12:00" }, { from: "14:00", to: "17:00" }] : [] }));
+  let { box, root } = await mount(h(K.BusinessHours, { defaultValue: week }));
+  await press([...box.querySelectorAll(".k-hours__icon")].at(-1));
+  assert.ok(box.contains(document.activeElement), "ساعت کاری");
+  await act(async () => root.unmount());
+  // «اصلاح نگارش» پس از اصلاح می‌رود
+  ({ box, root } = await mount(h(K.PersianTextarea, { label: "متن", defaultValue: "اين  كتاب" })));
+  await press(box.querySelector(".k-textfix button"));
+  assert.equal(document.activeElement, box.querySelector("textarea"), "متن فارسی");
+  await act(async () => root.unmount());
+  // «انتقال همه» غیرفعال می‌شود
+  ({ box, root } = await mount(h(K.TransferList, { items: [{ key: "a", label: "الف" }], showMoveAll: true })));
+  await press(box.querySelector(".k-btn:not(:disabled)"));
+  assert.ok(box.contains(document.activeElement) && !document.activeElement.disabled, "انتقال فهرست");
+  await act(async () => root.unmount());
+});
+
+test("فوکوس فقط در پی کلیک کاربر جابه‌جا می‌شود، نه با تغییر داده از بیرون", async () => {
+  const outside = document.createElement("button");
+  const { box, root } = await mount(h(K.TransferList, { items: [{ key: "a", label: "الف" }], value: [] }));
+  document.body.append(outside);
+  outside.focus();
+  await act(async () => root.render(h(K.TransferList, { items: [{ key: "a", label: "الف" }], value: ["a"] })));
+  assert.equal(document.activeElement, outside);
+  assert.ok(!box.contains(document.activeElement));
+  await act(async () => root.unmount());
+});
+
+test("DiffViewer و MonthPicker: فوکوس پس از باز کردن خط‌ها و در مرز max می‌ماند", async () => {
+  const before = Array.from({ length: 30 }, (_, i) => `خط ${i}`).join("\n");
+  let { box, root } = await mount(h(K.DiffViewer, { before, after: `${before}\nتازه` }));
+  const b = box.querySelector(".k-diff__expand");
+  b.focus();
+  await act(async () => b.click());
+  assert.equal(document.activeElement, box.querySelector(".k-diff__body"));
+  await act(async () => root.unmount());
+  ({ box, root } = await mount(h(K.MonthPicker, { defaultValue: { year: 1405, month: 12 }, max: { year: 1405, month: 12 } })));
+  const m = box.querySelector('[data-month="12"]');
+  m.focus();
+  await act(async () => m.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true })));
+  assert.equal(document.activeElement.dataset.month, "12");
+  assert.equal(document.activeElement.disabled, false);
+  await act(async () => root.unmount());
+});

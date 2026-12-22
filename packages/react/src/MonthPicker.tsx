@@ -90,6 +90,9 @@ function MonthPickerView({ value, defaultValue = null, onChange, min, max, digit
     else if (e.key === "End") idx = year * 12 + 11;
     else return;
     e.preventDefault();
+    // ماه بیرون از min و max غیرفعال است و فوکوس نمی‌گیرد؛ حرکت در مرز می‌ایستد
+    if (max) idx = Math.min(idx, max.year * 12 + max.month - 1);
+    if (min) idx = Math.max(idx, min.year * 12 + min.month - 1);
     moveTo(Math.floor(idx / 12), (idx % 12) + 1);
   };
 

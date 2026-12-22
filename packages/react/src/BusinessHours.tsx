@@ -8,6 +8,7 @@ import { faBusinessHours, faCommon } from "@kashi-ui/persian";
 import { TimeInput } from "./TimeInput.js";
 import { toFaDigits } from "@kashi-ui/persian";
 import { ClockBoundary } from "./ClockBoundary.js";
+import { useHeldFocus } from "./utils.js";
 
 export interface WeekdayPickerProps {
   /** روزهای انتخاب‌شده؛ ۰ شنبه … ۶ جمعه */
@@ -82,6 +83,7 @@ function BusinessHoursView({
   const [inner, setInner] = useState<WeekHours>(() => defaultValue ?? defaultWeekHours());
   const week = value ?? inner;
   const legendId = useId();
+  const root = useHeldFocus<HTMLFieldSetElement>();
   const valid = week.every((d) => invalidRanges(d).length === 0);
 
   const commit = (next: WeekHours) => {
@@ -93,7 +95,7 @@ function BusinessHoursView({
   const open = isOpenAt(week, now ?? new Date());
 
   return (
-    <fieldset className={cx("k-hours", className)} disabled={disabled} aria-labelledby={legendId}>
+    <fieldset ref={root} className={cx("k-hours", className)} disabled={disabled} aria-labelledby={legendId}>
       <legend id={legendId} className="k-hours__legend">{label ?? B.label}</legend>
       <div className="k-hours__days">
         {week.map((day, i) => {

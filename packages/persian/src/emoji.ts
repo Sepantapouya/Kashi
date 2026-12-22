@@ -466,7 +466,7 @@ export const EMOJI_CATEGORIES: EmojiCategory[] = ["smileys", "people", "nature",
  * نتیجه به ترتیب نزدیکی است (شروع نام، شروع واژه، بعد هر جای متن).
  */
 export function searchEmoji(query: string, list: EmojiItem[] = emojiList()): EmojiItem[] {
-  const q = normalizeForSearch(query.trim());
+  const q = normalizeForSearch((query ?? "").trim());
   if (!q) return list;
   const scored: [EmojiItem, number][] = [];
   for (const it of list) {

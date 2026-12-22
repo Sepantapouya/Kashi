@@ -282,6 +282,10 @@ export class KashiMonthPicker extends HTMLBase {
       else if (e.key === "End") idx = this.year * 12 + 11;
       else return;
       e.preventDefault();
+      // ماه بیرون از min و max غیرفعال است و فوکوس نمی‌گیرد؛ حرکت در مرز می‌ایستد
+      const min = this.parse(this.getAttribute("min")), max = this.parse(this.getAttribute("max"));
+      if (max) idx = Math.min(idx, max.year * 12 + max.month - 1);
+      if (min) idx = Math.max(idx, min.year * 12 + min.month - 1);
       this.year = Math.floor(idx / 12);
       this.focusMonth = (idx % 12) + 1;
       this.render(true);

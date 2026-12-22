@@ -1,11 +1,12 @@
 "use client";
 
-import { forwardRef, useMemo, useState } from "react";
+import { forwardRef, useMemo, useRef, useState } from "react";
 import { fixPersianText, toFaDigits } from "@kashi-ui/persian";
 import { Button } from "./Button.js";
 import { Textarea, type TextareaProps } from "./Input.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTextFix } from "@kashi-ui/persian";
+import { mergeRefs } from "./utils.js";
 
 type Base = Omit<TextareaProps, "value" | "defaultValue" | "onChange">;
 
@@ -33,6 +34,9 @@ export const PersianTextarea = forwardRef<HTMLTextAreaElement, PersianTextareaPr
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;
   const result = useMemo(() => fixPersianText(current, { digits: fixDigits }), [current, fixDigits]);
+  // دکمهٔ «اصلاح» پس از زدن می‌رود؛ فوکوس به متن برمی‌گردد
+  const field = useRef<HTMLTextAreaElement>(null);
+  const mergedRef = useMemo(() => mergeRefs(ref, field), [ref]);
   const update = (next: string) => {
     if (value === undefined) setInner(next);
     onValueChange?.(next);
@@ -44,7 +48,7 @@ export const PersianTextarea = forwardRef<HTMLTextAreaElement, PersianTextareaPr
 
   return (
     <Textarea
-      ref={ref}
+      ref={mergedRef}
       value={current}
       onChange={(e) => update(e.target.value)}
       onBlur={(e) => {
@@ -55,7 +59,7 @@ export const PersianTextarea = forwardRef<HTMLTextAreaElement, PersianTextareaPr
         current.trim() ? (
           <span className="k-textfix" data-state={result.count ? "fix" : "clean"}>
             <span className="k-textfix__text">{result.count ? M.textFix.count(n(result.count), summary) : clean}</span>
-            {result.count > 0 && <Button size="xs" variant="tertiary" onClick={() => update(result.text)}>{fix}</Button>}
+            {result.count > 0 && <Button size="xs" variant="tertiary" onClick={() => { update(result.text); field.current?.focus(); }}>{fix}</Button>}
           </span>
         ) : hint
       }

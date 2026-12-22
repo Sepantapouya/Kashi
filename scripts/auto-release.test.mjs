@@ -28,6 +28,15 @@ test("changelog keeps earlier automatic patches and the hand-written text", () =
   assert.equal(mergeChangelog(main, "", "0.2.0", ["ignored"]), main);
 });
 
+test("changelog: «Unreleased» becomes the notes of the new version, once", () => {
+  const repo = "## Unreleased\n\n- Fixed by hand.\n\n## 0.2.0\n\n- Old.\n";
+  const first = mergeChangelog(repo, "## 0.2.0\n\n- Old.\n", "0.2.1", ["fix: commit subject"]);
+  assert.equal(first, "## 0.2.1\n\n- Fixed by hand.\n\n## 0.2.0\n\n- Old.\n");
+  // متن در مخزن مانده و پیش‌تر در 0.2.1 منتشر شده است
+  const second = mergeChangelog(repo, first, "0.2.2", ["fix: next"]);
+  assert.equal(second, "## 0.2.2\n\n- fix: next\n\n## 0.2.1\n\n- Fixed by hand.\n\n## 0.2.0\n\n- Old.\n");
+});
+
 test("vsix digest ignores version, manifest and changelog, but not content", () => {
   const vsix = (version, code, extra = {}) => vsixDigest({ "extension/package.json": Buffer.from(JSON.stringify({ name: "k", version })), "extension/src/a.js": Buffer.from(code), ...extra });
   assert.equal(vsix("0.1.0", "a"), vsix("0.1.1", "a", { "extension.vsixmanifest": Buffer.from("x"), "extension/changelog.md": Buffer.from("y") }));

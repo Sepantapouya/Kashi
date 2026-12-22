@@ -10,14 +10,22 @@ export interface GithubStats {
 
 export const faNum = (n: number) => n.toLocaleString("fa-IR");
 
-/** موقع بیلد؛ اگر شبکه نبود، صفحه بدون عدد اولیه ساخته می‌شود و مرورگر پرش می‌کند */
-export async function fetchStats(): Promise<GithubStats | null> {
-  try {
-    const r = await fetch(STATS_URL, { signal: AbortSignal.timeout(4000) });
-    return r.ok ? await r.json() : null;
-  } catch {
+/**
+ * موقع بیلد؛ اگر شبکه نبود، صفحه بدون عدد اولیه ساخته می‌شود و مرورگر پرش می‌کند.
+ * صفحهٔ انگلیسی نسخهٔ جدایی از این فایل دارد، پس پاسخ در globalThis مشترک است: دو صفحه همیشه یک عدد و یک نمودار دارند
+ * (وگرنه یک قطعی کوتاه فقط یکی را خالی می‌گذاشت و بررسی «چیدمان دو زبان یکی است» می‌افتاد).
+ */
+export function fetchStats(): Promise<GithubStats | null> {
+  const shared = globalThis as { __kashiStats?: Promise<GithubStats | null> };
+  return (shared.__kashiStats ??= (async () => {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const r = await fetch(STATS_URL, { signal: AbortSignal.timeout(4000) });
+        if (r.ok) return await r.json();
+      } catch { /* دوباره */ }
+    }
     return null;
-  }
+  })());
 }
 
 /** نمودار کلون روزانه به شکل SVG؛ محور زمان از راست به چپ مثل متن فارسی */
@@ -33,7 +41,7 @@ export function clonesChart(daily: Record<string, { count: number; uniques: numb
   const y = (v: number) => pad.t + (1 - v / max) * (h - pad.t - pad.b);
   const line = (k: "count" | "uniques") => days.map((d, i) => `${i ? "L" : "M"}${x(i).toFixed(1)} ${y(daily![d][k]).toFixed(1)}`).join(" ");
   const base = h - pad.b;
-  const label = (d: string) => new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric", month: "short" }).format(new Date(d));
+  const label = (d: string) => new Intl.DateTimeFormat("fa-IR-u-ca-persian", { day: "numeric", month: "short", timeZone: "UTC" }).format(new Date(d));
   const every = Math.ceil(days.length / 7);
   return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" role="img" aria-label="کلون روزانهٔ مخزن، بیشترین ${faNum(max)} در روز">
 <defs><linearGradient id="gh-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></linearGradient></defs>

@@ -53,6 +53,12 @@
 [data-kashi-sheet] :is([role="option"], [role^="menuitem"]) { min-block-size: 3rem; }
 [data-kashi-sheet] :is([role="listbox"], [role="menu"]) { max-block-size: none; }
 
+/* با «کاهش حرکت»، base.css مدت همهٔ گذارها را 0.01ms می‌کند و عنصر بی‌transition هم گذار می‌گیرد؛
+ * بدون این، برگه یک فریم با اندازهٔ پنجرهٔ دسکتاپ (گزینهٔ ۴۰ پیکسلی) دیده می‌شد */
+@media (prefers-reduced-motion: reduce) {
+  [data-kashi-sheet], [data-kashi-sheet] * { transition-property: none !important; }
+}
+
 /* صفحهٔ زیر برگه اسکرول نمی‌شود */
 html:has(.k-popup-sheet-scrim:popover-open) { overflow: hidden; }
 

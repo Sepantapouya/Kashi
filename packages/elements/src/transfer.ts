@@ -148,11 +148,14 @@ export class KashiTransferList extends HTMLBase {
       const ul = panel.querySelector<HTMLElement>('[role="listbox"]')!;
       ul.addEventListener("keydown", (e) => this.onKey(s, e));
       ul.addEventListener("focus", () => {
-        const list = this.visible(s);
-        if (!this.sides[s].active && list[0]) {
-          this.sides[s].active = list[0].key;
-          this.refresh(s, '[role="listbox"]');
-        }
+        const first = this.visible(s)[0];
+        if (this.sides[s].active || !first) return;
+        this.sides[s].active = first.key;
+        // بی‌بازسازی: اگر فهرست وسط فشردن موس از نو ساخته شود، مورد زیر نشانگر می‌رود و اولین کلیک گم می‌شود
+        const li = ul.querySelector<HTMLElement>('[role="option"]');
+        if (!li) return;
+        li.setAttribute("data-active", "");
+        ul.setAttribute("aria-activedescendant", li.id);
       });
       ul.addEventListener("click", (e) => {
         const li = (e.target as Element).closest<HTMLElement>('[role="option"]');

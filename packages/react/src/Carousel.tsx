@@ -4,6 +4,7 @@ import { Children, useEffect, useId, useRef, useState, type CSSProperties, type 
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCarousel, faCommon } from "@kashi-ui/persian";
+import { useHeldFocus } from "./utils.js";
 
 export interface CarouselProps {
   /** هر فرزند یک اسلاید */
@@ -97,6 +98,7 @@ export function Carousel({
   const fade = effect === "fade";
   const perView = fade ? 1 : perViewProp;
   const slides = Children.toArray(children);
+  const root = useHeldFocus<HTMLElement>();
   const track = useRef<HTMLDivElement>(null);
   const thumbs = useRef<HTMLDivElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
@@ -195,6 +197,7 @@ export function Carousel({
 
   return (
     <section
+      ref={root}
       className={cx("k-carousel", fade && "k-carousel--fade", className)}
       aria-roledescription={M.carousel.slider}
       aria-label={label}

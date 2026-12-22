@@ -11,7 +11,7 @@ export interface NormalizeOptions {
  * و جمع کردن فاصله‌ها و نیم‌فاصله‌های تکراری.
  */
 export function normalizePersian(text: string, { digits }: NormalizeOptions = {}): string {
-  let out = text
+  let out = (text ?? "")
     .replace(/[يى]/g, "ی")
     .replace(/ك/g, "ک")
     .replace(/ة/g, "ه")
@@ -53,6 +53,7 @@ function faNumber(d: string): string {
  * ارقام لاتین داخل متن فارسی و فاصلهٔ اضافهٔ پیش از علامت‌ها.
  */
 export function fixPersianText(text: string, { digits = true }: { digits?: boolean } = {}): FixPersianResult {
+  text ??= "";
   const fixes = { arabic: 0, zwnj: 0, punctuation: 0, digits: 0, spacing: 0 };
   const sub = (s: string, re: RegExp, to: string | ((...m: string[]) => string), key: keyof typeof fixes) =>
     s.replace(re, (...m) => {

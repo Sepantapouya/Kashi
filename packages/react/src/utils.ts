@@ -216,15 +216,51 @@ export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 export const headingTag = (level: number | undefined, fallback: HeadingLevel, depth = 0) =>
   `h${Math.min(6, Math.max(1, Math.round(level ?? fallback) + depth))}` as "h2";
 
+const FOCUSABLE = 'button:not(:disabled):not([tabindex="-1"]), input:not(:disabled):not([type="hidden"]), select:not(:disabled), textarea:not(:disabled), a[href], [tabindex="0"]';
+
 /**
- * دکمهٔ «قبلی» یا «بعدی» که با رسیدن به مرز غیرفعال می‌شود فوکوس را گم می‌کند و کاربر صفحه‌کلید به اول صفحه پرت می‌شود.
- * این ref روی ظرف گذاشته می‌شود و در آن حالت فوکوس را به اولین عنصر selector می‌برد.
+ * دکمه‌ای که با زدن خودش غیرفعال می‌شود («بعدی» در آخرین صفحه) یا از صفحه می‌رود («حذف این بازه») فوکوس را گم می‌کند و کاربر
+ * صفحه‌کلید به اول صفحه پرت می‌شود. این ref روی ظرف گذاشته می‌شود و در آن حالت فوکوس را به selector، یا بدون آن به نزدیک‌ترین
+ * کنترل فعال می‌برد. فقط در پی کلیک یا Enter خود کاربر؛ تغییر داده از بیرون فوکوس را نمی‌گیرد.
  */
-export function useHeldFocus<T extends HTMLElement>(selector: string) {
+export function useHeldFocus<T extends HTMLElement>(selector?: string) {
   const root = useRef<T>(null);
+  /** دکمهٔ زده‌شده و ظرف‌هایش از نزدیک به دور؛ پس از حذف دکمه هنوز می‌دانیم کجا بود */
+  const pressed = useRef<{ el: HTMLElement; parents: HTMLElement[] } | null>(null);
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let timer: ReturnType<typeof setTimeout>;
+    const onClick = () => {
+      const active = document.activeElement as HTMLElement | null;
+      if (!active || active === el || !el.contains(active)) return;
+      const parents: HTMLElement[] = [];
+      for (let p = active.parentElement; p; p = p === el ? null : p.parentElement) parents.push(p);
+      pressed.current = { el: active, parents };
+      clearTimeout(timer);
+      timer = setTimeout(() => { pressed.current = null; });
+    };
+    el.addEventListener("click", onClick, true);
+    return () => {
+      clearTimeout(timer);
+      el.removeEventListener("click", onClick, true);
+    };
+  }, []);
   useIsomorphicLayoutEffect(() => {
-    const held = document.activeElement as HTMLButtonElement | null;
-    if (held?.disabled && root.current?.contains(held)) root.current.querySelector<HTMLElement>(selector)?.focus();
+    const el = root.current;
+    const active = document.activeElement as HTMLButtonElement | null;
+    if (!el) return;
+    const gone = pressed.current && !pressed.current.el.isConnected && (!active || active === document.body);
+    if (!gone && !(active?.disabled && el.contains(active))) return;
+    const parents: HTMLElement[] = gone ? pressed.current!.parents : [];
+    if (!gone) for (let p = active!.parentElement; p; p = p === el ? null : p.parentElement) parents.push(p);
+    pressed.current = null;
+    const next = selector ? el.querySelector<HTMLElement>(selector) : null;
+    if (next) return next.focus({ preventScroll: true });
+    for (const p of parents) {
+      const near = p.isConnected && p.querySelector<HTMLElement>(FOCUSABLE);
+      if (near) return near.focus();
+    }
   });
   return root;
 }

@@ -65,10 +65,12 @@ function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, 
   const list = tab === "unread" ? items.filter((x) => !x.read) : items;
   const ref = now ?? new Date();
   const today = day(ref);
+  // روز تغییر ساعت ۲۳ یا ۲۵ ساعت است؛ «دیروز» از تقویم می‌آید، نه از کم کردن ۲۴ ساعت
+  const yesterday = new Date(ref.getFullYear(), ref.getMonth(), ref.getDate() - 1).getTime();
   const groups: [string, NotificationItem[]][] = [[N.today, []], [N.yesterday, []], [N.earlier, []]];
   for (const it of [...list].sort((a, b) => ms(b.time) - ms(a.time))) {
     const d = validDate(it.time) ? day(it.time) : 0;
-    groups[d >= today ? 0 : d >= today - 86_400_000 ? 1 : 2][1].push(it);
+    groups[d >= today ? 0 : d >= yesterday ? 1 : 2][1].push(it);
   }
 
   return (

@@ -15,7 +15,7 @@ const toEn = new Map<string, string>();
  */
 export function fixKeyboardLayout(text: string, to: "fa" | "en" = "fa"): string {
   const map = to === "fa" ? toFa : toEn;
-  return [...text].map((ch) => map.get(to === "fa" && ch !== "C" && ch !== "H" ? ch.toLowerCase() : ch) ?? ch).join("");
+  return [...(text ?? "")].map((ch) => map.get(to === "fa" && ch !== "C" && ch !== "H" ? ch.toLowerCase() : ch) ?? ch).join("");
 }
 
 /**
@@ -23,7 +23,7 @@ export function fixKeyboardLayout(text: string, to: "fa" | "en" = "fa"): string 
  * حدسی است، نه قطعی: کلمه‌های بدون حرف صدادار یا با علامت‌هایی مثل ; و ' و [ در وسط کلمه مشکوک‌اند.
  */
 export function looksLikeWrongLayout(text: string): boolean {
-  const t = text.trim();
+  const t = (text ?? "").trim();
   if (!t || /[\u0600-\u06FF]/.test(t) || !/[a-z]/i.test(t)) return false;
   const words = t.split(/\s+/).filter((w) => /[a-z]/i.test(w));
   const suspicious = words.filter((w) => /[a-z][;'[\],\\]|[;'[\],\\][a-z]/i.test(w) || (w.length >= 3 && !/[aeiouy]/i.test(w)));
