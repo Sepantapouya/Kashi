@@ -1,5 +1,28 @@
 # @kashi-ui/elements
 
+## 2.38.0
+
+### Minor Changes
+
+- a52788f: پنجره‌های بازشونده در گوشی برگهٔ پایین صفحه می‌شوند.
+  
+  در صفحهٔ باریک (۴۰rem و کمتر)، فهرست `Select`، تقویم `DatePicker` و `DateRangePicker`، ساعت `TimePicker`، `DropdownMenu`، `Popover` و `NotificationCenter` (و وب کامپوننت‌های همین‌ها) از پایین صفحه با پهنای کامل باز می‌شوند:
+  
+  - گزینه‌ها دست‌کم ۴۸ پیکسل ارتفاع دارند تا انگشت گزینهٔ کناری را نزند؛
+  - پرده‌ای تیره پشت برگه لمس را می‌گیرد، پنجره را می‌بندد و فوکوس را به فیلد برمی‌گرداند. لمس به دکمهٔ زیر پرده نمی‌رسد؛
+  - صفحهٔ زیر برگه اسکرول نمی‌شود و فاصلهٔ امن پایین گوشی رعایت می‌شود.
+  
+  در دسکتاپ چیزی عوض نمی‌شود. `data-k-sheet="never"` روی هر والد این رفتار را خاموش می‌کند و `"always"` همیشه روشنش می‌کند. برای پنجره‌های خودتان `openAsSheet` و `closeSheet` از `@kashi-ui/react` و `@kashi-ui/elements` export شده‌اند.
+  
+  راهنما: /docs/mobile/
+
+### Patch Changes
+
+- Updated dependencies [a52788f]
+  - @kashi-ui/css@2.38.0
+  - @kashi-ui/bank-logos@2.38.0
+  - @kashi-ui/persian@2.38.0
+
 ## 2.37.2
 
 ### Patch Changes

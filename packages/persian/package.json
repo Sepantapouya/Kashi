@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/persian",
-  "version": "2.37.2",
+  "version": "2.38.0",
   "description": "ابزارهای فارسی کاشی: تاریخ شمسی، اعتبارسنجی کد ملی و شماره کارت، ارقام فارسی",
   "type": "module",
   "main": "./dist/index.js",
