@@ -4,7 +4,6 @@ import Header from "../components/Header.astro";
 import Sidebar from "../components/Sidebar.astro";
 import Toc from "../components/Toc.astro";
 import Footer from "../components/Footer.astro";
-import Tile3D from "../components/Tile3D.astro";
 import PageInstall from "../components/PageInstall.astro";
 import ElementSection from "../components/ElementSection.astro";
 import UsageSection from "../components/UsageSection.astro";
@@ -69,12 +68,11 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
   <div class="read-progress" aria-hidden="true"></div>
 
   <div class="docs">
-    <div class="floor3d" aria-hidden="true"></div>
     <aside class="docs__sidebar"><Sidebar /></aside>
     <main id="main" class="docs__main" tabindex="-1">
       <article class="prose">
         <header class="page-head">
-          <Tile3D size={150} class="page-head__art" />
+          <canvas class="head-wall" data-wall="head" data-tile="44" aria-hidden="true"></canvas>
           <div class="page-head__top">
             <nav class="k-breadcrumb crumbs" aria-label="مسیر صفحه">
               <ol>

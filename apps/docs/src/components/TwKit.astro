@@ -18,8 +18,7 @@ const palettes = Object.entries(tw.palette as Record<string, string[]>).sort(([a
 const steps = palettes[0][1];
 ---
 {part === "hero" && (
-  <section class="tw-hero" aria-label="معرفی">
-    <div class="tw-hero__glow" aria-hidden="true"></div>
+  <section class="tw-hero glazed" aria-label="معرفی">
     <div class="tw-hero__copy">
       <span class="tw-eyebrow"><span class="tw-eyebrow__mark" aria-hidden="true">~</span>پکیج تازه · <bdi dir="ltr">v{twPkg.version}</bdi></span>
       <p class="tw-hero__title">توکن‌های کاشی، <span>به زبان Tailwind.</span></p>
@@ -157,17 +156,13 @@ const steps = palettes[0][1];
     position: relative; isolation: isolate; overflow: clip;
     display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--k-space-8); align-items: center;
     margin-block: var(--k-space-2) var(--k-space-8); padding: clamp(1.5rem, 3.5vw, 2.5rem) clamp(1.25rem, 3vw, 2.25rem) 0;
-    border: 1px solid var(--k-border-primary); border-radius: var(--k-radius-2xl, var(--k-radius-xl));
-    background: radial-gradient(circle at 1px 1px, var(--k-border-secondary) 1px, transparent 0) 0 0 / 1.25rem 1.25rem, var(--k-bg-secondary);
+    border-radius: var(--k-radius-2xl, var(--k-radius-xl));
   }
-  .tw-hero__glow { position: absolute; inset: -35% auto auto -15%; z-index: -1; inline-size: 34rem; block-size: 26rem; pointer-events: none;
-    background: radial-gradient(closest-side, color-mix(in srgb, #38bdf8 18%, transparent), transparent), radial-gradient(closest-side at 70% 70%, color-mix(in srgb, var(--k-text-brand) 18%, transparent), transparent); filter: blur(6px); }
-  .tw-eyebrow { display: inline-flex; align-items: center; gap: var(--k-space-2); padding: 0.25rem var(--k-space-3) 0.25rem 0.25rem; border: 1px solid color-mix(in srgb, #38bdf8 45%, var(--k-border-secondary)); border-radius: var(--k-radius-full); background: var(--k-bg-primary); color: var(--k-text-secondary); font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); }
-  .tw-eyebrow__mark { display: grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, var(--k-text-brand)); color: #fff; font: 700 0.875rem/1 var(--k-font-mono); }
-  .tw-eyebrow bdi { font-family: var(--k-font-mono); color: var(--k-text-tertiary); }
-  .tw-hero__title { margin: var(--k-space-4) 0 var(--k-space-3); color: var(--k-text-primary); font-size: clamp(1.6rem, 2.8vw, 2.25rem); font-weight: var(--k-weight-bold); line-height: 1.4; text-wrap: balance; }
-  .tw-hero__title span { background: linear-gradient(90deg, #38bdf8, var(--k-text-brand)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .tw-hero__text { margin: 0; color: var(--k-text-tertiary); line-height: 1.95; }
+  .tw-eyebrow { display: inline-flex; align-items: center; gap: var(--k-space-2); color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+  .tw-eyebrow__mark { display: grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; clip-path: var(--khatam); background: var(--k-bg-brand); color: var(--k-text-on-brand); font: 700 0.875rem/1 var(--k-font-mono); }
+  .tw-eyebrow bdi { font-family: var(--k-font-mono); }
+  .tw-hero__title { margin: var(--k-space-4) 0 var(--k-space-3); color: var(--k-text-primary); font-size: clamp(1.7rem, 3vw, 2.5rem); font-weight: var(--k-weight-black); line-height: 1.4; text-wrap: balance; }
+  .tw-hero__text { margin: 0; color: var(--k-text-secondary); line-height: 1.95; }
   .tw-cmd { display: flex; align-items: center; gap: var(--k-space-2); margin-block-start: var(--k-space-6); padding: var(--k-space-1) var(--k-space-1) var(--k-space-1) var(--k-space-4); border: 1px solid var(--k-border-primary); border-radius: var(--k-radius-md); background: var(--k-bg-primary); box-shadow: var(--k-shadow-sm); font: 600 0.875rem var(--k-font-mono); }
   .tw-cmd > span { color: var(--k-text-brand); }
   .tw-cmd code { flex: 1; min-inline-size: 0; padding: 0; border: 0; background: none; color: var(--k-text-primary); font-size: inherit; }
@@ -196,7 +191,7 @@ const steps = palettes[0][1];
   .tw-preview__bar { block-size: 6px; border-radius: var(--k-radius-full); background: var(--k-bg-tertiary); overflow: hidden; }
   .tw-preview__bar i { display: block; inline-size: 68%; block-size: 100%; border-radius: inherit; background: var(--k-bg-brand); }
   .tw-preview__foot { display: flex; gap: var(--k-space-2); }
-  .tw-preview__note { margin: var(--k-space-2) 0 0; color: var(--k-text-quaternary); font-size: var(--k-text-xs); }
+  .tw-preview__note { margin: var(--k-space-2) 0 0; color: var(--k-text-secondary); font-size: var(--k-text-xs); }
 
   .tw-stats { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: var(--k-space-2) calc(clamp(1.25rem, 3vw, 2.25rem) * -1) 0; border-block-start: 1px solid var(--k-border-secondary); background: var(--k-bg-primary); }
   .tw-stats > div { padding: var(--k-space-4) var(--k-space-5); }

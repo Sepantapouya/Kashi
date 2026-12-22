@@ -1,4 +1,4 @@
-// دیوار کاشی صفحهٔ اصلی: شمسه و چلیپا روی canvas، با همان هندسهٔ لوگوی کاشی.
+// دیوار کاشی: شمسه و چلیپا روی canvas، با همان هندسهٔ لوگوی کاشی.
 // رنگ‌ها از متغیرهای تم خوانده می‌شوند، پس با رنگ برند و تم تیره یا روشن عوض می‌شوند.
 // حرکت فقط در پاسخ به چیزی است (دیده شدن، نشانگر، کلیک، تغییر رنگ)؛ وقتی چیزی تکان نمی‌خورد هیچ فریمی کشیده نمی‌شود.
 
@@ -117,7 +117,13 @@ export function glazeWall(canvas: HTMLCanvasElement) {
 
   /** کجا کاشی هست: سمت متن خالی می‌ماند و لبه تکه‌تکه تمام می‌شود، مثل دیواری که هنوز چیده می‌شود */
   function presence(x: number, y: number) {
-    if (mode === "frame") return 1;
+    if (mode === "frame" || mode === "band") return 1;
+    // ۴۰۴: وسط دیوار خالی است، جای همان کاشی گم‌شده
+    if (mode === "gap") return smooth(0.85, 1.3, Math.hypot((x - W / 2) / Math.min(W * 0.42, 440), (y - H / 2) / (H * 0.4)));
+    if (mode === "head") {
+      const e = rtl ? 1 - x / W : x / W;
+      return smooth(0.08, 0.8, e) * (1 - smooth(0.5, 0.98, y / H));
+    }
     if (W < 1024) return 1 - smooth(0.5, 0.95, y / H);
     const u = rtl ? 1 - x / W : x / W;
     return smooth(0.45, 0.7, u) * (1 - smooth(0.66, 0.98, y / H));
@@ -129,11 +135,11 @@ export function glazeWall(canvas: HTMLCanvasElement) {
     if (!W || !H) return;
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-    s = Math.round(Math.min(112, Math.max(58, W / 13)));
+    s = Number(canvas.dataset.tile) || Math.round(Math.min(112, Math.max(58, W / 13)));
     const gap = Math.max(1.2, s * 0.022);
     const star = starPath(s / 2 - gap), heart = starPath(s * 0.19);
     const cross = crossPath(s, 1 - (gap * 2.6) / s), crossHeart = starPath(s * 0.105);
-    const ox = (W % s) / 2, oy = mode === "frame" ? (H % s) / 2 : s * 0.12;
+    const ox = (W % s) / 2, oy = mode === "band" ? H / 2 : mode === "frame" ? (H % s) / 2 : s * 0.12;
     tiles = [];
     for (let j = -1; j <= H / s + 1; j++) for (let i = -1; i <= W / s + 1; i++) for (const isStar of [true, false]) {
       const x = ox + i * s + (isStar ? 0 : s / 2), y = oy + j * s + (isStar ? 0 : s / 2);
@@ -238,7 +244,7 @@ export function glazeWall(canvas: HTMLCanvasElement) {
     if (started) { cancelAnimationFrame(raf); raf = 0; draw(performance.now()); }
   }).observe(canvas);
 
-  const area = canvas.parentElement!;
+  const area = canvas.closest<HTMLElement>("[data-wall-area]") ?? canvas.parentElement!;
   if (matchMedia("(pointer: fine)").matches && !calm.matches) {
     area.addEventListener("pointermove", (e) => {
       const r = canvas.getBoundingClientRect();

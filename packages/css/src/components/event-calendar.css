@@ -29,7 +29,7 @@
 .k-evcal__day:first-child { border-inline-start: 0; }
 .k-evcal__week:last-child .k-evcal__day { border-block-end: 0; }
 .k-evcal__day[data-outside] { background: var(--k-bg-secondary); }
-.k-evcal__day[data-outside] .k-evcal__date { color: var(--k-text-quaternary); }
+.k-evcal__day[data-outside] .k-evcal__date { color: var(--k-text-tertiary); }
 .k-evcal__day:hover { background: var(--k-bg-hover); }
 .k-evcal__day:focus-visible { box-shadow: inset var(--k-ring-brand); }
 .k-evcal__day[aria-selected="true"] { background: var(--k-bg-brand-subtle); }
@@ -86,14 +86,19 @@
 .k-evcal__wk-label { padding: var(--k-space-1); border-block-end: 1px solid var(--_line); color: var(--k-text-tertiary); font-size: var(--k-text-xs); text-align: center; }
 .k-evcal__wk-body { position: relative; display: contents; }
 .k-evcal__hours { display: grid; grid-auto-rows: var(--k-evcal-hour, var(--k-evcal-hour-default)); }
-.k-evcal__hour { padding-inline: var(--k-space-1); color: var(--k-text-quaternary); font-size: var(--k-text-xs); translate: 0 -0.6em; text-align: center; }
+.k-evcal__hour { padding-inline: var(--k-space-1); color: var(--k-text-tertiary); font-size: var(--k-text-xs); translate: 0 -0.6em; text-align: center; }
 .k-evcal__col { position: relative; border-inline-start: 1px solid var(--_line); background-image: repeating-linear-gradient(to bottom, var(--_line) 0 1px, transparent 1px var(--k-evcal-hour, var(--k-evcal-hour-default))); }
 .k-evcal__col .k-evcal__event { position: absolute; inset-inline: 2px; inline-size: auto; white-space: normal; }
 
 @container (max-width: 40rem) {
   .k-evcal__day { min-block-size: 4rem; }
   .k-evcal__event-label { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
-  .k-evcal__event { block-size: 6px; padding: 0; border-inline-start-width: 0; background: var(--_ev-fg, var(--k-text-brand)); }
+  /* در عرض کم رویداد فقط یک نوار رنگی است؛ ساعت در نوار ۶ پیکسلی جا نمی‌شود */
+  .k-evcal__event-time { display: none; }
+  /* نوار دیده‌شده ۶ پیکسل است ولی جای لمس ۲۴ پیکسل (WCAG 2.5.8) */
+  .k-evcal__event { display: grid; align-items: center; block-size: 1.5rem; padding: 0; border-inline-start-width: 0; background: none; }
+  .k-evcal__event::before { content: ""; block-size: 6px; border-radius: var(--k-radius-full); background: var(--_ev-fg, var(--k-text-brand)); }
+  .k-evcal__col .k-evcal__event::before { block-size: 100%; border-radius: inherit; }
 }
 
 @media (forced-colors: active) {
