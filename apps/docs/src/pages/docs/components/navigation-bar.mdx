@@ -1,0 +1,68 @@
+---
+layout: ../../../layouts/Docs.astro
+title: نوار پیمایش پایین
+description: "سه تا پنج مقصد اصلی اپ در پایین گوشی، در دسترس شست؛ با شمارنده، آیکون فعال و فاصلهٔ امن آیفون."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { NavigationBarDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { NavigationBar } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<NavigationBar
+  fixed
+  mobileOnly
+  value={page}
+  onChange={setPage}
+  items={[
+    { value: "home", label: "خانه", icon: <HomeIcon />, activeIcon: <HomeFilledIcon />, href: "/" },
+    { value: "search", label: "جستجو", icon: <SearchIcon />, href: "/search" },
+    { value: "cart", label: "سبد خرید", icon: <CartIcon />, badge: 3, href: "/cart" },
+    { value: "me", label: "حساب من", icon: <UserIcon />, badge: true, href: "/me" },
+  ]}
+/>`}>
+  <NavigationBarDemo client:load />
+</Demo>
+
+## فقط متن مقصد فعال
+
+با `labels="selected"` فقط مقصد فعال متن دارد و با `"never"` هیچ‌کدام. صفحه‌خوان در هر سه حالت نام مقصد را می‌خواند، ولی متن دیده‌شده برای بیشتر کاربران روشن‌تر است؛ پیش‌فرض را عوض نکنید مگر جا نباشد.
+
+<Demo html={false} code={`<NavigationBar labels="selected" items={items} />`}>
+  <NavigationBarDemo labels="selected" client:load />
+</Demo>
+
+## چسبیده به پایین صفحه
+
+`fixed` نوار را پایین صفحه نگه می‌دارد و `mobileOnly` از پهنای ۴۸rem به بالا پنهانش می‌کند؛ در دسکتاپ [نوار ناوبری](/docs/components/navbar/) یا [سایدبار](/docs/components/side-nav/) بگذارید. دو کار با شماست:
+
+- به انتهای محتوا به‌اندازهٔ نوار فاصله بدهید: `padding-block-end: calc(4rem + env(safe-area-inset-bottom))`.
+- برای آیفون، `viewport-fit=cover` را به متای viewport اضافه کنید تا نوار بالای خط خانه بنشیند.
+
+[دکمهٔ شناور](/docs/components/fab/) ثابت خودش بالای این نوار می‌نشیند.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["items", "NavigationBarItem[]", "", "{ value, label, icon, activeIcon?, href?, badge?, disabled? }"],
+  ["value / defaultValue", "string", "مقصد اول", "مقصد فعال"],
+  ["onChange", "(value) => void", "", "با زدن هر مقصد"],
+  ["labels", '"always" | "selected" | "never"', '"always"', "متن کنار آیکون"],
+  ["fixed", "boolean", "false", "چسبیده به پایین صفحه"],
+  ["mobileOnly", "boolean", "false", "از ۴۸rem به بالا پنهان"],
+  ["linkAs", "ElementType", '"a"', "کامپوننت پیوند مسیریاب، مثل Link در Next.js"],
+  ["aria-label", "string", "پیمایش اصلی", "نام نوار برای صفحه‌خوان"],
+]} />
+
+متغیرهای CSS: `--k-navigation-height`، `--k-navigation-max-width`، `--k-navigation-bg`.
+
+## دسترس‌پذیری
+
+- `nav` نام‌دار با فهرست واقعی است؛ صفحه‌خوان تعداد مقصدها را می‌گوید و مقصد فعال `aria-current="page"` دارد.
+- شمارنده «۳ مورد تازه» خوانده می‌شود، نه فقط «۳».
+- با `href` هر مقصد پیوند واقعی است: باز کردن در زبانهٔ تازه و دکمهٔ برگشت مرورگر کار می‌کنند.
+- این نوار زبانه نیست؛ برای عوض کردن بخشی از همان صفحه از [تب‌ها](/docs/components/tabs/) استفاده کنید.

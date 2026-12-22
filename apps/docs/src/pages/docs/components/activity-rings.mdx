@@ -1,0 +1,44 @@
+---
+layout: ../../../layouts/Docs.astro
+title: حلقه‌های فعالیت
+description: "پیشرفت دو تا چهار هدف هم‌زمان با حلقه‌های هم‌مرکز، مثل قدم، ورزش و آب؛ مقدارها به‌صورت متن هم هستند."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { ActivityRingsDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { ActivityRings } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<ActivityRings
+  aria-label="فعالیت امروز"
+  rings={[
+    { label: "قدم", value: 7400, max: 10000 },
+    { label: "ورزش", value: 25, max: 30, format: (n) => \`\${toFaDigits(n)} دقیقه\` },
+    { label: "آب", value: 4, max: 8, format: (n) => \`\${toFaDigits(n)} لیوان\` },
+  ]}
+/>`}>
+  <ActivityRingsDemo client:load />
+</Demo>
+
+حلقهٔ اول بیرونی‌ترین است؛ مهم‌ترین هدف را اول بگذارید. یک هدف تنها را با [نوار پیشرفت](/docs/components/progress/) حلقه‌ای نشان دهید.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["rings", "ActivityRing[]", "", "{ label, value, max?, color?, format? }؛ یک تا چهار حلقه"],
+  ["aria-label", "string", "پیشرفت", "نام فهرست مقدارها برای صفحه‌خوان"],
+  ["children", "ReactNode", "", "عدد یا آیکون وسط حلقه‌ها"],
+  ["legend", '"side" | "bottom" | "hidden"', '"side"', "جای راهنما؛ hidden فقط برای صفحه‌خوان می‌ماند"],
+  ["size", "string", "10rem", "قطر، هر طول CSS"],
+]} />
+
+متغیر CSS: `--k-activity-size`.
+
+## دسترس‌پذیری
+
+- نمودار برای صفحه‌خوان پنهان است و راهنما فهرست واقعی مقدارهاست: «قدم، ۷٬۴۰۰ از ۱۰٬۰۰۰».
+- حلقه‌ها کنار رنگ، ترتیب و متن هم دارند؛ با `legend="hidden"` مقدارها را جای دیگری در صفحه بنویسید.

@@ -1,0 +1,26 @@
+/* پیوند (Link): پیوند داخل متن یا تنها
+ * <a class="k-link" href="…">شرایط استفاده</a> — k-link--subtle (هم‌رنگ متن) | k-link--standalone (بدون زیرخط تا hover) | --sm | --lg
+ * پیوند داخل متن همیشه زیرخط دارد: تشخیص آن نباید فقط به رنگ باشد (WCAG 1.4.1)
+ */
+.k-link {
+  color: var(--k-text-brand);
+  font-weight: var(--k-weight-medium);
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in srgb, currentcolor 45%, transparent);
+  text-underline-offset: 0.3em;
+  border-radius: var(--k-radius-sm);
+  transition: text-decoration-color var(--k-duration-fast), color var(--k-duration-fast);
+}
+.k-link:hover { text-decoration-color: currentcolor; text-decoration-thickness: 2px; }
+.k-link:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-link--subtle { color: inherit; font-weight: inherit; }
+.k-link--subtle:hover { color: var(--k-text-brand); }
+.k-link--standalone { display: inline-flex; align-items: center; gap: var(--k-space-1); min-block-size: 24px; text-decoration-line: none; }
+.k-link--standalone:hover { text-decoration-line: underline; }
+.k-link--sm { font-size: var(--k-text-sm); }
+.k-link--lg { font-size: var(--k-text-lg); }
+.k-link > svg { inline-size: 1em; block-size: 1em; margin-inline-start: 0.2em; vertical-align: -0.12em; flex-shrink: 0; }
+.k-link--standalone > svg { margin-inline-start: 0; }
+.k-link[aria-disabled="true"] { color: var(--k-text-quaternary); text-decoration-line: none; cursor: not-allowed; }
+@media (forced-colors: active) { .k-link { color: LinkText; } .k-link:focus-visible { outline-color: Highlight; } }

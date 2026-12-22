@@ -1,0 +1,240 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/wheel-picker/anatomy-light.webp",
+  "ratio": "413 / 376",
+  "dark": "/spec/wheel-picker/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "ستون",
+   "box": {
+    "x": 0.6126201104637966,
+    "y": 0.23404255319148937,
+    "w": 0.17432095029129152,
+    "h": 0.5319148936170213
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 200,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "width",
+     "value": 72,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "گزینهٔ وسط",
+   "box": {
+    "x": 0.3970643867746085,
+    "y": 0.44680851063829785,
+    "w": 0.2058712264507831,
+    "h": 0.10638297872340426
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: var(--_h)"
+    },
+    {
+     "k": "font-size",
+     "value": 17,
+     "tokens": [
+      "--k-text-lg"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-lg)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#07080a",
+     "ratio": 18.69
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "نوار انتخاب",
+   "box": {
+    "x": 0.1936899447681017,
+    "y": 0.23404255319148937,
+    "w": 0.6126201104637966,
+    "h": 0.5319148936170213
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 4,
+     "tokens": [
+      "--k-space-1"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1)"
+    },
+    {
+     "k": "padding-inline",
+     "value": 8,
+     "tokens": [
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "padding-inline: var(--k-space-2)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "date",
+   "img": {
+    "light": "/spec/wheel-picker/state-date-light.webp",
+    "dark": "/spec/wheel-picker/state-date-dark.webp"
+   }
+  },
+  {
+   "key": "time",
+   "img": {
+    "light": "/spec/wheel-picker/state-time-light.webp",
+    "dark": "/spec/wheel-picker/state-time-dark.webp"
+   }
+  },
+  {
+   "key": "decimal",
+   "img": {
+    "light": "/spec/wheel-picker/state-decimal-light.webp",
+    "dark": "/spec/wheel-picker/state-decimal-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/wheel-picker/state-focus-light.webp",
+    "dark": "/spec/wheel-picker/state-focus-dark.webp"
+   }
+  },
+  {
+   "key": "disabled",
+   "img": {
+    "light": "/spec/wheel-picker/state-disabled-light.webp",
+    "dark": "/spec/wheel-picker/state-disabled-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "spin",
+   "dur": 5.5,
+   "src": {
+    "light": {
+     "webm": "/spec/wheel-picker/motion-spin-light.webm",
+     "mp4": "/spec/wheel-picker/motion-spin-light.mp4",
+     "poster": "/spec/wheel-picker/motion-spin-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/wheel-picker/motion-spin-dark.webm",
+     "mp4": "/spec/wheel-picker/motion-spin-dark.mp4",
+     "poster": "/spec/wheel-picker/motion-spin-dark.webp"
+    }
+   }
+  },
+  {
+   "key": "keyboard",
+   "dur": 3,
+   "src": {
+    "light": {
+     "webm": "/spec/wheel-picker/motion-keyboard-light.webm",
+     "mp4": "/spec/wheel-picker/motion-keyboard-light.mp4",
+     "poster": "/spec/wheel-picker/motion-keyboard-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/wheel-picker/motion-keyboard-dark.webm",
+     "mp4": "/spec/wheel-picker/motion-keyboard-dark.mp4",
+     "poster": "/spec/wheel-picker/motion-keyboard-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 72,
+   "h": 40
+  }
+ },
+ "bytes": 265816
+}

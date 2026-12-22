@@ -6,9 +6,10 @@ description: فهرستی از عمل‌ها که با یک دکمه باز می
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import { MenuDemo, MenuCheckDemo } from "../../../components/demos";
+import { SubMenuDemo } from "../../../components/demos-mobile";
 
 ```tsx
-import { DropdownMenu, MenuItem, MenuSeparator, MenuLabel } from "@kashi-ui/react";
+import { DropdownMenu, MenuItem, SubMenu, MenuSeparator, MenuLabel } from "@kashi-ui/react";
 ```
 
 ## نمونه
@@ -41,6 +42,28 @@ import { DropdownMenu, MenuItem, MenuSeparator, MenuLabel } from "@kashi-ui/reac
 | <kbd>Esc</kbd> | بستن و برگشت به دکمه |
 | <kbd>Tab</kbd> | بستن و رفتن به عنصر بعدی صفحه |
 
+## زیرمنو
+
+`SubMenu` را داخل منو (یا داخل زیرمنوی دیگر) بگذارید؛ در [منوی راست‌کلیک](/docs/components/context-menu/) هم کار می‌کند. در فارسی به سمت چپ باز می‌شود و اگر جا نباشد سمت دیگر؛ در گوشی روی منوی پدر می‌نشیند. بیشتر از دو سطح نسازید.
+
+<Demo html={false} code={`<DropdownMenu trigger={<Button>سند</Button>}>
+  <MenuItem icon={<EditIcon />} onSelect={rename}>تغییر نام</MenuItem>
+  <SubMenu label="هم‌رسانی" icon={<ShareIcon />}>
+    <MenuItem onSelect={copyLink}>رونوشت پیوند</MenuItem>
+    <SubMenu label="پیام‌رسان‌ها">
+      <MenuItem onSelect={telegram}>تلگرام</MenuItem>
+      <MenuItem onSelect={bale}>بله</MenuItem>
+    </SubMenu>
+  </SubMenu>
+</DropdownMenu>`}>
+  <SubMenuDemo client:load />
+</Demo>
+
+| کلید | عمل |
+|---|---|
+| <kbd>←</kbd> (در چپ‌به‌راست <kbd>→</kbd>)، <kbd>Enter</kbd> یا <kbd>Space</kbd> | باز کردن زیرمنو و رفتن به اولین گزینه |
+| <kbd>→</kbd> (در چپ‌به‌راست <kbd>←</kbd>) یا <kbd>Esc</kbd> | بستن همان زیرمنو و برگشت به گزینه‌اش |
+
 ## گزینه‌های تیک‌دار
 
 برای تنظیماتی مثل نمایش ستون‌ها؛ منو پس از انتخاب باز می‌ماند تا چند گزینه پشت سر هم عوض شوند.
@@ -57,6 +80,7 @@ import { DropdownMenu, MenuItem, MenuSeparator, MenuLabel } from "@kashi-ui/reac
   ["trigger", "ReactElement", "", "دکمهٔ بازکننده (DropdownMenu)"],
   ["label", "string", "متن دکمه", "نام منو برای صفحه‌خوان"],
   ["align", '"start" | "end"', '"start"', "هم‌ترازی با دکمه"],
+  ["side", '"bottom" | "top"', '"bottom"', "بالای دکمه، وقتی دکمه پایین صفحه است"],
   ["onSelect", "() => void", "", "با انتخاب گزینه؛ منو بسته می‌شود (MenuItem)"],
   ["icon / shortcut", "ReactNode / string", "", "آیکون و میان‌بر نمایشی"],
   ["tone", '"default" | "danger"', '"default"', "رنگ قرمز برای عملیات مخرب"],

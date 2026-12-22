@@ -1,0 +1,133 @@
+/* نوار پیمایش پایین (Navigation bar): سه تا پنج مقصد اصلی اپ در گوشی
+ * <nav class="k-navigation" aria-label="پیمایش اصلی"><ul class="k-navigation__list">
+ *   <li><a class="k-navigation__item" href="/" aria-current="page"><span class="k-navigation__icon"><svg/></span><span class="k-navigation__label">خانه</span></a></li>
+ * </ul></nav>
+ * k-navigation--fixed (چسبیده به پایین صفحه) | --mobile (از ۴۸rem به بالا پنهان) | --labels-selected | --labels-none
+ * متغیرها: --k-navigation-height  --k-navigation-max-width  --k-navigation-bg
+ */
+.k-navigation {
+  inline-size: 100%;
+  border-block-start: 1px solid var(--k-border-secondary);
+  background: var(--k-navigation-bg, var(--k-bg-elevated));
+}
+.k-navigation--fixed {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0;
+  z-index: var(--k-z-sticky);
+  /* نوار خانهٔ آیفون روی آیکون‌ها نیفتد؛ صفحه باید viewport-fit=cover داشته باشد */
+  padding-block-end: env(safe-area-inset-bottom);
+}
+.k-navigation__list {
+  display: flex;
+  max-inline-size: var(--k-navigation-max-width, var(--k-navigation-max-width-default));
+  margin: 0;
+  margin-inline: auto;
+  padding: 0;
+  list-style: none;
+}
+.k-navigation__list > li { flex: 1 1 0; min-inline-size: 0; }
+.k-navigation__item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--k-space-1);
+  inline-size: 100%;
+  min-block-size: var(--k-navigation-height, var(--k-navigation-height-default));
+  padding: var(--k-space-1_5) var(--k-space-1);
+  border: 0;
+  background: transparent;
+  color: var(--k-text-tertiary);
+  font: inherit;
+  font-size: var(--k-type-caption-size);
+  font-weight: var(--k-type-caption-weight);
+  line-height: var(--k-type-caption-leading);
+  text-decoration: none;
+  cursor: pointer;
+  outline: none;
+  transition: color var(--k-duration-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.k-navigation__item:hover { color: var(--k-text-primary); }
+.k-navigation__item[aria-current] { color: var(--k-text-brand); font-weight: var(--k-weight-semibold); }
+.k-navigation__item[aria-disabled="true"] { color: var(--k-text-quaternary); cursor: not-allowed; }
+.k-navigation__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-inline-size: 3.5rem;
+  block-size: 1.875rem;
+  border-radius: var(--k-radius-full);
+  isolation: isolate;
+}
+/* قرص پشت آیکون از وسط باز می‌شود */
+.k-navigation__icon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--k-bg-brand-subtle);
+  opacity: 0;
+  scale: 0.5 1;
+  transition: scale var(--k-duration-slow) var(--k-ease-spring), opacity var(--k-duration-fast);
+}
+.k-navigation__item[aria-current] .k-navigation__icon::before { opacity: 1; scale: 1; }
+.k-navigation__item:active:not([aria-disabled="true"]) .k-navigation__icon { scale: 0.94; }
+.k-navigation__item:focus-visible .k-navigation__icon { box-shadow: var(--k-ring-brand); }
+.k-navigation__icon svg { inline-size: 1.375rem; block-size: 1.375rem; }
+.k-navigation__label { max-inline-size: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-navigation__badge {
+  position: absolute;
+  inset-block-start: -0.125rem;
+  inset-inline-start: calc(50% + 0.25rem);
+  display: grid;
+  place-items: center;
+  min-inline-size: 1.125rem;
+  block-size: 1.125rem;
+  padding-inline: var(--k-space-1);
+  border-radius: var(--k-radius-full);
+  background: var(--k-bg-error);
+  color: var(--k-text-on-error);
+  font-size: 0.6875rem;
+  font-weight: var(--k-weight-semibold);
+  line-height: 1;
+  box-shadow: 0 0 0 2px var(--k-navigation-bg, var(--k-bg-elevated));
+}
+.k-navigation__badge--dot { min-inline-size: 0.5rem; inline-size: 0.5rem; block-size: 0.5rem; padding: 0; inset-block-start: 0.125rem; inset-inline-start: calc(50% + 0.5rem); }
+.k-navigation--labels-none .k-navigation__label {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.k-navigation__list > li { position: relative; }
+/* فقط متن مقصد فعال: جای متن همیشه هست و آیکون وسط آن فضا می‌نشیند. با انتخاب، آیکون بالا می‌رود و متن از زیرش می‌آید؛
+ * فقط translate، scale و opacity عوض می‌شوند، پس هیچ مقصدی تکان نمی‌خورد. متن‌های پنهان همچنان برای صفحه‌خوان خوانده می‌شوند */
+.k-navigation--labels-selected { --_lift: calc((var(--k-text-xs) * var(--k-leading-tight) + var(--k-space-1)) / 2); }
+.k-navigation--labels-selected .k-navigation__icon { translate: 0 var(--_lift); transition: translate var(--k-duration-slow) var(--k-ease-spring), scale var(--k-duration-fast); }
+.k-navigation--labels-selected .k-navigation__label {
+  opacity: 0;
+  translate: 0 -0.375rem;
+  scale: 0.8;
+  transform-origin: 50% 0;
+  transition: opacity var(--k-duration-fast), translate var(--k-duration-normal) var(--k-ease-standard), scale var(--k-duration-normal) var(--k-ease-standard);
+}
+.k-navigation--labels-selected .k-navigation__item[aria-current] .k-navigation__icon { translate: 0 0; }
+.k-navigation--labels-selected .k-navigation__item[aria-current] .k-navigation__label {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  transition: opacity var(--k-duration-normal) 60ms, translate var(--k-duration-slow) var(--k-ease-spring) 40ms, scale var(--k-duration-slow) var(--k-ease-spring) 40ms;
+}
+@media (min-width: 48rem) { .k-navigation--mobile { display: none; } }
+@media (prefers-reduced-motion: reduce) { .k-navigation__icon::before, .k-navigation .k-navigation__icon, .k-navigation .k-navigation__item .k-navigation__label { transition: none !important; } }
+@media (forced-colors: active) {
+  .k-navigation { border-color: CanvasText; }
+  .k-navigation__item[aria-current] { color: Highlight; }
+  .k-navigation__item[aria-current] .k-navigation__icon { outline: 2px solid Highlight; }
+  .k-navigation__item:focus-visible { outline: 2px solid Highlight; outline-offset: -4px; }
+  .k-navigation__badge { border: 1px solid CanvasText; }
+}

@@ -58,6 +58,7 @@ tests/visual/  تست‌های تصویری Playwright
 - متن‌ها در `messages.ts` (فارسی و انگلیسی) و یک مورد در `packages/react/test/locale.test.mjs`
 - تست در `packages/react/test/`
 - صفحهٔ MDX در `apps/docs/src/pages/docs/components/`، ورودی در `data/nav.ts`، کارت در گالری (`components/Gallery.astro` و `components/Previews.tsx`) و راهنمای استفاده در `data/guidelines.ts`
+- دستگاه مناسب (گوشی، تبلت، دسکتاپ) در `data/devices.ts`، و سه تب «نمای کلی، مشخصات، دسترس‌پذیری» از `data/specs.ts` و `components/SpecLab.tsx`
 - کامپوننت در کیت فیگما (`apps/figma-plugin/src/`)
 - سقف حجم: `npm run size:update`
 - حالت‌های پرخطر در `apps/docs/src/components/VisualStates.tsx`
@@ -112,7 +113,7 @@ npm run docs        # docs site with live demos
 
 ### A new component is done when it has
 
-React and CSS, fa + en messages and a locale test case, unit tests, an MDX docs page with nav entry, gallery card and usage guideline, a Figma kit component, a size budget (`npm run size:update`), risky states in `VisualStates.tsx`, and a changeset (`npx changeset`).
+React and CSS, fa + en messages and a locale test case, unit tests, an MDX docs page with nav entry, gallery card, usage guideline, device fit (`data/devices.ts`) and the spec and accessibility tabs (`data/specs.ts`, `SpecLab.tsx`), a Figma kit component, a size budget (`npm run size:update`), risky states in `VisualStates.tsx`, and a changeset (`npx changeset`).
 
 ### Before opening a pull request
 

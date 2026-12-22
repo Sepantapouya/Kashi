@@ -1,0 +1,20 @@
+/* برچسب با توضیح (Info label): برچسب فیلد یا متن کوتاه، با دکمهٔ «i» که توضیح را باز می‌کند
+ * <span class="k-info-label"><label class="k-label" for="…">نرخ سود</label><span class="k-popover-anchor"><button class="k-info-label__button" aria-label="توضیح نرخ سود"/>…</span></span>
+ */
+.k-info-label { display: inline-flex; align-items: center; gap: var(--k-space-1); }
+.k-info-label__button {
+  display: grid;
+  place-items: center;
+  inline-size: 1.5rem;
+  block-size: 1.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--k-radius-full);
+  background: transparent;
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+}
+.k-info-label__button:is(:hover, [aria-expanded="true"]) { background: var(--k-bg-hover); color: var(--k-text-primary); }
+.k-info-label__button:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-info-label__button svg { inline-size: 1rem; block-size: 1rem; }
+@media (forced-colors: active) { .k-info-label__button:focus-visible { outline-color: Highlight; } }

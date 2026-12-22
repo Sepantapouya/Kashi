@@ -114,7 +114,7 @@ const defs = manifest.elements.map((e) => {
     else if (def === true) def = "";
     else def ??= "";
     if (d.type === "select" && def && !d.options.includes(def)) d.options = [...d.options, def];
-    attributes[a] = { label: LABELS_FOR[key] ?? ATTR_LABELS[a] ?? null, technical: TECHNICAL.has(a), type: d.type, ...(d.type === "select" ? { options: ["", ...d.options.filter((o) => o !== "")] } : {}), default: def, help: d.help };
+    attributes[a] = { label: LABELS_FOR[key] ?? ATTR_LABELS[a] ?? null, technical: TECHNICAL.has(a) && !(key in LABELS_FOR), type: d.type, ...(d.type === "select" ? { options: ["", ...d.options.filter((o) => o !== "")] } : {}), default: def, help: d.help };
   }
   // ویژگی‌هایی که فقط با JavaScript گذاشته می‌شوند (columns، rows، options…): به‌شکل JSON در «ویژگی‌های پیشرفته»
   const attrProps = new Set(e.attributes.map((a) => a.replace(/-([a-z])/g, (_, c) => c.toUpperCase())));
@@ -411,7 +411,8 @@ function strong(css, boost) {
   }
   return out;
 }
-const RAW = `${SCOPE} :where([class^="k-"], [class*=" k-"], :is(.k-table, .k-invoice, .k-calendar__grid, .k-diff__table, .k-sr-only) :is(table, thead, tbody, tfoot, tr, th, td, caption, dl, dt, dd), summary.k-accordion__trigger):where(:not(svg, svg *, img, iframe, video, canvas))`;
+// خود عنصرهای کاشی کنار می‌مانند: پوسته به آن‌ها استایل نمی‌دهد و revert، عنصر تودرتو (ردیف داخل فهرست) را از block به inline برمی‌گرداند
+const RAW = `${SCOPE} :where([class^="k-"], [class*=" k-"], :is(.k-table, .k-invoice, .k-calendar__grid, .k-diff__table, .k-sr-only) :is(table, thead, tbody, tfoot, tr, th, td, caption, dl, dt, dd), summary.k-accordion__trigger):where(:not(svg, svg *, img, iframe, video, canvas, ${defs.map((d) => d.tag).join(", ")}))`;
 const wpBase =
   strong(`${RAW} { all: revert; }`, ":not(#_)") +
   strong(base, ":not(#_)") +

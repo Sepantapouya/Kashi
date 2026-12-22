@@ -202,6 +202,10 @@
    "  <button class=\"k-btn k-btn--secondary\">بیشتر</button>",
    "  <button data-value=\"edit\" data-shortcut=\"⌘E\">ویرایش</button>",
    "  <button data-value=\"pin\" data-checked=\"false\">سنجاق کردن</button>",
+   "  <div data-submenu=\"انتقال به\">",
+   "    <button data-value=\"inbox\">صندوق ورودی</button>",
+   "    <button data-value=\"archive\">بایگانی</button>",
+   "  </div>",
    "  <hr>",
    "  <button data-value=\"delete\" data-tone=\"danger\">حذف</button>",
    "</kashi-dropdown-menu>"
@@ -1002,6 +1006,143 @@
    "</kashi-alert>"
   ],
   "description": "هشدار — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-navigation-bar>": {
+  "prefix": [
+   "kashi-navigation-bar",
+   "k-navigation-bar"
+  ],
+  "body": [
+   "<kashi-navigation-bar value=\"home\" style=\"max-width: 24rem\">",
+   "  <a href=\"#home\" data-value=\"home\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M3.5 8.5 10 3l6.5 5.5V16a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z\"/></svg>خانه</a>",
+   "  <a href=\"#search\" data-value=\"search\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><circle cx=\"9\" cy=\"9\" r=\"5.5\"/><path d=\"m13.2 13.2 3.3 3.3\"/></svg>جستجو</a>",
+   "  <a href=\"#cart\" data-value=\"cart\" data-badge=\"3\"><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linejoin=\"round\"><path d=\"M4 6.5h12l-1 10H5ZM7 6.5a3 3 0 0 1 6 0\"/></svg>سبد خرید</a>",
+   "  <a href=\"#me\" data-value=\"me\" data-badge><svg viewBox=\"0 0 20 20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\"><circle cx=\"10\" cy=\"6.5\" r=\"3\"/><path d=\"M4 16.5c1-3 3.3-4 6-4s5 1 6 4\"/></svg>حساب من</a>",
+   "</kashi-navigation-bar>"
+  ],
+  "description": "نوار پیمایش پایین — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-list>": {
+  "prefix": [
+   "kashi-list",
+   "k-list"
+  ],
+  "body": [
+   "<kashi-list header=\"پیام‌ها\" variant=\"card\" style=\"max-width: 26rem\">",
+   "  <kashi-list-item heading=\"عطیه عبائیان\" description=\"فاکتور را فرستادم؛ نگاه می‌کنید؟\" interactive removable>",
+   "    <kashi-avatar slot=\"leading\" name=\"عطیه عبائیان\" color=\"auto\"></kashi-avatar>",
+   "    <span slot=\"trailing\">۱۰:۲۴</span>",
+   "    <button slot=\"action\" data-value=\"archive\">بایگانی</button>",
+   "  </kashi-list-item>",
+   "  <kashi-list-item heading=\"تنظیمات اعلان\" description=\"پیشنهادها و وضعیت سفارش\" href=\"#settings\"></kashi-list-item>",
+   "</kashi-list>"
+  ],
+  "description": "فهرست — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-split-button>": {
+  "prefix": [
+   "kashi-split-button",
+   "k-split-button"
+  ],
+  "body": [
+   "<kashi-split-button label=\"انتشار\" menu-label=\"گزینه‌های انتشار\">",
+   "  <button data-value=\"schedule\">انتشار زمان‌بندی‌شده</button>",
+   "  <button data-value=\"draft\">ذخیرهٔ پیش‌نویس</button>",
+   "  <hr>",
+   "  <button data-value=\"discard\" data-tone=\"danger\">دور ریختن تغییرها</button>",
+   "</kashi-split-button>"
+  ],
+  "description": "دکمهٔ دوبخشی — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-fab>": {
+  "prefix": [
+   "kashi-fab",
+   "k-fab"
+  ],
+  "body": [
+   "<div style=\"display: flex; align-items: end; gap: 1.5rem; min-height: 13rem\">",
+   "  <kashi-fab label=\"سفارش تازه\" extended></kashi-fab>",
+   "  <kashi-fab-menu label=\"افزودن\">",
+   "    <button data-value=\"invoice\">فاکتور تازه</button>",
+   "    <button data-value=\"customer\">مشتری تازه</button>",
+   "  </kashi-fab-menu>",
+   "</div>"
+  ],
+  "description": "دکمهٔ شناور — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-gauge>": {
+  "prefix": [
+   "kashi-gauge",
+   "k-gauge"
+  ],
+  "body": [
+   "<kashi-gauge label=\"مصرف پردازنده\" value=\"68\" unit=\"درصد\" warning=\"75\" critical=\"90\"></kashi-gauge>",
+   "<kashi-gauge shape=\"half\" label=\"شارژ باتری\" value=\"32\" unit=\"درصد\" warning=\"40\" critical=\"15\"></kashi-gauge>"
+  ],
+  "description": "گیج عقربه‌ای — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-activity-rings>": {
+  "prefix": [
+   "kashi-activity-rings",
+   "k-activity-rings"
+  ],
+  "body": [
+   "<kashi-activity-rings label=\"هدف‌های امروز\" rings='[{\"label\":\"قدم\",\"value\":7400,\"max\":10000\\},{\"label\":\"ورزش\",\"value\":25,\"max\":30,\"unit\":\"دقیقه\"\\},{\"label\":\"آب\",\"value\":4,\"max\":8,\"unit\":\"لیوان\"\\}]'></kashi-activity-rings>"
+  ],
+  "description": "حلقه‌های فعالیت — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-date-wheel-picker>": {
+  "prefix": [
+   "kashi-date-wheel-picker",
+   "k-date-wheel-picker"
+  ],
+  "body": [
+   "<kashi-date-wheel-picker name=\"birthday\" value=\"1996-07-08\" label=\"تاریخ تولد\"></kashi-date-wheel-picker>",
+   "<kashi-time-wheel-picker name=\"time\" value=\"14:30\" step=\"5\" label=\"ساعت یادآوری\"></kashi-time-wheel-picker>"
+  ],
+  "description": "چرخ انتخاب — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-persona>": {
+  "prefix": [
+   "kashi-persona",
+   "k-persona"
+  ],
+  "body": [
+   "<kashi-persona name=\"عطیه عبائیان\" secondary=\"مدیر محصول\" status=\"online\"></kashi-persona>"
+  ],
+  "description": "معرفی شخص — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-info-label>": {
+  "prefix": [
+   "kashi-info-label",
+   "k-info-label"
+  ],
+  "body": [
+   "<kashi-info-label label=\"شمارهٔ شبا\" for=\"iban\" required>۲۴ رقم پس از IR؛ در اپ بانک، بخش «مشخصات حساب».</kashi-info-label>",
+   "<div class=\"k-input\" style=\"max-width: 20rem\"><input class=\"k-input__control\" id=\"iban\" dir=\"ltr\"></div>"
+  ],
+  "description": "برچسب با توضیح — وب کامپوننت کاشی",
+  "scope": "html,vue,svelte,astro,php,blade"
+ },
+ "Kashi <kashi-link>": {
+  "prefix": [
+   "kashi-link",
+   "k-link"
+  ],
+  "body": [
+   "<p>با ثبت سفارش، <kashi-link href=\"#terms\">شرایط استفاده</kashi-link> را می‌پذیرید.</p>",
+   "<kashi-link href=\"https://enamad.ir\" external variant=\"standalone\">نماد اعتماد</kashi-link>"
+  ],
+  "description": "پیوند — وب کامپوننت کاشی",
   "scope": "html,vue,svelte,astro,php,blade"
  },
  "Kashi <kashi-meter>": {

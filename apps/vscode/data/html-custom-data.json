@@ -1257,6 +1257,10 @@
     {
      "name": "label",
      "description": "نام فهرست زبانه‌ها برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "overflow",
+     "description": "زبانه‌هایی که جا نمی‌شوند: اسکرول یا منوی «بیشتر» · مقدار: scroll | menu · پیش‌فرض: scroll"
     }
    ],
    "references": [
@@ -1402,6 +1406,10 @@
     {
      "name": "align",
      "description": "چسبیدن منو به سمت دیگر دکمه · مقدار: end"
+    },
+    {
+     "name": "side",
+     "description": "باز شدن بالای دکمه · مقدار: bottom | top · پیش‌فرض: bottom"
     }
    ],
    "references": [
@@ -5968,6 +5976,10 @@
     {
      "name": "plain",
      "description": "نوار ابزار بدون قاب · مقدار: بولی"
+    },
+    {
+     "name": "overflow",
+     "description": "کنترل‌هایی که جا نمی‌شوند: خط بعد یا پشت دکمهٔ «بیشتر» · مقدار: wrap | menu · پیش‌فرض: wrap"
     }
    ],
    "references": [
@@ -6670,6 +6682,626 @@
     {
      "name": "مستندات کاشی",
      "url": "https://kashi.sepantapouya.com/docs/components/filter-builder/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-navigation-bar",
+   "description": {
+    "kind": "markdown",
+    "value": "سه تا پنج مقصد اصلی اپ در پایین گوشی، در دسترس شست؛ با شمارنده، آیکون فعال و فاصلهٔ امن آیفون.\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "value",
+     "description": "مقصد فعال، همان data-value · مقدار: متن · پیش‌فرض: اولین مقصد"
+    },
+    {
+     "name": "labels",
+     "description": "متن همه، فقط مقصد فعال یا هیچ‌کدام · مقدار: always | selected | never · پیش‌فرض: always"
+    },
+    {
+     "name": "fixed",
+     "description": "چسبیده به پایین صفحه؛ پنهان از ۴۸rem به بالا · مقدار: بولی"
+    },
+    {
+     "name": "mobile-only",
+     "description": "چسبیده به پایین صفحه؛ پنهان از ۴۸rem به بالا · مقدار: بولی"
+    },
+    {
+     "name": "label",
+     "description": "نام نوار برای صفحه‌خوان · مقدار: متن · پیش‌فرض: پیمایش اصلی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/navigation-bar/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-list",
+   "description": {
+    "kind": "markdown",
+    "value": "فهرست و عنوانش\n\nرویدادها: `kashi-select`، `kashi-action`، `kashi-remove`"
+   },
+   "attributes": [
+    {
+     "name": "header",
+     "description": "عنوان بالای فهرست؛ نام فقط برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "label",
+     "description": "عنوان بالای فهرست؛ نام فقط برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "variant",
+     "description": "با قاب یا بدون آن · مقدار: plain | card · پیش‌فرض: plain"
+    },
+    {
+     "name": "divided",
+     "description": "خط بین ردیف‌ها و فشردگی · مقدار: بولی / sm | md · پیش‌فرض: true / md"
+    },
+    {
+     "name": "size",
+     "description": "خط بین ردیف‌ها و فشردگی · مقدار: بولی / sm | md · پیش‌فرض: true / md"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/list/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-list-item",
+   "description": {
+    "kind": "markdown",
+    "value": "یک ردیف\n\nرویدادها: `kashi-select`، `kashi-action`، `kashi-remove`"
+   },
+   "attributes": [
+    {
+     "name": "value",
+     "description": "شناسهٔ ردیف در رویدادها · مقدار: متن · پیش‌فرض: عنوان ردیف"
+    },
+    {
+     "name": "heading",
+     "description": "خط اول و دوم ردیف · مقدار: متن"
+    },
+    {
+     "name": "description",
+     "description": "خط اول و دوم ردیف · مقدار: متن"
+    },
+    {
+     "name": "href",
+     "description": "کل ردیف پیوند یا دکمه · مقدار: متن / بولی"
+    },
+    {
+     "name": "interactive",
+     "description": "کل ردیف پیوند یا دکمه · مقدار: متن / بولی"
+    },
+    {
+     "name": "chevron",
+     "description": "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش · مقدار: بولی"
+    },
+    {
+     "name": "selected",
+     "description": "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش · مقدار: بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش · مقدار: بولی"
+    },
+    {
+     "name": "removable",
+     "description": "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش · مقدار: بولی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/list/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-split-button",
+   "description": {
+    "kind": "markdown",
+    "value": "کار اصلی با یک کلیک و حالت‌های دیگر همان کار در منوی کنارش، مثل «انتشار» و «انتشار زمان‌بندی‌شده».\n\nرویدادها: `kashi-action`، `kashi-select`"
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "متن کار اصلی و نام دکمهٔ منو · مقدار: متن"
+    },
+    {
+     "name": "menu-label",
+     "description": "متن کار اصلی و نام دکمهٔ منو · مقدار: متن"
+    },
+    {
+     "name": "variant",
+     "description": "ظاهر · مقدار: primary | secondary | outline | danger · پیش‌فرض: primary"
+    },
+    {
+     "name": "size",
+     "description": "اندازه · مقدار: xs | sm | md | lg | xl · پیش‌فرض: md"
+    },
+    {
+     "name": "disabled",
+     "description": "حالت‌ها · مقدار: بولی"
+    },
+    {
+     "name": "loading",
+     "description": "حالت‌ها · مقدار: بولی"
+    },
+    {
+     "name": "block",
+     "description": "حالت‌ها · مقدار: بولی"
+    },
+    {
+     "name": "side",
+     "description": "جهت باز شدن منو · مقدار: bottom | top · پیش‌فرض: bottom"
+    },
+    {
+     "name": "type"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/split-button/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-fab",
+   "description": {
+    "kind": "markdown",
+    "value": "دکمهٔ یک کار\n\nرویدادها: `kashi-select`"
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "کار دکمه؛ لازم · مقدار: متن"
+    },
+    {
+     "name": "extended",
+     "description": "متن کنار آیکون · مقدار: بولی"
+    },
+    {
+     "name": "variant",
+     "description": "رنگ · مقدار: primary | secondary | surface · پیش‌فرض: primary"
+    },
+    {
+     "name": "size",
+     "description": "۴۰، ۵۶ یا ۷۲ پیکسل · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "fixed",
+     "description": "ثابت گوشهٔ پایین صفحه · مقدار: start | end"
+    },
+    {
+     "name": "href",
+     "description": "پیوند به‌جای دکمه؛ غیرفعال (kashi-fab) · مقدار: متن / بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "پیوند به‌جای دکمه؛ غیرفعال (kashi-fab) · مقدار: متن / بولی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/fab/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-fab-menu",
+   "description": {
+    "kind": "markdown",
+    "value": "دکمه با منوی چند کار\n\nرویدادها: `kashi-select`"
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "کار دکمه؛ لازم · مقدار: متن"
+    },
+    {
+     "name": "extended",
+     "description": "متن کنار آیکون · مقدار: بولی"
+    },
+    {
+     "name": "variant",
+     "description": "رنگ · مقدار: primary | secondary | surface · پیش‌فرض: primary"
+    },
+    {
+     "name": "size",
+     "description": "۴۰، ۵۶ یا ۷۲ پیکسل · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "fixed",
+     "description": "ثابت گوشهٔ پایین صفحه · مقدار: start | end"
+    },
+    {
+     "name": "align"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/fab/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-link",
+   "description": {
+    "kind": "markdown",
+    "value": "پیوند داخل متن، هم‌رنگ متن یا تنها؛ با نشان صفحهٔ تازه و زیرخطی که فقط به رنگ تکیه نمی‌کند."
+   },
+   "attributes": [
+    {
+     "name": "href",
+     "description": "نشانی · مقدار: متن"
+    },
+    {
+     "name": "variant",
+     "description": "داخل متن، هم‌رنگ متن یا تنها · مقدار: inline | subtle | standalone · پیش‌فرض: inline"
+    },
+    {
+     "name": "size",
+     "description": "پیش‌فرض هم‌اندازهٔ متن اطراف · مقدار: sm | lg"
+    },
+    {
+     "name": "external",
+     "description": "صفحهٔ تازه با آیکون؛ غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "صفحهٔ تازه با آیکون؛ غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "target",
+     "description": "مثل پیوند معمولی · مقدار: متن"
+    },
+    {
+     "name": "rel",
+     "description": "مثل پیوند معمولی · مقدار: متن"
+    },
+    {
+     "name": "download",
+     "description": "مثل پیوند معمولی · مقدار: متن"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/link/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-info-label",
+   "description": {
+    "kind": "markdown",
+    "value": "برچسب فیلد با دکمهٔ «i»؛ توضیح با کلیک باز می‌شود و در گوشی و با کیبورد هم خواندنی است."
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "متن برچسب · مقدار: متن"
+    },
+    {
+     "name": "for",
+     "description": "id فیلد؛ بدون آن متن ساده است · مقدار: متن"
+    },
+    {
+     "name": "required",
+     "description": "ستارهٔ فیلد لازم · مقدار: بولی"
+    },
+    {
+     "name": "placement",
+     "description": "جای پنجره · مقدار: bottom-start | bottom-end | top-start | top-end · پیش‌فرض: bottom-start"
+    },
+    {
+     "name": "info-label",
+     "description": "نام دکمه برای صفحه‌خوان · مقدار: متن · پیش‌فرض: توضیح {برچسب}"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/info-label/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-gauge",
+   "description": {
+    "kind": "markdown",
+    "value": "یک عدد روی کمان، با مرز هشدار و بحرانی؛ برای مصرف پردازنده، امتیاز اعتباری یا شارژ باتری."
+   },
+   "attributes": [
+    {
+     "name": "label",
+     "description": "نام، مقدار و دامنه · مقدار: متن / عدد · پیش‌فرض: — / — / 0 / 100"
+    },
+    {
+     "name": "value",
+     "description": "نام، مقدار و دامنه · مقدار: متن / عدد · پیش‌فرض: — / — / 0 / 100"
+    },
+    {
+     "name": "min",
+     "description": "نام، مقدار و دامنه · مقدار: متن / عدد · پیش‌فرض: — / — / 0 / 100"
+    },
+    {
+     "name": "max",
+     "description": "نام، مقدار و دامنه · مقدار: متن / عدد · پیش‌فرض: — / — / 0 / 100"
+    },
+    {
+     "name": "warning",
+     "description": "مرز وضعیت‌ها؛ اگر warning بزرگ‌تر باشد، «کم بودن» بد است · مقدار: عدد"
+    },
+    {
+     "name": "critical",
+     "description": "مرز وضعیت‌ها؛ اگر warning بزرگ‌تر باشد، «کم بودن» بد است · مقدار: عدد"
+    },
+    {
+     "name": "shape",
+     "description": "کمان یا نیم‌دایره · مقدار: arc | half · پیش‌فرض: arc"
+    },
+    {
+     "name": "size",
+     "description": "اندازه · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "unit",
+     "description": "واحد زیر عدد · مقدار: متن"
+    },
+    {
+     "name": "color",
+     "description": "رنگ کمان در وضعیت عادی · مقدار: متن"
+    },
+    {
+     "name": "ok-label",
+     "description": "متن وضعیت‌ها · مقدار: متن"
+    },
+    {
+     "name": "warning-label",
+     "description": "متن وضعیت‌ها · مقدار: متن"
+    },
+    {
+     "name": "critical-label",
+     "description": "متن وضعیت‌ها · مقدار: متن"
+    },
+    {
+     "name": "digits"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/gauge/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-activity-rings",
+   "description": {
+    "kind": "markdown",
+    "value": "پیشرفت دو تا چهار هدف هم‌زمان با حلقه‌های هم‌مرکز، مثل قدم، ورزش و آب؛ مقدارها به‌صورت متن هم هستند."
+   },
+   "attributes": [
+    {
+     "name": "rings",
+     "description": "[{ label, value, max, unit, color }]؛ اولی بیرونی‌ترین حلقه · مقدار: JSON · پیش‌فرض: []"
+    },
+    {
+     "name": "label",
+     "description": "نام فهرست برای صفحه‌خوان · مقدار: متن · پیش‌فرض: پیشرفت"
+    },
+    {
+     "name": "legend",
+     "description": "جای راهنما · مقدار: side | bottom | hidden · پیش‌فرض: side"
+    },
+    {
+     "name": "size",
+     "description": "قطر، هر طول CSS · مقدار: متن"
+    },
+    {
+     "name": "digits"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/activity-rings/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-persona",
+   "description": {
+    "kind": "markdown",
+    "value": "آواتار کنار نام، سمت و وضعیت؛ برای ردیف جدول، سرصفحهٔ پروفایل و فهرست اعضا."
+   },
+   "attributes": [
+    {
+     "name": "name",
+     "description": "نام و دو خط زیرش · مقدار: متن"
+    },
+    {
+     "name": "secondary",
+     "description": "نام و دو خط زیرش · مقدار: متن"
+    },
+    {
+     "name": "tertiary",
+     "description": "نام و دو خط زیرش · مقدار: متن"
+    },
+    {
+     "name": "src",
+     "description": "نشانی تصویر · مقدار: متن"
+    },
+    {
+     "name": "status",
+     "description": "وضعیت؛ برای صفحه‌خوان هم خوانده می‌شود · مقدار: online | offline | busy | away"
+    },
+    {
+     "name": "color",
+     "description": "رنگ آواتار و پیوند · مقدار: متن · پیش‌فرض: auto / —"
+    },
+    {
+     "name": "size",
+     "description": "اندازه · مقدار: sm | md | lg · پیش‌فرض: md"
+    },
+    {
+     "name": "vertical",
+     "description": "متن زیر آواتار · مقدار: بولی"
+    },
+    {
+     "name": "href",
+     "description": "رنگ آواتار و پیوند · مقدار: متن · پیش‌فرض: auto / —"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/persona/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-wheel-picker",
+   "description": {
+    "kind": "markdown",
+    "value": "ستون‌های دلخواه\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "columns",
+     "description": "ستون‌ها، متن بینشان و چیدن از چپ (kashi-wheel-picker) · مقدار: JSON / متن / بولی"
+    },
+    {
+     "name": "value",
+     "description": "تاریخ YYYY-MM-DD، ساعت HH:MM، یا JSON ستون‌ها · مقدار: متن"
+    },
+    {
+     "name": "label",
+     "description": "نام برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "visible",
+     "description": "تعداد گزینه‌های دیده‌شده · مقدار: 3 | 5 | 7 · پیش‌فرض: 5"
+    },
+    {
+     "name": "separator",
+     "description": "ستون‌ها، متن بینشان و چیدن از چپ (kashi-wheel-picker) · مقدار: JSON / متن / بولی"
+    },
+    {
+     "name": "disabled",
+     "description": "غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "ltr",
+     "description": "ستون‌ها، متن بینشان و چیدن از چپ (kashi-wheel-picker) · مقدار: JSON / متن / بولی"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/wheel-picker/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-date-wheel-picker",
+   "description": {
+    "kind": "markdown",
+    "value": "تاریخ شمسی\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "value",
+     "description": "تاریخ YYYY-MM-DD، ساعت HH:MM، یا JSON ستون‌ها · مقدار: متن"
+    },
+    {
+     "name": "min",
+     "description": "مرز تاریخ، YYYY-MM-DD · مقدار: متن"
+    },
+    {
+     "name": "max",
+     "description": "مرز تاریخ، YYYY-MM-DD · مقدار: متن"
+    },
+    {
+     "name": "name",
+     "description": "نام فیلد در فرم · مقدار: متن"
+    },
+    {
+     "name": "label",
+     "description": "نام برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "visible",
+     "description": "تعداد گزینه‌های دیده‌شده · مقدار: 3 | 5 | 7 · پیش‌فرض: 5"
+    },
+    {
+     "name": "disabled",
+     "description": "غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "digits"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/wheel-picker/#وب-کامپوننت"
+    }
+   ]
+  },
+  {
+   "name": "kashi-time-wheel-picker",
+   "description": {
+    "kind": "markdown",
+    "value": "ساعت\n\nرویدادها: `kashi-change`"
+   },
+   "attributes": [
+    {
+     "name": "value",
+     "description": "تاریخ YYYY-MM-DD، ساعت HH:MM، یا JSON ستون‌ها · مقدار: متن"
+    },
+    {
+     "name": "step",
+     "description": "گام دقیقه‌ها · مقدار: عدد · پیش‌فرض: 1"
+    },
+    {
+     "name": "name",
+     "description": "نام فیلد در فرم · مقدار: متن"
+    },
+    {
+     "name": "label",
+     "description": "نام برای صفحه‌خوان · مقدار: متن"
+    },
+    {
+     "name": "visible",
+     "description": "تعداد گزینه‌های دیده‌شده · مقدار: 3 | 5 | 7 · پیش‌فرض: 5"
+    },
+    {
+     "name": "disabled",
+     "description": "غیرفعال · مقدار: بولی"
+    },
+    {
+     "name": "digits"
+    }
+   ],
+   "references": [
+    {
+     "name": "مستندات کاشی",
+     "url": "https://kashi.sepantapouya.com/docs/components/wheel-picker/#وب-کامپوننت"
     }
    ]
   }

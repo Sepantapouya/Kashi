@@ -166,15 +166,19 @@ async function ready(page) {
 }
 
 async function run(page, steps, scope) {
-  for (const [op, arg] of steps) {
+  for (const [op, arg, dx = 0, dy = 0] of steps) {
     if (op === "wait") await page.waitForTimeout(arg);
-    else if (op === "move" || op === "click" || op === "press") {
+    else if (op === "move" || op === "click" || op === "press" || op === "drag" || op === "wheel") {
       const b = await page.locator(`${scope} ${arg}`).first().boundingBox();
       if (!b) throw new Error(`سناریوی ویدیو: «${arg}» در ${scope} دیده نمی‌شود`);
       const x = b.x + b.width / 2, y = b.y + b.height / 2;
       await page.mouse.move(x, y, { steps: 18 });
       if (op === "click") { await page.mouse.down(); await page.waitForTimeout(140); await page.mouse.up(); }
       if (op === "press") await page.mouse.down();
+      // کشیدن با انگشت (ردیف فهرست، برگهٔ پایین) و چرخاندن (چرخ انتخاب)
+      if (op === "drag") { await page.mouse.down(); await page.mouse.move(x + dx, y + dy, { steps: 24 }); await page.waitForTimeout(120); await page.mouse.up(); }
+// رویداد چرخ ماوس هنگام عکس‌برداری پشت سر هم گاهی به صفحه می‌رسد، نه ستون؛ خود ظرف اسکرول می‌شود
+      if (op === "wheel") await page.locator(`${scope} ${arg}`).first().evaluate((el, d) => [el, ...el.querySelectorAll("*")].find((n) => n.scrollHeight > n.clientHeight + 1)?.scrollBy({ top: d, behavior: "smooth" }), dx);
     } else if (op === "key") {
       // کلید روی صفحه نشان داده می‌شود؛ ControlOrMeta روی هر سیستم «Ctrl» نوشته می‌شود
       await page.evaluate((k) => window.__key?.(k === " " ? "Space" : k.replace("ControlOrMeta+", "Ctrl + ").replace("Shift+", "Shift + ")), arg);

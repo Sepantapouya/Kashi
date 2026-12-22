@@ -118,6 +118,19 @@ const CASES = {
   TransferEmpty: h(K.TransferList, { items: [] }),
   FilterBuilder: h(K.FilterBuilder, { fields: [{ name: "status", label: "Status", type: "select", options: [{ value: "on", label: "On" }] }, { name: "amount", label: "Amount", type: "money" }, { name: "date", label: "Date", type: "date" }], defaultValue: { combinator: "and", rules: [{ field: "status", operator: "eq", value: "on" }, { field: "amount", operator: "between", value: [1000, null] }, { combinator: "or", rules: [{ field: "date", operator: "after", value: "2026-11-07" }] }] } }),
   FilterEmpty: h(K.FilterBuilder, { fields: [{ name: "n", label: "Name", type: "text" }] }),
+  NavigationBar: h(K.NavigationBar, { items: [{ value: "a", label: "Home", icon: h("svg"), badge: 120 }, { value: "b", label: "Inbox", icon: h("svg"), badge: true }] }),
+  List: h(K.List, { header: "Messages" }, h(K.ListItem, { title: "Design team", description: "Meeting at 10", onDelete() {}, actions: [{ label: "Archive", onSelect() {} }] })),
+  SplitButton: h(K.SplitButton, { menu: h(K.SubMenu, { label: "Share" }, h(K.MenuItem, {}, "Email")) }, "Publish"),
+  FabMenu: h(K.FabMenu, { icon: h("svg"), label: "Add" }, h(K.MenuItem, {}, "Photo")),
+  Gauge: h("div", null, ...[50, 80, 95].map((value) => h(K.Gauge, { key: value, label: "CPU", value, unit: "percent", warning: 75, critical: 90 }))),
+  ActivityRings: h(K.ActivityRings, { rings: [{ label: "Steps", value: 7400, max: 10000 }] }),
+  DateWheelPicker: h(K.DateWheelPicker, { defaultValue: new Date(2026, 10, 7) }),
+  TimeWheelPicker: h(K.TimeWheelPicker, { defaultValue: "09:30" }),
+  Persona: h(K.Persona, { name: "Sara", secondary: "Product", status: "busy" }),
+  InfoLabel: h(K.InfoLabel, { info: "24 digits", required: true, htmlFor: "x" }, "IBAN"),
+  Link: h(K.Link, { href: "https://example.com", external: true }, "Terms"),
+  ToolbarMenu: h(K.Toolbar, { "aria-label": "Tools", overflow: "menu" }, h("button", null, "Bold")),
+  TabsMenu: h(K.Tabs, { defaultValue: "a" }, h(K.TabList, { "aria-label": "Parts", overflow: "menu" }, h(K.Tab, { value: "a" }, "One"))),
 };
 
 for (const [name, el] of Object.entries(CASES)) {

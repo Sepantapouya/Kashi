@@ -1,20 +1,44 @@
-import { HTMLBase, afterParse, define, emit, esc, uid, keepInView } from "./base.js";
+import { HTMLBase, afterParse, define, emit, esc, ICONS, uid, keepInView, placeSubmenu, unplaceTip } from "./base.js";
+import { cx } from "./parts.js";
 
 const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10.5 3.2 3L15 7"/></svg>';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
-const items = (menu: Element) => [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])')];
+/** گزینه‌های فعال همین منو؛ گزینه‌های زیرمنوها مال خودشان است */
+const items = (menu: Element) => [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])')].filter((el) => el.closest('[role="menu"]') === menu);
+/** باز یا بسته کردن زیرمنوی یک گزینه */
+const toggleSub = (item: HTMLElement, open: boolean, focus = false) => {
+  const sub = item.nextElementSibling as HTMLElement;
+  if (open && item.getAttribute("aria-disabled") !== "true") {
+    if (sub.hidden) {
+      sub.hidden = false;
+      item.setAttribute("aria-expanded", "true");
+      item.setAttribute("aria-controls", sub.id);
+      placeSubmenu(item, sub);
+    }
+    if (focus) items(sub)[0]?.focus();
+  } else if (!open && !sub.hidden) {
+    for (const inner of sub.querySelectorAll<HTMLElement>('[aria-haspopup="menu"][aria-expanded="true"]')) toggleSub(inner, false);
+    unplaceTip(sub);
+    sub.hidden = true;
+    item.setAttribute("aria-expanded", "false");
+    item.removeAttribute("aria-controls");
+  }
+};
 
 /**
  * منوی کشویی با الگوی Menu Button در WAI-ARIA. اولین فرزند دکمهٔ بازکننده است و بقیه گزینه‌ها:
  * <button> (با data-value، data-shortcut، data-tone="danger"، data-checked، disabled)، <a href>، <hr> برای جداکننده
  * و هر عنصر data-label برای عنوان گروه. ↑↓ حرکت، Home/End، پرش با حرف اول، Esc بستن.
+ * زیرمنو: <div data-submenu="هم‌رسانی">گزینه‌ها</div>؛ کلید جهت به سمت زیرمنو (در RTL چپ) باز و جهت مخالف یا Esc همان را می‌بندد.
  */
 export class KashiDropdownMenu extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["label", "align"];
-  private menu: HTMLUListElement | null = null;
-  private trigger: HTMLElement | null = null;
+  static observedAttributes = ["label", "align", "side"];
+  protected menu: HTMLUListElement | null = null;
+  protected trigger: HTMLElement | null = null;
+  /** کلاس اضافهٔ منو در عنصرهای برگرفته، مثل منوی دکمهٔ شناور */
+  protected menuClass = "";
   private key = uid("kashi-menu");
 
   connectedCallback() {
@@ -22,6 +46,9 @@ export class KashiDropdownMenu extends HTMLBase {
   }
   disconnectedCallback() {
     document.removeEventListener("pointerdown", this.onOutside);
+    removeEventListener("scroll", this.onScroll, { capture: true });
+    removeEventListener("resize", this.onScroll);
+    for (const t of this.timers.values()) clearTimeout(t);
   }
   attributeChangedCallback() {
     if (this.menu) this.decorate();
@@ -31,7 +58,7 @@ export class KashiDropdownMenu extends HTMLBase {
     return !!this.menu && !this.menu.hidden;
   }
 
-  private build() {
+  protected build() {
     const [trigger, ...rest] = [...this.children] as HTMLElement[];
     if (!trigger) return;
     this.classList.add("k-menu-anchor");
@@ -43,9 +70,65 @@ export class KashiDropdownMenu extends HTMLBase {
     menu.id = `${this.key}-menu`;
     menu.setAttribute("role", "menu");
     menu.hidden = true;
-    for (const el of rest) {
+    this.fill(menu, rest);
+    this.append(menu);
+    this.menu = menu;
+    this.decorate();
+
+    trigger.addEventListener("click", () => (this.open ? this.close(false) : this.show("first")));
+    trigger.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+        e.preventDefault();
+        this.show(e.key === "ArrowUp" ? "last" : "first");
+      }
+    });
+    menu.addEventListener("keydown", (e) => this.onKey(e));
+    menu.addEventListener("click", (e) => {
+      const item = (e.target as Element).closest<HTMLElement>('[role^="menuitem"]');
+      if (!item || item.getAttribute("aria-disabled") === "true" || item.hasAttribute("aria-haspopup")) return;
+      if (item.getAttribute("role") === "menuitemcheckbox") {
+        item.dataset.checked = String(item.dataset.checked !== "true");
+        this.paintCheck(item);
+      }
+      emit(this, "kashi-select", { value: item.dataset.value ?? item.textContent?.trim() ?? "", checked: item.dataset.checked === undefined ? undefined : item.dataset.checked === "true" });
+      if (item.getAttribute("role") === "menuitem") this.close(item.tagName !== "A");
+    });
+  }
+
+  private fill(menu: HTMLElement, kids: HTMLElement[]) {
+    for (const el of kids) {
       const li = document.createElement("li");
-      if (el.tagName === "HR") {
+      const subLabel = el.dataset.submenu;
+      if (subLabel !== undefined) {
+        li.setAttribute("role", "none");
+        const id = uid("kashi-sub");
+        const kids = [...el.children] as HTMLElement[];
+        const glyph = kids[0]?.getAttribute("slot") === "icon" ? kids.shift()! : null;
+        glyph?.removeAttribute("slot");
+        const item = document.createElement("button");
+        item.type = "button";
+        item.id = `${id}-item`;
+        item.className = "k-menu__item";
+        item.tabIndex = -1;
+        item.setAttribute("role", "menuitem");
+        item.setAttribute("aria-haspopup", "menu");
+        item.setAttribute("aria-expanded", "false");
+        if (el.hasAttribute("data-disabled")) item.setAttribute("aria-disabled", "true");
+        item.innerHTML = `<span>${esc(subLabel)}</span>${ICONS.next.replace("<svg", '<svg class="k-menu__arrow"')}`;
+        if (glyph) item.prepend(glyph);
+        const sub = document.createElement("ul");
+        sub.id = id;
+        sub.className = "k-menu k-menu--sub";
+        sub.setAttribute("role", "menu");
+        sub.setAttribute("aria-labelledby", item.id);
+        // لایهٔ بالایی (Popover API)؛ overflow منوی پدر زیرمنو را نمی‌برد
+        sub.setAttribute("popover", "manual");
+        sub.hidden = true;
+        this.fill(sub, kids);
+        li.append(item, sub);
+        el.remove();
+        this.wireSub(li, item, sub);
+      } else if (el.tagName === "HR") {
         li.setAttribute("role", "separator");
         li.className = "k-menu__separator";
         el.remove();
@@ -69,34 +152,57 @@ export class KashiDropdownMenu extends HTMLBase {
             el.setAttribute("aria-disabled", "true");
           }
         }
-        const text = el.innerHTML;
+        // آیکون ابتدای گزینه بیرون از متن می‌ماند تا فاصله و رنگش مثل نسخهٔ React باشد
+        const glyph = el.firstElementChild?.tagName.toLowerCase() === "svg" && !(el.firstChild instanceof Text && el.firstChild.data.trim()) ? el.firstElementChild : null;
+        glyph?.remove();
+        const text = el.innerHTML.trim();
         el.innerHTML = `${checkable ? `<span class="k-menu__check" aria-hidden="true"></span>` : ""}<span>${text}</span>${el.dataset.shortcut ? `<span class="k-menu__shortcut" aria-hidden="true">${esc(el.dataset.shortcut)}</span>` : ""}`;
+        if (glyph) el.querySelector(":scope > span:not(.k-menu__check)")!.before(glyph);
         if (checkable) this.paintCheck(el);
         li.append(el);
       }
       menu.append(li);
     }
-    this.append(menu);
-    this.menu = menu;
-    this.decorate();
+  }
 
-    trigger.addEventListener("click", () => (this.open ? this.close(false) : this.show("first")));
-    trigger.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-        e.preventDefault();
-        this.show(e.key === "ArrowUp" ? "last" : "first");
-      }
+  private timers = new Map<Element, ReturnType<typeof setTimeout>>();
+  private wireSub(li: HTMLElement, item: HTMLElement, sub: HTMLElement) {
+    const later = (fn: () => void, ms: number) => {
+      clearTimeout(this.timers.get(li));
+      this.timers.set(li, setTimeout(fn, ms));
+    };
+    const towards = (key: string) => {
+      const rtl = getComputedStyle(item).direction === "rtl";
+      return key === "ArrowLeft" ? (rtl ? 1 : -1) : key === "ArrowRight" ? (rtl ? -1 : 1) : 0;
+    };
+    li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") later(() => toggleSub(item, true), 120); });
+    li.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") later(() => toggleSub(item, false), 220); });
+    li.addEventListener("focusout", (e) => {
+      const next = e.relatedTarget as Node | null;
+      if (next && !li.contains(next)) toggleSub(item, false);
     });
-    menu.addEventListener("keydown", (e) => this.onKey(e));
-    menu.addEventListener("click", (e) => {
-      const item = (e.target as Element).closest<HTMLElement>('[role^="menuitem"]');
-      if (!item || item.getAttribute("aria-disabled") === "true") return;
-      if (item.getAttribute("role") === "menuitemcheckbox") {
-        item.dataset.checked = String(item.dataset.checked !== "true");
-        this.paintCheck(item);
-      }
-      emit(this, "kashi-select", { value: item.dataset.value ?? item.textContent?.trim() ?? "", checked: item.dataset.checked === undefined ? undefined : item.dataset.checked === "true" });
-      if (item.getAttribute("role") === "menuitem") this.close(item.tagName !== "A");
+    // detail صفر یعنی Enter یا Space؛ آن وقت فوکوس هم به زیرمنو می‌رود
+    item.addEventListener("click", (e) => {
+      clearTimeout(this.timers.get(li));
+      toggleSub(item, true, e.detail === 0);
+    });
+    item.addEventListener("keydown", (e) => {
+      if (towards(e.key) !== 1) return;
+      e.preventDefault();
+      e.stopPropagation();
+      toggleSub(item, true, true);
+    });
+    sub.addEventListener("keydown", (e) => {
+      if (e.key === "Tab") return;
+      e.stopPropagation();
+      const back = () => {
+        toggleSub(item, false);
+        item.focus();
+      };
+      if (towards(e.key) === -1) {
+        e.preventDefault();
+        back();
+      } else this.onKey(e, sub, back);
     });
   }
 
@@ -108,7 +214,7 @@ export class KashiDropdownMenu extends HTMLBase {
 
   private decorate() {
     const label = this.getAttribute("label");
-    this.menu!.className = `k-menu${this.getAttribute("align") === "end" ? " k-menu--end" : ""}`;
+    this.menu!.className = cx("k-menu", this.getAttribute("align") === "end" && "k-menu--end", this.getAttribute("side") === "top" && "k-menu--top", this.menuClass);
     if (label) {
       this.menu!.setAttribute("aria-label", label);
       this.menu!.removeAttribute("aria-labelledby");
@@ -128,15 +234,23 @@ export class KashiDropdownMenu extends HTMLBase {
     const list = items(this.menu);
     (focus === "last" ? list.at(-1) : list[0])?.focus();
     document.addEventListener("pointerdown", this.onOutside);
+    addEventListener("scroll", this.onScroll, { capture: true, passive: true });
+    addEventListener("resize", this.onScroll);
   }
+  private onScroll = () => {
+    for (const item of this.menu!.querySelectorAll<HTMLElement>('[aria-haspopup="menu"][aria-expanded="true"]')) placeSubmenu(item, item.nextElementSibling as HTMLElement);
+  };
 
   /** بستن منو؛ با focusTrigger فوکوس به دکمهٔ بازکننده برمی‌گردد */
   close(focusTrigger = true) {
     if (!this.menu || this.menu.hidden) return;
+    for (const item of this.menu.querySelectorAll<HTMLElement>('[aria-haspopup="menu"][aria-expanded="true"]')) toggleSub(item, false);
     this.menu.hidden = true;
     this.trigger!.setAttribute("aria-expanded", "false");
     this.trigger!.removeAttribute("aria-controls");
     document.removeEventListener("pointerdown", this.onOutside);
+    removeEventListener("scroll", this.onScroll, { capture: true });
+    removeEventListener("resize", this.onScroll);
     if (focusTrigger) this.trigger!.focus();
   }
 
@@ -144,15 +258,15 @@ export class KashiDropdownMenu extends HTMLBase {
     if (!this.contains(e.target as Node)) this.close(false);
   };
 
-  private onKey(e: KeyboardEvent) {
-    const list = items(this.menu!);
+  private onKey(e: KeyboardEvent, menu: HTMLElement = this.menu!, back: () => void = () => this.close()) {
+    const list = items(menu);
     const i = list.indexOf(document.activeElement as HTMLElement);
     const go = (j: number) => list[(j + list.length) % list.length]?.focus();
     if (e.key === "ArrowDown") go(i + 1);
     else if (e.key === "ArrowUp") go(i - 1);
     else if (e.key === "Home") go(0);
     else if (e.key === "End") go(list.length - 1);
-    else if (e.key === "Escape") this.close();
+    else if (e.key === "Escape") back();
     else if (e.key === "Tab") return this.close(false);
     else if (e.key.length === 1 && /\S/.test(e.key)) {
       // پرش با حرف اول

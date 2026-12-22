@@ -1,0 +1,141 @@
+---
+// «این کامپوننت بیشتر برای کدام صفحه است؟» سه دستگاه با اندازهٔ واقعی نسبت به هم، و کامپوننت روی هر کدام
+// همان جایی روشن می‌شود که می‌نشیند. داده از data/devices.ts؛ همه‌چیز SVG و CSS است، بدون JavaScript.
+import { iconSvg } from "@kashi-ui/icons";
+import { devicesOf, FIT, type Device, type Zone } from "../data/devices";
+
+const path = Astro.url.pathname;
+const d = devicesOf(path);
+const ltr = path.startsWith("/en/");
+type Box = [x: number, y: number, w: number, h: number, r?: number];
+// صفحهٔ هر دستگاه در مختصات خودش؛ x از سمت شروع خط (در فارسی راست) شمرده می‌شود
+const SCREEN: Record<Device, { w: number; h: number }> = { phone: { w: 44, h: 88 }, tablet: { w: 84, h: 108 }, desktop: { w: 168, h: 104 } };
+
+/** [جای روشن کامپوننت، خط‌های خاکستری اطرافش] */
+function scene(dev: Device, zone: Zone): { hit: Box[]; bg: Box[] } {
+  const { w, h } = SCREEN[dev];
+  const m = dev === "phone" ? 5 : 8, W = w - m * 2, phone = dev === "phone", cols = phone ? 1 : dev === "tablet" ? 2 : 3;
+  const head: Box[] = [[m, m, W * 0.4, 4, 2], [w - m - 6, m, 6, 4, 2]];
+  const lines = (y: number, n: number, x = m, width = W, gap = 7): Box[] => Array.from({ length: n }, (_, i) => [x, y + i * gap, width * (i % 3 === 2 ? 0.6 : i % 2 ? 0.86 : 1), 2.5, 1.25]);
+  const grid = (y: number, bh: number, n: number, c = cols): Box[] => Array.from({ length: n }, (_, i) => { const g = 4, bw = (W - g * (c - 1)) / c; return [m + (i % c) * (bw + g), y + Math.floor(i / c) * (bh + g), bw, bh, 3]; });
+  const rows = (y: number, n: number, x = m, width = W, bh = 9): Box[] => Array.from({ length: n }, (_, i) => [x, y + i * (bh + 3), width, bh, 3]);
+  const below = (n: number) => lines(m + 12, n);
+  switch (zone) {
+    case "text": return { hit: [[m, m + 26, W * (phone ? 0.7 : 0.4), 6, 3]], bg: [...head, ...lines(m + 11, 2), ...lines(m + 38, Math.floor((h - m * 2 - 38) / 7))] };
+    case "control": return { hit: [[m, h - m - (phone ? 11 : 12), phone ? W : 34, phone ? 11 : 12, 4]], bg: [...head, ...below(Math.floor((h - m * 2 - 30) / 7))] };
+    case "field": { const fw = phone ? W : W * (dev === "tablet" ? 0.8 : 0.5), x = (w - fw) / 2; return { hit: [[x, h / 2 - 6, fw, 12, 3.5]], bg: [...head, [x, h / 2 - 12, fw * 0.35, 2.5, 1], [x, h / 2 - 28, fw, 10, 3], [x, h / 2 + 14, fw, 10, 3], [x, h - m - 9, fw * 0.4, 9, 3]] }; }
+    case "pair": return { hit: grid(m + 14, 12, 2, 2), bg: [...head, ...lines(m + 34, 5)] };
+    case "bar": return { hit: [[m, m + 11, phone ? W : W * 0.6, 10, 5]], bg: [...head, ...grid(m + 27, 18, cols * 2)] };
+    case "list": return { hit: rows(m + 11, phone ? 5 : 6), bg: head };
+    case "card": return { hit: [[m, m + 11, phone ? W : W * 0.55, phone ? 34 : 44, 4]], bg: [...head, ...(phone ? lines(m + 52, 4) : lines(m + 13, 6, m + W * 0.62, W * 0.38))] };
+    case "cards": return { hit: grid(m + 11, phone ? 24 : 26, phone ? 2 : cols * 2, cols), bg: head };
+    case "panel": return { hit: [[m + (phone ? 0 : W * 0.26), m + 11, phone ? W : W * 0.74, h - m * 2 - (phone ? 28 : 11), 4]], bg: [...head, ...(phone ? lines(h - m - 12, 2) : lines(m + 14, 7, m, W * 0.2))] };
+    case "full": return { hit: [[m, m + 10, W, h - m * 2 - 10, 4]], bg: head };
+    case "table": return { hit: [[m, m + 11, W, 8, 2.5], ...Array.from({ length: phone ? 5 : 6 }, (_, i): Box[] => Array.from({ length: phone ? 2 : 4 }, (_, c): Box => { const cw = (W - (phone ? 3 : 9)) / (phone ? 2 : 4); return [m + c * (cw + 3), m + 23 + i * 10, cw * (c ? 0.75 : 1), 5, 2]; })).flat()], bg: head };
+    case "top": return { hit: [[m - 2, m - 2, W + 4, 12, 4]], bg: grid(m + 17, 20, cols * 2) };
+    case "bottom": return { hit: [[phone ? 2.5 : m, h - (phone ? 15.5 : 19), phone ? w - 5 : W, 13, phone ? 5 : 4]], bg: [...head, ...rows(m + 11, phone ? 4 : 5)] };
+    case "sheet": return { hit: [[phone ? 0 : w * 0.12, h * 0.48, phone ? w : w * 0.76, h * 0.52 + 6, 7]], bg: [...head, ...rows(m + 11, 3)] };
+    case "modal": { const mw = phone ? W : W * (dev === "tablet" ? 0.7 : 0.42), mh = h * (phone ? 0.4 : 0.5); return { hit: [[(w - mw) / 2, (h - mh) / 2, mw, mh, 5]], bg: [...head, ...rows(m + 11, phone ? 6 : 7)] }; }
+    case "center": { const s = phone ? 24 : 34; return { hit: [[(w - s) / 2, h * 0.24, s, s, 6], [(w - s * 1.3) / 2, h * 0.24 + s + 6, s * 1.3, 4, 2]], bg: head }; }
+    case "start": return { hit: [[0, 0, phone ? w * 0.8 : w * (dev === "tablet" ? 0.36 : 0.24), h, 0]], bg: phone ? [] : [...rows(m, 7, w * (dev === "tablet" ? 0.36 : 0.24) + m, w * (dev === "tablet" ? 0.64 : 0.76) - m * 2)] };
+    case "end": return { hit: [[phone ? w * 0.12 : w * (dev === "tablet" ? 0.5 : 0.68), 0, phone ? w * 0.88 : w * (dev === "tablet" ? 0.5 : 0.32), h, 0]], bg: phone ? [] : [...head.slice(0, 1), ...rows(m + 11, 6, m, w * (dev === "tablet" ? 0.5 : 0.68) - m * 2)] };
+    case "corner": return { hit: [[w - m - 13, h - m - 13, 13, 13, 5]], bg: [...head, ...rows(m + 11, phone ? 5 : 6)] };
+    case "toast": return { hit: [[phone ? 3 : m, h - m - 11, phone ? w - 6 : W * (dev === "tablet" ? 0.55 : 0.32), 12, 4]], bg: [...head, ...rows(m + 11, phone ? 4 : 5)] };
+    case "menu": return { hit: [[m, m + 24, phone ? W * 0.8 : 46, phone ? 36 : 44, 4]], bg: [...head, [m, m + 11, phone ? W * 0.5 : 30, 10, 3], ...lines(m + 13, phone ? 0 : 8, m + 56, W - 56)] };
+    case "split": { const half = (W - 4) / 2; return { hit: [[m, m + 10, half, h - m * 2 - 10, 3], [m + half + 4, m + 10, half, h - m * 2 - 10, 3]], bg: head }; }
+    case "columns": { const c = phone ? 2 : dev === "tablet" ? 2 : 3, g = 4, cw = (W - g * (c - 1)) / c; return { hit: Array.from({ length: c }, (_, i): Box => [m + i * (cw + g), m + 11, cw, (h - m * 2 - 11) * [1, 0.72, 0.86][i], 3]), bg: head }; }
+    case "calendar": { const c = phone ? 4 : 7, g = 2, r = phone ? 5 : 5, cw = (W - g * (c - 1)) / c, ch = (h - m * 2 - 11 - g * (r - 1)) / r; return { hit: Array.from({ length: c * r }, (_, i): Box => [m + (i % c) * (cw + g), m + 11 + Math.floor(i / c) * (ch + g), cw, ch, 1.5]), bg: head }; }
+  }
+}
+// قاب هر دستگاه دور صفحه‌اش
+const PAD: Record<Device, number> = { phone: 3, tablet: 5, desktop: 4 };
+const arts = d?.devices.map((x) => {
+  const { w, h } = SCREEN[x.device], p = PAD[x.device];
+  const foot = x.device === "desktop" ? 16 : 0;
+  return { ...x, ...scene(x.device, x.zone), w, h, p, vw: w + p * 2 + 2, vh: h + p * 2 + 2 + foot };
+});
+const MARK = { 2: iconSvg("check", { size: 14 }), 1: iconSvg("check", { size: 14 }), 0: iconSvg("minus", { size: 14 }) } as Record<number, string | null | undefined>;
+---
+{d && arts && (
+  <section class="fit" aria-label="اندازهٔ صفحهٔ مناسب">
+    <div class="fit__text">
+      <p class="fit__head">{d.headline}</p>
+      <p class="fit__note">{d.note}</p>
+    </div>
+    <ul class="fit__stage" role="list">
+      {arts.map((a, i) => (
+        <li class="fit__dev" data-device={a.device} data-fit={a.fit} style={`--i: ${i}`}>
+          <svg viewBox={`0 0 ${a.vw} ${a.vh}`} style={`--w: ${a.vw}`} aria-hidden="true">
+            <defs><clipPath id={`fit-${a.device}`}><rect x={a.p + 1} y={a.p + 1} width={a.w} height={a.h} rx={a.device === "phone" ? 7 : 4} /></clipPath></defs>
+            {a.device === "desktop" && <path class="fit__stand" d={`M${a.vw / 2 - 12} ${a.h + a.p * 2 + 1}l-3 12h30l-3-12zM${a.vw / 2 - 26} ${a.vh - 2.5}h52`} />}
+            <rect class="fit__case" x="1" y="1" width={a.w + a.p * 2} height={a.h + a.p * 2} rx={a.device === "phone" ? 10 : a.device === "tablet" ? 8 : 6} />
+            <rect class="fit__screen" x={a.p + 1} y={a.p + 1} width={a.w} height={a.h} rx={a.device === "phone" ? 7 : 4} />
+            <g clip-path={`url(#fit-${a.device})`}>
+              <g transform={ltr ? `translate(${a.p + 1} ${a.p + 1})` : `translate(${a.w + a.p + 1} ${a.p + 1}) scale(-1 1)`}>
+                {a.bg.map(([x, y, w, h, r = 0]) => <rect class="fit__line" x={x.toFixed(1)} y={y.toFixed(1)} width={w.toFixed(1)} height={h} rx={r} />)}
+                {a.hit.map(([x, y, w, h, r = 0], j) => <rect class="fit__hit" style={`--j: ${j}`} x={x.toFixed(1)} y={y.toFixed(1)} width={w.toFixed(1)} height={h.toFixed(1)} rx={r} />)}
+              </g>
+            </g>
+          </svg>
+          <span class="fit__name">{a.name}</span>
+          <span class="fit__mark"><Fragment set:html={MARK[a.fit] ?? ""} />{FIT[a.fit]}</span>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .fit {
+    display: grid;
+    grid-template-columns: minmax(10rem, 1fr) auto;
+    align-items: center;
+    gap: var(--k-space-5) var(--k-space-6);
+    margin-block: var(--k-space-6) var(--k-space-8);
+    padding: var(--k-space-5) var(--k-space-6);
+    border: 1px solid var(--k-border-secondary);
+    border-radius: var(--k-radius-xl);
+    background:
+      radial-gradient(60% 120% at 20% 100%, color-mix(in srgb, var(--k-text-brand) 10%, transparent), transparent 70%),
+      radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--k-border-primary) 55%, transparent) 1px, transparent 0) 0 0 / 1.25rem 1.25rem,
+      var(--k-bg-secondary);
+  }
+  .fit p { margin: 0; }
+  .fit__head { color: var(--k-text-primary); font-size: var(--k-text-xl); font-weight: var(--k-weight-bold); line-height: 1.5; }
+  .fit__note { margin-block-start: var(--k-space-1) !important; max-inline-size: 26rem; color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: 1.9; }
+  .fit__stage { display: flex; align-items: flex-end; gap: var(--k-space-6); margin: 0; padding: 0; list-style: none; }
+  .fit__dev { display: grid; flex: none; justify-items: center; margin: 0; padding: 0; text-align: center; }
+  .fit__dev::before, .fit__dev::marker { content: none; }
+  .fit__dev svg { display: block; inline-size: calc(var(--w) * 0.0575rem); max-inline-size: 100%; block-size: auto; overflow: visible; }
+  .fit__name { margin-block-start: var(--k-space-3); color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); line-height: 1.5; }
+  .fit__mark { display: inline-flex; align-items: center; gap: 3px; color: var(--k-text-tertiary); font-size: var(--k-text-xs); line-height: 1.6; white-space: nowrap; }
+  .fit__mark :global(svg) { inline-size: 0.875rem; block-size: 0.875rem; }
+  .fit__dev[data-fit="2"] .fit__mark { color: var(--k-text-brand); font-weight: var(--k-weight-semibold); }
+
+  .fit__case { fill: var(--k-bg-elevated); stroke: var(--k-border-primary); stroke-width: 1.25; }
+  .fit__stand { fill: var(--k-bg-elevated); stroke: var(--k-border-primary); stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+  .fit__screen { fill: var(--k-bg-primary); }
+  .fit__line { fill: var(--k-border-secondary); }
+  .fit__hit { fill: color-mix(in srgb, var(--k-text-brand) 34%, var(--k-bg-primary)); }
+  .fit__dev[data-fit="2"] .fit__case { stroke: color-mix(in srgb, var(--k-text-brand) 65%, var(--k-border-primary)); }
+  .fit__dev[data-fit="2"] .fit__stand { stroke: color-mix(in srgb, var(--k-text-brand) 45%, var(--k-border-primary)); }
+  .fit__dev[data-fit="2"] .fit__hit { fill: var(--k-bg-brand); }
+  .fit__dev[data-fit="2"] svg { filter: drop-shadow(0 10px 18px color-mix(in srgb, var(--k-text-brand) 26%, transparent)); }
+  .fit__dev[data-fit="0"] :is(.fit__case, .fit__stand) { fill: transparent; stroke-dasharray: 3 3; }
+  .fit__dev[data-fit="0"] .fit__screen { fill: transparent; }
+  .fit__dev[data-fit="0"] .fit__line { opacity: 0.5; }
+  .fit__dev[data-fit="0"] .fit__hit { fill: transparent; stroke: var(--k-text-quaternary); stroke-width: 1; stroke-dasharray: 2.5 2.5; }
+
+  /* کامپوننت پس از دستگاه سر جایش می‌نشیند؛ با hover دوباره */
+  @media (prefers-reduced-motion: no-preference) {
+    .fit__hit { transform-box: fill-box; transform-origin: 50% 100%; animation: fit-in 0.55s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: calc(0.12s + var(--i) * 0.09s + min(var(--j), 12) * 0.025s); }
+    .fit__dev:hover .fit__hit { animation-name: fit-again; animation-delay: calc(min(var(--j), 12) * 0.025s); }
+    .fit__dev svg { transition: translate 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
+    .fit__dev:hover svg { translate: 0 -3px; }
+  }
+  @keyframes fit-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
+  @keyframes fit-again { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
+  @media (forced-colors: active) { .fit__hit { fill: Highlight; } .fit__dev[data-fit="0"] .fit__hit { fill: none; stroke: GrayText; } }
+  @media (max-width: 52rem) { .fit { grid-template-columns: minmax(0, 1fr); padding: var(--k-space-5) var(--k-space-4); } .fit__stage { justify-content: space-between; gap: var(--k-space-3); } .fit__dev { flex: none; } .fit__dev[data-device="desktop"] { flex: 0 1 auto; min-inline-size: 0; } .fit__dev[data-device="desktop"] .fit__mark { white-space: normal; } }
+  @media (max-width: 23rem) { .fit__dev { max-inline-size: 5rem; } .fit__mark { white-space: normal; } }
+</style>

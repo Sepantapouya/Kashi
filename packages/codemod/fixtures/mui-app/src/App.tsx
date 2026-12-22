@@ -17,8 +17,8 @@ export function App() {
   return (
     <Box sx={{ p: 3, maxWidth: 720, mx: "auto" }}>
       <Stack direction="row" spacing={2} alignItems="center">
-        <Avatar src="/me.png" alt="سارا رضایی" />
-        <Typography variant="h5">سارا رضایی</Typography>
+        <Avatar src="/me.png" alt="عطیه عبائیان" />
+        <Typography variant="h5">عطیه عبائیان</Typography>
         <Chip label="مدیر" color="primary" size="small" />
       </Stack>
       <Alert severity="info" sx={{ mt: 2 }}>

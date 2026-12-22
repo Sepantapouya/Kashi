@@ -1,0 +1,21 @@
+/* معرفی شخص (Persona): آواتار کنار نام، سمت و وضعیت
+ * <span class="k-persona"><span class="k-avatar">…</span><span class="k-persona__text"><span class="k-persona__name"/><span class="k-persona__secondary"/></span></span>
+ * اندازه: k-persona--sm | --lg — ستونی: k-persona--vertical — پیوند: <a class="k-persona">
+ */
+.k-persona { display: inline-flex; align-items: center; gap: var(--k-space-3); min-inline-size: 0; max-inline-size: 100%; color: var(--k-text-primary); text-align: start; text-decoration: none; }
+.k-persona__text { display: grid; min-inline-size: 0; }
+.k-persona__name, .k-persona__secondary, .k-persona__tertiary { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.k-persona__name { font-size: var(--k-text-md); font-weight: var(--k-weight-semibold); line-height: var(--k-leading-snug); }
+.k-persona__secondary { color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: var(--k-leading-cozy); }
+.k-persona__tertiary { color: var(--k-text-tertiary); font-size: var(--k-text-xs); line-height: var(--k-leading-cozy); }
+.k-persona--sm { gap: var(--k-space-2); }
+.k-persona--sm .k-persona__name { font-size: var(--k-text-sm); }
+.k-persona--sm .k-persona__secondary { font-size: var(--k-text-xs); }
+.k-persona--lg { gap: var(--k-space-4); }
+.k-persona--lg .k-persona__name { font-size: var(--k-text-xl); font-weight: var(--k-weight-bold); }
+.k-persona--vertical { flex-direction: column; text-align: center; }
+.k-persona--vertical .k-persona__text { justify-items: center; max-inline-size: 100%; }
+a.k-persona { border-radius: var(--k-radius-md); }
+a.k-persona:hover .k-persona__name { color: var(--k-text-brand); text-decoration: underline; text-underline-offset: 0.3em; }
+a.k-persona:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+@media (forced-colors: active) { a.k-persona:focus-visible { outline-color: Highlight; } }

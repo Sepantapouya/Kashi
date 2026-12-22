@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/Docs.astro
+title: دکمهٔ دوبخشی
+description: "کار اصلی با یک کلیک و حالت‌های دیگر همان کار در منوی کنارش، مثل «انتشار» و «انتشار زمان‌بندی‌شده»."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { SplitButtonDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { SplitButton, MenuItem, SubMenu, MenuSeparator } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<SplitButton
+  onClick={publish}
+  menuLabel="گزینه‌های انتشار"
+  menu={<>
+    <MenuItem onSelect={schedule}>انتشار زمان‌بندی‌شده…</MenuItem>
+    <MenuItem onSelect={saveDraft}>ذخیرهٔ پیش‌نویس</MenuItem>
+    <SubMenu label="انتشار در">
+      <MenuItem onSelect={toBlog}>وبلاگ</MenuItem>
+      <MenuItem onSelect={toTelegram}>کانال تلگرام</MenuItem>
+    </SubMenu>
+    <MenuSeparator />
+    <MenuItem tone="danger" onSelect={discard}>دور ریختن تغییرها</MenuItem>
+  </>}
+>
+  انتشار
+</SplitButton>`}>
+  <SplitButtonDemo client:load />
+</Demo>
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["children", "ReactNode", "", "متن کار اصلی"],
+  ["onClick", "(e) => void", "", "کار اصلی"],
+  ["menu", "ReactNode", "", "MenuItem، SubMenu و MenuSeparator"],
+  ["menuLabel", "string", "گزینه‌های بیشتر", "نام دکمهٔ منو برای صفحه‌خوان"],
+  ["variant", '"primary" | "secondary" | "outline" | "danger" | "danger-secondary"', '"primary"', "رنگ هر دو بخش"],
+  ["size", '"xs" … "xl"', '"md"', "مثل دکمه"],
+  ["iconStart", "ReactNode", "", "آیکون کار اصلی"],
+  ["loading", "boolean", "false", "اسپینر روی کار اصلی؛ منو هم بسته می‌ماند"],
+  ["disabled", "boolean", "false", "هر دو بخش غیرفعال"],
+  ["side", '"bottom" | "top"', '"bottom"', "جهت باز شدن منو"],
+  ["block", "boolean", "false", "تمام‌عرض"],
+  ["type", '"button" | "submit"', '"button"', "برای دکمهٔ ثبت فرم"],
+]} />
+
+## دسترس‌پذیری
+
+- دو دکمهٔ جدا با دو نام است: «انتشار» و «گزینه‌های انتشار». `menuLabel` را مشخص بنویسید تا «گزینه‌های بیشتر» چند بار در صفحه تکرار نشود.
+- منو همان الگوی کیبورد [دراپ‌داون](/docs/components/dropdown-menu/) را دارد: <kbd>↓</kbd> باز می‌کند و <kbd>Esc</kbd> می‌بندد.
+- کار اصلی را در منو تکرار نکنید؛ منو برای حالت‌های **دیگر** همان کار است.

@@ -1,0 +1,31 @@
+/* سنجهٔ عقربه‌ای (Gauge): یک عدد روی کمان، مثل امتیاز سلامت یا مصرف پردازنده
+ * .k-gauge > .k-gauge__dial (svg با .k-gauge__track و .k-gauge__fill، و .k-gauge__center) — k-gauge--half نیم‌دایره | --sm | --lg
+ * data-status: warning | critical — متغیرها: --k-gauge-width  --k-gauge-color
+ */
+.k-gauge { --_c: var(--k-gauge-color, var(--k-bg-brand)); display: inline-grid; justify-items: center; gap: var(--k-space-1); inline-size: var(--k-gauge-width, var(--k-gauge-width-md)); max-inline-size: 100%; text-align: center; }
+.k-gauge--sm { inline-size: var(--k-gauge-width, var(--k-gauge-width-sm)); }
+.k-gauge--lg { inline-size: var(--k-gauge-width, var(--k-gauge-width-lg)); }
+.k-gauge[data-status="warning"] { --_c: var(--k-text-warning); }
+.k-gauge[data-status="critical"] { --_c: var(--k-text-error); }
+.k-gauge__dial { position: relative; inline-size: 100%; }
+.k-gauge__dial > svg { display: block; inline-size: 100%; block-size: auto; overflow: visible; }
+/* در راست‌به‌چپ کمان از راست پر می‌شود */
+.k-gauge__dial > svg:dir(rtl) { scale: -1 1; }
+.k-gauge__track, .k-gauge__fill { fill: none; stroke-width: 9; stroke-linecap: round; }
+.k-gauge__track { stroke: var(--k-bg-tertiary); }
+.k-gauge__fill { stroke: var(--_c); stroke-dasharray: var(--_v) 200; transition: stroke-dasharray var(--k-duration-slow) var(--k-ease-standard), stroke var(--k-duration-normal); }
+.k-gauge__fill[data-empty] { stroke: transparent; }
+.k-gauge__mark { stroke: var(--k-bg-primary); stroke-width: 1.5; }
+.k-gauge__center { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; }
+.k-gauge--half .k-gauge__center { align-content: end; }
+.k-gauge__value { color: var(--k-text-primary); font-size: var(--k-text-3xl); font-weight: var(--k-weight-bold); line-height: var(--k-leading-tight); font-variant-numeric: tabular-nums; }
+.k-gauge--sm .k-gauge__value { font-size: var(--k-text-xl); }
+.k-gauge--lg .k-gauge__value { font-size: var(--k-text-4xl); }
+.k-gauge__unit { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-gauge__label { color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
+.k-gauge__status { display: inline-flex; align-items: center; gap: var(--k-space-1); margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-gauge[data-status="warning"] .k-gauge__status { color: var(--k-text-warning); }
+.k-gauge[data-status="critical"] .k-gauge__status { color: var(--k-text-error); }
+.k-gauge__status svg { inline-size: 0.875rem; block-size: 0.875rem; }
+@media (prefers-reduced-motion: reduce) { .k-gauge__fill { transition: none; } }
+@media (forced-colors: active) { .k-gauge__track { stroke: GrayText; } .k-gauge__fill { stroke: Highlight; } .k-gauge__mark { stroke: Canvas; } }

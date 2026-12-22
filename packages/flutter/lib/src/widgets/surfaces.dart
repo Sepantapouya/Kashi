@@ -14,7 +14,7 @@ enum KashiButtonSize { xs, sm, md, lg, xl }
 /// a 0.97 press scale and the focus ring.
 class KashiButton extends StatefulWidget {
   const KashiButton({super.key, required this.onPressed, this.child, this.label, this.icon, this.trailingIcon,
-      this.variant = KashiButtonVariant.secondary, this.size = KashiButtonSize.md, this.expand = false, this.square = false});
+      this.variant = KashiButtonVariant.secondary, this.size = KashiButtonSize.md, this.expand = false, this.square = false, this.borderRadius});
   final VoidCallback? onPressed;
   final Widget? child;
   final String? label;
@@ -25,6 +25,8 @@ class KashiButton extends StatefulWidget {
   final bool expand;
   /// a square icon button (`.k-btn--icon`) around a custom [child], such as a stroke glyph
   final bool square;
+  /// corners for a button joined to another one, as in [KashiSplitButton]; the control radius without it
+  final BorderRadiusGeometry? borderRadius;
 
   /// Height of size [s]; pass the theme's [KashiMetrics] to follow its density (`KashiMetrics.of(context)`).
   static double heightOf(KashiButtonSize s, [KashiMetrics m = KashiMetrics.standard]) => switch (s) {
@@ -111,7 +113,7 @@ class _KashiButtonState extends State<KashiButton> {
                 padding: EdgeInsets.symmetric(horizontal: link || iconOnly ? 0 : KashiButton.paddingOf(widget.size, m)),
                 decoration: BoxDecoration(
                   color: fill,
-                  borderRadius: BorderRadius.circular(m.radiusControl),
+                  borderRadius: widget.borderRadius ?? BorderRadius.circular(m.radiusControl),
                   border: link ? null : Border.all(color: border),
                   boxShadow: _focus ? [BoxShadow(color: ring, spreadRadius: m.controlRingWidth)] : null,
                 ),

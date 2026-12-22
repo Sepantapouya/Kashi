@@ -1,0 +1,119 @@
+/* فهرست (List): ردیف‌های یک تا سه‌خطی با آیکون، توضیح و کنترل انتهایی؛ مثل تنظیمات گوشی یا فهرست گفت‌وگوها
+ * <ul class="k-list k-list--card"><li class="k-list__item"><div class="k-list__row">
+ *   <a class="k-list__main" href="…"><span class="k-list__leading"/><span class="k-list__text"><span class="k-list__title"/><span class="k-list__description"/></span></a>
+ *   <span class="k-list__trailing"/></div></li></ul>
+ * k-list--card (قاب‌دار) | k-list--divided (خط بین ردیف‌ها) | k-list--sm — ردیف: aria-current="true" برای انتخاب‌شده
+ * کشیدن: .k-list__actions پشت ردیف است و با data-open روی k-list__item دیده می‌شود
+ * متغیرها: --k-list-row-height  --k-list-action-width  --k-list-bg
+ */
+.k-list { margin: 0; padding: 0; list-style: none; --_bg: var(--k-list-bg, var(--k-bg-primary)); }
+.k-list--card {
+  --_bg: var(--k-list-bg, var(--k-bg-elevated));
+
+  overflow: hidden;
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--_bg);
+}
+.k-list__header { padding: var(--k-space-2) var(--k-space-4); color: var(--k-text-tertiary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
+.k-list__item { position: relative; overflow: hidden; }
+.k-list--divided > .k-list__item:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline: var(--k-space-4) 0;
+  block-size: 1px;
+  background: var(--k-border-secondary);
+  pointer-events: none;
+}
+.k-list__row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--k-space-2);
+  min-block-size: var(--k-list-row-height, var(--k-list-row-height-default));
+  padding-inline-end: var(--k-space-4);
+  background: var(--_bg);
+}
+.k-list__row:not(:has(> .k-list__trailing, > .k-list__more)) { padding-inline-end: 0; }
+.k-list__main {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--k-space-3);
+  min-inline-size: 0;
+  align-self: stretch;
+  padding: var(--k-space-2_5) var(--k-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--k-text-primary);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  outline: none;
+}
+.k-list__row:has(> .k-list__trailing, > .k-list__more) .k-list__main { padding-inline-end: 0; }
+.k-list--sm .k-list__main { padding-block: var(--k-space-1_5); }
+.k-list--sm { --k-list-row-height-default: calc(2.5rem * var(--k-density)); }
+.k-list__main:is(a, button) { cursor: pointer; }
+.k-list__row:has(> .k-list__main:is(a, button):hover:not([aria-disabled="true"])) { background: linear-gradient(var(--k-bg-hover), var(--k-bg-hover)) var(--_bg); }
+.k-list__main:focus-visible { box-shadow: inset var(--k-ring-brand); border-radius: var(--k-radius-md); }
+.k-list__main[aria-disabled="true"] { cursor: not-allowed; }
+.k-list__main[aria-disabled="true"] :is(.k-list__title, .k-list__description, .k-list__leading) { color: var(--k-text-quaternary); }
+.k-list__row:has(> .k-list__main[aria-current]) { background: linear-gradient(var(--k-bg-brand-subtle), var(--k-bg-brand-subtle)) var(--_bg); }
+.k-list__main[aria-current] :is(.k-list__title, .k-list__leading) { color: var(--k-text-brand); }
+.k-list__leading { display: grid; place-items: center; flex-shrink: 0; min-inline-size: 1.5rem; color: var(--k-text-tertiary); }
+.k-list__leading > svg { inline-size: 1.375rem; block-size: 1.375rem; }
+.k-list__text { display: grid; flex: 1; gap: var(--k-space-0_5); min-inline-size: 0; }
+.k-list__title { overflow-wrap: anywhere; font-size: var(--k-text-md); font-weight: var(--k-weight-medium); line-height: var(--k-leading-snug); }
+.k-list__description { overflow-wrap: anywhere; color: var(--k-text-tertiary); font-size: var(--k-text-sm); line-height: var(--k-leading-cozy); }
+.k-list__trailing { display: inline-flex; align-items: center; flex-shrink: 0; gap: var(--k-space-2); color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+.k-list__chevron { inline-size: 1.125rem; block-size: 1.125rem; flex-shrink: 0; color: var(--k-text-quaternary); }
+.k-list__more {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border: 0;
+  border-radius: var(--k-radius-md);
+  background: transparent;
+  color: var(--k-text-tertiary);
+  cursor: pointer;
+}
+.k-list__more:hover { background: var(--k-bg-hover); color: var(--k-text-primary); }
+.k-list__more:focus-visible { outline: 2px solid transparent; box-shadow: inset var(--k-ring-brand); }
+.k-list__more svg { inline-size: 1.125rem; block-size: 1.125rem; }
+
+/* کشیدن ردیف: --_x فاصلهٔ جابه‌جایی به سمت ابتدا (در RTL راست) است */
+.k-list__item[data-swipe] .k-list__row { translate: calc(var(--_x, 0px) * var(--_dir, 1)) 0; transition: translate var(--k-duration-slow) var(--k-ease-standard); touch-action: pan-y; }
+.k-list__item[data-swipe]:dir(ltr) { --_dir: -1; }
+.k-list__item[data-dragging] .k-list__row { transition: none; user-select: none; }
+.k-list__actions { position: absolute; inset-block: 0; inset-inline-end: 0; display: flex; visibility: hidden; }
+.k-list__item:is([data-open], [data-dragging], [data-settling]) .k-list__actions { visibility: visible; }
+.k-list__action {
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: var(--k-space-0_5);
+  inline-size: var(--k-list-action-width, var(--k-list-action-width-default));
+  padding: var(--k-space-1);
+  border: 0;
+  background: var(--k-bg-tertiary);
+  color: var(--k-text-primary);
+  font: inherit;
+  font-size: var(--k-text-xs);
+  font-weight: var(--k-weight-semibold);
+  cursor: pointer;
+}
+.k-list__action--danger { background: var(--k-bg-error); color: var(--k-text-on-error); }
+.k-list__action--brand { background: var(--k-bg-brand); color: var(--k-text-on-brand); }
+.k-list__action svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.k-list__action:focus-visible { outline: 2px solid currentcolor; outline-offset: -5px; border-radius: var(--k-radius-md); }
+@media (prefers-reduced-motion: reduce) { .k-list__item[data-swipe] .k-list__row { transition: none; } }
+@media (forced-colors: active) {
+  .k-list--card { border-color: CanvasText; }
+  .k-list__main:focus-visible, .k-list__more:focus-visible { outline: 2px solid Highlight; outline-offset: -2px; }
+  .k-list__main[aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+  .k-list__action { border: 1px solid CanvasText; }
+}

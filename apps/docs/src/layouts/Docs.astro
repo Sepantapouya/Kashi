@@ -5,6 +5,7 @@ import Sidebar from "../components/Sidebar.astro";
 import Toc from "../components/Toc.astro";
 import Footer from "../components/Footer.astro";
 import AtomicLevel from "../components/AtomicLevel.astro";
+import DeviceFit from "../components/DeviceFit.astro";
 import PageInstall from "../components/PageInstall.astro";
 import ElementSection from "../components/ElementSection.astro";
 import UsageSection from "../components/UsageSection.astro";
@@ -104,6 +105,7 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
             </div>
           </nav>
         )}
+        <DeviceFit />
         <slot />
         <SpecSections />
         <UsageSection />

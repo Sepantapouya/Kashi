@@ -43,6 +43,10 @@ const MODULES: [string[], () => Promise<unknown>][] = [
   [["kashi-tree-select"], () => import("./tree-select.js")],
   [["kashi-transfer-list"], () => import("./transfer.js")],
   [["kashi-filter-builder"], () => import("./filter-builder.js")],
+  [["kashi-navigation-bar", "kashi-list", "kashi-list-item"], () => import("./navigation.js")],
+  [["kashi-split-button", "kashi-fab", "kashi-fab-menu", "kashi-link", "kashi-info-label"], () => import("./actions.js")],
+  [["kashi-gauge", "kashi-activity-rings", "kashi-persona"], () => import("./gauges.js")],
+  [["kashi-wheel-picker", "kashi-date-wheel-picker", "kashi-time-wheel-picker"], () => import("./wheel.js")],
   [["kashi-toggle", "kashi-toggle-group", "kashi-toolbar", "kashi-menubar", "kashi-hover-card", "kashi-result", "kashi-toc"], () => import("./interaction.js")],
   [["kashi-mention-input", "kashi-emoji-picker", "kashi-date-time-picker", "kashi-event-calendar", "kashi-diff-viewer", "kashi-json-viewer"], () => import("./compose.js")],
 ];

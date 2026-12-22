@@ -1,13 +1,15 @@
 // نمونه‌های صفحهٔ آزمایشگاه /test/spec/<slug>/ که scripts/spec-media.mjs از آن‌ها عکس، ویدیو و اندازه می‌گیرد.
 // هر کامپوننت: anatomy (یک نمونهٔ کامل با همهٔ اجزا)، states (هر حالت یک خانه) و motion (صحنهٔ هر ویدیو).
 // [data-target] عنصری است که اسکریپت روی آن hover/فوکوس/کلیک می‌کند. خروجی باید قطعی باشد (بدون Date.now و تصادف).
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Cascader, DateTimePicker, DescriptionList, DiffViewer, EmojiPicker, EventCalendar, FilterBuilder, Gantt, HoverCard, ImageCropper, InfiniteScroll, Invoice, JsonViewer, MentionInput, Menubar, Result, SignaturePad, TableOfContents, Toggle, ToggleGroup, Toolbar, ToolbarSeparator, TransferList, TreeSelect, VirtualList, type FilterField, type GanttTask } from "@kashi-ui/react";
 import { ActivityHeatmap, AddressForm, AppointmentPicker, BusinessHours, DateRangePicker, IranMap, KeyboardFixInput, MobileInput, NationalIdInput, PaymentReceipt, ProvinceSelect, BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "./LiteIcon";
-import { formatNumber } from "@kashi-ui/persian";
+import { formatNumber, toFaDigits, toGregorian } from "@kashi-ui/persian";
 import { BarChartDemo, BarListDemo, BottomSheetDemo, CarouselDemo, CommandDemo, FormDemo, LineChartDemo, PieDemo, TourDemo } from "./demos";
+import { ic, P } from "./demos-mobile";
+import { ActivityRings, DateWheelPicker, Fab, FabMenu, Gauge, InfoLabel, Link, List, ListItem, NavigationBar, Persona, SplitButton, SubMenu, TimeWheelPicker, WheelPicker } from "@kashi-ui/react";
 import { GalleryDemo, GalleryMaxDemo, KanbanDemo, RichTextDemo, SchedulerDemo, SortableDemo } from "./demos-extra";
 
 interface Fixture {
@@ -1067,6 +1069,152 @@ FIXTURES["fa-invoice"] = {
   states: {
     official: W("34rem", <Invoice {...INV} taxId="A11B22C33D44E55F66G777" printButton={false} />),
     proforma: W("34rem", <Invoice {...INV} variant="proforma" validUntil={gd(12, 15)} signatures={false} printButton={false} />),
+  },
+  motion: {},
+};
+
+/* ---------- نوار پیمایش، فهرست، دکمه‌های دوبخشی و شناور، گیج، حلقه‌ها، چرخ، معرفی شخص، برچسب و پیوند ---------- */
+
+/** منو یا پنجره را پس از ساخته شدن باز می‌کند تا در عکس دیده شود */
+function Opened({ sel, children, style }: { sel: string; children: ReactNode; style?: CSSProperties }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    ref.current?.querySelector<HTMLElement>(sel)?.click();
+  }, [sel]);
+  return <div ref={ref} style={style}>{children}</div>;
+}
+
+/** جای شماره‌های آناتومی بالا و پایین نمونه‌های کوتاه و پهن */
+const air = (node: ReactNode, pad = "3rem") => <div style={{ paddingBlock: pad }}>{node}</div>;
+
+const navItems = (off = false) => [
+  { value: "home", label: "خانه", icon: ic(P.home), activeIcon: ic(P.home, true) },
+  { value: "search", label: "جستجو", icon: ic(P.search) },
+  { value: "cart", label: "سبد خرید", icon: ic(P.cart), badge: 3 },
+  { value: "me", label: "حساب من", icon: ic(P.user), activeIcon: ic(P.user, true), badge: true as const, disabled: off },
+];
+const bar = (props: Record<string, unknown> = {}, off = false) => W("24rem", <NavigationBar defaultValue="home" items={navItems(off)} {...props} />);
+FIXTURES["navigation-bar"] = {
+  anatomy: air(bar()),
+  states: { always: bar(), selected: bar({ labels: "selected" }), never: bar({ labels: "never" }), focus: bar(), disabled: bar({}, true) },
+  motion: { switch: bar(), label: bar({ labels: "selected" }) },
+};
+
+const PEOPLE = [["عطیه عبائیان", "فایل نهایی را فرستادم.", "۱۰:۲۴"], ["سپنتا پویا", "جلسه به ساعت ۱۶ منتقل شد.", "۹:۴۰"], ["پشتیبانی کاشی", "درخواست شما ثبت شد.", "دیروز"]];
+const chatRow = ([name, text, time]: string[], props: Record<string, unknown> = {}) => (
+  <ListItem key={name} leading={<Avatar name={name} color="auto" aria-hidden="true" />} title={name} description={text} trailing={time} onClick={() => {}}
+    actions={[{ label: "بایگانی", icon: ic(P.archive), onSelect: () => {} }]} onDelete={() => {}} {...props} />
+);
+const chats = (n = 1, props: Record<string, unknown> = {}) => W("24rem", <List variant="card" header={n > 1 ? "پیام‌ها" : undefined} aria-label="پیام‌ها">{PEOPLE.slice(0, n).map((c) => chatRow(c, props))}</List>);
+function ChatFlow() {
+  const [rows, setRows] = useState(PEOPLE);
+  return W("24rem", <List variant="card" aria-label="پیام‌ها">{rows.map((c) => chatRow(c, { onDelete: () => setRows((r) => r.filter((x) => x !== c)) }))}</List>);
+}
+FIXTURES.list = {
+  anatomy: air(chats(2)),
+  states: { default: chats(), hover: chats(), focus: chats(), open: <Opened sel=".k-list__more">{chats()}</Opened>, selected: chats(1, { selected: true }), disabled: chats(1, { disabled: true, actions: undefined, onDelete: undefined }) },
+  motion: { swipe: <ChatFlow />, keyboard: <ChatFlow /> },
+};
+
+const publishMenu = (
+  <>
+    <MenuItem>انتشار زمان‌بندی‌شده…</MenuItem>
+    <MenuItem>ذخیرهٔ پیش‌نویس</MenuItem>
+    <SubMenu label="انتشار در"><MenuItem>وبلاگ</MenuItem><MenuItem>کانال تلگرام</MenuItem></SubMenu>
+  </>
+);
+const publish = (props: Record<string, unknown> = {}) => <SplitButton menu={publishMenu} menuLabel="گزینه‌های انتشار" {...props}>انتشار</SplitButton>;
+FIXTURES["split-button"] = {
+  anatomy: <Opened sel="[aria-haspopup=menu]" style={{ ...ROOM, justifyContent: "center", paddingBlock: "3rem 12rem" }}>{publish()}</Opened>,
+  states: { primary: publish(), secondary: publish({ variant: "secondary" }), outline: publish({ variant: "outline" }), hover: publish(), focus: publish(), loading: publish({ loading: true }), disabled: publish({ disabled: true }) },
+  motion: { menu: <div style={{ ...ROOM, alignSelf: "start", paddingBlockStart: "var(--k-space-6)" }}>{publish()}</div> },
+};
+
+const fabMenu = <FabMenu icon={ic(P.plus)} label="افزودن"><MenuItem icon={ic(P.card)}>فاکتور تازه</MenuItem><MenuItem icon={ic(P.box)}>کالای تازه</MenuItem></FabMenu>;
+const fab = (props: Record<string, unknown> = {}) => <Fab icon={ic(P.plus)} label="سفارش تازه" {...props} />;
+const fabRoom = { display: "flex", justifyContent: "flex-end", inlineSize: "14rem", paddingBlockStart: "8rem" } as const;
+FIXTURES.fab = {
+  anatomy: fab({ extended: true }),
+  states: { primary: fab(), hover: fab(), focus: fab(), pressed: fab(), secondary: fab({ variant: "secondary" }), surface: fab({ variant: "surface", size: "sm" }), disabled: fab({ disabled: true }), menu: <Opened sel=".k-fab" style={fabRoom}>{fabMenu}</Opened> },
+  motion: { menu: <div style={{ ...fabRoom, inlineSize: "18rem", alignSelf: "end", paddingBlockEnd: "var(--k-space-6)" }}>{fabMenu}</div> },
+};
+
+const gauge = (value: number, props: Record<string, unknown> = {}) => <Gauge label="مصرف پردازنده" value={value} unit="درصد" warning={70} critical={90} {...props} />;
+function GaugeFlow() {
+  const [i, setI] = useState(0);
+  return <div style={{ display: "grid", justifyItems: "center", gap: "var(--k-space-4)" }}>{gauge([42, 76, 94, 42][i])}<Button size="sm" data-target="" onClick={() => setI((x) => (x + 1) % 4)}>اندازه‌گیری دوباره</Button></div>;
+}
+FIXTURES.gauge = {
+  anatomy: gauge(68, { size: "lg" }),
+  states: { ok: gauge(42), warning: gauge(76), critical: gauge(94), low: gauge(15, { label: "شارژ باتری", warning: 40, critical: 20 }), half: gauge(58, { shape: "half" }) },
+  motion: { change: <GaugeFlow /> },
+};
+
+const goals = (a: number, b: number, c: number) => [
+  { label: "قدم", value: a, max: 10000 },
+  { label: "ورزش", value: b, max: 30, format: (n: number) => `${toFaDigits(n)} دقیقه` },
+  { label: "آب", value: c, max: 8, format: (n: number) => `${toFaDigits(n)} لیوان` },
+];
+function RingsFlow() {
+  const [i, setI] = useState(0);
+  return <div style={{ display: "grid", justifyItems: "center", gap: "var(--k-space-4)" }}><ActivityRings aria-label="فعالیت امروز" rings={[goals(900, 4, 1), goals(6200, 18, 5), goals(10000, 30, 8)][i]} /><Button size="sm" data-target="" onClick={() => setI((x) => (x + 1) % 3)}>چند ساعت بعد</Button></div>;
+}
+FIXTURES["activity-rings"] = {
+  anatomy: air(<ActivityRings rings={goals(7400, 25, 4)} />),
+  states: {
+    side: <ActivityRings rings={goals(7400, 25, 4)} />,
+    bottom: <ActivityRings legend="bottom" rings={goals(7400, 25, 4)} />,
+    center: <ActivityRings legend="hidden" rings={goals(7400, 25, 4)}>۷۴٪</ActivityRings>,
+    done: <ActivityRings rings={goals(12400, 45, 8)} />,
+    empty: <ActivityRings rings={goals(0, 0, 0)} />,
+  },
+  motion: { progress: <RingsFlow /> },
+};
+
+const kilo = Array.from({ length: 60 }, (_, i) => ({ value: String(i + 40), label: toFaDigits(i + 40) }));
+const tenth = Array.from({ length: 10 }, (_, i) => ({ value: String(i), label: toFaDigits(i) }));
+const dateWheel = (props: Record<string, unknown> = {}) => <DateWheelPicker aria-label="تاریخ تولد" defaultValue={toGregorian(1375, 4, 18)} min={toGregorian(1310, 1, 1)} max={toGregorian(1405, 12, 29)} {...props} />;
+FIXTURES["wheel-picker"] = {
+  anatomy: air(dateWheel(), "1.5rem"),
+  states: {
+    date: dateWheel({ visible: 3 }),
+    time: <TimeWheelPicker aria-label="ساعت" defaultValue="14:30" step={5} visible={3} />,
+    decimal: <WheelPicker aria-label="وزن" dir="ltr" separator="٫" visible={3} value={{ kg: "68", g: "5" }} onChange={() => {}} columns={[{ key: "kg", label: "کیلوگرم", options: kilo }, { key: "g", label: "دهم کیلوگرم", options: tenth }]} />,
+    focus: dateWheel({ visible: 3 }),
+    disabled: dateWheel({ visible: 3, disabled: true }),
+  },
+  motion: { spin: dateWheel(), keyboard: dateWheel() },
+};
+
+const who = (props: Record<string, unknown> = {}) => <Persona name="عطیه عبائیان" secondary="مدیر محصول" status="online" {...props} />;
+FIXTURES.persona = {
+  anatomy: who({ size: "lg" }),
+  states: { sm: who({ size: "sm" }), md: who(), lg: who({ size: "lg", vertical: true, tertiary: "تهران، از ۱۴۰۲" }), hover: who({ href: "#" }), focus: who({ href: "#" }) },
+  motion: {},
+};
+
+const owner = (props: Record<string, unknown> = {}) => (
+  <div style={{ display: "grid", gap: "var(--k-space-2)", inlineSize: "20rem" }}>
+    <InfoLabel htmlFor="spec-owner" info={<>نامی که بانک برای این شبا ثبت کرده است. <Link href="#">راهنما</Link></>} {...props}>نام صاحب حساب</InfoLabel>
+  </div>
+);
+FIXTURES["info-label"] = {
+  anatomy: <Opened sel=".k-info-label__button" style={{ inlineSize: "30rem", paddingInlineStart: "3rem", paddingBlock: "3rem 8rem" }}>{owner()}</Opened>,
+  states: { default: owner(), required: owner({ required: true }), hover: owner(), focus: owner() },
+  motion: { open: <div style={{ alignSelf: "start", paddingBlockStart: "var(--k-space-8)" }}>{owner({ required: true })}</div> },
+};
+
+const alone = (props: Record<string, unknown> = {}) => <Link href="#" variant="standalone" {...props}>همهٔ سفارش‌ها</Link>;
+FIXTURES.link = {
+  anatomy: (
+    <div style={{ display: "grid", gap: "var(--k-space-8)", justifyItems: "center", paddingBlock: "3rem" }}>
+      <p style={{ margin: 0 }}>با ثبت سفارش، <Link href="#">شرایط استفاده</Link> و <Link variant="subtle" href="#">حریم خصوصی</Link> را می‌پذیرید.</p>
+      <Link variant="standalone" external href="#">نماد اعتماد</Link>
+    </div>
+  ),
+  states: {
+    inline: <p style={{ margin: 0 }}>متن <Link href="#">شرایط استفاده</Link> را بخوانید.</p>,
+    standalone: alone(), hover: alone(), focus: alone(), external: alone({ external: true }), disabled: alone({ disabled: true }),
   },
   motion: {},
 };

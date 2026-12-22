@@ -1,8 +1,11 @@
 "use client";
 
-import { createContext, useContext, useEffect, useId, useRef, useState, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, forwardRef, useContext, useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { rovingKeyDown, syncRoving } from "./roving.js";
+import { fitRow, useIsomorphicLayoutEffect } from "./utils.js";
+import { useMessages } from "./KashiProvider.js";
+import { faOverflow } from "@kashi-ui/persian";
 
 export interface ToolbarProps extends HTMLAttributes<HTMLDivElement> {
   /** نام نوار برای صفحه‌خوان، مثل «قالب‌بندی متن» (لازم) */
@@ -12,6 +15,11 @@ export interface ToolbarProps extends HTMLAttributes<HTMLDivElement> {
   plain?: boolean;
   /** پس از آخرین کنترل به اولی برگردد */
   loop?: boolean;
+  /**
+   * وقتی کنترل‌ها جا نمی‌شوند: «wrap» به خط بعد می‌روند، «menu» آخری‌ها پشت دکمهٔ «بیشتر» پنهان می‌شوند و با زدنش زیر نوار باز می‌شوند.
+   * «menu» فقط برای نوار افقی است. @default "wrap"
+   */
+  overflow?: "wrap" | "menu";
   children: ReactNode;
 }
 
@@ -20,21 +28,65 @@ export interface ToolbarProps extends HTMLAttributes<HTMLDivElement> {
  * Toggle، ToggleGroup و فیلدها می‌روند (در RTL «راست» یعنی قبلی). Home و End اولی و آخری.
  * فیلد متنی داخل نوار کلیدهای چپ و راست را برای خودش نگه می‌دارد.
  */
-export function Toolbar({ orientation = "horizontal", plain, loop = true, className, children, onKeyDown, onFocus, ...rest }: ToolbarProps) {
+export function Toolbar({ orientation = "horizontal", plain, loop = true, overflow = "wrap", className, style, children, onKeyDown, onFocus, ...rest }: ToolbarProps) {
   const root = useRef<HTMLDivElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const more = useRef<HTMLButtonElement>(null);
+  const collapse = overflow === "menu" && orientation === "horizontal";
+  const [hidden, setHidden] = useState(0);
+  const [open, setOpen] = useState(false);
+  const [height, setHeight] = useState(0);
+  const expanded = collapse && open && hidden > 0;
+
+  const fit = () => {
+    const el = root.current, row = strip.current, btn = more.current;
+    if (!collapse || !el || !row || !btn) return;
+    const s = getComputedStyle(el);
+    const room = el.clientWidth - (parseFloat(s.paddingLeft) || 0) - (parseFloat(s.paddingRight) || 0);
+    const was = btn.hidden;
+    btn.hidden = false;
+    const width = btn.offsetWidth;
+    btn.hidden = was;
+    // در jsdom و پیش از چیده شدن صفحه اندازه‌ها صفرند؛ چیزی پنهان نمی‌شود
+    setHidden(room > 0 ? fitRow([...row.children] as HTMLElement[], room, parseFloat(getComputedStyle(row).columnGap) || 0, width).length : 0);
+  };
+  const latest = useRef(fit);
+  latest.current = fit;
+  useIsomorphicLayoutEffect(() => { fit(); });
+  useEffect(() => {
+    if (!collapse || !root.current) return;
+    const ro = new ResizeObserver(() => latest.current());
+    ro.observe(root.current);
+    return () => ro.disconnect();
+  }, [collapse]);
   useEffect(() => syncRoving(root.current));
+  useEffect(() => {
+    if (!expanded) return;
+    const onDown = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [expanded]);
+
   return (
     <ToolbarOrientation.Provider value={orientation}>
     <div
       ref={root}
       role="toolbar"
       aria-orientation={orientation}
-      className={cx("k-toolbar", orientation === "vertical" && "k-toolbar--vertical", plain && "k-toolbar--plain", className)}
+      className={cx("k-toolbar", orientation === "vertical" && "k-toolbar--vertical", plain && "k-toolbar--plain", collapse && "k-toolbar--overflow", className)}
+      data-expanded={expanded ? "" : undefined}
+      style={expanded ? ({ ...style, "--_bar": `${height}px` } as CSSProperties) : style}
       onKeyDown={(e) => {
         onKeyDown?.(e);
         if (e.defaultPrevented) return;
         // گروه دکمه‌های داخل نوار پیمایش خودش را ندارد: نوار همه را یک‌جا می‌پیماید
         e.stopPropagation();
+        if (expanded && e.key === "Escape") {
+          e.preventDefault();
+          setOpen(false);
+          more.current?.focus();
+          return;
+        }
         rovingKeyDown(e, root.current, { orientation, loop });
       }}
       onFocus={(e) => {
@@ -44,11 +96,25 @@ export function Toolbar({ orientation = "horizontal", plain, loop = true, classN
       }}
       {...rest}
     >
-      {children}
+      {collapse ? (
+        <>
+          <div ref={strip} className="k-toolbar__strip">{children}</div>
+          <MoreButton ref={more} hidden={!hidden} open={expanded} onClick={() => { setHeight(root.current?.offsetHeight ?? 0); setOpen(!open); }} />
+        </>
+      ) : children}
     </div>
     </ToolbarOrientation.Provider>
   );
 }
+
+const MoreButton = forwardRef<HTMLButtonElement, { hidden: boolean; open: boolean; onClick: () => void }>(function MoreButton({ hidden, open, onClick }, ref) {
+  const M = useMessages({ overflow: faOverflow });
+  return (
+    <button ref={ref} type="button" className="k-btn k-btn--tertiary k-btn--sm k-btn--icon k-toolbar__more" aria-label={M.overflow.tools} aria-expanded={open} hidden={hidden} onClick={onClick}>
+      <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.6" /><circle cx="10" cy="10" r="1.6" /><circle cx="16" cy="10" r="1.6" /></svg>
+    </button>
+  );
+});
 
 const ToolbarOrientation = createContext<"horizontal" | "vertical">("horizontal");
 

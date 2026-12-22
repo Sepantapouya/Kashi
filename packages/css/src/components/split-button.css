@@ -1,0 +1,17 @@
+/* دکمهٔ دوبخشی (Split button): کار اصلی و کنارش منوی حالت‌های دیگر همان کار
+ * <span class="k-split" role="group"><button class="k-btn k-btn--primary">انتشار</button><span class="k-menu-anchor"><button class="k-btn k-btn--primary k-btn--icon" aria-label="گزینه‌های بیشتر"/>…</span></span>
+ */
+.k-split { display: inline-flex; isolation: isolate; }
+.k-split > .k-btn { border-start-end-radius: 0; border-end-end-radius: 0; }
+.k-split > .k-menu-anchor > .k-btn { border-start-start-radius: 0; border-end-start-radius: 0; margin-inline-start: -1px; }
+.k-split > .k-menu-anchor > .k-btn svg { transition: rotate var(--k-duration-normal) var(--k-ease-standard); }
+.k-split > .k-menu-anchor > .k-btn[aria-expanded="true"] svg { rotate: 180deg; }
+.k-split .k-btn:is(:hover, :focus-visible) { z-index: var(--k-z-raised); }
+/* مرز دو بخش روی دکمهٔ پُررنگ با خط روشن دیده می‌شود */
+.k-split > .k-menu-anchor > .k-btn:is(.k-btn--primary, .k-btn--danger) { margin-inline-start: 0; border-inline-start-color: color-mix(in srgb, var(--k-text-on-brand) 35%, transparent); }
+/* هنگام بارگذاری هر دو بخش یک رنگ می‌مانند (استثنای :disabled در button.css)؛ فلش کم‌رنگ می‌شود */
+.k-split > .k-btn[aria-busy="true"] + .k-menu-anchor > .k-btn:disabled { cursor: progress; }
+.k-split > .k-btn[aria-busy="true"] + .k-menu-anchor > .k-btn:disabled > svg { opacity: 0.6; }
+.k-split--block { display: flex; inline-size: 100%; }
+.k-split--block > .k-btn { flex: 1; }
+@media (prefers-reduced-motion: reduce) { .k-split > .k-menu-anchor > .k-btn svg { transition: none; } }

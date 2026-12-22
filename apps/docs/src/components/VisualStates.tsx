@@ -13,7 +13,10 @@ import {
   Card, CardBody, Carousel, Kbd, SegmentedControl, SideNav, Tooltip,
 } from "@kashi-ui/react";
 
+import { ActivityRings, DateWheelPicker, Fab, Gauge, InfoLabel, Link, List, ListItem, NavigationBar, Persona, SplitButton, TimeWheelPicker, Toolbar } from "@kashi-ui/react";
+
 const day = new Date(2026, 10, 7);
+const dot = <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7}><circle cx="10" cy="10" r="6" /></svg>;
 const noop = () => {};
 
 const tile = (a: string, b: string, label = "") => (
@@ -254,6 +257,38 @@ export default function VisualStates() {
         <DataTable caption="ستون ثابت" getRowId={(r: { id: string }) => r.id} exportable onCellEdit={noop}
           rows={[{ id: "1", name: "سارا", a: "تهران", b: 1200000, c: "ارسال شد" }, { id: "2", name: "علی", a: "شیراز", b: 980000, c: "در انتظار" }]}
           columns={[{ key: "name", header: "نام", pin: "start" }, { key: "a", header: "شهر" }, { key: "b", header: "مبلغ", numeric: true, editable: true }, { key: "c", header: "وضعیت" }]} />
+      </section>
+      {/* کامپوننت‌های گوشی: پنج مقصد با متن بلند، ردیف با متن بلند، سنجهٔ بحرانی و صفر، حلقه‌های پر و خالی، نوار ابزار باریک */}
+      <section data-visual="mobile-nav" style={{ display: "grid", gap: 16, inlineSize: 343 }}>
+        {(["always", "selected", "never"] as const).map((labels) => (
+          <NavigationBar key={labels} labels={labels} aria-label={labels} defaultValue="b" items={[
+            { value: "a", label: "خانه", icon: dot }, { value: "b", label: "سفارش‌های من", icon: dot, badge: 128 }, { value: "c", label: "جستجو", icon: dot, badge: true },
+            { value: "d", label: "علاقه‌مندی‌ها", icon: dot, badge: 3 }, { value: "e", label: "حساب", icon: dot, disabled: true },
+          ]} />
+        ))}
+      </section>
+      <section data-visual="mobile-list" style={{ display: "grid", gap: 16, inlineSize: 343 }}>
+        <List variant="card" header="پیام‌ها">
+          <ListItem title="عنوانی خیلی بلند که در یک خط گوشی جا نمی‌شود و باید درست بریده یا شکسته شود" description="توضیح ردیف هم بلند است و نباید زیر دکمهٔ انتهای ردیف برود" trailing="۱۰:۲۴" onDelete={noop} />
+          <ListItem title="انتخاب‌شده" selected href="#" />
+          <ListItem title="غیرفعال" description="بدون کار" disabled onDelete={noop} />
+        </List>
+        <Persona name="عطیه عبائیان" secondary="مدیر محصول و مسئول هماهنگی تیم‌های طراحی و توسعه" status="busy" />
+        <InfoLabel info="توضیح" required>برچسبی بلند کنار دکمهٔ توضیح</InfoLabel>
+        <p>متنی با <Link href="#">پیوند داخل خط</Link> و <Link href="#" external>پیوند بیرونی</Link> و <Link disabled>پیوند غیرفعال</Link>.</p>
+      </section>
+      <section data-visual="mobile-actions" style={{ display: "flex", flexWrap: "wrap", gap: 16, alignItems: "center" }}>
+        <SplitButton menu={null}>انتشار</SplitButton>
+        <SplitButton menu={null} variant="secondary" size="sm">انتشار</SplitButton>
+        <SplitButton menu={null} variant="danger" disabled>حذف</SplitButton>
+        <Fab icon={dot} label="تازه" /><Fab icon={dot} label="سفارش تازه" extended variant="secondary" /><Fab icon={dot} label="تازه" variant="surface" size="lg" /><Fab icon={dot} label="تازه" disabled />
+      </section>
+      <section data-visual="mobile-gauges" style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "end" }}>
+        <Gauge label="صفر" value={0} unit="درصد" /><Gauge label="هشدار" value={80} warning={75} critical={90} unit="درصد" /><Gauge label="بحرانی" value={100} warning={75} critical={90} shape="half" />
+        <ActivityRings rings={[{ label: "پر", value: 12, max: 10 }, { label: "خالی", value: 0 }, { label: "یک نامِ بلند برای حلقه", value: 25, max: 30 }]} />
+      </section>
+      <section data-visual="mobile-wheels" style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "start" }}>
+        <DateWheelPicker defaultValue={day} /><TimeWheelPicker defaultValue="09:30" visible={3} /><TimeWheelPicker defaultValue="23:55" step={5} disabled />
       </section>
       <section data-visual="tabs-narrow" style={{ display: "grid", gap: 24, inlineSize: 343 }}>
         <WideTabs />

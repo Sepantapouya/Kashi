@@ -1,0 +1,96 @@
+/* دکمهٔ شناور (FAB): مهم‌ترین کار یک صفحهٔ موبایل
+ * <button class="k-fab" aria-label="سفارش تازه"><svg/></button> — با متن: k-fab--extended و <span class="k-fab__label">
+ * رنگ: k-fab--secondary | k-fab--surface — اندازه: k-fab--sm | --lg — جا: k-fab--fixed (انتهای صفحه) و k-fab--start
+ * منوی کارها: ul.k-menu.k-fab-menu داخل .k-menu-anchor
+ * متغیرها: --k-fab-size  --k-fab-offset  --k-fab-radius  --k-fab-bg  --k-fab-fg
+ */
+.k-fab {
+  --_s: var(--k-fab-size, var(--k-fab-size-md));
+  --_bg: var(--k-fab-bg, var(--k-bg-brand));
+  --_hover: var(--k-fab-bg, var(--k-bg-brand-hover));
+  --_fg: var(--k-fab-fg, var(--k-text-on-brand));
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--k-space-2);
+  min-inline-size: var(--_s);
+  block-size: var(--_s);
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: var(--k-fab-radius, var(--k-radius-lg));
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: var(--k-shadow-lg);
+  font: inherit;
+  font-size: var(--k-text-md);
+  font-weight: var(--k-weight-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color var(--k-duration-fast), scale var(--k-duration-fast) var(--k-ease-spring), box-shadow var(--k-duration-fast);
+  -webkit-tap-highlight-color: transparent;
+}
+.k-fab:hover { background: var(--_hover); box-shadow: var(--k-shadow-xl); }
+.k-fab:active { scale: 0.95; }
+.k-fab:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-shadow-lg), var(--k-ring-brand); }
+.k-fab svg { inline-size: 1.5rem; block-size: 1.5rem; flex-shrink: 0; transition: rotate var(--k-duration-slow) var(--k-ease-spring); }
+.k-fab--sm { --_s: var(--k-fab-size, var(--k-fab-size-sm)); border-radius: var(--k-fab-radius, var(--k-radius-md)); font-size: var(--k-text-sm); }
+.k-fab--sm svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.k-fab--lg { --_s: var(--k-fab-size, var(--k-fab-size-lg)); border-radius: var(--k-fab-radius, var(--k-radius-2xl)); font-size: var(--k-text-lg); }
+.k-fab--lg svg { inline-size: 1.875rem; block-size: 1.875rem; }
+.k-fab--extended { padding-inline: var(--k-space-5); }
+.k-fab--secondary { --_bg: var(--k-fab-bg, linear-gradient(var(--k-bg-brand-subtle), var(--k-bg-brand-subtle)) var(--k-bg-elevated)); --_hover: linear-gradient(color-mix(in srgb, var(--k-bg-brand) 10%, transparent) 0 0), var(--_bg); --_fg: var(--k-fab-fg, var(--k-text-brand)); }
+.k-fab--surface { --_bg: var(--k-fab-bg, var(--k-bg-elevated)); --_hover: linear-gradient(var(--k-bg-hover), var(--k-bg-hover)) var(--k-bg-elevated); --_fg: var(--k-fab-fg, var(--k-text-primary)); border-color: var(--k-border-primary); }
+.k-fab:is(:disabled, [aria-disabled="true"]) { background: var(--k-bg-secondary); color: var(--k-text-quaternary); box-shadow: none; cursor: not-allowed; scale: 1; }
+
+/* جای ثابت گوشهٔ صفحه؛ بالای نوار پیمایش پایین می‌نشیند */
+.k-fab--fixed:not(.k-menu-anchor > .k-fab), .k-menu-anchor:has(> .k-fab--fixed) {
+  position: fixed;
+  z-index: var(--k-z-sticky);
+  inset-block-end: calc(var(--k-fab-offset, var(--k-fab-offset-default)) + env(safe-area-inset-bottom) + var(--_nav, 0px));
+  inset-inline-end: var(--k-fab-offset, var(--k-fab-offset-default));
+}
+.k-fab--start:not(.k-menu-anchor > .k-fab), .k-menu-anchor:has(> .k-fab--start) { inset-inline: var(--k-fab-offset, var(--k-fab-offset-default)) auto; }
+:root:has(.k-navigation--fixed:not(.k-navigation--mobile)) :is(.k-fab--fixed, .k-menu-anchor) { --_nav: var(--k-navigation-height, var(--k-navigation-height-default)); }
+@media (max-width: 47.99rem) {
+  :root:has(.k-navigation--fixed) :is(.k-fab--fixed, .k-menu-anchor) { --_nav: var(--k-navigation-height, var(--k-navigation-height-default)); }
+}
+
+/* منوی کارها: قرص‌های جدا از هم که از دکمه بالا می‌آیند */
+.k-menu-anchor > .k-fab[aria-expanded="true"][data-rotate] svg { rotate: 45deg; }
+.k-menu.k-fab-menu {
+  display: grid;
+  justify-items: end;
+  gap: var(--k-space-2);
+  min-inline-size: 0;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 2rem);
+  padding: var(--k-space-1);
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  animation: none;
+  overflow: visible;
+}
+.k-menu.k-fab-menu:not(.k-menu--end) { justify-items: start; }
+.k-menu.k-fab-menu[hidden] { display: none; }
+.k-fab-menu .k-menu__item {
+  inline-size: auto;
+  min-block-size: var(--k-control-height-xl);
+  padding-inline: var(--k-space-4) var(--k-space-5);
+  border: 1px solid var(--k-border-primary);
+  border-radius: var(--k-radius-full);
+  background: var(--k-bg-elevated);
+  box-shadow: var(--k-shadow-md);
+  animation: k-fab-item var(--k-duration-slow) var(--k-ease-spring) backwards;
+}
+.k-fab-menu .k-menu__item:is(:hover, :focus-visible, :focus) { background: linear-gradient(var(--k-bg-hover), var(--k-bg-hover)) var(--k-bg-elevated); }
+.k-fab-menu .k-menu__item:focus-visible { box-shadow: var(--k-shadow-md), var(--k-ring-brand); }
+.k-fab-menu .k-menu__item svg { color: var(--k-text-brand); }
+.k-fab-menu > li:nth-last-child(2) .k-menu__item { animation-delay: 30ms; }
+.k-fab-menu > li:nth-last-child(3) .k-menu__item { animation-delay: 60ms; }
+.k-fab-menu > li:nth-last-child(n + 4) .k-menu__item { animation-delay: 90ms; }
+@keyframes k-fab-item { from { opacity: 0; translate: 0 0.75rem; scale: 0.9; } }
+@media (prefers-reduced-motion: reduce) { .k-fab, .k-fab svg { transition: none; } .k-fab-menu .k-menu__item { animation: none; } }
+@media (forced-colors: active) { .k-fab { border-color: ButtonText; } .k-fab:focus-visible { outline-color: Highlight; } }

@@ -1,6 +1,6 @@
 ---
 name: kashi-new-component
-description: Checklist for adding a new component (or a new web component, Figma kit entry or variant of one) to Kashi (کاشی) so it lands everywhere the existing ones are — React, CSS, messages, docs page, nav, gallery card, guidelines, English data, web component, Figma kit, shadcn registry, size budgets, tests, READMEs, changeset — and passes CI and the release. Use it whenever you add, port or finish a Kashi component, when a user asks for a component from a GitHub issue, or when CI fails with "docs pages without a Figma component", "بدون سقف حجم" or an element missing from web-components.mdx.
+description: Checklist for adding a new component (or a new web component, Figma kit entry or variant of one) to Kashi (کاشی) so it lands everywhere the existing ones are — React, CSS, messages, docs page, nav, gallery card, guidelines, device-fit panel, spec tabs, English data, web component, Vue, Svelte, Flutter, Figma kit, shadcn registry, size budgets, tests, READMEs, changeset — and passes CI and the release. Use it whenever you add, port or finish a Kashi component, when a user asks for a component from a GitHub issue, or when CI fails with "docs pages without a Figma component", "بدون سقف حجم" or an element missing from web-components.mdx.
 ---
 
 # Adding a component to Kashi
@@ -35,6 +35,8 @@ Kashi is a monorepo (`packages/*`, `apps/docs`, `apps/figma-plugin`) where every
 | Live demos | `src/components/demos-extra.tsx` (or `demos.tsx`), exported and used with `client:load`. Deterministic: no `Date.now()` in rendered output (visual tests). |
 | Sidebar | `src/data/nav.ts`, next to its relatives. |
 | Gallery card | `src/components/Previews.tsx` (`"<slug>": <Box>…</Box>`) and `src/components/Gallery.astro` (add the slug to the right group's `slugs`, plus any `.pv-*` sizing CSS so the preview fits the card). |
+| Atomic level | `src/data/atomic.ts` (`LIST`): atom, molecule, organism or helper. The build throws without it. |
+| **Device fit** | `src/data/devices.ts` (`LIST`): for phone, tablet and desktop a score (`2` best, `1` works, `0` not recommended) and the zone it sits in, plus one sentence saying why. `DeviceFit.astro` draws the panel under the page title from it. The build throws without it. Be honest: a component that is best everywhere is rare. |
 | English description | `src/data/en.ts` (`["<slug>", "Title", "One sentence."]`). |
 | Usage guidelines | `src/data/guidelines.ts` (`use`, `avoid` with links to alternatives, one do/don't pair). |
 | States table | `src/pages/docs/states.mdx` if it is a field or interactive control. |
@@ -42,7 +44,9 @@ Kashi is a monorepo (`packages/*`, `apps/docs`, `apps/figma-plugin`) where every
 | "New in" card | Automatic: add `<!-- featured: /docs/<section>/<slug>/ \| title \| one-line text -->` to the changeset of a headline feature; `version-packages` writes it into `src/data/featured.ts` with the new minor. |
 | Automatic | shadcn registry (`/r/<file>.json`), llms.txt and the MCP server are generated from the files above. Persian input pages need a `PAGE` entry in `src/data/registry.ts` only if they live on `persian/input`. |
 
-## 2b. Spec tabs (Material-level docs)
+## 2b. Spec tabs (Material-level docs): required for every new component
+
+Every new component ships with the three tabs **نمای کلی / مشخصات / دسترس‌پذیری** (overview, spec, accessibility), like the older ones. A page with only an overview is not done. Order of work: web component first (§3), because the page shows it, then these tabs.
 
 A page listed in `apps/docs/src/data/specs.ts` gets three tabs (نمای کلی / مشخصات / دسترس‌پذیری) with anatomy, measured spec, states, motion videos and an accessibility spec. Nothing in them is typed by hand:
 
@@ -88,7 +92,7 @@ Don't commit generated files that a build touches: `apps/docs/src/data/sizes.jso
 
 ## 5b. Flutter (`packages/flutter`, pub package `kashi`)
 
-Only for Persian fields, pickers and utilities so far. Colors, sizes and motion come from `lib/src/tokens.g.dart`, which `npm run build -w @kashi-ui/tokens` regenerates; never hard-code a number a token has. Text styles come from the text roles (`Theme.of(context).textTheme` slots, or `KashiMetrics.of(context).text(KashiText.label)`), shadows from `KashiShadows.of(context)`, and control sizes and radii from `KashiMetrics.of(context)` (so `KashiTheme.light(density:, radiusFactor:, textScale:)` reaches the widget), never from the `KashiControl`/`KashiRadius` constants directly in a build method. Match the web exactly (label above, `KashiField`, `KashiInputBorder` ring, the React placeholders and messages), add a measurement to `test/metrics_test.dart`, and run `flutter analyze && flutter test` in `packages/flutter`.
+Every new component that makes sense in a mobile app gets a widget here too (`lib/src/widgets/`, exported from `lib/kashi.dart`), with an entry in the `FLUTTER` map of `scripts/audit-components.mjs`, a line under `## Unreleased` in `CHANGELOG.md` and a test. Colors, sizes and motion come from `lib/src/tokens.g.dart`, which `npm run build -w @kashi-ui/tokens` regenerates; never hard-code a number a token has. Text styles come from the text roles (`Theme.of(context).textTheme` slots, or `KashiMetrics.of(context).text(KashiText.label)`), shadows from `KashiShadows.of(context)`, and control sizes and radii from `KashiMetrics.of(context)` (so `KashiTheme.light(density:, radiusFactor:, textScale:)` reaches the widget), never from the `KashiControl`/`KashiRadius` constants directly in a build method. Match the web exactly (label above, `KashiField`, `KashiInputBorder` ring, the React placeholders and messages), add a measurement to `test/metrics_test.dart`, and run `flutter analyze && flutter test` in `packages/flutter`.
 
 `node scripts/audit-components.mjs --missing` lists every docs page that is missing from the nav, gallery, English data, guidelines, web components or Flutter.
 
@@ -117,4 +121,15 @@ Then check it in the browser (launch config with `astro dev` from the worktree o
 
 ## Done means
 
-The component works in React and as a web component, has a docs page reachable from the sidebar and gallery, an English description and guidelines, a Figma component, size budgets, tests in both packages, README mentions and a changeset; `npm test`, `figma:test` and the docs build pass locally; and you have used it in the browser with mouse and keyboard.
+Every box, for every new component. If one does not apply, say why in the PR:
+
+- [ ] React, CSS and `fa` + `en` messages; keyboard, RTL and reduced motion work
+- [ ] Web component, and with it Vue, Svelte and WordPress; Flutter widget; Figma component
+- [ ] Docs page with live demos, props, keyboard and accessibility; reachable from the sidebar and gallery
+- [ ] Device-fit panel under the title (`devices.ts`) and atomic level (`atomic.ts`)
+- [ ] The three tabs, overview, spec and accessibility, with measured images and motion videos (`specs.ts`, `SpecLab.tsx`, `npm run media`)
+- [ ] Usage guidelines, English description, web component section
+- [ ] Numbers with a decimal or time separator are laid out left to right, also in Persian («۷۰٫۷», «۱۴:۳۰»)
+- [ ] The "جدید" badge in `nav.ts` only on the newest batch; remove it from the previous one
+- [ ] Tests in each package, size budgets, README mentions, changeset
+- [ ] `npm test`, `npm run figma:test` and the docs build pass, and you used it in the browser with mouse, keyboard and a phone width

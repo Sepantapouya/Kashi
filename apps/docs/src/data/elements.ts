@@ -252,6 +252,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["variant", "line | pill | segmented", "line", "ظاهر"],
       ["orientation", "vertical", "", "زبانه‌ها در ستون کناری"],
       ["size / block", "sm / بولی", "", "اندازه و تمام‌عرض"],
+      ["overflow", "scroll | menu", "scroll", "زبانه‌هایی که جا نمی‌شوند: اسکرول یا منوی «بیشتر»"],
     ],
     api: [["kashi-change", "detail: { value }"]],
   },
@@ -329,6 +330,10 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
   <button class="k-btn k-btn--secondary">بیشتر</button>
   <button data-value="edit" data-shortcut="⌘E">ویرایش</button>
   <button data-value="pin" data-checked="false">سنجاق کردن</button>
+  <div data-submenu="انتقال به">
+    <button data-value="inbox">صندوق ورودی</button>
+    <button data-value="archive">بایگانی</button>
+  </div>
   <hr>
   <button data-value="delete" data-tone="danger">حذف</button>
 </kashi-dropdown-menu>`,
@@ -336,6 +341,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     attrs: [
       ["label", "متن", "", "نام منو برای صفحه‌خوان"],
       ["align", "end", "", "چسبیدن منو به سمت دیگر دکمه"],
+      ["side", "bottom | top", "bottom", "باز شدن بالای دکمه"],
+      ["data-submenu", "روی div", "", "زیرمنو؛ مقدارش متن گزینه است و فرزندهایش گزینه‌ها"],
       ["data-value / data-shortcut", "روی گزینه", "", "مقدار و میان‌بر نمایشی"],
       ["data-tone / data-checked / disabled", "danger / true | false", "", "گزینهٔ خطرناک، تیک‌دار یا غیرفعال"],
     ],
@@ -778,7 +785,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
   <button class="k-btn k-btn--primary k-btn--sm">انتشار</button>
 </kashi-toolbar>`,
     items: [["kashi-toolbar", "نوار ابزار با پیمایش کلیدهای جهت"], ["kashi-menubar", "نوار منو از JSON"]],
-    attrs: [["label", "متن", "", "نام نوار (لازم)"], ["orientation", "horizontal | vertical", "horizontal", "نوار ابزار"], ["plain", "بولی", "", "نوار ابزار بدون قاب"], ["menus", "JSON", "", "منوها: [{ label, items: [{ label, value?, shortcut?, checked?, disabled?, href? } | \"separator\"] }]"]],
+    attrs: [["label", "متن", "", "نام نوار (لازم)"], ["orientation", "horizontal | vertical", "horizontal", "نوار ابزار"], ["plain", "بولی", "", "نوار ابزار بدون قاب"], ["overflow", "wrap | menu", "wrap", "کنترل‌هایی که جا نمی‌شوند: خط بعد یا پشت دکمهٔ «بیشتر»"], ["menus", "JSON", "", "منوها: [{ label, items: [{ label, value?, shortcut?, checked?, disabled?, href? } | \"separator\"] }]"]],
     api: [["kashi-select", "نوار منو: detail: { menu, index, value, item }"], ["element.menus", "منوها با JavaScript"]],
   },
   "/docs/components/hover-card/": {
@@ -1273,6 +1280,177 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["icon", "false", "", "بدون آیکون"],
     ],
     api: [["kashi-close", "پیش از پنهان شدن؛ با event.preventDefault() بسته نمی‌شود"], ["element.close()", "بستن با JavaScript"]],
+  },
+  "/docs/components/navigation-bar/": {
+    tags: ["kashi-navigation-bar"],
+    module: "navigation",
+    html: `<kashi-navigation-bar value="home" style="max-width: 24rem">
+  <a href="#home" data-value="home"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3.5 8.5 10 3l6.5 5.5V16a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1Z"/></svg>خانه</a>
+  <a href="#search" data-value="search"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="9" cy="9" r="5.5"/><path d="m13.2 13.2 3.3 3.3"/></svg>جستجو</a>
+  <a href="#cart" data-value="cart" data-badge="3"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M4 6.5h12l-1 10H5ZM7 6.5a3 3 0 0 1 6 0"/></svg>سبد خرید</a>
+  <a href="#me" data-value="me" data-badge><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="6.5" r="3"/><path d="M4 16.5c1-3 3.3-4 6-4s5 1 6 4"/></svg>حساب من</a>
+</kashi-navigation-bar>`,
+    note: "هر فرزند یک مقصد است: `<a href>` یا `<button>` با یک `<svg>` و متن. `<svg data-active>` آیکون حالت فعال است.",
+    attrs: [
+      ["value", "متن", "اولین مقصد", "مقصد فعال، همان data-value"],
+      ["labels", "always | selected | never", "always", "متن همه، فقط مقصد فعال یا هیچ‌کدام"],
+      ["fixed / mobile-only", "بولی", "", "چسبیده به پایین صفحه؛ پنهان از ۴۸rem به بالا"],
+      ["label", "متن", "پیمایش اصلی", "نام نوار برای صفحه‌خوان"],
+      ["data-badge", "عدد", "", "روی فرزند: شمارنده؛ خالی فقط نقطه"],
+    ],
+    api: [["kashi-change", "با { value } هنگام رفتن به مقصد"]],
+  },
+  "/docs/components/list/": {
+    tags: ["kashi-list", "kashi-list-item"],
+    module: "navigation",
+    items: [["kashi-list", "فهرست و عنوانش"], ["kashi-list-item", "یک ردیف"]],
+    html: `<kashi-list header="پیام‌ها" variant="card" style="max-width: 26rem">
+  <kashi-list-item heading="عطیه عبائیان" description="فاکتور را فرستادم؛ نگاه می‌کنید؟" interactive removable>
+    <kashi-avatar slot="leading" name="عطیه عبائیان" color="auto"></kashi-avatar>
+    <span slot="trailing">۱۰:۲۴</span>
+    <button slot="action" data-value="archive">بایگانی</button>
+  </kashi-list-item>
+  <kashi-list-item heading="تنظیمات اعلان" description="پیشنهادها و وضعیت سفارش" href="#settings"></kashi-list-item>
+</kashi-list>`,
+    note: "فرزندهای ردیف با `slot` جا می‌گیرند: `leading`، `trailing` و `action` (کارهای پشت ردیف). ردیف را با انگشت بکشید یا «⋯» را بزنید. `kashi-remove` قابل لغو است؛ بدون لغو، ردیف خودش حذف می‌شود.",
+    attrs: [
+      ["header / label", "متن", "", "عنوان بالای فهرست؛ نام فقط برای صفحه‌خوان"],
+      ["variant", "plain | card", "plain", "با قاب یا بدون آن"],
+      ["divided", "true | false", "true", "خط بین ردیف‌ها"],
+      ["size", "sm | md", "md", "فشردگی ردیف‌ها"],
+      ["heading / description", "متن", "", "خط اول و دوم ردیف"],
+      ["href / interactive", "متن / بولی", "", "کل ردیف پیوند یا دکمه"],
+      ["removable / selected / disabled / chevron", "بولی", "", "دکمهٔ حذف، ردیف فعلی، غیرفعال و فلش"],
+      ["value", "متن", "عنوان ردیف", "شناسهٔ ردیف در رویدادها"],
+    ],
+    api: [["kashi-select", "با { value } هنگام زدن ردیف"], ["kashi-action", "با { value } برای کارهای پشت ردیف"], ["kashi-remove", "قابل لغو، پیش از حذف ردیف"], ["item.open", "دکمه‌های پشت ردیف باز باشند"]],
+  },
+  "/docs/components/split-button/": {
+    tags: ["kashi-split-button"],
+    module: "actions",
+    html: `<kashi-split-button label="انتشار" menu-label="گزینه‌های انتشار">
+  <button data-value="schedule">انتشار زمان‌بندی‌شده</button>
+  <button data-value="draft">ذخیرهٔ پیش‌نویس</button>
+  <hr>
+  <button data-value="discard" data-tone="danger">دور ریختن تغییرها</button>
+</kashi-split-button>`,
+    note: "فرزندها همان گزینه‌های `kashi-dropdown-menu` هستند، با زیرمنوی `data-submenu`.",
+    attrs: [
+      ["label / menu-label", "متن", "", "متن کار اصلی و نام دکمهٔ منو"],
+      ["variant", "primary | secondary | outline | danger", "primary", "ظاهر"],
+      ["size", "xs | sm | md | lg | xl", "md", "اندازه"],
+      ["disabled / loading / block", "بولی", "", "حالت‌ها"],
+      ["side", "bottom | top", "bottom", "جهت باز شدن منو"],
+    ],
+    api: [["kashi-action", "کار اصلی زده شد"], ["kashi-select", "با { value } برای گزینه‌های منو"]],
+  },
+  "/docs/components/fab/": {
+    tags: ["kashi-fab", "kashi-fab-menu"],
+    module: "actions",
+    items: [["kashi-fab", "دکمهٔ یک کار"], ["kashi-fab-menu", "دکمه با منوی چند کار"]],
+    html: `<div style="display: flex; align-items: end; gap: 1.5rem; min-height: 13rem">
+  <kashi-fab label="سفارش تازه" extended></kashi-fab>
+  <kashi-fab-menu label="افزودن">
+    <button data-value="invoice">فاکتور تازه</button>
+    <button data-value="customer">مشتری تازه</button>
+  </kashi-fab-menu>
+</div>`,
+    note: "بدون آیکون، «+» می‌گیرد. آیکون `kashi-fab` فرزندش است و در منو `<svg slot=\"icon\">`.",
+    attrs: [
+      ["label", "متن", "", "کار دکمه؛ لازم"],
+      ["extended", "بولی", "", "متن کنار آیکون"],
+      ["variant", "primary | secondary | surface", "primary", "رنگ"],
+      ["size", "sm | md | lg", "md", "۴۰، ۵۶ یا ۷۲ پیکسل"],
+      ["fixed", "start | end", "", "ثابت گوشهٔ پایین صفحه"],
+      ["href / disabled", "متن / بولی", "", "پیوند به‌جای دکمه؛ غیرفعال (kashi-fab)"],
+    ],
+    api: [["click", "رویداد معمولی مرورگر (kashi-fab)"], ["kashi-select", "با { value } (kashi-fab-menu)"]],
+  },
+  "/docs/components/gauge/": {
+    tags: ["kashi-gauge"],
+    module: "gauges",
+    html: `<kashi-gauge label="مصرف پردازنده" value="68" unit="درصد" warning="75" critical="90"></kashi-gauge>
+<kashi-gauge shape="half" label="شارژ باتری" value="32" unit="درصد" warning="40" critical="15"></kashi-gauge>`,
+    attrs: [
+      ["label / value / min / max", "متن / عدد", "— / — / 0 / 100", "نام، مقدار و دامنه"],
+      ["warning / critical", "عدد", "", "مرز وضعیت‌ها؛ اگر warning بزرگ‌تر باشد، «کم بودن» بد است"],
+      ["unit", "متن", "", "واحد زیر عدد"],
+      ["shape", "arc | half", "arc", "کمان یا نیم‌دایره"],
+      ["size", "sm | md | lg", "md", "اندازه"],
+      ["color", "متن", "", "رنگ کمان در وضعیت عادی"],
+      ["ok-label / warning-label / critical-label", "متن", "", "متن وضعیت‌ها"],
+    ],
+  },
+  "/docs/components/activity-rings/": {
+    tags: ["kashi-activity-rings"],
+    module: "gauges",
+    html: `<kashi-activity-rings label="هدف‌های امروز" rings='[{"label":"قدم","value":7400,"max":10000},{"label":"ورزش","value":25,"max":30,"unit":"دقیقه"},{"label":"آب","value":4,"max":8,"unit":"لیوان"}]'></kashi-activity-rings>`,
+    attrs: [
+      ["rings", "JSON", "[]", "[{ label, value, max, unit, color }]؛ اولی بیرونی‌ترین حلقه"],
+      ["label", "متن", "پیشرفت", "نام فهرست برای صفحه‌خوان"],
+      ["legend", "side | bottom | hidden", "side", "جای راهنما"],
+      ["size", "متن", "", "قطر، هر طول CSS"],
+    ],
+    api: [["element.rings", "همان داده با JavaScript"]],
+  },
+  "/docs/components/wheel-picker/": {
+    tags: ["kashi-date-wheel-picker", "kashi-time-wheel-picker", "kashi-wheel-picker"],
+    module: "wheel",
+    items: [["kashi-date-wheel-picker", "تاریخ شمسی"], ["kashi-time-wheel-picker", "ساعت"], ["kashi-wheel-picker", "ستون‌های دلخواه"]],
+    html: `<kashi-date-wheel-picker name="birthday" value="1996-07-08" label="تاریخ تولد"></kashi-date-wheel-picker>
+<kashi-time-wheel-picker name="time" value="14:30" step="5" label="ساعت یادآوری"></kashi-time-wheel-picker>`,
+    note: "تاریخ در `value` میلادی YYYY-MM-DD است و شمسی نشان داده می‌شود.",
+    attrs: [
+      ["value", "متن", "", "تاریخ YYYY-MM-DD، ساعت HH:MM، یا JSON ستون‌ها"],
+      ["min / max", "متن", "", "مرز تاریخ، YYYY-MM-DD"],
+      ["step", "عدد", "1", "گام دقیقه‌ها"],
+      ["name", "متن", "", "نام فیلد در فرم"],
+      ["label", "متن", "", "نام برای صفحه‌خوان"],
+      ["visible", "3 | 5 | 7", "5", "تعداد گزینه‌های دیده‌شده"],
+      ["columns / separator / ltr", "JSON / متن / بولی", "", "ستون‌ها، متن بینشان و چیدن از چپ (kashi-wheel-picker)"],
+      ["disabled", "بولی", "", "غیرفعال"],
+    ],
+    api: [["kashi-change", "با { value } پس از ایستادن چرخ؛ تاریخ { value, date }"], ["element.columns", "ستون‌ها با JavaScript"]],
+  },
+  "/docs/components/persona/": {
+    tags: ["kashi-persona"],
+    module: "gauges",
+    html: `<kashi-persona name="عطیه عبائیان" secondary="مدیر محصول" status="online"></kashi-persona>`,
+    attrs: [
+      ["name / secondary / tertiary", "متن", "", "نام و دو خط زیرش"],
+      ["src", "متن", "", "نشانی تصویر"],
+      ["status", "online | offline | busy | away", "", "وضعیت؛ برای صفحه‌خوان هم خوانده می‌شود"],
+      ["size", "sm | md | lg", "md", "اندازه"],
+      ["vertical", "بولی", "", "متن زیر آواتار"],
+      ["color / href", "متن", "auto / —", "رنگ آواتار و پیوند"],
+    ],
+  },
+  "/docs/components/info-label/": {
+    tags: ["kashi-info-label"],
+    module: "actions",
+    html: `<kashi-info-label label="شمارهٔ شبا" for="iban" required>۲۴ رقم پس از IR؛ در اپ بانک، بخش «مشخصات حساب».</kashi-info-label>
+<div class="k-input" style="max-width: 20rem"><input class="k-input__control" id="iban" dir="ltr"></div>`,
+    note: "فرزندها توضیح‌اند و می‌توانند پیوند داشته باشند.",
+    attrs: [
+      ["label", "متن", "", "متن برچسب"],
+      ["for", "متن", "", "id فیلد؛ بدون آن متن ساده است"],
+      ["required", "بولی", "", "ستارهٔ فیلد لازم"],
+      ["placement", "bottom-start | bottom-end | top-start | top-end", "bottom-start", "جای پنجره"],
+      ["info-label", "متن", "توضیح {برچسب}", "نام دکمه برای صفحه‌خوان"],
+    ],
+  },
+  "/docs/components/link/": {
+    tags: ["kashi-link"],
+    module: "actions",
+    html: `<p>با ثبت سفارش، <kashi-link href="#terms">شرایط استفاده</kashi-link> را می‌پذیرید.</p>
+<kashi-link href="https://enamad.ir" external variant="standalone">نماد اعتماد</kashi-link>`,
+    attrs: [
+      ["href", "متن", "", "نشانی"],
+      ["variant", "inline | subtle | standalone", "inline", "داخل متن، هم‌رنگ متن یا تنها"],
+      ["size", "sm | lg", "", "پیش‌فرض هم‌اندازهٔ متن اطراف"],
+      ["external / disabled", "بولی", "", "صفحهٔ تازه با آیکون؛ غیرفعال"],
+      ["target / rel / download", "متن", "", "مثل پیوند معمولی"],
+    ],
   },
   "/docs/components/meter/": {
     tags: ["kashi-meter"],

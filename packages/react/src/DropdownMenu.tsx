@@ -5,9 +5,9 @@ import {
   type KeyboardEvent, type ReactElement, type ReactNode,
 } from "react";
 import { cx } from "./cx.js";
-import { keepInView } from "./utils.js";
+import { keepInView, placeSubmenu, unplaceTip, useIsomorphicLayoutEffect } from "./utils.js";
 
-export const MenuCtx = createContext<{ close: (focusTrigger?: boolean) => void } | null>(null);
+export const MenuCtx = createContext<{ close: (focusTrigger?: boolean) => void; open?: boolean } | null>(null);
 
 export interface DropdownMenuProps {
   /** دکمه‌ای که منو را باز می‌کند */
@@ -16,18 +16,23 @@ export interface DropdownMenuProps {
   label?: string;
   /** هم‌ترازی با لبهٔ ابتدا یا انتهای دکمه @default "start" */
   align?: "start" | "end";
+  /** «top» برای دکمه‌ای که پایین صفحه است @default "bottom" */
+  side?: "bottom" | "top";
+  /** کلاس اضافه روی خود منو */
+  className?: string;
   children: ReactNode;
 }
 
+/** گزینه‌های فعال همین منو؛ گزینه‌های زیرمنوها مال خودشان است */
 export const items = (menu: HTMLElement | null) =>
-  [...(menu?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])') ?? [])];
+  [...(menu?.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])') ?? [])].filter((el) => el.closest('[role="menu"]') === menu);
 
 /**
  * منوی کشویی با الگوی Menu Button در WAI-ARIA:
  * Enter، Space یا ↓ باز می‌کند و اولین گزینه را فوکوس می‌کند، ↑ آخرین را؛
  * ↑↓ و Home/End حرکت، حرف اول برای پرش، Esc بستن و برگشت به دکمه، Tab بستن.
  */
-export function DropdownMenu({ trigger, label, align = "start", children }: DropdownMenuProps) {
+export function DropdownMenu({ trigger, label, align = "start", side = "bottom", className, children }: DropdownMenuProps) {
   const id = useId();
   const [open, setOpen] = useState(false);
   const focusOnOpen = useRef<"first" | "last">("first");
@@ -79,14 +84,14 @@ export function DropdownMenu({ trigger, label, align = "start", children }: Drop
   return (
     <span className="k-menu-anchor" ref={anchorRef}>
       {t}
-      <MenuCtx.Provider value={{ close }}>
+      <MenuCtx.Provider value={{ close, open }}>
         <ul
           ref={menuRef}
           id={`${id}-menu`}
           role="menu"
           aria-label={label}
           aria-labelledby={label ? undefined : `${id}-trigger`}
-          className={cx("k-menu", align === "end" && "k-menu--end")}
+          className={cx("k-menu", align === "end" && "k-menu--end", side === "top" && "k-menu--top", className)}
           hidden={!open}
           onKeyDown={onMenuKey}
         >
@@ -167,3 +172,125 @@ export function MenuItem({ onSelect, icon, shortcut, tone = "default", disabled,
 
 export const MenuSeparator = () => <li role="separator" className="k-menu__separator" />;
 export const MenuLabel = ({ children }: { children: ReactNode }) => <li role="presentation" className="k-menu__label">{children}</li>;
+
+export interface SubMenuProps {
+  /** متن گزینه‌ای که زیرمنو را باز می‌کند */
+  label: ReactNode;
+  icon?: ReactNode;
+  disabled?: boolean;
+  /** MenuItem، MenuSeparator، MenuLabel یا SubMenu دیگر */
+  children: ReactNode;
+}
+
+/**
+ * زیرمنو داخل DropdownMenu یا ContextMenu (الگوی APG): Enter، Space یا کلید جهت به سمت زیرمنو (در RTL چپ) باز می‌کند،
+ * جهت مخالف و Esc فقط همین زیرمنو را می‌بندند. با ماوس، hover بازش می‌کند؛ در صفحهٔ باریک روی منوی پدر می‌نشیند.
+ */
+export function SubMenu({ label, icon, disabled, children }: SubMenuProps) {
+  const id = useId();
+  const parent = useContext(MenuCtx);
+  const [open, setOpen] = useState(false);
+  const item = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLUListElement>(null);
+  const focusFirst = useRef(false);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+
+  // منوی پدر بسته شد: بار بعد زیرمنو باز نماند
+  useEffect(() => { if (parent?.open === false) setOpen(false); }, [parent?.open]);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useIsomorphicLayoutEffect(() => {
+    const a = item.current, m = menu.current;
+    if (!open || !a || !m) return;
+    const place = () => placeSubmenu(a, m);
+    place();
+    if (focusFirst.current) items(m)[0]?.focus();
+    focusFirst.current = false;
+    addEventListener("scroll", place, { capture: true, passive: true });
+    addEventListener("resize", place);
+    return () => {
+      removeEventListener("scroll", place, { capture: true });
+      removeEventListener("resize", place);
+      unplaceTip(m);
+    };
+  }, [open]);
+
+  const show = (focus: boolean) => {
+    if (disabled) return;
+    clearTimeout(timer.current);
+    if (open) {
+      if (focus) items(menu.current)[0]?.focus();
+      return;
+    }
+    focusFirst.current = focus;
+    setOpen(true);
+  };
+  const later = (fn: () => void, ms: number) => {
+    clearTimeout(timer.current);
+    timer.current = setTimeout(fn, ms);
+  };
+  const towards = (key: string) => {
+    const rtl = !!item.current && getComputedStyle(item.current).direction === "rtl";
+    return key === "ArrowLeft" ? (rtl ? 1 : -1) : key === "ArrowRight" ? (rtl ? -1 : 1) : 0;
+  };
+
+  return (
+    <li
+      role="none"
+      onPointerEnter={(e) => e.pointerType === "mouse" && later(() => show(false), 120)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && later(() => setOpen(false), 220)}
+      onBlur={(e) => {
+        const next = e.relatedTarget as Node | null;
+        if (next && !e.currentTarget.contains(next)) setOpen(false);
+      }}
+    >
+      <button
+        ref={item}
+        type="button"
+        role="menuitem"
+        id={`${id}-item`}
+        tabIndex={-1}
+        className="k-menu__item"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-controls={open ? `${id}-sub` : undefined}
+        aria-disabled={disabled || undefined}
+        // detail صفر یعنی Enter یا Space؛ آن وقت فوکوس هم به زیرمنو می‌رود
+        onClick={(e) => show(e.detail === 0)}
+        onKeyDown={(e) => {
+          if (towards(e.key) !== 1) return;
+          e.preventDefault();
+          e.stopPropagation();
+          show(true);
+        }}
+      >
+        {icon}
+        <span>{label}</span>
+        <svg className="k-menu__arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" data-k-mirror=""><path d="m8 5 5 5-5 5" /></svg>
+      </button>
+      <ul
+        ref={menu}
+        // لایهٔ بالایی (Popover API)؛ overflow منوی پدر زیرمنو را نمی‌برد
+        {...({ popover: "manual" } as Record<string, string>)}
+        id={`${id}-sub`}
+        role="menu"
+        aria-labelledby={`${id}-item`}
+        className="k-menu k-menu--sub"
+        hidden={!open}
+        onKeyDown={(e) => {
+          if (e.key === "Tab") return;
+          e.stopPropagation();
+          const back = () => {
+            setOpen(false);
+            item.current?.focus();
+          };
+          if (towards(e.key) === -1) {
+            e.preventDefault();
+            back();
+          } else menuKeyDown(e, menu.current, back, () => {});
+        }}
+      >
+        {children}
+      </ul>
+    </li>
+  );
+}

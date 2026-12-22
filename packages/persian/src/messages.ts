@@ -5,7 +5,7 @@
  */
 
 import {
-  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faJson,
+  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faNavigationBar, faList, faSplitButton, faOverflow, faGauge, faActivityRings, faWheel, faInfoLabel, faLink, faJson,
 } from "./messages-fa.js";
 
 export type KashiLocale = "fa" | "en";
@@ -102,6 +102,15 @@ export const faMessages = {
   treeSelect: faTreeSelect,
   transfer: faTransfer,
   filter: faFilter,
+  navigationBar: faNavigationBar,
+  list: faList,
+  splitButton: faSplitButton,
+  overflow: faOverflow,
+  gauge: faGauge,
+  activityRings: faActivityRings,
+  wheel: faWheel,
+  infoLabel: faInfoLabel,
+  link: faLink,
 };
 
 export type KashiMessages = typeof faMessages;
@@ -432,6 +441,15 @@ export const enMessages: KashiMessages = {
       in: "is any of", notIn: "is none of", empty: "is empty", notEmpty: "is not empty",
     },
   },
+  navigationBar: { label: "Main navigation", badge: (n) => `${n} new`, dot: "New" },
+  list: { actions: "More actions", actionsFor: (title) => `Actions for ${title}` },
+  splitButton: { more: "More options" },
+  overflow: { more: "More", tools: "More tools", tabs: (n) => `${n} more ${n === "1" ? "tab" : "tabs"}` },
+  gauge: { ok: "Normal", warning: "Warning", critical: "Critical" },
+  activityRings: { label: "Progress", of: (value, max) => `${value} of ${max}` },
+  wheel: { date: "Date", time: "Time", day: "Day", month: "Month", year: "Year", hour: "Hour", minute: "Minute" },
+  infoLabel: { more: "More information", about: (label) => `About ${label}` },
+  link: { newTab: "opens in a new tab" },
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends (...a: never[]) => unknown ? T[K] : T[K] extends readonly unknown[] ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K] };

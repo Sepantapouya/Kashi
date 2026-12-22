@@ -1,0 +1,48 @@
+---
+layout: ../../../layouts/Docs.astro
+title: گیج عقربه‌ای
+description: "یک عدد روی کمان، با مرز هشدار و بحرانی؛ برای مصرف پردازنده، امتیاز اعتباری یا شارژ باتری."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { GaugeDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { Gauge } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<Gauge label="مصرف پردازنده" value={cpu} unit="درصد" warning={70} critical={90} />
+
+// مرز بحرانی کوچک‌تر از هشدار یعنی «کم بودن» بد است
+<Gauge label="شارژ باتری" value={battery} unit="درصد" warning={40} critical={20} shape="half" />
+
+<Gauge label="امتیاز اعتباری" value={612} max={900} size="sm" />`}>
+  <GaugeDemo client:load />
+</Demo>
+
+برای فضای مصرف‌شده در برابر سقف، [گیج خطی](/docs/components/meter/) جای کمتری می‌گیرد و دقیق‌تر خوانده می‌شود. پیشرفت یک کار (که تمام می‌شود) [نوار پیشرفت](/docs/components/progress/) می‌خواهد و چند هدف هم‌زمان [حلقه‌های فعالیت](/docs/components/activity-rings/).
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["label", "ReactNode", "", "نام سنجه؛ متن ساده باشد تا صفحه‌خوان هم بخواند"],
+  ["value", "number", "", "مقدار"],
+  ["min / max", "number", "0 / 100", "بازه"],
+  ["warning / critical", "number", "", "مرزها؛ بدون آن‌ها وضعیت نمایش داده نمی‌شود"],
+  ["shape", '"arc" | "half"', '"arc"', "کمان ۲۷۰ درجه یا نیم‌دایره"],
+  ["size", '"sm" | "md" | "lg"', '"md"', "پهنا"],
+  ["unit", "string", "", "واحد زیر عدد"],
+  ["format", "(n) => string", "", "قالب عدد"],
+  ["color", "string", "رنگ برند", "رنگ کمان در وضعیت عادی"],
+  ["labels", "{ ok?, warning?, critical? }", "", "متن وضعیت‌ها"],
+]} />
+
+متغیرهای CSS: `--k-gauge-width`، `--k-gauge-color`.
+
+## دسترس‌پذیری
+
+- `role="meter"` با مقدار، بازه و `aria-valuetext` («۹۲ درصد، بحرانی») دارد.
+- وضعیت با آیکون و متن هم گفته می‌شود، نه فقط با رنگ.
+- کمان در راست‌به‌چپ از راست پر می‌شود، مثل بقیهٔ نمودارهای کاشی.

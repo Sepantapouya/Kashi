@@ -108,7 +108,7 @@ KashiSegmentedControl<String>(value: range, onChanged: ..., options: const [Kash
 KashiBadge('جدید', tone: KashiTone.brand);
 KashiAlert(tone: KashiTone.error, title: 'پرداخت ناموفق بود', description: '...', onClose: close);
 KashiBanner(title: 'تازه:', text: 'گزارش‌های ماهانه اضافه شد.', tone: KashiTone.brand);
-KashiAvatar(name: 'عطیه عبائیان', status: KashiAvatarStatus.online);                // حروف اول «س‌ا»
+KashiAvatar(name: 'عطیه عبائیان', status: KashiAvatarStatus.online);                // حروف اول «ع‌ع»
 KashiAvatarGroup(names: team, max: 4);                                             // «+۳»
 KashiDivider(label: 'یا');
 KashiSkeleton.text(lines: 3);
@@ -116,6 +116,33 @@ KashiProgress(value: 0.4, label: 'بارگذاری');   KashiProgressRing(value:
 KashiEmptyState(preset: KashiEmptyPreset.noResults, actions: [...]);
 KashiAccordion(single: true, items: [KashiAccordionItem(title: 'ارسال چقدر طول می‌کشد؟', child: Text('...'))]);
 ```
+
+## اجزای گوشی
+
+نوار پیمایش پایین، فهرست با کشیدن برای حذف، دکمهٔ شناور، چرخ تاریخ و سنجه‌ها؛ با همان اندازه‌ها و رنگ‌های وب.
+
+```dart
+Scaffold(
+  bottomNavigationBar: KashiNavigationBar(index: i, onChanged: (v) => setState(() => i = v), items: const [
+    KashiDestination('خانه', icon: Icons.home_outlined, activeIcon: Icons.home),
+    KashiDestination('پیام‌ها', icon: Icons.chat_outlined, badge: 12),
+  ]),
+  floatingActionButton: KashiFabMenu(label: 'افزودن', items: [KashiMenuItem('عکس', icon: Icons.image_outlined, onSelected: photo)]),
+);
+KashiList(variant: KashiListVariant.card, children: [
+  KashiListItem(title: 'عطیه عبائیان', description: 'فایل را فرستادم', onTap: open, onDelete: remove),   // کشیدن یا «⋯»
+]);
+JalaliWheelPicker(value: date, onChanged: (d) => setState(() => date = d));          // روز، ماه و سال شمسی
+KashiTimeWheelPicker(value: time, step: 5, onChanged: (t) => setState(() => time = t));
+KashiGauge(label: 'امتیاز اعتباری', value: 640, max: 900, warning: 500, critical: 350);
+KashiActivityRings(rings: const [KashiActivityRing('قدم', value: 6200, max: 8000), KashiActivityRing('آب', value: 5, max: 8)]);
+KashiSplitButton(label: 'انتشار', onPressed: publish, items: [KashiMenuItem('زمان‌بندی انتشار', onSelected: schedule)]);
+KashiPersona(name: 'عطیه عبائیان', secondary: 'مدیر محصول', status: KashiAvatarStatus.online);
+KashiInfoLabel('نرخ سود', info: 'سالانه حساب می‌شود.');
+Text.rich(TextSpan(text: 'با ', children: [KashiLink.span('شرایط استفاده', onTap: terms)]));
+```
+
+زیرمنو با `KashiMenuItem(children: [...])` ساخته می‌شود و در خود منو باز می‌شود، چون در گوشی کنار منو جا نیست. `KashiTabs(overflow: true)` و `KashiToolbar` چیزهایی را که جا نمی‌شوند به منوی «بیشتر» می‌برند.
 
 ## جدول داده و صفحه‌بندی
 

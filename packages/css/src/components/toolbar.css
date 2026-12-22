@@ -58,3 +58,25 @@
   .k-toolbar__separator { background: CanvasText; }
   .k-menubar__trigger:focus-visible { outline: 2px solid Highlight; }
 }
+
+/* ابزارهایی که جا نمی‌شوند پشت دکمهٔ «بیشتر» می‌روند؛ data-overflow را اندازه‌گیری JavaScript می‌گذارد.
+ * باز شدن، همان نوار را روی محتوا به پایین گسترش می‌دهد: هیچ کنترلی جابه‌جا یا دوباره ساخته نمی‌شود */
+.k-toolbar--overflow { position: relative; flex-wrap: nowrap; inline-size: 100%; min-inline-size: 0; }
+.k-toolbar__strip { display: flex; flex: 1; align-items: center; gap: var(--k-space-1); min-inline-size: 0; }
+.k-toolbar__strip > * { flex-shrink: 0; }
+.k-toolbar--overflow:not([data-expanded]) [data-overflow] { position: absolute; visibility: hidden; pointer-events: none; }
+.k-toolbar__more[hidden] { display: none; }
+.k-toolbar--overflow[data-expanded] { z-index: var(--k-z-dropdown); min-block-size: var(--_bar); align-items: flex-start; }
+.k-toolbar--overflow[data-expanded] .k-toolbar__strip {
+  position: absolute;
+  inset-inline: -1px;
+  inset-block-start: -1px;
+  flex-wrap: wrap;
+  padding: var(--k-space-1);
+  padding-inline-end: calc(var(--k-control-height-sm) + var(--k-space-2));
+  border: 1px solid var(--k-border-primary);
+  border-radius: inherit;
+  background: var(--k-bg-elevated);
+  box-shadow: var(--k-shadow-lg);
+}
+.k-toolbar--overflow[data-expanded] .k-toolbar__more { z-index: var(--k-z-raised); margin-inline-start: auto; }

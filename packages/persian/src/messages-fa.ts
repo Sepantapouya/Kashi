@@ -481,3 +481,21 @@ export const faFilter = {
     notEmpty: "خالی نباشد",
   },
 };
+
+export const faNavigationBar = { label: "پیمایش اصلی", badge: (n: string) => `${n} مورد تازه`, dot: "مورد تازه" };
+
+export const faList = { actions: "کارهای دیگر", actionsFor: (title: string) => `کارهای ${title}` };
+
+export const faSplitButton = { more: "گزینه‌های بیشتر" };
+
+export const faOverflow = { more: "بیشتر", tools: "ابزارهای بیشتر", tabs: (n: string) => `${n} زبانهٔ دیگر` };
+
+export const faGauge = { ok: "عادی", warning: "هشدار", critical: "بحرانی" };
+
+export const faActivityRings = { label: "پیشرفت", of: (value: string, max: string) => `${value} از ${max}` };
+
+export const faWheel = { date: "تاریخ", time: "ساعت", day: "روز", month: "ماه", year: "سال", hour: "ساعت", minute: "دقیقه" };
+
+export const faInfoLabel = { more: "توضیح بیشتر", about: (label: string) => `توضیح ${label}` };
+
+export const faLink = { newTab: "در صفحهٔ تازه باز می‌شود" };

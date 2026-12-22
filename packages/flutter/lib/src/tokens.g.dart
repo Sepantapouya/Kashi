@@ -442,6 +442,7 @@ abstract final class KashiText {
 
 /// Component size defaults, the same as `--k-<component>-<prop>-<step>` (e.g. `--k-avatar-size-md`).
 abstract final class KashiComponent {
+  static const activitySize = 160.0;
   static const alertPaddingSm = 12.0;
   static const apptDayWidth = 76.0;
   static const apptTimeWidth = 84.0;
@@ -466,6 +467,10 @@ abstract final class KashiComponent {
   static const checkboxRadius = 5.0;
   static const clockSize = 256.0;
   static const dlLabelWidth = 144.0;
+  static const fabSizeSm = 40.0;
+  static const fabSizeMd = 56.0;
+  static const fabSizeLg = 72.0;
+  static const fabOffset = 16.0;
   static const filterFieldWidth = 160.0;
   static const filterOperatorWidth = 144.0;
   static const filterIndent = 20.0;
@@ -495,15 +500,22 @@ abstract final class KashiComponent {
   static const ganttDay = 40.0;
   static const ganttRow = 44.0;
   static const ganttLabelWidth = 176.0;
+  static const gaugeWidthSm = 112.0;
+  static const gaugeWidthMd = 176.0;
+  static const gaugeWidthLg = 240.0;
   static const heatmapCell = 12.0;
   static const hovercardWidth = 320.0;
   static const jsonIndent = 20.0;
   static const jsonMaxHeight = 448.0;
+  static const listRowHeight = 48.0;
+  static const listActionWidth = 72.0;
   static const listboxMaxHeight = 288.0;
   static const mentionWidth = 288.0;
   static const menuMinWidth = 192.0;
   static const menuMaxHeight = 352.0;
   static const monthpickerWidth = 288.0;
+  static const navigationHeight = 64.0;
+  static const navigationMaxWidth = 640.0;
   static const navbarHeightMd = 64.0;
   static const navbarHeightFloating = 56.0;
   static const navbarMaxWidthMd = 1280.0;
@@ -551,6 +563,8 @@ abstract final class KashiComponent {
   static const treeIndent = 20.0;
   static const treeRowHeight = 36.0;
   static const vlistHeight = 384.0;
+  static const wheelItemHeight = 40.0;
+  static const wheelColumnWidth = 72.0;
 }
 
 /// Sizes after Kashi's global knobs, the same as `--k-density`, `--k-radius-factor` and `--k-text-scale` on the web.
@@ -596,6 +610,7 @@ class KashiMetrics extends ThemeExtension<KashiMetrics> {
   double get radiusSurface => radiusXl;
   double get componentAlertPaddingSm => KashiComponent.alertPaddingSm * density;
   double get componentCheckboxRadius => KashiComponent.checkboxRadius * radiusFactor;
+  double get componentListRowHeight => KashiComponent.listRowHeight * density;
   double get fontSizeXs => KashiFontSize.xs * textScale;
   double get fontSizeSm => KashiFontSize.sm * textScale;
   double get fontSizeMd => KashiFontSize.md * textScale;

@@ -19,7 +19,8 @@ function mountLate(html) {
     for (const n of from.childNodes) {
       if (n.nodeType === 3) to.appendChild(document.createTextNode(n.data));
       if (n.nodeType !== 1) continue;
-      const c = document.createElement(n.localName);
+      // آیکون‌ها را هم Angular با createElementNS می‌سازد
+      const c = n.namespaceURI?.endsWith("/svg") ? document.createElementNS(n.namespaceURI, n.localName) : document.createElement(n.localName);
       for (const a of n.attributes) c.setAttribute(a.name, a.value);
       to.appendChild(c);
       if (n.localName === "template") c.innerHTML = n.innerHTML;

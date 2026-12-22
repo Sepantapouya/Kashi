@@ -1,0 +1,41 @@
+---
+layout: ../../../layouts/Docs.astro
+title: برچسب با توضیح
+description: "برچسب فیلد با دکمهٔ «i»؛ توضیح با کلیک باز می‌شود و در گوشی و با کیبورد هم خواندنی است."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { InfoLabelDemo } from "../../../components/demos-mobile";
+
+```tsx
+import { InfoLabel } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<InfoLabel htmlFor="owner" required
+  info={<>نامی که بانک برای این شبا ثبت کرده است. <Link href="/help">راهنمای پیدا کردن شبا</Link></>}>
+  نام صاحب حساب
+</InfoLabel>
+<Input id="owner" />`}>
+  <InfoLabelDemo client:load />
+</Demo>
+
+توضیحی که برای پر کردن فیلد **لازم** است اینجا پنهان نکنید؛ آن را در `hint` همان فیلد بنویسید تا همیشه دیده شود.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["children", "ReactNode", "", "متن برچسب"],
+  ["info", "ReactNode", "", "توضیح؛ می‌تواند پیوند داشته باشد"],
+  ["htmlFor", "string", "", "id فیلد؛ بدون آن متن ساده است"],
+  ["required", "boolean", "false", "ستارهٔ اجباری"],
+  ["placement", '"bottom-start" | "bottom-end" | "top-start" | "top-end"', '"bottom-start"', "جای پنجره"],
+  ["infoLabel", "string", "توضیح {برچسب}", "نام دکمهٔ «i» برای صفحه‌خوان"],
+]} />
+
+## دسترس‌پذیری
+
+- برخلاف [تولتیپ](/docs/components/tooltip/) با hover باز نمی‌شود؛ پس روی گوشی کار می‌کند و پیوند داخلش قابل زدن است.
+- دکمه بیرون از `label` است: زدن آن فیلد را فوکوس نمی‌کند و نام فیلد شلوغ نمی‌شود.
+- <kbd>Esc</kbd> می‌بندد و فوکوس را به «i» برمی‌گرداند.
