@@ -53,6 +53,12 @@ const json = (v) => text("```json\n" + JSON.stringify(v, null, 2) + "\n```");
 const fail = (t) => ({ content: [{ type: "text", text: t }], isError: true });
 
 // ---------- ابزارهای فارسی
+// ارقام فارسی، جداکنندهٔ هزارگان و ممیز (٫ یا /) را می‌خواند
+const number = (v) => {
+  const n = persian.parseNumber(String(v));
+  if (n === null) throw new Error("عدد معتبر نیست؛ مثلاً ۱٬۲۵۰٬۰۰۰");
+  return n;
+};
 const PERSIAN = {
   validate_national_id: (v) => ({ valid: persian.isValidNationalId(v) }),
   validate_legal_id: (v) => ({ valid: persian.isValidLegalId(v) }),
@@ -62,7 +68,8 @@ const PERSIAN = {
   validate_landline: (v) => ({ valid: persian.isValidLandline(v), province: persian.getLandlineProvince(v) }),
   validate_postal_code: (v) => ({ valid: persian.isValidPostalCode(v), formatted: persian.formatPostalCode(v) }),
   to_jalali: (v) => {
-    const d = new Date(v);
+    // «2026-11-01» همان روز است، نه نیمه‌شب UTC که در آمریکا روز قبل می‌شود
+    const d = persian.fromISODate(String(v).trim()) ?? new Date(v);
     if (Number.isNaN(d.getTime())) throw new Error("تاریخ میلادی معتبر نیست؛ مثلاً 2026-11-01");
     return { jalali: persian.toJalali(d), formatted: persian.formatJalali(d, { style: "full" }) };
   },
@@ -71,8 +78,8 @@ const PERSIAN = {
     if (!d) throw new Error("تاریخ شمسی معتبر نیست؛ مثلاً ۱۴۰۵/۰۸/۱۰");
     return { gregorian: persian.toISODate(d), formatted: persian.formatJalali(d, { style: "long" }) };
   },
-  number_to_words: (v) => ({ words: persian.numberToWords(Number(persian.toEnDigits(v).replace(/[,٬\s]/g, ""))) }),
-  format_money: (v) => ({ formatted: persian.formatMoney(Number(persian.toEnDigits(v).replace(/[,٬\s]/g, ""))) }),
+  number_to_words: (v) => ({ words: persian.numberToWords(number(v)) }),
+  format_money: (v) => ({ formatted: persian.formatMoney(number(v)) }),
 };
 
 const server = new McpServer(

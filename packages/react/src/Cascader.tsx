@@ -295,7 +295,7 @@ export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cas
     } else if (e.key === "Tab") setOpen(false);
   };
 
-  const activeId = !open ? undefined : searching ? (resultIdx >= 0 ? resId(resultIdx) : undefined) : active[1] >= 0 && columns[active[0]] ? optId(active[0], active[1]) : undefined;
+  const activeId = !open ? undefined : searching ? (results[resultIdx] ? resId(resultIdx) : undefined) : active[1] >= 0 && columns[active[0]] ? optId(active[0], active[1]) : undefined;
   const levelName = (i: number) => levelLabels?.[i] ?? M.cascader.level(N(i + 1));
 
   return (

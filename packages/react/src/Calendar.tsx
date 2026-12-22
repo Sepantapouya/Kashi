@@ -6,7 +6,7 @@ import {
   formatJalali, getIranHoliday, jalaliMonthLength, jalaliWeekday, toFaDigits, toGregorian, toJalali,
 } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { validDate } from "./utils.js";
+import { useHeldFocus, validDate } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCalendar, faCommon } from "@kashi-ui/persian";
 import { ClockBoundary } from "./ClockBoundary.js";
@@ -97,6 +97,7 @@ function CalendarView({
   const [hover, setHover] = useState<Date | null>(null);
   const moveFocus = useRef(autoFocus);
   const grid = useRef<HTMLTableElement>(null);
+  const root = useHeldFocus<HTMLDivElement>('.k-calendar__day[tabindex="0"]');
   const n = (v: number) => (digits === "fa" ? toFaDigits(v) : String(v));
 
   // اگر مقدار از بیرون عوض شد، ماه نمایش‌داده‌شده هم دنبالش برود
@@ -166,7 +167,7 @@ function CalendarView({
   const nextDisabled = max !== undefined && toGregorian(jy, jm, length) >= startOfDay(max);
 
   return (
-    <div className={cx("k-calendar", className)} role="group" aria-label={ariaLabel}>
+    <div ref={root} className={cx("k-calendar", className)} role="group" aria-label={ariaLabel}>
       <div className="k-calendar__header">
         <button
           type="button"

@@ -23,12 +23,13 @@ export const Money = forwardRef<HTMLElement, MoneyProps>(function Money(
   const M = useMessages({ money: faMoney });
   const { digits: D, locale } = useKashiLocale();
   digits ??= D;
+  // n دیگر به واحد نمایش است؛ from: unit نگه می‌دارد که formatMoney دوباره تبدیل نکند
   const n = from === unit ? value : from === "rial" ? rialToToman(value) : tomanToRial(value);
-  const amount = formatMoney(n, { unit, compact, digits, locale, showUnit: false });
-  const full = formatMoney(n, { unit, compact, locale });
+  const amount = formatMoney(n, { unit, from: unit, compact, digits, locale, showUnit: false });
+  const full = formatMoney(n, { unit, from: unit, compact, locale });
   const unitName = unit === "toman" ? M.money.toman : M.money.rial;
   const unitText = full.endsWith("همت") ? null : unitName;
-  const spoken = words && Number.isSafeInteger(Math.round(n)) ? `${numberToWords(Math.round(n), { locale })} ${unitName}` : undefined;
+  const spoken = words && Math.abs(Math.round(n)) < 1e15 ? `${numberToWords(Math.round(n), { locale })} ${unitName}` : undefined;
   const tone = signed ? (n > 0 ? "positive" : n < 0 ? "negative" : undefined) : undefined;
   return (
     <data ref={ref as never} value={String(n)} className={cx("k-money", `k-money--${size}`, className)} data-tone={tone} title={spoken} {...rest}>

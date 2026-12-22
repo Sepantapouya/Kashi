@@ -2,7 +2,7 @@ import {
   JALALI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT,
   formatJalali, fromISODate, getIranHoliday, jalaliMonthLength, jalaliWeekday, parseJalali, toFaDigits, toGregorian, toISODate, toJalali,
 } from "@kashi-ui/persian";
-import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, setMessages, syncHidden, uid, keepInView } from "./base.js";
+import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, returnFocus, lang, msg, setMessages, syncHidden, uid, keepInView } from "./base.js";
 
 const sameDay = (a?: Date | null, b?: Date | null) =>
   !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -38,8 +38,12 @@ export class KashiCalendar extends HTMLBase {
   }
   set range(r: { start: Date | null; end: Date | null } | null) {
     this.rangeValue = r;
-    if (r?.start) this.focused = this.clamp(startOfDay(r.start));
-    if (this.rendered) this.render();
+    const last = r?.end ?? r?.start;
+    if (last) this.focused = this.clamp(startOfDay(last));
+    if (!this.rendered) return;
+    // روز انتخاب‌شده با صفحه‌کلید فوکوس را نگه دارد؛ وگرنه روز دوم بازه را نمی‌شد انتخاب کرد
+    this.refocus = !!(document.activeElement as HTMLElement | null)?.classList.contains("k-calendar__day") && this.contains(document.activeElement);
+    this.render();
   }
   /** نام تعطیلی هر روز؛ اگر ویژگی holidays گذاشته شود، تعطیلات ثابت ایران و جمعه‌ها */
   holidayOf?: (date: Date) => string | null | false | undefined;
@@ -143,7 +147,12 @@ export class KashiCalendar extends HTMLBase {
     const btn = (e.target as Element).closest<HTMLButtonElement>("button");
     if (!btn || !this.contains(btn)) return;
     const nav = btn.dataset.nav;
-    if (nav) this.go(addJalaliMonths(this.focused, nav === "prev" ? -1 : 1), false);
+    if (nav) {
+      const held = this.contains(document.activeElement);
+      this.go(addJalaliMonths(this.focused, nav === "prev" ? -1 : 1), false);
+      // تقویم دوباره ساخته شد؛ فوکوس روی همان دکمه بماند، و اگر به مرز min یا max رسید روی روز
+      if (held) returnFocus(this, `[data-nav="${nav}"]`, '.k-calendar__day[tabindex="0"]');
+    }
     else if (btn.dataset.today !== undefined) {
       const t = new Date();
       this.pick(new Date(t.getFullYear(), t.getMonth(), t.getDate()));

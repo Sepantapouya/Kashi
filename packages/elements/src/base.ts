@@ -227,6 +227,14 @@ export const bool = (el: Element, name: string, fallback = false) => {
   return v === null ? fallback : v !== "false";
 };
 
+/** پس از ساختن دوبارهٔ محتوا، فوکوس را به اولین عنصر فعالِ این انتخابگرها برمی‌گرداند تا کاربر صفحه‌کلید به اول صفحه پرت نشود */
+export function returnFocus(root: Element, ...selectors: string[]) {
+  for (const s of selectors) {
+    const el = root.querySelector<HTMLElement>(s);
+    if (el && !(el as HTMLButtonElement).disabled) return el.focus();
+  }
+}
+
 /** رویداد سفارشی که بالا می‌رود و از مرز عناصر هم رد می‌شود */
 export function emit<T>(el: Element, type: string, detail: T) {
   el.dispatchEvent(new CustomEvent(type, { detail, bubbles: true, composed: true }));

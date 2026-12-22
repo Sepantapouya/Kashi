@@ -48,6 +48,8 @@ void main() {
     test('format and parse', () {
       final d = DateTime(2024, 8, 2); // ۱۲ مرداد ۱۴۰۳
       expect(formatJalali(d), '۱۴۰۳/۰۵/۱۲');
+      expect(formatJalali(DateTime(1)), '', reason: 'the empty date of some servers, 0001-01-01');
+      expect(formatJalali(DateTime(9999, 12, 31)), '');
       expect(formatJalali(d, style: JalaliStyle.long), '۱۲ مرداد ۱۴۰۳');
       expect(formatJalali(d, style: JalaliStyle.full, persianDigits: false), 'جمعه 12 مرداد 1403');
       expect(formatJalali(d, style: JalaliStyle.long, english: true), '12 Mordad 1403');

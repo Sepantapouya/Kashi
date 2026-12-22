@@ -3,12 +3,13 @@ const AR = "٠١٢٣٤٥٦٧٨٩";
 
 /** ارقام لاتین را فارسی می‌کند: 1403 → ۱۴۰۳ */
 export function toFaDigits(value: string | number): string {
-  return String(value).replace(/\d/g, (d) => FA[Number(d)]);
+  return String(value ?? "").replace(/\d/g, (d) => FA[Number(d)]);
 }
 
 /** ارقام فارسی و عربی را لاتین می‌کند: ۱۴۰۳ → 1403 */
 export function toEnDigits(value: string): string {
-  return value.replace(/[۰-۹٠-٩]/g, (d) => {
+  // مقدار هنوز نیامده (undefined از سرور) خالی است، نه خطا
+  return String(value ?? "").replace(/[۰-۹٠-٩]/g, (d) => {
     const fa = FA.indexOf(d);
     return String(fa >= 0 ? fa : AR.indexOf(d));
   });
@@ -25,11 +26,11 @@ export interface FormatNumberOptions {
 }
 
 /**
- * متن عددی را می‌خواند: ارقام فارسی و عربی، جداکنندهٔ هزارگان (٬ یا ,)، ممیز (٫ یا .) و علامت منفی (- یا −).
+ * متن عددی را می‌خواند: ارقام فارسی و عربی، جداکنندهٔ هزارگان (٬ یا ,)، ممیز (٫ یا . یا یک «/» میان دو رقم، مثل ۱۲/۵) و علامت منفی (- یا −).
  * «۱٬۲۵۰٫۵» → 1250.5؛ متن بدون رقم → null
  */
 export function parseNumber(value: string): number | null {
-  const s = toEnDigits(value).replace(/٫/g, ".").replace(/−/g, "-");
+  const s = toEnDigits(value).replace(/٫/g, ".").replace(/−/g, "-").replace(/^([^/.]*\d)\/(\d[^/.]*)$/, "$1.$2");
   const neg = /^\s*-/.test(s);
   const parts = s.replace(/[^\d.]/g, "").split(".");
   // بیش از یک نقطه یعنی نقطه جداکنندهٔ هزارگان است (1.250.000)

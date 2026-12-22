@@ -117,7 +117,7 @@ export function MultiSelect({
             aria-autocomplete="list"
             aria-expanded={open}
             aria-controls={listId}
-            aria-activedescendant={open && active >= 0 ? `${listId}-${active}` : undefined}
+            aria-activedescendant={open && filtered[active] ? `${listId}-${active}` : undefined}
             aria-describedby={describedBy(inputId, hint, error, `${inputId}-count`)}
             aria-invalid={error ? true : undefined}
             autoComplete="off"

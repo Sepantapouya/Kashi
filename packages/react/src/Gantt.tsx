@@ -5,7 +5,7 @@ import { formatJalali, getIranHoliday, toJalali } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faGantt } from "@kashi-ui/persian";
-import { validDate } from "./utils.js";
+import { validDate, finite } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 import { MoveMenu } from "./MoveMenu.js";
 
@@ -137,7 +137,7 @@ function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskC
             const s = shown(t);
             const startIdx = diffDays(range.a, s.start);
             const len = t.milestone ? 1 : diffDays(s.start, s.end) + 1;
-            const p = Math.max(0, Math.min(100, t.progress ?? 0));
+            const p = Math.max(0, Math.min(100, finite(t.progress)));
             const deps = (t.dependsOn ?? []).map((x) => byId.get(x)).filter(Boolean) as GanttTask[];
             const desc = [G.bar(t.name, fmt(s.start), fmt(s.end), n(p)), ...deps.map((d) => G.dependsOn(d.name))].join(M.common.comma);
             return (

@@ -87,6 +87,12 @@ abstract class Chart extends HTMLBase {
     return this.getAttribute("label") ?? "";
   }
 
+  /** بدون داده: عنوان می‌ماند و پیام «داده‌ای برای نمایش نیست» جای نمودار می‌آید، مثل نسخهٔ React */
+  protected blank(empty: boolean) {
+    if (empty) this.innerHTML = `<figure class="k-chart" style="margin: 0">${this.heading ? `<figcaption class="k-chart__head"><p class="k-chart__title">${esc(this.heading)}</p></figcaption>` : ""}<div class="k-chart__empty" role="status">${esc(msg().common.noData)}</div></figure>`;
+    return empty;
+  }
+
   /** راهنمای شناور داخل box در نقطهٔ (x, y)؛ داخل ظرف می‌ماند */
   protected tip(box: HTMLElement, x: number | null, y = 0, title?: string, rows: Row[] = []) {
     let t = box.querySelector<HTMLElement>(":scope > .k-chart__tip");
@@ -159,6 +165,7 @@ export class KashiBarChart extends Chart {
     const stacked = this.series.length ? this.series.slice(0, 4) : null;
     const data = this.data;
     const cats = stacked ? this.labels : data.map((d) => d.label);
+    if (this.blank(!cats.length)) return;
     const totals = cats.map((_, i) => (stacked ? stacked.reduce((n, s) => n + (s.values[i] ?? 0), 0) : data[i].value));
     const max = Math.max(0, ...totals);
     const ticks = niceTicks(max);
@@ -201,6 +208,7 @@ export class KashiBarList extends Chart {
   protected draw() {
     const f = this.format;
     const data = this.data;
+    if (this.blank(!data.length)) return;
     const max = Math.max(1, ...data.map((d) => d.value));
     const total = data.reduce((n, d) => n + d.value, 0);
     this.innerHTML = `<figure class="k-chart" aria-labelledby="${this.key}-t" style="margin: 0"><figcaption class="k-chart__head"><p class="k-chart__title" id="${this.key}-t">${esc(this.heading)}</p></figcaption><ol class="k-barlist" style="position: relative">${data.map((d, i) => `<li class="k-barlist__row" data-i="${i}" style="--_d: ${i * 60}ms"><span class="k-barlist__track"><span class="k-barlist__fill" style="inline-size: ${(d.value / max) * 100}%" aria-hidden="true"></span>${d.href ? `<a class="k-barlist__label" href="${esc(d.href)}">${esc(d.label)}</a>` : `<span class="k-barlist__label">${esc(d.label)}</span>`}</span><span class="k-barlist__value">${esc(f(d.value))} <span class="k-barlist__share">${pctOf(d.value, total)}</span></span></li>`).join("")}</ol></figure>`;
@@ -229,6 +237,7 @@ export class KashiProportionBar extends Chart {
   protected draw() {
     const f = this.format;
     const parts = this.data.slice(0, 4);
+    if (this.blank(!parts.length)) return;
     const total = parts.reduce((n, d) => n + d.value, 0);
     const percent = this.getAttribute("percent") !== "false";
     this.innerHTML = `<figure class="k-chart" aria-labelledby="${this.key}-t" style="margin: 0"><figcaption class="k-chart__head"><p class="k-chart__title" id="${this.key}-t">${esc(this.heading)}</p></figcaption><div class="k-proportion__wrap"><div class="k-proportion" aria-hidden="true">${parts.map((d, i) => `<span class="k-proportion__seg" data-i="${i}" style="--_c: ${chartColor(i)}; flex-grow: ${d.value}"></span>`).join("")}</div></div><ul class="k-proportion__legend">${parts.map((d, i) => `<li data-i="${i}" style="--_c: ${chartColor(i)}"><span class="k-chart__key k-chart__key--box" aria-hidden="true"></span><span>${esc(d.label)}</span><strong>${esc(percent ? pctOf(d.value, total) : f(d.value))}</strong>${percent ? `<span class="k-proportion__abs">${esc(f(d.value))}</span>` : ""}</li>`).join("")}</ul></figure>`;
@@ -258,8 +267,11 @@ export class KashiPieChart extends Chart {
   protected draw() {
     const f = this.format;
     const sorted = [...this.data].sort((a, b) => b.value - a.value);
+    if (this.blank(!sorted.length)) return;
     const parts = sorted.length > 5 ? [...sorted.slice(0, 4), { label: msg().common.other, value: sorted.slice(4).reduce((n, d) => n + d.value, 0) }] : sorted;
-    const total = parts.reduce((n, d) => n + d.value, 0) || 1;
+    // جمع واقعی نشان داده می‌شود؛ ۱ فقط برای تقسیم است
+    const sum = parts.reduce((n, d) => n + d.value, 0);
+    const total = sum || 1;
     // چهار برش رنگی، بقیه در «سایر» با رنگ خنثی جمع می‌شوند
     const slot = (i: number) => (i < 4 ? chartColor(i) : "var(--k-text-quaternary)");
     const donut = this.getAttribute("variant") !== "pie";
@@ -276,7 +288,7 @@ export class KashiPieChart extends Chart {
       acc += len;
       return a;
     });
-    this.innerHTML = `<figure class="k-chart k-pie" aria-labelledby="${this.key}-t" style="margin: 0"><figcaption class="k-chart__head"><p class="k-chart__title" id="${this.key}-t">${esc(this.heading)}</p></figcaption><div class="k-pie__body"><div class="k-pie__plot" style="inline-size: ${size}px; block-size: ${size}px"><svg viewBox="0 0 100 100" class="k-pie__svg" aria-hidden="true">${donut ? `<circle cx="${R}" cy="${R}" r="${r}" fill="none" stroke="var(--k-bg-tertiary)" stroke-width="${w}"></circle>` : ""}${parts.map((d, i) => `<circle class="k-pie__slice" data-i="${i}" cx="${R}" cy="${R}" r="${r}" fill="none" stroke="${slot(i)}" stroke-width="${w}" stroke-dasharray="${Math.max(0, arcs[i].len - gap)} ${C}" stroke-dashoffset="${-arcs[i].start}" transform="rotate(-90 ${R} ${R})" style="--_d: ${i * 80}ms"></circle>`).join("")}</svg>${donut ? `<div class="k-pie__center" aria-hidden="true"><strong>${esc(f(total))}</strong><span>${esc(totalLabel)}</span></div>` : ""}</div><ul class="k-pie__legend">${parts.map((d, i) => `<li data-i="${i}" style="--_c: ${slot(i)}"><span class="k-chart__key k-chart__key--box" aria-hidden="true"></span><span class="k-pie__name">${esc(d.label)}</span><strong>${pctOf(d.value, total)}</strong><span class="k-pie__abs">${esc(f(d.value))}</span></li>`).join("")}</ul></div></figure>`;
+    this.innerHTML = `<figure class="k-chart k-pie" aria-labelledby="${this.key}-t" style="margin: 0"><figcaption class="k-chart__head"><p class="k-chart__title" id="${this.key}-t">${esc(this.heading)}</p></figcaption><div class="k-pie__body"><div class="k-pie__plot" style="inline-size: ${size}px; block-size: ${size}px"><svg viewBox="0 0 100 100" class="k-pie__svg" aria-hidden="true">${donut ? `<circle cx="${R}" cy="${R}" r="${r}" fill="none" stroke="var(--k-bg-tertiary)" stroke-width="${w}"></circle>` : ""}${parts.map((d, i) => `<circle class="k-pie__slice" data-i="${i}" cx="${R}" cy="${R}" r="${r}" fill="none" stroke="${slot(i)}" stroke-width="${w}" stroke-dasharray="${Math.max(0, arcs[i].len - gap)} ${C}" stroke-dashoffset="${-arcs[i].start}" transform="rotate(-90 ${R} ${R})" style="--_d: ${i * 80}ms"></circle>`).join("")}</svg>${donut ? `<div class="k-pie__center" aria-hidden="true"><strong>${esc(f(sum))}</strong><span>${esc(totalLabel)}</span></div>` : ""}</div><ul class="k-pie__legend">${parts.map((d, i) => `<li data-i="${i}" style="--_c: ${slot(i)}"><span class="k-chart__key k-chart__key--box" aria-hidden="true"></span><span class="k-pie__name">${esc(d.label)}</span><strong>${pctOf(d.value, total)}</strong><span class="k-pie__abs">${esc(f(d.value))}</span></li>`).join("")}</ul></div></figure>`;
     const plot = this.querySelector<HTMLElement>(".k-pie__plot")!;
     const center = this.querySelector(".k-pie__center");
     const mid = (i: number) => {
@@ -286,7 +298,7 @@ export class KashiPieChart extends Chart {
     };
     const activate = (i: number | null) => {
       this.querySelectorAll<HTMLElement>("[data-i]").forEach((el) => el.toggleAttribute("data-active", Number(el.dataset.i) === i));
-      if (center) center.innerHTML = i === null ? `<strong>${esc(f(total))}</strong><span>${esc(totalLabel)}</span>` : `<strong>${pctOf(parts[i].value, total)}</strong><span>${esc(parts[i].label)}</span>`;
+      if (center) center.innerHTML = i === null ? `<strong>${esc(f(sum))}</strong><span>${esc(totalLabel)}</span>` : `<strong>${pctOf(parts[i].value, total)}</strong><span>${esc(parts[i].label)}</span>`;
       if (!donut) {
         if (i === null) this.tip(plot, null);
         else this.tip(plot, mid(i).x, mid(i).y, undefined, [{ name: parts[i].label, value: pctOf(parts[i].value, total), color: slot(i) }, { name: msg().chart.count, value: f(parts[i].value) }]);
@@ -361,6 +373,7 @@ export class KashiLineChart extends Chart {
     const shown = this.series.slice(0, 4);
     const f = this.format;
     const labels = this.labels;
+    if (this.blank(!labels.length || !shown.length)) return;
     const height = this.getAttribute("height");
     this.innerHTML = `<figure class="k-chart" aria-labelledby="${this.key}-t" style="margin: 0${height ? `; --k-chart-height: ${esc(height)}` : ""}"><figcaption class="k-chart__head"><p class="k-chart__title" id="${this.key}-t">${esc(this.heading)}</p>${shown.length > 1 ? `<ul class="k-chart__legend" aria-hidden="true">${shown.map((s, i) => `<li style="--_c: ${chartColor(i)}"><span class="k-chart__key"></span>${esc(s.name)}</li>`).join("")}</ul>` : ""}</figcaption><div class="k-chart__plot" tabindex="0" role="img" aria-label="${esc(msg().chart.keyboard(this.heading))}" aria-describedby="${this.key}-live"><svg class="k-chart__svg" aria-hidden="true" direction="ltr"></svg></div><span class="k-sr-only" aria-live="polite" id="${this.key}-live"></span><div class="k-sr-only"><table><caption>${esc(this.heading)}</caption><thead><tr><th scope="col">${esc(msg().chart.period)}</th>${shown.map((s) => `<th scope="col">${esc(s.name)}</th>`).join("")}</tr></thead><tbody>${labels.map((l, i) => `<tr><th scope="row">${esc(l)}</th>${shown.map((s) => `<td>${esc(f(s.values[i]))}</td>`).join("")}</tr>`).join("")}</tbody></table></div></figure>`;
     const plot = this.querySelector<HTMLElement>(".k-chart__plot")!;

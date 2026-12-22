@@ -181,7 +181,7 @@ export function DataTable<T extends Record<string, unknown>>({
     if (!save) return;
     const type = c.editType ?? (c.numeric ? "number" : "text");
     // «۱٬۲۵۰٫۵» و «-۳» عدد می‌شوند؛ متنی که جز رقم و جداکننده چیزی دارد همان متن می‌ماند
-    const n = type === "number" && /^[\s\d۰-۹٠-٩٬,٫.\-−]+$/.test(draft) ? parseNumber(draft) : null;
+    const n = type === "number" && /^(?!.*\/.*\/)[\s\d۰-۹٠-٩٬,٫./\-−]+$/.test(draft) ? parseNumber(draft) : null;
     const value = n !== null && Number.isFinite(n) ? n : type === "number" ? draft.trim() : draft;
     onCellEdit?.(r, c.key, value);
     setLive(M.table.saved);
@@ -334,7 +334,7 @@ export function DataTable<T extends Record<string, unknown>>({
                     </td>
                   )}
                   {columns.map((c) => {
-                    const content = c.render ? c.render(r) : (r[c.key] as ReactNode);
+                    const content = c.render ? c.render(r) : Number.isNaN(r[c.key]) ? null : (r[c.key] as ReactNode);
                     const editHere = canEdit(c, r);
                     const isEditing = editing?.row === rid && editing.key === c.key;
                     const ck = `${rid}:${c.key}`;

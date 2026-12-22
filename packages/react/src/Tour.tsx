@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useId, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import { useIsomorphicLayoutEffect } from "./utils.js";
 import { toFaDigits } from "@kashi-ui/persian";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTour } from "@kashi-ui/persian";
@@ -45,7 +46,7 @@ export function Tour({ steps, open, onOpenChange, onFinish, labels = {} }: TourP
   }, [open]);
 
   // جای عنصر هدف را دنبال می‌کند
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!open || !s) return;
     const el = document.querySelector<HTMLElement>(s.target);
     if (!el) return setRect(null);
@@ -63,7 +64,7 @@ export function Tour({ steps, open, onOpenChange, onFinish, labels = {} }: TourP
   }, [open, i, s?.target]);
 
   // کارت زیر عنصر، یا بالای آن اگر جا نباشد
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (!open || !card.current) return;
     const c = card.current.getBoundingClientRect();
     if (!rect) return setCardPos({ top: innerHeight / 2 - c.height / 2, left: innerWidth / 2 - c.width / 2 });

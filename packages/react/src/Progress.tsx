@@ -3,6 +3,7 @@
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { finite } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 
@@ -26,6 +27,7 @@ export function Progress({ value, max = 100, label, showValue, size = "md", tone
   const M = useMessages({ common: faCommon });
   const { n } = useKashiLocale();
   // max صفر (مثلاً «۰ از ۰ فایل») به‌جای «NaN٪» صفر درصد است
+  if (value !== undefined) value = finite(value);
   const pct = value === undefined ? undefined : max > 0 ? Math.max(0, Math.min(100, (value / max) * 100)) : 0;
   const text = pct === undefined ? undefined : M.common.percent(n(Math.round(pct)));
   if (variant === "circular") {
