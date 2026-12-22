@@ -705,8 +705,10 @@ export class KashiDiffViewer extends HTMLBase {
     const empty = !st.added && !st.removed;
     this.innerHTML = `<section class="k-diff" data-layout="${split ? "split" : "unified"}" aria-label="${esc(title ?? D.label)}">${head}${empty ? `<p class="k-diff__empty">${esc(D.noChanges)}</p>` : `<div class="k-diff__body" tabindex="0" role="region" aria-label="${esc(title ?? D.label)}"><table class="k-diff__table">${split ? `<caption class="k-sr-only">${esc(`${D.before} / ${D.after}`)}</caption>` : ""}<tbody>${rows.join("")}</tbody></table></div>`}</section>`;
     this.querySelectorAll<HTMLElement>("[data-hunk]").forEach((b) => b.addEventListener("click", () => {
+      const held = document.activeElement === b;
       this.opened.add(Number(b.dataset.hunk));
       this.render();
+      if (held) this.querySelector<HTMLElement>(".k-diff__body")?.focus({ preventScroll: true });
     }));
   }
   private pair(a: { kind: string; text: string; oldNo: number | null } | null, b: { kind: string; text: string; newNo: number | null } | null, nums: boolean, sign: (k: string, cell?: string) => string) {

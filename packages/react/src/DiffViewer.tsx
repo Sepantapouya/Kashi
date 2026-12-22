@@ -5,6 +5,7 @@ import { diffHunks, diffLines, diffStats, faDiff, type DiffLine } from "@kashi-u
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { SegmentedControl } from "./SegmentedControl.js";
+import { useHeldFocus } from "./utils.js";
 
 export interface DiffViewerProps {
   /** متن قبل */
@@ -41,6 +42,7 @@ export function DiffViewer({
 }: DiffViewerProps) {
   const M = useMessages({ diff: faDiff });
   const D = M.diff;
+  const root = useHeldFocus<HTMLElement>(".k-diff__body");
   const { n } = useKashiLocale();
   const [inner, setInner] = useState(defaultLayout);
   const layout = layoutProp ?? inner;
@@ -118,7 +120,7 @@ export function DiffViewer({
 
   const unchanged = stats.added === 0 && stats.removed === 0;
   return (
-    <section className={cx("k-diff", className)} data-layout={layout} aria-label={typeof title === "string" ? title : D.label}>
+    <section ref={root} className={cx("k-diff", className)} data-layout={layout} aria-label={typeof title === "string" ? title : D.label}>
       <div className="k-diff__header">
         {title && <p className="k-diff__title">{title}</p>}
         <span className="k-diff__stat">

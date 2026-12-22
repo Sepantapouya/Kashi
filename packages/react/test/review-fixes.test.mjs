@@ -243,3 +243,20 @@ test("فوکوس فقط در پی کلیک کاربر جابه‌جا می‌ش�
   assert.ok(!box.contains(document.activeElement));
   await act(async () => root.unmount());
 });
+
+test("DiffViewer و MonthPicker: فوکوس پس از باز کردن خط‌ها و در مرز max می‌ماند", async () => {
+  const before = Array.from({ length: 30 }, (_, i) => `خط ${i}`).join("\n");
+  let { box, root } = await mount(h(K.DiffViewer, { before, after: `${before}\nتازه` }));
+  const b = box.querySelector(".k-diff__expand");
+  b.focus();
+  await act(async () => b.click());
+  assert.equal(document.activeElement, box.querySelector(".k-diff__body"));
+  await act(async () => root.unmount());
+  ({ box, root } = await mount(h(K.MonthPicker, { defaultValue: { year: 1405, month: 12 }, max: { year: 1405, month: 12 } })));
+  const m = box.querySelector('[data-month="12"]');
+  m.focus();
+  await act(async () => m.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true, cancelable: true })));
+  assert.equal(document.activeElement.dataset.month, "12");
+  assert.equal(document.activeElement.disabled, false);
+  await act(async () => root.unmount());
+});

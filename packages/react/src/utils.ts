@@ -145,7 +145,7 @@ export function useHeldFocus<T extends HTMLElement>(selector?: string) {
     if (!gone) for (let p = active!.parentElement; p; p = p === el ? null : p.parentElement) parents.push(p);
     pressed.current = null;
     const next = selector ? el.querySelector<HTMLElement>(selector) : null;
-    if (next) return next.focus();
+    if (next) return next.focus({ preventScroll: true });
     for (const p of parents) {
       const near = p.isConnected && p.querySelector<HTMLElement>(FOCUSABLE);
       if (near) return near.focus();

@@ -211,3 +211,24 @@ test("kashi-notification-list: اعلان بی‌زمان در «پیش‌تر»
   assert.ok(ok.querySelector("time"));
   assert.notEqual(bad.parentElement, ok.parentElement, "در گروه «امروز» نیست");
 });
+
+test("kashi-month-picker: کلید جهت‌نما در مرز max می‌ایستد و فوکوس نمی‌پرد", () => {
+  const el = mount('<kashi-month-picker value="1405-12" max="1405-12"></kashi-month-picker>');
+  const b = el.querySelector('[data-month="12"]');
+  b.focus();
+  key(b, "ArrowDown");
+  assert.equal(document.activeElement, el.querySelector('[data-month="12"]'));
+  assert.equal(document.activeElement.disabled, false);
+});
+
+test("kashi-diff-viewer: باز کردن خط‌های جمع‌شده فوکوس را نگه می‌دارد", async () => {
+  const el = mount("<kashi-diff-viewer></kashi-diff-viewer>");
+  await new Promise((r) => setTimeout(r));
+  const lines = Array.from({ length: 30 }, (_, i) => `خط ${i}`);
+  el.oldText = lines.join("\n");
+  el.newText = [...lines, "تازه"].join("\n");
+  const b = el.querySelector(".k-diff__expand");
+  b.focus();
+  b.click();
+  assert.equal(document.activeElement, el.querySelector(".k-diff__body"));
+});
