@@ -1,8 +1,12 @@
-## Unreleased
+## 0.2.2
 
 - For phones: `KashiNavigationBar`, `KashiList` / `KashiListItem` (swipe to delete, with a button for those who cannot drag), `KashiFab` / `KashiFabMenu`, `JalaliWheelPicker` / `KashiTimeWheelPicker` / `KashiWheelPicker`.
 - `KashiGauge`, `KashiActivityRings`, `KashiSplitButton`, `KashiToolbar`, `KashiPersona`, `KashiInfoLabel` and `KashiLink`.
 - `KashiMenuItem.children` for a submenu; `KashiTabs.overflow` puts the tabs that do not fit in a "more" menu; `KashiButton.borderRadius` for joined buttons.
+- `formatJalali` returns an empty string for dates outside the calendar's range (`0001-01-01` from some servers) instead of throwing.
+
+## 0.2.1
+
 - `formatJalali` returns an empty string for dates outside the calendar's range (`0001-01-01` from some servers) instead of throwing.
 
 ## 0.2.0
