@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, type Ref, type RefCallback } from "react";
+import { useEffect, useLayoutEffect, useRef, type Ref, type RefCallback } from "react";
 
 export { toFaDigits } from "@kashi-ui/persian";
 
@@ -104,3 +104,16 @@ export type HeadingLevel = 1 | 2 | 3 | 4 | 5 | 6;
 /** تگ عنوان: سطح داده‌شده یا پیش‌فرض، به‌اضافهٔ عمق (برای زیرعنوان‌ها)، محدود به h1 تا h6 */
 export const headingTag = (level: number | undefined, fallback: HeadingLevel, depth = 0) =>
   `h${Math.min(6, Math.max(1, Math.round(level ?? fallback) + depth))}` as "h2";
+
+/**
+ * دکمهٔ «قبلی» یا «بعدی» که با رسیدن به مرز غیرفعال می‌شود فوکوس را گم می‌کند و کاربر صفحه‌کلید به اول صفحه پرت می‌شود.
+ * این ref روی ظرف گذاشته می‌شود و در آن حالت فوکوس را به اولین عنصر selector می‌برد.
+ */
+export function useHeldFocus<T extends HTMLElement>(selector: string) {
+  const root = useRef<T>(null);
+  useIsomorphicLayoutEffect(() => {
+    const held = document.activeElement as HTMLButtonElement | null;
+    if (held?.disabled && root.current?.contains(held)) root.current.querySelector<HTMLElement>(selector)?.focus();
+  });
+  return root;
+}
