@@ -136,7 +136,11 @@ int jalaliWeekday(DateTime date) => (date.weekday + 1) % 7;
 enum JalaliStyle { numeric, long, full }
 
 /// `۱۴۰۵/۰۸/۰۴`, `۴ آبان ۱۴۰۵` or `دوشنبه ۴ آبان ۱۴۰۵`.
+///
+/// Empty for dates outside the calendar's range (Gregorian years 562–3797), such as the `0001-01-01`
+/// some servers send for "no date", so a bad value never breaks a build method.
 String formatJalali(DateTime date, {JalaliStyle style = JalaliStyle.numeric, bool english = false, bool? persianDigits}) {
+  if (date.year < 562 || date.year > 3797) return '';
   final j = toJalali(date);
   String out;
   if (style == JalaliStyle.numeric) {
