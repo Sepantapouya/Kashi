@@ -28,7 +28,7 @@ const Icon = ({ d }: { d: string }) => <svg viewBox="0 0 20 20" fill="none" stro
 export function Meter({ label, value, max = 100, warning = max * 0.8, critical = max * 0.95, format, className, labels = {} }: MeterProps) {
   const M = useMessages({ common: faCommon, meter: faMeter });
   const { n, digits: D } = useKashiLocale();
-  format ??= (x: number) => formatNumber(x, { digits: D });
+  format ??= (x: number) => formatNumber(Math.round(x * 100) / 100, { digits: D });
   const { ok = M.meter.ok, warning: warnText = M.meter.warning, critical: critText = M.meter.critical, of } = labels;
   const v = Math.min(max, Math.max(0, finite(value)));
   const status = v >= critical ? "critical" : v >= warning ? "warning" : "ok";

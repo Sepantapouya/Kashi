@@ -140,3 +140,23 @@ test("kashi-event-calendar: زمان سرور با منطقهٔ زمانی به 
   assert.match(html("2026-11-07T09:00:00Z"), new RegExp(at("2026-11-07T09:00:00Z")));
   assert.match(html("2026-11-07T09:00:00"), /۰۹:۰۰/);
 });
+
+test("kashi-stat-card: تغییر ۰٫۰۴ درصدی «بدون تغییر» است", async () => {
+  const el = mount('<kashi-stat-card label="فروش" value="۱۰" change="0.04"></kashi-stat-card>');
+  await new Promise((r) => setTimeout(r)); // محتوای عنصر پس از خوانده‌شدن ساخته می‌شود
+  assert.match(el.textContent, /بدون تغییر/);
+  assert.doesNotMatch(el.textContent, /افزایش/);
+});
+
+test("نمودارها: بدون داده پیام «داده‌ای نیست» دارند و عدد نمی‌سازند", () => {
+  for (const t of ["bar-chart", "bar-list", "pie-chart", "proportion-bar", "line-chart"]) {
+    const el = mount(`<kashi-${t} label="فروش"></kashi-${t}>`);
+    assert.equal(el.querySelector(".k-chart__empty")?.textContent, "داده‌ای برای نمایش نیست.", t);
+    assert.doesNotMatch(el.textContent, /[۰-۹]/, t);
+  }
+  const pie = mount('<kashi-pie-chart label="سهم"></kashi-pie-chart>');
+  pie.data = [{ label: "الف", value: 0 }];
+  assert.equal(pie.querySelector(".k-pie__center strong").textContent, "۰");
+  pie.data = [];
+  assert.ok(pie.querySelector(".k-chart__empty"));
+});
