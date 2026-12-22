@@ -1,0 +1,50 @@
+---
+// نمونه‌های tests/interaction/mobile-essentials.spec.mjs: همان نمونه‌ها در React و وب کامپوننت. در فهرست سایت نیست.
+import "../../styles/layers.css";
+import "@kashi-ui/css";
+import MobileFixtures from "../../components/MobileFixtures";
+---
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>تست کامپوننت‌های گوشی</title>
+  <style>body { margin: 0; background: var(--k-bg-primary); color: var(--k-text-primary); font-family: var(--k-font-sans); }</style>
+</head>
+<body>
+  <div id="react"><MobileFixtures client:load /></div>
+  <div id="elements" style="display: grid; gap: 24px; padding: 16px; max-inline-size: 360px">
+    <output data-log></output>
+    <section data-fixture="hidden-wheel"><kashi-tabs label="پنهان"><div data-tab="یک" data-value="a">اول</div><div data-tab="دو" data-value="b"><kashi-date-wheel-picker value="1996-07-08" label="تاریخ تولد" data-out="date"></kashi-date-wheel-picker></div></kashi-tabs><output data-value-of="date">1996-07-08</output></section>
+    <section data-fixture="limited-wheel"><kashi-date-wheel-picker value="2026-10-01" min="2026-09-25" max="2026-10-05" label="بازهٔ محدود" data-out="limited"></kashi-date-wheel-picker><output data-value-of="limited">2026-10-01</output></section>
+    <section data-fixture="time-wheel"><kashi-time-wheel-picker value="14:30" step="5" data-out="time"></kashi-time-wheel-picker><output data-value-of="time">14:30</output></section>
+    <section data-fixture="wheel"><kashi-wheel-picker label="اندازه" value='{"size":"m"}' columns='[{"key":"size","label":"اندازه","options":[{"value":"s","label":"کوچک"},{"value":"m","label":"متوسط"},{"value":"l","label":"بزرگ"}]}]' data-out="size"></kashi-wheel-picker><output data-value-of="size">m</output></section>
+    <section data-fixture="list"><kashi-list header="پیام‌ها">
+      {["الف", "ب", "پ"].map((r) => <kashi-list-item heading={r} interactive removable><button slot="action" data-value={`بایگانی ${r}`}>بایگانی</button></kashi-list-item>)}
+    </kashi-list></section>
+    <section data-fixture="split"><kashi-split-button label="انتشار"><button data-value="زمان‌بندی">زمان‌بندی</button><div data-submenu="انتشار در"><button data-value="وبلاگ">وبلاگ</button><button data-value="کانال">کانال</button></div></kashi-split-button></section>
+    <section data-fixture="fab" style="padding-block-start: 120px"><kashi-fab-menu label="افزودن"><button data-value="فاکتور">فاکتور</button><button data-value="مشتری">مشتری</button></kashi-fab-menu></section>
+    <section data-fixture="tabs"><kashi-tabs label="وضعیت" overflow="menu">{["همهٔ سفارش‌ها", "در انتظار پرداخت", "در حال آماده‌سازی", "ارسال‌شده", "تحویل‌شده", "مرجوعی"].map((t, i) => <div data-tab={t} data-value={i}>محتوای {t}</div>)}</kashi-tabs></section>
+    <section data-fixture="toolbar" style="inline-size: 220px"><kashi-toolbar label="ویرایش" overflow="menu">{["یک", "دو", "سه", "چهار", "پنج", "شش"].map((t) => <button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-tool={`ابزار ${t}`}>{t}</button>)}</kashi-toolbar></section>
+    <section data-fixture="info"><kashi-info-label label="شمارهٔ شبا" for="iban-el">۲۴ رقم پس از IR</kashi-info-label><input id="iban-el" /></section>
+    <section data-fixture="link"><kashi-link href="#x" disabled>غیرفعال</kashi-link></section>
+    <section data-fixture="nav"><kashi-navigation-bar value="home" data-out="nav"><button data-value="home"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"></circle></svg>خانه</button><button data-value="cart" data-badge="120"><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"></circle></svg>سبد</button><button data-value="me" disabled><svg viewBox="0 0 20 20"><circle cx="10" cy="10" r="6"></circle></svg>من</button></kashi-navigation-bar><output data-value-of="nav">home</output></section>
+  </div>
+  <script>
+    import "@kashi-ui/elements";
+    const root = document.getElementById("elements")!;
+    const log = (t: string) => { root.querySelector("[data-log]")!.textContent = t; };
+    root.addEventListener("kashi-change", (e) => {
+      const el = e.target as HTMLElement, v = (e as CustomEvent).detail.value;
+      const out = el.dataset.out && root.querySelector(`[data-value-of="${el.dataset.out}"]`);
+      if (out) out.textContent = typeof v === "object" ? v.size : v;
+    });
+    for (const n of ["kashi-select", "kashi-action"]) root.addEventListener(n, (e) => {
+      const el = e.target as HTMLElement, v = (e as CustomEvent).detail.value;
+      log(n === "kashi-select" && el.localName === "kashi-list-item" ? `باز ${v}` : v);
+    });
+    root.addEventListener("click", (e) => { const t = (e.target as HTMLElement).closest<HTMLElement>("[data-tool]"); if (t) log(t.dataset.tool!); });
+  </script>
+</body>
+</html>

@@ -745,7 +745,8 @@ export class KashiJsonViewer extends HTMLBase {
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected) return;
-      if (!this.hasData) this.parse(this.getAttribute("json") ?? this.textContent ?? "");
+      // با جابه‌جا شدن در صفحه دوباره صدا زده می‌شود؛ آن وقت متن عنصر دیگر JSON نیست، خود درخت است
+      if (!this.hasData && !this.built) this.parse(this.getAttribute("json") ?? this.textContent ?? "");
       this.built = true;
       this.render();
     });

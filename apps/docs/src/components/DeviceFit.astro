@@ -136,5 +136,6 @@ const MARK = { 2: iconSvg("check", { size: 14 }), 1: iconSvg("check", { size: 14
   @keyframes fit-in { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
   @keyframes fit-again { from { opacity: 0; transform: translateY(8px) scale(0.92); } }
   @media (forced-colors: active) { .fit__hit { fill: Highlight; } .fit__dev[data-fit="0"] .fit__hit { fill: none; stroke: GrayText; } }
-  @media (max-width: 52rem) { .fit { grid-template-columns: minmax(0, 1fr); padding: var(--k-space-5) var(--k-space-4); } .fit__stage { justify-content: space-between; gap: var(--k-space-3); } .fit__dev { flex: 0 1 auto; min-inline-size: 0; } }
+  @media (max-width: 52rem) { .fit { grid-template-columns: minmax(0, 1fr); padding: var(--k-space-5) var(--k-space-4); } .fit__stage { justify-content: space-between; gap: var(--k-space-3); } .fit__dev { flex: none; } .fit__dev[data-device="desktop"] { flex: 0 1 auto; min-inline-size: 0; } .fit__dev[data-device="desktop"] .fit__mark { white-space: normal; } }
+  @media (max-width: 23rem) { .fit__dev { max-inline-size: 5rem; } .fit__mark { white-space: normal; } }
 </style>

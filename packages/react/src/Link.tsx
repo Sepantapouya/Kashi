@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, type AnchorHTMLAttributes, type ElementType } from "react";
+import { forwardRef, type AnchorHTMLAttributes, type ElementType, type MouseEvent } from "react";
 import { faLink } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
@@ -32,6 +32,7 @@ export const Link = forwardRef<HTMLAnchorElement, LinkProps>(function Link({ var
       rel={rel ?? (external ? "noopener noreferrer" : undefined)}
       className={cx("k-link", variant !== "inline" && `k-link--${variant}`, size && `k-link--${size}`, className)}
       {...rest}
+      onClick={disabled ? (e: MouseEvent) => e.preventDefault() : rest.onClick}
     >
       {children}
       {external && (

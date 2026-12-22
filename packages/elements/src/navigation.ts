@@ -200,7 +200,8 @@ export class KashiListItem extends HTMLBase {
     row.addEventListener("dragstart", (e) => this.panel && e.preventDefault());
     // کلیک پس از کشیدن، ردیف را باز نکند
     row.addEventListener("click", (e) => {
-      if (!this.swallow) return;
+      // پس از لمس، کلیکی نمی‌آید؛ Enter بعدی (detail صفر) نباید خورده شود
+      if (!this.swallow || e.detail === 0) return;
       this.swallow = false;
       e.preventDefault();
       e.stopPropagation();

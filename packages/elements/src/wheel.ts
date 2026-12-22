@@ -21,6 +21,8 @@ const two = (x: number) => String(x).padStart(2, "0");
 abstract class Wheels extends HTMLBase {
   private box: HTMLDivElement | null = null;
   private timers = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
+  private drawn = new WeakMap<HTMLElement, string>();
+  private ro: ResizeObserver | null = null;
   protected separator = "";
   protected ltr = false;
   protected abstract cols(): WheelColumn[];
@@ -30,10 +32,16 @@ abstract class Wheels extends HTMLBase {
 
   connectedCallback() {
     this.render(true);
+    // چرخ داخل زبانه یا پنجرهٔ بسته ارتفاع ندارد و مرورگر جای اسکرولش را نگه نمی‌دارد؛ با دیده شدن دوباره سر جایش می‌رود
+    if (typeof ResizeObserver === "undefined") return;
+    this.ro = new ResizeObserver(() => this.render(true));
+    this.ro.observe(this.box!);
   }
   disconnectedCallback() {
     for (const t of this.timers.values()) clearTimeout(t);
     this.timers.clear();
+    this.ro?.disconnect();
+    this.ro = null;
   }
   attributeChangedCallback(_n: string, old: string | null, next: string | null) {
     if (this.box && old !== next) this.render();
@@ -54,6 +62,8 @@ abstract class Wheels extends HTMLBase {
       if (this.ltr) this.box.dir = "ltr";
       this.box.innerHTML = cols.map((c, i) => `${i && this.separator ? `<span class="k-wheels__separator" aria-hidden="true">${esc(this.separator)}</span>` : ""}<div class="k-wheel" role="spinbutton" data-key="${esc(c.key)}" aria-valuemin="1"><div class="k-wheel__scroll" tabindex="-1" aria-hidden="true"></div></div>`).join("");
       this.prepend(this.box);
+      this.ro?.disconnect();
+      this.ro?.observe(this.box);
       for (const w of this.box.querySelectorAll<HTMLElement>(".k-wheel")) this.wire(w);
       first = true;
     }
@@ -67,8 +77,8 @@ abstract class Wheels extends HTMLBase {
       const { label, key, options } = cols[i];
       const s = w.firstElementChild as HTMLElement;
       const html = options.map((o) => `<div class="k-wheel__option" data-value="${esc(o.value)}">${esc(o.label)}</div>`).join("");
-      if (w.dataset.html !== String(html.length) + (options[0]?.label ?? "") + (options.at(-1)?.label ?? "")) {
-        w.dataset.html = String(html.length) + (options[0]?.label ?? "") + (options.at(-1)?.label ?? "");
+      if (this.drawn.get(w) !== html) {
+        this.drawn.set(w, html);
         s.innerHTML = html;
       }
       const index = Math.max(0, options.findIndex((o) => o.value === now[key]));
@@ -112,13 +122,19 @@ abstract class Wheels extends HTMLBase {
       } else return;
       e.preventDefault();
     });
-    s.addEventListener("scroll", () => {
+    let held = false;
+    const rest = () => {
       clearTimeout(this.timers.get(w));
+      if (held) return;
       this.timers.set(w, setTimeout(() => {
         const h = (s.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
         if (h) this.pick(w, Math.round(s.scrollTop / h));
       }, 110));
-    });
+    };
+    s.addEventListener("scroll", rest);
+    // انگشتی که وسط چرخاندن مکث کرده هنوز انتخاب نکرده است
+    s.addEventListener("touchstart", () => { held = true; clearTimeout(this.timers.get(w)); }, { passive: true });
+    for (const e of ["touchend", "touchcancel"]) s.addEventListener(e, () => { held = false; rest(); });
     s.addEventListener("click", (e) => {
       const o = (e.target as Element).closest(".k-wheel__option");
       if (!o) return;

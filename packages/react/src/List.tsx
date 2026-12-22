@@ -180,7 +180,8 @@ export function ListItem({ title, description, leading, trailing, href, onClick,
         onPointerCancel={up}
         onDragStart={(e) => swipe && e.preventDefault()}
         onClickCapture={(e) => {
-          if (!swallow.current) return;
+          // پس از لمس، کلیکی نمی‌آید؛ Enter بعدی (detail صفر) نباید خورده شود
+          if (!swallow.current || e.detail === 0) return;
           swallow.current = false;
           e.preventDefault();
           e.stopPropagation();
