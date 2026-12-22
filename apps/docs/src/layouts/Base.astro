@@ -6,7 +6,7 @@ import "@kashi-ui/css";
 import "../styles/site.css";
 import "../styles/enterprise.css";
 import "../styles/chrome.css";
-import "../styles/depth.css";
+import "../styles/tile.css";
 
 interface Props {
   title?: string;
@@ -94,7 +94,8 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
     <button type="button" class="k-btn k-btn--secondary k-btn--icon k-btn--pill to-top" data-to-top aria-label="بازگشت به بالای صفحه" tabindex="-1"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 15.5v-11M5.5 9 10 4.5 14.5 9" /></svg></button>
 
     <script>
-      import "../scripts/depth";
+      import { glazeWall } from "../scripts/glaze-wall";
+      document.querySelectorAll<HTMLCanvasElement>("canvas[data-wall]").forEach(glazeWall);
     </script>
 
     <script>
@@ -195,16 +196,6 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
         });
         siteNav.addEventListener("pointerleave", () => pill.removeAttribute("data-on"));
       }
-
-      // نور دنبال‌کنندهٔ ماوس روی کارت‌ها
-      document.querySelectorAll<HTMLElement>(".pager__link, .hd__feature, .tile, .pkg, .ent__item, .quality__item, .gcard, .cmp-card, .logo-card").forEach((el) => el.setAttribute("data-spot", ""));
-      document.addEventListener("pointermove", (e) => {
-        const el = (e.target as HTMLElement).closest?.("[data-spot]") as HTMLElement | null;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-        el.style.setProperty("--my", `${e.clientY - r.top}px`);
-      }, { passive: true });
 
       // نشانگر لغزان «در این صفحه»
       const tocList = document.querySelector<HTMLElement>(".toc ul");

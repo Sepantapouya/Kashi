@@ -6,33 +6,15 @@
 /* ───────── رنگ‌های خود سایت (پالت تیره از @kashi-ui/tokens می‌آید، نه از اینجا) ───────── */
 [data-theme="dark"] {
   --code-bg: #0a0b0e;
-  --site-glow: color-mix(in srgb, var(--k-brand-500) 16%, transparent);
   --site-line: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.14), transparent);
-  --site-spot: rgb(255 255 255 / 0.055);
-  --site-title: linear-gradient(180deg, #fff 30%, rgb(255 255 255 / 0.62));
   color-scheme: dark;
 }
 [data-theme="light"] {
-  --site-glow: color-mix(in srgb, var(--k-brand-500) 10%, transparent);
   --site-line: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.1), transparent);
-  --site-spot: color-mix(in srgb, var(--k-brand-500) 7%, transparent);
-  --site-title: linear-gradient(180deg, var(--k-text-primary) 40%, color-mix(in srgb, var(--k-text-primary) 70%, transparent));
 }
 
 html { background: var(--k-bg-primary); }
 body { background: transparent; }
-/* نور ملایم برند بالای همهٔ صفحه‌ها؛ پشت محتوا و بی‌اثر روی کلیک */
-body::before {
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  z-index: -1;
-  block-size: 46rem;
-  background:
-    radial-gradient(52rem 22rem at 78% -6rem, var(--site-glow), transparent 70%),
-    radial-gradient(38rem 18rem at 12% -8rem, color-mix(in srgb, var(--site-glow) 55%, transparent), transparent 70%);
-  pointer-events: none;
-}
 ::selection { background: color-mix(in srgb, var(--k-brand-500) 38%, transparent); color: var(--k-text-primary); }
 html { scrollbar-color: var(--k-border-primary) transparent; }
 
@@ -113,7 +95,7 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
 }
 .sidebar a[aria-current="page"] { background: linear-gradient(to left, color-mix(in srgb, var(--k-text-brand) 12%, transparent), transparent 85%); color: var(--k-text-primary); }
 [dir="ltr"] .sidebar a[aria-current="page"] { background: linear-gradient(to right, color-mix(in srgb, var(--k-text-brand) 12%, transparent), transparent 85%); }
-.sidebar a[aria-current="page"]::before { view-transition-name: side-active; background: var(--k-text-brand); box-shadow: 0 0 10px var(--k-text-brand); }
+.sidebar a[aria-current="page"]::before { view-transition-name: side-active; background: var(--k-text-brand); }
 
 /* ───────── «در این صفحه»: نشانگر لغزان ───────── */
 .toc ul { position: relative; }
@@ -123,7 +105,6 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
   inline-size: 2px;
   border-radius: 2px;
   background: var(--k-text-brand);
-  box-shadow: 0 0 10px var(--k-text-brand);
   transition: top 320ms var(--k-ease-spring), height 320ms var(--k-ease-spring), opacity var(--k-duration-fast);
 }
 .toc:has(.toc__rail) a[data-active] { border-color: transparent; }
@@ -170,21 +151,6 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
 .to-top:hover svg { translate: 0 -2px; }
 @media (max-width: 40rem) { .to-top { inset-block-end: 1rem; inset-inline-start: 1rem; } }
 
-/* ───────── نور دنبال‌کنندهٔ ماوس روی کارت‌ها ───────── */
-[data-spot] { --mx: 50%; --my: 50%; position: relative; isolation: isolate; }
-[data-spot]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  background: radial-gradient(22rem circle at var(--mx) var(--my), var(--site-spot), transparent 65%);
-  opacity: 0;
-  transition: opacity var(--k-duration-slow);
-  pointer-events: none;
-}
-[data-spot]:hover::after { opacity: 1; }
-
 /* ───────── سر صفحه‌های مستندات ───────── */
 .page-head { position: relative; border-block-end: 0; padding-block-end: var(--k-space-8); }
 .page-head::after { content: ""; position: absolute; inset-inline: 0; inset-block-end: 0; block-size: 1px; background: linear-gradient(to left, var(--k-border-primary), transparent 80%); }
@@ -202,10 +168,7 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
 }
 .page-head__crumb::before { content: ""; inline-size: 0.375rem; block-size: 0.375rem; border-radius: 50%; background: var(--k-text-brand); box-shadow: 0 0 8px var(--k-text-brand); }
 .page-head h1 {
-  background: var(--site-title);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--k-text-primary);
   font-weight: var(--k-weight-black);
   letter-spacing: -0.01em;
   padding-block-end: 0.1em;
@@ -237,12 +200,11 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
 .h-anchor[data-copied] svg { animation: k-check-pop 320ms var(--k-ease-spring); }
 
 /* ───────── پیش‌نمایش و کد ───────── */
-.demo { border-color: var(--k-border-secondary); box-shadow: 0 1px 0 rgb(255 255 255 / 0.03) inset, 0 20px 50px -30px rgb(0 0 0 / 0.6); transition: border-color var(--k-duration-normal); }
+.demo { border-color: var(--k-border-secondary); box-shadow: none; transition: border-color var(--k-duration-normal); }
 .demo:hover { border-color: var(--k-border-primary); }
 .demo__preview {
   background:
     radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--k-border-primary) 70%, transparent) 1px, transparent 0) 0 0 / 1.25rem 1.25rem,
-    radial-gradient(60% 80% at 50% 0%, color-mix(in srgb, var(--site-glow) 40%, transparent), transparent 70%),
     var(--k-bg-primary);
 }
 .prose > pre, .prose > .codeblock pre { border-color: var(--k-border-secondary); }
@@ -263,7 +225,6 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
 
 /* ───────── صفحهٔ بعدی و قبلی ───────── */
 .pager__link { border-color: var(--k-border-secondary); border-radius: var(--k-radius-xl); padding: var(--k-space-5) var(--k-space-6); overflow: hidden; }
-.pager__link:hover { background: transparent; border-color: color-mix(in srgb, var(--k-text-brand) 45%, transparent); }
 .pager__link span { display: inline-flex; align-items: center; gap: var(--k-space-1_5, 0.375rem); }
 .pager__link span::before, .pager__link--next span::after { transition: translate var(--k-duration-normal) var(--k-ease-spring); }
 .pager__link:not(.pager__link--next) span::before { content: "→"; }
@@ -297,7 +258,7 @@ main.home :is(.ci, .aiband__chat, .iconset) {
 main.home :is(.pkg) { transition: border-color var(--k-duration-normal), background-color var(--k-duration-normal); }
 
 /* ───────── مقاله‌ها ───────── */
-:is(.arts__head, .art__head) h1, .gallery h1, .not-found h1 { background: var(--site-title); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: var(--k-weight-black); }
+:is(.arts__head, .art__head) h1, .gallery h1, .not-found h1 { color: var(--k-text-primary); font-weight: var(--k-weight-black); }
 @media (prefers-reduced-motion: no-preference) {
   :is(.arts__head, .art__head) > * { animation: rise-in 520ms var(--k-ease-standard) both; }
   :is(.arts__head, .art__head) > :nth-child(2) { animation-delay: 50ms; }
@@ -310,23 +271,16 @@ main.home :is(.pkg) { transition: border-color var(--k-duration-normal), backgro
   .ab__grid > li:nth-child(n + 6) { animation-delay: 200ms; }
 }
 .arts__rss { display: inline-flex; align-items: center; gap: var(--k-space-2); }
-.arts__rss::before { content: ""; inline-size: 0.4rem; block-size: 0.4rem; border-radius: 50%; background: var(--k-text-warning); box-shadow: 0 0 8px var(--k-text-warning); }
+.arts__rss::before { content: ""; inline-size: 0.7rem; block-size: 0.7rem; clip-path: var(--khatam); background: var(--k-text-warning); }
 .ab-card { padding: var(--k-space-3); margin: calc(var(--k-space-3) * -1); border-radius: var(--k-radius-2xl); }
 .ab-card img { transition: transform var(--k-duration-slow) var(--k-ease-spring), box-shadow var(--k-duration-slow), border-color var(--k-duration-normal); }
-.ab-card:hover img { transform: translateY(-4px) scale(1.01); border-color: var(--k-border-primary); box-shadow: 0 26px 50px -26px rgb(0 0 0 / 0.75); }
+.ab-card:hover img { transform: translateY(-4px) scale(1.01); border-color: var(--k-border-primary); }
 .ab-card :is(h2, h3) { transition: color var(--k-duration-fast); }
 .art__toc a { transition: color var(--k-duration-fast), translate var(--k-duration-normal) var(--k-ease-spring); }
 @media (prefers-reduced-motion: no-preference) { .art__toc a:hover { translate: -2px 0; } }
-.art__cover, .art-fig img { box-shadow: 0 40px 80px -50px rgb(0 0 0 / 0.9); }
 .art__cta { border-color: color-mix(in srgb, var(--k-text-brand) 22%, transparent); }
 .art__tags a { transition: border-color var(--k-duration-fast), color var(--k-duration-fast), translate var(--k-duration-normal) var(--k-ease-spring); }
 .art__tags a:hover { translate: 0 -2px; }
-
-/* ───────── ۴۰۴: کاشی گم‌شده آرام شناور است ───────── */
-@media (prefers-reduced-motion: no-preference) {
-  .not-found > :first-child { animation: float-tile 5s var(--k-ease-standard) infinite; }
-}
-@keyframes float-tile { 0%, 100% { translate: 0 0; rotate: 0deg; } 50% { translate: 0 -8px; rotate: 8deg; } }
 
 /* ───────── مسیر صفحه و کارهای صفحه ───────── */
 .page-head__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--k-space-3); margin-block-end: var(--k-space-5); }
@@ -346,9 +300,8 @@ main.home :is(.pkg) { transition: border-color var(--k-duration-normal), backgro
   max-inline-size: 50rem;
   margin-block-start: var(--k-space-16);
   padding: var(--k-space-4) var(--k-space-5);
-  border: 1px solid var(--k-border-secondary);
   border-radius: var(--k-radius-xl);
-  background: linear-gradient(to left, rgb(255 255 255 / 0.025), transparent);
+  background: var(--k-bg-secondary);
 }
 .feedback__q { margin: 0; color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
 .feedback__btns { display: flex; gap: var(--k-space-2); }
@@ -369,18 +322,7 @@ main.home :is(.pkg) { transition: border-color var(--k-duration-normal), backgro
 .toc-extra svg { color: var(--k-text-quaternary); transition: color var(--k-duration-fast), translate var(--k-duration-normal) var(--k-ease-spring); }
 .toc-extra a:hover svg { color: var(--k-text-brand); translate: 0 -1px; }
 
-/* ───────── هیروی صفحهٔ اصلی: شبکهٔ زنده، پرتوها، قاب نورانی ───────── */
-/* دو پرتو نور که روی خطوط شبکه می‌دوند */
-/* نور دنبال‌کنندهٔ ماوس در هیرو */
-/* قاب نورانی چرخان دور کارت اکوسیستم و نشان «تازه» */
-
 /* ═════════ صفحهٔ اصلی، نسخهٔ تازه ═════════ */
-
-/* شفق: سه لکهٔ نور که آرام جابه‌جا می‌شوند */
-
-/* کف شبکه‌ای با پرسپکتیو که آرام به سمت بیننده حرکت می‌کند */
-
-/* پنجرهٔ محصول: کج وارد می‌شود و با اسکرول صاف می‌شود */
 
 /* نوار روان اکوسیستم */
 .eco__track {

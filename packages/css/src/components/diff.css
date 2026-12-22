@@ -21,7 +21,7 @@
 .k-diff__stat-del { direction: ltr; unicode-bidi: isolate; }
 .k-diff__body { max-block-size: var(--k-diff-max-height, var(--k-diff-max-height-default)); overflow: auto; direction: ltr; }
 .k-diff__table { inline-size: 100%; border-collapse: collapse; font-family: var(--k-font-mono); font-size: var(--k-text-xs); line-height: var(--k-leading-normal); table-layout: fixed; }
-.k-diff__no { inline-size: var(--k-diff-gutter, var(--k-diff-gutter-default)); padding-inline: var(--k-space-2); color: var(--k-text-quaternary); text-align: end; user-select: none; vertical-align: top; }
+.k-diff__no { inline-size: var(--k-diff-gutter, var(--k-diff-gutter-default)); padding-inline: var(--k-space-2); color: var(--k-text-tertiary); text-align: end; user-select: none; vertical-align: top; }
 .k-diff__sign { inline-size: 1.25rem; color: var(--k-text-tertiary); text-align: center; user-select: none; vertical-align: top; }
 .k-diff__code { padding-inline-end: var(--k-space-3); white-space: pre-wrap; overflow-wrap: anywhere; color: var(--k-text-primary); }
 .k-diff__line[data-kind="add"] { background: var(--_add-bg); }

@@ -1,0 +1,78 @@
+/* ───────────────────────────────────────────────────────────
+   زبان طراحی «دیوار کاشی» برای همهٔ صفحه‌ها.
+   شکل پایه شمسهٔ هشت‌پر است؛ همان هندسهٔ لوگو و src/scripts/glaze-wall.ts.
+   سطح‌ها لعاب رنگی تخت‌اند (بدون هاله، شیب متن و سایهٔ سه‌بعدی) و حرکت
+   فقط در پاسخ به دیدن، نشانگر و کلیک است.
+   هیچ‌چیز داخل .demo__preview و [data-visual] تغییر نمی‌کند (تست‌های بصری).
+   ─────────────────────────────────────────────────────────── */
+
+:root {
+  --khatam: polygon(50% 0, 64.64% 14.64%, 85.36% 14.64%, 85.36% 35.36%, 100% 50%, 85.36% 64.64%, 85.36% 85.36%, 64.64% 85.36%, 50% 100%, 35.36% 85.36%, 14.64% 85.36%, 14.64% 64.64%, 0 50%, 14.64% 35.36%, 14.64% 14.64%, 35.36% 14.64%);
+  --gl-mix: 17%;
+}
+[data-theme="light"] { --gl-mix: 11%; }
+.khatam { clip-path: var(--khatam); }
+
+/* سطح لعابی: رنگ را با --gl بدهید */
+.glazed {
+  --gl: var(--k-brand-500);
+  border: 0;
+  background: color-mix(in srgb, var(--gl) var(--gl-mix), var(--k-bg-primary));
+}
+.glazed--lajvard { --gl: var(--k-lajvard-500); }
+.glazed--zafaran { --gl: var(--k-zafaran-500); }
+.glazed--pesteh { --gl: var(--k-pesteh-500); }
+
+/* جای آیکون به شکل شمسه؛ با اشاره به کارت ربع دور می‌چرخد و آیکون صاف می‌ماند */
+.khatam-icon { position: relative; isolation: isolate; display: grid; place-items: center; flex: none; inline-size: 3rem; block-size: 3rem; color: var(--k-text-primary); }
+.khatam-icon::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; clip-path: var(--khatam);
+  background: color-mix(in srgb, var(--gl, var(--k-brand-500)) 34%, var(--k-bg-primary));
+  transition: rotate 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+[data-theme="light"] .khatam-icon::before { background: color-mix(in srgb, var(--gl, var(--k-brand-500)) 24%, var(--k-bg-primary)); }
+.khatam-icon svg { inline-size: 1.2rem; block-size: 1.2rem; }
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, li, article):hover > .khatam-icon::before { rotate: 90deg; }
+}
+
+/* ───── دیوار سر صفحه‌ها ───── */
+body { overflow-x: clip; }
+.head-wall { position: absolute; z-index: -1; display: block; pointer-events: none; }
+/* سر صفحه‌های پهن (کامپوننت‌ها، مقاله‌ها، وضعیت): تا لبهٔ پنجره می‌رود */
+.wide-head { position: relative; isolation: isolate; }
+.wide-head > .head-wall { inset-block: calc(-1 * var(--wall-up, 5rem)) 0; inset-inline-end: calc(50% - 50vw); inline-size: 50vw; block-size: calc(100% + var(--wall-up, 5rem)); }
+
+.docs { position: relative; isolation: isolate; }
+.page-head { isolation: isolate; }
+.page-head > .head-wall { inset-block-start: 3.25rem; inset-inline-end: 0; inline-size: 17rem; block-size: 9.5rem; }
+.page-head:has(> .head-wall) > :is(h1, .page-head__lead) { padding-inline-end: 14rem; }
+@media (max-width: 80rem) {
+  .page-head > .head-wall { inline-size: 12rem; }
+  .page-head:has(> .head-wall) > :is(h1, .page-head__lead) { padding-inline-end: 9rem; }
+}
+@media (max-width: 64rem) {
+  .head-wall { display: none; }
+  .page-head:has(> .head-wall) > :is(h1, .page-head__lead) { padding-inline-end: 0; }
+}
+
+/* ───── عنوان بخش‌های متن: شمسهٔ کوچک ───── */
+.prose > h2 { position: relative; }
+.prose > h2::before {
+  content: ""; position: absolute; inset-inline-start: -1.6rem; inset-block-start: calc(0.5lh - 0.45rem);
+  inline-size: 0.9rem; block-size: 0.9rem; clip-path: var(--khatam); background: var(--k-bg-brand);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .prose > h2::before { transition: rotate 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+  .prose > h2:hover::before { rotate: 90deg; }
+}
+@media (max-width: 80rem) { .prose > h2::before { display: none; } }
+
+/* ───── صفحهٔ بعدی و قبلی: کاشی لعابی ───── */
+.pager__link { position: relative; border: 0; background: color-mix(in srgb, var(--k-brand-500) var(--gl-mix), var(--k-bg-primary)); transition: background-color var(--k-duration-normal); }
+.pager__link:hover { background: color-mix(in srgb, var(--k-brand-500) calc(var(--gl-mix) + 9%), var(--k-bg-primary)); }
+.pager__link span { color: var(--k-text-secondary); }
+
+/* کتیبهٔ کاشی بالای نوار دعوت پانویس */
+.ft__frieze { display: block; flex: none; inline-size: calc(100% + 2 * var(--k-space-8)); block-size: 3.5rem; margin-inline: calc(-1 * var(--k-space-8)); }
+@media (max-width: 40rem) { .ft__frieze { inline-size: calc(100% + 2 * var(--k-space-5)); margin-inline: calc(-1 * var(--k-space-5)); } }
