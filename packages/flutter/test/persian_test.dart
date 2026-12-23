@@ -66,6 +66,9 @@ void main() {
       expect(isValidIban('IR06\u200c2960000000100324200001'), isTrue);
       expect(iranHoliday(DateTime(2024, 8, 2)), 'جمعه');
       expect(iranHoliday(DateTime(2024, 8, 3)), isNull);
+      expect(iranHoliday(toGregorian(1405, 4, 4)), 'عاشورای حسینی');
+      expect(iranHoliday(toGregorian(1405, 3, 14)), 'رحلت امام خمینی، عید غدیر خم');
+      expect(iranHoliday(toGregorian(1405, 4, 4), lunar: false), isNull);
       expect(iranHoliday(DateTime(2024, 8, 3), extra: {'5-13': 'تست'}), 'تست');
     });
   });

@@ -29,7 +29,7 @@ test("Scheduler: هفته از شنبه، تعطیلی جمعه، رویداده
   assert.match(html, /آبان ۱۴۰۵/);
   const heads = [...html.matchAll(/k-sched__weekday">([^<]+)</g)].map((x) => x[1]);
   assert.deepEqual(heads, ["ش", "ی", "د", "س", "چ", "پ", "ج"]);
-  assert.match(html, /data-holiday=""[^>]*title="جمعه"/);
+  assert.match(html, /data-holiday=""[^>]*title="شهادت حضرت فاطمهٔ زهرا"/);
   assert.match(html, /--k-sched-col:1;--k-sched-cols:2/);
   assert.match(html, /--k-sched-col:0;--k-sched-cols:1/);
   assert.match(html, /رویداد a<\/span><span class="k-sched__event-time"><span class="k-sr-only">، <\/span>۰۹:۰۰ – ۱۱:۰۰/);

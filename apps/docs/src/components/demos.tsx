@@ -1291,8 +1291,8 @@ export const TourDemo = () => {
 export const HolidayDemo = () => (
   <div className="demo-stack" style={{ inlineSize: "auto" }}>
     <Calendar
-      value={new Date(2026, 2, 21)}
-      holidays={(d) => getIranHoliday(d, { extra: { "2026-03-20": "عید فطر" } })}
+      value={new Date(2026, 5, 27)}
+      holidays={(d) => getIranHoliday(d, { extra: { "2026-07-01": "تعطیلی شرکت" } })}
     />
   </div>
 );

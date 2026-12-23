@@ -6,7 +6,7 @@ import * as K from "../dist/index.js";
 
 test("Calendar: تعطیلات با رنگ و نام برای صفحه‌خوان", () => {
   const html = render(h(K.Calendar, { value: new Date(2026, 2, 21), holidays: true }));
-  assert.match(html, /aria-label="[^"]*۱ فروردین[^"]*، تعطیل: عید نوروز" title="عید نوروز" data-holiday=""/);
+  assert.match(html, /aria-label="[^"]*۱ فروردین[^"]*، تعطیل: عید نوروز، عید فطر" title="عید نوروز، عید فطر" data-holiday=""/);
   assert.match(html, /، تعطیل" data-holiday=""/); // جمعه
   const custom = render(h(K.Calendar, { value: new Date(2026, 2, 21), holidays: (d) => (d.getDate() === 25 ? "تعطیل شرکت" : null) }));
   assert.match(custom, /تعطیل: تعطیل شرکت/);

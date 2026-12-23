@@ -213,7 +213,7 @@ JalaliDateField(label: 'تاریخ تولد', onChanged: (DateTime? d) {});
 
 final d = await showJalaliDatePicker(context,
     initialDate: DateTime.now(),
-    holidays: {'2026-03-20': 'تعطیل رسمی'}); // تعطیلات قمری هر سال جابه‌جا می‌شوند؛ خودتان بدهید
+    holidays: {'2026-12-27': 'تعطیلی شرکت'}); // تعطیلات رسمی شمسی و قمری خودشان هستند
 
 JalaliCalendar(selected: d, onSelected: (day) {});
 ```

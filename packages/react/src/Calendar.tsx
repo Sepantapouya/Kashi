@@ -56,7 +56,7 @@ export interface CalendarProps {
   isDateDisabled?: (date: Date) => boolean;
   /**
    * نمایش تعطیلات: true برای جمعه‌ها و تعطیلات ثابت ایران،
-   * یا تابعی که نام تعطیلی آن روز (یا null) را برمی‌گرداند، مثلاً با getIranHoliday و تعطیلات قمری همان سال
+   * یا تابعی که نام تعطیلی آن روز (یا null) را برمی‌گرداند، مثلاً با getIranHoliday و تعطیلات شرکت خودتان در extra
    */
   holidays?: boolean | ((date: Date) => string | null | false | undefined);
   /** @default "fa" */
