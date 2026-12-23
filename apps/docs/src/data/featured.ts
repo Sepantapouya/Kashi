@@ -14,9 +14,9 @@ export const featured: {
   /** پیش‌نمایش کوچک داخل کارت */
   art: FeaturedArt;
 } = {
-  since: "2.38",
-  href: "/docs/installation/#رجیستری-shadcn",
-  title: "کاشی برای shadcn/ui",
-  text: "کد ملی، شماره کارت، شبا، قبض، مبلغ، پلاک و تقویم شمسی روی Input و Popover خود shadcn",
+  since: "2.39",
+  href: "/docs/components/navigation-bar/",
+  title: "نوار پیمایش و کامپوننت‌های گوشی",
+  text: "نوار پایین، فهرست کشیدنی، دکمهٔ شناور و چرخ تاریخ شمسی، برای وب و Flutter",
   art: "sheet",
 };
