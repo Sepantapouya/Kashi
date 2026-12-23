@@ -1,5 +1,13 @@
 # @kashi-ui/schemas
 
+## 2.39.0
+
+### Patch Changes
+
+- Updated dependencies [86c24bc]
+- Updated dependencies [ba4c2b6]
+  - @kashi-ui/persian@2.39.0
+
 ## 2.38.1
 
 ### Patch Changes
