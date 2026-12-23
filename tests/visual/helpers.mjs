@@ -4,7 +4,11 @@ import { join } from "node:path";
 
 export const DIST = "apps/docs/dist";
 /** صفحه‌ای که فقط به صفحهٔ دیگری می‌برد (مثل /docs/persian/iban/ ← input)؛ عکسش تکرار همان مقصد است */
-export const isRedirect = (path) => /http-equiv="refresh"/i.test(readFileSync(join(DIST, path, "index.html"), "utf8").slice(0, 2000));
+export const isRedirect = (path) => {
+  const file = join(DIST, path, "index.html");
+  // در خروجی Cloudflare به‌جای این صفحه‌ها قانون _redirects هست (apps/docs/integrations/trim-files.mjs)
+  return !existsSync(file) || /http-equiv="refresh"/i.test(readFileSync(file, "utf8").slice(0, 2000));
+};
 
 /** صفحه‌های کامپوننت و کامپوننت‌های فارسی: "components/button" و "persian/otp" */
 export const pages = ["components", "persian"].flatMap((section) =>

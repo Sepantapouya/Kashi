@@ -1,0 +1,87 @@
+/* چارت سازمانی (Org chart) — الگوی Tree در WAI-ARIA
+ * <div class="k-org"><ul role="tree" class="k-org__tree"><li role="treeitem" class="k-org__item"><div class="k-org__card">…</div><ul role="group" class="k-org__group">…</ul></li></ul></div>
+ * پایه، فهرست تودرتو با خط اتصال است (گوشی و data-stack)؛ در جای پهن، شاخه‌ها کنار هم می‌آیند.
+ * متغیرها: --k-org-card-width  --k-org-level-gap  --k-org-gap  --k-org-line */
+.k-org { --_w: var(--k-org-card-width, var(--k-org-card-width-default)); --_v: var(--k-org-level-gap, var(--k-org-level-gap-default)); --_g: var(--k-org-gap, var(--k-org-gap-default)); --_line: var(--k-org-line, var(--k-border-primary)); position: relative; container-type: inline-size; overflow-x: auto; min-inline-size: 0; }
+.k-org__tree, .k-org__group { margin: 0; padding: 0; list-style: none; }
+.k-org__tree { display: grid; gap: var(--_g); padding: var(--k-space-2); }
+.k-org__item { position: relative; outline: 0; }
+.k-org__card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--k-space-3);
+  max-inline-size: 100%;
+  padding: var(--k-space-3);
+  border: 1px solid var(--k-border-secondary);
+  border-radius: var(--k-radius-lg);
+  background: var(--k-bg-elevated);
+  box-shadow: var(--k-shadow-xs), var(--k-highlight);
+  text-align: start;
+}
+.k-org__card[data-clickable] { cursor: pointer; }
+.k-org__card[data-clickable]:hover { border-color: var(--k-border-primary); background: color-mix(in srgb, var(--k-bg-elevated), var(--k-text-primary) 3%); }
+.k-org__item:focus-visible > .k-org__card { box-shadow: var(--k-ring-brand); }
+.k-org__item[aria-selected="true"] > .k-org__card { border-color: var(--k-border-brand); background: color-mix(in srgb, var(--k-bg-elevated), var(--k-border-brand) 8%); }
+.k-org__text { display: grid; flex: 1; min-inline-size: 0; }
+.k-org__name { overflow: hidden; color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); text-overflow: ellipsis; white-space: nowrap; }
+.k-org__title { overflow: hidden; color: var(--k-text-tertiary); font-size: var(--k-text-xs); text-overflow: ellipsis; white-space: nowrap; }
+.k-org__meta { margin-block-start: var(--k-space-1); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-org__toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-inline-size: 1.5rem;
+  block-size: 1.5rem;
+  margin: 0;
+  padding: 0 var(--k-space-1);
+  border: 1px solid var(--k-border-primary);
+  border-radius: var(--k-radius-full);
+  background: var(--k-bg-elevated);
+  color: var(--k-text-secondary);
+  font: inherit;
+  font-size: var(--k-text-xs);
+  font-weight: var(--k-weight-semibold);
+  line-height: 1;
+  cursor: pointer;
+}
+.k-org__toggle:hover { border-color: var(--k-border-brand); color: var(--k-text-brand); }
+
+/* فهرست تودرتو: خط عمودی کنار شاخه و یک خط کوتاه به هر کارت */
+.k-org__group { display: grid; gap: var(--k-space-2); padding-block-start: var(--k-space-2); padding-inline-start: var(--k-space-6); }
+.k-org__group > .k-org__item::before, .k-org__group > .k-org__item::after { content: ""; position: absolute; inset-inline-start: calc(var(--k-space-6) * -0.5); border: 0 solid var(--_line); }
+/* از بالای هر مورد تا وسط کارتش، با گوشهٔ گرد */
+.k-org__group > .k-org__item::before { inset-block-start: calc(var(--k-space-2) * -1); inline-size: calc(var(--k-space-6) * 0.5); block-size: calc(var(--k-space-2) + 2.125rem); border-inline-start-width: 1px; border-block-end-width: 1px; border-end-start-radius: var(--k-radius-md); }
+/* ادامه تا مورد بعد */
+.k-org__group > .k-org__item:not(:last-child)::after { inset-block: 0; border-inline-start-width: 1px; }
+
+@container (min-width: 40rem) {
+  .k-org:not([data-layout="list"]) .k-org__tree { display: flex; justify-content: safe center; inline-size: max-content; min-inline-size: 100%; padding-block-end: var(--k-space-4); }
+  .k-org:not([data-layout="list"]) .k-org__item { display: flex; flex-direction: column; align-items: center; }
+  .k-org:not([data-layout="list"]) .k-org__card { inline-size: var(--_w); }
+  .k-org:not([data-layout="list"]) .k-org__toggle { position: absolute; inset-block-end: -0.75rem; inset-inline-start: calc(50% - 0.75rem); z-index: var(--k-z-raised); }
+  .k-org:not([data-layout="list"]) .k-org__group { position: relative; padding-block-start: var(--_v); }
+  /* خط از کارت پدر به پایین */
+  .k-org:not([data-layout="list"]) .k-org__group::before { content: ""; position: absolute; inset-block-start: 0; inset-inline-start: 50%; block-size: calc(var(--_v) / 2); border-inline-start: 1px solid var(--_line); }
+  .k-org:not([data-layout="list"]) .k-org__group:not([data-stack]) { display: flex; gap: 0; padding-inline: 0; }
+  .k-org:not([data-layout="list"]) .k-org__group:not([data-stack]) > .k-org__item { padding-inline: calc(var(--_g) / 2); }
+  /* خط افقی بالای هر شاخه: نیمهٔ پیش و پس از وسط؛ دو سر گوشهٔ گرد دارند */
+  .k-org:not([data-layout="list"]) .k-org__group:not([data-stack]) > .k-org__item::before,
+  .k-org:not([data-layout="list"]) .k-org__group:not([data-stack]) > .k-org__item::after { inset-block: calc(var(--_v) / -2) auto; block-size: calc(var(--_v) / 2); inline-size: 50%; border-width: 0; border-radius: 0; }
+  .k-org:not([data-layout="list"]) .k-org__group:not([data-stack]) > .k-org__item::before { inset-inline-start: 0; border-inline-end-width: 1px; border-block-start-width: 1px; }
+  .k-org:not([data-layout="list"]) .k-org__group:not([data-stack]) > .k-org__item::after { content: ""; inset-inline-start: 50%; border-block-start-width: 1px; }
+  .k-org:not([data-layout="list"]) .k-org__group:not([data-stack]) > .k-org__item:first-child::before { border-block-start-width: 0; }
+  .k-org:not([data-layout="list"]) .k-org__group:not([data-stack]) > .k-org__item:last-child::after { border-block-start-width: 0; }
+  /* زیرمجموعه‌های پایانی: ستونی زیر پدر */
+  .k-org:not([data-layout="list"]) .k-org__group[data-stack] { inline-size: var(--_w); padding-block-start: var(--_v); }
+  /* خط از وسط پدر به کنار ستون */
+  .k-org:not([data-layout="list"]) .k-org__group[data-stack]::before { inset-inline-start: calc(var(--k-space-6) * 0.5); inline-size: calc(50% - var(--k-space-6) * 0.5); border-width: 0; border-inline-end: 1px solid var(--_line); border-block-end: 1px solid var(--_line); }
+  .k-org:not([data-layout="list"]) .k-org__group[data-stack] > .k-org__item:first-child::before { inset-block-start: calc(var(--_v) / -2); block-size: calc(var(--_v) / 2 + 2.125rem); }
+  .k-org:not([data-layout="list"]) .k-org__group[data-stack] > .k-org__item { align-items: stretch; }
+  .k-org:not([data-layout="list"]) .k-org__group[data-stack] .k-org__card { inline-size: auto; }
+}
+@media (forced-colors: active) {
+  .k-org { --_line: CanvasText; }
+  .k-org__item[aria-selected="true"] > .k-org__card { outline: 2px solid Highlight; }
+  .k-org__item:focus-visible > .k-org__card { outline: 2px dashed CanvasText; outline-offset: 2px; }
+}

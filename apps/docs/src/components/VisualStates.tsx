@@ -13,6 +13,8 @@ import {
   Card, CardBody, Carousel, Kbd, SegmentedControl, SideNav, Tooltip,
 } from "@kashi-ui/react";
 
+import { AudioPlayer, AudioRecorder, Barcode, BarcodeScanner, DataImport, OrgChart, PivotTable } from "@kashi-ui/react";
+import { COMPANY, SALES, WAVE } from "./demos-records";
 import { ActivityRings, DateWheelPicker, Fab, Gauge, InfoLabel, Link, List, ListItem, NavigationBar, Persona, SplitButton, TimeWheelPicker, Toolbar } from "@kashi-ui/react";
 
 const day = new Date(2026, 10, 7);
@@ -283,6 +285,17 @@ export default function VisualStates() {
         <SplitButton menu={null} variant="danger" disabled>حذف</SplitButton>
         <Fab icon={dot} label="تازه" /><Fab icon={dot} label="سفارش تازه" extended variant="secondary" /><Fab icon={dot} label="تازه" variant="surface" size="lg" /><Fab icon={dot} label="تازه" disabled />
       </section>
+      <section data-visual="records-pivot" style={{ inlineSize: 720 }}>
+        <PivotTable data={SALES} fields={[{ key: "category", label: "دسته" }, { key: "product", label: "کالا" }, { key: "month", label: "ماه", order: ["فروردین", "اردیبهشت", "خرداد"] }, { key: "qty", label: "تعداد", kind: "measure" }]} caption="تعداد فروش" configurable defaultLayout={{ rows: ["category", "product"], columns: ["month"], values: ["qty"] }} />
+      </section>
+      <section data-visual="records-org" style={{ inlineSize: 900 }}><OrgChart items={COMPANY} onSelect={() => {}} defaultSelected="cto" /></section>
+      <section data-visual="records-org-list" style={{ inlineSize: 320 }}><OrgChart items={COMPANY} defaultCollapsed={["cpo"]} /></section>
+      <section data-visual="records-media" style={{ display: "grid", gap: 16, inlineSize: 420 }}>
+        <Barcode value="626000000001" format="ean13" /><Barcode value="KSH-1405-0231" height={40} />
+        <AudioPlayer src="" title="پیام صوتی" duration={75} peaks={WAVE} preload="none" /><AudioPlayer src="" title="پادکست" duration={3725} preload="none" />
+        <AudioRecorder label="توضیح صوتی" hint="با صدای خودتان بگویید." /><BarcodeScanner onScan={() => {}} />
+      </section>
+      <section data-visual="records-import" style={{ inlineSize: 640 }}><DataImport fields={[{ key: "nid", label: "کد ملی", type: "nationalId" }]} onImport={() => {}} /></section>
       <section data-visual="mobile-gauges" style={{ display: "flex", flexWrap: "wrap", gap: 24, alignItems: "end" }}>
         <Gauge label="صفر" value={0} unit="درصد" /><Gauge label="هشدار" value={80} warning={75} critical={90} unit="درصد" /><Gauge label="بحرانی" value={100} warning={75} critical={90} shape="half" />
         <ActivityRings rings={[{ label: "پر", value: 12, max: 10 }, { label: "خالی", value: 0 }, { label: "یک نامِ بلند برای حلقه", value: 25, max: 30 }]} />

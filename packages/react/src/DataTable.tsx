@@ -2,11 +2,11 @@
 
 import { arr } from "./utils.js";
 import { useCallback, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from "react";
-import { parseNumber } from "@kashi-ui/persian";
+import { aggregate, formatNumber, groupRows, parseNumber, type PivotAggregate, type PivotField } from "@kashi-ui/persian";
 import type { XlsxCell } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { useMessages } from "./KashiProvider.js";
-import { faCommon, faTable } from "@kashi-ui/persian";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { faCommon, faGroup, faTable } from "@kashi-ui/persian";
 
 export interface Column<T> {
   key: string;
@@ -35,6 +35,8 @@ export interface Column<T> {
   exportValue?: (row: T) => XlsxCell;
   /** سرستون در اکسل وقتی header متن ساده نیست */
   exportHeader?: string;
+  /** جمع این ستون در ردیف هر گروه (با groupBy): «sum»، «avg»… یا تابعی که خودش محتوا را می‌سازد */
+  aggregate?: PivotAggregate | ((rows: T[]) => ReactNode);
 }
 
 export type SortState = { key: string; direction: "ascending" | "descending" } | null;
@@ -74,6 +76,12 @@ export interface DataTableProps<T> {
    * ارتفاع از maxHeight (پیش‌فرض 28rem)؛ ردیف‌ها باید هم‌قد باشند. rowHeight تخمین اولیه است و بعد اندازه‌گیری می‌شود.
    */
   virtual?: boolean | { rowHeight?: number; overscan?: number };
+  /** گروه‌بندی ردیف‌ها بر اساس یک ستون، یا { key, value, order } برای گروه دلخواه (مثل ماه شمسی تاریخ). گروه‌ها باز و بسته می‌شوند. */
+  groupBy?: string | PivotField<T> | null;
+  /** گروه‌ها از اول باز باشند @default true */
+  defaultGroupsOpen?: boolean;
+  /** نوشتهٔ هر گروه؛ پیش‌فرض مقدار گروه */
+  renderGroup?: (value: string, rows: T[]) => ReactNode;
   /** ویرایش یک خانه ثبت شد (Enter یا خروج از خانه) */
   onCellEdit?: (row: T, key: string, value: string | number) => void;
   /** دکمهٔ «خروجی اکسل» کنار عنوان: xlsx راست‌به‌چپ با تاریخ شمسی، به ترتیب مرتب‌سازی فعلی */
@@ -82,6 +90,9 @@ export interface DataTableProps<T> {
   classNames?: { root?: string; table?: string; row?: string; cell?: string; header?: string; footer?: string };
   className?: string;
 }
+
+/** یک ردیف دیدنی: ردیف داده، یا سر یک گروه */
+type Entry<T> = { row: T; group?: undefined; rows?: undefined } | { group: string; rows: T[]; row?: undefined };
 
 const empty = (v: unknown) => v == null || v === "" || (typeof v === "number" && Number.isNaN(v));
 
@@ -101,7 +112,7 @@ function compareCells(x: unknown, y: unknown, dir: 1 | -1 = 1): number {
 export function DataTable<T extends Record<string, unknown>>({
   columns: columnsProp, rows: rowsProp, getRowId, caption, description, hideCaption, selectable, selected, onSelectedChange,
   sort, defaultSort = null, onSortChange, empty, compact, striped, stickyHeader, maxHeight, loading, onRowClick, footer, virtual,
-  onCellEdit, exportable, labels = {}, classNames = {}, className,
+  groupBy, defaultGroupsOpen = true, renderGroup, onCellEdit, exportable, labels = {}, classNames = {}, className,
 }: DataTableProps<T>) {
   const columns = arr(columnsProp);
   const rows = arr(rowsProp);
@@ -119,6 +130,15 @@ export function DataTable<T extends Record<string, unknown>>({
     const dir = activeSort.direction === "ascending" ? 1 : -1;
     return [...rows].sort((a, b) => compareCells(val(a), val(b), dir));
   }, [rows, activeSort, columns]);
+
+  // ---- گروه‌بندی: ردیف‌های گروه و داده یک فهرست صاف می‌شوند تا اسکرول مجازی هم با آن کار کند
+  const [flipped, setFlipped] = useState<ReadonlySet<string>>(() => new Set());
+  const groups = useMemo(() => (groupBy ? groupRows(sorted, groupBy) : null), [sorted, groupBy]);
+  const isOpen = (key: string) => flipped.has(key) !== defaultGroupsOpen;
+  const entries = useMemo<Entry<T>[]>(
+    () => (groups ? groups.flatMap((g): Entry<T>[] => [{ group: g.key, rows: g.rows }, ...(isOpen(g.key) ? g.rows.map((row) => ({ row })) : [])]) : sorted.map((row) => ({ row }))),
+    [groups, sorted, flipped, defaultGroupsOpen],
+  );
 
   const setSort = (key: string) => {
     const next: SortState =
@@ -138,7 +158,8 @@ export function DataTable<T extends Record<string, unknown>>({
     if (allRef.current) allRef.current.indeterminate = some;
   }, [some]);
 
-  const M = useMessages({ common: faCommon, table: faTable });
+  const M = useMessages({ common: faCommon, table: faTable, group: faGroup });
+  const { digits, n } = useKashiLocale();
   const { selectAll = M.table.selectAll, selectRow = () => M.table.selectRow, loading: loadingLabel = M.common.loading } = labels;
   const loadingRows = loading === true ? 5 : typeof loading === "number" ? loading : 0;
   const cellCls = (c: Column<T>) =>
@@ -241,15 +262,21 @@ export function DataTable<T extends Record<string, unknown>>({
     const tr = wrap.current?.querySelector<HTMLElement>("tbody tr[data-row]");
     if (tr && Math.abs(tr.offsetHeight - rowH) > 0.5) setRowH(tr.offsetHeight);
   });
-  const win = vOpts && sorted.length > 0
+  const win = vOpts && entries.length > 0
     ? (() => {
         const first = Math.max(0, Math.floor((view.top - view.head) / rowH) - overscan);
         const count = Math.ceil((view.height || 600) / rowH) + overscan * 2;
-        const last = Math.min(sorted.length, first + count);
-        return { first, last, before: first * rowH, after: (sorted.length - last) * rowH };
+        const last = Math.min(entries.length, first + count);
+        return { first, last, before: first * rowH, after: (entries.length - last) * rowH };
       })()
     : null;
-  const visible = win ? sorted.slice(win.first, win.last) : sorted;
+  const visible = win ? entries.slice(win.first, win.last) : entries;
+  const groupCell = (c: Column<T>, list: T[]) => {
+    if (!c.aggregate) return null;
+    if (typeof c.aggregate === "function") return c.aggregate(list);
+    const v = aggregate(list, c.aggregate, (r) => (c.sortValue ? c.sortValue(r) : r[c.key]));
+    return v === null ? null : formatNumber(Number.isInteger(v) ? v : Number(v.toFixed(2)), { digits });
+  };
   const spacer = (h: number, key: string) => h > 0 && <tr key={key} className="k-table__spacer" aria-hidden="true"><td colSpan={colCount} style={{ blockSize: h, padding: 0, border: 0 }} /></tr>;
 
   return (
@@ -264,7 +291,7 @@ export function DataTable<T extends Record<string, unknown>>({
     >
       <table
         className={cx("k-table", hasPin && "k-table--pinned", compact && "k-table--compact", striped && "k-table--striped", onRowClick && "k-table--clickable", classNames.table)}
-        aria-rowcount={vOpts ? sorted.length + 1 : undefined}
+        aria-rowcount={vOpts ? entries.length + 1 : undefined}
       >
         <caption id={`${id}-caption`} className={hideCaption ? "k-sr-only" : undefined}>
           <span className="k-table__caption-title">{caption}</span>
@@ -314,10 +341,35 @@ export function DataTable<T extends Record<string, unknown>>({
           ) : (
             <>
             {win && spacer(win.before, "sp-top")}
-            {visible.map((r, vi) => {
+            {visible.map((entry, vi) => {
+              const index = (win?.first ?? 0) + vi;
+              if (entry.rows) {
+                const { group, rows: list } = entry, open = isOpen(group), text = group || M.group.empty;
+                const gids = selectable ? list.map(getRowId) : [], picked = gids.filter((x) => sel.includes(x)).length;
+                return (
+                  <tr key={`group:${group}`} data-row={vOpts ? "" : undefined} aria-rowindex={vOpts ? index + 2 : undefined} className="k-table__group">
+                    {selectable && (
+                      <td className={cx("k-table__check", pinStart && "k-table__pin")} style={pinStart ? { insetInlineStart: 0 } : undefined}>
+                        <input type="checkbox" className="k-checkbox" aria-label={M.table.selectNamed(text)} checked={picked > 0 && picked === gids.length}
+                          ref={(el) => { if (el) el.indeterminate = picked > 0 && picked < gids.length; }}
+                          onChange={() => setSel(picked === gids.length ? sel.filter((x) => !gids.includes(x)) : [...new Set([...sel, ...gids])])} />
+                      </td>
+                    )}
+                    {columns.map((c, ci) => (ci === 0 ? (
+                      <th key={c.key} scope="row" className={cx("k-table__group-name", pinCls(c))} style={pinStyle(c)}>
+                        <button type="button" className="k-group-toggle" aria-expanded={open} onClick={() => setFlipped((old) => { const next = new Set(old); if (!next.delete(group)) next.add(group); return next; })}>
+                          <svg className="k-group-toggle__icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>
+                          {renderGroup ? renderGroup(group, list) : text}
+                          <span className="k-table__group-count">{M.group.count(n(list.length))}</span>
+                        </button>
+                      </th>
+                    ) : <td key={c.key} className={cx(cellCls(c), pinCls(c)) || undefined} style={pinStyle(c)}>{groupCell(c, list)}</td>))}
+                  </tr>
+                );
+              }
+              const r = entry.row;
               const rid = getRowId(r);
               const on = sel.includes(rid);
-              const index = (win?.first ?? 0) + vi;
               return (
                 <tr
                   key={rid}

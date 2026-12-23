@@ -4,7 +4,7 @@ import { arr } from "./utils.js";
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
-import { faSwatch } from "@kashi-ui/persian";
+import { faCommon, faSwatch } from "@kashi-ui/persian";
 
 export interface SwatchOption {
   value: string;
@@ -36,7 +36,7 @@ export interface SwatchGroupProps {
 /** انتخاب رنگ از میان نمونه‌ها (فیلتر رنگ کالا)؛ روی چک‌باکس یا رادیوی بومی، پس صفحه‌کلید و فرم خودکار کار می‌کنند */
 export function SwatchGroup({ options: optionsProp, value, defaultValue, onChange, single = false, label, size = "md", name, readOnly, className }: SwatchGroupProps) {
   const options = arr(optionsProp);
-  const M = useMessages({ swatch: faSwatch });
+  const M = useMessages({ common: faCommon, swatch: faSwatch });
   const id = useId();
   const [inner, setInner] = useState<string[]>(defaultValue ?? []);
   const selected = value ?? inner;
@@ -69,7 +69,7 @@ export function SwatchGroup({ options: optionsProp, value, defaultValue, onChang
               <span className="k-swatch__color" style={{ "--_c": o.color } as CSSProperties} aria-hidden="true">
                 <svg className="k-swatch__check" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="m5 10.5 3.2 3L15 7" /></svg>
               </span>
-              <span className="k-swatch__label">{o.label}{on && <span className="k-sr-only">، {M.swatch.selected}</span>}</span>
+              <span className="k-swatch__label">{o.label}{on && <span className="k-sr-only">{M.common.list + M.swatch.selected}</span>}</span>
             </label>
           );
         })}

@@ -1,0 +1,62 @@
+---
+layout: ../../../layouts/Docs.astro
+title: پخش صدا
+description: "پخش‌کنندهٔ پیام صوتی و پادکست با موج صدا، سرعت پخش و کیبورد."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { AudioPlayerDemo } from "../../../components/demos-records";
+
+```tsx
+import { AudioPlayer } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<AudioPlayer src="/voice/12.m4a" title="پیام صوتی نرگس" peaks={wave} duration={8} />
+
+<AudioPlayer src="/podcast/1.mp3" title="قسمت اول پادکست" />`}>
+  <AudioPlayerDemo client:load />
+</Demo>
+
+- با شروع هر صدا، صدای قبلی همان صفحه مکث می‌کند.
+- زمان از چپ به راست جلو می‌رود، در صفحهٔ فارسی هم؛ پخش‌کننده‌های آشنا همین‌طورند.
+- `duration` را اگر دارید بدهید تا زمان پیش از بارگذاری فایل دیده شود.
+
+## موج صدا
+
+`peaks` بلندی ستون‌ها بین ۰ و ۱ است. بهتر است یک بار، هنگام ذخیرهٔ فایل ساخته شود؛ [ضبط صدا](/docs/components/audio-recorder/) آن را آماده می‌دهد. با `peaks="auto"` از خود فایل ساخته می‌شود، ولی همهٔ فایل پیش از پخش دانلود می‌شود.
+
+```ts
+import { audioPeaks } from "@kashi-ui/persian";
+
+const wave = await audioPeaks(file, 48);
+```
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["src", "string", "", "نشانی فایل"],
+  ["title", "ReactNode", "", "نام صدا؛ نام دسترس‌پذیر هم هست"],
+  ["peaks", 'number[] | "auto"', "", "موج صدا؛ بدون آن نوار ساده"],
+  ["duration", "number", "", "زمان کل به ثانیه، پیش از بارگذاری"],
+  ["rates", "number[]", "[1, 1.5, 2]", "سرعت‌ها؛ با [] دکمه نیست"],
+  ["preload", '"none" | "metadata" | "auto"', '"metadata"', "برای فهرست بلند none بگذارید و duration بدهید"],
+  ["onPlay / onPause / onEnded", "() => void", "", "رویدادها"],
+]} />
+
+متغیرهای CSS: `--k-audio-play-size`، `--k-audio-wave-height`، `--k-audio-color`.
+
+## کیبورد
+
+| کلید | کار |
+|---|---|
+| <kbd>Space</kbd> یا <kbd>Enter</kbd> روی دکمه | پخش و مکث |
+| <kbd>→</kbd> <kbd>←</kbd> روی نوار | ۵ ثانیه جلو و عقب |
+| <kbd>Home</kbd> <kbd>End</kbd> روی نوار | اول و آخر |
+
+## دسترس‌پذیری
+
+- نوار یک اسلایدر واقعی است و صفحه‌خوان «۰:۳۱ از ۱:۱۵» را می‌خواند.
+- برای محتوای مهم متن صدا را هم بگذارید؛ کاشی متن را نمی‌سازد.
+- صدا هیچ‌وقت خودش پخش نمی‌شود.

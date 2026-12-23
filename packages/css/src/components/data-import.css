@@ -1,0 +1,51 @@
+/* ورود داده از اکسل (Data import): فایل، ستون‌ها، بررسی
+ * <section class="k-import"><ol class="k-steps">…</ol><div class="k-dropzone k-import__drop">…</div></section>
+ * متغیرها: --k-import-gap */
+.k-import { display: grid; gap: var(--k-import-gap, var(--k-space-6)); min-inline-size: 0; }
+.k-import [data-step]:focus { outline: none; }
+.k-import [data-step]:focus-visible:not(.k-dropzone) { outline: 2px solid var(--k-border-brand); outline-offset: var(--k-space-2); border-radius: var(--k-radius-sm); }
+.k-import__drop .k-import__template { margin-block-start: var(--k-space-3); }
+.k-import__drop .k-dropzone__hint { max-inline-size: 28rem; }
+.k-import__panel { display: grid; gap: var(--k-space-4); min-inline-size: 0; }
+.k-import__bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2) var(--k-space-5); color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+.k-import__file { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); overflow-wrap: anywhere; }
+.k-import__sheet { display: inline-flex; align-items: center; gap: var(--k-space-2); }
+.k-import__sheet .k-select { min-inline-size: 8rem; }
+.k-import__counts { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); }
+
+/* وصل کردن ستون‌ها */
+.k-import__map { display: grid; margin: 0; padding: 0; list-style: none; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-elevated); }
+.k-import__field { display: grid; grid-template-columns: minmax(7rem, 1fr) minmax(9rem, 1.4fr) minmax(0, 1.6fr); align-items: center; gap: var(--k-space-2) var(--k-space-4); padding: var(--k-space-3) var(--k-space-4); }
+.k-import__field + .k-import__field { border-block-start: 1px solid var(--k-border-secondary); }
+.k-import__sample { display: flex; gap: var(--k-space-3); overflow: hidden; color: var(--k-text-tertiary); font-size: var(--k-text-xs); white-space: nowrap; }
+.k-import__sample > bdi { overflow: hidden; text-overflow: ellipsis; min-inline-size: 0; }
+.k-import__sample > bdi + bdi { opacity: 0.75; }
+
+/* بررسی و درست کردن خطا در همان خانه */
+.k-table.k-import__table :is(th, td) { padding-inline: var(--k-space-2); vertical-align: top; }
+.k-import__table thead th { padding-inline: var(--k-space-3); }
+.k-import__table .k-import__no { padding-block-start: var(--k-space-4); padding-inline: var(--k-space-4); color: var(--k-text-tertiary); font-weight: var(--k-weight-regular); }
+.k-import__table tr[data-bad] .k-import__no { color: var(--k-text-error); font-weight: var(--k-weight-semibold); }
+.k-import__table .k-import__cell { inline-size: 100%; min-inline-size: 7.5rem; }
+/* شبا و نام بلند کامل دیده شوند؛ مرورگر قدیمی همان پهنای ثابت را دارد */
+@supports (field-sizing: content) { .k-import__table input.k-import__cell { field-sizing: content; max-inline-size: 18rem; } }
+.k-import__table input.k-import__cell:not(:hover, :focus, [aria-invalid="true"]) { border-color: transparent; background: transparent; box-shadow: none; }
+.k-import__table input.k-import__cell[dir="ltr"]:dir(ltr) { text-align: end; }
+.k-import__table input.k-import__cell[aria-invalid="true"] { border-color: var(--k-border-error); }
+.k-import__error { display: block; max-inline-size: 14rem; margin-block-start: var(--k-space-1); font-size: var(--k-text-xs); }
+.k-import__none { margin: 0; padding: var(--k-space-8) var(--k-space-4); border: 1px dashed var(--k-border-primary); border-radius: var(--k-radius-lg); color: var(--k-text-tertiary); text-align: center; }
+.k-import__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-3); }
+
+/* پایان */
+.k-import__done { display: grid; justify-items: center; gap: var(--k-space-4); padding: var(--k-space-8) var(--k-space-4); color: var(--k-text-primary); font-weight: var(--k-weight-semibold); text-align: center; }
+.k-import__done p { margin: 0; }
+.k-import__tick { display: grid; place-items: center; inline-size: 3.5rem; block-size: 3.5rem; border-radius: 50%; background: var(--k-bg-success-subtle); color: var(--k-text-success); }
+.k-import__tick svg { inline-size: 60%; block-size: 60%; }
+.k-import__tick path { stroke-dasharray: 1; animation: k-import-tick var(--k-duration-slow) var(--k-ease-emphasized) backwards; }
+@keyframes k-import-tick { from { stroke-dashoffset: 1; } }
+@media (max-width: 40rem) {
+  .k-import__field { grid-template-columns: minmax(0, 1fr); }
+  .k-import__sample:empty { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .k-import__tick path { animation: none; } }
+@media (forced-colors: active) { .k-import__table tr[data-bad] .k-import__no { text-decoration: underline; } }

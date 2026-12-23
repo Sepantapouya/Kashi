@@ -1,0 +1,27 @@
+/* بارکد؛ مثل QR همیشه تیره روی روشن و چپ‌به‌راست
+ * <svg class="k-barcode" role="img" aria-label="بارکد …">…</svg>  متغیرها: --k-barcode-fg  --k-barcode-bg */
+.k-barcode { display: block; max-inline-size: 100%; block-size: auto; border-radius: var(--k-radius-sm); direction: ltr; }
+.k-barcode__bg { fill: var(--k-barcode-bg, #fff); }
+.k-barcode__bars, .k-barcode__text { fill: var(--k-barcode-fg, #0d0e11); }
+@media (forced-colors: active) { .k-barcode { forced-color-adjust: none; } }
+
+/* اسکنر بارکد با دوربین
+ * <div class="k-scanner" data-state="idle | starting | live"><div class="k-scanner__stage"><video></video>…</div></div>
+ * متغیرها: --k-scanner-height */
+.k-scanner { display: grid; gap: var(--k-space-3); min-inline-size: 0; }
+.k-scanner__stage { position: relative; display: grid; overflow: hidden; block-size: var(--k-scanner-height, var(--k-scanner-height-default)); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-secondary); }
+.k-scanner__stage video { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; object-fit: cover; opacity: 0; transition: opacity var(--k-duration-normal); }
+.k-scanner[data-state="live"] .k-scanner__stage video { opacity: 1; }
+.k-scanner__start { position: relative; display: grid; place-content: center; justify-items: center; gap: var(--k-space-4); color: var(--k-text-tertiary); }
+.k-scanner__start svg { inline-size: 3rem; block-size: 3rem; }
+/* کادر هدف: چهار گوشه و یک خط، با پردهٔ تیره دور آن */
+.k-scanner__frame { position: absolute; inset: 0; margin: auto; inline-size: min(80%, 22rem); block-size: 52%; border-radius: var(--k-radius-lg); box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.42); outline: 2px solid #fff; outline-offset: -2px; }
+.k-scanner__frame::after { content: ""; position: absolute; inset-inline: 6%; inset-block-start: 50%; block-size: 2px; border-radius: 1px; background: #fff; animation: k-scan 2.2s ease-in-out infinite alternate; }
+@keyframes k-scan { from { translate: 0 -2.75rem; } to { translate: 0 2.75rem; } }
+.k-scanner__bar { position: absolute; inset-block-end: var(--k-space-3); inset-inline: var(--k-space-3); display: flex; justify-content: center; gap: var(--k-space-2); }
+.k-scanner__status { min-block-size: 1.5em; margin: 0; }
+.k-scanner__status bdi { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+.k-scanner__more { display: flex; flex-wrap: wrap; gap: var(--k-space-2); margin: 0; }
+.k-scanner__more .k-input { flex: 1 1 10rem; inline-size: auto; min-inline-size: 0; }
+.k-scanner__more .k-input::placeholder { direction: rtl; }
+@media (prefers-reduced-motion: reduce) { .k-scanner__frame::after { animation: none; } }

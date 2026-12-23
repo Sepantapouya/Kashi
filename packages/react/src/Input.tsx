@@ -4,11 +4,10 @@ import {
   forwardRef, useId, useRef, useState,
   type ChangeEvent, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes,
 } from "react";
-import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy, type FieldClassNames } from "./Field.js";
 import { mergeRefs, useIsomorphicLayoutEffect } from "./utils.js";
-import { useMessages } from "./KashiProvider.js";
+import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faInput } from "@kashi-ui/persian";
 
 export type InputSize = "sm" | "md" | "lg";
@@ -96,9 +95,10 @@ function setNativeValue(el: HTMLInputElement | HTMLTextAreaElement, value: strin
 }
 
 function Counter({ id, length, max }: { id: string; length: number; max?: number }) {
+  const { n } = useKashiLocale();
   return (
     <span className="k-counter" id={id} data-over={max !== undefined && length > max ? "" : undefined}>
-      {max !== undefined && Number.isFinite(max) ? `${toFaDigits(length)} / ${toFaDigits(max)}` : toFaDigits(length)}
+      {max !== undefined && Number.isFinite(max) ? `${n(length)} / ${n(max)}` : n(length)}
     </span>
   );
 }

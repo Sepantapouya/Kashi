@@ -46,6 +46,18 @@ export type { DateRange, JalaliRangePreset, JalaliRangePresetId } from "./fiscal
 export { normalizeForSearch, searchSkeleton, persianMatch, persianFilter, matchRange } from "./search.js";
 export { toXlsx } from "./xlsx.js";
 export type { XlsxCell, XlsxOptions } from "./xlsx.js";
+export { readSheet, readXlsx, parseCsv, decodeText, SheetError } from "./sheet.js";
+export type { Sheet, SheetErrorCode, ReadSheetOptions } from "./sheet.js";
+export { guessImportColumns, splitSheet, pickImportCells, importSamples, importErrorText, checkImportCell, checkImportRows, importText } from "./import-data.js";
+export type { ImportField, ImportFieldType, ImportValue, ImportError, ImportErrorCode, ImportRow } from "./import-data.js";
+export { encodeBarcode, barcodeLayout, barcodeSvg, decodeBarcode, eanCheckDigit } from "./barcode.js";
+export type { Barcode, BarcodeFormat, BarcodeHit, BarcodePixels, BarcodeLayout, BarcodeSvgOptions } from "./barcode.js";
+export { startScanner, scanImage, ScannerError } from "./scanner.js";
+export type { ScanFormat, ScanHit, ScanDetect, ScannerOptions, ScannerHandle, ScannerErrorCode } from "./scanner.js";
+export { claimPlayback, readDuration, formatDuration, audioPeaks, reducePeaks, startRecorder, RecorderError } from "./audio.js";
+export type { Recording, RecorderHandle, RecorderOptions, RecorderErrorCode } from "./audio.js";
+export { pivot, groupRows, aggregate } from "./pivot.js";
+export type { PivotAggregate, PivotField, PivotMeasure, PivotOptions, PivotNode, PivotResult } from "./pivot.js";
 export { faMessages, enMessages, getMessages } from "./messages.js";
 export { emojiList, searchEmoji, EMOJI_CATEGORIES } from "./emoji.js";
 export type { EmojiItem, EmojiCategory } from "./emoji.js";
@@ -60,7 +72,7 @@ export type {
 } from "./filter.js";
 // هر بخش متن فارسی جدا (برای useMessages)
 export {
-  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faJson, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faNavigationBar, faList, faSplitButton, faOverflow, faGauge, faActivityRings, faWheel, faInfoLabel, faLink,
+  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faJson, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faNavigationBar, faList, faSplitButton, faOverflow, faGauge, faActivityRings, faWheel, faInfoLabel, faLink, faGroup, faPivot, faOrgChart, faBarcode, faScanner, faAudio, faRecorder, faDataImport,
 } from "./messages-fa.js";
 export type { KashiMessages, KashiMessagesInput, KashiLocale } from "./messages.js";
 export { lintPersianText, hasPersianText, findBidiControls } from "./lint.js";

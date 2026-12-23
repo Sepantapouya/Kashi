@@ -11,6 +11,7 @@
 /// ```
 library;
 
+export 'src/persian/barcode.dart';
 export 'src/persian/persian.dart';
 export 'src/theme.dart';
 export 'src/tokens.g.dart';
@@ -24,6 +25,7 @@ export 'src/widgets/display.dart';
 export 'src/widgets/data.dart';
 export 'src/widgets/gauges.dart';
 export 'src/widgets/mobile.dart';
+export 'src/widgets/records.dart';
 export 'src/widgets/text.dart';
 export 'src/widgets/wheels.dart';
 export 'src/widgets/surfaces.dart';

@@ -125,6 +125,12 @@ class KashiStrings {
   String get day => en ? 'Day' : 'روز';
   String about(String label) => en ? 'About $label' : 'توضیح $label';
   String get newTab => en ? 'opens in a new tab' : 'در صفحهٔ تازه باز می‌شود';
+  String get orgChart => en ? 'Organization chart' : 'چارت سازمانی';
+  String orgReports(String n) => en ? '$n ${n == '1' ? 'report' : 'reports'}' : '$n زیرمجموعه';
+  String expand(String name) => en ? 'Expand $name' : 'باز کردن $name';
+  String collapse(String name) => en ? 'Collapse $name' : 'بستن $name';
+  String barcode(String value) => en ? 'Barcode $value' : 'بارکد $value';
+  String get barcodeInvalid => en ? 'This value does not fit this barcode type.' : 'این مقدار در این نوع بارکد جا نمی‌شود.';
   String get needBill => en ? 'Enter the bill ID first.' : 'اول شناسهٔ قبض را وارد کنید.';
 }
 

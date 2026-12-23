@@ -52,6 +52,10 @@ import { KashiFilterBuilder } from "./filter-builder.js";
 import { KashiNavigationBar, KashiList, KashiListItem } from "./navigation.js";
 import { KashiSplitButton, KashiFab, KashiFabMenu, KashiLink, KashiInfoLabel } from "./actions.js";
 import { KashiGauge, KashiActivityRings, KashiPersona } from "./gauges.js";
+import { KashiDataImport } from "./importer.js";
+import { KashiPivotTable, KashiOrgChart } from "./reports.js";
+import { KashiBarcode, KashiBarcodeScanner } from "./barcode.js";
+import { KashiAudioPlayer, KashiAudioRecorder } from "./audio.js";
 import { KashiWheelPicker, KashiDateWheelPicker, KashiTimeWheelPicker } from "./wheel.js";
 
 export {
@@ -85,6 +89,7 @@ export {
   KashiNavigationBar, KashiList, KashiListItem,
   KashiSplitButton, KashiFab, KashiFabMenu, KashiLink, KashiInfoLabel,
   KashiGauge, KashiActivityRings, KashiPersona,
+  KashiDataImport, KashiPivotTable, KashiOrgChart, KashiBarcode, KashiBarcodeScanner, KashiAudioPlayer, KashiAudioRecorder,
   KashiWheelPicker, KashiDateWheelPicker, KashiTimeWheelPicker,
 };
 export { KashiDigitsInput } from "./inputs.js";
@@ -114,6 +119,7 @@ export type { CascaderOption } from "./cascader.js";
 export type { TreeSelectNode } from "./tree-select.js";
 export type { TransferItem } from "./transfer.js";
 export type { ActivityRingData } from "./gauges.js";
+export type { PivotColumn, OrgNode } from "./reports.js";
 export type { WheelColumn, WheelOption } from "./wheel.js";
 export type { FilterField, FilterGroup, FilterRule } from "./filter-builder.js";
 
@@ -149,6 +155,7 @@ export const KASHI_ELEMENTS = [
   "kashi-navigation-bar", "kashi-list", "kashi-list-item",
   "kashi-split-button", "kashi-fab", "kashi-fab-menu", "kashi-link", "kashi-info-label",
   "kashi-gauge", "kashi-activity-rings", "kashi-persona",
+  "kashi-data-import", "kashi-pivot-table", "kashi-org-chart", "kashi-barcode", "kashi-barcode-scanner", "kashi-audio-player", "kashi-audio-recorder",
   "kashi-wheel-picker", "kashi-date-wheel-picker", "kashi-time-wheel-picker",
 ] as const;
 
@@ -194,6 +201,13 @@ declare global {
     "kashi-link": KashiLink;
     "kashi-info-label": KashiInfoLabel;
     "kashi-gauge": KashiGauge;
+    "kashi-data-import": KashiDataImport;
+    "kashi-pivot-table": KashiPivotTable;
+    "kashi-org-chart": KashiOrgChart;
+    "kashi-barcode": KashiBarcode;
+    "kashi-barcode-scanner": KashiBarcodeScanner;
+    "kashi-audio-player": KashiAudioPlayer;
+    "kashi-audio-recorder": KashiAudioRecorder;
     "kashi-activity-rings": KashiActivityRings;
     "kashi-persona": KashiPersona;
     "kashi-wheel-picker": KashiWheelPicker;

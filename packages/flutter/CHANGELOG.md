@@ -3,6 +3,7 @@
 - `iranHoliday` now knows the lunar holidays (Tasua, Ashura, Eid al-Fitr and the rest) of 1403 to 1406 (`iranLunarHolidays`); `lunar: false` turns them off.
 - For phones: `KashiNavigationBar`, `KashiList` / `KashiListItem` (swipe to delete, with a button for those who cannot drag), `KashiFab` / `KashiFabMenu`, `JalaliWheelPicker` / `KashiTimeWheelPicker` / `KashiWheelPicker`.
 - `KashiGauge`, `KashiActivityRings`, `KashiSplitButton`, `KashiToolbar`, `KashiPersona`, `KashiInfoLabel` and `KashiLink`.
+- `KashiBarcode` (EAN-13, EAN-8, Code 128) with `encodeBarcode`, and `KashiOrgChart`: side by side where there is room, a nested list on phones.
 - `KashiMenuItem.children` for a submenu; `KashiTabs.overflow` puts the tabs that do not fit in a "more" menu; `KashiButton.borderRadius` for joined buttons.
 - `formatJalali` returns an empty string for dates outside the calendar's range (`0001-01-01` from some servers) instead of throwing.
 - Fixed: `KashiNumberInput` read "2.5" as 25; decimals («۲٫۵» and "2.5") now work. More than 18 typed digits no longer throw, here or in `KashiPriceRange`, and an empty field no longer asserts when a screen reader is on.

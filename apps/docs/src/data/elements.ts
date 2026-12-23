@@ -435,6 +435,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["name", "متن", "", "شناسهٔ ردیف‌های انتخاب‌شده در فرم"],
       ["compact / striped / sticky-header", "بولی", "", "ظاهر جدول"],
       ["exportable / export-name", "بولی / متن", " / kashi-table", "دکمهٔ خروجی اکسل (xlsx راست‌به‌چپ با تاریخ شمسی)"],
+      ["group-by", "متن", "", "گروه‌بندی: کلید یا نوشتهٔ سرستون؛ جمع ستون با data-aggregate=\"sum\" روی th"],
+      ["groups-collapsed", "بولی", "", "گروه‌ها بسته شروع شوند"],
       ["th[data-pin] / th[data-editable]", "start | end / بولی", "", "ستون ثابت و ویرایش داخل خانه"],
     ],
     api: [
@@ -1365,6 +1367,130 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["href / disabled", "متن / بولی", "", "پیوند به‌جای دکمه؛ غیرفعال (kashi-fab)"],
     ],
     api: [["click", "رویداد معمولی مرورگر (kashi-fab)"], ["kashi-select", "با { value } (kashi-fab-menu)"]],
+  },
+  "/docs/components/data-import/": {
+    tags: ["kashi-data-import"],
+    module: "importer",
+    html: `<kashi-data-import file-name="staff" fields='[{"key":"name","label":"نام","required":true},{"key":"nid","label":"کد ملی","type":"nationalId","required":true,"unique":true},{"key":"mobile","label":"موبایل","type":"mobile"},{"key":"iban","label":"شبا","type":"iban"}]'></kashi-data-import>`,
+    attrs: [
+      ["fields", "JSON", "[]", "[{ key, label, type, required, unique, options, aliases, min, max }]"],
+      ["file-name", "متن", "kashi-import", "نام فایل نمونه و فایل خطاها"],
+      ["page-size", "عدد", "20", "تعداد ردیف در هر صفحهٔ بررسی"],
+      ["max-size", "عدد", "20971520", "بیشترین اندازهٔ فایل، بایت"],
+      ["skip-invalid", "false", "", "تا خطا هست ثبت نشود"],
+      ["template", "false", "", "بدون دکمهٔ فایل نمونه"],
+      ["label", "متن", "", "نام این بخش برای صفحه‌خوان"],
+    ],
+    api: [
+      ["kashi-import", "پس از ثبت؛ detail: { rows }"],
+      ["element.onImport", "تابع ثبت؛ اگر Promise بدهد «در حال ثبت» و پیام شکست هم هست"],
+      ["element.fields", "همان ستون‌ها با JavaScript، همراه validate"],
+      ["element.load(name, blob) / element.reset()", "دادن فایل از کد خودتان و برگشت به گام اول"],
+    ],
+  },
+  "/docs/components/pivot-table/": {
+    tags: ["kashi-pivot-table"],
+    module: "reports",
+    html: `<kashi-pivot-table caption="فروش" rows="category,product" columns="month" values="amount" configurable exportable
+  fields='[{"key":"category","label":"دسته"},{"key":"product","label":"کالا"},{"key":"month","label":"ماه","order":["فروردین","اردیبهشت"]},{"key":"amount","label":"فروش","kind":"measure"}]'
+  data='[{"category":"ادویه","product":"زعفران","month":"فروردین","amount":1250},{"category":"ادویه","product":"هل","month":"اردیبهشت","amount":390},{"category":"نوشیدنی","product":"چای","month":"فروردین","amount":840},{"category":"نوشیدنی","product":"قهوه","month":"اردیبهشت","amount":920}]'></kashi-pivot-table>`,
+    attrs: [
+      ["data", "JSON", "[]", "ردیف‌های خام"],
+      ["fields", "JSON", "[]", "[{ key, label, kind, order }]؛ kind: measure یعنی عدد"],
+      ["rows / columns", "متن", "", "کلید فیلدها با ویرگول"],
+      ["values", "متن", "", "کلید عددها؛ با محاسبه: amount:avg,qty:sum"],
+      ["aggregate", "sum | count | avg | min | max | distinct", "sum", "محاسبهٔ پیش‌فرض"],
+      ["caption", "متن", "", "عنوان جدول"],
+      ["hide-caption", "بولی", "", "عنوان فقط برای صفحه‌خوان"],
+      ["configurable", "بولی", "", "کاربر چینش را عوض کند"],
+      ["exportable", "بولی", "", "خروجی اکسل"],
+      ["export-name", "متن", "kashi-pivot", "نام فایل خروجی"],
+      ["collapsed", "بولی", "", "گروه‌ها بسته شروع شوند"],
+      ["totals", "false", "", "بدون جمع"],
+      ["max-height", "متن", "", "ارتفاع جدول، مثل 28rem"],
+    ],
+    api: [["kashi-change", "تغییر چینش؛ detail: { rows, columns, values }"], ["element.data / element.fields", "همان داده با JavaScript؛ fields تابع value و format هم می‌گیرد"]],
+  },
+  "/docs/components/org-chart/": {
+    tags: ["kashi-org-chart"],
+    module: "reports",
+    html: `<kashi-org-chart selectable label="ساختار شرکت">
+  <ul>
+    <li data-id="ceo" data-title="مدیرعامل">نرگس کریمی
+      <ul>
+        <li data-id="cto" data-title="مدیر فنی">سامان راد</li>
+        <li data-id="cfo" data-title="مدیر مالی">رضا فرهمند</li>
+      </ul>
+    </li>
+  </ul>
+</kashi-org-chart>`,
+    note: "فهرست تودرتوی HTML بدون JavaScript هم خوانده می‌شود. روی هر `li`: `data-id`، `data-title`، `data-avatar` (نشانی عکس یا none) و `data-meta`.",
+    attrs: [
+      ["items", "JSON", "", "به‌جای فهرست HTML: [{ id, name, title, avatar, meta, children }]"],
+      ["selectable", "بولی", "", "کارت‌ها انتخاب‌شدنی"],
+      ["selected", "متن", "", "شناسهٔ انتخاب‌شده"],
+      ["collapsed", "متن", "", "شناسهٔ شاخه‌های بسته با ویرگول"],
+      ["collapsible", "false", "", "شاخه‌ها بسته نشوند"],
+      ["layout", "auto | list", "auto", "کنار هم یا فهرست"],
+      ["label", "متن", "چارت سازمانی", "نام برای صفحه‌خوان"],
+    ],
+    api: [["kashi-select", "با { id, node }"], ["kashi-toggle", "با { id, open }"], ["element.items", "همان داده با JavaScript"]],
+  },
+  "/docs/components/barcode/": {
+    tags: ["kashi-barcode"],
+    module: "barcode",
+    html: `<kashi-barcode value="626000000001" format="ean13"></kashi-barcode>
+<kashi-barcode value="KSH-1405-0231"></kashi-barcode>`,
+    attrs: [
+      ["value", "متن", "", "مقدار؛ برای EAN با یا بدون رقم کنترل"],
+      ["format", "code128 | ean13 | ean8", "code128", "نوع بارکد"],
+      ["module-width", "عدد", "2", "پهنای باریک‌ترین خط، پیکسل"],
+      ["height", "عدد", "64", "بلندی خط‌ها، پیکسل"],
+      ["show-text", "false", "", "بدون نوشتهٔ زیر خط‌ها"],
+      ["label", "متن", "", "نام برای صفحه‌خوان"],
+    ],
+  },
+  "/docs/components/barcode-scanner/": {
+    tags: ["kashi-barcode-scanner"],
+    module: "barcode",
+    html: `<kashi-barcode-scanner continuous></kashi-barcode-scanner>`,
+    attrs: [
+      ["formats", "متن", "ean13,ean8,code128,qr", "کدهایی که خوانده می‌شوند، با ویرگول"],
+      ["continuous", "بولی", "", "پس از هر کد روشن بماند"],
+      ["auto-start", "بولی", "", "با باز شدن صفحه روشن شود"],
+      ["manual", "false", "", "بدون نوشتن دستی"],
+      ["photo", "false", "", "بدون خواندن از عکس"],
+      ["label", "متن", "اسکن بارکد", "نام برای صفحه‌خوان"],
+    ],
+    api: [["kashi-scan", "با { value, format }"], ["element.start() / element.stop()", "روشن و خاموش کردن دوربین"], ["element.detect", "خوانندهٔ اضافه برای QR در Safari و Firefox"]],
+  },
+  "/docs/components/audio-player/": {
+    tags: ["kashi-audio-player"],
+    module: "audio",
+    html: `<kashi-audio-player heading="پیام صوتی" duration="75" peaks="0.2,0.35,0.6,0.45,0.8,1,0.7,0.4,0.25,0.5,0.75,0.9,0.55,0.3,0.2,0.45,0.65,0.85,0.6,0.4,0.7,0.95,0.8,0.5"></kashi-audio-player>`,
+    attrs: [
+      ["src", "متن", "", "نشانی فایل صدا"],
+      ["heading", "متن", "", "نام صدا"],
+      ["duration", "عدد", "", "زمان کل به ثانیه، پیش از بارگذاری"],
+      ["peaks", "متن", "", "موج صدا: عددهای ۰ تا ۱ با ویرگول، یا auto"],
+      ["rates", "متن", "1,1.5,2", "سرعت‌ها با ویرگول؛ یک عدد یعنی بدون دکمه"],
+      ["preload", "none | metadata | auto", "metadata", "بارگذاری پیش از پخش"],
+      ["label", "متن", "", "نام برای صفحه‌خوان"],
+    ],
+    api: [["kashi-play / kashi-pause / kashi-ended", "رویدادها"], ["element.play() / element.pause()", "کنترل از کد"]],
+  },
+  "/docs/components/audio-recorder/": {
+    tags: ["kashi-audio-recorder"],
+    module: "audio",
+    html: `<kashi-audio-recorder name="voice" label="توضیح صوتی" hint="مشکل سفارش را بگویید." max-duration="120"></kashi-audio-recorder>`,
+    attrs: [
+      ["label / hint / error", "متن", "", "برچسب، راهنما و خطا"],
+      ["name", "متن", "", "نام فیلد؛ صدا مثل فایل با فرم ارسال می‌شود"],
+      ["max-duration", "عدد", "300", "بیشترین زمان به ثانیه"],
+      ["required", "بولی", "", "ستارهٔ الزامی"],
+      ["disabled", "بولی", "", "غیرفعال"],
+    ],
+    api: [["kashi-change", "با { value: { blob, duration, peaks } } یا { value: null }"], ["element.value", "صدای ضبط‌شده یا null"]],
   },
   "/docs/components/gauge/": {
     tags: ["kashi-gauge"],

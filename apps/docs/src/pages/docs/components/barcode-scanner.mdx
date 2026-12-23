@@ -1,0 +1,63 @@
+---
+layout: ../../../layouts/Docs.astro
+title: اسکن بارکد
+description: "خواندن بارکد کالا و مرسوله با دوربین گوشی، از عکس یا با نوشتن دستی؛ در Safari و Firefox هم."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { BarcodeScannerDemo } from "../../../components/demos-records";
+
+```tsx
+import { BarcodeScanner } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<BarcodeScanner continuous onScan={({ value, format }) => addToCart(value)} />`}>
+  <BarcodeScannerDemo client:load />
+</Demo>
+
+تصویر از دستگاه بیرون نمی‌رود. با `continuous` دوربین پس از هر کد روشن می‌ماند، برای شمارش انبار؛ همان کد تا ۲ ثانیه دوباره گزارش نمی‌شود.
+
+## پشتیبانی مرورگرها
+
+| | بارکد خطی | کد QR |
+|---|---|---|
+| Chrome و Edge در اندروید و مک | با خوانندهٔ خود مرورگر | ✓ |
+| Safari، Firefox و بقیه | با خوانندهٔ کاشی | با `detect` شما |
+
+خوانندهٔ خطی کاشی کتابخانه‌ای لازم ندارد. برای QR در Safari یک خواننده مثل `jsQR` بدهید:
+
+```tsx
+import jsQR from "jsqr";
+
+<BarcodeScanner
+  onScan={onScan}
+  detect={({ data, width, height }) => {
+    const hit = jsQR(data, width, height);
+    return hit ? { format: "qr", value: hit.data } : null;
+  }}
+/>
+```
+
+دوربین فقط در صفحهٔ HTTPS (یا localhost) باز می‌شود. اگر سایت هدر `Permissions-Policy` دارد، `camera=(self)` را در آن بگذارید.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["onScan", "({ value, format }) => void", "", "format: \"manual\" یعنی کاربر دستی نوشت"],
+  ["formats", "ScanFormat[]", '["ean13", "ean8", "code128", "qr"]', "کدهایی که خوانده می‌شوند؛ کمتر یعنی سریع‌تر"],
+  ["continuous", "boolean", "false", "روشن ماندن پس از هر کد"],
+  ["autoStart", "boolean", "false", "روشن شدن با باز شدن صفحه؛ بهتر است کاربر دکمه را بزند"],
+  ["manual / photo", "boolean", "true", "نوشتن دستی و خواندن از عکس"],
+  ["detect", "(pixels) => { format, value } | null", "", "خوانندهٔ اضافه، برای QR"],
+]} />
+
+متغیر CSS: `--k-scanner-height`.
+
+## دسترس‌پذیری
+
+- نوشتن دستی کد همیشه کنار دوربین هست؛ گرفتن دوربین روی بارکد برای همه ممکن نیست.
+- کد خوانده‌شده و خطاها با `role="status"` اعلام می‌شوند و گوشی یک لرزش کوتاه دارد.
+- اجازه ندادن به دوربین، نبودن دوربین و مشغول بودنش پیام جدا دارند و می‌گویند چه باید کرد.
+- با رفتن از صفحه دوربین خاموش می‌شود.

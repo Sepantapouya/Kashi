@@ -6,6 +6,12 @@ K.setLocale("en");
 
 // ویژگی‌های کمینه برای هر عنصر تا متن‌های داخلی‌اش ساخته شوند
 const ATTRS = {
+  "kashi-data-import": `fields='[{"key":"nid","label":"National ID","type":"nationalId","required":true}]'`,
+  "kashi-pivot-table": `caption="Sales" configurable exportable fields='[{"key":"city","label":"City"},{"key":"item","label":"Item"},{"key":"month","label":"Month"},{"key":"amount","label":"Amount","kind":"measure"}]' rows="city,item" columns="month" data='[{"city":"Tehran","item":"Tea","month":"","amount":1200}]'`,
+  "kashi-org-chart": `items='[{"id":"a","name":"Sara","title":"CEO","children":[{"id":"b","name":"Ali"}]}]'`,
+  "kashi-barcode": 'value="KSH-1"',
+  "kashi-audio-player": 'duration="75"',
+  "kashi-audio-recorder": "",
   "kashi-list": 'header="Messages"',
   "kashi-list-item": 'heading="Sara" removable',
   "kashi-split-button": 'label="Publish"',

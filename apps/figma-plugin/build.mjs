@@ -156,6 +156,8 @@ const appointment = Array.from({ length: 7 }, (_, i) => {
 
 // کد QR نمونه از همان سازندهٔ کتابخانهٔ React، تا فیگما و کد یکی باشند
 const { encodeQr } = await import("../../packages/react/dist/qr.js");
+// نمونه‌های بارکد از همان کد بسته، تا بارکد داخل فیگما هم با اسکنر خوانده شود
+const barcodeSamples = Object.fromEntries([["EAN-13", "ean13", "6260000000019"], ["EAN-8", "ean8", "96385074"], ["Code 128", "code128", "KSH-1405"]].map(([name, format, value]) => [name, P.barcodeLayout(P.encodeBarcode(value, format))]));
 const qrSample = encodeQr("https://kashi.sepantapouya.com", "H");
 
 // صفحه‌های مستندات، برای لینک «Documentation» هر کامپوننت در فیگما
@@ -171,6 +173,7 @@ const TOKENS = {
   iranMap,
   appointment,
   qrSample,
+  barcodeSamples,
   palette,
   brandScale: "firoozeh",
   themes: themeOut,

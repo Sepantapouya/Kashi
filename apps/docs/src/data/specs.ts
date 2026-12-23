@@ -2337,6 +2337,164 @@ export const SPECS: Record<string, Spec> = {
       target: ".k-fab",
     },
   },
+  "/docs/components/data-import/": {
+    video: { width: 720, height: 460 },
+    parts: [
+      { name: "گام‌ها", sel: ".k-steps", pin: { side: "top", at: 0.8 }, desc: "فایل، ستون‌ها، بررسی؛ aria-current روی گام فعلی.", css: [".k-steps"], measure: ["gap"] },
+      { name: "شمارش", sel: ".k-import__counts", pin: { side: "top", at: 0.2 }, desc: "role=status؛ چند ردیف درست و چند ردیف خطادار است.", css: [".k-import__counts"], measure: ["gap", "height"] },
+      { name: "شمارهٔ ردیف", sel: "tbody .k-import__no", pin: { side: "bottom", at: 0.9 }, desc: "شمارهٔ ردیف در فایل، تا کاربر همان را در اکسل پیدا کند.", css: [".k-import__no"], measure: ["font-weight", "color"], contrast: true },
+      { name: "خانه", sel: "tbody .k-import__cell[aria-invalid]", pin: { side: "bottom", at: 0.5 }, desc: "یک ورودی واقعی؛ تا وقتی درست است بی‌حاشیه و مثل متن جدول.", css: [".k-import__cell"], measure: ["height", "radius", "font-size"] },
+      { name: "پیام خطا", sel: "tbody .k-import__error:not([hidden])", pin: { side: "bottom", at: 0.2 }, desc: "زیر همان خانه و وصل با aria-describedby.", css: [".k-import__error"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "file", label: "فایل", desc: "انداختن، انتخاب یا چسباندن از اکسل." },
+      { key: "columns", label: "ستون‌ها", desc: "ستون‌ها از روی نام وصل شده‌اند." },
+      { key: "good", label: "بدون خطا", desc: "همهٔ ردیف‌ها آمادهٔ ثبت‌اند." },
+    ],
+    motion: [
+      { key: "fix", label: "درست کردن خطا", desc: "کد ملی درست می‌شود؛ خطا می‌رود و شمارش عوض می‌شود، ولی ردیف سر جایش می‌ماند.", steps: [["wait", 600], ["click", "[data-target] tbody .k-import__cell[aria-invalid]"], ["wait", 300], ["key", "ControlOrMeta+a"], ["type", "0499370899"], ["key", "Enter"], ["wait", 1200]] },
+    ],
+    a11y: {
+      role: "section نام‌دار با فهرست گام‌ها؛ جدول بومی با ورودی در هر خانه",
+      keyboard: [["Tab", "خانهٔ بعدی"], ["Enter", "بررسی همان خانه"]],
+      sr: ["هر خانه «کد ملی، ردیف ۳» خوانده می‌شود، نه فقط «ورودی».", "با رفتن به گام بعد فوکوس به ابتدای آن می‌رود."],
+      target: "tbody .k-import__cell",
+    },
+  },
+  "/docs/components/pivot-table/": {
+    video: { width: 720, height: 420 },
+    parts: [
+      { name: "سرستون", sel: "thead th:nth-child(2)", pin: { side: "top", at: 0.5 }, desc: "مقدار ستون؛ با چند مقدار سرستون دوطبقه می‌شود.", css: [".k-table th"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "دکمهٔ گروه", sel: ".k-group-toggle", pin: { side: "top", at: 0.9 }, desc: "aria-expanded؛ گروه را باز و بسته می‌کند.", css: [".k-group-toggle"], measure: ["gap", "font-weight", "color"], contrast: true },
+      { name: "سطر گروه", sel: "tbody tr[data-group] td", pin: { side: "bottom", at: 0.6 }, desc: "جمع همهٔ سطرهای زیرش، پررنگ‌تر از آن‌ها.", css: [".k-pivot__table tbody tr[data-group] > *"], measure: ["height", "font-weight", "color"], contrast: true },
+      { name: "ستون جمع", sel: "tbody .k-pivot__total", pin: { side: "bottom", at: 0.1 }, desc: "زمینهٔ جدا تا با مقدارها اشتباه نشود.", css: [".k-pivot__total"], measure: ["bg", "color"], contrast: true },
+    ],
+    states: [
+      { key: "default", label: "پیش‌فرض", desc: "گروه‌ها باز." },
+      { key: "collapsed", label: "بسته", desc: "defaultExpanded={false}؛ فقط جمع گروه‌ها." },
+      { key: "multi", label: "چند مقدار", desc: "بدون ستون، هر مقدار یک ستون با محاسبهٔ خودش." },
+      { key: "empty", label: "خالی", desc: "وقتی data خالی است." },
+    ],
+    motion: [
+      { key: "toggle", label: "باز و بسته شدن گروه", desc: "سطرهای زیر گروه می‌روند و جمعش می‌ماند.", steps: [["wait", 400], ["click", ".k-group-toggle"], ["wait", 900], ["click", ".k-group-toggle"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "table بومی؛ سرستون گروهی scope=colgroup و نام سطر scope=row",
+      keyboard: [["Tab", "بین انتخاب‌های چینش، جدول و دکمهٔ گروه‌ها"], ["Enter / Space", "باز و بسته کردن گروه"], ["فلش‌ها روی جدول", "اسکرول افقی"]],
+      sr: ["عنوان جدول نام ناحیهٔ اسکرول هم هست.", "خانهٔ خالی یعنی داده‌ای نیست؛ صفر جدا نوشته می‌شود."],
+      target: ".k-group-toggle",
+    },
+  },
+  "/docs/components/org-chart/": {
+    video: { width: 720, height: 440 },
+    parts: [
+      { name: "کارت", sel: ".k-org__card", pin: { side: "top", at: 0.9 }, desc: "یک نفر یا یک واحد؛ پهنای ثابت در چینش کنار هم.", css: [".k-org__card"], measure: ["width", "height", "padding-inline", "radius", "gap", "bg"] },
+      { name: "نام", sel: ".k-org__name", pin: { side: "top", at: 0.4 }, desc: "یک خط؛ نام بلند کوتاه می‌شود.", css: [".k-org__name"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "سمت", sel: ".k-org__item .k-org__item .k-org__title", pin: { side: "bottom", at: 0.9 }, desc: "یک خط کوتاه.", css: [".k-org__title"], measure: ["font-size", "color"], contrast: true },
+      { name: "دکمهٔ شاخه", sel: ".k-org__toggle", pin: { side: "top", at: 0.65 }, desc: "باز است: منها؛ بسته است: شمار همهٔ زیرمجموعه‌ها.", css: [".k-org__toggle"], measure: ["height", "radius", "font-size"] },
+    ],
+    states: [
+      { key: "collapsed", label: "شاخهٔ بسته", desc: "عدد روی کارت، شمار همهٔ زیرمجموعه‌هاست." },
+      { key: "selected", label: "انتخاب‌شده", desc: "aria-selected=true." },
+      { key: "list", label: "فهرست", desc: "در جای باریک خودکار، یا با layout=\"list\"." },
+      { ...FOCUS, desc: "حلقهٔ فوکوس دور کارت؛ فلش‌ها در چارت حرکت می‌کنند." },
+    ],
+    motion: [
+      { key: "toggle", label: "بستن شاخه", desc: "زیرمجموعه‌ها می‌روند و شمارشان روی کارت می‌آید.", steps: [["wait", 400], ["click", "[data-id=cto] .k-org__toggle"], ["wait", 900], ["click", "[data-id=cto] .k-org__toggle"], ["wait", 900]] },
+    ],
+    a11y: {
+      role: "tree با treeitem و group؛ یک نقطهٔ Tab و پیمایش با فلش",
+      keyboard: [["↑ ↓", "نفر قبلی و بعدی"], ["← →", "باز و بسته کردن شاخه، یا رفتن به زیرمجموعه و مدیر (در RTL چپ یعنی پایین‌تر)"], ["Home / End", "اولین و آخرین"], ["Enter / Space", "انتخاب"]],
+      sr: ["نام کارت نام، سمت و شمار زیرمجموعه را با هم دارد.", "سطح هر نفر با aria-level گفته می‌شود."],
+      target: ".k-org__item",
+    },
+  },
+  "/docs/components/barcode/": {
+    parts: [
+      { name: "بارکد", sel: "svg.k-barcode", pin: { side: "top", at: 0.5 }, desc: "role=img؛ همیشه تیره روی سفید، با حاشیهٔ سفید لازم در دو طرف.", css: [".k-barcode"], measure: ["width", "height"] },
+      { name: "نوشته", sel: ".k-barcode__text", pin: { side: "bottom", at: 0.5 }, desc: "مقدار با رقم کنترل، برای وقتی که اسکنر کار نمی‌کند.", css: [".k-barcode__text"], measure: [] },
+    ],
+    states: [
+      { key: "ean13", label: "EAN-13", desc: "کد کالای فروشگاهی، ۱۳ رقم." },
+      { key: "ean8", label: "EAN-8", desc: "برای بستهٔ کوچک، ۸ رقم." },
+      { key: "code128", label: "Code 128", desc: "هر متن لاتین؛ شمارهٔ مرسوله و قفسه." },
+      { key: "bare", label: "بدون نوشته", desc: "showText={false}؛ نوشته را جای دیگری بیاورید." },
+      { key: "invalid", label: "نامعتبر", desc: "رقم کنترل غلط پیام می‌دهد، نه بارکد خراب." },
+    ],
+    motion: [],
+    a11y: {
+      role: "img با نام «بارکد …»",
+      keyboard: [],
+      sr: ["نام همان مقدار بارکد است؛ برای کالا نام کالا را در aria-label بگذارید."],
+      target: "svg.k-barcode",
+    },
+  },
+  "/docs/components/barcode-scanner/": {
+    parts: [
+      { name: "کادر دوربین", sel: ".k-scanner__stage", pin: { side: "top", at: 0.8 }, desc: "پیش از روشن شدن دکمه و پس از آن تصویر زنده.", css: [".k-scanner__stage"], measure: ["height", "radius", "bg"] },
+      { name: "روشن کردن", sel: ".k-scanner__start .k-btn", pin: { side: "top", at: 0.3 }, desc: "کاربر خودش دوربین را روشن می‌کند.", css: [".k-btn"], measure: ["height"] },
+      { name: "کد دستی", sel: ".k-scanner__more .k-input", pin: { side: "bottom", at: 0.8 }, desc: "برای بارکد خراب یا دستگاه بی‌دوربین.", css: [".k-input"], measure: ["height"] },
+      { name: "از عکس", sel: ".k-scanner__more > .k-btn:last-of-type", pin: { side: "bottom", at: 0.5 }, desc: "عکس گالری یا دوربین.", css: [".k-btn"], measure: ["height"] },
+    ],
+    states: [
+      { key: "idle", label: "خاموش", desc: "پیش از زدن دکمه." },
+      { key: "live", label: "روشن", desc: "کادر هدف روی تصویر؛ بیرون آن تیره است." },
+      { key: "error", label: "خطا", desc: "پیام جدا برای اجازه ندادن، نبودن و مشغول بودن دوربین." },
+    ],
+    motion: [],
+    a11y: {
+      role: "group نام‌دار؛ وضعیت با role=status",
+      keyboard: [["Tab", "روشن کردن، کد دستی، ثبت و عکس"], ["Enter در کد دستی", "ثبت کد"]],
+      sr: ["کد خوانده‌شده اعلام می‌شود و گوشی لرزش کوتاه دارد.", "ویدیو برای صفحه‌خوان پنهان است."],
+      target: ".k-scanner__start .k-btn",
+    },
+  },
+  "/docs/components/audio-player/": {
+    parts: [
+      { name: "پخش و مکث", sel: ".k-audio__play", pin: { side: "top", at: 0.9 }, desc: "نامش با وضعیت عوض می‌شود: «پخش» و «مکث».", css: [".k-audio__play"], measure: ["width", "height", "radius", "bg"] },
+      { name: "نام صدا", sel: ".k-audio__title", pin: { side: "top", at: 0.6 }, desc: "نام کل پخش‌کننده هم هست.", css: [".k-audio__title"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "موج یا نوار", sel: ".k-audio__track", pin: { side: "bottom", at: 0.6 }, desc: "یک اسلایدر واقعی، همیشه چپ‌به‌راست.", css: [".k-audio__track"], measure: ["height"] },
+      { name: "زمان", sel: ".k-audio__time", pin: { side: "top", at: 0.2 }, desc: "پیش از پخش زمان کل و هنگام پخش زمان گذشته.", css: [".k-audio__time"], measure: ["font-size", "color"], contrast: true },
+      { name: "سرعت", sel: ".k-audio__rate", pin: { side: "bottom", at: 0.1 }, desc: "با هر کلیک سرعت بعدی.", css: [".k-audio__rate"], measure: ["height", "radius", "font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "bar", label: "نوار ساده", desc: "بدون peaks." },
+      { key: "wave", label: "موج صدا", desc: "با peaks." },
+      { key: "bare", label: "فشرده", desc: "بدون نام و دکمهٔ سرعت؛ داخل حباب پیام." },
+      { ...FOCUS, desc: "حلقهٔ فوکوس روی دکمهٔ پخش." },
+    ],
+    motion: [
+      { key: "play", label: "پخش", desc: "موج با زمان پر می‌شود و دکمه مکث می‌شود.", steps: [["wait", 400], ["click", ".k-audio__play"], ["wait", 2600], ["click", ".k-audio__play"], ["wait", 500]] },
+    ],
+    a11y: {
+      role: "group نام‌دار با button و slider",
+      keyboard: [["Enter / Space روی دکمه", "پخش و مکث"], ["← → روی نوار", "۵ ثانیه عقب و جلو"], ["Home / End", "اول و آخر"]],
+      sr: ["نوار «۰:۳۱ از ۱:۱۵» خوانده می‌شود، نه درصد.", "فایل خراب یا پیدانشده با role=alert اعلام می‌شود."],
+      target: ".k-audio__play",
+    },
+  },
+  "/docs/components/audio-recorder/": {
+    parts: [
+      { name: "برچسب", sel: ".k-label", pin: { side: "top", at: 0.1 }, desc: "به دکمهٔ شروع وصل است.", css: [".k-label"], measure: ["font-size", "font-weight", "color"], contrast: true },
+      { name: "کادر", sel: ".k-recorder", pin: { side: "top", at: 0.8 }, desc: "در همهٔ حالت‌ها هم‌قد می‌ماند تا صفحه نپرد.", css: [".k-recorder"], measure: ["height", "padding-inline", "radius", "gap"] },
+      { name: "شروع", sel: ".k-recorder__start", pin: { side: "bottom", at: 0.3 }, desc: "با اولین کلیک مرورگر اجازهٔ میکروفن می‌خواهد.", css: [".k-btn"], measure: ["height"] },
+      { name: "سقف زمان", sel: ".k-recorder__max", pin: { side: "bottom", at: 0.5 }, desc: "سر این زمان ضبط خودش تمام می‌شود.", css: [".k-recorder__max"], measure: ["font-size", "color"], contrast: true },
+    ],
+    states: [
+      { key: "idle", label: "آماده", desc: "پیش از ضبط." },
+      { key: "recording", label: "در حال ضبط", desc: "نقطهٔ قرمز، زمان و موج زنده." },
+      { key: "paused", label: "مکث", desc: "موج خاکستری می‌شود؛ ادامه یا پایان." },
+      { key: "error", label: "خطا", desc: "مثلاً اجازه ندادن به میکروفن." },
+      { key: "disabled", label: "غیرفعال", desc: "disabled." },
+    ],
+    motion: [],
+    a11y: {
+      role: "group نام‌دار؛ شروع، مکث و پایان با role=status",
+      keyboard: [["Tab", "لغو، مکث و پایان"], ["Enter / Space", "انجام کار دکمه"]],
+      sr: ["گذر ثانیه‌ها خوانده نمی‌شود تا روی صدای کاربر نیفتد.", "پس از پایان، فوکوس روی «ضبط دوباره» می‌رود."],
+      target: ".k-recorder__start",
+    },
+  },
   "/docs/components/gauge/": {
     video: { width: 560, height: 320 },
     parts: [

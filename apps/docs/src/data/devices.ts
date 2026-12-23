@@ -83,6 +83,13 @@ const LIST: Record<string, Row> = {
   // نمایش داده
   "/docs/components/list/": ["2 full", "2 start", "1 panel", "تنظیمات و گفت‌وگوها در گوشی؛ در دسکتاپ برای دادهٔ چندستونه جدول بگذارید."],
   "/docs/components/table/": ["1 table", "2 table", "2 table", "مقایسهٔ ردیف‌ها پهنا می‌خواهد؛ در گوشی با cards هر ردیف یک کارت می‌شود."],
+  "/docs/components/pivot-table/": ["1 table", "2 table", "2 table", "گزارش پهن است؛ در گوشی ستون نام می‌ماند و بقیه با اسکرول دیده می‌شود."],
+  "/docs/components/data-import/": ["1 full", "2 full", "2 panel", "فایل اکسل معمولاً روی کامپیوتر است؛ در گوشی هم کار می‌کند ولی درست کردن خطاها جا می‌خواهد."],
+  "/docs/components/org-chart/": ["2 list", "2 full", "2 full", "در گوشی فهرست تودرتو و در جای پهن شاخه‌های کنار هم."],
+  "/docs/components/barcode/": ["2 card", "2 center", "2 center", "روی برچسب و رسید چاپ می‌شود؛ روی صفحهٔ گوشی هم خوانده می‌شود."],
+  "/docs/components/barcode-scanner/": ["2 full", "2 center", "1 modal", "دوربین پشت گوشی بهترین است؛ وب‌کم لپ‌تاپ روی بارکد کوچک سخت فوکوس می‌کند."],
+  "/docs/components/audio-player/": ["2 list", "2 list", "2 list", "در پیام‌ها، پادکست و پروندهٔ مشتری."],
+  "/docs/components/audio-recorder/": ["2 bottom", "2 panel", "1 panel", "حرف زدن با گوشی از نوشتن راحت‌تر است؛ همهٔ کامپیوترها میکروفن ندارند."],
   "/docs/components/description-list/": ["2 panel", "2 panel", "2 panel", "در گوشی خودش یک‌ستونه می‌شود."],
   "/docs/components/card/": ["2 list", "2 cards", "2 cards", "در گوشی زیر هم و در دسکتاپ کنار هم."],
   "/docs/components/stat-card/": ["2 list", "2 cards", "2 cards", "چهار کارت کنار هم در دسکتاپ، دو تا در تبلت."],

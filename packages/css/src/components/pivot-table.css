@@ -1,0 +1,21 @@
+/* جدول محوری (Pivot table) — روی همان k-table
+ * متغیرها: --k-pivot-indent  --k-pivot-total-bg */
+.k-pivot { display: grid; gap: var(--k-space-4); min-inline-size: 0; }
+.k-pivot__layout { display: flex; flex-wrap: wrap; gap: var(--k-space-3); }
+.k-pivot__pick { display: grid; flex: 1 1 8.5rem; gap: var(--k-space-1); max-inline-size: 14rem; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-pivot__tools { display: inline-flex; flex-wrap: wrap; gap: var(--k-space-2); margin-block-start: var(--k-space-3); }
+/* متن دکمهٔ بی‌زمینه زیر عنوان بنشیند، نه تورفته */
+.k-pivot__tools > .k-btn--tertiary:first-child { margin-inline-start: calc(var(--k-control-padding-x-sm) * -1); }
+.k-pivot__tools:empty { display: none; }
+.k-pivot__table :is(th, td) { white-space: nowrap; }
+.k-pivot__table thead th[colspan]:not([colspan="1"]) { text-align: center; }
+.k-pivot__table tbody th { color: var(--k-text-secondary); font-weight: var(--k-weight-regular); }
+.k-table.k-pivot__table .k-pivot__name { padding-inline-start: calc(var(--k-space-5) + var(--_level, 0) * var(--k-pivot-indent, var(--k-space-6))); }
+.k-pivot__leaf { display: inline-block; padding-inline-start: calc(16px + var(--k-space-1_5)); }
+.k-pivot__table tbody tr[data-group] > * { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+.k-pivot__total { background: var(--k-pivot-total-bg, var(--k-bg-muted)); color: var(--k-text-primary); }
+.k-table.k-pivot__table tfoot :is(th, td) { background: var(--k-pivot-total-bg, var(--k-bg-muted)); color: var(--k-text-primary); font-weight: var(--k-weight-semibold); border-block-end: 0; }
+.k-table.k-pivot__table tbody tr:last-child > * { border-block-end: 1px solid var(--k-border-primary); }
+.k-pivot__empty { margin: 0; padding: var(--k-space-8); text-align: center; }
+/* ستون نام در گوشی همهٔ پهنا را نگیرد */
+@media (max-width: 40rem) { .k-table.k-pivot__table :is(.k-pivot__name, .k-pivot__corner) { max-inline-size: 45vw; white-space: normal; } }

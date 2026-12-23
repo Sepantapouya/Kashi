@@ -1,0 +1,64 @@
+---
+layout: ../../../layouts/Docs.astro
+title: چارت سازمانی
+description: "ساختار شرکت با کارت آدم‌ها؛ شاخه‌ها باز و بسته می‌شوند و در گوشی فهرست تودرتو می‌شود."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { OrgChartDemo } from "../../../components/demos-records";
+
+```tsx
+import { OrgChart } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<OrgChart
+  aria-label="ساختار شرکت"
+  onSelect={(id, node) => open(id)}
+  items={[{
+    id: "ceo", name: "نرگس کریمی", title: "مدیرعامل",
+    children: [
+      { id: "cto", name: "سامان راد", title: "مدیر فنی", children: […] },
+      { id: "cfo", name: "رضا فرهمند", title: "مدیر مالی" },
+    ],
+  }]}
+/>`}>
+  <OrgChartDemo client:load />
+</Demo>
+
+- در جای پهن شاخه‌ها کنار هم می‌آیند؛ اگر سه نفر یا بیشتر زیرمجموعه‌ای نداشته باشند، ستونی زیر هم می‌نشینند تا چارت بی‌دلیل پهن نشود.
+- در جای کمتر از ۴۰rem (نه فقط گوشی، هر ستون باریکی) خودش فهرست تودرتو می‌شود. با `layout="list"` همیشه همین است.
+- عدد روی شاخهٔ بسته، شمار همهٔ آدم‌های زیر آن است.
+
+برای پوشه و دسته‌بندی [نمای درختی](/docs/components/tree-view/) ساده‌تر است.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["items", "OrgNode[]", "", "{ id, name, title, avatar, meta, children }"],
+  ["onSelect / selected / defaultSelected", "(id, node) => void / string", "", "کارت‌ها انتخاب‌شدنی می‌شوند"],
+  ["collapsible", "boolean", "true", "باز و بسته شدن شاخه‌ها"],
+  ["collapsed / defaultCollapsed / onCollapsedChange", "string[]", "", "شناسهٔ شاخه‌های بسته"],
+  ["layout", '"auto" | "list"', '"auto"', "کنار هم یا فهرست"],
+  ["renderNode", "(node) => ReactNode", "", "محتوای دلخواه کارت"],
+  ["aria-label", "string", '"چارت سازمانی"', "نام برای صفحه‌خوان"],
+]} />
+
+متغیرهای CSS: `--k-org-card-width`، `--k-org-level-gap`، `--k-org-gap`، `--k-org-line`.
+
+## کیبورد
+
+| کلید | کار |
+|---|---|
+| <kbd>↓</kbd> <kbd>↑</kbd> | نفر بعدی و قبلی |
+| <kbd>←</kbd> | باز کردن شاخه یا رفتن به اولین زیرمجموعه (در راست‌به‌چپ) |
+| <kbd>→</kbd> | بستن شاخه یا رفتن به مدیر |
+| <kbd>Home</kbd> <kbd>End</kbd> | اولین و آخرین نفر |
+| <kbd>Enter</kbd> یا <kbd>Space</kbd> | انتخاب |
+
+## دسترس‌پذیری
+
+- الگوی `tree`: صفحه‌خوان سطح هر نفر و باز یا بسته بودن شاخه را می‌گوید.
+- نام هر کارت کامل است: «سامان راد، مدیر فنی، ۳ زیرمجموعه».
+- خط‌های اتصال فقط تزئین‌اند و خوانده نمی‌شوند.

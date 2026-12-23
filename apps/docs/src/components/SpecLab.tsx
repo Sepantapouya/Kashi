@@ -6,9 +6,11 @@ import { Cascader, DateTimePicker, DescriptionList, DiffViewer, EmojiPicker, Eve
 import { ActivityHeatmap, AddressForm, AppointmentPicker, BusinessHours, DateRangePicker, IranMap, KeyboardFixInput, MobileInput, NationalIdInput, PaymentReceipt, ProvinceSelect, BankCard, Countdown, DatePicker, DateTile, MonthPicker, Money, OtpInput, PriceRange, TimePicker, ChatComposer, ChatMessage, ChatThread, CodeBlock, ColorPicker, DataTable, NotificationList, QRCode, StreamingText, TypingIndicator, ContextMenu, FileUpload, InlineEdit, Navbar, PasswordStrength, SearchSuggest, SideNav, SwatchGroup, Combobox, MultiSelect, Splitter, TagInput, TreeView, Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Banner, ButtonGroup, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Divider, Drawer, Meter, StatCard, Timeline, Toaster, toast, Breadcrumb, ChipGroup, CopyButton, EmptyState, Rating, Skeleton, Stepper, DropdownMenu, MenuItem, MenuSeparator, Pagination, Popover, Progress, Button, Checkbox, Dialog, Input, NumberInput, Radio, RadioGroup, SegmentedControl, Select, Slider, Switch, Tab, TabList, TabPanel, Tabs, Tooltip } from "@kashi-ui/react";
 import { HomeIcon, InboxIcon, MailIcon, PlusIcon, SettingsIcon, TrashIcon, UserIcon, UsersIcon, WalletIcon } from "./icons";
 import { Icon } from "./LiteIcon";
-import { formatNumber, toFaDigits, toGregorian } from "@kashi-ui/persian";
+import { formatNumber, toFaDigits, toGregorian, toXlsx } from "@kashi-ui/persian";
 import { BarChartDemo, BarListDemo, BottomSheetDemo, CarouselDemo, CommandDemo, FormDemo, LineChartDemo, PieDemo, TourDemo } from "./demos";
 import { ic, P } from "./demos-mobile";
+import { AudioPlayer, AudioRecorder, Barcode, BarcodeScanner, DataImport, OrgChart, PivotTable, type AudioPlayerProps, type ImportField, type OrgNode } from "@kashi-ui/react";
+import { SALES, useMelody, WAVE, wavePath } from "./demos-records";
 import { ActivityRings, DateWheelPicker, Fab, FabMenu, Gauge, InfoLabel, Link, List, ListItem, NavigationBar, Persona, SplitButton, SubMenu, TimeWheelPicker, WheelPicker } from "@kashi-ui/react";
 import { GalleryDemo, GalleryMaxDemo, KanbanDemo, RichTextDemo, SchedulerDemo, SortableDemo } from "./demos-extra";
 
@@ -1137,6 +1139,94 @@ FIXTURES.fab = {
   anatomy: fab({ extended: true }),
   states: { primary: fab(), hover: fab(), focus: fab(), pressed: fab(), secondary: fab({ variant: "secondary" }), surface: fab({ variant: "surface", size: "sm" }), disabled: fab({ disabled: true }), menu: <Opened sel=".k-fab" style={fabRoom}>{fabMenu}</Opened> },
   motion: { menu: <div style={{ ...fabRoom, inlineSize: "18rem", alignSelf: "end", paddingBlockEnd: "var(--k-space-6)" }}>{fabMenu}</div> },
+};
+
+// ---- ورود اکسل، گزارش، بارکد و صدا
+const IMPORT_FIELDS: ImportField[] = [{ key: "name", label: "نام", required: true }, { key: "nid", label: "کد ملی", type: "nationalId", required: true, unique: true }, { key: "unit", label: "واحد", type: "select", options: ["فروش", "فنی"] }];
+/** ورود داده در یک گام مشخص؛ فایل همان‌جا ساخته و به ورودی داده می‌شود */
+function ImportAt({ step, bad = true }: { step: 1 | 2; bad?: boolean }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const input = ref.current?.querySelector<HTMLInputElement>("input[type=file]");
+    if (!input) return;
+    const box = new DataTransfer();
+    box.items.add(new File([toXlsx(["نام", "کدملی", "واحد"], [["نرگس کریمی", "0013542419", "فروش"], ["سامان راد", bad ? "0499370898" : "0499370899", "فنی"]]) as BlobPart], "کارکنان.xlsx"));
+    input.files = box.files;
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+    if (step === 1) return;
+    const id = setInterval(() => { const next = ref.current?.querySelector<HTMLElement>(".k-import__map ~ .k-import__actions .k-btn--primary"); if (next) { next.click(); clearInterval(id); setTimeout(() => (document.activeElement as HTMLElement | null)?.blur(), 60); } }, 30);
+    return () => clearInterval(id);
+  }, [step, bad]);
+  return <div ref={ref} data-target="" style={{ inlineSize: "38rem" }}><DataImport fields={IMPORT_FIELDS} onImport={() => {}} /></div>;
+}
+FIXTURES["data-import"] = {
+  anatomy: <ImportAt step={2} />,
+  states: { file: <div style={{ inlineSize: "34rem" }}><DataImport fields={IMPORT_FIELDS} onImport={() => {}} /></div>, columns: <ImportAt step={1} />, good: <ImportAt step={2} bad={false} /> },
+  motion: { fix: <ImportAt step={2} /> },
+};
+
+const PIVOT = { data: SALES, fields: [{ key: "category", label: "دسته" }, { key: "product", label: "کالا" }, { key: "city", label: "شهر" }, { key: "month", label: "ماه", order: ["فروردین", "اردیبهشت", "خرداد"] }, { key: "qty", label: "تعداد", kind: "measure" as const }], caption: "تعداد فروش بهار", defaultLayout: { rows: ["category", "product"], columns: ["month"], values: ["qty"] } };
+const wide = (node: ReactNode, w = "36rem") => <div style={{ inlineSize: w }}>{node}</div>;
+FIXTURES["pivot-table"] = {
+  anatomy: wide(<PivotTable {...PIVOT} />),
+  states: {
+    default: wide(<PivotTable {...PIVOT} />), collapsed: wide(<PivotTable {...PIVOT} defaultExpanded={false} />),
+    multi: wide(<PivotTable {...PIVOT} defaultLayout={{ rows: ["city"], values: [{ key: "qty" }, { key: "product", aggregate: "distinct", label: "کالای متفاوت" }] }} />), empty: wide(<PivotTable {...PIVOT} data={[]} />),
+  },
+  motion: { toggle: wide(<PivotTable {...PIVOT} />, "40rem") },
+};
+
+const TEAM: OrgNode[] = [{ id: "ceo", name: "نرگس کریمی", title: "مدیرعامل", children: [{ id: "cto", name: "سامان راد", title: "مدیر فنی", children: [{ id: "fe", name: "مینا صدر", title: "فرانت‌اند" }, { id: "be", name: "کیان نوری", title: "بک‌اند" }] }, { id: "cfo", name: "رضا فرهمند", title: "مدیر مالی" }] }];
+FIXTURES["org-chart"] = {
+  anatomy: wide(<OrgChart items={TEAM} />, "43rem"),
+  states: {
+    collapsed: wide(<OrgChart items={TEAM} defaultCollapsed={["cto"]} />, "41rem"), selected: wide(<OrgChart items={TEAM} defaultCollapsed={["cto"]} onSelect={() => {}} defaultSelected="cfo" />, "41rem"),
+    list: wide(<OrgChart items={TEAM} layout="list" />, "20rem"), focus: wide(<OrgChart items={TEAM} defaultCollapsed={["ceo"]} />, "20rem"),
+  },
+  motion: { toggle: wide(<OrgChart items={TEAM} />, "43rem") },
+};
+
+FIXTURES.barcode = {
+  anatomy: <Barcode value="626000000001" format="ean13" />,
+  states: { ean13: <Barcode value="626000000001" format="ean13" />, ean8: <Barcode value="9638507" format="ean8" />, code128: <Barcode value="KSH-1405-0231" />, bare: <Barcode value="KSH-1405-0231" showText={false} />, invalid: <Barcode value="6260000000018" format="ean13" /> },
+  motion: {},
+};
+
+const scanner = (state: "live" | "error") => (
+  <div className="k-scanner" data-state={state === "live" ? "live" : "idle"} style={{ inlineSize: "24rem" }}>
+    <div className="k-scanner__stage" style={state === "live" ? { background: "#4b5058" } : undefined}>
+      {state === "live" ? <><span style={{ placeSelf: "center", opacity: 0.85 }}><Barcode value="626000000001" format="ean13" /></span><span className="k-scanner__frame" /></> : <div className="k-scanner__start"><Button variant="primary">روشن کردن دوربین</Button></div>}
+    </div>
+    <p className={`k-hint k-scanner__status${state === "error" ? " k-hint--error" : ""}`}>{state === "live" ? "بارکد را داخل کادر بگیرید." : "اجازهٔ دوربین داده نشد. در تنظیمات مرورگر برای این سایت روشنش کنید."}</p>
+  </div>
+);
+FIXTURES["barcode-scanner"] = {
+  anatomy: wide(<BarcodeScanner onScan={() => {}} />, "28rem"),
+  states: { idle: wide(<BarcodeScanner onScan={() => {}} />, "24rem"), live: scanner("live"), error: scanner("error") },
+  motion: {},
+};
+
+function Player(props: Partial<AudioPlayerProps>) {
+  const src = useMelody();
+  return wide(<AudioPlayer src={src} title="پیام صوتی نرگس" duration={8} {...props} />, "24rem");
+}
+FIXTURES["audio-player"] = {
+  anatomy: <Player peaks={WAVE} />,
+  states: { bar: <Player />, wave: <Player peaks={WAVE} />, bare: <Player title={undefined} aria-label="پیام صوتی" rates={[]} peaks={WAVE.slice(0, 32)} />, focus: <Player peaks={WAVE} /> },
+  motion: { play: <Player peaks={WAVE} /> },
+};
+
+/** میکروفن در دستگاه عکس‌برداری نیست؛ همان نشانه‌گذاری حالت ضبط */
+const recorder = (paused: boolean) => wide(
+  <div className="k-recorder" data-state={paused ? "paused" : "recording"}>
+    <Button size="sm" variant="tertiary" iconOnly aria-label="لغو ضبط">{ic("m5 5 10 10M15 5 5 15")}</Button><span className="k-recorder__dot" style={{ animation: "none" }} /><bdi className="k-recorder__time" dir="ltr">۰:۱۸</bdi>
+    <svg className="k-recorder__wave" viewBox="0 0 119 32" preserveAspectRatio="none" aria-hidden="true"><path d={wavePath(WAVE.slice(0, 40))} /></svg>
+    <Button size="sm">{paused ? "ادامه" : "مکث"}</Button><Button size="sm" variant="primary">پایان</Button>
+  </div>, "28rem");
+FIXTURES["audio-recorder"] = {
+  anatomy: wide(<AudioRecorder label="توضیح صوتی" maxDuration={120} />, "26rem"),
+  states: { idle: wide(<AudioRecorder label="توضیح صوتی" maxDuration={120} />, "22rem"), recording: recorder(false), paused: recorder(true), error: wide(<AudioRecorder label="توضیح صوتی" error="اجازهٔ میکروفن داده نشد." />, "22rem"), disabled: wide(<AudioRecorder label="توضیح صوتی" disabled />, "22rem") },
+  motion: {},
 };
 
 const gauge = (value: number, props: Record<string, unknown> = {}) => <Gauge label="مصرف پردازنده" value={value} unit="درصد" warning={70} critical={90} {...props} />;

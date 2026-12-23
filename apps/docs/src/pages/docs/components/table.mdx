@@ -7,6 +7,7 @@ import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import { TableDemo, TableExtrasDemo, VirtualTableDemo } from "../../../components/demos";
 import { DataTableProDemo } from "../../../components/demos-pro";
+import { GroupedTableDemo } from "../../../components/demos-records";
 
 ```tsx
 import { DataTable } from "@kashi-ui/react";
@@ -95,6 +96,38 @@ import { DataTable } from "@kashi-ui/react";
 />`}>
   <DataTableProDemo client:load />
 </Demo>
+
+<span id="group"></span>
+
+## گروه‌بندی ردیف‌ها
+
+با `groupBy` ردیف‌ها زیر گروه‌های بازشدنی می‌روند و ستون‌هایی که `aggregate` دارند جمع هر گروه را نشان می‌دهند. چک‌باکس هر گروه همهٔ ردیف‌هایش را انتخاب می‌کند، حتی وقتی بسته است؛ مرتب‌سازی، ویرایش و اسکرول مجازی هم مثل قبل کار می‌کنند.
+
+<Demo html={false} code={`<DataTable
+  caption="فروش بهار"
+  rows={sales}
+  getRowId={(r) => r.id}
+  selectable
+  groupBy="city"
+  defaultGroupsOpen={false}
+  columns={[
+    { key: "product", header: "کالا", sortable: true },
+    { key: "month", header: "ماه" },
+    { key: "qty", header: "تعداد", numeric: true, aggregate: "sum" },
+    { key: "amount", header: "مبلغ", numeric: true, aggregate: "sum" },
+  ]}
+/>`}>
+  <GroupedTableDemo client:load />
+</Demo>
+
+<Props caption="گروه‌بندی" rows={[
+  ["groupBy", "string | { key, value?, order? } | null", "", "کلید ستون؛ با value گروه دلخواه، مثل ماه شمسی تاریخ"],
+  ["defaultGroupsOpen", "boolean", "true", "گروه‌ها از اول باز باشند"],
+  ["renderGroup", "(value, rows) => ReactNode", "", "نوشتهٔ دلخواه برای هر گروه"],
+  ["aggregate (ستون)", '"sum" | "avg" | "count" | "min" | "max" | "distinct" | (rows) => ReactNode', "", "مقدار این ستون در ردیف گروه"],
+]} />
+
+اگر فقط جمع‌ها مهم‌اند و کاربر باید خودش سطر و ستون را عوض کند، [جدول محوری](/docs/components/pivot-table/) لازم دارید.
 
 ## ده‌ها هزار ردیف با اسکرول مجازی
 

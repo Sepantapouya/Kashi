@@ -499,3 +499,52 @@ export const faWheel = { date: "تاریخ", time: "ساعت", day: "روز", mo
 export const faInfoLabel = { more: "توضیح بیشتر", about: (label: string) => `توضیح ${label}` };
 
 export const faLink = { newTab: "در صفحهٔ تازه باز می‌شود" };
+
+export const faGroup = { count: (n: string) => `${n} ردیف`, empty: "بدون نام", expand: (name: string) => `باز کردن ${name}`, collapse: (name: string) => `بستن ${name}`, total: "جمع کل", expandAll: "باز کردن همه", collapseAll: "بستن همه" };
+
+export const faPivot = {
+    rows: "سطر", rows2: "سطر دوم", columns: "ستون", value: "مقدار", aggregate: "محاسبه", none: "هیچ‌کدام", layout: "چینش جدول", exportExcel: "خروجی اکسل", empty: "داده‌ای برای این گزارش نیست.",
+    aggregates: { sum: "جمع", count: "تعداد", avg: "میانگین", min: "کمترین", max: "بیشترین", distinct: "تعداد متفاوت" },
+    of: (aggregate: string, name: string) => `${aggregate} ${name}`,
+  };
+
+export const faOrgChart = { label: "چارت سازمانی", reports: (n: string) => `${n} زیرمجموعه` };
+
+export const faBarcode = { label: (value: string) => `بارکد ${value}`, invalid: "این مقدار در این نوع بارکد جا نمی‌شود." };
+
+export const faScanner = {
+    label: "اسکن بارکد", start: "روشن کردن دوربین", stop: "خاموش کردن دوربین", aim: "بارکد را داخل کادر بگیرید.", found: (value: string) => `خوانده شد: ${value}`,
+    torch: "چراغ", photo: "خواندن از عکس", manual: "وارد کردن دستی کد", submit: "ثبت", notFound: "در این عکس بارکدی پیدا نشد؛ از نزدیک‌تر و در نور بهتر عکس بگیرید.",
+    noQr: "این مرورگر کد QR را نمی‌خواند؛ فقط بارکد خطی.",
+    errors: {
+      insecure: "دوربین فقط در صفحهٔ امن (https) باز می‌شود.", unsupported: "این مرورگر به دوربین دسترسی نمی‌دهد.", denied: "اجازهٔ دوربین داده نشد؛ آن را از تنظیمات همین سایت در مرورگر روشن کنید.",
+      "no-camera": "دوربینی پیدا نشد.", busy: "برنامهٔ دیگری دوربین را گرفته است؛ آن را ببندید و دوباره امتحان کنید.",
+    },
+  };
+
+export const faAudio = {
+    play: "پخش", pause: "توقف", seek: "جای پخش", rate: (n: string) => `سرعت ${n} برابر`, times: (n: string) => `${n}×`, position: (at: string, total: string) => `${at} از ${total}`, error: "این صدا پخش نشد.", label: "پخش صدا",
+  };
+
+export const faRecorder = {
+    label: "ضبط صدا", start: "شروع ضبط", pause: "مکث", resume: "ادامهٔ ضبط", stop: "پایان ضبط", cancel: "لغو ضبط", remove: "حذف صدا", again: "ضبط دوباره", recording: "در حال ضبط", paused: "ضبط متوقف است",
+    done: (time: string) => `ضبط شد، ${time}`, max: (time: string) => `حداکثر ${time}`, result: "صدای ضبط‌شده",
+    errors: {
+      insecure: "میکروفن فقط در صفحهٔ امن (https) باز می‌شود.", unsupported: "این مرورگر ضبط صدا ندارد.", denied: "اجازهٔ میکروفن داده نشد؛ آن را از تنظیمات همین سایت در مرورگر روشن کنید.",
+      "no-mic": "میکروفنی پیدا نشد.", busy: "برنامهٔ دیگری میکروفن را گرفته است؛ آن را ببندید و دوباره امتحان کنید.",
+    },
+  };
+
+export const faDataImport = {
+    label: "ورود داده از فایل", steps: ["فایل", "ستون‌ها", "بررسی"] as readonly string[], browse: "انتخاب فایل اکسل", drop: "یا فایل را اینجا رها کنید", hint: "xlsx یا csv؛ ردیف‌های کپی‌شده از اکسل را هم می‌توانید همین‌جا بچسبانید.",
+    template: "دانلود فایل نمونه", reading: "در حال خواندن فایل", fileInfo: (name: string, rows: string) => `${name}، ${rows} ردیف`, change: "فایل دیگر",
+    sheet: "برگه", header: "ردیف اول، نام ستون‌هاست", field: "اطلاعات", column: "ستون فایل", sample: "نمونه", unmapped: "وارد نشود", columnN: (n: string) => `ستون ${n}`, needed: (names: string) => `برای این موارد ستون انتخاب کنید: ${names}`,
+    review: "بررسی ردیف‌ها", back: "برگشت", ready: (n: string) => `${n} ردیف درست`, bad: (n: string) => `${n} ردیف با خطا`, onlyErrors: "فقط ردیف‌های خطادار", row: "ردیف", cell: (field: string, row: string) => `${field}، ردیف ${row}`,
+    removeRow: (row: string) => `حذف ردیف ${row}`, downloadErrors: "دانلود ردیف‌های خطادار", errorColumn: "خطا", submit: (n: string) => `ثبت ${n} ردیف`, skipped: (n: string) => `${n} ردیف خطادار ثبت نمی‌شود.`, importing: "در حال ثبت",
+    done: (n: string) => `${n} ردیف ثبت شد.`, again: "ورود فایل دیگر", allGood: "همهٔ ردیف‌ها درست‌اند.", noRows: "ردیفی نمانده است.", failed: "ثبت انجام نشد؛ دوباره امتحان کنید.",
+    fileErrors: { "old-xls": "این فایل xls قدیمی است؛ در اکسل آن را با قالب xlsx ذخیره کنید.", format: "این فایل اکسل یا CSV نیست، یا خراب است.", empty: "این فایل ردیفی ندارد.", "too-big": "این فایل خیلی بزرگ است." },
+    errors: {
+      required: "این خانه نباید خالی باشد.", number: "عدد نیست.", min: (n: string) => `باید حداقل ${n} باشد.`, max: (n: string) => `باید حداکثر ${n} باشد.`, date: "تاریخ معتبر نیست؛ مثل ۱۴۰۵/۰۲/۱۰ بنویسید.",
+      email: "نشانی ایمیل معتبر نیست.", select: (names: string) => `یکی از این‌ها باشد: ${names}`, duplicate: (row: string) => `تکراری؛ ردیف ${row} همین مقدار را دارد.`,
+    },
+  };

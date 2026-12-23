@@ -1,0 +1,115 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/barcode/anatomy-light.webp",
+  "ratio": "386 / 212",
+  "dark": "/spec/barcode/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "بارکد",
+   "box": {
+    "x": 0.20725388601036268,
+    "y": 0.3018867924528302,
+    "w": 0.5854922279792746,
+    "h": 0.39622641509433965
+   },
+   "metrics": [
+    {
+     "k": "width",
+     "value": 226,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "height",
+     "value": 84,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: auto"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "نوشته",
+   "box": {
+    "x": 0.21988341968911918,
+    "y": 0.6084905660377359,
+    "w": 0.02655440414507772,
+    "h": 0.09433962264150944
+   },
+   "metrics": [],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "ean13",
+   "img": {
+    "light": "/spec/barcode/state-ean13-light.webp",
+    "dark": "/spec/barcode/state-ean13-dark.webp"
+   }
+  },
+  {
+   "key": "ean8",
+   "img": {
+    "light": "/spec/barcode/state-ean8-light.webp",
+    "dark": "/spec/barcode/state-ean8-dark.webp"
+   }
+  },
+  {
+   "key": "code128",
+   "img": {
+    "light": "/spec/barcode/state-code128-light.webp",
+    "dark": "/spec/barcode/state-code128-dark.webp"
+   }
+  },
+  {
+   "key": "bare",
+   "img": {
+    "light": "/spec/barcode/state-bare-light.webp",
+    "dark": "/spec/barcode/state-bare-dark.webp"
+   }
+  },
+  {
+   "key": "invalid",
+   "img": {
+    "light": "/spec/barcode/state-invalid-light.webp",
+    "dark": "/spec/barcode/state-invalid-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 226,
+   "h": 84
+  }
+ },
+ "bytes": 52282
+}
