@@ -24,7 +24,9 @@ function skeleton(html) {
 // فهرست کنار صفحه در هر زبان به ترتیب الفبای همان زبان است؛ پس ترتیب داخل آن سنجیده نمی‌شود
 const split = (html) => {
   const menus = [];
-  const rest = html.replace(/<details class="sidebar__group[\s\S]*?<\/details>/g, (m) => { menus.push(m); return ""; });
+  let rest = html.replace(/<details class="sidebar__group[\s\S]*?<\/details>/g, (m) => { menus.push(m); return ""; });
+  // ترتیب گروه‌های جدول محوری هم الفبایی است
+  rest = rest.replace(/(<table class="[^"]*k-pivot[\s\S]*?<tbody[^>]*>)([\s\S]*?)<\/tbody>/g, (_, head, body) => { menus.push(body); return head; });
   return { rest: skeleton(rest.replace(/<nav class="pager"[\s\S]*?<\/nav>/, "")), menus: menus.flatMap(skeleton).sort() };
 };
 
@@ -47,22 +49,32 @@ const ids = (path) => {
 };
 const EXTRA = ["/en/docs/localization/", "/en/docs/contributing/", "/en/docs/persian/utilities/", "/en/docs/accessibility-report/"];
 let links = 0;
-for (const from of [...PAGES.map((p) => `/en${route(p)}`), ...EXTRA]) {
-  const seen = new Set();
+/** پیوندهای یک صفحه که به جایی نمی‌رسند: href → دلیل */
+function broken(from) {
+  const out = new Map(), seen = new Set();
   for (const [, raw] of clean(read(from)).matchAll(/<a\b[^>]*\shref="([^"]+)"/g)) {
     const href = raw.replace(/&amp;/g, "&").replace(/&#38;/g, "&");
     if (seen.has(href) || /^#pv-/.test(href) /* پیش‌نمایش بی‌عمل کارت‌ها */ || !/^[/#]/.test(href) || href.startsWith("//") || /^\/(academy|_next)(\/|$)/.test(href)) continue;
     seen.add(href);
-    links++;
     const url = new URL(href, `https://x${from}`);
     const path = decodeURI(url.pathname), hash = decodeURIComponent(url.hash.slice(1));
-    if (/\.\w+$/.test(path)) { if (!existsSync(join(DIST, path))) problems.push(`${from}: ${href} does not exist`); continue; }
+    if (/\.\w+$/.test(path)) { if (!existsSync(join(DIST, path))) out.set(href, `${href} does not exist`); continue; }
     if (process.env.SKIP_ICONS && /^\/docs\/icons\/[^/]+\/$/.test(path)) continue;
     const there = ids(path);
-    if (!there) problems.push(`${from}: ${href} does not exist`);
-    else if (hash && !there.has(hash)) problems.push(`${from}: no element with id "${hash}" at ${path}`);
+    if (!there) out.set(href, `${href} does not exist`);
+    else if (hash && !there.has(hash)) out.set(href, `no element with id "${hash}" at ${path}`);
   }
+  links += seen.size;
+  return out;
 }
+for (const from of PAGES.map(route)) {
+  const en = broken(`/en${from}`);
+  if (!en.size) continue;
+  // نشانی‌های ساختگی نمونه‌ها (<Navbar items={[{ href: "/products" }]}>) در صفحهٔ فارسی هم به جایی نمی‌رسند
+  const fa = broken(from);
+  for (const [href, why] of en) if (!fa.has(href)) problems.push(`/en${from}: ${why}`);
+}
+for (const from of EXTRA) for (const why of broken(from).values()) problems.push(`${from}: ${why}`);
 for (const p of problems) console.error(`✗ ${p}`);
 if (problems.length) process.exit(1);
 console.log(`✓ ${PAGES.length} English pages have the Persian layout; ${links} links and anchors work`);

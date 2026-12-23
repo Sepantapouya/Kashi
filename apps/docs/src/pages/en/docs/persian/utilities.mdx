@@ -54,6 +54,20 @@ numberToWords(1250000);                    // "یک میلیون و دویست �
 formatMoney(125000000, { from: "rial", compact: true }); // "۱۲٫۵ میلیون تومان"
 ```
 
+## Persian search
+
+`persianMatch` and `persianFilter` are the search that Kashi's `Combobox`, `MultiSelect`, `CommandPalette` and `SearchSuggest` use. They treat «ي/ی» and «ك/ک» as the same letter and ignore the zero-width non-joiner and diacritics. Persian typed in Latin letters is matched by its consonants, so “mamad” finds «ممد» and “mohammad” finds «محمد». Text typed with the English keyboard layout (“hdvhk”) is read as «ایران».
+
+```ts
+import { persianMatch, persianFilter, normalizeForSearch } from "@kashi-ui/persian";
+
+persianFilter(["شیراز", "تهران", "شهرکرد"], "sh");  // ["شیراز", "شهرکرد"]
+persianMatch("hdvhk", "ایران");                      // > 0
+normalizeForSearch("كتاب‌ها");                       // "کتابها"
+```
+
+Scores: 4 for the start of the text, 3 for the start of a word, 2 anywhere in the text, and 0.8 to 1.6 for a phonetic match. `persianFilter` puts the best matches first.
+
 ## Components
 
 | Component | What it does |
