@@ -10,16 +10,18 @@ import PageInstall from "../components/PageInstall.astro";
 import ElementSection from "../components/ElementSection.astro";
 import UsageSection from "../components/UsageSection.astro";
 import SpecSections from "../components/SpecSections.astro";
+import FrameworkSection from "../components/FrameworkSection.astro";
 import { SPECS, specSlug } from "../data/specs";
 
-// تب‌های صفحه‌های کامپوننتی که مشخصات دارند (مثل Material): نمای کلی، مشخصات، دسترس‌پذیری
-const DOC_TABS = [["overview", "نمای کلی"], ["spec", "مشخصات"], ["a11y", "دسترس‌پذیری"]] as const;
+// تب‌های صفحه‌های کامپوننت (مثل Material): نمای کلی، مشخصات و دسترس‌پذیری (اگر اندازه‌گیری شده)، فریمورک‌ها
+const ALL_TABS = [["overview", "نمای کلی"], ["spec", "مشخصات"], ["a11y", "دسترس‌پذیری"], ["frameworks", "فریمورک‌ها"]] as const;
 // عنوان‌های h2 هر تب؛ بقیه در «نمای کلی»
 const DOC_TAB_IDS: Record<string, string> = {
   "آناتومی": "spec", "مشخصات": "spec", "حالت‌های-تعامل": "spec", "حرکت-و-تعامل": "spec", "متغیرهای-css": "spec",
   "مشخصات-دسترس‌پذیری": "a11y", "دسترس‌پذیری": "a11y", "کیبورد": "a11y", "صفحه‌کلید": "a11y",
   // slugger MDX نیم‌فاصله را از id تک‌کلمه‌ای حذف می‌کند
   "دسترسپذیری": "a11y", "صفحهکلید": "a11y",
+  "کدام-فریمورک‌ها": "frameworks",
 };
 import { GUIDELINES } from "../data/guidelines";
 import { ELEMENT_DOCS } from "../data/elements";
@@ -38,12 +40,15 @@ const fm = Astro.props.frontmatter ?? { title: Astro.props.title ?? "", descript
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 // جدول مشخصات فقط وقتی هست که scripts/spec-media.mjs کامپوننت را اندازه گرفته باشد؛ وگرنه پیوند فهرست به جایی نمی‌رسید
 const measured = Object.keys(import.meta.glob("../data/spec/*.json")).some((f) => f.endsWith(`/${specSlug(path)}.json`));
+const isComponent = /^\/docs\/(components|persian)\/[^/]+\/$/.test(path);
+const DOC_TABS = ALL_TABS.filter(([key]) => key === "overview" || key === "frameworks" || SPECS[path]);
 // بخش «وب کامپوننت» که ElementSection در پایان صفحه می‌سازد در فهرست «در این صفحه» هم بیاید
 const headings = [
   ...(Astro.props.headings ?? []),
   ...(SPECS[path] ? [["آناتومی", "آناتومی"], ...(measured ? [["مشخصات", "مشخصات"]] : []), ...(measured && SPECS[path].states.length ? [["حالت‌های-تعامل", "حالت‌های تعامل"]] : []), ...(measured && SPECS[path].motion.length ? [["حرکت-و-تعامل", "حرکت و تعامل"]] : []), ["مشخصات-دسترس‌پذیری", "مشخصات دسترس‌پذیری"]].map(([slug, text]) => ({ depth: 2, slug, text })) : []),
   ...(GUIDELINES[path] ? [{ depth: 2, slug: "راهنمای-استفاده", text: "راهنمای استفاده" }] : []),
   ...(ELEMENT_DOCS[path] ? [{ depth: 2, slug: "وب-کامپوننت", text: "وب کامپوننت" }] : []),
+  ...(isComponent ? [{ depth: 2, slug: "کدام-فریمورک‌ها", text: "فریمورک‌ها" }] : []),
 ];
 const { prev, next } = siblings(Astro.url.pathname);
 const group = nav.find((g) => g.items.some((i) => i.href === (Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/")))?.title;
@@ -96,7 +101,7 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
           <AtomicLevel />
           <PageInstall />
         </header>
-        {SPECS[path] && (
+        {isComponent && (
           <nav class="k-tabs k-tabs--line doc-tabs" aria-label="بخش‌های صفحه">
             <div class="k-tabs__list">
               {DOC_TABS.map(([key, label], i) => (
@@ -110,7 +115,8 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
         <SpecSections />
         <UsageSection />
         <ElementSection />
-        {SPECS[path] && (
+        {isComponent && <FrameworkSection />}
+        {isComponent && (
           // هر فرزند prose به یکی از تب‌ها نسبت داده می‌شود (با h2 خودش یا h2 قبلی)؛ فرزندها مستقیم زیر prose می‌مانند
           // تا سبک‌های `.prose > h2` و … دست نخورند. بی JavaScript همه‌چیز در یک صفحه دیده می‌شود.
           <script is:inline define:vars={{ tabIds: DOC_TAB_IDS }}>
@@ -133,7 +139,7 @@ const breadcrumb = { "@type": "BreadcrumbList", itemListElement: crumbs.map((c, 
                 last.after(...early);
               }
               const tabOf = (el) => el?.closest("[data-doc-tab]")?.dataset.docTab;
-              const valid = ["overview", "spec", "a11y"];
+              const valid = [...prose.querySelectorAll("[data-doc-tab-link]")].map((a) => a.dataset.docTabLink);
               const show = (tab, push) => {
                 if (!valid.includes(tab)) tab = "overview";
                 prose.dataset.tab = tab;

@@ -58,3 +58,18 @@ test("اگر کاربر پیش از زنده شدن جای دیگری کلیک �
   await expect(page.locator("astro-island:has(.search-btn)")).not.toHaveAttribute("ssr");
   await expect(page.locator("dialog[open]")).toHaveCount(0);
 });
+
+test("تب فریمورک‌ها در صفحهٔ کامپوننت: باز می‌شود، نشانی دارد و فقط محتوای خودش را نشان می‌دهد", async ({ page }) => {
+  for (const [url, link, title] of [["/docs/components/select/", "فریمورک‌ها", "فریمورک‌ها"], ["/en/docs/components/select/", "Frameworks", "Frameworks"]]) {
+    await page.goto(url);
+    const fw = page.locator(".fw");
+    await expect(fw).toBeHidden();
+    await page.locator(".doc-tabs").getByRole("link", { name: link, exact: true }).click();
+    await expect(page).toHaveURL(/\?tab=frameworks$/);
+    await expect(fw.getByRole("heading", { name: title, exact: true })).toBeVisible();
+    await expect(page.locator(".prose > .demo").first()).toBeHidden();
+    for (const name of ["React", "HTML", "Vue", "Svelte", "Angular", "WordPress", "Flutter", "Figma"]) await expect(fw.getByRole("heading", { name, exact: true })).toBeVisible();
+    await page.reload();
+    await expect(fw).toBeVisible();
+  }
+});
