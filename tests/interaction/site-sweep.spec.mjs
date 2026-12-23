@@ -30,3 +30,31 @@ test("جستجوی سایت نام‌های رایج کتابخانه‌های �
     await expect(page, q).toHaveURL(new RegExp(`${path}$`));
   }
 });
+
+test("کلیک روی دکمهٔ جستجو پیش از زنده شدن آن گم نمی‌شود", async ({ page }) => {
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route(/\/SiteSearch[^/]*\.js/, async (route) => { await held; await route.continue(); });
+  await page.goto("/docs/", { waitUntil: "commit" });
+  const island = page.locator("astro-island:has(.search-btn)");
+  await page.locator(".search-btn").click();
+  await expect(island).toHaveAttribute("ssr", "");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  release();
+  await expect(page.locator("dialog[open] input")).toBeFocused();
+  // فقط یک بار: پس از بستن دوباره باز نمی‌شود
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("اگر کاربر پیش از زنده شدن جای دیگری کلیک کند، جستجو خودبه‌خود باز نمی‌شود", async ({ page }) => {
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route(/\/SiteSearch[^/]*\.js/, async (route) => { await held; await route.continue(); });
+  await page.goto("/docs/", { waitUntil: "commit" });
+  await page.locator(".search-btn").click();
+  await page.locator("h1").first().click();
+  release();
+  await expect(page.locator("astro-island:has(.search-btn)")).not.toHaveAttribute("ssr");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});

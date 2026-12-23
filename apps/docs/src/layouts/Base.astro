@@ -78,12 +78,26 @@ const ld = JSON.stringify({ "@context": "https://schema.org", "@graph": graph })
     <link rel="alternate" type="application/rss+xml" title="مقاله‌های کاشی" href="/articles/rss.xml" />
     <script type="application/ld+json" set:html={ld} />
     <!-- تم را پیش از نقاشی صفحه اعمال می‌کند تا چشمک نزند. پیش‌فرض: تیره -->
+    {/* early: کلیک روی دکمهٔ جزیره‌ای که هنوز زنده نشده گم می‌شد (دکمهٔ جستجو با اینترنت کند). آخرین کلیک نگه داشته و پس از
+        زنده شدن همان جزیره یک بار تکرار می‌شود؛ هر کلیک بعدی آن را لغو می‌کند. */}
     <script is:inline>
       document.documentElement.classList.add("js");
       try {
         const t = localStorage.getItem("kashi-theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch {}
+      let early;
+      addEventListener("click", (e) => {
+        if (!e.isTrusted) return;
+        const button = e.target instanceof Element && e.target.closest('button[type="button"]');
+        early = button && button.closest("astro-island[ssr]") ? button : undefined;
+      }, true);
+      addEventListener("astro:hydrate", (e) => {
+        if (!early || early.closest("astro-island") !== e.target) return;
+        const button = early;
+        early = undefined;
+        if (button.isConnected) button.click();
+      }, true);
     </script>
     {!noindex && <Analytics />}
   </head>
