@@ -37,9 +37,10 @@ export interface DiffViewerProps {
  * خط‌های بدون تغییرِ دور از تغییرها جمع می‌شوند و با دکمه باز می‌شوند.
  */
 export function DiffViewer({
-  before, after, title, layout: layoutProp, defaultLayout = "unified", onLayoutChange, showLayoutToggle = false, context = 3, ignoreWhitespace,
+  before: beforeProp, after: afterProp, title, layout: layoutProp, defaultLayout = "unified", onLayoutChange, showLayoutToggle = false, context = 3, ignoreWhitespace,
   lineNumbers = true, beforeLabel, afterLabel, className,
 }: DiffViewerProps) {
+  const before = beforeProp ?? "", after = afterProp ?? ""; // هنوز نرسیده
   const M = useMessages({ diff: faDiff });
   const D = M.diff;
   const root = useHeldFocus<HTMLElement>(".k-diff__body");

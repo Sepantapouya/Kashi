@@ -20,3 +20,41 @@ test("جدول پهن در گوشی با کیبورد اسکرول می‌شود
   await page.setViewportSize({ width: 1440, height: 800 });
   await expect(page.locator("table[data-reach]")).toHaveCount(0);
 });
+
+test("جستجوی سایت نام‌های رایج کتابخانه‌های دیگر را هم پیدا می‌کند", async ({ page }) => {
+  for (const [q, path] of [["modal", "/docs/components/dialog/"], ["snackbar", "/docs/components/toast/"], ["autocomplete", "/docs/components/combobox/"]]) {
+    await page.goto("/docs/");
+    await page.locator(".search-btn").first().click();
+    await page.locator("dialog[open] input").fill(q);
+    await page.keyboard.press("Enter");
+    await expect(page, q).toHaveURL(new RegExp(`${path}$`));
+  }
+});
+
+test("کلیک روی دکمهٔ جستجو پیش از زنده شدن آن گم نمی‌شود", async ({ page }) => {
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route(/\/SiteSearch[^/]*\.js/, async (route) => { await held; await route.continue(); });
+  await page.goto("/docs/", { waitUntil: "commit" });
+  const island = page.locator("astro-island:has(.search-btn)");
+  await page.locator(".search-btn").click();
+  await expect(island).toHaveAttribute("ssr", "");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+  release();
+  await expect(page.locator("dialog[open] input")).toBeFocused();
+  // فقط یک بار: پس از بستن دوباره باز نمی‌شود
+  await page.keyboard.press("Escape");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});
+
+test("اگر کاربر پیش از زنده شدن جای دیگری کلیک کند، جستجو خودبه‌خود باز نمی‌شود", async ({ page }) => {
+  let release;
+  const held = new Promise((r) => { release = r; });
+  await page.route(/\/SiteSearch[^/]*\.js/, async (route) => { await held; await route.continue(); });
+  await page.goto("/docs/", { waitUntil: "commit" });
+  await page.locator(".search-btn").click();
+  await page.locator("h1").first().click();
+  release();
+  await expect(page.locator("astro-island:has(.search-btn)")).not.toHaveAttribute("ssr");
+  await expect(page.locator("dialog[open]")).toHaveCount(0);
+});

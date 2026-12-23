@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import type { ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
@@ -24,7 +25,8 @@ const Check = () => (
 );
 
 /** مراحل یک فرایند؛ مرحلهٔ فعلی با aria-current="step" و وضعیت هر مرحله برای صفحه‌خوان */
-export function Stepper({ steps, current, orientation = "horizontal", label, labels = {}, className }: StepperProps) {
+export function Stepper({ steps: stepsProp, current, orientation = "horizontal", label, labels = {}, className }: StepperProps) {
+  const steps = arr(stepsProp);
   const M = useMessages({ common: faCommon, stepper: faStepper });
   const { n } = useKashiLocale();
   label ??= M.stepper.label;

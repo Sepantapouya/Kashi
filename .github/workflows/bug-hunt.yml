@@ -1,0 +1,95 @@
+name: Bug hunt
+
+# شکار خودکار باگ، هر دوشنبه (tests/hunt): دادهٔ خراب به همهٔ کامپوننت‌ها، کلیک روی همهٔ صفحه‌ها و نشت حافظه.
+# نتیجه در یک issue با برچسب «bug hunt»: با یافتهٔ تازه باز یا به‌روز می‌شود و وقتی چیزی نماند خودش بسته می‌شود.
+# چیزی منتشر یا commit نمی‌کند، پس به سقف پلن رایگان Vercel و Cloudflare کاری ندارد؛ Actions هم برای مخزن عمومی رایگان است.
+on:
+  schedule:
+    - cron: "15 3 * * 1"
+  workflow_dispatch:
+    inputs:
+      seed:
+        description: "شمارهٔ شکار برای تکرار (خالی: همین هفته)"
+        required: false
+  # تغییر خود شکارچی پیش از ادغام یک بار اجرا می‌شود؛ بدون issue
+  pull_request:
+    paths:
+      - tests/hunt/**
+      - .github/workflows/bug-hunt.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bug-hunt-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  hunt:
+    name: Hunt
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build -w @kashi-ui/docs
+      - run: npx playwright install --with-deps chromium
+      # باگ‌هایی که عمداً کاشته شده‌اند باید پیدا شوند، وگرنه «پاک» بودن نتیجه معنایی ندارد
+      - name: The hunter finds planted bugs
+        run: npm run hunt:test
+      - name: Hunt
+        env:
+          SEED: ${{ inputs.seed }}
+        run: npm run hunt -- ${SEED:+--seed "$SEED"}
+      - name: Summary
+        if: always()
+        run: cat tests/hunt/results/report.md >> "$GITHUB_STEP_SUMMARY" || true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bug-hunt
+          path: tests/hunt/results
+          retention-days: 30
+          if-no-files-found: ignore
+
+  issue:
+    name: Report in an issue
+    needs: hunt
+    if: ${{ !cancelled() && github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v5
+        continue-on-error: true
+        with:
+          name: bug-hunt
+          path: results
+      - uses: actions/github-script@v7
+        env:
+          RESULT: ${{ needs.hunt.result }}
+        with:
+          script: |
+            const fs = require("fs"), { owner, repo } = context.repo, label = "bug hunt";
+            const run = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const read = (f) => fs.existsSync(`results/${f}`) ? fs.readFileSync(`results/${f}`, "utf8") : null;
+            const clean = process.env.RESULT === "success";
+            const open = (await github.rest.issues.listForRepo({ owner, repo, state: "open", labels: label, per_page: 10 })).data.find((i) => !i.pull_request);
+            const day = new Intl.DateTimeFormat("fa-IR", { dateStyle: "long", timeZone: "Asia/Tehran" }).format(new Date());
+            if (clean) {
+              if (!open) return core.info("پاک است و issue بازی نیست");
+              await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `شکار ${day} چیزی پیدا نکرد؛ بسته شد. [گزارش](${run})` });
+              return github.rest.issues.update({ owner, repo, issue_number: open.number, state: "closed", state_reason: "completed" });
+            }
+            // پیش از رسیدن به شکار شکست خورده (ساخت یا آزمون خود شکارچی)
+            const body = `${read("report.md") ?? "**شکار اجرا نشد.** ساخت پروژه یا آزمون خود شکارچی شکست خورده است."}\n\n[اجرا و فایل کامل گزارش](${run}) · ${day}`;
+            if (open) {
+              await github.rest.issues.update({ owner, repo, issue_number: open.number, body });
+              await github.rest.issues.createComment({ owner, repo, issue_number: open.number, body: `فهرست بالا با شکار ${day} به‌روز شد. [گزارش](${run})` });
+            } else await github.rest.issues.create({ owner, repo, title: "شکار خودکار باگ: یافته‌های تازه", labels: [label], body });

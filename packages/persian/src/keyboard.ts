@@ -15,7 +15,9 @@ const toEn = new Map<string, string>();
  */
 export function fixKeyboardLayout(text: string, to: "fa" | "en" = "fa"): string {
   const map = to === "fa" ? toFa : toEn;
-  return [...(text ?? "")].map((ch) => map.get(to === "fa" && ch !== "C" && ch !== "H" ? ch.toLowerCase() : ch) ?? ch).join("");
+  // Caps Lock روشن («SGHL») یعنی همهٔ حرف‌ها بزرگ‌اند، نه Shift؛ «H» آن‌جا «ا» است نه «آ»
+  const caps = to === "fa" && /[A-Z].*[A-Z]/.test(text ?? "") && !/[a-z]/.test(text ?? "");
+  return [...(text ?? "")].map((ch) => map.get(to === "fa" && (caps || (ch !== "C" && ch !== "H")) ? ch.toLowerCase() : ch) ?? ch).join("");
 }
 
 /**

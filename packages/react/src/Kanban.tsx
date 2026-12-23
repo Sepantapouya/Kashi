@@ -1,9 +1,9 @@
 "use client";
 
-import { useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { isRtl, useFlip } from "./dnd.js";
-import { headingTag, useIsomorphicLayoutEffect, type HeadingLevel } from "./utils.js";
+import { headingTag, useIsomorphicLayoutEffect, type HeadingLevel, arr } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { MoveMenu } from "./MoveMenu.js";
 import { faCommon, faKanban } from "@kashi-ui/persian";
@@ -60,7 +60,9 @@ const tr = (el: HTMLElement) => {
  * چپ و راست بین ستون‌ها (در راست‌به‌چپ، چپ یعنی ستون بعد)، فاصله برای رها کردن و Escape برای لغو.
  * کلیک یا لمس دستگیره (بدون کشیدن) منوی «یکی بالاتر، یکی پایین‌تر، انتقال به ستون…» را باز می‌کند (WCAG 2.5.7).
  */
-export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAdd, addLabel, headingLevel, "aria-label": ariaLabel, className }: KanbanProps<T>) {
+export function Kanban<T>({ columns: columnsProp, getId, getLabel, onChange, renderCard, onAdd, addLabel, headingLevel, "aria-label": ariaLabel, className }: KanbanProps<T>) {
+  // ستونی که items آن هنوز نرسیده، خالی است
+  const columns = arr(columnsProp).map((c) => (arr(c.items) === c.items ? c : { ...c, items: arr(c.items) }));
   const H = headingTag(headingLevel, 3);
   const M = useMessages({ common: faCommon, kanban: faKanban });
   const { n } = useKashiLocale();
@@ -172,6 +174,10 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
   const followRef = useRef(follow);
   followRef.current = follow;
 
+  // اگر وسط کشیدن صفحه عوض شود، شنونده‌های window برداشته می‌شوند و onChange پس از بسته شدن صدا نمی‌خورد
+  const detach = useRef<(() => void) | null>(null);
+  useEffect(() => () => detach.current?.(), []);
+
   // رویدادها روی window گوش داده می‌شوند، نه روی کارت: کارتی که به ستون دیگر می‌رود دوباره ساخته می‌شود و pointer capture از دست می‌رود
   const onPointerDown = (e: PointerEvent<HTMLElement>, item: T) => {
     if (e.button !== 0 || drag.current) return;
@@ -202,6 +208,12 @@ export function Kanban<T>({ columns, getId, getLabel, onChange, renderCard, onAd
     window.addEventListener("pointermove", move, { passive: false });
     window.addEventListener("pointerup", up);
     window.addEventListener("pointercancel", onCancel);
+    detach.current = () => {
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerup", up);
+      window.removeEventListener("pointercancel", onCancel);
+      drag.current = null;
+    };
   };
 
   const onKeyDown = (e: KeyboardEvent<HTMLButtonElement>, item: T) => {

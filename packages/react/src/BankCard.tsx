@@ -53,7 +53,7 @@ export const BankCard = forwardRef<HTMLElement, BankCardProps>(function BankCard
   const shownRaw = masked && raw.length === 16 ? `${raw.slice(0, 6)}******${raw.slice(12)}` : raw;
   const grouped = shownRaw.replace(/(.{4})(?=.)/g, "$1 ");
   const pad = (n: number) => String(n).padStart(2, "0");
-  const exp = typeof expiry === "object" ? `${pad(expiry.year % 100)}/${pad(expiry.month)}` : expiry;
+  const exp = expiry && typeof expiry === "object" ? `${pad(expiry.year % 100)}/${pad(expiry.month)}` : expiry;
   const d = (s: string) => (digits === "fa" ? toFaDigits(s) : s);
   const spokenNumber = masked ? M.bankCard.endingIn(d(raw.slice(-4))) : d(formatCardNumber(raw));
   const color = detected ? COLORS[detected.slug] : undefined;

@@ -1,7 +1,7 @@
 // چرخ انتخاب: عمومی، تاریخ شمسی و ساعت. همان الگوی React: هر ستون یک spinbutton
 import { formatTime, fromISODate, jalaliMonthLength, parseTime, toGregorian, toISODate, toJalali } from "@kashi-ui/persian";
 import { bool, calendarNames, define, emit, esc, HTMLBase, msg, num, syncHidden } from "./base.js";
-import { jsonAttr, numAttr, reduced } from "./parts.js";
+import { jsonAttr, numAttr, reduced, toDate, toList } from "./parts.js";
 
 export interface WheelOption {
   value: string;
@@ -152,7 +152,7 @@ export class KashiWheelPicker extends Wheels {
     return this.data ?? jsonAttr<WheelColumn[]>(this, "columns", []);
   }
   set columns(v: WheelColumn[]) {
-    this.data = Array.isArray(v) ? v : [];
+    this.data = toList(v);
     if (this.isConnected) this.render();
   }
   get value(): Values {
@@ -193,7 +193,7 @@ export class KashiDateWheelPicker extends Wheels {
   }
   private bounds() {
     const today = toJalali(new Date());
-    return [fromISODate(this.getAttribute("min") ?? "") ?? toGregorian(today.jy - 100, 1, 1), fromISODate(this.getAttribute("max") ?? "") ?? toGregorian(today.jy + 10, 12, 29)];
+    return [toDate(this.getAttribute("min")) ?? toGregorian(today.jy - 100, 1, 1), toDate(this.getAttribute("max")) ?? toGregorian(today.jy + 10, 12, 29)];
   }
   private clamp(d: Date) {
     const [lo, hi] = this.bounds();
@@ -203,7 +203,7 @@ export class KashiDateWheelPicker extends Wheels {
     return this.getAttribute("label") ?? msg().wheel.date;
   }
   protected current(): Values {
-    const j = toJalali(this.clamp(fromISODate(this.value) ?? new Date()));
+    const j = toJalali(this.clamp(toDate(this.value) ?? new Date()));
     return { day: String(j.jd), month: String(j.jm), year: String(j.jy) };
   }
   protected cols() {
@@ -224,7 +224,7 @@ export class KashiDateWheelPicker extends Wheels {
   }
   protected render(first = false) {
     super.render(first);
-    syncHidden(this, this.getAttribute("name"), fromISODate(this.value) ? this.value : "");
+    syncHidden(this, this.getAttribute("name"), toDate(this.value) ? this.value : "");
   }
 }
 

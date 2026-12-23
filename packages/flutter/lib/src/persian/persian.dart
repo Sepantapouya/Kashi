@@ -169,6 +169,8 @@ const iranFixedHolidays = {
 
 /// The holiday's name, `'جمعه'` for Fridays, or null.
 String? iranHoliday(DateTime date, {Map<String, String> extra = const {}, bool friday = true}) {
+  // outside the calendar, such as the `0001-01-01` some servers send for "no date": no holiday, not an exception
+  if (date.year < 562 || date.year > 3797) return null;
   final j = toJalali(date);
   final iso = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
   return extra[iso] ?? extra['${j.month}-${j.day}'] ?? iranFixedHolidays['${j.month}-${j.day}'] ?? (friday && jalaliWeekday(date) == 6 ? 'جمعه' : null);
@@ -277,7 +279,8 @@ int _mod97(String s) {
 
 /// Iranian IBAN (شبا): IR + 24 digits with ISO 13616 check digits.
 bool isValidIban(String value) {
-  final raw = toEnDigits(value).toUpperCase().replaceAll(RegExp(r'[\s-]'), '');
+  // Invisible characters (ZWNJ, direction marks) come along when an IBAN is copied from a Persian page or messenger
+  final raw = toEnDigits(value).toUpperCase().replaceAll(RegExp(r'[\s\u061c\u200b-\u200f\u202a-\u202e\u2066-\u2069-]'), '');
   final d = raw.startsWith('IR') ? raw.substring(2) : raw;
   if (!RegExp(r'^\d{24}$').hasMatch(d)) return false;
   return _mod97('${d.substring(2)}1827${d.substring(0, 2)}') == 1;

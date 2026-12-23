@@ -1,4 +1,4 @@
-import { formatNumber, toFaDigits } from "./digits.js";
+import { formatNumber } from "./digits.js";
 
 export interface FormatMoneyOptions {
   /** واحد نمایش @default "toman" */
@@ -45,8 +45,8 @@ export function formatMoney(amount: number, { unit = "toman", from = "toman", co
     const scale = allowed[i];
     if (scale) {
       const v = Math.round((n / scale[0]) * 100) / 100;
-      const text = String(v).replace(".", digits === "fa" ? "٫" : ".");
-      body = `${digits === "fa" ? toFaDigits(text) : text} ${en ? SCALES_EN[scale[1]] : scale[1]}`;
+      // با جداکنندهٔ هزارگان: «۱٬۲۳۴٫۵ همت»، نه «۱۲۳۴٫۵»
+      body = `${formatNumber(v, { digits })} ${en ? SCALES_EN[scale[1]] : scale[1]}`;
       if (scale[1] === "همت") unitText = ""; // همت خودش یعنی هزار میلیارد تومان
     }
   }

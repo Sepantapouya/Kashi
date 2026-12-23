@@ -5,7 +5,7 @@ import { faCommon, faTransfer, persianMatch } from "@kashi-ui/persian";
 import { highlight } from "./Combobox.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
-import { useHeldFocus } from "./utils.js";
+import { useHeldFocus, arr } from "./utils.js";
 
 export interface TransferItem {
   key: string;
@@ -72,17 +72,18 @@ const fresh = (): Side => ({ selected: new Set(), active: null, anchor: null, qu
  * دوبار کلیک روی یک مورد آن را منتقل می‌کند. جستجوی هر فهرست «علي» و «علی» را یکی می‌داند.
  */
 export function TransferList({
-  items, value, defaultValue = [], onChange, titles, searchable = true, showMoveAll = false, height, disabled, renderItem,
+  items: itemsProp, value, defaultValue = [], onChange, titles, searchable = true, showMoveAll = false, height, disabled, renderItem,
   emptyMessage, name, id, className, "aria-label": ariaLabel,
 }: TransferListProps) {
+  const items = arr(itemsProp);
   const M = useMessages({ transfer: faTransfer, common: faCommon });
   const root = useHeldFocus<HTMLDivElement>();
   const { n: N } = useKashiLocale();
-  const [sourceTitle, targetTitle] = titles ?? [M.transfer.source, M.transfer.target];
+  const sourceTitle = titles?.[0] ?? M.transfer.source, targetTitle = titles?.[1] ?? M.transfer.target;
   emptyMessage ??= M.transfer.empty;
   const auto = useId();
   const base = id ?? auto;
-  const [inner, setInner] = useState(defaultValue);
+  const [inner, setInner] = useState(() => arr(defaultValue));
   const target = value ?? inner;
   const [sides, setSides] = useState<[Side, Side]>(() => [fresh(), fresh()]);
   const [announce, setAnnounce] = useState("");

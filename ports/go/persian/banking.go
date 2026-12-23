@@ -59,7 +59,8 @@ func FormatCardNumber(value string) string { return group4(first(OnlyDigits(valu
 // IBANDigits ۲۴ رقم شبا بدون IR.
 func IBANDigits(value string) string { return first(OnlyDigits(value), 24) }
 
-var ibanStrip = regexp.MustCompile(`[` + wsClass + `-]`)
+// نویسه‌های نامرئی همراه شبای کپی‌شده از صفحهٔ فارسی یا پیام‌رسان می‌آیند
+var ibanStrip = regexp.MustCompile(`[` + wsClass + `\x{061c}\x{200b}-\x{200f}\x{202a}-\x{202e}\x{2066}-\x{2069}-]`)
 var ibanBody = regexp.MustCompile(`^[0-9]{24}$`)
 
 // IsValidIBAN شبا (IBAN ایران): IR + ۲۴ رقم با رقم‌های کنترل ISO 13616. «IR» اختیاری است.

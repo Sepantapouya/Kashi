@@ -1,6 +1,6 @@
 import { normalizePersian, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, uid, showModal } from "./base.js";
-import { closeMoveMenu, moveMenu } from "./parts.js";
+import { closeMoveMenu, moveMenu, numAttr, toList } from "./parts.js";
 
 const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCase();
 const items = (menu: Element) => [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])')];
@@ -48,7 +48,7 @@ export class KashiCommandPalette extends HTMLBase {
     return this.list ?? [];
   }
   set items(v: CommandItem[]) {
-    this.list = [...v];
+    this.list = toList(v);
     if (this.dialog?.open) this.paint();
   }
 
@@ -365,11 +365,11 @@ export class KashiCarousel extends HTMLBase {
     return this.getAttribute("effect") === "fade";
   }
   private get perView() {
-    return this.fade ? 1 : Math.max(1, Number(this.getAttribute("per-view")) || 1);
+    return this.fade ? 1 : Math.max(1, numAttr(this, "per-view", 1));
   }
   private get interval() {
     if (!this.hasAttribute("autoplay")) return 0;
-    const v = Number(this.getAttribute("autoplay"));
+    const v = numAttr(this, "autoplay", 0);
     return v > 0 ? v : 5000;
   }
   private get slides() {
@@ -635,7 +635,7 @@ export class KashiTreeView extends HTMLBase {
     return this.nodes ?? [];
   }
   set items(v: TreeNode[]) {
-    this.nodes = v;
+    this.nodes = toList(v);
     if (this.built) this.render();
   }
   /** شناسهٔ گرهٔ انتخاب‌شده */
@@ -776,7 +776,7 @@ export class KashiTour extends HTMLBase {
     return this.list ?? [];
   }
   set steps(v: TourStep[]) {
-    this.list = [...v];
+    this.list = toList(v);
   }
 
   /** شروع تور از مرحلهٔ اول */
@@ -880,6 +880,8 @@ export class KashiSplitter extends HTMLBase {
   static observedAttributes = ["size", "min", "max", "orientation", "label", "height"];
   private current = 40;
   private built = false;
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private given: number | null = null;
   private press: { x: number; y: number; moved: boolean } | null = null;
   private dragging = false;
 
@@ -887,6 +889,7 @@ export class KashiSplitter extends HTMLBase {
     afterParse(() => {
       if (!this.isConnected || this.built) return;
       this.current = this.num("size", 40);
+      if (this.given !== null) this.set(this.given, false);
       this.build();
     });
   }
@@ -900,6 +903,7 @@ export class KashiSplitter extends HTMLBase {
     return this.current;
   }
   set value(v: number) {
+    this.given = v;
     this.set(v, false);
   }
   private num(a: string, d: number) {
@@ -989,6 +993,7 @@ export class KashiSplitter extends HTMLBase {
   }
 
   private set(p: number, fire = true) {
+    if (!Number.isFinite(Number(p))) p = this.num("size", 40);
     const v = Math.round(Math.min(this.num("max", 85), Math.max(this.num("min", 15), p)) * 10) / 10;
     const changed = v !== this.current;
     this.current = v;

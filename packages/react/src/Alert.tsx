@@ -44,7 +44,7 @@ export const Alert = forwardRef<HTMLDivElement, AlertProps>(function Alert(
 ) {
   const M = useMessages({ alert: faAlert });
   closeLabel ??= M.alert.close;
-  const Icon = ICONS[tone];
+  const Icon = ICONS[tone] ?? ICONS.info;
   return (
     <div
       ref={ref}

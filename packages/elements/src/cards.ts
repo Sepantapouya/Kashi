@@ -121,7 +121,7 @@ export class KashiReceipt extends HTMLBase {
     if (ref) rows.push([esc(R.reference), `<span dir="ltr">${esc(n(ref))}</span>`]);
     if (card) rows.push([esc(R.card), `<span class="k-receipt__card"><span dir="ltr" aria-label="${esc(`${bank ? bankName(bank, locale) : R.card} ${M.bankCard.endingIn(n(card.slice(-4)))}`)}">${esc(n(`${card.slice(0, 4)}-${card.slice(4, 6)}**-****-${card.slice(-4)}`))}</span></span>`]);
     if (date) rows.push([esc(R.date), esc(`${formatJalali(date, { style: "long", digits, locale })}${M.common.list}${R.at(n(formatTime({ hours: date.getHours(), minutes: date.getMinutes() })))}`)]);
-    for (const [k, v] of jsonAttr<[string, string][]>(this, "rows", [])) rows.push([esc(k), esc(v)]);
+    for (const [k, v] of jsonAttr<[string, string][]>(this, "rows", []).filter(Array.isArray)) rows.push([esc(k), esc(v)]);
     const root = this.root!;
     root.className = "k-receipt";
     root.dataset.status = status;
@@ -144,10 +144,7 @@ export class KashiReceipt extends HTMLBase {
 // ---------- کاشی تاریخ ----------
 const gregFa = new Intl.DateTimeFormat("fa-IR-u-ca-gregory-nu-arabext", { day: "numeric", month: "long", year: "numeric" });
 const gregEn = new Intl.DateTimeFormat("en-US", { day: "numeric", month: "long", year: "numeric" });
-const parseDay = (v: string | null) => {
-  const m = v?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : toDate(v);
-};
+const parseDay = (v: string | null) => toDate(v);
 
 /** کاشی تاریخ شمسی به شکل برگ تقویم: date (ISO)، مناسبت تعطیل رسمی (holidays="false" بدون آن)، معادل میلادی (gregorian="false") و size */
 export class KashiDateTile extends HTMLBase {

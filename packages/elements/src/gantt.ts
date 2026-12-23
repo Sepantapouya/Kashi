@@ -18,7 +18,7 @@ interface Task { id: string; name: string; start: Date; end: Date; progress: num
 
 const DAY = 86400000;
 /** YYYY-MM-DD به وقت محلی (نه UTC)، تا روز در هیچ منطقهٔ زمانی جابه‌جا نشود */
-const dt = (v: unknown) => (typeof v === "string" && /^\d{4}-\d{2}-\d{2}$/.test(v) ? new Date(+v.slice(0, 4), +v.slice(5, 7) - 1, +v.slice(8, 10)) : toDate(v));
+const dt = toDate;
 const mid = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const add = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const diff = (a: Date, b: Date) => Math.round((mid(b).getTime() - mid(a).getTime()) / DAY);

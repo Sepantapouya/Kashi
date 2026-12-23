@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
@@ -35,7 +36,7 @@ type Flat = TreeFlatRow;
  * ردیف‌های قابل‌مشاهدهٔ درخت به ترتیب (فقط زیرشاخه‌های گره‌های باز)، برای پیمایش با کیبورد.
  * TreeView و TreeSelect هر دو از همین استفاده می‌کنند؛ children می‌تواند زیرشاخه‌های بارگذاری‌شده را هم برگرداند.
  */
-export function flattenTree<N extends TreeNode>(items: N[], expanded: readonly string[], children: (node: N) => N[] | undefined = (n) => n.children as N[] | undefined): TreeFlatRow<N>[] {
+export function flattenTree<N extends TreeNode>(items: N[], expanded: readonly string[], children: (node: N) => N[] | undefined = (n) => n.children && (arr(n.children) as N[])): TreeFlatRow<N>[] {
   const out: TreeFlatRow<N>[] = [];
   const open = new Set(expanded);
   const walk = (nodes: N[], level: number, parent: string | null) => {
@@ -50,7 +51,7 @@ export function flattenTree<N extends TreeNode>(items: N[], expanded: readonly s
 }
 
 /** گرهٔ یک شناسه در کل درخت */
-export function findTreeNode<N extends TreeNode>(items: N[], id: string, children: (node: N) => N[] | undefined = (n) => n.children as N[] | undefined): N | null {
+export function findTreeNode<N extends TreeNode>(items: N[], id: string, children: (node: N) => N[] | undefined = (n) => n.children && (arr(n.children) as N[])): N | null {
   for (const n of items) {
     if (n.id === id) return n;
     const c = children(n);
@@ -70,9 +71,10 @@ export const treeArrowKeys = (el: Element) => {
  * درخت پوشه‌ها یا دسته‌بندی‌ها با الگوی Tree در WAI-ARIA:
  * ↑↓ حرکت، → و ← (در RTL برعکس) باز و بسته کردن، Home/End، Enter یا Space انتخاب.
  */
-export function TreeView({ items, selected, defaultSelected = null, onSelect, expanded, defaultExpanded = [], onExpandedChange, "aria-label": ariaLabel, className }: TreeViewProps) {
+export function TreeView({ items: itemsProp, selected, defaultSelected = null, onSelect, expanded, defaultExpanded = [], onExpandedChange, "aria-label": ariaLabel, className }: TreeViewProps) {
+  const items = arr(itemsProp);
   const [innerSel, setInnerSel] = useState(defaultSelected);
-  const [innerExp, setInnerExp] = useState(defaultExpanded);
+  const [innerExp, setInnerExp] = useState(() => arr(defaultExpanded));
   const sel = selected !== undefined ? selected : innerSel;
   const exp = expanded ?? innerExp;
   const [focusId, setFocusId] = useState<string | null>(null);
@@ -102,7 +104,7 @@ export function TreeView({ items, selected, defaultSelected = null, onSelect, ex
     const v = visible[i];
     if (!v) return;
     const { inKey, outKey } = treeArrowKeys(e.currentTarget);
-    const hasKids = !!v.node.children?.length;
+    const hasKids = !!arr(v.node.children).length;
     const open = exp.includes(v.node.id);
     let handled = true;
     if (e.key === "ArrowDown") visible[i + 1] && focus(visible[i + 1].node.id);
@@ -111,7 +113,7 @@ export function TreeView({ items, selected, defaultSelected = null, onSelect, ex
     else if (e.key === "End") focus(visible[visible.length - 1].node.id);
     else if (e.key === inKey) {
       if (hasKids && !open) toggle(v.node.id, true);
-      else if (hasKids) focus(v.node.children![0].id);
+      else if (hasKids) focus(arr(v.node.children)[0].id);
     } else if (e.key === outKey) {
       if (hasKids && open) toggle(v.node.id, false);
       else if (v.parent) focus(v.parent);
@@ -122,7 +124,7 @@ export function TreeView({ items, selected, defaultSelected = null, onSelect, ex
 
   const render = (nodes: TreeNode[], level: number): ReactNode =>
     nodes.map((n) => {
-      const hasKids = !!n.children?.length;
+      const hasKids = !!arr(n.children).length;
       const open = exp.includes(n.id);
       return (
         <li
@@ -152,7 +154,7 @@ export function TreeView({ items, selected, defaultSelected = null, onSelect, ex
             <span className="k-tree__label">{n.label}</span>
             {n.meta && <span className="k-tree__meta">{n.meta}</span>}
           </div>
-          {hasKids && open && <ul role="group">{render(n.children!, level + 1)}</ul>}
+          {hasKids && open && <ul role="group">{render(arr(n.children), level + 1)}</ul>}
         </li>
       );
     });

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
+import { finite } from "./utils.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faCountdown } from "@kashi-ui/persian";
@@ -31,14 +32,14 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", digits, 
   digits ??= D;
   const { days = M.countdown.days, hours = M.countdown.hours, minutes = M.countdown.minutes, seconds: secLabel = M.countdown.seconds } = labels;
   // سرور با ساعت خودش می‌شمارد؛ اختلاف چند ثانیه‌ای با مرورگر خطای hydrate نیست و تیک بعدی درستش می‌کند
-  const end = useRef(to?.getTime() ?? Date.now() + (seconds ?? 0) * 1000);
+  const end = useRef(to?.getTime() ?? Date.now() + finite(seconds ?? 0) * 1000);
   // تاریخ نامعتبر (NaN) صفر حساب می‌شود، نه «NaN» روی صفحه
   const secondsLeft = () => Math.max(0, Math.ceil((end.current - Date.now()) / 1000)) || 0;
   const [left, setLeft] = useState(secondsLeft);
   const done = useRef(false);
 
   useEffect(() => {
-    end.current = to?.getTime() ?? Date.now() + (seconds ?? 0) * 1000;
+    end.current = to?.getTime() ?? Date.now() + finite(seconds ?? 0) * 1000;
     done.current = false;
     const tick = () => {
       const s = secondsLeft();

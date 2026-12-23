@@ -5,9 +5,13 @@ export interface Time {
   minutes: number;
 }
 
-// «۲:۳۰ بعدازظهر»، «۵ ب.ظ» و «9 pm» ← بعد از ظهر؛ «۹ صبح» و «ق.ظ» ← پیش از ظهر. «شب» دوپهلوست (۲ شب، ۱۱ شب) و حساب نمی‌شود.
+// «۲:۳۰ بعدازظهر»، «۵ ب.ظ» و «9 pm» ← بعد از ظهر؛ «۹ صبح» و «ق.ظ» ← پیش از ظهر. «شب» و «ظهر» با ساعتشان معنا می‌گیرند (NIGHT و NOON).
 const PM = /ب[\s.\u200c]*ظ|بعد[\s\u200c]*از[\s\u200c]*ظهر|عصر|(?<![a-z])p\.?\s?m(?![a-z])\.?/i;
 const AM = /ق[\s.\u200c]*ظ|قبل[\s\u200c]*از[\s\u200c]*ظهر|صبح|(?<![a-z])a\.?\s?m(?![a-z])\.?/i;
+
+// «۱۲ شب» نیمه‌شب است، «۷ شب» تا «۱۱ شب» بعد از ظهر و «۲ شب» همان ۰۲:۰۰؛ «۱ ظهر» تا «۳ ظهر» بعد از ظهر. پیش‌تر «۱۲ شب» ظهر خوانده می‌شد.
+const NIGHT = /شب/;
+const NOON = /ظهر/;
 
 /** «۹:۵»، «0930»، «21:45» یا «۲:۳۰ بعدازظهر» → { hours, minutes }؛ نامعتبر → null */
 export function parseTime(value: string): Time | null {
@@ -27,7 +31,10 @@ export function parseTime(value: string): Time | null {
   if (pm || am) {
     if (h < 1 || h > 12) return null; // «۱۵ بعدازظهر» یا «۰ صبح» معنا ندارد
     h = pm ? (h % 12) + 12 : h % 12;
-  }
+  } else if (NIGHT.test(s)) {
+    if (h === 12) h = 0;
+    else if (h >= 6 && h < 12) h += 12;
+  } else if (NOON.test(s) && h >= 1 && h <= 3) h += 12;
   return h >= 0 && h < 24 && m >= 0 && m < 60 ? { hours: h, minutes: m } : null;
 }
 

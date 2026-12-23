@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { defaultFilter, highlight, type ComboboxOption } from "./Combobox.js";
@@ -39,9 +40,10 @@ export interface CommandPaletteProps {
  * پنجره روی <dialog> بومی است (تلهٔ فوکوس و Esc) و فهرست با الگوی combobox/listbox پیمایش می‌شود.
  */
 export function CommandPalette({
-  open, onOpenChange, items, shortcut = true, placeholder, emptyMessage,
+  open, onOpenChange, items: itemsProp, shortcut = true, placeholder, emptyMessage,
   labels = {}, className,
 }: CommandPaletteProps) {
+  const items = arr(itemsProp);
   const M = useMessages({ command: faCommand, common: faCommon });
   const { n: N } = useKashiLocale();
   placeholder ??= M.command.placeholder;

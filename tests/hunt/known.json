@@ -1,0 +1,9 @@
+{
+  "react/CardTitle.as": "نام تگ است، نه داده؛ مقدار نامعتبر خطای خود React است و TypeScript آن را می‌گیرد",
+  "react/PersianInput.kind": "prop اجباری که نوع ورودی را تعیین می‌کند؛ بدون آن کامپوننتی نیست که ساخته شود",
+  "react/Carousel.label": "نام دسترس‌پذیری اجباری در کد است، نه دادهٔ سرور",
+  "react/InlineEdit.label": "نام دسترس‌پذیری اجباری در کد است، نه دادهٔ سرور",
+  "react/LineChart.title": "عنوان اجباری در کد است، نه دادهٔ سرور",
+  "react/SortableList.items[].t": "متن را getLabel نمونه می‌سازد، نه کاشی",
+  "element/kashi-json-viewer text: json → Infinity": "JSON.parse(\"1e309\") خودش Infinity است و نمایشگر همان مقدار را نشان می‌دهد"
+}

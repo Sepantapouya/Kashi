@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { useIsomorphicLayoutEffect, arr } from "./utils.js";
 import { toFaDigits } from "@kashi-ui/persian";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTour } from "@kashi-ui/persian";
@@ -26,7 +26,8 @@ export interface TourProps {
  * راهنمای قدم‌به‌قدم برای آشنایی با محصول: بخش هر مرحله روشن و بقیه کم‌رنگ می‌شود.
  * Esc می‌بندد، ←→ بین مرحله‌ها و فوکوس پس از پایان به جای قبلی برمی‌گردد.
  */
-export function Tour({ steps, open, onOpenChange, onFinish, labels = {} }: TourProps) {
+export function Tour({ steps: stepsProp, open, onOpenChange, onFinish, labels = {} }: TourProps) {
+  const steps = arr(stepsProp);
   const id = useId();
   const M = useMessages({ common: faCommon, tour: faTour });
   const { n: N } = useKashiLocale();

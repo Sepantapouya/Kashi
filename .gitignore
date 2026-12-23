@@ -40,3 +40,4 @@ packages/*/sbom.spdx.json
 
 # نسخهٔ انگلیسی صفحه‌ها در dev و build از src و i18n/en.json ساخته می‌شود (apps/docs/i18n/generate.mjs)
 apps/docs/.en-src
+tests/hunt/results/

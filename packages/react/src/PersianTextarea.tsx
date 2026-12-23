@@ -31,7 +31,7 @@ export const PersianTextarea = forwardRef<HTMLTextAreaElement, PersianTextareaPr
   const M = useMessages({ common: faCommon, textFix: faTextFix });
   const { n } = useKashiLocale();
   const { fix = M.textFix.fix, clean = M.textFix.clean } = labels;
-  const [inner, setInner] = useState(defaultValue);
+  const [inner, setInner] = useState(defaultValue ?? "");
   const current = value ?? inner;
   const result = useMemo(() => fixPersianText(current, { digits: fixDigits }), [current, fixDigits]);
   // دکمهٔ «اصلاح» پس از زدن می‌رود؛ فوکوس به متن برمی‌گردد

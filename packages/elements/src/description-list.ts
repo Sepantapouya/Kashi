@@ -1,3 +1,4 @@
+import { numAttr, toList } from "./parts.js";
 import { afterParse, define, emit, esc, HTMLBase, ICONS, msg, uid } from "./base.js";
 
 export interface DescriptionItem {
@@ -55,7 +56,7 @@ export class KashiDescriptionList extends HTMLBase {
     return (this.rows ?? []).map((r) => ({ label: r.label, value: r.text, span: r.span, copyable: r.copy ?? undefined, hint: r.hint ?? undefined }));
   }
   set items(list: DescriptionItem[]) {
-    this.rows = list.map((it) => {
+    this.rows = toList<DescriptionItem>(list).map((it) => {
       let nodes: Node[] | null = null;
       if (it.html !== undefined && typeof document !== "undefined") {
         const t = document.createElement("template");
@@ -82,7 +83,7 @@ export class KashiDescriptionList extends HTMLBase {
 
   private render() {
     const M = msg().descriptionList;
-    const cols = Math.max(1, Math.floor(Number(this.getAttribute("columns")) || 2));
+    const cols = Math.max(1, Math.floor(numAttr(this, "columns", 0) || 2));
     const heading = this.getAttribute("heading");
     const variant = this.getAttribute("variant");
     const size = this.getAttribute("size");

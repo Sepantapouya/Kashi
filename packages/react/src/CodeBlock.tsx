@@ -60,7 +60,8 @@ const Wrap = () => (
 );
 
 /** نمایش کد در پاسخ دستیار یا مستندات: همیشه چپ‌به‌راست، با برچسب زبان، دکمهٔ کپی و شکستن خط */
-export function CodeBlock({ code, language, filename, lineNumbers, highlightLines = [], wrap: wrapDefault = false, highlight = true, maxHeight, className }: CodeBlockProps) {
+export function CodeBlock({ code: codeProp, language, filename, lineNumbers, highlightLines = [], wrap: wrapDefault = false, highlight = true, maxHeight, className }: CodeBlockProps) {
+  const code = codeProp ?? ""; // هنوز نرسیده
   const M = useMessages({ codeBlock: faCodeBlock });
   const { n } = useKashiLocale();
   const B = M.codeBlock;

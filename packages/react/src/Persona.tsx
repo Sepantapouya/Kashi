@@ -28,6 +28,7 @@ export interface PersonaProps {
 
 /** آواتار کنار نام، سمت و وضعیت؛ برای ردیف جدول، سرصفحهٔ پروفایل و انتخاب شخص. صفحه‌خوان نام را یک بار می‌خواند */
 export function Persona({ name, secondary, tertiary, src, status, color = "auto", size = "md", vertical, href, linkAs, className }: PersonaProps) {
+  name ??= "";
   const M = useMessages({ avatar: faAvatar });
   const Tag: ElementType = href ? (linkAs ?? "a") : "span";
   return (

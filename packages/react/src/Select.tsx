@@ -6,7 +6,7 @@ import {
 } from "react";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
-import { useIsomorphicLayoutEffect, openAsSheet } from "./utils.js";
+import { useIsomorphicLayoutEffect, openAsSheet, arr } from "./utils.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 import { normalizePersian } from "@kashi-ui/persian";
@@ -70,9 +70,10 @@ const Check = () => (
  * برای انتخاب‌گر سیستم، native بدهید.
  */
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(
-  { label, hint, error, placeholder, options, size = "md", id, required, className, fieldClassName, children, native = false, readOnly, loading, emptyMessage, "aria-describedby": extra, ...rest },
+  { label, hint, error, placeholder, options: optionsProp, size = "md", id, required, className, fieldClassName, children, native = false, readOnly, loading, emptyMessage, "aria-describedby": extra, ...rest },
   ref,
 ) {
+  const options = arr(optionsProp);
   const autoId = useId();
   const selectId = id ?? autoId;
   const placeholderSelected = placeholder !== undefined && rest.value === undefined && rest.defaultValue === undefined;

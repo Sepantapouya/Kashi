@@ -571,12 +571,13 @@ function tokens(code: string, language = ""): [string, string][] {
   if (last < code.length) out.push(["", code.slice(last)]);
   return out;
 }
-const lineSet = (v: string | null) => {
+/** «2,4-6» ← شمارهٔ خط‌ها؛ تا آخرین خط کد، وگرنه «1-99999999999» صفحه را قفل می‌کرد */
+const lineSet = (v: string | null, last: number) => {
   const s = new Set<number>();
   for (const part of (v ?? "").split(/[\s,]+/)) {
     const [a, b] = part.split("-").map(Number);
     if (!a) continue;
-    for (let i = a; i <= (b || a); i++) s.add(i);
+    for (let i = Math.max(1, a); i <= Math.min(b || a, last); i++) s.add(i);
   }
   return s;
 };
@@ -657,7 +658,7 @@ export class KashiCodeBlock extends HTMLBase {
     const lang_ = this.getAttribute("language") ?? "";
     const title = this.getAttribute("filename") ?? lang_;
     const numbers = bool(this, "line-numbers");
-    const marked = lineSet(this.getAttribute("highlight-lines"));
+    const marked = lineSet(this.getAttribute("highlight-lines"), text.split("\n").length);
     const parts = this.getAttribute("highlight") === "false" ? ([["", text]] as [string, string][]) : tokens(text, lang_);
     const lines: string[] = [""];
     for (const [cls, t] of parts) {

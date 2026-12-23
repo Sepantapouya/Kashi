@@ -3,7 +3,7 @@ import {
   persianFilter, searchEmoji, toGregorian, toISODate, toJalali, type EmojiCategory, type EmojiItem,
 } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
-import { jsonAttr } from "./parts.js";
+import { jsonAttr, toList } from "./parts.js";
 
 // ---------- Mention ----------
 
@@ -56,7 +56,7 @@ export class KashiMentionInput extends HTMLBase {
     return this.opts;
   }
   set options(v) {
-    this.opts = v;
+    this.opts = toList(v);
   }
   get value() {
     return this.area?.value ?? this.initial;
@@ -211,7 +211,7 @@ export class KashiEmojiPicker extends HTMLBase {
     return this.custom ?? emojiList();
   }
   set items(v: EmojiItem[]) {
-    this.custom = v;
+    this.custom = toList(v);
     if (this.built) this.render();
   }
   private cats(): EmojiCategory[] {
@@ -480,7 +480,7 @@ export class KashiEventCalendar extends HTMLBase {
     return this.data ?? jsonAttr<CalendarEventData[]>(this, "events", []);
   }
   set events(v: CalendarEventData[]) {
-    this.data = v;
+    this.data = toList(v);
     if (this.built) this.render();
   }
   private now = () => parseWhen(this.getAttribute("now") ?? undefined) ?? new Date();
@@ -657,7 +657,7 @@ export class KashiDiffViewer extends HTMLBase {
     return this.a;
   }
   set oldText(v: string) {
-    this.a = v;
+    this.a = String(v ?? "");
     this.opened.clear();
     if (this.built) this.render();
   }
@@ -666,7 +666,7 @@ export class KashiDiffViewer extends HTMLBase {
     return this.b;
   }
   set newText(v: string) {
-    this.b = v;
+    this.b = String(v ?? "");
     this.opened.clear();
     if (this.built) this.render();
   }

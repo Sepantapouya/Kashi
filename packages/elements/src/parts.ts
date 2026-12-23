@@ -29,16 +29,16 @@ export const hasContent = (nodes: Node[]) => nodes.some((n) => n.nodeType === 1 
  */
 export function shaped<T>(v: unknown, fallback: T): T {
   if (v === undefined || v === null) return fallback;
-  if (Array.isArray(fallback)) return (Array.isArray(v) ? v : fallback) as T;
+  // خانهٔ خالی فهرست (null در پاسخ سرور) کنار گذاشته می‌شود؛ پیش‌تر «Cannot read properties of null» کل عنصر را خالی می‌کرد
+  if (Array.isArray(fallback)) return (Array.isArray(v) ? (v.some((x) => x == null) ? v.filter((x) => x != null) : v) : fallback) as T;
   if (fallback === null || typeof fallback === "object") return (typeof v === "object" && !Array.isArray(v) ? v : fallback) as T;
   return (typeof v === typeof fallback ? v : fallback) as T;
 }
 
 /** فهرست از مقدار JavaScript: آرایه یا هر iterable؛ عدد، شیء یا null فهرست خالی (پیش‌تر «is not iterable» می‌داد) */
 export function toList<T>(v: unknown): T[] {
-  if (Array.isArray(v)) return [...v] as T[];
-  if (v && typeof v === "object" && Symbol.iterator in v) return [...(v as Iterable<T>)];
-  return [];
+  // خانه‌های null و undefined هم کنار می‌روند
+  return v && typeof v === "object" && Symbol.iterator in v ? [...(v as Iterable<T>)].filter((x) => x != null) : [];
 }
 
 /** ویژگی JSON؛ اگر نامعتبر بود یا شکلش با fallback نمی‌خواند، fallback */

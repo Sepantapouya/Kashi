@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useMemo, useRef, useState, type KeyboardE
 import { normalizePersian, persianMatch, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
-import { mergeRefs } from "./utils.js";
+import { mergeRefs, arr } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCombobox, faCommon } from "@kashi-ui/persian";
 
@@ -85,12 +85,13 @@ export interface ComboboxProps {
  */
 export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Combobox(
   {
-    label, hint, error, options, value, defaultValue = null, onChange, onInputChange, placeholder, filter = defaultFilter,
+    label, hint, error, options: optionsProp, value, defaultValue = null, onChange, onInputChange, placeholder, filter = defaultFilter,
     emptyMessage, loading, required, disabled, readOnly, name, id, className,
     resultsLabel,
   },
   ref,
 ) {
+  const options = arr(optionsProp);
   const M = useMessages({ combobox: faCombobox, common: faCommon });
   const { n: N } = useKashiLocale();
   emptyMessage ??= M.common.noResults;

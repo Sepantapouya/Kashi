@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useId, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
@@ -71,7 +72,8 @@ function Item({ item, collapsed }: { item: SideNavItem; collapsed?: boolean }) {
 }
 
 /** ناوبری کناری پنل مدیریت با گروه، زیرمنو، نشان و حالت جمع‌شده */
-export function SideNav({ sections, header, footer, collapsed, "aria-label": ariaLabel, className }: SideNavProps) {
+export function SideNav({ sections: sectionsProp, header, footer, collapsed, "aria-label": ariaLabel, className }: SideNavProps) {
+  const sections = arr(sectionsProp);
   const M = useMessages({ sideNav: faSideNav });
   ariaLabel ??= M.sideNav.label;
   const id = useId();
@@ -82,7 +84,7 @@ export function SideNav({ sections, header, footer, collapsed, "aria-label": ari
         <div key={sec.label ?? i}>
           {sec.label && <p className="k-sidenav__label" id={`${id}-s${i}`}>{sec.label}</p>}
           <ul className="k-sidenav__group" role="list" aria-labelledby={sec.label ? `${id}-s${i}` : undefined}>
-            {sec.items.map((it) => <Item key={it.label} item={it} collapsed={collapsed} />)}
+            {arr(sec.items).map((it) => <Item key={it.label} item={it} collapsed={collapsed} />)}
           </ul>
         </div>
       ))}

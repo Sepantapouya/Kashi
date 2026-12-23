@@ -96,7 +96,7 @@ export function Carousel({
     play = M.carousel.play, pause = M.carousel.pause, expand = M.carousel.expand,
   } = labels;
   const fade = effect === "fade";
-  const perView = fade ? 1 : perViewProp;
+  const perView = fade || !(perViewProp >= 1 && Number.isFinite(perViewProp)) ? 1 : perViewProp;
   const slides = Children.toArray(children);
   const root = useHeldFocus<HTMLElement>();
   const track = useRef<HTMLDivElement>(null);

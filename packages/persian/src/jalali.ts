@@ -161,12 +161,14 @@ export function formatJalali(date: Date, { style = "numeric", locale = "fa", dig
  */
 export function toISODate(date: Date): string {
   const pad = (n: number) => String(n).padStart(2, "0");
-  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+  if (!date || Number.isNaN(date.getTime())) return "";
+  // سال زیر ۱۰۰۰ هم چهار رقم دارد تا fromISODate آن را بخواند
+  return `${String(date.getFullYear()).padStart(4, "0")}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 /** «2024-08-02» را به Date محلی (نیمه‌شب) تبدیل می‌کند؛ در صورت نامعتبر بودن null */
 export function fromISODate(text: string): Date | null {
-  const m = text.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  const m = (text ?? "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
   if (!m) return null;
   // setFullYear: new Date(50, …) سال ۱۹۵۰ را می‌سازد، نه ۵۰
   const d = new Date(2000, 0, 1);

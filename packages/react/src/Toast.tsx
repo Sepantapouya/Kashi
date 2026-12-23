@@ -103,7 +103,7 @@ function ToastView({ t, closeLabel }: { t: ToastItem; closeLabel: string }) {
     };
   }, [paused, t.closing, t.version]);
 
-  const Icon = ICONS[t.tone ?? "neutral"];
+  const Icon = ICONS[t.tone ?? "neutral"] ?? ICONS.neutral;
   const icon = t.loading ? <span className="k-spinner k-spinner--sm" style={{ color: "inherit" }} /> : <Icon />;
   return (
     <li

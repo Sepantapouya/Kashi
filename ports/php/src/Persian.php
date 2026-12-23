@@ -201,7 +201,8 @@ final class Persian
     /** شبا (IBAN ایران): IR + ۲۴ رقم با رقم‌های کنترل ISO 13616. «IR» اختیاری است */
     public static function isValidIban(string $value): bool
     {
-        $raw = (string) preg_replace('/[' . self::WS . '-]+/u', '', self::jsUpper(self::toEnDigits($value)));
+        // نویسه‌های نامرئی همراه شبای کپی‌شده از صفحهٔ فارسی یا پیام‌رسان می‌آیند
+        $raw = (string) preg_replace('/[' . self::WS . '\x{061c}\x{200b}-\x{200f}\x{202a}-\x{202e}\x{2066}-\x{2069}-]+/u', '', self::jsUpper(self::toEnDigits($value)));
         $d = str_starts_with($raw, 'IR') ? substr($raw, 2) : $raw;
         if (preg_match('/^[0-9]{24}$/D', $d) !== 1) {
             return false;

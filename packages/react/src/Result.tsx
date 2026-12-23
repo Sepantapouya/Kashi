@@ -54,6 +54,7 @@ export function Result({
 }: ResultProps) {
   const M = useMessages({ result: faResult });
   const { n } = useKashiLocale();
+  if (!(status in KEY)) status = "info";
   const [defTitle, defDesc] = M.result[KEY[status]];
   const code = status === "404" || status === "403" || status === "500" ? status : null;
   const heading = useRef<HTMLHeadingElement>(null);

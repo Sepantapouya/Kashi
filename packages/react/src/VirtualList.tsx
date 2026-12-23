@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { forwardRef, useCallback, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
@@ -39,9 +40,10 @@ export interface VirtualListProps<T> {
 const useIso = typeof window === "undefined" ? useEffect : useLayoutEffect;
 
 function VirtualListInner<T>(
-  { items, renderItem, getKey, estimateSize = 48, fixedSize, overscan = 6, height, onEndReached, gap = 0, label, className, style }: VirtualListProps<T>,
+  { items: itemsProp, renderItem, getKey, estimateSize = 48, fixedSize, overscan = 6, height, onEndReached, gap = 0, label, className, style }: VirtualListProps<T>,
   ref: React.ForwardedRef<VirtualListHandle>,
 ) {
+  const items = arr(itemsProp);
   const M = useMessages({ virtualList: faVirtualList });
   const { n } = useKashiLocale();
   const scroller = useRef<HTMLDivElement>(null);

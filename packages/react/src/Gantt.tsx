@@ -5,7 +5,7 @@ import { formatJalali, getIranHoliday, toJalali } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faGantt } from "@kashi-ui/persian";
-import { validDate, finite } from "./utils.js";
+import { validDate, finite, arr } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 import { MoveMenu } from "./MoveMenu.js";
 
@@ -62,7 +62,8 @@ export function Gantt(props: GanttProps) {
   return <ClockBoundary fixed={props.today !== undefined}><GanttView {...props} /></ClockBoundary>;
 }
 
-function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskChange, onTaskClick, rescheduleMenu = true, holidays = true, taskHeader, className }: GanttProps) {
+function GanttView({ tasks: allTasksProp, label, from, to, today: todayProp, onTaskChange, onTaskClick, rescheduleMenu = true, holidays = true, taskHeader, className }: GanttProps) {
+  const allTasks = arr(allTasksProp).map((t) => (t.name == null ? { ...t, name: "" } : t));
   // کاری با تاریخ شروع یا پایان نامعتبر کنار گذاشته می‌شود؛ وگرنه نوار و بازهٔ نمودار NaN می‌شد
   const tasks = allTasks.filter((t) => validDate(t.start) && validDate(t.end));
   const M = useMessages({ common: faCommon, gantt: faGantt });
@@ -102,7 +103,7 @@ function GanttView({ tasks: allTasks, label, from, to, today: todayProp, onTaskC
 
   const byId = new Map(tasks.map((t) => [t.id, t]));
   const fmt = (d: Date) => formatJalali(d, { locale, digits });
-  const shown = (t: GanttTask) => (preview?.id === t.id ? preview : { start: t.start, end: t.end });
+  const shown = (t: GanttTask) => (preview && preview.id === t.id ? preview : { start: t.start, end: t.end });
   const editable = !!onTaskChange;
 
   const commit = (t: GanttTask, start: Date, end: Date) => {

@@ -12,7 +12,7 @@ export type AvatarStatus = "online" | "offline" | "busy" | "away";
 
 /** حروف اول دو کلمهٔ اول؛ با نیم‌فاصله تا حروف فارسی به هم نچسبند */
 export function initials(name: string, max = 2): string {
-  return name
+  return (name ?? "")
     .trim()
     .split(/\s+/)
     .slice(0, max)
@@ -26,7 +26,7 @@ const TONES = ["brand", "info", "success", "warning", "error"] as const;
 /** رنگ ثابت از روی نام؛ یکسان در هر بار و هر دستگاه */
 export function autoTone(name: string): (typeof TONES)[number] {
   let h = 0;
-  for (const ch of name.trim()) h = (h * 31 + ch.codePointAt(0)!) >>> 0;
+  for (const ch of (name ?? "").trim()) h = (h * 31 + ch.codePointAt(0)!) >>> 0;
   return TONES[h % TONES.length];
 }
 

@@ -1,5 +1,6 @@
 "use client";
 
+import { finite } from "./utils.js";
 import { useId, useState } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
@@ -49,7 +50,7 @@ export function Rating({
   const id = useId();
   const [inner, setInner] = useState(defaultValue);
   const [hover, setHover] = useState<number | null>(null);
-  const current = value ?? inner;
+  const current = finite(value ?? inner);
   const shown = hover ?? current;
   // max نامعتبر (Infinity، منفی، اعشاری، NaN) پیش‌تر «Invalid array length» می‌داد و کل صفحه را می‌انداخت
   max = Number.isFinite(max) && max >= 1 ? Math.min(Math.floor(max), 100) : 5;

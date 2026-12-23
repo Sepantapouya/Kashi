@@ -1,3 +1,4 @@
+import { toDate } from "./parts.js";
 import {
   JALALI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT,
   formatJalali, fromISODate, getIranHoliday, jalaliMonthLength, jalaliWeekday, parseJalali, toFaDigits, toGregorian, toISODate, toJalali,
@@ -20,7 +21,7 @@ function addJalaliMonths(d: Date, n: number): Date {
 }
 
 /** تاریخ میلادی YYYY-MM-DD یا شمسی ۱۴۰۳/۰۵/۱۲ */
-const parseDate = (text: string | null): Date | null => (text ? (fromISODate(text.trim()) ?? parseJalali(text)) : null);
+const parseDate = (text: string | null): Date | null => (text ? toDate(fromISODate(text.trim()) ?? parseJalali(text)) : null);
 
 /**
  * تقویم شمسی با الگوی grid در WAI-ARIA: پیمایش با فلش‌ها (در RTL فلش چپ یعنی روز بعد)،

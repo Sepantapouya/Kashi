@@ -4,6 +4,10 @@
 - `KashiGauge`, `KashiActivityRings`, `KashiSplitButton`, `KashiToolbar`, `KashiPersona`, `KashiInfoLabel` and `KashiLink`.
 - `KashiMenuItem.children` for a submenu; `KashiTabs.overflow` puts the tabs that do not fit in a "more" menu; `KashiButton.borderRadius` for joined buttons.
 - `formatJalali` returns an empty string for dates outside the calendar's range (`0001-01-01` from some servers) instead of throwing.
+- Fixed: `KashiNumberInput` read "2.5" as 25; decimals («۲٫۵» and "2.5") now work. More than 18 typed digits no longer throw, here or in `KashiPriceRange`, and an empty field no longer asserts when a screen reader is on.
+- Fixed: empty or broken data no longer throws: `KashiTabs` with no tabs or an old index, `KashiDataTable` with no columns or `pageSize: 0`, `KashiRangeSlider` / `KashiPriceRange` with `NaN`, `step: 0` or `min` above `max`.
+- Fixed: a second border inside `KashiNumberInput`, `KashiPriceRange` and `KashiTextarea`.
+- `isValidIban` accepts an IBAN pasted with invisible direction marks; `iranHoliday` returns null outside the calendar's range.
 
 ## 0.2.0
 

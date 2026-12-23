@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
@@ -33,7 +34,8 @@ export interface SwatchGroupProps {
 }
 
 /** انتخاب رنگ از میان نمونه‌ها (فیلتر رنگ کالا)؛ روی چک‌باکس یا رادیوی بومی، پس صفحه‌کلید و فرم خودکار کار می‌کنند */
-export function SwatchGroup({ options, value, defaultValue, onChange, single = false, label, size = "md", name, readOnly, className }: SwatchGroupProps) {
+export function SwatchGroup({ options: optionsProp, value, defaultValue, onChange, single = false, label, size = "md", name, readOnly, className }: SwatchGroupProps) {
+  const options = arr(optionsProp);
   const M = useMessages({ swatch: faSwatch });
   const id = useId();
   const [inner, setInner] = useState<string[]>(defaultValue ?? []);

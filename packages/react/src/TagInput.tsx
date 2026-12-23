@@ -5,7 +5,7 @@ import { normalizePersian, toFaDigits } from "@kashi-ui/persian";
 import { Badge, type BadgeTone } from "./Badge.js";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
-import { mergeRefs } from "./utils.js";
+import { mergeRefs, arr } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTagInput } from "@kashi-ui/persian";
 
@@ -45,8 +45,8 @@ export const TagInput = forwardRef<HTMLInputElement, TagInputProps>(function Tag
 ) {
   const autoId = useId();
   const inputId = id ?? autoId;
-  const [inner, setInner] = useState<string[]>(defaultValue);
-  const tags = value !== undefined ? value : inner;
+  const [inner, setInner] = useState<string[]>(() => arr(defaultValue));
+  const tags = value !== undefined ? arr(value) : inner;
   const [text, setText] = useState("");
   const [localError, setLocalError] = useState<string>();
   const [announce, setAnnounce] = useState("");

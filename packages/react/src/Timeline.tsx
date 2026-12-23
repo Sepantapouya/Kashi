@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import type { HTMLAttributes, ReactNode } from "react";
 import { cx } from "./cx.js";
 import { RelativeTime } from "./RelativeTime.js";
@@ -25,7 +26,8 @@ export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
 const Dot = () => <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="currentColor" /></svg>;
 
 /** خط زمانی رویدادها و فعالیت‌ها، به ترتیب داده‌شده */
-export function Timeline({ items, digits, className, ...rest }: TimelineProps) {
+export function Timeline({ items: itemsProp, digits, className, ...rest }: TimelineProps) {
+  const items = arr(itemsProp);
   return (
     <ol className={cx("k-timeline", className)} {...rest}>
       {items.map((it, i) => (

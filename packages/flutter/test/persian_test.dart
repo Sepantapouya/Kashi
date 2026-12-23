@@ -61,6 +61,9 @@ void main() {
 
     test('holidays', () {
       expect(iranHoliday(toGregorian(1404, 1, 1)), 'عید نوروز');
+      expect(iranHoliday(DateTime(1, 1, 1)), isNull); // "no date" from some servers must not throw
+      expect(isValidIban('\u200eIR062960000000100324200001\u200f'), isTrue); // pasted with invisible marks
+      expect(isValidIban('IR06\u200c2960000000100324200001'), isTrue);
       expect(iranHoliday(DateTime(2024, 8, 2)), 'جمعه');
       expect(iranHoliday(DateTime(2024, 8, 3)), isNull);
       expect(iranHoliday(DateTime(2024, 8, 3), extra: {'5-13': 'تست'}), 'تست');

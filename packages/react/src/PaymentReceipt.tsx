@@ -53,6 +53,8 @@ export const PaymentReceipt = forwardRef<HTMLElement, PaymentReceiptProps>(funct
   const card = cardNumber ? onlyDigits(cardNumber) : "";
   const bank = card ? getBankByCard(card) : null;
   const logo = useBankLogo(bank?.slug, Boolean(bank));
+  // وضعیت ناشناختهٔ درگاه («refunded») پیش‌تر کل صفحه را می‌انداخت
+  if (!(status in ICONS)) status = "pending";
   const Icon = ICONS[status];
   const all: [ReactNode, ReactNode][] = [
     ...(merchant ? [[R.merchant, merchant] as [ReactNode, ReactNode]] : []),

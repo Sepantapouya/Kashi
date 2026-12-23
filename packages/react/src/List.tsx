@@ -2,7 +2,7 @@
 
 import { Children, useEffect, useId, useRef, useState, type ElementType, type HTMLAttributes, type PointerEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useHeldFocus } from "./utils.js";
+import { useHeldFocus, arr } from "./utils.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon, faList } from "@kashi-ui/persian";
 
@@ -75,7 +75,8 @@ const Trash = <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeW
  * ردیف فهرست. با actions یا onDelete می‌شود ردیف را کشید تا دکمه‌ها پیدا شوند؛ دکمهٔ «⋯» همان کار را بدون کشیدن می‌کند
  * (WCAG 2.5.7) و با کیبورد و صفحه‌خوان هم در دسترس است.
  */
-export function ListItem({ title, description, leading, trailing, href, onClick, linkAs, chevron = !!href, selected, disabled, actions = [], onDelete, className }: ListItemProps) {
+export function ListItem({ title, description, leading, trailing, href, onClick, linkAs, chevron = !!href, selected, disabled, actions: actionsProp = [], onDelete, className }: ListItemProps) {
+  const actions = arr(actionsProp);
   const M = useMessages({ list: faList, common: faCommon });
   const id = useId();
   const [open, setOpen] = useState(false);

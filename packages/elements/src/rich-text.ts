@@ -129,7 +129,7 @@ export class KashiRichText extends HTMLBase {
   private build() {
     const id = this.key;
     const root = document.createElement("div");
-    root.innerHTML = `<label class="k-label k-rte__label" id="${id}-label"></label><div class="k-rte__box"><div class="k-rte__bar" role="toolbar" aria-controls="${id}"></div><form class="k-rte__link" hidden><input class="k-rte__link-input" type="url" dir="ltr" value="https://"><button type="submit" class="k-btn k-btn--primary k-btn--xs"></button></form><div id="${id}" class="k-rte__area" role="textbox" aria-multiline="true" aria-describedby="${id}-help" dir="rtl"></div><div class="k-rte__foot"></div></div><div id="${id}-help" class="k-rte__help"></div>`;
+    root.innerHTML = `<label class="k-label k-rte__label" id="${id}-label"></label><div class="k-rte__box"><div class="k-rte__bar" role="toolbar" aria-controls="${id}"></div><form class="k-rte__link" hidden><input class="k-rte__link-input" type="text" inputmode="url" enterkeyhint="done" dir="ltr" value="https://"><button type="submit" class="k-btn k-btn--primary k-btn--xs"></button></form><div id="${id}" class="k-rte__area" role="textbox" aria-multiline="true" aria-describedby="${id}-help" dir="rtl"></div><div class="k-rte__foot"></div></div><div id="${id}-help" class="k-rte__help"></div>`;
     this.replaceChildren(root);
     this.root = root;
     this.area = root.querySelector(".k-rte__area")!;

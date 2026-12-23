@@ -69,7 +69,7 @@ export function appointmentSlots(
   let list: Required<AppointmentSlot>[];
   if (getSlots) list = getSlots(date).map((s) => (typeof s === "string" ? { time: s, available: true } : { time: s.time, available: s.available ?? true }));
   else {
-    const taken = new Set(booked[toISODate(date)] ?? []);
+    const taken = new Set(booked?.[toISODate(date)] ?? []);
     list = [];
     // گام صفر، منفی یا نامتناهی حلقه را بی‌پایان می‌کرد و صفحه را قفل می‌کرد
     const gap = Number.isFinite(step) && step > 0 ? step : 30;
@@ -99,7 +99,9 @@ function AppointmentPickerView({
 }: AppointmentPickerProps) {
   const id = useId();
   const [inner, setInner] = useState<AppointmentValue | null>(defaultValue);
-  const selected = value !== undefined ? value : inner;
+  const picked = value !== undefined ? value : inner;
+  // تاریخ نامعتبر نوبت (new Date("") از سرور) یعنی هنوز انتخابی نیست
+  const selected = picked && validDate(picked.date) ? picked : null;
   // ساعت فعلی برای غیرفعال کردن نوبت‌های گذشتهٔ امروز؛ هر دقیقه به‌روز می‌شود
   const [now, setNow] = useState(() => new Date());
   useEffect(() => {

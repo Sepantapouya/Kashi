@@ -39,8 +39,9 @@ export interface AddressFormProps {
  * با انتخاب شهر بدون استان، استان خودکار پر می‌شود؛ با عوض شدن استان، شهرِ نامربوط پاک می‌شود.
  */
 export function AddressForm({
-  value, defaultValue, onChange, errors = {}, name, legend, labels: labelsProp, map = false, required = true, disabled, className,
+  value, defaultValue, onChange, errors: errorsProp, name, legend, labels: labelsProp, map = false, required = true, disabled, className,
 }: AddressFormProps) {
+  const errors = errorsProp ?? {};
   const [inner, setInner] = useState<IranAddress>({ ...EMPTY_ADDRESS, ...defaultValue });
   const address = value ?? inner;
   const M = useMessages({ address: faAddress, iranMap: faIranMap });

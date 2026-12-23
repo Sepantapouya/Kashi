@@ -1,3 +1,4 @@
+import { toList } from "./parts.js";
 import { CITIES, PROVINCES, getCities, normalizePersian, persianMatch, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { afterParse, define, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, syncHidden, uid } from "./base.js";
 
@@ -81,7 +82,7 @@ export class KashiCombobox extends HTMLBase {
     return this.list ?? [];
   }
   set options(list: ComboboxOption[]) {
-    this.list = [...list];
+    this.list = toList(list);
     if (this.selected) this.selected = this.find(this.selected.value);
     if (this.rendered) this.sync();
   }

@@ -55,7 +55,7 @@ export class KashiSortable extends HTMLBase {
     return this.list ? this.items.map((it) => it.dataset.id!) : (this.pending ?? []);
   }
   set value(ids: string[]) {
-    this.pending = [...(ids ?? [])];
+    this.pending = toList(ids);
     if (!this.list) return;
     const map = new Map(this.items.map((it) => [it.dataset.id!, it]));
     for (const id of this.pending) {
@@ -310,7 +310,7 @@ export class KashiKanban extends HTMLBase {
       const all = new Map(this.cols.flatMap((c) => this.cards(c)).map((x) => [x.dataset.id!, x]));
       for (const c of this.cols) {
         const list = c.querySelector(".k-kanban__list")!;
-        for (const id of v[c.dataset.column!] ?? []) {
+        for (const id of v?.[c.dataset.column!] ?? []) {
           const card = all.get(id);
           if (card) list.insertBefore(card, list.querySelector(".k-kanban__empty"));
         }
@@ -612,10 +612,7 @@ const same = (a: Date, b: Date) => day0(a).getTime() === day0(b).getTime();
 const mins = (d: Date) => d.getHours() * 60 + d.getMinutes();
 const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 /** «2026-11-07» به وقت محلی، نه UTC */
-const parseDay = (v: string | null) => {
-  const m = v?.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-  return m ? new Date(+m[1], +m[2] - 1, +m[3]) : toDate(v);
-};
+const parseDay = (v: string | null) => toDate(v);
 
 function layout(list: Ev[]) {
   const sorted = [...list].sort((a, b) => a.start.getTime() - b.start.getTime() || b.end.getTime() - a.end.getTime());
@@ -652,6 +649,8 @@ export class KashiScheduler extends HTMLBase {
   private data: SchedulerEvent[] | null = null;
   private anchor = day0(new Date());
   private mode: "week" | "day" = "week";
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private given = { date: false, view: false };
   private focus_: [number, number] = [0, 0];
   private root: HTMLDivElement | null = null;
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -661,8 +660,8 @@ export class KashiScheduler extends HTMLBase {
       if (!this.isConnected) return;
       if (!this.root) {
         const d = parseDay(this.getAttribute("date"));
-        if (d) this.anchor = day0(d);
-        this.mode = this.getAttribute("view") === "day" ? "day" : "week";
+        if (d && !this.given.date) this.anchor = day0(d);
+        if (!this.given.view) this.mode = this.getAttribute("view") === "day" ? "day" : "week";
         this.build();
       }
       this.render();
@@ -698,6 +697,7 @@ export class KashiScheduler extends HTMLBase {
   set date(d: Date) {
     const x = toDate(d);
     if (!x) return;
+    this.given.date = true;
     this.anchor = day0(x);
     if (this.root) this.render();
   }
@@ -705,6 +705,7 @@ export class KashiScheduler extends HTMLBase {
     return this.mode;
   }
   set view(v: "week" | "day") {
+    this.given.view = true;
     this.mode = v === "day" ? "day" : "week";
     if (this.root) this.render();
   }

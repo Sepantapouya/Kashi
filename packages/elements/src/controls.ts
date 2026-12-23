@@ -1,3 +1,4 @@
+import { numAttr } from "./parts.js";
 import { formatNumber, normalizePersian, parseNumber, toEnDigits, toFaDigits } from "@kashi-ui/persian";
 import { bool, define, digitsOf, emit, esc, fieldHTML, HTMLBase, returnFocus, msg, num, setMessages, uid } from "./base.js";
 
@@ -166,7 +167,7 @@ export class KashiNumberInput extends HTMLBase {
   }
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
     if (!this.rendered || old === next) return;
-    if (name === "value") this.value = next === null || next === "" ? null : Number(next);
+    if (name === "value") this.value = next === null || next.trim() === "" ? null : Number(next);
     else this.render();
   }
 
@@ -175,7 +176,7 @@ export class KashiNumberInput extends HTMLBase {
   }
   set value(v: number | null) {
     this.valueSet = true;
-    this.current = v === null || v === undefined || Number.isNaN(Number(v)) ? null : Number(v);
+    this.current = v === null || v === undefined || !Number.isFinite(Number(v)) ? null : Number(v);
     if (this.rendered) this.paint();
   }
   focus(options?: FocusOptions) {
@@ -183,7 +184,7 @@ export class KashiNumberInput extends HTMLBase {
   }
 
   private num(v: string | null) {
-    return v === null || v === "" || Number.isNaN(Number(v)) ? undefined : Number(v);
+    return v === null || v.trim() === "" || !Number.isFinite(Number(v)) ? undefined : Number(v);
   }
   private get min() {
     return this.num(this.getAttribute("min"));
@@ -284,12 +285,12 @@ export class KashiRating extends HTMLBase {
   private key = uid("kashi-rate");
 
   connectedCallback() {
-    if (!this.valueSet) this.current = Number(this.getAttribute("value")) || 0;
+    if (!this.valueSet) this.current = numAttr(this, "value", 0);
     this.render();
   }
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
     if (old === next || !this.isConnected) return;
-    if (name === "value") this.current = Number(next) || 0;
+    if (name === "value") this.current = numAttr(this, "value", 0);
     this.render();
   }
   get value() {
@@ -297,7 +298,7 @@ export class KashiRating extends HTMLBase {
   }
   set value(v: number) {
     this.valueSet = true;
-    this.current = Number(v) || 0;
+    this.current = Number.isFinite(Number(v)) ? Number(v) : 0;
     if (this.isConnected) this.render();
   }
 

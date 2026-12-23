@@ -1,6 +1,6 @@
 import { formatJalali, formatMoney, formatRelative, fromISODate, numberToWords, rialToToman, toFaDigits, tomanToRial } from "@kashi-ui/persian";
 import { define, digitsOf, emit, esc, HTMLBase, lang, msg } from "./base.js";
-import { toDate } from "./parts.js";
+import { numAttr, toDate } from "./parts.js";
 
 /** «2026-03-21» به نیمه‌شب محلی، و بقیهٔ قالب‌ها (با ساعت) با Date */
 const parseDateTime = (text: string | null): Date | null => {
@@ -120,7 +120,7 @@ export class KashiCountdown extends HTMLBase {
   /** شروع دوباره از ابتدا، مثلاً پس از ارسال دوبارهٔ کد */
   restart() {
     const to = parseDateTime(this.getAttribute("to"));
-    this.end = to ? to.getTime() : Date.now() + (Number(this.getAttribute("seconds")) || 0) * 1000;
+    this.end = to ? to.getTime() : Date.now() + numAttr(this, "seconds", 0) * 1000;
     this.done = false;
     clearInterval(this.timer);
     this.render();

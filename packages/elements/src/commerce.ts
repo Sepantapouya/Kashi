@@ -1,3 +1,4 @@
+import { toList } from "./parts.js";
 // نسخهٔ ۲: کامپوننت‌های فروشگاهی — جستجو با پیشنهاد، بازهٔ قیمت و نمونهٔ رنگ؛ همان کلاس‌ها و رفتار نسخهٔ React
 import { formatNumber, normalizePersian, persianFilter, toEnDigits } from "@kashi-ui/persian";
 import { define, digitsOf, emit, esc, HTMLBase, lang, msg, uid } from "./base.js";
@@ -18,10 +19,12 @@ export class KashiPriceRange extends HTMLBase {
   private lo = 0;
   private hi = 0;
   private ready = false;
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private given = false;
   private key = uid("kashi-price");
 
   connectedCallback() {
-    if (!this.ready) this.read(this.getAttribute("value"));
+    if (!this.ready && !this.given) this.read(this.getAttribute("value"));
     this.render();
   }
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
@@ -43,7 +46,13 @@ export class KashiPriceRange extends HTMLBase {
     [this.lo, this.hi] = [at(0, this.min), at(1, this.max)];
   }
   get value(): [number, number] { return [this.lo, this.hi]; }
-  set value(v: [number, number]) { [this.lo, this.hi] = v; if (this.ready) this.render(); }
+  set value(v: [number, number]) {
+    this.given = true;
+    // فرم خالی‌شده (undefined) یا عدد نامعتبر یعنی کل بازه
+    const [lo, hi] = toList<number>(v);
+    this.lo = Number.isFinite(lo) ? lo : this.min;
+    this.hi = Number.isFinite(hi) ? hi : this.max;
+    if (this.ready) this.render(); }
 
   private fmt(n: number) { return formatNumber(n, { digits: digitsOf(this) }); }
 
@@ -106,12 +115,14 @@ export class KashiSwatchGroup extends HTMLBase {
   private opts: { value: string; label: string; color: string; disabled: boolean }[] = [];
   private sel: string[] = [];
   private ready = false;
+  /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
+  private given = false;
   private key = uid("kashi-swatch");
 
   connectedCallback() {
     if (!this.ready) {
       this.opts = [...this.querySelectorAll("option")].map((o) => ({ value: o.value, label: o.textContent?.trim() ?? o.value, color: o.dataset.color ?? o.value, disabled: o.disabled }));
-      this.sel = list(this.getAttribute("value"));
+      if (!this.given) this.sel = list(this.getAttribute("value"));
     }
     this.render();
   }
@@ -121,7 +132,7 @@ export class KashiSwatchGroup extends HTMLBase {
     this.render();
   }
   get value() { return [...this.sel]; }
-  set value(v: string[]) { this.sel = [...v]; if (this.ready) this.render(); }
+  set value(v: string[]) { this.given = true; this.sel = toList(v); if (this.ready) this.render(); }
 
   private render() {
     const single = this.hasAttribute("single");
@@ -166,11 +177,11 @@ export class KashiSearchSuggest extends HTMLBase {
   private outside = (e: PointerEvent) => { if (!this.contains(e.target as Node)) this.setOpen(false); };
 
   get value() { return this.q; }
-  set value(v: string) { this.q = v; const i = this.querySelector<HTMLInputElement>("input"); if (i) i.value = v; this.paint(); }
+  set value(v: string) { this.q = String(v ?? ""); const i = this.querySelector<HTMLInputElement>("input"); if (i) i.value = this.q; this.paint(); }
 
   private get recent(): string[] {
     const k = this.getAttribute("storage-key");
-    if (k) { try { return JSON.parse(localStorage.getItem(k) ?? "[]"); } catch { return []; } }
+    if (k) { try { return toList(JSON.parse(localStorage.getItem(k) ?? "[]")); } catch { return []; } }
     return list(this.getAttribute("recent"));
   }
   private set recent(v: string[]) {

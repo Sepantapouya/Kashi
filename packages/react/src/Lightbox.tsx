@@ -6,7 +6,7 @@ import { isRtl } from "./dnd.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faLightbox } from "@kashi-ui/persian";
 import { useModalDialog } from "./modal.js";
-import { mergeRefs, useHeldFocus } from "./utils.js";
+import { mergeRefs, useHeldFocus, arr } from "./utils.js";
 
 export interface LightboxImage {
   src: string;
@@ -40,7 +40,8 @@ const svg = (d: string, w = 1.8) => (
  * نمایش تمام‌صفحهٔ تصویر روی <dialog> بومی: فلش‌ها (در راست‌به‌چپ، چپ یعنی بعدی)، Home و End، کشیدن انگشت،
  * بزرگ‌نمایی با کلیک یا دوبار ضربه، و برگشت فوکوس به تصویر کوچک پس از بستن.
  */
-export function Lightbox({ images, index, onIndexChange, thumbnails = true, loop = false, className }: LightboxProps) {
+export function Lightbox({ images: imagesProp, index, onIndexChange, thumbnails = true, loop = false, className }: LightboxProps) {
+  const images = arr(imagesProp).map((i) => (i.alt == null ? { ...i, alt: "" } : i));
   const M = useMessages({ lightbox: faLightbox });
   const { n } = useKashiLocale();
   const L = M.lightbox;
@@ -217,7 +218,8 @@ export interface GalleryProps {
 }
 
 /** شبکهٔ تصویرهای کوچک که هر کدام با کلیک در نمایش تمام‌صفحه باز می‌شود */
-export function Gallery({ images, columns, aspect = "1 / 1", max, loop, "aria-label": ariaLabel, className }: GalleryProps) {
+export function Gallery({ images: imagesProp, columns, aspect = "1 / 1", max, loop, "aria-label": ariaLabel, className }: GalleryProps) {
+  const images = arr(imagesProp).map((i) => (i.alt == null ? { ...i, alt: "" } : i));
   const M = useMessages({ lightbox: faLightbox });
   const { n } = useKashiLocale();
   const [open, setOpen] = useState<number | null>(null);

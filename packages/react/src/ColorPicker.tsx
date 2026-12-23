@@ -208,7 +208,7 @@ export function ColorPicker({ label, hint, value, defaultValue = "#0b8077", onCh
   const swatches = swatchesProp ?? DEFAULT_SWATCHES.map((s) => ({ name: M.colorPicker.names[s.key], value: s.value }));
   const autoId = useId();
   const fieldId = id ?? autoId;
-  const [inner, setInner] = useState(norm(defaultValue) ?? "#000000");
+  const [inner, setInner] = useState(norm(defaultValue ?? "") ?? "#000000");
   const current = norm(value ?? "") ?? inner;
   const [text, setText] = useState<string | null>(null);
   const [open, setOpen] = useState(false);

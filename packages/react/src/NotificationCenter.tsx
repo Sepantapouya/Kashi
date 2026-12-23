@@ -6,7 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faNotifications } from "@kashi-ui/persian";
 import { Popover } from "./Popover.js";
-import { headingTag, type HeadingLevel, validDate } from "./utils.js";
+import { headingTag, type HeadingLevel, validDate, arr } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface NotificationItem {
@@ -52,7 +52,8 @@ export function NotificationList(props: NotificationListProps) {
   return <ClockBoundary fixed={props.now !== undefined}><NotificationListView {...props} /></ClockBoundary>;
 }
 
-function NotificationListView({ items, onRead, onReadAll, onSelect, onSettings, viewAllHref, title, headingLevel, now, className }: NotificationListProps) {
+function NotificationListView({ items: itemsProp, onRead, onReadAll, onSelect, onSettings, viewAllHref, title, headingLevel, now, className }: NotificationListProps) {
+  const items = arr(itemsProp);
   const H = headingTag(headingLevel, 2);
   const H2 = headingTag(headingLevel, 2, 1);
   const M = useMessages({ notifications: faNotifications });
@@ -155,7 +156,7 @@ export function NotificationCenter({ open, onOpenChange, placement = "bottom-end
   const M = useMessages({ notifications: faNotifications });
   const { n } = useKashiLocale();
   const N = M.notifications;
-  const unread = list.items.filter((x) => !x.read).length;
+  const unread = arr(list.items).filter((x) => !x.read).length;
   // با رسیدن اعلان تازه، شمارنده یک بار تکان می‌خورد
   const prev = useRef(unread);
   const [bump, setBump] = useState(0);

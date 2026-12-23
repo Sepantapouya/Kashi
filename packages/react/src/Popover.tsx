@@ -63,7 +63,7 @@ export function Popover({ trigger, title, children, open, onOpenChange, placemen
       })
     : trigger;
 
-  const [side, align] = placement.split("-");
+  const [side, align] = (placement ?? "bottom-start").split("-");
   return (
     <span className="k-popover-anchor" ref={anchor}>
       {t}

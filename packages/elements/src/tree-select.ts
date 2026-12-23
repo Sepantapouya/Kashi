@@ -1,3 +1,4 @@
+import { toList } from "./parts.js";
 import { matchRange, persianMatch } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, svg, uid, sel } from "./base.js";
 
@@ -77,7 +78,7 @@ export class KashiTreeSelect extends HTMLBase {
     return this.nodes ?? [];
   }
   set items(v: TreeSelectNode[]) {
-    this.nodes = v;
+    this.nodes = toList(v);
     this.loaded = {};
     if (this.rendered) this.sync();
   }

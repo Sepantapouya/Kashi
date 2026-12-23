@@ -59,6 +59,8 @@ test("icons: search and get in another style", async () => {
   assert.match(g.text, /<IconHeart variant="bold" size=\{24\} \/>/);
   assert.match(g.text, /<svg[^>]+width="24"/);
   assert.equal((await call("kashi_get_icon", { name: "no-such-icon" })).isError, true);
+  // names every JS object has must be a normal "not found", not a crash
+  assert.match((await call("kashi_get_icon", { name: "constructor" })).text, /وجود ندارد/);
 });
 
 test("tokens and theme", async () => {

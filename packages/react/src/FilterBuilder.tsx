@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   coerceRuleValue, createFilterRule, describeFilter, emptyFilter, faCommon, faFilter, faMoney, filterId, fromISODate, isFilterGroup, normalizeFilter, operatorArity,
@@ -58,8 +59,9 @@ function mapGroup(g: FilterGroup, id: string, fn: (g: FilterGroup) => FilterGrou
  * مقدار یک شیء سادهٔ JSON است؛ matchFilter از @kashi-ui/persian (یا همین پکیج) ردیف‌های DataTable را با آن فیلتر می‌کند.
  */
 export function FilterBuilder({
-  fields, value, defaultValue, onChange, maxDepth = 2, showSummary = true, symbols = false, disabled, name, id, className, "aria-label": ariaLabel,
+  fields: fieldsProp, value, defaultValue, onChange, maxDepth = 2, showSummary = true, symbols = false, disabled, name, id, className, "aria-label": ariaLabel,
 }: FilterBuilderProps) {
+  const fields = arr(fieldsProp);
   const M = useMessages({ filter: faFilter, common: faCommon, money: faMoney });
   const { n: N, locale, digits } = useKashiLocale();
   const auto = useId();
@@ -114,13 +116,13 @@ export function FilterBuilder({
     const set1 = (v: FilterRuleValue) => patchRule(gid, r.id!, { value: v });
     if (arity === "list") {
       return (
-        <ChipGroup aria-label={labelBase} options={(f.options ?? []).map((o) => ({ value: o.value, label: o.label }))}
+        <ChipGroup aria-label={labelBase} options={arr(f.options).map((o) => ({ value: o.value, label: o.label }))}
           value={Array.isArray(r.value) ? (r.value as string[]) : []} onChange={(v) => set1(v)} readOnly={disabled} />
       );
     }
     const one = (v: string | number | null | undefined, onV: (x: string | number | null) => void, aria: string) => {
       if (f.type === "select")
-        return <Select native aria-label={aria} placeholder={M.filter.pick} options={f.options ?? []} value={v === null || v === undefined ? "" : String(v)} disabled={disabled} onChange={(e) => onV(e.target.value || null)} />;
+        return <Select native aria-label={aria} placeholder={M.filter.pick} options={arr(f.options)} value={v === null || v === undefined ? "" : String(v)} disabled={disabled} onChange={(e) => onV(e.target.value || null)} />;
       if (f.type === "date")
         return <DatePicker aria-label={aria} value={typeof v === "string" ? fromISODate(v) : null} disabled={disabled} onChange={(d) => onV(d ? toISODate(d) : null)} />;
       if (f.type === "money")

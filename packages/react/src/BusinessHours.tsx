@@ -8,7 +8,7 @@ import { faBusinessHours, faCommon } from "@kashi-ui/persian";
 import { TimeInput } from "./TimeInput.js";
 import { toFaDigits } from "@kashi-ui/persian";
 import { ClockBoundary } from "./ClockBoundary.js";
-import { useHeldFocus } from "./utils.js";
+import { useHeldFocus, arr } from "./utils.js";
 
 export interface WeekdayPickerProps {
   /** روزهای انتخاب‌شده؛ ۰ شنبه … ۶ جمعه */
@@ -27,7 +27,7 @@ export interface WeekdayPickerProps {
 export function WeekdayPicker({ value, defaultValue = [], onChange, format = "short", "aria-label": ariaLabel, disabled, className }: WeekdayPickerProps) {
   const M = useMessages({ businessHours: faBusinessHours, common: faCommon });
   const { weekdays, weekdaysShort } = useKashiLocale();
-  const [inner, setInner] = useState(defaultValue);
+  const [inner, setInner] = useState(() => arr(defaultValue));
   const days = value ?? inner;
   const toggle = (d: number) => {
     const next = days.includes(d) ? days.filter((x) => x !== d) : [...days, d].sort();
@@ -81,7 +81,9 @@ function BusinessHoursView({
   digits ??= D;
   const B = M.businessHours;
   const [inner, setInner] = useState<WeekHours>(() => defaultValue ?? defaultWeekHours());
-  const week = value ?? inner;
+  // هفتهٔ ناقص از سرور: روز نیامده تعطیل است
+  const given = value ?? inner;
+  const week = Array.from({ length: 7 }, (_, i) => ({ open: !!given[i]?.open, ranges: arr(given[i]?.ranges) }));
   const legendId = useId();
   const root = useHeldFocus<HTMLFieldSetElement>();
   const valid = week.every((d) => invalidRanges(d).length === 0);

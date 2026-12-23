@@ -445,11 +445,12 @@ export class KashiMeter extends HTMLBase {
   }
   private update() {
     const M = msg();
-    const max = numAttr(this, "max", 100) || 100;
+    // سهمیهٔ صفر یعنی «۰ از ۰»، نه «۰ از ۱۰۰»
+    const max = Math.max(0, numAttr(this, "max", 100));
     const warning = numAttr(this, "warning", max * 0.8), critical = numAttr(this, "critical", max * 0.95);
     const v = Math.min(max, Math.max(0, numAttr(this, "value", 0)));
-    const status = v >= critical ? "critical" : v >= warning ? "warning" : "ok";
-    const pct = Math.round((v / max) * 100);
+    const status = max > 0 && v >= critical ? "critical" : max > 0 && v >= warning ? "warning" : "ok";
+    const pct = max > 0 ? Math.round((v / max) * 100) : 0;
     const text = this.getAttribute(`${status}-label`) ?? M.meter[status];
     const unit = this.getAttribute("unit");
     const fmt = (x: number) => `${formatNumber(Math.round(x * 100) / 100, { digits: digitsOf(this) })}${unit ? ` ${unit}` : ""}`;
@@ -466,7 +467,7 @@ export class KashiMeter extends HTMLBase {
     track.setAttribute("aria-valuetext", `${of ? `${fmt(v)} ${of} ${fmt(max)}` : M.common.of(fmt(v), fmt(max))}${M.common.list}${M.common.percent(num(this, pct))}${M.common.list}${text}`);
     if (label) track.setAttribute("aria-label", label);
     box.querySelector<HTMLElement>(".k-meter__fill")!.style.inlineSize = `${pct}%`;
-    box.querySelector<HTMLElement>(".k-meter__mark")!.style.insetInlineStart = `${(warning / max) * 100}%`;
+    box.querySelector<HTMLElement>(".k-meter__mark")!.style.insetInlineStart = `${max > 0 ? (warning / max) * 100 : 0}%`;
     box.querySelector(".k-meter__status")!.innerHTML = `${icon(`<path d="${status === "ok" ? "m5 10.5 3.2 3L15 7" : "M10 3 2.5 16.5h15ZM10 8v4M10 14.5h.01"}"/>`, 1.8)}${esc(text)} · ${esc(M.common.percent(num(this, pct)))}`;
   }
 }
@@ -579,7 +580,7 @@ export class KashiTimeline extends HTMLBase {
     return this.data.map((d) => d.item);
   }
   set items(list: TimelineItem[]) {
-    this.data = (list ?? []).map((item) => ({ item, nodes: [] }));
+    this.data = toList<TimelineItem>(list).map((item) => ({ item, nodes: [] }));
     if (this.list) this.render();
   }
   private timeText(t: string) {
@@ -661,7 +662,7 @@ export class KashiStepper extends HTMLBase {
   private parsed(): Step[] {
     try {
       const v = JSON.parse(this.getAttribute("steps") ?? "[]");
-      return Array.isArray(v) ? v.map((s) => (typeof s === "string" ? { title: s } : s)) : [];
+      return toList<Step | string>(v).map((s) => (typeof s === "object" ? s : { title: String(s) }));
     } catch {
       return [];
     }

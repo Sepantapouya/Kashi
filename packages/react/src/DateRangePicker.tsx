@@ -110,8 +110,9 @@ export interface DateRangePickerProps {
  */
 export function DateRangePicker({
   label, hint, error, value, defaultValue = { start: null, end: null }, onChange, min, max, isDateDisabled, holidays,
-  presets, fiscalPresets, today: todayProp, digits, name, disabled, readOnly, id, className, calendarLabels, labels = {},
+  presets, fiscalPresets, today: todayGiven, digits, name, disabled, readOnly, id, className, calendarLabels, labels = {},
 }: DateRangePickerProps) {
+  const todayProp = validDate(todayGiven) ?? undefined;
   const M = useMessages({ common: faCommon, dateRange: faDateRange });
   const { digits: D, locale, n: N } = useKashiLocale();
   digits ??= D;
@@ -125,7 +126,7 @@ export function DateRangePicker({
     placeholder = M.dateRange.placeholder, separator = M.common.range, apply = M.common.confirm, cancel = M.common.cancel,
     presets: presetsLabel = M.dateRange.presets, pickEnd = M.dateRange.pickEnd,
   } = labels;
-  const [inner, setInner] = useState<DateRange>(defaultValue);
+  const [inner, setInner] = useState<DateRange>(defaultValue ?? { start: null, end: null });
   const raw = value ?? inner;
   const current = { start: validDate(raw.start), end: validDate(raw.end) };
   const [draft, setDraft] = useState<DateRange>(current);

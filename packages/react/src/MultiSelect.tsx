@@ -1,5 +1,6 @@
 "use client";
 
+import { arr } from "./utils.js";
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { Badge } from "./Badge.js";
@@ -42,9 +43,10 @@ const Check = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" s
  * ↑↓ حرکت، Enter انتخاب یا لغو انتخاب، Backspace در فیلد خالی آخرین برچسب را حذف می‌کند، Esc بستن.
  */
 export function MultiSelect({
-  label, hint, error, options, value, defaultValue = [], onChange, placeholder, max, filter = defaultFilter,
+  label, hint, error, options: optionsProp, value, defaultValue = [], onChange, placeholder, max, filter = defaultFilter,
   emptyMessage, disabled, readOnly, loading, name, id, className, labels = {},
 }: MultiSelectProps) {
+  const options = arr(optionsProp);
   const M = useMessages({ common: faCommon, multiSelect: faMultiSelect });
   const { n: N } = useKashiLocale();
   emptyMessage ??= M.common.noResults;
@@ -55,7 +57,7 @@ export function MultiSelect({
   const autoId = useId();
   const inputId = id ?? autoId;
   const listId = `${inputId}-list`;
-  const [inner, setInner] = useState(defaultValue);
+  const [inner, setInner] = useState(() => arr(defaultValue));
   const chosen = value ?? inner;
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);

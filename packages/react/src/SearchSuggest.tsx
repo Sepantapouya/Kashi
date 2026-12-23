@@ -5,7 +5,7 @@ import { persianFilter } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faSearchSuggest } from "@kashi-ui/persian";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { arr, useIsomorphicLayoutEffect } from "./utils.js";
 import { normalizePersian } from "@kashi-ui/persian";
 
 export interface SearchSuggestProps {
@@ -43,7 +43,7 @@ const HistoryIcon = () => <svg viewBox="0 0 20 20" width="16" height="16" fill="
 
 /** جعبهٔ جستجو با جستجوهای اخیر و پرطرفدار و پیشنهاد هنگام تایپ (الگوی فروشگاه‌های اینترنتی) */
 export function SearchSuggest({
-  value, defaultValue, onChange, onSearch, recent, onClearRecent, storageKey, popular = [], suggestions,
+  value, defaultValue, onChange, onSearch, recent, onClearRecent, storageKey, popular: popularProp, suggestions,
   placeholder, label, name, className, labels = {}, loading, emptyMessage,
 }: SearchSuggestProps) {
   const M = useMessages({ searchSuggest: faSearchSuggest });
@@ -84,6 +84,7 @@ export function SearchSuggest({
   const panelRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
   const showList = list.length > 0;
+  const popular = arr(popularProp);
   const showIdle = !q.trim() && (history.length > 0 || popular.length > 0);
   const showLoading = !!loading && !!q.trim() && !showList;
   const showEmpty = !loading && !!q.trim() && !showList && emptyMessage !== undefined;

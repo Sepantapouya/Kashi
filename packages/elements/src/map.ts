@@ -1,3 +1,4 @@
+import { numAttr, shaped } from "./parts.js";
 import { EMPTY_ADDRESS, PROVINCES, formatNumber, getCities, type IranAddress } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, msg, uid } from "./base.js";
 import { IRAN_PROVINCES, IRAN_VIEWBOX } from "./iranMapData.js";
@@ -44,7 +45,7 @@ export class KashiIranMap extends HTMLBase {
   private parseData(text: string | null): Record<string, number> | null {
     if (!text) return null;
     try {
-      return JSON.parse(text);
+      return shaped<Record<string, number> | null>(JSON.parse(text), null);
     } catch {
       return null;
     }
@@ -99,7 +100,8 @@ export class KashiIranMap extends HTMLBase {
     return Math.min(steps, 1 + Math.floor(((v - min) / (max - min)) * steps));
   }
   private get steps() {
-    return Number(this.getAttribute("steps")) || 5;
+    // اعشاری، منفی یا خیلی بزرگ پیش‌تر «Invalid array length» می‌داد
+    return Math.min(20, Math.max(2, Math.floor(numAttr(this, "steps", 5))));
   }
   // شدت رنگ هر پله؛ کم‌رنگ‌ترین پله هم از خاکستری «بدون داده» جدا دیده شود
   private shade(l: number) {
@@ -287,6 +289,7 @@ export class KashiAddressForm extends HTMLBase {
   }
   /** خطای هر فیلد، مثلاً از اعتبارسنجی سرور: { plaque: "پلاک را بنویسید." } */
   set errors(e: Partial<Record<Field, string>>) {
+    e ??= {};
     for (const f of Object.keys(LABELS()) as Field[]) {
       const el = this.querySelector(`[data-field="${f}"]`);
       if (!el) continue;

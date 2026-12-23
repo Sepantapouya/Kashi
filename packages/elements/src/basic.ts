@@ -1,3 +1,4 @@
+import { numAttr } from "./parts.js";
 import { toFaDigits } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, ICONS, msg, num, setMessages, uid } from "./base.js";
 
@@ -109,7 +110,7 @@ export class KashiInput extends HTMLBase {
     const countId = `${this.key}-count`;
     setMessages(field, el, this.key, this.getAttribute("error"), this.getAttribute("hint"), bool(this, "show-count") ? countId : null);
     if (bool(this, "show-count")) {
-      const max = Number(this.getAttribute("maxlength")) || 0;
+      const max = numAttr(this, "maxlength", 0);
       let row = field.querySelector(":scope > .k-field__hint-row");
       if (!row) {
         row = document.createElement("div");

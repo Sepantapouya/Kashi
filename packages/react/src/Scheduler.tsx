@@ -6,7 +6,7 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faScheduler } from "@kashi-ui/persian";
 import { SegmentedControl } from "./SegmentedControl.js";
-import { headingTag, validDate, type HeadingLevel, useHeldFocus } from "./utils.js";
+import { headingTag, validDate, type HeadingLevel, useHeldFocus, arr } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface SchedulerEvent {
@@ -94,20 +94,24 @@ export function Scheduler(props: SchedulerProps) {
 }
 
 function SchedulerView({
-  events, date, defaultDate, onDateChange, view, defaultView = "week", onViewChange, startHour = 8, endHour = 20, step = 30,
+  events: eventsProp, date, defaultDate, onDateChange, view, defaultView = "week", onViewChange, startHour = 8, endHour = 20, step = 30,
   onSlotClick, onEventClick, holidays = true, now: nowProp, hourHeight = "3.5rem", headingLevel, className,
 }: SchedulerProps) {
+  const events = arr(eventsProp).filter((e) => validDate(e.start) && validDate(e.end));
+  // ساعت‌ها در یک شبانه‌روزند؛ عدد خراب به پیش‌فرض برمی‌گردد
+  startHour = Number.isFinite(startHour) ? Math.min(23, Math.max(0, startHour)) : 8;
+  endHour = Number.isFinite(endHour) ? Math.min(24, Math.max(startHour + 1, endHour)) : Math.max(20, startHour + 1);
   const H = headingTag(headingLevel, 2);
   const M = useMessages({ common: faCommon, scheduler: faScheduler });
   const { locale, digits, weekdays, weekdaysShort, months, n } = useKashiLocale();
   const S = M.scheduler;
-  const [innerDate, setInnerDate] = useState(() => day0(defaultDate ?? new Date()));
+  const [innerDate, setInnerDate] = useState(() => day0(validDate(defaultDate) ?? new Date()));
   const [innerView, setInnerView] = useState(defaultView);
   const anchor = day0(validDate(date) ?? innerDate);
   const mode = view ?? innerView;
-  const [now, setNow] = useState(() => nowProp ?? new Date());
+  const [now, setNow] = useState(() => validDate(nowProp) ?? new Date());
   useEffect(() => {
-    if (nowProp) return setNow(nowProp);
+    if (validDate(nowProp)) return setNow(nowProp!);
     const t = setInterval(() => setNow(new Date()), 60_000);
     return () => clearInterval(t);
   }, [nowProp]);

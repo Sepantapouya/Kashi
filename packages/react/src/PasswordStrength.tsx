@@ -37,7 +37,8 @@ const Check = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" s
 const Dot = () => <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="2.5" fill="currentColor" /></svg>;
 
 /** قدرت رمز عبور با نوار چهارقسمتی و فهرست شرط‌ها؛ زیر فیلد رمز بگذارید و با id به آن وصل کنید */
-export function PasswordStrength({ password, rules, showRules = true, warnPersian = true, id, className, labels = {} }: PasswordStrengthProps) {
+export function PasswordStrength({ password: passwordProp, rules, showRules = true, warnPersian = true, id, className, labels = {} }: PasswordStrengthProps) {
+  const password = passwordProp ?? "";
   const M = useMessages({ password: faPassword });
   const { n: N } = useKashiLocale();
   rules ??= rulesFor(M.password, N);

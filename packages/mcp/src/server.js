@@ -187,7 +187,7 @@ server.registerTool(
     annotations: { readOnlyHint: true },
   },
   async ({ name, variant = "light", size = 20 }) => {
-    const icon = icons[name];
+    const icon = Object.hasOwn(icons, name) ? icons[name] : undefined;
     if (!icon) {
       const near = searchIcons(name).slice(0, 8);
       return fail(`آیکون «${name}» وجود ندارد.${near.length ? ` نزدیک‌ترین‌ها: ${near.join("، ")}` : ""}`);
