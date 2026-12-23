@@ -141,7 +141,7 @@ export class KashiSwatchGroup extends HTMLBase {
     const name = this.getAttribute("name") ?? (single ? this.key : "");
     this.innerHTML = `<fieldset class="k-swatches${size === "sm" || size === "lg" ? ` k-swatches--${size}` : ""}">${label ? `<legend class="k-label k-swatches__legend">${esc(label)}</legend>` : ""}<div class="k-swatches__grid"${single ? ' role="radiogroup"' : ""}>${this.opts.map((o) => {
       const on = this.sel.includes(o.value);
-      return `<label class="k-swatch"${o.disabled ? " data-disabled" : ""}><input type="${single ? "radio" : "checkbox"}" class="k-sr-only"${name ? ` name="${esc(name)}"` : ""} value="${esc(o.value)}"${on ? " checked" : ""}${o.disabled ? " disabled" : ""}><span class="k-swatch__color" style="--_c: ${esc(o.color)}" aria-hidden="true">${CHECK}</span><span class="k-swatch__label">${esc(o.label)}${on ? `<span class="k-sr-only">، ${esc(msg().swatch.selected)}</span>` : ""}</span></label>`;
+      return `<label class="k-swatch"${o.disabled ? " data-disabled" : ""}><input type="${single ? "radio" : "checkbox"}" class="k-sr-only"${name ? ` name="${esc(name)}"` : ""} value="${esc(o.value)}"${on ? " checked" : ""}${o.disabled ? " disabled" : ""}><span class="k-swatch__color" style="--_c: ${esc(o.color)}" aria-hidden="true">${CHECK}</span><span class="k-swatch__label">${esc(o.label)}${on ? `<span class="k-sr-only">${esc(msg().common.list + msg().swatch.selected)}</span>` : ""}</span></label>`;
     }).join("")}</div></fieldset>`;
     this.ready = true;
     this.querySelectorAll<HTMLInputElement>("input").forEach((i) => {
@@ -173,7 +173,11 @@ export class KashiSearchSuggest extends HTMLBase {
     document.addEventListener("pointerdown", this.outside);
   }
   disconnectedCallback() { document.removeEventListener("pointerdown", this.outside); }
-  attributeChangedCallback() { if (this.ready) this.paint(); }
+  attributeChangedCallback(n: string, old: string | null, next: string | null) {
+    if (!this.ready || old === next) return;
+    if (/^(placeholder|label|name|action)$/.test(n)) this.render();
+    else this.paint();
+  }
   private outside = (e: PointerEvent) => { if (!this.contains(e.target as Node)) this.setOpen(false); };
 
   get value() { return this.q; }
@@ -198,20 +202,23 @@ export class KashiSearchSuggest extends HTMLBase {
     const M = msg().searchSuggest;
     const name = this.getAttribute("name") ?? "q";
     const action = this.getAttribute("action");
-    this.innerHTML = `<form class="k-search-suggest" role="search"${action ? ` action="${esc(action)}"` : ""}><div class="k-search-suggest__box">${SEARCH}<input type="search" class="k-search-suggest__input" name="${esc(name)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${this.key}" autocomplete="off" enterkeyhint="search" aria-label="${esc(this.getAttribute("label") ?? M.label)}" placeholder="${esc(this.getAttribute("placeholder") ?? "")}"></div><div class="k-search-suggest__panel" id="${this.key}" hidden></div></form>`;
+    const tag = this.parentElement?.closest("form") ? "div" : "form";
+    this.innerHTML = `<${tag} class="k-search-suggest" role="search"${action && tag === "form" ? ` action="${esc(action)}"` : ""}><div class="k-search-suggest__box">${SEARCH}<input type="search" class="k-search-suggest__input" name="${esc(name)}" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="${this.key}" autocomplete="off" enterkeyhint="search" aria-label="${esc(this.getAttribute("label") ?? M.label)}" placeholder="${esc(this.getAttribute("placeholder") ?? "")}"></div><div class="k-search-suggest__panel" id="${this.key}" hidden></div></${tag}>`;
     this.ready = true;
     const input = this.querySelector<HTMLInputElement>("input")!;
-    const form = this.querySelector("form")!;
+    // مرورگر <form> داخل فرم دیگر را دور می‌ریزد؛ آن‌وقت Enter خودش جستجو می‌کند و فرم بیرونی فرستاده نمی‌شود
+    const form = this.querySelector("form");
     input.addEventListener("focus", () => this.setOpen(true));
     input.addEventListener("input", () => { this.q = input.value; this.active = -1; this.setOpen(true); emit(this, "kashi-change", { value: this.q }); });
     input.addEventListener("keydown", (e) => {
       const m = this.hits;
       if (e.key === "Escape") { if (this.open) { e.preventDefault(); this.setOpen(false); } else { input.value = this.q = ""; } return; }
+      if (e.key === "Enter" && !form) { e.preventDefault(); this.search((this.active >= 0 && m[this.active]) || input.value); return; }
       if (!m.length) return;
       if (e.key === "ArrowDown") { e.preventDefault(); this.active = (this.active + 1) % m.length; this.setOpen(true); }
       if (e.key === "ArrowUp") { e.preventDefault(); this.active = this.active <= 0 ? m.length - 1 : this.active - 1; this.paint(); }
     });
-    form.addEventListener("submit", (e) => {
+    form?.addEventListener("submit", (e) => {
       const m = this.hits;
       const q = (this.active >= 0 && m[this.active]) || input.value;
       if (!action) e.preventDefault();
@@ -228,7 +235,7 @@ export class KashiSearchSuggest extends HTMLBase {
     this.recent = [t, ...this.recent.filter((x) => norm(x) !== norm(t))];
     this.setOpen(false);
     emit(this, "kashi-search", { query: t });
-    if (!prevent && this.getAttribute("action")) this.querySelector("form")!.requestSubmit?.();
+    if (!prevent && this.getAttribute("action")) this.querySelector("form")?.requestSubmit?.();
   }
 
   private setOpen(v: boolean) { this.open = v; this.paint(); }

@@ -2,7 +2,7 @@
 // موارد واقعی DOM جابه‌جا می‌شوند (نه ساخته شدن دوباره)، پس محتوای کاربر و رویدادهایش سر جایشان می‌مانند.
 import { formatJalali, formatTime, getIranHoliday, jalaliWeekday, toJalali } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, num, uid, headingTag, retagHeadings } from "./base.js";
-import { closeMoveMenu, flip, GRIP, icon, isRtl, jsonAttr, moveMenu, numAttr, shaped, toDate, toList } from "./parts.js";
+import { closeMoveMenu, flip, GRIP, icon, isRtl, jsonAttr, moveMenu, numAttr, shaped, toDate, toList, said } from "./parts.js";
 
 /** ترتیب تازه بدون جدا کردن عنصر فعال از DOM (تا فوکوس و pointer capture از دست نرود) */
 function arrange(order: HTMLElement[], active: HTMLElement) {
@@ -28,6 +28,7 @@ const tr = (el: HTMLElement) => {
  */
 export class KashiSortable extends HTMLBase {
   static slotted = true;
+  static ordered = true;
   static observedAttributes = ["label", "disabled"];
   private list: HTMLUListElement | null = null;
   private live!: HTMLElement;
@@ -82,7 +83,7 @@ export class KashiSortable extends HTMLBase {
       li.dataset.flip = li.dataset.id;
       // متن ساده در برچسب پیچیده می‌شود، مثل نسخهٔ React
       const text = [...li.childNodes].filter((n) => n.nodeType === 3 && n.textContent?.trim());
-      if (text.length && text.length === [...li.childNodes].filter((n) => n.nodeType === 1 || n.textContent?.trim()).length) {
+      if (text.length && text.length === [...li.childNodes].filter((n) => n.nodeType === 1 || said(n).trim()).length) {
         const s = document.createElement("span");
         s.className = "k-sortable__label";
         s.textContent = li.textContent!.trim();
@@ -132,7 +133,8 @@ export class KashiSortable extends HTMLBase {
     else this.list!.removeAttribute("aria-label");
     const disabled = bool(this, "disabled");
     for (const it of this.items) {
-      const h = it.querySelector<HTMLButtonElement>(":scope > .k-sortable__handle")!;
+      const h = it.querySelector<HTMLButtonElement>(":scope > .k-sortable__handle");
+      if (!h) continue; // متن تازهٔ فریمورک دستگیره را پاک کرده؛ همین حالا دوباره ساخته می‌شود
       h.setAttribute("aria-label", S.handle(this.label(it)));
       h.setAttribute("aria-haspopup", "menu");
       if (!h.hasAttribute("aria-expanded")) h.setAttribute("aria-expanded", "false");

@@ -46,6 +46,7 @@ const isCheck = (el: Element) => el.tagName === "KASHI-CHECKBOX" || el.tagName =
  */
 export class KashiForm extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["validate-on", "summary"];
   private form: HTMLFormElement | null = null;
   private errors = new Map<HTMLElement, string>();

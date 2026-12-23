@@ -51,6 +51,28 @@ npm i @kashi-ui/svelte @kashi-ui/css
 - **رویدادها:** با پیشوند `on` و نام کامل رویداد: `onkashi-change`، `onkashi-select`، `onkashi-sort`. جزئیات در `e.detail` است.
 - **دسترسی به خود عنصر:** `bind:element={el}` همان عنصر `kashi-*` را می‌دهد.
 
+## فرزندان و دادهٔ سرور
+
+گزینه‌ها، زبانه‌ها، ردیف‌ها و موردهای فهرست را با `{#each}` و `{#if}` بگذارید. هر وقت داده برسد یا عوض شود، عنصر هم به‌روز می‌شود و انتخاب کاربر و فوکوس می‌ماند:
+
+```svelte
+<KashiSelect bind:value={city} label="شهر">
+  {#each cities as c (c.id)}<option value={c.id}>{c.name}</option>{/each}
+</KashiSelect>
+```
+
+بخش‌های نام‌دار با `slot="footer"` و `slot="actions"` داده می‌شوند. Svelte از هر نام فقط یکی را می‌پذیرد؛ برای چند دکمه، همهٔ محتوا را در `{#snippet children()}` بگذارید:
+
+```svelte
+<KashiDialog heading="حذف فایل">
+  {#snippet children()}
+    <p>این کار قابل بازگشت نیست.</p>
+    <button slot="footer">انصراف</button>
+    <button slot="footer">حذف</button>
+  {/snippet}
+</KashiDialog>
+```
+
 ## bind
 
 | کامپوننت | bind | به‌روز می‌شود پس از |
@@ -63,7 +85,7 @@ npm i @kashi-ui/svelte @kashi-ui/css
 
 ## SvelteKit
 
-کامپوننت‌ها در رندر سرور هم کار می‌کنند: HTML با ویژگی‌ها روی سرور ساخته می‌شود و عنصر در مرورگر فعال می‌شود.
+کامپوننت‌ها در رندر سرور هم کار می‌کنند: HTML با ویژگی‌ها روی سرور ساخته می‌شود و عنصر پس از hydration در مرورگر فعال می‌شود.
 
 ## زبان انگلیسی
 

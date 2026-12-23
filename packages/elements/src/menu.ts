@@ -1,5 +1,5 @@
 import { HTMLBase, afterParse, define, emit, esc, ICONS, uid, keepInView, placeSubmenu, unplaceTip } from "./base.js";
-import { cx } from "./parts.js";
+import { cx, said } from "./parts.js";
 
 const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10.5 3.2 3L15 7"/></svg>';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -284,6 +284,7 @@ export class KashiDropdownMenu extends HTMLBase {
  */
 export class KashiPopover extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["heading", "placement", "label"];
   private panel: HTMLDivElement | null = null;
   private trigger: HTMLElement | null = null;
@@ -315,7 +316,7 @@ export class KashiPopover extends HTMLBase {
   }
 
   private build() {
-    const [trigger, ...rest] = [...this.childNodes].filter((n) => n.nodeType === 1 || n.textContent?.trim()) as HTMLElement[];
+    const [trigger, ...rest] = [...this.childNodes].filter((n) => n.nodeType === 1 || said(n).trim()) as HTMLElement[];
     if (!trigger) return;
     this.classList.add("k-popover-anchor");
     this.trigger = trigger;

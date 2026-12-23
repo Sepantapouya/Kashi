@@ -1,6 +1,6 @@
 // نوار پیمایش پایین و فهرست ردیف‌ها. فرزندان جابه‌جا نمی‌شوند، پس v-for و {#each} و innerHTML هم ردیف کم و زیاد می‌کنند.
 import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, num, svg, uid } from "./base.js";
-import { cx, isRtl, takeSlot } from "./parts.js";
+import { cx, isRtl, takeSlot, said } from "./parts.js";
 
 const DOTS = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>';
 const TRASH = svg('<path d="M3.5 5.5h13M8 5.5V3.75h4V5.5M5 5.5l.75 11h8.5l.75-11M8.25 8.5v5M11.75 8.5v5"/>');
@@ -143,6 +143,7 @@ export class KashiList extends HTMLBase {
  */
 export class KashiListItem extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["value", "heading", "description", "href", "interactive", "chevron", "selected", "disabled", "removable"];
   private key = uid("kashi-item");
   private row: HTMLDivElement | null = null;
@@ -189,7 +190,7 @@ export class KashiListItem extends HTMLBase {
     this.lead = takeSlot(this, "leading");
     this.trail = takeSlot(this, "trailing");
     this.actions = takeSlot(this, "action");
-    this.body = [...this.childNodes].filter((n) => n.nodeType === 1 || n.textContent?.trim());
+    this.body = [...this.childNodes].filter((n) => n.nodeType === 1 || said(n).trim());
     this.titleEl = document.createElement("span");
     this.titleEl.className = "k-list__title";
     this.titleEl.id = `${this.key}-t`;

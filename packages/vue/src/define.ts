@@ -1,6 +1,9 @@
 // یک وب کامپوننت کاشی را به کامپوننت Vue با v-model تبدیل می‌کند.
 // رفتار، دسترس‌پذیری و متن‌ها همه از خود @kashi-ui/elements می‌آیند؛ این لایه فقط اتصال Vue است.
-import { defineComponent, h, ref, type ComponentOptions, type DefineComponent, type PropType, type SetupContext } from "vue";
+import { holdForHydration, release } from "@kashi-ui/elements/base.js";
+import { defineComponent, h, onMounted, ref, type ComponentOptions, type DefineComponent, type PropType, type SetupContext } from "vue";
+
+holdForHydration();
 
 export interface KashiModel {
   /** propertyِ عنصر که مقدار است، مثل value، open یا page */
@@ -21,13 +24,14 @@ export type KashiComponent = DefineComponent<{ modelValue?: unknown }>;
  */
 const hyphenate = (k: string) => k.replace(/\B([A-Z])/g, "-$1").toLowerCase();
 /** کلیدهایی که Vue خودش درست مدیریت می‌کند */
-const PASS = new Set(["class", "style", "key", "ref", "id", "slot", "part", "hidden", "title", "lang", "dir", "tabindex", "role"]);
+const PASS = new Set(["class", "style", "key", "ref", "id", "slot", "part", "hidden", "title", "lang", "dir", "tabindex", "role", "draggable", "contenteditable", "spellcheck"]);
 
 /**
  * @param properties propertyهای قابل‌نوشتن عنصر (از manifest)؛ این‌ها property داده می‌شوند (آرایه، شیء، عدد) و بقیه ویژگی HTML.
- * بدون این فهرست، Vue هر نامی را که عنصر getter دارد (مثل digits) property فرض می‌کند و ویژگی هرگز نوشته نمی‌شود.
+ * @param onByDefault ویژگی‌هایی که با "false" خاموش می‌شوند (words، collapsible)؛ برداشتنشان یعنی روشن.
+ * بدون فهرست properties، Vue هر نامی را که عنصر getter دارد (مثل digits) property فرض می‌کند و ویژگی هرگز نوشته نمی‌شود.
  */
-export function defineKashiElement(tag: string, model: KashiModel | null = null, properties: string[] = []): KashiComponent {
+export function defineKashiElement(tag: string, model: KashiModel | null = null, properties: string[] = [], onByDefault: string[] = []): KashiComponent {
   const settable = new Set(properties);
   const name = tag.replace(/(^|-)([a-z])/g, (_, __, c: string) => c.toUpperCase());
   const options: ComponentOptions = {
@@ -38,12 +42,14 @@ export function defineKashiElement(tag: string, model: KashiModel | null = null,
     setup(props: Record<string, unknown>, { attrs, slots, emit, expose }: SetupContext) {
       const el = ref<HTMLElement | null>(null);
       expose({ el });
+      onMounted(() => el.value && release(el.value));
       return () => {
         const data: Record<string, unknown> = { ref: el };
+        if (typeof window === "undefined") data["data-kashi-ssr"] = "";
         for (const [k, v] of Object.entries(attrs)) {
           if (/^on[A-Z]/.test(k) || PASS.has(k) || k.startsWith("aria-") || k.startsWith("data-")) data[k] = v;
           else if (settable.has(k)) data["." + k] = v;
-          else data["^" + hyphenate(k)] = v === true ? "" : v === false ? undefined : v;
+          else data["^" + hyphenate(k)] = v === true ? "" : v === false ? (onByDefault.includes(hyphenate(k)) ? "false" : undefined) : v;
         }
         if (model) {
           const value = props.modelValue;

@@ -1,4 +1,4 @@
-import { toList } from "./parts.js";
+import { toList, said } from "./parts.js";
 import { matchRange, persianMatch } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, svg, syncHidden, uid, sel, lang } from "./base.js";
 
@@ -105,7 +105,7 @@ export class KashiCascader extends HTMLBase {
     return [...ul.children].filter((li) => li.tagName === "LI").map((li) => {
       const el = li as HTMLElement;
       const sub = el.querySelector(":scope > ul");
-      const label = [...el.childNodes].filter((n) => n !== sub).map((n) => n.textContent).join("").trim();
+      const label = [...el.childNodes].filter((n) => n !== sub).map(said).join("").trim();
       return { value: el.dataset.value ?? label, label, disabled: el.hasAttribute("data-disabled"), isLeaf: el.hasAttribute("data-leaf") || undefined, keywords: el.dataset.keywords?.split(/[,،]\s*/), children: sub ? this.parse(sub) : undefined };
     });
   }

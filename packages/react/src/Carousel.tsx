@@ -114,19 +114,38 @@ export function Carousel({
   };
 
   // اسلاید فعال از روی موقعیت اسکرول (فقط در حالت slide)
+  const aim = useRef<number | null>(null);
   useEffect(() => {
     const el = track.current;
     if (!el || fade || typeof IntersectionObserver === "undefined") return;
     const items = [...el.children] as HTMLElement[];
+    // observer فقط اسلایدهایی را می‌دهد که عوض شده‌اند؛ اسلایدی که از پیش دیده می‌شد هم باید شمرده شود
+    const seen = new Set<number>();
     const io = new IntersectionObserver(
       (entries) => {
-        const vis = entries.filter((e) => e.isIntersecting && e.intersectionRatio > 0.6).map((e) => items.indexOf(e.target as HTMLElement));
-        if (vis.length) setIndex(Math.min(...vis));
+        for (const e of entries) {
+          const i = items.indexOf(e.target as HTMLElement);
+          if (e.isIntersecting && e.intersectionRatio > 0.6) seen.add(i);
+          else seen.delete(i);
+        }
+        if (!seen.size) return;
+        const first = Math.min(...seen);
+        // در راه رسیدن به اسلاید خواسته‌شده، اسلایدهای میانی فعال حساب نمی‌شوند
+        if (aim.current !== null && first !== aim.current) return;
+        aim.current = null;
+        setIndex(first);
       },
       { root: el, threshold: [0.6, 1] },
     );
     items.forEach((s) => io.observe(s));
-    return () => io.disconnect();
+    // کاربر خودش ریل را گرفت، یا اسکرول تمام شد
+    const free = () => { aim.current = null; };
+    const events = ["pointerdown", "wheel", "touchstart", "scrollend"] as const;
+    for (const e of events) el.addEventListener(e, free, { passive: true });
+    return () => {
+      io.disconnect();
+      for (const e of events) el.removeEventListener(e, free);
+    };
   }, [slides.length, fade]);
 
   const go = (i: number, wrap = false) => {
@@ -137,6 +156,7 @@ export function Carousel({
       if (!el || !t) return;
       // scrollIntoView صفحه را هم اسکرول می‌کند؛ فقط خود ریل را جابه‌جا می‌کنیم
       const offset = isRtl(t) ? -(t.getBoundingClientRect().right - el.getBoundingClientRect().right) + t.scrollLeft : el.getBoundingClientRect().left - t.getBoundingClientRect().left + t.scrollLeft;
+      if (n !== index) aim.current = n;
       t.scrollTo?.({ left: offset });
     }
     setIndex(n);

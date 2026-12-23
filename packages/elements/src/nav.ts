@@ -1,6 +1,6 @@
 import { normalizePersian, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, uid, showModal } from "./base.js";
-import { closeMoveMenu, moveMenu, numAttr, toList } from "./parts.js";
+import { closeMoveMenu, moveMenu, numAttr, toList, said } from "./parts.js";
 
 const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCase();
 const items = (menu: Element) => [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])')];
@@ -177,6 +177,9 @@ export class KashiContextMenu extends HTMLBase {
   connectedCallback() {
     afterParse(() => this.isConnected && !this.menu && this.build());
   }
+  attributeChangedCallback() {
+    this.menu?.setAttribute("aria-label", this.getAttribute("label") ?? msg().contextMenu.label);
+  }
   disconnectedCallback() {
     document.removeEventListener("pointerdown", this.onOutside);
   }
@@ -351,9 +354,32 @@ export class KashiCarousel extends HTMLBase {
   private holds = new Set<string>();
   private box: HTMLDialogElement | null = null;
   private boxIndex = 0;
+  private aim: number | null = null;
 
   connectedCallback() {
     afterParse(() => this.isConnected && !this.track && this.build());
+  }
+  attributeChangedCallback(_n: string, old: string | null, next: string | null) {
+    if (!this.track || old === next) return;
+    const at = this.index;
+    this.io?.disconnect();
+    clearTimeout(this.timer);
+    this.box?.remove();
+    this.box = null;
+    this.holds.clear();
+    this.replaceChildren(...this.slides.map((s) => s.firstElementChild!));
+    this.build(at);
+  }
+  /** اسلایدی که از سرور دیر می‌رسد کاربر را به اسلاید اول برنمی‌گرداند */
+  protected carry() {
+    const at = this.index;
+    return () => this.jump(at);
+  }
+  /** رفتن به اسلاید بدون انیمیشن و بدون رویداد؛ کاربر کاری نکرده است */
+  private jump(n: number) {
+    const i = Math.max(0, Math.min(this.pages - 1, n));
+    if (i > 0) this.scrollToSlide(i, "instant");
+    this.setIndex(i, true);
   }
   disconnectedCallback() {
     this.io?.disconnect();
@@ -379,7 +405,7 @@ export class KashiCarousel extends HTMLBase {
     return Math.max(1, this.slides.length - this.perView + 1);
   }
 
-  private build() {
+  private build(at = 0) {
     const M = msg();
     const label = this.getAttribute("label") ?? M.carousel.slider;
     const children = [...this.children];
@@ -445,10 +471,23 @@ export class KashiCarousel extends HTMLBase {
     });
     if (this.fade) onSwipe(track, (n) => this.go(this.index + n));
     else if (typeof IntersectionObserver !== "undefined") {
+      // observer فقط اسلایدهایی را می‌دهد که عوض شده‌اند؛ اسلایدی که از پیش دیده می‌شد هم باید شمرده شود
+      const seen = new Set<number>();
       this.io = new IntersectionObserver((entries) => {
-        const vis = entries.filter((x) => x.isIntersecting && x.intersectionRatio > 0.6).map((x) => this.slides.indexOf(x.target as HTMLElement));
-        if (vis.length) this.setIndex(Math.min(...vis));
+        for (const x of entries) {
+          const i = this.slides.indexOf(x.target as HTMLElement);
+          if (x.isIntersecting && x.intersectionRatio > 0.6) seen.add(i);
+          else seen.delete(i);
+        }
+        if (!seen.size) return;
+        const first = Math.min(...seen);
+        // در راه رسیدن به اسلاید خواسته‌شده، اسلایدهای میانی فعال حساب نمی‌شوند
+        if (this.aim !== null && first !== this.aim) return;
+        this.aim = null;
+        this.setIndex(first);
       }, { root: track, threshold: [0.6, 1] });
+      // کاربر خودش ریل را گرفت، یا اسکرول تمام شد
+      for (const e of ["pointerdown", "wheel", "touchstart", "scrollend"]) track.addEventListener(e, () => { this.aim = null; }, { passive: true });
       this.slides.forEach((s) => this.io!.observe(s));
     }
     // مکث پخش خودکار با hover، فوکوس و پنهان شدن زبانه
@@ -457,8 +496,7 @@ export class KashiCarousel extends HTMLBase {
     section.addEventListener("focusin", () => this.hold("focus", true));
     section.addEventListener("focusout", (e) => !section.contains(e.relatedTarget as Node) && this.hold("focus", false));
     document.addEventListener("visibilitychange", this.onVisibility);
-    this.index = -1;
-    this.setIndex(0);
+    this.jump(at);
     this.left = interval;
     this.setPlaying(interval > 0 && !matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   }
@@ -500,16 +538,21 @@ export class KashiCarousel extends HTMLBase {
   /** رفتن به اسلاید n (از صفر) */
   go(n: number) {
     const i = Math.max(0, Math.min(this.pages - 1, n));
+    if (!this.slides[i] || !this.track) return;
+    if (i !== this.index) this.aim = i;
+    this.scrollToSlide(i);
+    this.setIndex(i);
+  }
+  private scrollToSlide(i: number, behavior?: ScrollBehavior) {
     const el = this.slides[i];
     const t = this.track;
     if (!el || !t) return;
     if (!this.fade) {
       const offset = rtlOf(t) ? -(t.getBoundingClientRect().right - el.getBoundingClientRect().right) + t.scrollLeft : el.getBoundingClientRect().left - t.getBoundingClientRect().left + t.scrollLeft;
-      t.scrollTo?.({ left: offset });
+      t.scrollTo?.({ left: offset, behavior });
     }
-    this.setIndex(i);
   }
-  private setIndex(i: number) {
+  private setIndex(i: number, silent = false) {
     const changed = i !== this.index;
     this.index = i;
     this.querySelectorAll(".k-carousel__dot").forEach((d, k) => d.setAttribute("aria-current", String(k === i)));
@@ -538,7 +581,7 @@ export class KashiCarousel extends HTMLBase {
     this.timer = undefined;
     this.left = this.interval;
     if (this.section) this.schedule();
-    emit(this, "kashi-change", { index: i });
+    if (!silent) emit(this, "kashi-change", { index: i });
   }
 
   /** نمای بزرگ تمام‌صفحه روی <dialog>؛ اسلایدها کپی می‌شوند */
@@ -628,6 +671,7 @@ export class KashiTreeView extends HTMLBase {
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
     if (!this.built || old === next) return;
     if (name === "selected") this.sel = next;
+    if (name === "expanded") this.open = new Set((next ?? "").split(/[,،]/).map((s) => s.trim()).filter(Boolean));
     this.render();
   }
 
@@ -646,7 +690,7 @@ export class KashiTreeView extends HTMLBase {
   private parse(ul: Element): TreeNode[] {
     return [...ul.children].filter((li) => li.tagName === "LI").map((li, i) => {
       const sub = li.querySelector(":scope > ul");
-      const label = [...li.childNodes].filter((n) => n !== sub).map((n) => n.textContent).join("").trim();
+      const label = [...li.childNodes].filter((n) => n !== sub).map(said).join("").trim();
       const el = li as HTMLElement;
       return { id: el.dataset.id ?? `${label}-${i}`, label, meta: el.dataset.meta, disabled: el.hasAttribute("data-disabled"), children: sub ? this.parse(sub) : undefined };
     });

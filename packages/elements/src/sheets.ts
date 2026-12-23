@@ -9,6 +9,7 @@ import { closeAnimated, cx, icon, jsonAttr, shaped, takeSlot, toDate, toList, un
  */
 abstract class Modal extends HTMLBase {
   static slotted = true;
+  static live = true;
   protected dialog: HTMLDialogElement | null = null;
   private opener: Element | null = null;
   protected key = uid("kashi-modal");
@@ -343,7 +344,11 @@ export class KashiNavbar extends HTMLBase {
       mobile.className = "k-navbar__mobile";
       for (const a of links) {
         nav.append(decorate(a, "k-navbar__link"));
-        mobile.append(decorate(a.cloneNode(true) as HTMLAnchorElement, "k-navbar__mobile-link"));
+        const copy = () => decorate(a.cloneNode(true) as HTMLAnchorElement, "k-navbar__mobile-link");
+        let twin = copy();
+        mobile.append(twin);
+        // پیوند منوی گوشی رونوشت است؛ متن یا نشانی تازهٔ پیوند اصلی به آن هم می‌رسد
+        if (typeof MutationObserver !== "undefined") new MutationObserver(() => { const next = copy(); twin.replaceWith(next); twin = next; }).observe(a, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href", "aria-current", "data-badge"] });
       }
       brandEl.after(nav);
       this.nav = nav;

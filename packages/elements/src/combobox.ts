@@ -404,7 +404,8 @@ export class KashiCitySelect extends KashiCombobox {
       } else this.selected = { value: `${next}${SEP}${city}`, label: city };
     }
     // بدون ساختن دوبارهٔ فیلد، تا فوکوس و متن کاربر از دست نرود
-    if (this.querySelector(".k-combobox")) {
+    // رونوشتِ cloneNode قالب آماده دارد ولی هنوز خودش فیلدی نساخته است
+    if (this.input && this.querySelector(".k-combobox")) {
       this.input.placeholder = this.getAttribute("placeholder") ?? this.placeholderText();
       this.input.value = this.query;
       this.sync();

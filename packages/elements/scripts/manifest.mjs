@@ -6,12 +6,32 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 await import(new URL("../test/setup.mjs", import.meta.url));
+const { HTMLBase } = await import(new URL("../dist/base.js", import.meta.url));
 const { KASHI_ELEMENTS } = await import(new URL("../dist/index.js", import.meta.url));
 
 // تگ ← ماژول (فایل src که define می‌کند)
 const moduleOf = {};
+// slotهایی که خود کلاس یا توضیحش نام برده است؛ Svelte فرزندِ slot="…" را جدا می‌فرستد و پوشش باید نام‌ها را بداند
+const slotsOf = {};
+// ویژگی‌هایی که پیش‌فرضشان روشن است و فقط با "false" خاموش می‌شوند (words، collapsible)؛ برداشتن ویژگی خاموششان نمی‌کند
+const onOf = {};
+const bodies = {};
 for (const f of readdirSync(`${root}/src`).filter((f) => f.endsWith(".ts"))) {
-  for (const m of readFileSync(`${root}/src/${f}`, "utf8").matchAll(/define\("(kashi-[a-z-]+)"/g)) moduleOf[m[1]] = f.replace(/\.ts$/, "");
+  const src = readFileSync(`${root}/src/${f}`, "utf8");
+  const starts = [...src.matchAll(/(?:\/\*\*(?:(?!\*\/)[\s\S])*\*\/\s*)?(?:export )?(?:abstract )?class (\w+)(?: extends (\w+))?/g)];
+  starts.forEach((m, i) => { bodies[m[1]] = { text: src.slice(m.index, starts[i + 1]?.index), base: m[2] }; });
+}
+/** متن کلاس همراه کلاس‌های پایه‌اش */
+const textOf = (c) => (bodies[c] ? bodies[c].text + textOf(bodies[c].base) : "");
+const found = (text, re) => [...new Set([...text.matchAll(re)].map((x) => x.slice(1).find(Boolean)))].sort();
+for (const f of readdirSync(`${root}/src`).filter((f) => f.endsWith(".ts"))) {
+  const src = readFileSync(`${root}/src/${f}`, "utf8");
+  for (const m of src.matchAll(/define\("(kashi-[a-z-]+)", *(\w+)/g)) {
+    moduleOf[m[1]] = f.replace(/\.ts$/, "");
+    const text = textOf(m[2]);
+    slotsOf[m[1]] = found(text, /(?<![\w-])slot=["']([a-z-]+)["']|takeSlot\(this, "([a-z-]+)"\)|getAttribute\("slot"\) === "([a-z-]+)"/g);
+    onOf[m[1]] = found(text, /getAttribute\("([a-z-]+)"\) [!=]== "false"|bool\(this, "([a-z-]+)", true\)/g);
+  }
 }
 
 const LIFECYCLE = new Set(["constructor", "connectedCallback", "disconnectedCallback", "attributeChangedCallback", "adoptedCallback"]);
@@ -30,7 +50,8 @@ const MODEL_OVERRIDES = {
 const elements = KASHI_ELEMENTS.map((tag) => {
   const C = customElements.get(tag);
   const props = new Set();
-  for (let p = C.prototype; p && p !== HTMLElement.prototype; p = Object.getPrototypeOf(p)) {
+  // HTMLBase خودش property ندارد؛ در happy-dom چند روکش (innerHTML) دارد که API نیست
+  for (let p = C.prototype; p && p !== HTMLBase.prototype; p = Object.getPrototypeOf(p)) {
     for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(p))) if (d.set && !LIFECYCLE.has(k) && !k.startsWith("_")) props.add(k);
   }
   if (!moduleOf[tag]) throw new Error(`${tag}: no define() found in src`);
@@ -43,6 +64,8 @@ const elements = KASHI_ELEMENTS.map((tag) => {
     attributes: [...(C.observedAttributes ?? [])],
     properties: [...props].sort(),
     model,
+    ...(slotsOf[tag]?.length ? { slots: slotsOf[tag] } : {}),
+    ...(onOf[tag]?.length ? { onByDefault: onOf[tag] } : {}),
     // منسوخ: static deprecated = "پیام" روی کلاس عنصر، static deprecatedAttributes = ["…"] برای ویژگی‌ها و propertyها.
     // scripts/api-surface.mjs حذف این‌ها را در نسخهٔ اصلی بعدی مجاز می‌داند (/docs/versioning/)
     ...(C.deprecated ? { deprecated: String(C.deprecated) } : {}),

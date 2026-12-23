@@ -528,7 +528,8 @@ export class KashiPersianTextarea extends TextField {
       const r = this.result();
       if (bool(this, "fix-on-blur") && r.count) this.replace(r.text);
     });
-    this.addEventListener("click", (e) => {
+    // روی خود فیلد، نه عنصر: فیلد با هر ویژگی تازه از نو ساخته می‌شود و شنونده نباید روی هم جمع شود
+    this.querySelector(":scope > .k-field")!.addEventListener("click", (e) => {
       if ((e.target as Element).closest("[data-fix]")) this.replace(this.result().text);
     });
   }
@@ -554,7 +555,8 @@ export class KashiKeyboardFix extends TextField {
   }
   protected render() {
     super.render();
-    this.addEventListener("click", (e) => {
+    // روی خود فیلد، نه عنصر: فیلد با هر ویژگی تازه از نو ساخته می‌شود و شنونده نباید روی هم جمع شود
+    this.querySelector(":scope > .k-field")!.addEventListener("click", (e) => {
       if ((e.target as Element).closest("[data-fix]")) this.replace(fixKeyboardLayout(this.text));
     });
   }
@@ -926,6 +928,7 @@ const PENCIL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strok
  */
 export class KashiInlineEdit extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["value", "label", "placeholder"];
   private text = "";
   private editing = false;

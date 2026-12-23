@@ -3,7 +3,7 @@ import {
   persianFilter, searchEmoji, toGregorian, toISODate, toJalali, type EmojiCategory, type EmojiItem,
 } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
-import { jsonAttr, toList } from "./parts.js";
+import { jsonAttr, templateNodes, toList } from "./parts.js";
 
 // ---------- Mention ----------
 
@@ -643,8 +643,8 @@ export class KashiDiffViewer extends HTMLBase {
       if (!this.isConnected) return;
       const ta = this.querySelector<HTMLTemplateElement>(":scope > template[data-before]");
       const tb = this.querySelector<HTMLTemplateElement>(":scope > template[data-after]");
-      if (ta) this.a = ta.content.textContent?.replace(/^\n/, "") ?? "";
-      if (tb) this.b = tb.content.textContent?.replace(/^\n/, "") ?? "";
+      if (ta) this.a = templateNodes(ta).textContent?.replace(/^\n/, "") ?? "";
+      if (tb) this.b = templateNodes(tb).textContent?.replace(/^\n/, "") ?? "";
       this.built = true;
       this.render();
     });
@@ -753,6 +753,7 @@ export class KashiJsonViewer extends HTMLBase {
   }
   attributeChangedCallback(name: string) {
     if (name === "json" && this.built && !this.hasData) this.parse(this.getAttribute("json") ?? "");
+    if (this.built && /^(expand-depth|root-name)$/.test(name)) this.resetOpen();
     if (this.built) this.render();
   }
   get data() {

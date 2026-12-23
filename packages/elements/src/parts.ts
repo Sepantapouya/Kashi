@@ -1,9 +1,12 @@
 // ابزارهای کوچک مشترک عنصرهایی که محتوای خود کاربر را در ساختار کاشی می‌چینند (نشان، کارت، هشدار، فهرست‌ها…).
 
-import { fromISODate } from "@kashi-ui/persian";
+import { fromISODate, toXlsx, type XlsxCell } from "@kashi-ui/persian";
 
 /** کلاس‌ها بدون مقدارهای خالی */
 export const cx = (...list: (string | false | null | undefined)[]) => list.filter(Boolean).join(" ");
+
+/** محتوای <template>؛ Vue و createElement فرزندان را به خود عنصر می‌دهند، نه به content */
+export const templateNodes = (t: Element): Node => ((t as HTMLTemplateElement).content?.childNodes.length ? (t as HTMLTemplateElement).content : t);
 
 /** فرزندان مستقیم با slot داده‌شده را از جایشان برمی‌دارد؛ slot هم برداشته می‌شود چون Shadow DOM نداریم */
 export function takeSlot(host: Element, name: string): Element[] {
@@ -21,7 +24,9 @@ export function unslotted(host: Element): Node[] {
 }
 
 /** فرزند معنادار دارد؛ فاصلهٔ خالی حساب نمی‌شود */
-export const hasContent = (nodes: Node[]) => nodes.some((n) => n.nodeType === 1 || n.textContent?.trim());
+export const hasContent = (nodes: Node[]) => nodes.some((n) => n.nodeType === 1 || said(n).trim());
+/** متن گره؛ توضیح‌های HTML (نشانهٔ v-if و {#if}) متن نیستند، هرچند textContent دارند */
+export const said = (n: Node): string => (n.nodeType === 8 ? "" : (n.textContent ?? ""));
 
 /**
  * داده باید هم‌شکل fallback باشد: آرایه به‌جای آرایه، شیء به‌جای شیء.
@@ -252,3 +257,14 @@ export function moveMenu(host: HTMLElement, anchor: HTMLElement, label: string, 
 }
 /** منوی باز (اگر هست) بسته می‌شود؛ مثلاً وقتی کشیدن واقعی شروع شد */
 export const closeMoveMenu = () => openMove?.close(false);
+
+/** ساخت فایل اکسل و دانلود آن */
+export function saveXlsx(fileName: string, header: string[], rows: XlsxCell[][], sheetName?: string) {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([toXlsx(header, rows, { sheetName }) as BlobPart], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
+  a.download = fileName.endsWith(".xlsx") ? fileName : `${fileName}.xlsx`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}

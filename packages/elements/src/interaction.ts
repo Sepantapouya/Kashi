@@ -1,5 +1,5 @@
 import { afterParse, define, emit, esc, fitRow, HTMLBase, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
-import { jsonAttr, toList } from "./parts.js";
+import { jsonAttr, templateNodes, toList } from "./parts.js";
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([disabled])';
 
@@ -53,6 +53,7 @@ function rovingKey(e: KeyboardEvent, root: HTMLElement, orientation: string, sel
  */
 export class KashiToggle extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["pressed", "size", "variant", "icon-only", "disabled", "label", "value"];
   private btn: HTMLButtonElement | null = null;
 
@@ -77,6 +78,10 @@ export class KashiToggle extends HTMLBase {
     });
   }
   attributeChangedCallback() {
+    if (this.btn) this.decorate();
+  }
+  /** گروه اندازه یا غیرفعال بودنش را عوض کرده است */
+  refresh() {
     if (this.btn) this.decorate();
   }
   get pressed() {
@@ -152,12 +157,14 @@ export class KashiToggleGroup extends HTMLBase {
     this.setAttribute("role", "group");
     const label = this.getAttribute("label");
     if (label) this.setAttribute("aria-label", label);
+    else this.removeAttribute("aria-label");
     const vertical = this.getAttribute("orientation") === "vertical";
     if (vertical) this.setAttribute("aria-orientation", "vertical");
     else this.removeAttribute("aria-orientation");
     this.className = ["k-toggle-group", this.getAttribute("variant") === "attached" && "k-toggle-group--attached", vertical && "k-toggle-group--vertical"].filter(Boolean).join(" ");
     const on = (this.getAttribute("value") ?? "").split(",").map((s) => s.trim());
     for (const t of this.querySelectorAll<KashiToggle>("kashi-toggle[value]")) t.pressed = on.includes(t.getAttribute("value")!);
+    for (const t of this.querySelectorAll<KashiToggle>("kashi-toggle")) t.refresh?.();
     if (!this.parentElement?.closest("kashi-toolbar")) queueMicrotask(() => syncRoving(this, this.querySelector('button[aria-pressed="true"]'), "button.k-toggle:not([disabled])"));
   }
 }
@@ -461,6 +468,7 @@ export class KashiMenubar extends HTMLBase {
  */
 export class KashiHoverCard extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["placement", "open-delay", "close-delay", "disabled", "label"];
   private card: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -477,7 +485,7 @@ export class KashiHoverCard extends HTMLBase {
       card.setAttribute("role", "group");
       card.setAttribute("popover", "manual");
       card.hidden = true;
-      if (src?.tagName === "TEMPLATE") card.append((src as HTMLTemplateElement).content.cloneNode(true));
+      if (src?.tagName === "TEMPLATE") card.append(...[...templateNodes(src).childNodes].map((n) => n.cloneNode(true)));
       else if (src) card.append(...src.childNodes);
       src?.remove();
       this.append(card);
@@ -501,6 +509,7 @@ export class KashiHoverCard extends HTMLBase {
   private decorate() {
     const label = this.getAttribute("label");
     if (label) this.card!.setAttribute("aria-label", label);
+    else this.card!.removeAttribute("aria-label");
   }
   private show(wait: number) {
     if (this.hasAttribute("disabled")) return;

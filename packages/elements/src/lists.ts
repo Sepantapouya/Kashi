@@ -197,6 +197,7 @@ const margin = (v: string | null) => {
  */
 export class KashiInfiniteScroll extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["has-more", "loading", "error", "mode", "root-margin", "max-height", "end-message", "label", "role-items"];
   private items: HTMLDivElement | null = null;
   private footer: HTMLDivElement | null = null;
@@ -238,7 +239,7 @@ export class KashiInfiniteScroll extends HTMLBase {
     // موردهای تازه‌ای که بعداً به خود عنصر اضافه می‌شوند به فهرست بروند
     if (typeof MutationObserver !== "undefined") {
       new MutationObserver((list) => {
-        for (const m of list) for (const node of m.addedNodes) if (node !== root) this.items!.append(node);
+        for (const m of list) for (const node of m.addedNodes) if (node !== root && node.parentNode === this && !node.contains(this.items)) this.items!.append(node);
       }).observe(this, { childList: true });
     }
     this.count = this.items.children.length;
@@ -267,7 +268,7 @@ export class KashiInfiniteScroll extends HTMLBase {
     root.classList.toggle("k-infinite--scroll", !!max);
     root.style.maxBlockSize = max ?? "";
     if (max) { root.tabIndex = 0; root.setAttribute("role", "region"); root.setAttribute("aria-label", this.getAttribute("label") ?? ""); }
-    else { root.removeAttribute("tabindex"); root.removeAttribute("role"); }
+    else { root.removeAttribute("tabindex"); root.removeAttribute("role"); root.removeAttribute("aria-label"); }
     // feed فقط وقتی همهٔ موردها <article>اند (نقش feed فرزند article می‌خواهد)
     const kids = [...this.items!.children];
     const role = this.getAttribute("role-items") ?? (kids.length && kids.every((k) => k.tagName === "ARTICLE") ? "feed" : null);

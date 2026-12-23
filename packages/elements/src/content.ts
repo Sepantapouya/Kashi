@@ -7,6 +7,7 @@ import { cx, hasContent, icon, numAttr, takeSlot, toDate, toList, unslotted } fr
 /** پایهٔ عنصرهایی که فرزندانشان را یک بار در ساختار کاشی می‌چینند */
 abstract class Wrap extends HTMLBase {
   static slotted = true;
+  static live = true;
   protected built = false;
   connectedCallback() {
     afterParse(() => {
@@ -51,6 +52,8 @@ export class KashiBadge extends Wrap {
     this.text.append(...this.childNodes);
     this.box.append(this.text);
     this.append(this.box);
+    // نام دکمهٔ حذف از متن نشان است و با عوض شدنش باید عوض شود
+    if (typeof MutationObserver !== "undefined") new MutationObserver(() => bool(this, "removable") && this.update()).observe(this.text, { childList: true, subtree: true, characterData: true });
     this.box.addEventListener("click", (e) => {
       if (!(e.target as Element).closest(".k-badge__remove")) return;
       const ev = new CustomEvent("kashi-remove", { bubbles: true, cancelable: true, detail: { value: this.text.textContent?.trim() ?? "" } });
@@ -466,6 +469,7 @@ export class KashiMeter extends HTMLBase {
     track.setAttribute("aria-valuemax", String(max));
     track.setAttribute("aria-valuetext", `${of ? `${fmt(v)} ${of} ${fmt(max)}` : M.common.of(fmt(v), fmt(max))}${M.common.list}${M.common.percent(num(this, pct))}${M.common.list}${text}`);
     if (label) track.setAttribute("aria-label", label);
+    else track.removeAttribute("aria-label");
     box.querySelector<HTMLElement>(".k-meter__fill")!.style.inlineSize = `${pct}%`;
     box.querySelector<HTMLElement>(".k-meter__mark")!.style.insetInlineStart = `${max > 0 ? (warning / max) * 100 : 0}%`;
     box.querySelector(".k-meter__status")!.innerHTML = `${icon(`<path d="${status === "ok" ? "m5 10.5 3.2 3L15 7" : "M10 3 2.5 16.5h15ZM10 8v4M10 14.5h.01"}"/>`, 1.8)}${esc(text)} · ${esc(M.common.percent(num(this, pct)))}`;

@@ -135,6 +135,7 @@ export class KashiTextarea extends KashiInput {
  */
 export class KashiBanner extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["tone", "flush", "label", "dismissible", "close-label", "remember"];
   private box: HTMLElement | null = null;
 

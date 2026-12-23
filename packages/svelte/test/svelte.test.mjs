@@ -102,6 +102,41 @@ test("آرایه‌ها به شکل property می‌رسند (options)", async (
   assert.deepEqual(el.options, options);
 });
 
+/** یک صفحهٔ کوچک Svelte که از کامپوننت‌ها استفاده می‌کند */
+async function host(name, src, props = {}) {
+  const file = join(out, `test/${name}.svelte.js`);
+  mkdirSync(dirname(file), { recursive: true });
+  writeFileSync(file, compile(src, { filename: `${name}.svelte`, generate: "client", runes: true }).js.code.replace(/(from\s+["'][^"']+)\.svelte(["'])/g, "$1.svelte.js$2"));
+  const { default: C } = await import(pathToFileURL(file).href);
+  const target = document.createElement("div");
+  document.body.replaceChildren(target);
+  const app = mount(C, { target, props });
+  flushSync();
+  return { app, target };
+}
+
+test("فرزند slot=\"footer\" گم نمی‌شود", async () => {
+  const { target } = await host("Slots", `<script>import C from "../src/components/KashiDialog.svelte";</script><C heading="حذف">مطمئنید؟<button slot="footer">انصراف</button></C>`);
+  assert.equal(target.querySelector(".k-dialog__footer button")?.textContent, "انصراف");
+  assert.match(target.textContent, /مطمئنید/);
+});
+
+test("required={false} فیلد را اجباری نمی‌کند، words={false} حروف را خاموش می‌کند و value به عنصر بدون مدل می‌رسد", async () => {
+  const { target } = await host("Bools", `<script>import I from "../src/components/KashiInput.svelte"; import M from "../src/components/KashiMoney.svelte";</script><I label="نام" required={false} /><M value={1000} words={false} />`);
+  assert.equal(target.querySelector("kashi-input").hasAttribute("required"), false);
+  assert.match(target.querySelector("kashi-money").textContent, /۱٬۰۰۰/);
+  assert.doesNotMatch(target.querySelector("kashi-money").textContent, /هزار/);
+});
+
+test("گزینه‌های دیررسِ {#each} در KashiSelect دیده می‌شوند", async () => {
+  const { app, target } = await host("Late", `<script>import S from "../src/components/KashiSelect.svelte"; let list = $state(["تهران"]); export const more = () => { list = ["تهران", "کاشان"]; };</script><S label="شهر">{#each list as c (c)}<option value={c}>{c}</option>{/each}</S>`);
+  app.more();
+  flushSync();
+  await new Promise((r) => setTimeout(r, 10));
+  flushSync();
+  assert.deepEqual(target.firstElementChild.options.map((o) => o.value), ["تهران", "کاشان"]);
+});
+
 test.after(() => rmSync(out, { recursive: true, force: true }));
 
 test("bind:value که به undefined برگردد عنصر را پاک می‌کند، ولی undefinedِ آغازین مقدار خود عنصر را نگه می‌دارد", async () => {
