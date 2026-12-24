@@ -36,3 +36,9 @@
   .k-pagination__page[aria-current="page"] { outline: 2px solid CanvasText; outline-offset: -2px; }
   .k-pagination__page:focus-visible { outline-color: Highlight; }
 }
+
+/* ساده: قبلی، «۳ از ۱۲»، بعدی */
+.k-pagination--simple { justify-content: center; }
+.k-pagination__of { min-inline-size: 5rem; color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); text-align: center; }
+.k-pagination__of:focus { outline: none; }
+.k-pagination__of:focus-visible { outline: 2px solid transparent; border-radius: var(--k-radius-sm); box-shadow: var(--k-ring-brand); }

@@ -14,6 +14,8 @@ interface CheckOwnProps {
   label?: ReactNode;
   /** توضیح زیر برچسب */
   description?: ReactNode;
+  /** «card» کل ردیف یک کارت قابل‌کلیک با قاب است؛ به label نیاز دارد @default "plain" */
+  variant?: "plain" | "card";
   /** حالت خطا */
   invalid?: boolean;
   /** فقط‌خواندنی: وضعیت دیده و با فرم ارسال می‌شود ولی با کلیک یا صفحه‌کلید عوض نمی‌شود (برخلاف disabled، کم‌رنگ نمی‌شود) */
@@ -28,14 +30,15 @@ export interface CheckboxProps extends CheckOwnProps, Omit<InputHTMLAttributes<H
 }
 
 /** فقط‌خواندنی: کلیک و فاصله تیک را عوض نمی‌کنند؛ checkbox بومی readonly را نادیده می‌گیرد */
+// React رویداد change چک‌باکس را از خود click می‌سازد؛ preventDefault جلوی onChange را نمی‌گیرد، پس باید برداشته شود
 const readOnlyProps = (readOnly: boolean | undefined, onClick?: InputHTMLAttributes<HTMLInputElement>["onClick"]) =>
-  readOnly ? { "aria-readonly": true as const, onClick: (e: MouseEvent<HTMLInputElement>) => { e.preventDefault(); onClick?.(e); } } : { onClick };
+  readOnly ? { "aria-readonly": true as const, onChange: () => {}, onClick: (e: MouseEvent<HTMLInputElement>) => { e.preventDefault(); onClick?.(e); } } : { onClick };
 
 /** برچسب و توضیح مشترک بین Checkbox و Switch */
-function CheckLabel({ id, label, description, className, classNames = {}, labelPosition = "end", readOnly, children }: { id: string; label?: ReactNode; description?: ReactNode; className?: string; classNames?: CheckClassNames; labelPosition?: "start" | "end"; readOnly?: boolean; children: ReactNode }) {
+function CheckLabel({ id, label, description, className, classNames = {}, labelPosition = "end", variant, readOnly, children }: { variant?: "plain" | "card"; id: string; label?: ReactNode; description?: ReactNode; className?: string; classNames?: CheckClassNames; labelPosition?: "start" | "end"; readOnly?: boolean; children: ReactNode }) {
   if (!label && !description) return <>{children}</>;
   return (
-    <label className={cx("k-check", labelPosition === "start" && "k-check--start", className, classNames.root)} htmlFor={id} data-readonly={readOnly || undefined}>
+    <label className={cx("k-check", labelPosition === "start" && "k-check--start", variant === "card" && "k-check--card", className, classNames.root)} htmlFor={id} data-readonly={readOnly || undefined}>
       {children}
       <span className="k-check__text">
         {label && <span className={cx("k-check__label", classNames.label)}>{label}</span>}
@@ -46,7 +49,7 @@ function CheckLabel({ id, label, description, className, classNames = {}, labelP
 }
 
 export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
-  { label, description, invalid, indeterminate = false, size = "md", id, className, classNames, labelPosition, readOnly, onClick, ...rest },
+  { label, description, invalid, indeterminate = false, size = "md", id, className, classNames, labelPosition, variant, readOnly, onClick, ...rest },
   ref,
 ) {
   const autoId = useId();
@@ -58,7 +61,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
   }, [indeterminate]);
 
   return (
-    <CheckLabel id={inputId} label={label} description={description} className={className} classNames={classNames} labelPosition={labelPosition} readOnly={readOnly}>
+    <CheckLabel id={inputId} label={label} description={description} className={className} classNames={classNames} labelPosition={labelPosition} variant={variant} readOnly={readOnly}>
       <input
         ref={mergeRefs(ref, inner)}
         type="checkbox"
@@ -68,36 +71,42 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
         aria-describedby={description ? `${inputId}-desc` : undefined}
         // برای رندر سمت سرور: اسکریپت صفحه می‌تواند indeterminate را پیش از hydrate تنظیم کند
         data-indeterminate={indeterminate || undefined}
-        {...readOnlyProps(readOnly, onClick)}
         {...rest}
+        {...readOnlyProps(readOnly, onClick)}
       />
     </CheckLabel>
   );
 });
 
 export interface SwitchProps extends CheckOwnProps, Omit<InputHTMLAttributes<HTMLInputElement>, "type" | "size" | "role"> {
+  /** در حال ذخیره روی سرور: دستگیره می‌چرخد و تا پایان عوض نمی‌شود، ولی فوکوس می‌ماند */
+  loading?: boolean;
+  /** تیک و ضربدر داخل ریل، تا روشن و خاموش فقط با رنگ گفته نشود */
+  icons?: boolean;
   /** @default "md" */
   size?: "sm" | "md" | "lg";
 }
 
 export const Switch = forwardRef<HTMLInputElement, SwitchProps>(function Switch(
-  { label, description, invalid, size = "md", id, className, classNames, labelPosition, readOnly, onClick, ...rest },
+  { label, description, invalid, size = "md", id, className, classNames, labelPosition, variant, loading, icons, readOnly: ro, onClick, ...rest },
   ref,
 ) {
   const autoId = useId();
   const inputId = id ?? autoId;
+  const readOnly = ro || loading;
   return (
-    <CheckLabel id={inputId} label={label} description={description} className={className} classNames={classNames} labelPosition={labelPosition} readOnly={readOnly}>
+    <CheckLabel id={inputId} label={label} description={description} className={className} classNames={classNames} labelPosition={labelPosition} variant={variant} readOnly={readOnly}>
       <input
         ref={ref}
         type="checkbox"
         role="switch"
+        aria-busy={loading || undefined}
         id={inputId}
-        className={cx("k-switch", size !== "md" && `k-switch--${size}`, !label && !description && className, classNames?.control)}
+        className={cx("k-switch", size !== "md" && `k-switch--${size}`, icons && "k-switch--icons", !label && !description && className, classNames?.control)}
         aria-invalid={invalid || undefined}
         aria-describedby={description ? `${inputId}-desc` : undefined}
-        {...readOnlyProps(readOnly, onClick)}
         {...rest}
+        {...readOnlyProps(readOnly, onClick)}
       />
     </CheckLabel>
   );

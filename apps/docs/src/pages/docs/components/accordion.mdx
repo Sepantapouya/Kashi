@@ -5,6 +5,7 @@ description: بخش‌های جمع‌شونده برای محتوای طولا�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { AccordionVariants } from "../../../components/demos-variants";
 import { AccordionDemo, AccordionMoreDemo } from "../../../components/demos";
 
 ```tsx
@@ -50,6 +51,19 @@ import { Accordion, AccordionItem } from "@kashi-ui/react";
   ["icon", "ReactNode", "", "آیکون ابتدای سرتیتر (AccordionItem)"],
   ["description", "ReactNode", "", "یک خط توضیح زیر عنوان (AccordionItem)"],
   ["disabled", "boolean", "false", "قفل، با aria-disabled (AccordionItem)"],
+]} />
+
+## حالت‌های بیشتر
+
+`variant="outlined"` همه را در یک قاب می‌گذارد و `indicator="plus"` به‌جای فلش به‌علاوه و منها نشان می‌دهد؛ برای پرسش‌های متداول.
+
+<Demo align="stretch" html={false} code={`<Accordion variant="outlined" indicator="plus" type="single">…</Accordion>`}>
+  <AccordionVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["variant", '"soft" | "outlined"', '"soft"', "کارت‌های جدا یا همه در یک قاب"],
+  ["indicator", '"chevron" | "plus"', '"chevron"', "نشانهٔ باز و بسته"],
 ]} />
 
 ## دسترس‌پذیری

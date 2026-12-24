@@ -72,3 +72,12 @@
 .k-accordion__item--disabled > .k-accordion__trigger:hover { color: var(--k-text-quaternary); }
 
 @media (forced-colors: active) { .k-accordion__trigger::after { background: CanvasText; } .k-accordion__item--disabled > .k-accordion__trigger { color: GrayText; } }
+
+/* همه در یک قاب با خط جداکننده */
+.k-accordion--outlined { gap: 0; border: 1px solid var(--k-border-secondary); border-radius: var(--k-accordion-radius, var(--k-radius-surface)); background: var(--k-accordion-bg, var(--k-bg-elevated)); overflow: clip; }
+.k-accordion--outlined .k-accordion__item { border-radius: 0; background: none; }
+.k-accordion--outlined .k-accordion__item + .k-accordion__item { border-block-start: 1px solid var(--k-border-secondary); }
+.k-accordion--outlined .k-accordion__item[open] { background: var(--k-bg-secondary); }
+/* به‌علاوه و منها به‌جای فلش */
+.k-accordion--plus .k-accordion__trigger::after { background: linear-gradient(currentColor, currentColor) center / 0.875rem 1.75px no-repeat, linear-gradient(currentColor, currentColor) center / 1.75px 0.875rem no-repeat; mask: none; transition: background-size var(--k-duration-normal) var(--k-ease-standard), rotate var(--k-duration-normal) var(--k-ease-standard); }
+.k-accordion--plus .k-accordion__item[open] > .k-accordion__trigger::after { background-size: 0.875rem 1.75px, 1.75px 0; }

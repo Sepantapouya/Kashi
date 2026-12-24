@@ -5,6 +5,7 @@ description: ظرفی برای گروه‌بندی محتوای مرتبط، ب�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { CardVariants } from "../../../components/demos-variants";
 import { CardExtrasDemo } from "../../../components/demos";
 import Vars from "../../../components/Vars.astro";
 import { Badge, Button, Card, CardBody, CardDescription, CardFooter, CardHeader, CardTitle } from "@kashi-ui/react";
@@ -102,6 +103,22 @@ import { Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter } fr
   ["--k-card-bg", "var(--k-bg-elevated)", "پس‌زمینه"],
   ["--k-card-border", "var(--k-border-secondary)", "رنگ حاشیه"],
   ["--k-card-shadow", "var(--k-shadow-xs)", "سایه"],
+]} />
+
+## حالت‌های بیشتر
+
+`selected` قاب برند و تیک می‌گذارد، `loading` نوار باریک بالای کارت و `orientation="horizontal"` تصویر را کنار متن می‌برد.
+
+<Demo align="stretch" html={false} code={`<Card selected interactive>…</Card>
+<Card loading>…</Card>
+<Card orientation="horizontal"><CardMedia src={image} alt="" />…</Card>`}>
+  <CardVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["selected", "boolean", "false", "ظاهر انتخاب‌شده؛ وضعیت را چک‌باکس یا aria-pressed داخل کارت می‌گوید"],
+  ["orientation", '"vertical" | "horizontal"', '"vertical"', "تصویر بالا یا کنار متن"],
+  ["loading", "boolean", "false", "داده در راه است؛ aria-busy"],
 ]} />
 
 ## دسترس‌پذیری

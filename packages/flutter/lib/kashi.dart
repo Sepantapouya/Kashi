@@ -13,6 +13,7 @@ library;
 
 export 'src/persian/barcode.dart';
 export 'src/persian/persian.dart';
+export 'src/persian/provinces.g.dart';
 export 'src/theme.dart';
 export 'src/tokens.g.dart';
 export 'src/widgets/fields.dart' show KashiStrings, KashiField, KashiInputBorder, NationalIdField, CardNumberField, IbanField, MobileField, PostalCodeField, PriceField, BillIdField, PaymentIdField;
@@ -29,3 +30,7 @@ export 'src/widgets/records.dart';
 export 'src/widgets/text.dart';
 export 'src/widgets/wheels.dart';
 export 'src/widgets/surfaces.dart';
+export 'src/widgets/assistant.dart';
+export 'src/widgets/commerce.dart';
+export 'src/widgets/flow.dart';
+export 'src/widgets/workspace.dart';

@@ -42,6 +42,29 @@ export function ChatGroupDemo() {
   );
 }
 
+export const TypingVariantsDemo = () => (
+  <div style={{ display: "grid", gap: "1rem", justifyItems: "start" }}>
+    <TypingIndicator />
+    <TypingIndicator variant="glitch" />
+    <TypingIndicator variant="dots" />
+  </div>
+);
+export const ChatPlainDemo = () => (
+  <ChatThread style={{ blockSize: "auto" }} label="گفتگو با پاسخ بی‌حباب">
+    <ChatMessage from="user">کاشی را چطور نصب کنم؟</ChatMessage>
+    <ChatMessage variant="plain" copyText={ANSWER} onRetry={() => {}}>{ANSWER}</ChatMessage>
+  </ChatThread>
+);
+export function ComposerIdeasDemo() {
+  const [sent, setSent] = useState("");
+  return (
+    <div style={{ display: "grid", gap: "0.75rem", inlineSize: "min(100%, 36rem)" }}>
+      <ChatComposer variant="line" attach suggestions={["سفارشم کجاست؟", "می‌خواهم کالا را پس بدهم", "ساعت کاری پشتیبانی"]} onSend={({ text }) => setSent(text)} />
+      {sent && <p style={{ margin: 0, color: "var(--k-text-tertiary)", fontSize: "var(--k-text-xs)" }}>فرستاده شد: {sent}</p>}
+    </div>
+  );
+}
+
 export function ComposerDemo() {
   const [sent, setSent] = useState<string[]>([]);
   const [streaming, setStreaming] = useState(false);

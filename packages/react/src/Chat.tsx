@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type HTMLAttributes, type ReactNode } from "react";
 import { formatRelative } from "@kashi-ui/persian";
+import { Glitch, Shamse } from "./StepMark.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faChat } from "@kashi-ui/persian";
@@ -125,12 +126,14 @@ export interface ChatMessageProps extends Omit<HTMLAttributes<HTMLDivElement>, "
   feedback?: "up" | "down" | null;
   /** دکمه‌های دلخواه دیگر زیر پیام */
   actions?: ReactNode;
+  /** «plain» پاسخ بلند دستیار را بی‌حباب و تمام‌عرض می‌چیند @default "bubble" */
+  variant?: "bubble" | "plain";
   children: ReactNode;
 }
 
 /** حباب پیام در گفتگو یا رابط هوش مصنوعی؛ جهت متن هر پیام خودکار است تا پیام انگلیسی هم درست چیده شود */
 export function ChatMessage({
-  from = "assistant", name, avatar, time, status, edited, copyText, onRetry, onFeedback, feedback, actions, className, children, ...rest
+  from = "assistant", name, avatar, time, status, edited, copyText, onRetry, onFeedback, feedback, actions, variant = "bubble", className, children, ...rest
 }: ChatMessageProps) {
   const M = useMessages({ chat: faChat });
   const { locale, digits } = useKashiLocale();
@@ -146,7 +149,7 @@ export function ChatMessage({
   if (from === "system") return <div className={cx("k-chat__system", className)} {...rest}>{children}</div>;
 
   return (
-    <div className={cx("k-msg", className)} data-from={from} data-status={status} {...rest}>
+    <div className={cx("k-msg", className)} data-from={from} data-status={status} data-variant={variant} {...rest}>
       {avatar && <div className="k-msg__avatar">{avatar}</div>}
       <div className="k-msg__main">
         {name && <div className="k-msg__name">{name}</div>}
@@ -201,15 +204,26 @@ export function ChatMessage({
 export interface TypingIndicatorProps {
   /** نام کسی که می‌نویسد؛ برای صفحه‌خوان */
   name?: string;
-  /** نمایش متن کنار نقطه‌ها */
+  /** نمایش متن کامل با نام نویسنده */
   showLabel?: boolean;
+  /** star: شمسهٔ چرخان با نوری که از روی متن رد می‌شود؛ glitch: همان با پرش کوتاه رنگ‌ها؛ dots: سه نقطهٔ موجی @default "star" */
+  variant?: "star" | "glitch" | "dots";
   className?: string;
 }
 
-/** نشانگر «در حال نوشتن…» با سه نقطهٔ موجی؛ صفحه‌خوان یک بار می‌خواندش */
-export function TypingIndicator({ name, showLabel, className }: TypingIndicatorProps) {
+/** نشانگر «در حال نوشتن» پیش از رسیدن پیام؛ صفحه‌خوان یک بار می‌خواندش */
+export function TypingIndicator({ name, showLabel, variant = "star", className }: TypingIndicatorProps) {
   const M = useMessages({ chat: faChat });
   const text = name ? M.chat.typing(name) : M.chat.typingShort;
+  if (variant !== "dots") {
+    const shown = showLabel ? text : M.chat.typingShort;
+    return (
+      <div className={cx("k-typing", className)} data-variant={variant} role="status">
+        <span className="k-typing__bubble" aria-hidden="true"><Shamse /><span className="k-typing__word">{shown}{variant === "glitch" && <Glitch text={shown} />}</span></span>
+        <span className="k-sr-only">{text}</span>
+      </div>
+    );
+  }
   return (
     <div className={cx("k-typing", className)} role="status">
       <span className="k-typing__dots" aria-hidden="true"><i /><i /><i /></span>

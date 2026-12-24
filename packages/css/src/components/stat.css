@@ -58,3 +58,13 @@
 .k-trend--down { background: var(--k-bg-error-subtle); color: var(--k-text-error); }
 .k-trend--flat { background: var(--k-bg-secondary); color: var(--k-text-tertiary); }
 .k-stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: var(--k-space-4); }
+
+/* زمینهٔ برند، بی‌قاب، و فشرده */
+.k-stat--tinted { border-color: color-mix(in srgb, var(--k-border-brand) 30%, transparent); background: linear-gradient(135deg, var(--k-bg-brand-subtle), transparent 75%) var(--k-bg-elevated); }
+.k-stat--tinted .k-stat__icon { border-color: transparent; background: var(--k-bg-brand); color: var(--k-text-on-brand); }
+.k-stat--plain { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.k-stat--sm { --k-stat-value-size: var(--k-text-xl); gap: var(--k-space-2); }
+.k-stat--sm:not(.k-stat--plain) { padding: var(--k-stat-padding, var(--k-space-3) var(--k-space-4)); border-radius: var(--k-radius-lg); }
+.k-stat--sm .k-stat__icon { inline-size: 1.75rem; block-size: 1.75rem; border-radius: var(--k-radius-md); }
+.k-stat--sm .k-stat__icon svg { inline-size: 1rem; block-size: 1rem; }
+.k-stat--sm .k-stat__foot { font-size: var(--k-text-xs); }

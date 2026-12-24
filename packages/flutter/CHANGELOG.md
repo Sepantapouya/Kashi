@@ -1,5 +1,13 @@
 ## Unreleased
 
+- 49 more components, so 99 of the web's 137 pages now have a Flutter counterpart:
+  - Assistant: `KashiChatMessage`, `KashiTypingIndicator` (star, dots, or an optional glitch), `KashiChatComposer`, `KashiStreamingText` (never breaks a Persian word), `KashiReasoning`, `KashiToolCall`, `KashiApprovalCard`, `KashiSources` / `KashiCitation`, `KashiMessageFeedback`.
+  - Shop and payment: `KashiPrice`, `KashiRating`, `KashiProductCard`, `KashiPricingCard`, `KashiTestimonial`, `KashiStatCard`, `KashiCountdown`, `KashiSwatchGroup`, `KashiBankCard`, `KashiPaymentReceipt`, `KashiInvoice`, `KashiDateTile`.
+  - Choosing and moving: `KashiCombobox` (one or `.multiple`, with the forgiving Persian search), `KashiProvinceField`, `JalaliMonthPicker`, `KashiChipGroup`, `KashiToggleGroup`, `KashiButtonGroup`, `KashiTagInput`, `KashiTreeView`, `KashiBreadcrumb`, `KashiStepper`, `KashiSideNav`, `KashiNavbar`, `KashiContextMenu`.
+  - Showing: `KashiChart` (bar, line, area), `KashiDonutChart`, `KashiActivityHeatmap`, `KashiTimeline`, `KashiMeter`, `KashiPasswordStrength`, `KashiCodeBlock`, `KashiCopyButton`, `KashiCarousel`, `KashiAnnouncementBar`, `KashiResult`, `KashiInlineEdit`, `KashiSignaturePad`, `KashiSortableList`, `KashiInfiniteList`, `KashiNotificationList`.
+- `iranProvinces`: the 31 provinces with capital, area code and cities.
+- Fixed: a `KashiMenu` or popover near the edge of the screen opened partly outside it.
+- Fixed: a long `KashiBadge` overflowed its parent; it now ends with an ellipsis.
 - `iranHoliday` now knows the lunar holidays (Tasua, Ashura, Eid al-Fitr and the rest) of 1403 to 1406 (`iranLunarHolidays`); `lunar: false` turns them off.
 - For phones: `KashiNavigationBar`, `KashiList` / `KashiListItem` (swipe to delete, with a button for those who cannot drag), `KashiFab` / `KashiFabMenu`, `JalaliWheelPicker` / `KashiTimeWheelPicker` / `KashiWheelPicker`.
 - `KashiGauge`, `KashiActivityRings`, `KashiSplitButton`, `KashiToolbar`, `KashiPersona`, `KashiInfoLabel` and `KashiLink`.

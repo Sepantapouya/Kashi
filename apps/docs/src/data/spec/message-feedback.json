@@ -83,12 +83,12 @@
     },
     {
      "k": "radius",
-     "value": 12,
+     "value": 9999,
      "tokens": [
-      "--k-radius-md"
+      "--k-radius-full"
      ],
      "hooks": [],
-     "source": "border-radius: var(--k-radius-md)"
+     "source": "border-radius: var(--k-radius-full)"
     }
    ],
    "contrast": {},
@@ -96,12 +96,12 @@
     "light": {
      "color": "#535d78",
      "bg": "#ffffff",
-     "border": "#535d78"
+     "border": "#d5d9e2"
     },
     "dark": {
      "color": "#8792ab",
-     "bg": "#07080a",
-     "border": "#8792ab"
+     "bg": "#101216",
+     "border": "#ffffff"
     }
    }
   },
@@ -130,12 +130,12 @@
     },
     {
      "k": "radius",
-     "value": 12,
+     "value": 9999,
      "tokens": [
-      "--k-radius-md"
+      "--k-radius-full"
      ],
      "hooks": [],
-     "source": "border-radius: var(--k-radius-md)"
+     "source": "border-radius: var(--k-radius-full)"
     },
     {
      "k": "color",
@@ -157,12 +157,12 @@
     "light": {
      "color": "#535d78",
      "bg": "#ffffff",
-     "border": "#535d78"
+     "border": "#d5d9e2"
     },
     "dark": {
      "color": "#8792ab",
-     "bg": "#07080a",
-     "border": "#8792ab"
+     "bg": "#101216",
+     "border": "#ffffff"
     }
    }
   }
@@ -200,7 +200,7 @@
  "motion": [
   {
    "key": "reason",
-   "dur": 4.1,
+   "dur": 4.2,
    "src": {
     "light": {
      "webm": "/spec/message-feedback/motion-reason-light.webm",
@@ -221,5 +221,5 @@
    "h": 32
   }
  },
- "bytes": 298056
+ "bytes": 311980
 }

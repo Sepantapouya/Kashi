@@ -5,7 +5,7 @@ description: "پسند و نپسند پاسخ دستیار، با دلیل و ت
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { FeedbackDemo } from "../../../components/demos-ai";
+import { FeedbackDemo, FeedbackLabelsDemo } from "../../../components/demos-ai";
 
 ```tsx
 import { MessageFeedback } from "@kashi-ui/react";
@@ -24,6 +24,14 @@ import { MessageFeedback } from "@kashi-ui/react";
 - فرم دلیل فقط برای نپسندیدن و فقط وقتی `onSubmit` بدهید باز می‌شود.
 - اگر `onSubmit` شکست بخورد، نوشتهٔ کاربر می‌ماند.
 
+## با متن
+
+`variant="labels"` کنار آیکون متن هم می‌نویسد؛ برای آخر مقاله‌های راهنما خواناتر است.
+
+<Demo align="stretch" html={false} code={`<MessageFeedback variant="labels" />`}>
+  <FeedbackLabelsDemo client:load />
+</Demo>
+
 ## ویژگی‌ها
 
 <Props rows={[
@@ -33,6 +41,7 @@ import { MessageFeedback } from "@kashi-ui/react";
   ["onSubmit", "({ value, reasons, comment }) => unknown", "", "ارسال فرم؛ Promise هم می‌شود"],
   ["reasons", "string[]", "پنج دلیل آماده", "[] بخش دلیل را برمی‌دارد"],
   ["comment", "boolean", "true", "کادر توضیح"],
+  ["variant", '"icons" | "labels"', '"icons"', "فقط آیکون یا آیکون با متن"],
 ]} />
 
 ## دسترس‌پذیری

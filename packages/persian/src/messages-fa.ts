@@ -202,7 +202,7 @@ export const faSplitter = { label: "تغییر اندازهٔ پنل‌ها", me
 
 export const faStat = { up: "افزایش", down: "کاهش", flat: "بدون تغییر" };
 
-export const faStepper = { label: "مراحل", complete: "انجام شده", current: "مرحلهٔ فعلی" };
+export const faStepper = { label: "مراحل", complete: "انجام شده", current: "مرحلهٔ فعلی", error: "خطا دارد" };
 
 export const faTagInput = { label: "برچسب‌ها", duplicate: "این مورد قبلاً اضافه شده است." };
 
@@ -243,7 +243,7 @@ export const faChat = {
 
 export const faComposer = {
     label: "پیام", placeholder: "پیامتان را بنویسید…", send: "ارسال", stop: "توقف پاسخ", attach: "پیوست فایل",
-    attachments: "پیوست‌ها", removeAttachment: (name: string) => `حذف ${name}`, hint: "Enter برای ارسال، Shift+Enter برای خط تازه",
+    attachments: "پیوست‌ها", removeAttachment: (name: string) => `حذف ${name}`, hint: "Enter برای ارسال، Shift+Enter برای خط تازه", suggestions: "پیشنهادها",
     tooMany: (n: string) => `حداکثر ${n} پیوست.`, tooLarge: (name: string, size: string) => `${name} بیشتر از ${size} است.`,
   };
 
@@ -568,7 +568,7 @@ export const faApproval = {
   };
 
 export const faFeedback = {
-    question: "این پاسخ به کارتان آمد؟", up: "پاسخ خوب بود", down: "پاسخ خوب نبود", why: "چه چیزی درست نبود؟", comment: "توضیح بیشتر (اختیاری)", submit: "ارسال", skip: "بدون توضیح", thanks: "ممنون از بازخوردتان.",
+    question: "این پاسخ به کارتان آمد؟", up: "پاسخ خوب بود", down: "پاسخ خوب نبود", short: { up: "خوب بود", down: "خوب نبود" }, why: "چه چیزی درست نبود؟", comment: "توضیح بیشتر (اختیاری)", submit: "ارسال", skip: "بدون توضیح", thanks: "ممنون از بازخوردتان.",
     failed: "ارسال نشد؛ دوباره امتحان کنید.",
     reasons: ["نادرست بود", "ناقص بود", "به سؤالم ربط نداشت", "قدیمی بود", "لحنش مناسب نبود"] as readonly string[],
   };

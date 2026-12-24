@@ -6,3 +6,7 @@
 .k-countdown__name { color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-medium); }
 .k-countdown__sep { align-self: center; color: var(--k-text-quaternary); }
 .k-countdown[data-done] { color: var(--k-text-tertiary); }
+
+/* نزدیک پایان */
+.k-countdown[data-urgent], .k-countdown[data-urgent] .k-countdown__num { color: var(--k-text-warning); }
+.k-countdown[data-urgent] .k-countdown__unit { border-color: color-mix(in srgb, var(--k-text-warning) 40%, transparent); }

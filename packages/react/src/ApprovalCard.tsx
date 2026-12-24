@@ -28,6 +28,8 @@ export interface ApprovalCardProps {
   approveLabel?: string;
   rejectLabel?: string;
   rememberLabel?: string;
+  /** «compact» عنوان و دکمه‌ها در یک ردیف، برای کارهای کوچک @default "card" */
+  variant?: "card" | "compact";
   /** سطح عنوان، ۲ تا ۶ @default 3 */
   headingLevel?: HeadingLevel;
   className?: string;
@@ -37,7 +39,7 @@ export interface ApprovalCardProps {
 
 /** کارت تأیید پیش از کاری که دستیار به نام کاربر می‌کند؛ پس از پاسخ، دکمه‌ها جای خود را به نتیجه می‌دهند */
 export function ApprovalCard({
-  title, description, details, tone = "neutral", status, onApprove, onReject, rememberable, approveLabel, rejectLabel, rememberLabel, headingLevel, className, children,
+  title, description, details, tone = "neutral", status, onApprove, onReject, rememberable, approveLabel, rejectLabel, rememberLabel, variant = "card", headingLevel, className, children,
 }: ApprovalCardProps) {
   const M = useMessages({ approval: faApproval }).approval;
   const id = useId();
@@ -78,7 +80,7 @@ export function ApprovalCard({
   };
   const rows = arr(details);
   return (
-    <section className={cx("k-approval", tone === "danger" && "k-approval--danger", className)} data-status={now} aria-labelledby={`${id}-t`}>
+    <section className={cx("k-approval", tone === "danger" && "k-approval--danger", className)} data-status={now} data-variant={variant} aria-labelledby={`${id}-t`}>
       <div className="k-approval__head">
         <span className="k-approval__icon" aria-hidden="true">
           <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round"><path d={tone === "danger" ? "M8.7 3.6 2.5 14.2a1.5 1.5 0 0 0 1.3 2.3h12.4a1.5 1.5 0 0 0 1.3-2.3L11.3 3.6a1.5 1.5 0 0 0-2.6 0ZM10 8v3M10 13.7h.01" : "M10 2.8 4 5v4.6c0 3.7 2.5 6.4 6 7.6 3.5-1.2 6-3.9 6-7.6V5zM7.5 10l1.8 1.8L12.7 8.4"} /></svg>

@@ -1,7 +1,7 @@
 // رابط دستیار هوش مصنوعی: مراحل فکر کردن، منابع، شمارهٔ منبع، اجرای ابزار، کارت تأیید و بازخورد پیام.
 import { safeUrl, siteName } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, headingTag, HTMLBase, msg, num, uid } from "./base.js";
-import { cx, hasContent, icon, jsonAttr, numAttr, toList } from "./parts.js";
+import { cx, hasContent, icon, jsonAttr, numAttr, shamse, toList } from "./parts.js";
 import "./overlay.js";
 
 const CHEVRON = (cls: string) => icon('<path d="m6 8 4 4 4-4"/>').replace("<svg", `<svg class="${cls}"`);
@@ -37,7 +37,7 @@ export interface ReasoningStep {
 export class KashiReasoning extends HTMLBase {
   static slotted = true;
   static live = true;
-  static observedAttributes = ["steps", "thinking", "seconds", "heading", "open"];
+  static observedAttributes = ["steps", "thinking", "seconds", "heading", "open", "variant"];
   private list: ReasoningStep[] | null = null;
   private chosen: boolean | null = null;
   private box: HTMLDivElement | null = null;
@@ -59,7 +59,7 @@ export class KashiReasoning extends HTMLBase {
         const text = [...this.childNodes];
         this.box = document.createElement("div");
         this.box.className = "k-reasoning";
-        this.box.innerHTML = `<button type="button" class="k-reasoning__toggle">${icon('<path d="M10 3.2 11.7 8l4.8 1.8-4.8 1.8L10 16.4l-1.7-4.8-4.8-1.8L8.3 8z"/>', 1.6).replace("<svg", '<svg class="k-reasoning__icon"')}<span class="k-reasoning__title"></span>${CHEVRON("k-reasoning__chevron")}</button><div class="k-reasoning__body" id="${this.key}"><ol class="k-reasoning__steps" role="list"></ol></div><span class="k-sr-only" role="status"></span>`;
+        this.box.innerHTML = `<button type="button" class="k-reasoning__toggle">${shamse("k-reasoning__icon")}<span class="k-reasoning__title"></span>${CHEVRON("k-reasoning__chevron")}</button><div class="k-reasoning__body" id="${this.key}"><ol class="k-reasoning__steps" role="list"></ol></div><span class="k-sr-only" role="status"></span>`;
         if (hasContent(text)) {
           this.free = document.createElement("div");
           this.free.className = "k-reasoning__text";
@@ -93,6 +93,7 @@ export class KashiReasoning extends HTMLBase {
     const total = Math.round(numAttr(this, "seconds", 0)), time = total > 0 ? M.time(total >= 60 ? f(Math.floor(total / 60)) : "", total % 60 ? f(total % 60) : "") : "";
     const has = steps.length > 0 || !!this.free, open = has && this.shown;
     box.toggleAttribute("data-thinking", thinking);
+    box.dataset.variant = this.getAttribute("variant") === "card" ? "card" : "plain";
     box.querySelector(".k-reasoning__title")!.textContent = this.getAttribute("heading") ?? (thinking ? M.thinking : time ? M.thought(time) : M.label);
     const button = box.querySelector("button")!;
     button.disabled = !has;
@@ -135,7 +136,7 @@ export class KashiSources extends Drawn {
     this.redraw();
   }
   protected draw() {
-    const M = msg().sources, items = this.items, max = Math.max(1, numAttr(this, "max", 4)), layout = this.getAttribute("layout") === "list" ? "list" : "cards", prefix = this.getAttribute("id-prefix");
+    const M = msg().sources, items = this.items, max = Math.max(1, numAttr(this, "max", 4)), given = this.getAttribute("layout"), layout = given === "list" || given === "chips" ? given : "cards", prefix = this.getAttribute("id-prefix");
     if (!items.length) { this.innerHTML = ""; return; }
     const cut = items.length > max + 1, shown = cut && !this.all ? items.slice(0, max) : items;
     const rows = shown.map((s, i) => {
@@ -169,7 +170,7 @@ export class KashiCitation extends Drawn {
  * (متن یا شیء) یا ویژگی‌های هم‌نام؛ با باز کردن دیده می‌شوند. retry و cancelable دکمه می‌گذارند: رویدادهای kashi-retry، kashi-cancel و kashi-toggle.
  */
 export class KashiToolCall extends Drawn {
-  static observedAttributes = ["name", "tool", "status", "input", "output", "error", "seconds", "open", "retry", "cancelable", "digits"];
+  static observedAttributes = ["name", "tool", "status", "input", "output", "error", "seconds", "open", "retry", "cancelable", "variant", "digits"];
   private given: { input?: unknown; output?: unknown } = {};
   private inner = false;
   private key = uid("kashi-tool");
@@ -205,7 +206,7 @@ export class KashiToolCall extends Drawn {
       const plain = typeof v === "string" && !/^\s*[[{]/.test(v);
       return `<div class="k-tool__part"><p class="k-tool__label">${esc(label)}</p><pre class="k-tool__pre" dir="${plain ? "auto" : "ltr"}"${plain ? " data-plain" : ""} role="region" aria-label="${esc(label)}" tabindex="0">${esc(text)}</pre></div>`;
     };
-    this.innerHTML = `<div class="k-tool" data-status="${status}" role="group" aria-label="${esc(M.label(a("name") ?? ""))}"><div class="k-tool__bar">${body ? `<button type="button" class="k-tool__head" aria-expanded="${open}"${open ? ` aria-controls="${this.key}"` : ""}>${head}${CHEVRON("k-tool__chevron")}</button>` : `<div class="k-tool__head">${head}</div>`}${status === "running" && bool(this, "cancelable") ? `<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-act="cancel">${esc(M.cancel)}</button>` : ""}${status === "error" && bool(this, "retry") ? `<button type="button" class="k-btn k-btn--secondary k-btn--sm" data-act="retry">${esc(M.retry)}</button>` : ""}</div>${status === "error" && a("error") ? `<p class="k-tool__error" role="alert">${esc(a("error"))}</p>` : ""}${open ? `<div class="k-tool__body" id="${this.key}">${part(M.input, this.input)}${part(M.output, this.output)}</div>` : ""}</div>`;
+    this.innerHTML = `<div class="k-tool" data-status="${status}" data-variant="${a("variant") === "plain" ? "plain" : "card"}" role="group" aria-label="${esc(M.label(a("name") ?? ""))}"><div class="k-tool__bar">${body ? `<button type="button" class="k-tool__head" aria-expanded="${open}"${open ? ` aria-controls="${this.key}"` : ""}>${head}${CHEVRON("k-tool__chevron")}</button>` : `<div class="k-tool__head">${head}</div>`}${status === "running" && bool(this, "cancelable") ? `<button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-act="cancel">${esc(M.cancel)}</button>` : ""}${status === "error" && bool(this, "retry") ? `<button type="button" class="k-btn k-btn--secondary k-btn--sm" data-act="retry">${esc(M.retry)}</button>` : ""}</div>${status === "error" && a("error") ? `<p class="k-tool__error" role="alert">${esc(a("error"))}</p>` : ""}${open ? `<div class="k-tool__body" id="${this.key}">${part(M.input, this.input)}${part(M.output, this.output)}</div>` : ""}</div>`;
     this.querySelector("button.k-tool__head")?.addEventListener("click", () => {
       this.inner = !open;
       if (this.hasAttribute("open")) this.setAttribute("open", String(!open));
@@ -227,7 +228,7 @@ type Approval = "pending" | "approved" | "rejected" | "expired";
 export class KashiApprovalCard extends HTMLBase {
   static slotted = true;
   static live = true;
-  static observedAttributes = ["heading", "description", "details", "tone", "status", "rememberable", "approve-label", "reject-label", "remember-label", "heading-level"];
+  static observedAttributes = ["heading", "description", "details", "tone", "status", "rememberable", "approve-label", "reject-label", "remember-label", "variant", "heading-level"];
   onApprove: ((remember: boolean) => unknown) | null = null;
   onReject: (() => unknown) | null = null;
   private rowList: [string, string][] | null = null;
@@ -274,6 +275,7 @@ export class KashiApprovalCard extends HTMLBase {
     const M = msg().approval, box = this.box!, a = (k: string) => this.getAttribute(k), danger = a("tone") === "danger", now = this.state, H = headingTag(this, 3);
     box.className = cx("k-approval", danger && "k-approval--danger");
     box.dataset.status = now;
+    box.dataset.variant = a("variant") === "compact" ? "compact" : "card";
     const rows = this.details.filter(Array.isArray);
     box.querySelector("[data-top]")!.innerHTML = `<div class="k-approval__head"><span class="k-approval__icon" aria-hidden="true">${icon(`<path d="${danger ? "M8.7 3.6 2.5 14.2a1.5 1.5 0 0 0 1.3 2.3h12.4a1.5 1.5 0 0 0 1.3-2.3L11.3 3.6a1.5 1.5 0 0 0-2.6 0ZM10 8v3M10 13.7h.01" : "M10 2.8 4 5v4.6c0 3.7 2.5 6.4 6 7.6 3.5-1.2 6-3.9 6-7.6V5zM7.5 10l1.8 1.8L12.7 8.4"}"/>`)}</span><div class="k-approval__text"><${H} class="k-approval__title" id="${this.key}-t">${esc(a("heading"))}</${H}>${a("description") ? `<p class="k-approval__description">${esc(a("description"))}</p>` : ""}</div></div>${rows.length ? `<dl class="k-approval__details">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>` : ""}`;
     const end = box.querySelector("[data-end]")!, remember = bool(this, "rememberable") && !danger;
@@ -318,7 +320,7 @@ const DOWN = '<path d="M13.5 11 10.5 16.5a1.6 1.6 0 0 1-2.9-1.2L8.5 12H4.7a1.5 1
  */
 export class KashiMessageFeedback extends Drawn {
   static on = ["comment"];
-  static observedAttributes = ["label", "value", "reasons", "comment", "quick"];
+  static observedAttributes = ["label", "value", "reasons", "comment", "quick", "variant"];
   onSubmit: ((feedback: { value: "up" | "down"; reasons: string[]; comment: string }) => unknown) | null = null;
   private vote: "up" | "down" | null | undefined;
   private reasonList: string[] | null = null;
@@ -351,7 +353,8 @@ export class KashiMessageFeedback extends Drawn {
   }
   protected draw() {
     const M = msg().feedback, question = this.getAttribute("label") ?? M.question, value = this.value, reasons = this.reasons, ask = !bool(this, "quick") && (reasons.length > 0 || bool(this, "comment", true)), sending = this.state === "sending";
-    const vote = (v: "up" | "down", d: string) => `<button type="button" class="k-feedback__vote" data-vote="${v}" aria-pressed="${value === v}" aria-label="${esc(M[v])}"${v === "down" && ask ? ` aria-expanded="${this.form}"` : ""}>${icon(d)}</button>`;
+    const labels = this.getAttribute("variant") === "labels";
+    const vote = (v: "up" | "down", d: string) => `<button type="button" class="k-feedback__vote" data-vote="${v}" aria-pressed="${value === v}" aria-label="${esc(M[v])}"${v === "down" && ask ? ` aria-expanded="${this.form}"` : ""}>${icon(d)}${labels ? `<span aria-hidden="true">${esc(M.short[v])}</span>` : ""}</button>`;
     this.innerHTML = `<div class="k-feedback"><div class="k-feedback__bar" role="group" aria-label="${esc(question || M.question)}">${question ? `<span class="k-feedback__question" aria-hidden="true">${esc(question)}</span>` : ""}${vote("up", UP)}${vote("down", DOWN)}<span class="k-feedback__thanks" role="status"></span></div>${this.form ? `<form class="k-feedback__form" aria-labelledby="${this.key}"><p class="k-feedback__why" id="${this.key}" tabindex="-1">${esc(M.why)}</p>${reasons.length ? `<div class="k-chips" role="group" aria-labelledby="${this.key}">${reasons.map((r) => `<button type="button" class="k-chip" aria-pressed="${this.picked.has(r)}" data-reason="${esc(r)}">${esc(r)}</button>`).join("")}</div>` : ""}${bool(this, "comment", true) ? `<div class="k-input k-input--textarea k-feedback__comment"><textarea class="k-input__control" rows="2" dir="auto" aria-label="${esc(M.comment)}" placeholder="${esc(M.comment)}">${esc(this.text)}</textarea></div>` : ""}<div class="k-feedback__actions"><button type="submit" class="k-btn k-btn--primary k-btn--sm"${sending ? ' aria-busy="true" aria-disabled="true"' : ""}>${esc(M.submit)}</button><button type="button" class="k-btn k-btn--tertiary k-btn--sm" data-skip>${esc(M.skip)}</button></div>${this.state === "failed" ? `<p class="k-hint k-hint--error" role="alert">${esc(M.failed)}</p>` : ""}</form>` : ""}</div>`;
     // پس از ساخته شدن، تا صفحه‌خوان تغییرش را بشنود
     if (this.state === "sent") this.querySelector(".k-feedback__thanks")!.textContent = M.thanks;

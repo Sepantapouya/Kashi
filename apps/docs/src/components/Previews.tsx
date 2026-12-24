@@ -10,7 +10,7 @@ import {
   NumberInput, OtpInput, Pagination, PasswordStrength, PlateInput, PostalCodeInput, PriceInput, Progress, Radio, RadioGroup, Rating,
   SegmentedControl, Select, Skeleton, Slider, StatCard, Stepper, Switch, Tab, TabList, Tabs, TagInput, Textarea, Timeline,
   PriceRange, SwatchGroup, QRCode, WeekdayPicker, TimeClock,
-  AnnouncementBar, ApprovalCard, MessageFeedback, PricingCard, ProductCard, Reasoning, SiteFooter, Sources, Testimonial, ToolCall,
+  TypingIndicator, AnnouncementBar, ApprovalCard, MessageFeedback, PricingCard, ProductCard, Reasoning, SiteFooter, Sources, Testimonial, ToolCall,
   AudioPlayer, Barcode, OrgChart, ActivityRings, Fab, Gauge, Link, List, ListItem, NavigationBar, Persona, Result, Toggle, ToggleGroup, DiffViewer, JsonViewer, TableOfContents,
 } from "@kashi-ui/react";
 
@@ -34,7 +34,7 @@ export const previews: Record<string, ReactNode> = {
     <Box cls="pv-chat">
       <div className="k-msg" data-from="user"><div className="k-msg__main"><div className="k-msg__bubble">سلام، سفارشم کجاست؟</div></div></div>
       <div className="k-msg" data-from="assistant"><div className="k-msg__main"><div className="k-msg__bubble">در راه است؛ فردا می‌رسد.</div></div></div>
-      <div className="k-typing"><span className="k-typing__dots"><i /><i /><i /></span></div>
+      <TypingIndicator />
     </Box>
   ),
   "chat-composer": (

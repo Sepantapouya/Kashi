@@ -5,7 +5,7 @@ description: "منابع پاسخ دستیار هوش مصنوعی و شماره
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { SourcesDemo, SourcesListDemo } from "../../../components/demos-ai";
+import { SourcesChipsDemo, SourcesDemo, SourcesListDemo } from "../../../components/demos-ai";
 
 ```tsx
 import { Citation, Sources } from "@kashi-ui/react";
@@ -31,6 +31,14 @@ import { Citation, Sources } from "@kashi-ui/react";
   <SourcesListDemo client:load />
 </Demo>
 
+## یک خط کوچک
+
+`layout="chips"` فقط شماره و عنوان را نشان می‌دهد؛ برای پاسخ‌های کوتاه و پنجرهٔ کوچک گفتگو.
+
+<Demo align="stretch" html={false} code={`<Sources items={sources} layout="chips" />`}>
+  <SourcesChipsDemo client:load />
+</Demo>
+
 ## نشانی‌هایی که مدل می‌سازد
 
 نشانی منبع از خروجی مدل می‌آید و ممکن است خراب یا خطرناک باشد. فقط `http`، `https`، `mailto`، `tel` و نشانی نسبی پیوند می‌شوند؛ بقیه بدون پیوند دیده می‌شوند. همین بررسی جدا هم هست:
@@ -51,7 +59,7 @@ safeUrl("javascript:alert(1)");  // undefined
 <Props rows={[
   ["items", "{ title, url, snippet, site, meta }[]", "", "منابع به ترتیب شماره"],
   ["max", "number", "4", "بیشتر از این پشت دکمهٔ «منبع دیگر» می‌رود"],
-  ["layout", '"cards" | "list"', '"cards"', "list تکهٔ متن را هم نشان می‌دهد"],
+  ["layout", '"cards" | "list" | "chips"', '"cards"', "list تکهٔ متن را هم نشان می‌دهد"],
   ["label", "string", '"منابع"', "عنوان"],
   ["idPrefix", "string", "", "پیشوند شناسهٔ هر منبع"],
 ]} />

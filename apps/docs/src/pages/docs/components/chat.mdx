@@ -6,7 +6,7 @@ description: حباب پیام، جداکنندهٔ روز و نشانگر «د�
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import Vars from "../../../components/Vars.astro";
-import { ChatDemo, ChatGroupDemo } from "../../../components/demos-extra";
+import { ChatDemo, ChatGroupDemo, ChatPlainDemo, TypingVariantsDemo } from "../../../components/demos-extra";
 
 ```tsx
 import { ChatThread, ChatMessage, ChatDivider, TypingIndicator } from "@kashi-ui/react";
@@ -49,6 +49,25 @@ import { ChatThread, ChatMessage, ChatDivider, TypingIndicator } from "@kashi-ui
   <ChatGroupDemo client:only="react" />
 </Demo>
 
+## پاسخ بی‌حباب
+
+پاسخ‌های بلند دستیار با `variant="plain"` تمام‌عرض و بدون حباب می‌آیند و جدول، کد و کارت‌ها جا دارند.
+
+<Demo align="stretch" html={false} code={`<ChatMessage from="user">کاشی را چطور نصب کنم؟</ChatMessage>
+<ChatMessage variant="plain" copyText={answer}>{answer}</ChatMessage>`}>
+  <ChatPlainDemo client:only="react" />
+</Demo>
+
+## پیش از رسیدن پیام
+
+`TypingIndicator` سه حالت دارد. پیش‌فرض شمسهٔ کاشی است که آرام می‌چرخد. `glitch` هر چند ثانیه یک پرش کوتاه رنگ دارد؛ برای بازی، موسیقی و دستیاری که شخصیت دارد خوب است، ولی در بانک و پشتیبانی می‌تواند شبیه خرابی دیده شود. با «کاهش حرکت» هر سه آرام می‌شوند.
+
+<Demo align="stretch" html={false} code={`<TypingIndicator />
+<TypingIndicator variant="glitch" />
+<TypingIndicator variant="dots" />`}>
+  <TypingVariantsDemo client:only="react" />
+</Demo>
+
 ## ویژگی‌ها
 
 ### ChatMessage
@@ -63,6 +82,7 @@ import { ChatThread, ChatMessage, ChatDivider, TypingIndicator } from "@kashi-ui
   ["copyText", "string", "", "متن دکمهٔ کپی؛ با آن دکمه نشان داده می‌شود"],
   ["onRetry", "() => void", "", "دکمهٔ تلاش دوباره"],
   ["onFeedback / feedback", '(v: "up" | "down") => void', "", "دکمه‌های پسندیدن و نپسندیدن"],
+  ["variant", '"bubble" | "plain"', '"bubble"', "در حباب یا تمام‌عرض و بی‌حباب"],
   ["actions", "ReactNode", "", "دکمه‌های دلخواه دیگر"],
 ]} />
 
@@ -72,7 +92,8 @@ import { ChatThread, ChatMessage, ChatDivider, TypingIndicator } from "@kashi-ui
   ["ChatThread label", "string", '"گفتگو"', "نام ناحیهٔ پیام‌ها برای صفحه‌خوان"],
   ["ChatThread autoScroll", "boolean", "true", "با پیام تازه پایین برود، اگر کاربر نزدیک پایین است"],
   ["TypingIndicator name", "string", "", "نام کسی که می‌نویسد"],
-  ["TypingIndicator showLabel", "boolean", "false", "متن «… در حال نوشتن است» کنار نقطه‌ها"],
+  ["TypingIndicator showLabel", "boolean", "false", "متن کامل با نام نویسنده"],
+  ["TypingIndicator variant", '"star" | "glitch" | "dots"', '"star"', "شمسهٔ چرخان، گلیچ یا سه نقطه"],
 ]} />
 
 <Vars rows={[

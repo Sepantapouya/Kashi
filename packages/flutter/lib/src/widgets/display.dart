@@ -495,7 +495,7 @@ class KashiBadge extends StatelessWidget {
           if (dot) ...[Container(width: KashiSpace.s1_5, height: KashiSpace.s1_5, decoration: BoxDecoration(color: text, shape: BoxShape.circle)), const SizedBox(width: KashiSpace.s1)],
           // .k-badge svg: 0.875em
           if (icon != null) ...[Icon(icon, size: fs * 0.875, color: text), const SizedBox(width: KashiSpace.s1)],
-          Text(label, style: style, maxLines: 1, softWrap: false),
+          Flexible(child: Text(label, style: style, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis)),
           if (onRemove != null) ...[
             const SizedBox(width: KashiSpace.s1 + KashiSpace.s0_5),
             _BadgeRemove(onTap: onRemove!, color: text, label: removeLabel ?? KashiStrings.of(context).remove(label)),
@@ -826,8 +826,15 @@ class _More extends StatelessWidget {
   }
 }
 
-/// Persian digits in Persian, Latin digits otherwise.
-String kashiDigits(BuildContext context, String s) => KashiStrings.of(context).en ? s : s.replaceAllMapped(RegExp('[0-9]'), (x) => String.fromCharCode(0x06F0 + int.parse(x[0]!)));
+/// Persian digits in Persian, Latin digits otherwise. A number loses a trailing `.0` and gets the Persian
+/// decimal separator; a text keeps everything but its digits.
+String kashiDigits(BuildContext context, Object value) {
+  var s = '$value';
+  if (value is num) s = s.replaceFirst(RegExp(r'\.0$'), '');
+  if (KashiStrings.of(context).en) return s;
+  if (value is num) s = s.replaceFirst('.', '٫');
+  return s.replaceAllMapped(RegExp('[0-9]'), (x) => String.fromCharCode(0x06F0 + int.parse(x[0]!)));
+}
 
 // ─── divider ────────────────────────────────────────────────────────────────────────────────────────────────
 

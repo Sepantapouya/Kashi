@@ -9,7 +9,7 @@ const PASS = ["name", "value", "form", "aria-label", "aria-describedby"];
 
 /** پایهٔ چک‌باکس و سوییچ */
 abstract class CheckBase extends HTMLBase {
-  static observedAttributes = ["label", "description", "checked", "disabled", "required", "readonly", "invalid", "size", "label-position", ...PASS];
+  static observedAttributes = ["label", "description", "checked", "disabled", "required", "readonly", "invalid", "size", "label-position", "variant", ...PASS];
   protected input: HTMLInputElement | null = null;
   private wrap: HTMLLabelElement | null = null;
   private initial: boolean | null = null;
@@ -43,7 +43,7 @@ abstract class CheckBase extends HTMLBase {
     if (this.kind === "switch") input.setAttribute("role", "switch");
     input.checked = this.initial ?? bool(this, "checked");
     input.addEventListener("click", (e) => {
-      if (bool(this, "readonly")) e.preventDefault();
+      if (bool(this, "readonly") || bool(this, "loading")) e.preventDefault();
     });
     input.addEventListener("change", () => {
       this.removeAttribute("data-indeterminate");
@@ -61,7 +61,7 @@ abstract class CheckBase extends HTMLBase {
     const desc = this.getAttribute("description");
     const size = this.getAttribute("size") ?? "md";
     input.className = this.kind === "switch"
-      ? cx("k-switch", size !== "md" && `k-switch--${size}`)
+      ? cx("k-switch", size !== "md" && `k-switch--${size}`, bool(this, "icons") && "k-switch--icons")
       : cx("k-checkbox", size === "lg" && "k-checkbox--lg");
     input.disabled = bool(this, "disabled");
     input.required = bool(this, "required");
@@ -74,6 +74,8 @@ abstract class CheckBase extends HTMLBase {
     else input.removeAttribute("aria-invalid");
     if (bool(this, "readonly")) input.setAttribute("aria-readonly", "true");
     else input.removeAttribute("aria-readonly");
+    if (bool(this, "loading")) input.setAttribute("aria-busy", "true");
+    else input.removeAttribute("aria-busy");
     if (desc) input.setAttribute("aria-describedby", `${this.key}-desc`);
     if (!label && !desc) {
       this.wrap?.remove();
@@ -89,7 +91,7 @@ abstract class CheckBase extends HTMLBase {
       this.prepend(this.wrap);
     }
     const w = this.wrap;
-    w.className = cx("k-check", this.getAttribute("label-position") === "start" && "k-check--start");
+    w.className = cx("k-check", this.getAttribute("variant") === "card" && "k-check--card", this.getAttribute("label-position") === "start" && "k-check--start");
     w.toggleAttribute("data-readonly", bool(this, "readonly"));
     const l = w.querySelector<HTMLElement>(".k-check__label")!;
     l.textContent = label ?? "";
@@ -122,6 +124,7 @@ export class KashiCheckbox extends CheckBase {
 
 /** سوییچ روشن و خاموش (role="switch")؛ size برای sm و lg */
 export class KashiSwitch extends CheckBase {
+  static observedAttributes = [...CheckBase.observedAttributes, "loading", "icons"];
   protected kind = "switch" as const;
 }
 

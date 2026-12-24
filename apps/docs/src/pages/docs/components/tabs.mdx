@@ -5,6 +5,7 @@ description: نمایش بخش‌های مرتبط یک محتوا در یک ف�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { TabsVariants } from "../../../components/demos-variants";
 import { TabsDemo, TabsVerticalDemo } from "../../../components/demos";
 import { TabsOverflowDemo } from "../../../components/demos-mobile";
 
@@ -94,6 +95,26 @@ import { Tabs, TabList, Tab, TabPanel } from "@kashi-ui/react";
 ]} />
 
 نشانگر زبانهٔ فعال (خط زیر زبانه، یا پس‌زمینه در گونه‌های قرصی و چندبخشی) با تغییر زبانه به‌نرمی جابه‌جا می‌شود؛ با تنظیم «کاهش حرکت» در سیستم، بدون انیمیشن.
+
+## حالت‌های بیشتر
+
+`variant="enclosed"` زبانه را به پنل زیرش می‌چسباند. `count` شمار کنار عنوان است و با `onClose` زبانه بسته می‌شود: ضربدر با ماوس، کلید Delete با صفحه‌کلید.
+
+<Demo align="stretch" html={false} code={`<Tabs value={file} onChange={setFile} variant="enclosed">
+  <TabList aria-label="فایل‌های باز">
+    <Tab value="a" count={3} onClose={() => close("a")}>نامهٔ همکاری</Tab>
+  </TabList>
+  <TabPanel value="a">…</TabPanel>
+</Tabs>`}>
+  <TabsVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["Tabs variant", '"line" | "pill" | "segmented" | "enclosed"', '"line"', "ظاهر"],
+  ["Tab icon", "ReactNode", "", "آیکون پیش از عنوان"],
+  ["Tab count", "number", "", "شمار کنار عنوان"],
+  ["Tab onClose", "() => void", "", "زبانهٔ بستنی"],
+]} />
 
 ## دسترس‌پذیری
 

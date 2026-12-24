@@ -76,3 +76,8 @@ a.k-breadcrumb__link:hover, button.k-breadcrumb__link:hover { background: var(--
   .k-breadcrumb li + li::before { background: CanvasText; }
   .k-breadcrumb__link[aria-current="page"] { outline: 1px solid CanvasText; }
 }
+
+.k-breadcrumb--dot li + li::before { inline-size: 0.25rem; block-size: 0.25rem; margin-inline: var(--k-space-1); border-radius: 50%; mask: none; }
+/* داخل یک نوار نرم */
+.k-breadcrumb--contained ol { inline-size: fit-content; max-inline-size: 100%; padding: var(--k-space-1); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-secondary); }
+.k-breadcrumb--contained .k-breadcrumb__link[aria-current="page"] { background: var(--k-bg-elevated); box-shadow: var(--k-shadow-xs); }

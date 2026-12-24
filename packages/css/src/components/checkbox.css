@@ -97,3 +97,12 @@
   .k-checkbox { appearance: auto; }
   .k-checkbox::before { display: none; }
 }
+
+/* کل ردیف یک کارت قابل‌کلیک */
+.k-check--card { display: flex; box-sizing: border-box; inline-size: 100%; gap: var(--k-space-3); padding: var(--k-space-4); border: 1px solid var(--k-border-primary); border-radius: var(--k-radius-lg); background: var(--k-bg-elevated); transition: border-color var(--k-duration-fast), background-color var(--k-duration-fast); }
+.k-check--card .k-check__label { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+.k-check--card:hover:not(:has(:disabled)) { border-color: color-mix(in srgb, var(--k-border-brand) 60%, transparent); }
+.k-check--card:has(:checked, :indeterminate) { border-color: var(--k-border-brand); background: var(--k-bg-brand-subtle); }
+.k-check--card:has([aria-invalid="true"]) { border-color: var(--k-border-error); }
+.k-check--card:has(:disabled) { background: var(--k-bg-secondary); }
+@media (forced-colors: active) { .k-check--card:has(:checked) { outline: 2px solid Highlight; } }

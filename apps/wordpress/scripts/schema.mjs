@@ -46,6 +46,13 @@ export const GROUPS = {
 // ---------- برچسب ویژگی‌ها ----------
 
 const LABELS = `
+warn-at=Turn red at (seconds left)|قرمز شدن در این ثانیهٔ مانده
+indicator=Open and close sign|نشانهٔ باز و بسته
+animation=Animation|حرکت
+pulse=Pulsing dot|نقطهٔ تپنده
+segments=Number of segments|تعداد تکه‌ها
+clickable=Go back by clicking a step|برگشت با کلیک روی مرحله
+icons=Check and cross|تیک و ضربدر
 thinking=Still thinking|در حال فکر کردن
 id-prefix=ID prefix of each source|پیشوند شناسهٔ هر منبع
 index=Number|شماره
@@ -478,6 +485,30 @@ export const TECHNICAL = new Set(
 // ---------- گزینه‌ها ----------
 
 const OPTIONS_TEXT = `
+plus=Plus and minus|به‌علاوه و منها
+wave=Wave|موج
+pulse=Pulse|تپش آرام
+star=Star|ستاره
+dashed=Dashed|خط‌چین
+center=Center|وسط
+tinted=Tinted|رنگی ملایم
+bar=Thin bar|نوار باریک
+numbers=Numbers|شماره
+compact=Compact|فشرده
+alternate=Both sides|یکی در میان
+simple=Simple|ساده
+pages=Page numbers|شمارهٔ صفحه‌ها
+dots=Dots|نقطه‌ها
+ring=Ring|حلقه
+heart=Heart|قلب
+contained=Inside a bar|داخل نوار
+dot=Dot|نقطه
+chips=Chips|چیپ
+labels=With text|با متن
+icons=Icons only|فقط آیکون
+glitch=Glitch|گلیچ
+bubble=Bubble|حباب
+enclosed=Joined to the panel|چسبیده به پنل
 scroll=Scroll sideways|اسکرول افقی
 menu=“More” menu|منوی «بیشتر»
 wrap=Next line|رفتن به خط بعد

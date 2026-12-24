@@ -1,7 +1,7 @@
 // رابط گفتگو و دستیار هوش مصنوعی: ظرف گفتگو، حباب پیام، «در حال نوشتن»، کادر نوشتن، متن کلمه‌به‌کلمه و نمایش کد.
 import { formatRelative } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, lang, localeDigits, msg, num, uid } from "./base.js";
-import { copyText, icon, numAttr, reduced, takeSlot, templateNodes, toDate, unslotted } from "./parts.js";
+import { copyText, glitch, icon, jsonAttr, numAttr, reduced, shamse, takeSlot, templateNodes, toDate, unslotted } from "./parts.js";
 import { toFaDigits } from "@kashi-ui/persian";
 
 const ARROW_DOWN = icon('<path d="M10 4v12m0 0-4.5-4.5M10 16l4.5-4.5"/>', 1.9);
@@ -112,7 +112,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}T/;
 export class KashiChatMessage extends HTMLBase {
   static slotted = true;
   static live = true;
-  static observedAttributes = ["from", "name", "time", "status", "edited", "copyable", "copy-text", "retry", "feedback", "rated"];
+  static observedAttributes = ["from", "name", "time", "status", "edited", "copyable", "copy-text", "retry", "feedback", "rated", "variant"];
   private box: HTMLDivElement | null = null;
   private bubble!: HTMLDivElement;
   private avatar: Element[] = [];
@@ -178,6 +178,7 @@ export class KashiChatMessage extends HTMLBase {
     if (box.className === "k-chat__system") this.bubble.append(...box.childNodes);
     box.className = "k-msg";
     box.dataset.from = from;
+    box.dataset.variant = this.getAttribute("variant") === "plain" ? "plain" : "bubble";
     const status = this.getAttribute("status");
     if (status) box.dataset.status = status;
     else delete box.dataset.status;
@@ -220,9 +221,9 @@ export class KashiChatMessage extends HTMLBase {
   }
 }
 
-/** نشانگر «در حال نوشتن…» با سه نقطهٔ موجی؛ name نام نویسنده و show-label متن کنار نقطه‌ها */
+/** نشانگر «در حال نوشتن» پیش از رسیدن پیام؛ name نام نویسنده، show-label متن کامل با نام و variant یکی از star (پیش‌فرض)، glitch یا dots */
 export class KashiTypingIndicator extends HTMLBase {
-  static observedAttributes = ["name", "show-label"];
+  static observedAttributes = ["name", "show-label", "variant"];
   connectedCallback() {
     this.render();
   }
@@ -232,6 +233,12 @@ export class KashiTypingIndicator extends HTMLBase {
   private render() {
     const name = this.getAttribute("name");
     const text = name ? msg().chat.typing(name) : msg().chat.typingShort;
+    const variant = this.getAttribute("variant") === "glitch" ? "glitch" : "star";
+    if (this.getAttribute("variant") !== "dots") {
+      const shown = bool(this, "show-label") ? text : msg().chat.typingShort;
+      this.innerHTML = `<div class="k-typing" data-variant="${variant}" role="status"><span class="k-typing__bubble" aria-hidden="true">${shamse()}<span class="k-typing__word">${esc(shown)}${variant === "glitch" ? glitch(shown) : ""}</span></span><span class="k-sr-only">${esc(text)}</span></div>`;
+      return;
+    }
     this.innerHTML = `<div class="k-typing" role="status"><span class="k-typing__dots" aria-hidden="true"><i></i><i></i><i></i></span>${bool(this, "show-label") ? `<span class="k-typing__label">${esc(text)}…</span>` : `<span class="k-sr-only">${esc(text)}</span>`}</div>`;
   }
 }
@@ -261,7 +268,7 @@ export function formatBytes(bytes: number): string {
  * رویدادها: kashi-send با detail { text, files }، kashi-stop و kashi-change. slot="tools" دکمه‌های کنار پیوست.
  */
 export class KashiChatComposer extends HTMLBase {
-  static observedAttributes = ["placeholder", "label", "streaming", "attach", "max-files", "max-size", "max-length", "max-rows", "show-hint", "disabled", "value"];
+  static observedAttributes = ["placeholder", "label", "streaming", "attach", "max-files", "max-size", "max-length", "max-rows", "show-hint", "disabled", "value", "variant", "suggestions"];
   private box: HTMLDivElement | null = null;
   private area!: HTMLTextAreaElement;
   private picker!: HTMLInputElement;
@@ -270,6 +277,8 @@ export class KashiChatComposer extends HTMLBase {
   private error = "";
   private key = uid("kashi-composer");
   private initial: string | null = null;
+  private ideas: string[] | null = null;
+  private ideaBox: HTMLDivElement | null = null;
 
   connectedCallback() {
     afterParse(() => {
@@ -283,6 +292,7 @@ export class KashiChatComposer extends HTMLBase {
   }
   attributeChangedCallback(n: string, old: string | null, next: string | null) {
     if (!this.box || old === next) return;
+    if (n === "suggestions") this.ideas = null;
     if (n === "value") this.value = next ?? "";
     else this.update();
   }
@@ -400,6 +410,7 @@ export class KashiChatComposer extends HTMLBase {
     const box = this.box!;
     const disabled = bool(this, "disabled");
     box.className = "k-composer";
+    box.dataset.variant = this.getAttribute("variant") === "line" ? "line" : "card";
     box.toggleAttribute("data-disabled", disabled);
     this.area.disabled = disabled;
     this.area.placeholder = this.getAttribute("placeholder") ?? C.placeholder;
@@ -417,9 +428,41 @@ export class KashiChatComposer extends HTMLBase {
     this.paint();
   }
 
+  /** پیشنهادهای آماده: element.suggestions یا ویژگی JSON */
+  get suggestions(): string[] {
+    return this.ideas ?? jsonAttr<string[]>(this, "suggestions", []);
+  }
+  set suggestions(v: string[]) {
+    this.ideas = Array.isArray(v) ? v : [];
+    if (this.box) this.paint();
+  }
+  private paintIdeas() {
+    const list = this.suggestions, show = list.length > 0 && !this.area.value && !this.files.length && !bool(this, "streaming");
+    if (!show) {
+      this.ideaBox?.remove();
+      this.ideaBox = null;
+      return;
+    }
+    if (!this.ideaBox) {
+      this.ideaBox = document.createElement("div");
+      this.ideaBox.className = "k-composer__ideas";
+      this.ideaBox.setAttribute("role", "group");
+      this.ideaBox.addEventListener("click", (e) => {
+        const b = (e.target as Element).closest("button");
+        if (!b) return;
+        emit(this, "kashi-send", { text: b.textContent ?? "", files: [] });
+        this.area.focus();
+      });
+      this.box!.before(this.ideaBox);
+    }
+    this.ideaBox.setAttribute("aria-label", msg().composer.suggestions);
+    this.ideaBox.innerHTML = list.map((t) => `<button type="button" class="k-composer__idea"${bool(this, "disabled") ? " disabled" : ""}>${esc(t)}</button>`).join("");
+  }
+
   /** ارتفاع، شمارنده، خطا و دکمهٔ ارسال یا توقف */
   private paint() {
     const C = msg().composer;
+    this.paintIdeas();
     const box = this.box!;
     const el = this.area;
     el.style.blockSize = "auto";

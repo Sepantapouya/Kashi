@@ -65,6 +65,11 @@
 .k-msg[data-from="assistant"] .k-msg__bubble { border-end-start-radius: var(--k-radius-sm); }
 .k-msg[data-from="user"] .k-msg__bubble { border-end-end-radius: var(--k-radius-sm); background: var(--k-bg-brand); color: var(--k-text-on-brand); }
 /* بدون کم‌رنگ کردن متن (کنتراست)؛ حاشیهٔ قرمز و نماد وضعیت کافی است */
+/* پاسخ بلند دستیار بی‌حباب و تمام‌عرض */
+.k-msg[data-variant="plain"] { max-inline-size: min(100%, 48rem); align-items: flex-start; }
+.k-msg[data-variant="plain"] .k-msg__avatar { margin-block: 0.125rem 0; }
+.k-msg[data-variant="plain"] .k-msg__bubble { padding: 0; border-radius: 0; background: none; color: var(--k-text-primary); }
+.k-msg[data-variant="plain"] :is(.k-msg__name, .k-msg__meta) { padding-inline: 0; }
 .k-msg[data-status="failed"] .k-msg__bubble { box-shadow: 0 0 0 2px var(--k-border-error); }
 .k-msg__meta { display: inline-flex; align-items: center; gap: var(--k-space-1_5); padding-inline: var(--k-space-1); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .k-msg__status { display: inline-flex; color: var(--k-text-tertiary); }
@@ -101,6 +106,9 @@
 .k-typing__dots i:nth-child(2) { animation-delay: 0.15s; }
 .k-typing__dots i:nth-child(3) { animation-delay: 0.3s; }
 
+.k-typing__bubble { display: inline-flex; align-items: center; gap: var(--k-space-2); padding: var(--k-space-2_5) var(--k-space-4); border-radius: var(--k-radius-xl); border-end-start-radius: var(--k-radius-sm); background: var(--k-bg-secondary); color: var(--k-text-tertiary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); }
+.k-typing__word { position: relative; }
+
 /* متن کلمه‌به‌کلمه */
 .k-stream { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .k-stream__word { animation: k-stream-in var(--k-duration-slow) var(--k-ease-standard) both; }
@@ -134,6 +142,8 @@
   outline: none;
 }
 .k-composer__input::placeholder { color: var(--k-text-tertiary); }
+/* مرورگر فیلد خالی dir="auto" را چپ‌به‌راست می‌گیرد؛ تا متنی نیست، راهنما و نشانگر از جهت صفحه پیروی کنند */
+.k-composer__input[dir="auto"]:placeholder-shown { direction: inherit; unicode-bidi: normal; }
 .k-composer__bar { display: flex; align-items: center; gap: var(--k-space-1); }
 .k-composer__tool {
   display: grid;
@@ -196,6 +206,20 @@
 .k-composer__error { margin: 0; padding-inline: var(--k-space-3); }
 .k-composer__hint { margin: 0; padding-inline: var(--k-space-3); color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 
+/* یک‌ردیفه: پیوست، متن و ارسال کنار هم */
+.k-composer[data-variant="line"] { grid-template-columns: minmax(0, 1fr) auto; align-items: end; padding: var(--k-space-1); border-radius: 1.5rem; }
+.k-composer[data-variant="line"] > :not(.k-composer__input, .k-composer__bar) { grid-column: 1 / -1; }
+.k-composer[data-variant="line"] .k-composer__input { min-block-size: 2.25rem; padding-block: 0.3125rem; }
+
+/* پیشنهادهای آماده */
+.k-composer-wrap { display: grid; gap: var(--k-space-3); min-inline-size: 0; }
+.k-composer__ideas { display: flex; flex-wrap: wrap; gap: var(--k-space-2); animation: k-msg-in var(--k-duration-normal) var(--k-ease-emphasized); }
+kashi-chat-composer > .k-composer__ideas { margin-block-end: var(--k-space-3); }
+.k-composer__idea { min-block-size: 2.25rem; padding: var(--k-space-1) var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-full); background: var(--k-bg-elevated); color: var(--k-text-secondary); font: inherit; font-size: var(--k-text-sm); text-align: start; cursor: pointer; transition: background-color var(--k-duration-fast), border-color var(--k-duration-fast), color var(--k-duration-fast); }
+.k-composer__idea:hover:not(:disabled) { border-color: color-mix(in srgb, var(--k-border-brand) 60%, transparent); background: var(--k-bg-brand-subtle); color: var(--k-text-brand); }
+.k-composer__idea:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-composer__idea:disabled { color: var(--k-text-quaternary); cursor: not-allowed; }
+
 @keyframes k-msg-in { from { opacity: 0; translate: 0 6px; scale: 0.98; } }
 @keyframes k-msg-pop { 0% { scale: 0.6; } 60% { scale: 1.15; } }
 @keyframes k-msg-tick { from { stroke-dashoffset: 24; } }
@@ -203,7 +227,7 @@
 @keyframes k-stream-in { from { opacity: 0; filter: blur(2px); } }
 @keyframes k-stream-blink { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .k-msg, .k-composer__file, .k-stream__word, .k-msg__status svg path, .k-msg__action svg, .k-composer__send svg { animation: none; }
+  .k-msg, .k-composer__file, .k-composer__ideas, .k-stream__word, .k-msg__status svg path, .k-msg__action svg, .k-composer__send svg { animation: none; }
   .k-typing__dots i { animation-duration: 2.4s; }
   .k-stream__cursor { animation: none; }
   .k-chat__scroll { scroll-behavior: auto; }

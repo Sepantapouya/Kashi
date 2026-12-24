@@ -5,6 +5,7 @@ description: نشان دادن مراحل یک فرایند چندبخشی، م�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { StepperVariants } from "../../../components/demos-variants";
 import { Stepper } from "@kashi-ui/react";
 
 ```tsx
@@ -33,6 +34,26 @@ import { Stepper } from "@kashi-ui/react";
   ["current", "number", "", "مرحلهٔ فعلی از صفر"],
   ["orientation", '"horizontal" | "vertical"', '"horizontal"', "جهت"],
   ["label / labels", "string / { complete?, current? }", "«مراحل»", "متن‌های صفحه‌خوان"],
+]} />
+
+## حالت‌های بیشتر
+
+`variant="bar"` نوار باریک است و جای کمی می‌گیرد. مرحله می‌تواند `error` یا `optional` باشد و با `onStepClick` مرحله‌های انجام‌شده دکمه می‌شوند.
+
+<Demo align="stretch" html={false} code={`<Stepper variant="bar" current={1} steps={steps} />
+<Stepper current={2} onStepClick={setStep} steps={[
+  { title: "حساب" },
+  { title: "مدارک", error: true, description: "عکس کارت ملی خوانا نیست" },
+  { title: "پرداخت" },
+  { title: "کد معرف", optional: true },
+]} />`}>
+  <StepperVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["variant", '"numbers" | "bar"', '"numbers"', "شماره یا نوار باریک"],
+  ["onStepClick", "(index: number) => void", "", "برگشت به مرحلهٔ انجام‌شده"],
+  ["steps[].error / optional", "boolean", "false", "مرحلهٔ خطادار یا اختیاری"],
 ]} />
 
 ## دسترس‌پذیری

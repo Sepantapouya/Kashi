@@ -280,7 +280,7 @@ export const enMessages: KashiMessages = {
   slider: { from: "Minimum", to: "Maximum" },
   splitter: { label: "Resize panels", menu: "Panel size", smaller: "Make first panel smaller", larger: "Make first panel larger", reset: "Default size" },
   stat: { up: "Up", down: "Down", flat: "No change" },
-  stepper: { label: "Steps", complete: "completed", current: "current step" },
+  stepper: { label: "Steps", complete: "completed", current: "current step", error: "has an error" },
   tagInput: { label: "Tags", duplicate: "This item has already been added." },
   toast: { region: "Notifications", close: "Dismiss notification" },
   tour: { done: "Done", skip: "Skip", step: (n, total) => `Step ${n} of ${total}` },
@@ -312,7 +312,7 @@ export const enMessages: KashiMessages = {
   },
   composer: {
     label: "Message", placeholder: "Write a message…", send: "Send", stop: "Stop response", attach: "Attach file",
-    attachments: "Attachments", removeAttachment: (name) => `Remove ${name}`, hint: "Enter to send, Shift+Enter for a new line",
+    attachments: "Attachments", removeAttachment: (name) => `Remove ${name}`, hint: "Enter to send, Shift+Enter for a new line", suggestions: "Suggestions",
     tooMany: (n) => `Up to ${n} attachments.`, tooLarge: (name, size) => `${name} is larger than ${size}.`,
   },
   streaming: { writing: "Writing a response", done: "Response complete" },
@@ -515,7 +515,7 @@ export const enMessages: KashiMessages = {
   toolCall: { running: "Running", done: "Done", error: "Failed", waiting: "Waiting for approval", input: "Input", output: "Result", retry: "Run again", cancel: "Stop", label: (name) => `${name} tool`, time: (seconds) => `${seconds} s` },
   approval: { approve: "Allow", reject: "Don't allow", remember: "Don't ask again in this conversation", approved: "Allowed", rejected: "Not allowed", expired: "The request expired", failed: "Could not save this; try again." },
   feedback: {
-    question: "Was this answer useful?", up: "Good answer", down: "Bad answer", why: "What went wrong?", comment: "Tell us more (optional)", submit: "Send", skip: "Skip", thanks: "Thanks for your feedback.", failed: "Could not send this; try again.",
+    question: "Was this answer useful?", up: "Good answer", down: "Bad answer", short: { up: "Good", down: "Bad" }, why: "What went wrong?", comment: "Tell us more (optional)", submit: "Send", skip: "Skip", thanks: "Thanks for your feedback.", failed: "Could not send this; try again.",
     reasons: ["Incorrect", "Incomplete", "Not what I asked", "Out of date", "Wrong tone"],
   },
   product: {

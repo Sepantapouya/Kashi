@@ -80,3 +80,31 @@
   .k-progress:not([aria-valuenow]) .k-progress__bar { animation: none; inline-size: 100%; opacity: 0.5; }
 }
 @media (forced-colors: active) { .k-progress { border: 1px solid CanvasText; } .k-progress__bar { background: Highlight; } }
+
+/* راه‌راه متحرک؛ فقط روی مقدار مشخص */
+.k-progress--striped[aria-valuenow] .k-progress__bar { background: repeating-linear-gradient(-45deg, var(--_c) 0 8px, color-mix(in srgb, var(--_c) 72%, var(--k-bg-elevated)) 8px 16px) 0 0 / 22.63px 100%; animation: k-progress-stripes 1s linear infinite; }
+@keyframes k-progress-stripes { to { background-position: -22.63px 0; } }
+.k-progress--striped .k-progress__bar:dir(ltr) { animation-direction: reverse; }
+/* تکه‌تکه، مثل «۳ از ۵ مرحله» */
+.k-progress--segments { --_seg: calc((100% + 4px) / var(--_n, 5)); border-radius: 2px; mask: repeating-linear-gradient(90deg, #000 0 calc(var(--_seg) - 4px), transparent calc(var(--_seg) - 4px) var(--_seg)); }
+.k-progress--segments .k-progress__bar { border-radius: 0; }
+/* اسپینر سه‌نقطه و شمسه */
+.k-spinner--dots {
+  inline-size: calc(var(--_s) * 1.4);
+  border: 0;
+  border-radius: 0;
+  background: radial-gradient(circle closest-side, currentColor 92%, transparent) 0 50%, radial-gradient(circle closest-side, currentColor 92%, transparent) 50% 50%, radial-gradient(circle closest-side, currentColor 92%, transparent) 100% 50%;
+  background-repeat: no-repeat;
+  background-size: 28% 50%;
+  animation: k-spinner-dots 1.1s linear infinite;
+}
+@keyframes k-spinner-dots {
+  0%, 60%, 100% { background-position: 0 50%, 50% 50%, 100% 50%; }
+  15% { background-position: 0 0, 50% 50%, 100% 50%; }
+  30% { background-position: 0 50%, 50% 0, 100% 50%; }
+  45% { background-position: 0 50%, 50% 50%, 100% 0; }
+}
+.k-spinner--star { border: 0; animation: none; }
+.k-spinner--star .k-shamse { display: block; inline-size: 100%; block-size: 100%; }
+@media (prefers-reduced-motion: reduce) { .k-progress--striped .k-progress__bar, .k-spinner--dots { animation: none !important; } }
+@media (forced-colors: active) { .k-progress--segments { mask: none; } }

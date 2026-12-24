@@ -12,3 +12,10 @@
 .k-divider:not(:has(> *))::after { display: none; }
 .k-divider--vertical { flex-direction: column; align-self: stretch; margin-block: 0; margin-inline: var(--k-divider-space, var(--k-space-3)); }
 .k-divider--vertical::before, .k-divider--vertical::after { inline-size: 1px; block-size: auto; }
+
+.k-divider--start::before { flex: 0 0 var(--k-space-6); }
+.k-divider--end::after { flex: 0 0 var(--k-space-6); }
+.k-divider--dashed::before, .k-divider--dashed::after { background: repeating-linear-gradient(90deg, var(--k-border-primary) 0 6px, transparent 6px 12px); }
+.k-divider--dashed.k-divider--vertical::before, .k-divider--dashed.k-divider--vertical::after { background: repeating-linear-gradient(var(--k-border-primary) 0 6px, transparent 6px 12px); }
+/* شمسهٔ کوچک در وسط */
+.k-divider__star { flex: none; inline-size: 0.875rem; block-size: 0.875rem; background: var(--k-text-brand); clip-path: polygon(50% 0, 64.6% 14.6%, 85.4% 14.6%, 85.4% 35.4%, 100% 50%, 85.4% 64.6%, 85.4% 85.4%, 64.6% 85.4%, 50% 100%, 35.4% 85.4%, 14.6% 85.4%, 14.6% 64.6%, 0 50%, 14.6% 35.4%, 14.6% 14.6%, 35.4% 14.6%); }

@@ -5,7 +5,7 @@ description: "نمایش مراحل فکر کردن دستیار هوش مصنو
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { ReasoningDemo } from "../../../components/demos-ai";
+import { ReasoningCardDemo, ReasoningDemo } from "../../../components/demos-ai";
 
 ```tsx
 import { Reasoning } from "@kashi-ui/react";
@@ -29,6 +29,15 @@ import { Reasoning } from "@kashi-ui/react";
 - اگر کاربر خودش بازش کرده باشد، دیگر خودش بسته نمی‌شود.
 - `seconds` را شما می‌دهید؛ کاشی زمان را حدس نمی‌زند.
 
+## با قاب
+
+`variant="card"` مراحل را از متن پاسخ جدا می‌کند؛ برای کارهای چندمرحله‌ای که کاربر منتظر پایانشان است.
+
+<Demo align="stretch" html={false} code={`<Reasoning variant="card" thinking steps={steps} />
+<Reasoning variant="card" steps={steps} seconds={6} />`}>
+  <ReasoningCardDemo client:load />
+</Demo>
+
 ## متن آزاد
 
 اگر مدل به‌جای مرحله متن پیوسته می‌دهد، آن را درون کامپوننت بگذارید:
@@ -48,6 +57,7 @@ import { Reasoning } from "@kashi-ui/react";
   ["title", "ReactNode", "", "عنوان دلخواه"],
   ["open / defaultOpen", "boolean", "", "باز بودن دست شما باشد"],
   ["onOpenChange", "(open: boolean) => void", "", "کاربر باز یا بست"],
+  ["variant", '"plain" | "card"', '"plain"', "یک خط ساده یا با قاب و زمینه"],
   ["children", "ReactNode", "", "متن آزاد، پیش از مراحل"],
 ]} />
 

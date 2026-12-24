@@ -49,6 +49,8 @@ export interface PaginationProps {
   onPageSizeChange?: (size: number) => void;
   /** فیلد «برو به صفحه» برای فهرست‌های طولانی */
   jumper?: boolean;
+  /** «simple» فقط قبلی، «۳ از ۱۲» و بعدی؛ برای موبایل و کارت‌های باریک @default "pages" */
+  variant?: "pages" | "simple";
   labels?: { nav?: string; prev?: string; next?: string; page?: (n: string) => string; perPage?: string; jump?: string };
   className?: string;
 }
@@ -61,7 +63,7 @@ const Chevron = ({ dir }: { dir: "prev" | "next" }) => (
 
 /** صفحه‌بندی با ارقام فارسی؛ صفحهٔ فعلی با aria-current="page" */
 export function Pagination({
-  page, total, onChange, getHref, siblings = 1, summary, digits, pageSize, pageSizes = [10, 20, 50, 100], onPageSizeChange, jumper, labels = {}, className,
+  page, total, onChange, getHref, siblings = 1, summary, digits, pageSize, pageSizes = [10, 20, 50, 100], onPageSizeChange, jumper, variant = "pages", labels = {}, className,
 }: PaginationProps) {
   const M = useMessages({ common: faCommon, pagination: faPagination });
   const { digits: D } = useKashiLocale();
@@ -81,10 +83,10 @@ export function Pagination({
       <button type="button" className={c} disabled={disabled} aria-current={current ? "page" : undefined} aria-label={aria} onClick={() => onChange?.(to)}>{children}</button>
     );
   return (
-    <nav ref={root} className={cx("k-pagination", className)} aria-label={nav}>
+    <nav ref={root} className={cx("k-pagination", variant === "simple" && "k-pagination--simple", className)} aria-label={nav}>
       {item({ to: page - 1, disabled: page <= 1, className: "k-btn k-btn--secondary k-btn--sm", children: <><Chevron dir="prev" />{prev}</> })}
       {summary && <span className="k-pagination__summary">{summary}</span>}
-      <ul className="k-pagination__pages" role="list">
+      {variant === "simple" ? <span className="k-pagination__of" aria-current="page" tabIndex={-1}>{M.common.of(n(page), n(total))}</span> : <ul className="k-pagination__pages" role="list">
         {pageRange(page, total, siblings).map((p, i) => (
           <li key={i}>
             {p === null ? (
@@ -94,7 +96,7 @@ export function Pagination({
             )}
           </li>
         ))}
-      </ul>
+      </ul>}
       {item({ to: page + 1, disabled: page >= total, className: "k-btn k-btn--secondary k-btn--sm", children: <>{next}<Chevron dir="next" /></> })}
       {(onPageSizeChange || (jumper && onChange)) && (
         <div className="k-pagination__tools">

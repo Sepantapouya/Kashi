@@ -33,11 +33,12 @@ export function useRun(total = STEPS.length, each = 1100) {
 }
 export function ReasoningDemo() {
   const run = useRun();
+  const [ran, setRan] = useState(false);
   const steps = STEPS.map((s, i) => ({ ...s, status: i < run.at ? "done" : i === run.at ? "running" : "pending" }) as ReasoningStep);
   return (
     <div style={stack}>
-      <Reasoning steps={steps} thinking={run.thinking} seconds={6} />
-      <div><Button size="sm" onClick={run.start} disabled={run.thinking}>دوباره فکر کن</Button></div>
+      <Reasoning key={String(ran)} defaultOpen={ran ? undefined : true} steps={steps} thinking={run.thinking} seconds={6} />
+      <div><Button size="sm" onClick={() => { setRan(true); run.start(); }} disabled={run.thinking}>دوباره فکر کن</Button></div>
     </div>
   );
 }
@@ -92,13 +93,35 @@ export function FeedbackDemo() {
   );
 }
 
+export const ReasoningCardDemo = () => (
+  <div style={stack}>
+    <Reasoning variant="card" thinking steps={STEPS.map((s, i) => ({ ...s, status: (["done", "running", "pending"] as const)[i] }))} />
+    <Reasoning variant="card" steps={STEPS} seconds={6} />
+  </div>
+);
+export const ToolPlainDemo = () => (
+  <div style={{ ...stack, gap: "0.25rem" }}>
+    <ToolCall variant="plain" name="خواندن شرایط بازگشت" input={{ page: "returns" }} output="بازگشت تا ۷ روز پس از تحویل" seconds={0.3} />
+    <ToolCall variant="plain" name="جستجوی سفارش" input={{ order: 1248 }} output={{ status: "delivered" }} seconds={0.8} />
+    <ToolCall variant="plain" name="ثبت درخواست بازگشت" status="running" />
+  </div>
+);
+export const ApprovalCompactDemo = () => (
+  <div style={{ ...stack, gap: "0.5rem" }}>
+    <ApprovalCard variant="compact" title="خواندن تقویم" description="فقط رویدادهای این هفته" />
+    <ApprovalCard variant="compact" tone="danger" title="حذف ۳ پیش‌نویس" approveLabel="حذف کن" />
+  </div>
+);
+export const SourcesChipsDemo = () => <Sources items={SOURCES} layout="chips" />;
+export const FeedbackLabelsDemo = () => <MessageFeedback variant="labels" label="" defaultValue="up" />;
+
 /** همه کنار هم، داخل یک گفتگو */
 export function AssistantDemo(): ReactNode {
   const [ok, setOk] = useState(false);
   return (
     <ChatThread style={{ blockSize: "auto", inlineSize: "100%" }} aria-label="گفتگو با دستیار">
       <ChatMessage from="user">سفارش ۱۲۴۸ را پس بدهم؟ سایزش بزرگ است.</ChatMessage>
-      <ChatMessage name="دستیار">
+      <ChatMessage name="دستیار" variant="plain">
         <div style={{ ...stack, gap: "0.75rem" }}>
           <Reasoning steps={STEPS} seconds={6} />
           <ToolCall name="جستجوی سفارش" tool="find_order" input={{ order: 1248 }} output={{ status: "delivered" }} seconds={0.8} />

@@ -114,6 +114,7 @@ export class KashiDialog extends HTMLBase {
 /**
  * زبانه‌ها از روی بخش‌های داخل عنصر ساخته می‌شوند: هر فرزند با data-tab یک زبانه است.
  * الگوی Tabs در WAI-ARIA؛ کلیدهای جهت‌دار در راست‌به‌چپ برعکس عمل می‌کنند. بدون JavaScript همهٔ بخش‌ها دیده می‌شوند.
+ * data-count شمار کنار عنوان و data-closable زبانهٔ بستنی (ضربدر یا Delete؛ رویداد kashi-close) می‌سازد.
  * با overflow="menu" زبانه‌هایی که جا نمی‌شوند در منوی «بیشتر» می‌آیند و زبانهٔ فعال همیشه دیده می‌شود.
  */
 export class KashiTabs extends HTMLBase {
@@ -175,6 +176,11 @@ export class KashiTabs extends HTMLBase {
       tab.id = `${this.key}-tab-${i}`;
       tab.dataset.value = value;
       tab.textContent = p.dataset.tab ?? "";
+      if (p.dataset.count) tab.insertAdjacentHTML("beforeend", `<span class="k-tabs__count">${esc(num(this, p.dataset.count))}</span>`);
+      if (p.hasAttribute("data-closable")) {
+        tab.setAttribute("aria-keyshortcuts", "Delete");
+        tab.insertAdjacentHTML("beforeend", '<span class="k-tabs__close" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l8 8M14 6l-8 8"/></svg></span>');
+      }
       if (p.hasAttribute("data-disabled")) tab.disabled = true;
       p.id ||= `${this.key}-panel-${i}`;
       tab.setAttribute("aria-controls", p.id);
@@ -190,6 +196,7 @@ export class KashiTabs extends HTMLBase {
     list.append(indicator);
     list.addEventListener("click", (e) => {
       const tab = (e.target as Element).closest<HTMLButtonElement>('[role="tab"]');
+      if (tab && (e.target as Element).closest(".k-tabs__close")) return this.closeTab(tab);
       if (tab && !tab.disabled) this.select(tab.dataset.value!, true);
     });
     list.addEventListener("keydown", (e) => this.onKey(e));
@@ -286,7 +293,26 @@ export class KashiTabs extends HTMLBase {
     list.style.setProperty("--_ih", `${tab.offsetHeight}px`);
   }
 
+  /** بستن زبانه؛ kashi-close قابل لغو است */
+  private closeTab(tab: HTMLButtonElement) {
+    const value = tab.dataset.value!;
+    if (!this.dispatchEvent(new CustomEvent("kashi-close", { bubbles: true, cancelable: true, detail: { value } }))) return;
+    const tabs = [...this.list!.querySelectorAll<HTMLButtonElement>('[role="tab"]')], i = tabs.indexOf(tab), next = tabs[i + 1] ?? tabs[i - 1];
+    const active = tab.getAttribute("aria-selected") === "true", focused = tab === document.activeElement;
+    this.panels.find((p) => p.dataset.value === value)?.remove();
+    tab.remove();
+    if (active && next) this.select(next.dataset.value!, true);
+    else this.measure();
+    if (focused) next?.focus();
+  }
+
   private onKey(e: KeyboardEvent) {
+    const at = document.activeElement as HTMLButtonElement | null;
+    if (e.key === "Delete" && at?.querySelector(".k-tabs__close") && this.list!.contains(at)) {
+      e.preventDefault();
+      this.closeTab(at);
+      return;
+    }
     const tabs = [...this.list!.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)')];
     const i = tabs.indexOf(document.activeElement as HTMLButtonElement);
     if (i < 0) return;

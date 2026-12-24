@@ -20,7 +20,9 @@ export interface BreadcrumbProps {
   /** اگر موارد بیشتر بود، وسط مسیر به «…» جمع می‌شود */
   maxItems?: number;
   /** @default "chevron" */
-  separator?: "chevron" | "slash";
+  separator?: "chevron" | "slash" | "dot";
+  /** «contained» داخل یک نوار نرم @default "plain" */
+  variant?: "plain" | "contained";
   /** @default "مسیر" */
   label?: string;
   /** @default "نمایش مسیر کامل" */
@@ -29,7 +31,7 @@ export interface BreadcrumbProps {
 }
 
 /** مسیر صفحه؛ آخرین مورد با aria-current="page" مشخص می‌شود و مسیرهای بلند جمع می‌شوند */
-export function Breadcrumb({ items: itemsProp, maxItems, separator = "chevron", label, expandLabel, className }: BreadcrumbProps) {
+export function Breadcrumb({ items: itemsProp, maxItems, separator = "chevron", variant = "plain", label, expandLabel, className }: BreadcrumbProps) {
   const items = arr(itemsProp);
   const M = useMessages({ breadcrumb: faBreadcrumb });
   label ??= M.breadcrumb.label;
@@ -50,7 +52,7 @@ export function Breadcrumb({ items: itemsProp, maxItems, separator = "chevron", 
     : items;
 
   return (
-    <nav className={cx("k-breadcrumb", separator === "slash" && "k-breadcrumb--slash", className)} aria-label={label}>
+    <nav className={cx("k-breadcrumb", separator !== "chevron" && `k-breadcrumb--${separator}`, variant === "contained" && "k-breadcrumb--contained", className)} aria-label={label}>
       <ol ref={listRef}>
         {visible.map((item, i) => {
           if (item === "ellipsis") {

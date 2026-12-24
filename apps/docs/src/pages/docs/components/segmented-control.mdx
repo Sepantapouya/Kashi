@@ -5,6 +5,7 @@ description: انتخاب یکی از چند گزینهٔ کوتاه کنار ه
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { SegmentedVariants } from "../../../components/demos-variants";
 import { SegmentedDemo, SegmentedScrollDemo } from "../../../components/demos";
 
 ```tsx
@@ -47,6 +48,23 @@ import { SegmentedControl } from "@kashi-ui/react";
 ]} />`}>
   <SegmentedScrollDemo client:load />
 </Demo>
+
+## حالت‌های بیشتر
+
+گزینهٔ برند، ریل حاشیه‌دار، فقط آیکون و اندازهٔ بزرگ.
+
+<Demo align="stretch" html={false} code={`<SegmentedControl variant="brand" options={options} aria-label="دوره" />
+<SegmentedControl variant="outline" options={options} aria-label="نما" />
+<SegmentedControl iconOnly options={icons} aria-label="ابزار" />
+<SegmentedControl size="lg" options={options} aria-label="اندازه" />`}>
+  <SegmentedVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["variant", '"soft" | "brand" | "outline"', '"soft"', "ظاهر"],
+  ["iconOnly", "boolean", "false", "فقط آیکون؛ label برای صفحه‌خوان می‌ماند"],
+  ["size", '"sm" | "md" | "lg"', '"md"', "اندازه"],
+]} />
 
 ## دسترس‌پذیری
 

@@ -31,6 +31,8 @@ export interface ToolCallProps {
   onRetry?: () => void;
   /** دکمهٔ «توقف» هنگام اجرا */
   onCancel?: () => void;
+  /** «plain» بدون قاب، برای چند ابزار پشت سر هم @default "card" */
+  variant?: "card" | "plain";
   className?: string;
 }
 
@@ -48,7 +50,7 @@ function Value({ value, label }: { value: unknown; label: string }) {
 }
 
 /** اجرای ابزار توسط دستیار: نام، وضعیت و زمان در یک خط؛ ورودی و نتیجه با باز کردن */
-export function ToolCall({ name, tool, status = "done", input, output, error, seconds, open, defaultOpen = false, onOpenChange, onRetry, onCancel, className }: ToolCallProps) {
+export function ToolCall({ name, tool, status = "done", input, output, error, seconds, open, defaultOpen = false, onOpenChange, onRetry, onCancel, variant = "card", className }: ToolCallProps) {
   const { toolCall: M, common } = useMessages({ toolCall: faToolCall, common: faCommon });
   const { n } = useKashiLocale();
   const id = useId();
@@ -67,7 +69,7 @@ export function ToolCall({ name, tool, status = "done", input, output, error, se
     </>
   );
   return (
-    <div ref={root} className={cx("k-tool", className)} data-status={status} role="group" aria-label={M.label(name)}>
+    <div ref={root} className={cx("k-tool", className)} data-status={status} data-variant={variant} role="group" aria-label={M.label(name)}>
       <div className="k-tool__bar">
         {body ? (
           <button type="button" className="k-tool__head" aria-expanded={shown} aria-controls={shown ? `${id}-b` : undefined} onClick={() => { setInner(!shown); onOpenChange?.(!shown); }}>

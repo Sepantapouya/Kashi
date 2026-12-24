@@ -24,8 +24,8 @@ export interface SourcesProps {
   items: Source[];
   /** بیش از این تعداد پشت دکمهٔ «n منبع دیگر» می‌رود @default 4 */
   max?: number;
-  /** «cards» کنار هم، «list» زیر هم با تکهٔ متن @default "cards" */
-  layout?: "cards" | "list";
+  /** «cards» کنار هم، «list» زیر هم با تکهٔ متن، «chips» یک خط کوچک @default "cards" */
+  layout?: "cards" | "list" | "chips";
   /** @default "منابع" */
   label?: string;
   /** پیشوند شناسهٔ هر منبع تا Citation با href="#…" به آن برود، مثل "s" برای s-1 */

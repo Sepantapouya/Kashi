@@ -5,6 +5,7 @@ description: مسیر صفحه را نشان می‌دهد تا کاربر بد�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { BreadcrumbVariants } from "../../../components/demos-variants";
 import { BreadcrumbDemo } from "../../../components/demos";
 
 ```tsx
@@ -54,6 +55,20 @@ import { Breadcrumb } from "@kashi-ui/react";
 ## متغیرهای CSS
 
 `--k-breadcrumb-max-item` (پیش‌فرض `14rem`): بیشترین عرض هر مورد پیش از کوتاه شدن.
+
+## حالت‌های بیشتر
+
+جداکنندهٔ نقطه و مسیر داخل یک نوار نرم.
+
+<Demo align="stretch" html={false} code={`<Breadcrumb items={items} separator="dot" />
+<Breadcrumb items={items} variant="contained" />`}>
+  <BreadcrumbVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["separator", '"chevron" | "slash" | "dot"', '"chevron"', "جداکننده"],
+  ["variant", '"plain" | "contained"', '"plain"', "ساده یا داخل نوار"],
+]} />
 
 ## دسترس‌پذیری
 

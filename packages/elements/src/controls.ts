@@ -275,11 +275,12 @@ export class KashiNumberInput extends HTMLBase {
   }
 }
 
-const STAR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z"/><path class="k-rating__half" fill="none" d="M12 2.8v14.3l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z"/></svg>';
+const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20.5C6.6 16.6 3 13.3 3 9.2 3 6.4 5.1 4.4 7.7 4.4c1.7 0 3.3.9 4.3 2.4 1-1.5 2.6-2.4 4.3-2.4 2.6 0 4.7 2 4.7 4.8 0 4.1-3.6 7.4-9 11.3Z"/><path class="k-rating__half" fill="none" d="M12 20.5C6.6 16.6 3 13.3 3 9.2 3 6.4 5.1 4.4 7.7 4.4c1.7 0 3.3.9 4.3 2.4Z"/></svg>';
+const STAR_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.8l2.8 5.9 6.4.8-4.7 4.4 1.2 6.3L12 17.1l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z"/><path class="k-rating__half" fill="none" d="M12 2.8v14.3l-5.7 3.1 1.2-6.3L2.8 9.5l6.4-.8z"/></svg>';
 
 /** امتیاز ستاره‌ای روی رادیوهای بومی؛ با readonly فقط نمایش (با نیم‌ستاره برای امتیاز اعشاری) */
 export class KashiRating extends HTMLBase {
-  static observedAttributes = ["value", "max", "readonly", "show-value", "size", "label", "name", "disabled"];
+  static observedAttributes = ["value", "max", "readonly", "show-value", "size", "label", "name", "disabled", "icon", "clearable"];
   private current = 0;
   private valueSet = false;
   private key = uid("kashi-rate");
@@ -309,7 +310,8 @@ export class KashiRating extends HTMLBase {
     const label = this.getAttribute("label") ?? msg().rating.label;
     const faNum = (x: number) => num(this, x).replace(".", msg().common.decimal);
     const size = this.getAttribute("size");
-    const cls = `k-rating${size === "sm" || size === "lg" ? ` k-rating--${size}` : ""}`;
+    const heart = this.getAttribute("icon") === "heart", STAR = heart ? HEART : STAR_ICON;
+    const cls = `k-rating${heart ? " k-rating--heart" : ""}${size === "sm" || size === "lg" ? ` k-rating--${size}` : ""}`;
     const c = this.current;
     const stars = Array.from({ length: max }, (_, i) => i + 1);
     const valueHtml = bool(this, "show-value") ? `<span class="k-rating__value" aria-hidden="true">${faNum(c)}</span>` : "";
@@ -327,6 +329,17 @@ export class KashiRating extends HTMLBase {
       this.current = Number((e.target as HTMLInputElement).value);
       fill(this.current);
       emit(this, "kashi-change", { value: this.current });
+    });
+    // کلیک دوباره روی همان امتیاز، پیش از change
+    fs.addEventListener("click", (e) => {
+      const input = e.target as HTMLInputElement;
+      if (input.type !== "radio" || !bool(this, "clearable") || Number(input.value) !== this.current) return;
+      this.current = 0;
+      input.checked = false;
+      fill(0);
+      const val = fs.querySelector(".k-rating__value");
+      if (val) val.textContent = faNum(0);
+      emit(this, "kashi-change", { value: 0 });
     });
     fs.addEventListener("pointerover", (e) => {
       const star = (e.target as Element).closest(".k-rating__star");
@@ -363,7 +376,7 @@ const chevron = (d: string) => `<svg data-k-mirror="" viewBox="0 0 20 20" fill="
  * بدون آن دکمه است و رویداد kashi-change با شمارهٔ صفحه می‌فرستد.
  */
 export class KashiPagination extends HTMLBase {
-  static observedAttributes = ["page", "total", "siblings", "href", "digits", "label", "summary"];
+  static observedAttributes = ["page", "total", "siblings", "href", "digits", "label", "summary", "variant"];
   connectedCallback() {
     this.render();
   }
@@ -392,8 +405,8 @@ export class KashiPagination extends HTMLBase {
       href && !disabled
         ? `<a class="${cls}" href="${esc(href.replace("{page}", String(to)))}" data-to="${to}"${current ? ' aria-current="page"' : ""}${aria ? ` aria-label="${esc(aria)}"` : ""}>${body}</a>`
         : `<button type="button" class="${cls}" data-to="${to}"${step ? ` data-step="${step}"` : ""}${disabled ? " disabled" : ""}${current ? ' aria-current="page"' : ""}${aria ? ` aria-label="${esc(aria)}"` : ""}>${body}</button>`;
-    const summary = this.getAttribute("summary");
-    this.innerHTML = `<nav class="k-pagination" aria-label="${esc(this.getAttribute("label") ?? msg().pagination.nav)}">${item(page - 1, `${chevron("m12 5-5 5 5 5")}${esc(msg().common.prev)}`, "k-btn k-btn--secondary k-btn--sm", { disabled: page <= 1, step: "prev" })}${summary ? `<span class="k-pagination__summary">${esc(summary)}</span>` : ""}<ul class="k-pagination__pages" role="list">${pageRange(page, total, Number(this.getAttribute("siblings") ?? 1)).map((p) => `<li>${p === null ? '<span class="k-pagination__ellipsis" aria-hidden="true">…</span>' : item(p, n(p), "k-pagination__page", { current: p === page, aria: msg().pagination.page(n(p)) })}</li>`).join("")}</ul>${item(page + 1, `${esc(msg().common.next)}${chevron("m8 5 5 5-5 5")}`, "k-btn k-btn--secondary k-btn--sm", { disabled: page >= total, step: "next" })}</nav>`;
+    const summary = this.getAttribute("summary"), simple = this.getAttribute("variant") === "simple";
+    this.innerHTML = `<nav class="k-pagination${simple ? " k-pagination--simple" : ""}" aria-label="${esc(this.getAttribute("label") ?? msg().pagination.nav)}">${item(page - 1, `${chevron("m12 5-5 5 5 5")}${esc(msg().common.prev)}`, "k-btn k-btn--secondary k-btn--sm", { disabled: page <= 1, step: "prev" })}${summary ? `<span class="k-pagination__summary">${esc(summary)}</span>` : ""}${simple ? `<span class="k-pagination__of" aria-current="page" tabindex="-1">${esc(msg().common.of(n(page), n(total)))}</span>` : `<ul class="k-pagination__pages" role="list">${pageRange(page, total, Number(this.getAttribute("siblings") ?? 1)).map((p) => `<li>${p === null ? '<span class="k-pagination__ellipsis" aria-hidden="true">…</span>' : item(p, n(p), "k-pagination__page", { current: p === page, aria: msg().pagination.page(n(p)) })}</li>`).join("")}</ul>`}${item(page + 1, `${esc(msg().common.next)}${chevron("m8 5 5 5-5 5")}`, "k-btn k-btn--secondary k-btn--sm", { disabled: page >= total, step: "next" })}</nav>`;
     this.querySelector("nav")!.addEventListener("click", (e) => {
       const b = (e.target as Element).closest<HTMLButtonElement>("button[data-to]");
       if (!b || b.disabled) return;
@@ -401,7 +414,7 @@ export class KashiPagination extends HTMLBase {
       this.setAttribute("page", String(to));
       emit(this, "kashi-change", { page: to });
       // «قبلی» و «بعدی» پشت‌سرهم زده می‌شوند، پس فوکوس همان‌جا می‌ماند؛ در صفحهٔ اول و آخر روی شمارهٔ صفحه
-      const page = `.k-pagination__page[data-to="${to}"]`;
+      const page = simple ? ".k-pagination__of" : `.k-pagination__page[data-to="${to}"]`;
       returnFocus(this, step ? `[data-step="${step}"]` : page, page);
     });
     if (focused) this.querySelector<HTMLElement>(`[data-to="${focused}"]`)?.focus();

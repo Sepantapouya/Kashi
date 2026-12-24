@@ -5,6 +5,7 @@ description: برچسب کوچک برای وضعیت، دسته‌بندی یا 
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { BadgeVariants } from "../../../components/demos-variants";
 import { BadgeExtrasDemo } from "../../../components/demos";
 import Vars from "../../../components/Vars.astro";
 import { Badge } from "@kashi-ui/react";
@@ -74,6 +75,18 @@ import { Badge } from "@kashi-ui/react";
 <Vars rows={[
   ["--k-badge-radius", "var(--k-radius-full)", "گردی گوشه‌ها"],
   ["--k-badge-font-weight", "500", "وزن متن"],
+]} />
+
+## حالت‌های بیشتر
+
+`pulse` نقطه را آرام می‌تپاند؛ فقط برای وضعیت زنده.
+
+<Demo align="stretch" html={false} code={`<Badge tone="success" pulse>آنلاین</Badge>`}>
+  <BadgeVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["pulse", "boolean", "false", "نقطهٔ تپنده برای وضعیت زنده"],
 ]} />
 
 ## دسترس‌پذیری

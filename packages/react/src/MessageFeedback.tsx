@@ -24,6 +24,8 @@ export interface MessageFeedbackProps {
   reasons?: readonly string[];
   /** کادر توضیح @default true */
   comment?: boolean;
+  /** «labels» کنار آیکون متن هم می‌نویسد @default "icons" */
+  variant?: "icons" | "labels";
   className?: string;
 }
 
@@ -31,7 +33,7 @@ const UP = "M6.5 9 9.5 3.5a1.6 1.6 0 0 1 2.9 1.2L11.5 8h3.8a1.5 1.5 0 0 1 1.5 1.
 const DOWN = "M13.5 11 10.5 16.5a1.6 1.6 0 0 1-2.9-1.2L8.5 12H4.7a1.5 1.5 0 0 1-1.5-1.8l1.2-5.5A1.5 1.5 0 0 1 5.9 3.5h7.6M13.5 11V3.5m0 7.5H16V3.5h-2.5";
 
 /** بازخورد پیام دستیار: پسند یا نپسند، و پس از نپسندیدن دلیل و توضیح کوتاه */
-export function MessageFeedback({ label, defaultValue = null, onChange, onSubmit, reasons, comment = true, className }: MessageFeedbackProps) {
+export function MessageFeedback({ label, defaultValue = null, onChange, onSubmit, reasons, comment = true, variant = "icons", className }: MessageFeedbackProps) {
   const M = useMessages({ feedback: faFeedback }).feedback;
   const id = useId();
   const [value, setValue] = useState(defaultValue);
@@ -78,10 +80,11 @@ export function MessageFeedback({ label, defaultValue = null, onChange, onSubmit
   const button = (v: "up" | "down", d: string) => (
     <button ref={v === "down" ? down : undefined} type="button" className="k-feedback__vote" data-vote={v} aria-pressed={value === v} aria-label={M[v]} aria-expanded={v === "down" && onSubmit ? form : undefined} onClick={() => vote(v)}>
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>
+      {variant === "labels" && <span aria-hidden="true">{M.short[v]}</span>}
     </button>
   );
   return (
-    <div className={cx("k-feedback", className)}>
+    <div className={cx("k-feedback", className)} data-variant={variant}>
       <div className="k-feedback__bar" role="group" aria-label={question || M.question}>
         {question && <span className="k-feedback__question" aria-hidden="true">{question}</span>}
         {button("up", UP)}{button("down", DOWN)}

@@ -5,6 +5,7 @@ description: خط جداکننده با متن اختیاری، و نمایش ک
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { DividerVariants } from "../../../components/demos-variants";
 import { Divider } from "@kashi-ui/react";
 import { KbdDemo } from "../../../components/demos";
 
@@ -34,3 +35,18 @@ import { Divider, Kbd } from "@kashi-ui/react";
 ]} />
 
 کلیدها همیشه چپ‌به‌راست نمایش داده می‌شوند تا ترتیب «Ctrl + K» در متن فارسی برعکس نشود.
+
+## حالت‌های بیشتر
+
+شمسهٔ کوچک برای جدا کردن فصل‌ها، خط‌چین، و متن در ابتدای خط.
+
+<Demo align="stretch" html={false} code={`<Divider variant="star" />
+<Divider variant="dashed" />
+<Divider label="گزینه‌های بیشتر" align="start" />`}>
+  <DividerVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["variant", '"solid" | "dashed" | "star"', '"solid"', "شکل خط"],
+  ["align", '"start" | "center" | "end"', '"center"', "جای متن"],
+]} />

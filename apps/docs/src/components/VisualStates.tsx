@@ -1,6 +1,7 @@
 // حالت‌هایی که نمونه‌های مستندات نشان نمی‌دهند ولی باگ‌های ظاهری معمولاً همان‌جاست:
 // خطا کنار فیلد بی‌خطا، برچسب اختیاری، متن بلند، غیرفعال، و همان کامپوننت‌ها به انگلیسی. فقط برای تست تصویری.
 import { PriceRange, SearchSuggest, SwatchGroup } from "@kashi-ui/react";
+import * as V from "./demos-variants";
 import {
   BusinessHours, ChatComposer, ChatMessage, ChatThread, CodeBlock, EconomicCodeInput, Kanban, NotificationList, SayadInput, Scheduler, SortableList,
   TaxIdInput, TypingIndicator, WeekdayPicker,
@@ -322,6 +323,10 @@ export default function VisualStates() {
         <WideTabs />
         <WideTabs variant="pill" />
         <WideTabs variant="segmented" />
+      </section>
+      <section data-visual="v241-variants" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, alignItems: "start" }}>
+        <V.AccordionVariants /><V.StepperVariants /><V.TimelineVariants /><V.CardVariants /><V.TabsVariants /><V.SwitchVariants /><V.CheckboxVariants /><V.StatVariants />
+        <V.SegmentedVariants /><V.ChipsVariants /><V.BreadcrumbVariants /><V.PaginationVariants /><V.ProgressVariants /><V.BadgeVariants /><V.RatingVariants /><V.DividerVariants />
       </section>
     </div>
   );

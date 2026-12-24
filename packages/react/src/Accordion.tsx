@@ -16,6 +16,10 @@ export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, "de
   type?: "single" | "multiple";
   /** بدون حاشیه و پس‌زمینه */
   flush?: boolean;
+  /** «soft» هر بخش یک کارت نرم، «outlined» همه در یک قاب با خط جداکننده @default "soft" */
+  variant?: "soft" | "outlined";
+  /** نشانهٔ باز و بسته: فلش یا به‌علاوه و منها @default "chevron" */
+  indicator?: "chevron" | "plus";
   /** فشرده‌تر برای پنل‌های کناری و فیلترها @default "md" */
   size?: "sm" | "md";
   /** بخش‌های باز (value هر AccordionItem)؛ حالت کنترل‌شده، همراه با onValueChange */
@@ -27,7 +31,7 @@ export interface AccordionProps extends Omit<HTMLAttributes<HTMLDivElement>, "de
 
 /** آکاردئون روی <details> بومی: بدون JavaScript، با کیبورد و صفحه‌خوان کامل */
 export function Accordion({
-  type = "multiple", flush, size = "md", value, defaultValue, onValueChange, className, children, ...rest
+  type = "multiple", flush, variant = "soft", indicator = "chevron", size = "md", value, defaultValue, onValueChange, className, children, ...rest
 }: AccordionProps) {
   const id = useId();
   const [inner, setInner] = useState<string[] | undefined>(defaultValue);
@@ -46,7 +50,7 @@ export function Accordion({
   };
   return (
     <AccCtx.Provider value={{ name: type === "single" ? `k-acc-${id}` : undefined, open: tracked ? (open ?? []) : undefined, toggle: tracked ? toggle : undefined }}>
-      <div className={cx("k-accordion", flush && "k-accordion--flush", size === "sm" && "k-accordion--sm", className)} {...rest}>{children}</div>
+      <div className={cx("k-accordion", flush && "k-accordion--flush", variant === "outlined" && "k-accordion--outlined", indicator === "plus" && "k-accordion--plus", size === "sm" && "k-accordion--sm", className)} {...rest}>{children}</div>
     </AccCtx.Provider>
   );
 }

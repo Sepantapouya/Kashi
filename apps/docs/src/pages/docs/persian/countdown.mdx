@@ -5,6 +5,7 @@ description: زمان باقی‌مانده با ارقام فارسی، برا�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { CountdownVariants } from "../../../components/demos-variants";
 import { CountdownDemo } from "../../../components/demos";
 
 ```tsx
@@ -29,6 +30,18 @@ import { Countdown } from "@kashi-ui/react";
   ["digits", '"fa" | "latin"', '"fa"', ""],
   ["aria-label", "string", "", "موضوع شمارش"],
   ["labels", "{ days?, hours?, minutes?, seconds? }", "", ""],
+]} />
+
+## حالت‌های بیشتر
+
+`warnAt` در ثانیه‌های آخر رنگ هشدار می‌دهد.
+
+<Demo align="stretch" html={false} code={`<Countdown seconds={120} warnAt={60} aria-label="مهلت پرداخت" />`}>
+  <CountdownVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["warnAt", "number", "", "از این تعداد ثانیه به پایان، رنگ هشدار"],
 ]} />
 
 ## دسترس‌پذیری

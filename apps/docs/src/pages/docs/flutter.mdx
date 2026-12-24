@@ -144,6 +144,45 @@ KashiInfoLabel('نرخ سود', info: 'سالانه حساب می‌شود.');
 Text.rich(TextSpan(text: 'با ', children: [KashiLink.span('شرایط استفاده', onTap: terms)]));
 ```
 
+## گفتگو و دستیار هوش مصنوعی
+
+```dart
+KashiChatMessage(from: KashiMessageFrom.user, text: 'سفارشم کجاست؟', status: KashiMessageStatus.read);
+KashiChatMessage(variant: KashiMessageVariant.plain, child: Column(children: [
+  KashiReasoning(thinking: running, seconds: 6, steps: const [KashiReasoningStep('خواندن سفارش')]),
+  KashiStreamingText(answer, streaming: running),                 // کلمه‌به‌کلمه؛ حروف فارسی از هم جدا نمی‌شوند
+  KashiSources(items: sources, onOpen: open),
+]));
+const KashiTypingIndicator();                                      // ستاره؛ KashiTypingVariant.glitch اختیاری است
+KashiApprovalCard(title: 'بازگرداندن مبلغ', details: const [('مبلغ', '۱٬۲۵۰٬۰۰۰ تومان')], onApprove: (remember) => refund());
+KashiChatComposer(onSend: send, streaming: running, onStop: stop, suggestions: const ['وضعیت سفارش']);
+```
+
+## فروشگاه و پرداخت
+
+```dart
+KashiProductCard(title: 'بوف کور', price: 180000, oldPrice: 240000, rating: 4.6, stock: 3, onAdd: addToCart);
+KashiPricingCard(name: 'حرفه‌ای', price: 490000, period: 'ماهانه', featured: true, onSelect: buy);
+KashiBankCard(number: '6037991234567890', holder: 'عطیه عبائیان');   // بانک از شماره پیدا می‌شود؛ رقم‌های وسط پنهان‌اند
+KashiPaymentReceipt(status: KashiReceiptStatus.success, amount: 1250000, trackingCode: '982134');
+KashiInvoice(number: '1042', date: now, seller: seller, buyer: buyer, items: items, vatRate: 10);
+KashiCountdown(until: end, warnAt: Duration(minutes: 5));
+```
+
+## انتخاب، نمودار و قاب برنامه
+
+```dart
+KashiCombobox<int>(label: 'شهر', options: cities, value: city, onChanged: (v) => setState(() => city = v));   // جستجوی فارسی
+KashiProvinceField(province: province, city: city, onChanged: (p, c) {});                                       // ۳۱ استان و شهرهایشان
+KashiStepper(current: 1, steps: const [KashiStep('سبد'), KashiStep('نشانی'), KashiStep('پرداخت')], onStepTap: goTo);
+KashiChart(type: KashiChartType.area, labels: months, series: [KashiSeries('فروش', sales)]);
+KashiActivityHeatmap(year: 1405, data: activity);
+KashiSideNav(sections: [(null, [KashiNavItem('داشبورد', icon: Icons.home, current: true, onTap: home)])]);
+KashiSignaturePad(onChanged: (strokes) {});
+```
+
+بخش «فریم‌ورک‌ها»ی هر صفحهٔ کامپوننت می‌گوید نام آن در Flutter چیست. جدول محوری، گانت، ویرایشگر متن و چند کامپوننت دیگرِ مخصوص صفحهٔ بزرگ هنوز در Flutter نیستند.
+
 زیرمنو با `KashiMenuItem(children: [...])` ساخته می‌شود و در خود منو باز می‌شود، چون در گوشی کنار منو جا نیست. `KashiTabs(overflow: true)` و `KashiToolbar` چیزهایی را که جا نمی‌شوند به منوی «بیشتر» می‌برند.
 
 ## جدول داده و صفحه‌بندی

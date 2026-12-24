@@ -23,6 +23,10 @@ export interface StatCardProps extends Omit<HTMLAttributes<HTMLDivElement>, "tit
   labels?: { up?: string; down?: string; flat?: string };
   /** عدد در راه است؛ اسکلت جای محتوا */
   loading?: boolean;
+  /** «tinted» زمینهٔ برند، «plain» بی‌قاب برای ردیف آمار داخل یک کارت @default "card" */
+  variant?: "card" | "tinted" | "plain";
+  /** @default "md" */
+  size?: "sm" | "md";
 }
 
 const Arrow = ({ dir }: { dir: "up" | "down" }) => (
@@ -33,7 +37,7 @@ const Arrow = ({ dir }: { dir: "up" | "down" }) => (
 
 /** کارت شاخص کلیدی (KPI) با روند؛ صفحه‌خوان روند را به شکل «۱۲٪ افزایش» می‌خواند */
 export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(function StatCard(
-  { label, value, unit, icon, change, invertTrend, caption, children, labels = {}, loading, className, ...rest },
+  { label, value, unit, icon, change, invertTrend, caption, children, labels = {}, loading, variant = "card", size = "md", className, ...rest },
   ref,
 ) {
   const M = useMessages({ common: faCommon, stat: faStat });
@@ -48,7 +52,7 @@ export const StatCard = forwardRef<HTMLDivElement, StatCardProps>(function StatC
   const pct = change === undefined ? "" : M.common.percent(n(Math.abs(change)).replace(".", M.common.decimal));
 
   return (
-    <div ref={ref} className={cx("k-stat", className)} aria-busy={loading || undefined} {...rest}>
+    <div ref={ref} className={cx("k-stat", variant !== "card" && `k-stat--${variant}`, size === "sm" && "k-stat--sm", className)} aria-busy={loading || undefined} {...rest}>
       <div className="k-stat__head">
         {icon && <span className="k-stat__icon" aria-hidden="true">{icon}</span>}
         <p className="k-stat__label">{label}</p>

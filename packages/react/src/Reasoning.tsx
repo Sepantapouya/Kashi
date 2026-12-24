@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { faReasoning } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
-import { StepMark } from "./StepMark.js";
+import { Shamse, StepMark } from "./StepMark.js";
 import { arr, finite } from "./utils.js";
 
 export type ReasoningStatus = "pending" | "running" | "done" | "error";
@@ -29,6 +29,8 @@ export interface ReasoningProps {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** «card» با قاب و زمینه، «plain» یک خط ساده در متن پاسخ @default "plain" */
+  variant?: "plain" | "card";
   className?: string;
   /** متن آزاد، پیش از مراحل */
   children?: ReactNode;
@@ -38,7 +40,7 @@ export interface ReasoningProps {
  * مراحل فکر کردن دستیار: هنگام کار باز است و مرحلهٔ جاری را نشان می‌دهد، پس از پایان خودش جمع می‌شود (مگر کاربر بازش کرده باشد).
  * صفحه‌خوان فقط شروع و پایان را می‌شنود، نه هر مرحله را.
  */
-export function Reasoning({ steps: stepsProp, thinking = false, seconds, title, open, defaultOpen, onOpenChange, className, children }: ReasoningProps) {
+export function Reasoning({ steps: stepsProp, thinking = false, seconds, title, open, defaultOpen, onOpenChange, variant = "plain", className, children }: ReasoningProps) {
   const M = useMessages({ reasoning: faReasoning }).reasoning;
   const { n } = useKashiLocale();
   const id = useId();
@@ -62,9 +64,9 @@ export function Reasoning({ steps: stepsProp, thinking = false, seconds, title, 
     onOpenChange?.(!shown);
   };
   return (
-    <div className={cx("k-reasoning", className)} data-thinking={thinking ? "" : undefined}>
+    <div className={cx("k-reasoning", className)} data-thinking={thinking ? "" : undefined} data-variant={variant}>
       <button type="button" className="k-reasoning__toggle" aria-expanded={body ? shown : undefined} aria-controls={body && shown ? `${id}-body` : undefined} disabled={!body} onClick={toggle}>
-        <svg className="k-reasoning__icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10 3.2 11.7 8l4.8 1.8-4.8 1.8L10 16.4l-1.7-4.8-4.8-1.8L8.3 8z" /></svg>
+        <Shamse className="k-reasoning__icon" />
         <span className="k-reasoning__title">{heading}</span>
         {body && <svg className="k-reasoning__chevron" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>}
       </button>

@@ -19,7 +19,7 @@ function buildAiShop() {
         const live = p.State === "Thinking", open = p.State !== "Done";
         const steps = [["خواندن سفارش ۱۲۴۸", "سه کالا، ارسال به شیراز", "done"], ["پیدا کردن قانون بازگشت", null, live ? "running" : "done"], ["نوشتن پاسخ", null, live ? "pending" : "done"]];
         return F({ name: "Reasoning", dir: "V", gap: "space/2", w: 360 }, [
-          F({ name: "Toggle", dir: "H", gap: "space/1.5", h: 32, cross: "center" }, [I("sparkles", 18, "text-brand"), T(live ? "در حال فکر کردن" : "۶ ثانیه فکر کرد", { style: "Text sm/Medium", color: live ? "text-primary" : "text-tertiary", name: "Title" }), I(open ? "chevron-up" : "chevron-down", 16, "text-tertiary")]),
+          F({ name: "Toggle", dir: "H", gap: "space/1.5", h: 32, cross: "center" }, [I("persian-star", 18, "text-brand"), T(live ? "در حال فکر کردن" : "۶ ثانیه فکر کرد", { style: "Text sm/Medium", color: live ? "text-primary" : "text-tertiary", name: "Title" }), I(open ? "chevron-up" : "chevron-down", 16, "text-tertiary")]),
           open && F({ name: "Steps", dir: "V", gap: "space/3", w: "fill" }, steps.map(([title, detail, status]) => F({ name: "Step", dir: "H", gap: "space/2.5", w: "fill" }, [
             stepMark(status), F({ name: "Text", dir: "V", gap: 0, grow: true }, [T(title, { style: "Text sm/Regular", color: status === "pending" ? "text-tertiary" : "text-secondary" }), detail && small(detail)]),
           ]))),

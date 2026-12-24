@@ -12,19 +12,27 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
   interactive?: boolean;
   /** «outlined» حاشیه و سایهٔ کم، «elevated» سایهٔ بیشتر، «filled» پس‌زمینهٔ خاکستری بدون سایه @default "outlined" */
   variant?: "outlined" | "elevated" | "filled";
+  /** انتخاب‌شده: قاب برند و تیک گوشه؛ وضعیت واقعی را چک‌باکس، رادیو یا aria-pressed داخل کارت می‌گوید */
+  selected?: boolean;
+  /** «horizontal» تصویر کنار محتوا؛ در جای کم خودش زیر هم می‌رود @default "vertical" */
+  orientation?: "vertical" | "horizontal";
+  /** داده در راه است: نوار باریک بالای کارت و aria-busy */
+  loading?: boolean;
   /** فاصلهٔ داخلی بخش‌ها @default "md" */
   padding?: "none" | "sm" | "md" | "lg";
 }
 
 export const Card = forwardRef<HTMLElement, CardProps>(function Card(
-  { as: Tag = "article", flat = false, interactive = false, variant = "outlined", padding = "md", className, ...rest },
+  { as: Tag = "article", flat = false, interactive = false, variant = "outlined", padding = "md", selected = false, orientation = "vertical", loading = false, className, ...rest },
   ref,
 ) {
   return (
     <Tag
       ref={ref}
       data-variant={variant}
-      className={cx("k-card", flat && "k-card--flat", interactive && "k-card--interactive", variant !== "outlined" && `k-card--${variant}`, padding !== "md" && `k-card--pad-${padding}`, className)}
+      data-selected={selected || undefined}
+      aria-busy={loading || undefined}
+      className={cx("k-card", flat && "k-card--flat", interactive && "k-card--interactive", variant !== "outlined" && `k-card--${variant}`, padding !== "md" && `k-card--pad-${padding}`, orientation === "horizontal" && "k-card--horizontal", className)}
       {...rest}
     />
   );

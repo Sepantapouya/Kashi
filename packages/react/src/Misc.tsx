@@ -7,12 +7,16 @@ export interface DividerProps extends HTMLAttributes<HTMLDivElement> {
   /** متن وسط خط، مثل «یا» */
   label?: ReactNode;
   vertical?: boolean;
+  /** «dashed» خط‌چین، «star» شمسهٔ کوچک در وسط برای جدا کردن فصل‌ها @default "solid" */
+  variant?: "solid" | "dashed" | "star";
+  /** جای متن @default "center" */
+  align?: "start" | "center" | "end";
 }
 
-export function Divider({ label, vertical, className, ...rest }: DividerProps) {
+export function Divider({ label, vertical, variant = "solid", align = "center", className, ...rest }: DividerProps) {
   return (
-    <div role="separator" aria-orientation={vertical ? "vertical" : undefined} className={cx("k-divider", vertical && "k-divider--vertical", className)} {...rest}>
-      {label && <span>{label}</span>}
+    <div role="separator" aria-orientation={vertical ? "vertical" : undefined} className={cx("k-divider", vertical && "k-divider--vertical", variant === "dashed" && "k-divider--dashed", align !== "center" && `k-divider--${align}`, className)} {...rest}>
+      {label ? <span>{label}</span> : variant === "star" && <span className="k-divider__star" aria-hidden="true" />}
     </div>
   );
 }

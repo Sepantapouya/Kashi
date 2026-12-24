@@ -17,3 +17,5 @@
 @media (forced-colors: active) {
   .k-rating__star[data-filled] { color: Highlight; }
 }
+
+.k-rating--heart { --k-rating-color: var(--k-text-error); }

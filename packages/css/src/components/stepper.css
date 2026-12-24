@@ -1,7 +1,7 @@
 /* مراحل (Stepper)
  * متغیرها: --k-step-size  --k-step-line  --k-step-done */
-.k-steps { display: flex; gap: var(--k-space-4); margin: 0; padding: 0; list-style: none; counter-reset: k-step; }
-.k-steps__step { position: relative; flex: 1; display: grid; justify-items: center; gap: var(--k-space-2); text-align: center; min-inline-size: 0; }
+.k-steps { display: flex; min-inline-size: 0; gap: var(--k-space-4); margin: 0; padding: 0; list-style: none; counter-reset: k-step; }
+.k-steps__step { position: relative; flex: 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; justify-items: center; gap: var(--k-space-2); text-align: center; min-inline-size: 0; }
 .k-steps__marker {
   position: relative;
   z-index: var(--k-z-raised);
@@ -31,7 +31,7 @@
 .k-steps__step[data-status="complete"] + .k-steps__step::before { background: var(--k-step-done, var(--k-bg-brand)); }
 .k-steps__step[data-status="complete"] .k-steps__marker { border-color: var(--k-bg-brand); background: var(--k-bg-brand); color: var(--k-text-on-brand); }
 .k-steps__step[data-status="current"] .k-steps__marker { border-color: var(--k-border-brand); color: var(--k-text-brand); box-shadow: var(--k-ring-brand); }
-.k-steps__title { color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
+.k-steps__title { min-inline-size: 0; max-inline-size: 100%; overflow-wrap: anywhere; color: var(--k-text-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
 .k-steps__step[data-status="current"] .k-steps__title { color: var(--k-text-brand); }
 .k-steps__step[data-status="upcoming"] .k-steps__title { color: var(--k-text-tertiary); }
 .k-steps__description { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
@@ -52,3 +52,29 @@
   .k-steps:not(.k-steps--vertical) .k-steps__description { display: none; }
 }
 @media (forced-colors: active) { .k-steps__step[data-status="current"] .k-steps__marker { outline: 2px solid Highlight; } }
+
+.k-steps__optional { color: var(--k-text-tertiary); font-weight: var(--k-weight-regular); }
+/* مرحلهٔ انجام‌شده دکمه است تا کاربر برگردد؛ کل خانه کلیک می‌گیرد */
+.k-steps__go { padding: 0; border: 0; background: none; font: inherit; font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); text-align: inherit; cursor: pointer; }
+.k-steps__go::after { content: ""; position: absolute; inset: 0; z-index: var(--k-z-raised); border-radius: var(--k-radius-md); }
+.k-steps__go:hover { color: var(--k-text-brand); }
+.k-steps__go:focus-visible { outline: none; }
+.k-steps__go:focus-visible::after { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-steps__step[data-error] .k-steps__marker { border-color: var(--k-border-error); background: var(--k-bg-error-subtle); color: var(--k-text-error); }
+.k-steps__step[data-error][data-status="current"] .k-steps__marker { box-shadow: var(--k-ring-error); }
+.k-steps__step[data-error] .k-steps__title { color: var(--k-text-error); }
+/* نوار باریک به‌جای شماره */
+.k-steps--bar { gap: var(--k-space-2); }
+.k-steps--bar .k-steps__step { justify-items: start; align-content: start; gap: var(--k-space-1); padding-block-start: var(--k-space-3); text-align: start; }
+.k-steps--bar .k-steps__marker { position: absolute; inset-block-start: 0; inset-inline: 0; inline-size: auto; block-size: 0.25rem; border: 0; border-radius: var(--k-radius-full); background: var(--k-step-line, var(--k-border-secondary)); color: transparent; font-size: 0; }
+.k-steps--bar .k-steps__marker svg { display: none; }
+.k-steps--bar .k-steps__step + .k-steps__step::before { content: none; }
+.k-steps--bar .k-steps__step:is([data-status="complete"], [data-status="current"]) .k-steps__marker { background: var(--k-step-done, var(--k-bg-brand)); color: transparent; box-shadow: none; }
+.k-steps--bar .k-steps__step[data-status="current"] .k-steps__marker { background: linear-gradient(to right, var(--k-step-done, var(--k-bg-brand)) 50%, var(--k-step-line, var(--k-border-secondary)) 50%); }
+.k-steps--bar .k-steps__step[data-status="current"] .k-steps__marker:dir(rtl) { background: linear-gradient(to left, var(--k-step-done, var(--k-bg-brand)) 50%, var(--k-step-line, var(--k-border-secondary)) 50%); }
+.k-steps--bar .k-steps__step[data-error] .k-steps__marker { background: var(--k-border-error); box-shadow: none; }
+.k-steps--bar.k-steps--vertical { gap: var(--k-space-4); }
+.k-steps--bar.k-steps--vertical .k-steps__step { grid-template-columns: minmax(0, 1fr); padding-block: var(--k-space-1); padding-inline-start: var(--k-space-4); }
+.k-steps--bar.k-steps--vertical .k-steps__marker { grid-row: auto; inset-block: 0; inset-inline: 0 auto; inline-size: 0.25rem; block-size: auto; }
+.k-steps--bar.k-steps--vertical .k-steps__step[data-status="current"] .k-steps__marker { background: linear-gradient(var(--k-step-done, var(--k-bg-brand)) 50%, var(--k-step-line, var(--k-border-secondary)) 50%); }
+@media (forced-colors: active) { .k-steps--bar .k-steps__marker { border: 1px solid CanvasText; } .k-steps--bar .k-steps__step[data-status="complete"] .k-steps__marker { background: Highlight; } }

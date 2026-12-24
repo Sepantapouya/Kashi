@@ -111,11 +111,8 @@
     {
      "k": "font-size",
      "value": 12,
-     "tokens": [
-      "--k-text-xs"
-     ],
-     "hooks": [],
-     "source": "font-size: var(--k-text-xs)"
+     "tokens": [],
+     "hooks": []
     },
     {
      "k": "color",
@@ -125,11 +122,8 @@
       120,
       255
      ],
-     "tokens": [
-      "--k-text-tertiary"
-     ],
-     "hooks": [],
-     "source": "color: var(--k-text-tertiary)"
+     "tokens": [],
+     "hooks": []
     }
    ],
    "contrast": {
@@ -162,7 +156,7 @@
    "box": {
     "x": 0.1828125,
     "y": 0.16979591836734695,
-    "w": 0.1517333984375,
+    "w": 0.155322265625,
     "h": 0.04770186335403727
    },
    "metrics": [
@@ -322,7 +316,7 @@
  "motion": [
   {
    "key": "toggle",
-   "dur": 3.1,
+   "dur": 3.2,
    "src": {
     "light": {
      "webm": "/spec/tool-call/motion-toggle-light.webm",
@@ -343,5 +337,5 @@
    "h": 32.5
   }
  },
- "bytes": 218361
+ "bytes": 229729
 }

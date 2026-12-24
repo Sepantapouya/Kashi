@@ -24,6 +24,10 @@ export interface ChipGroupProps {
   single?: boolean;
   /** فقط‌خواندنی: انتخاب‌ها دیده می‌شوند ولی عوض نمی‌شوند */
   readOnly?: boolean;
+  /** «solid» چیپ روشن پررنگ می‌شود @default "soft" */
+  variant?: "soft" | "solid";
+  /** @default "md" */
+  size?: "sm" | "md";
   "aria-label"?: string;
   className?: string;
 }
@@ -33,7 +37,7 @@ const Check = () => (
 );
 
 /** چیپ‌های فیلتر روشن و خاموش‌شونده، مثل دسته‌بندی‌ها یا وضعیت سفارش */
-export function ChipGroup({ options: optionsProp, value, defaultValue = [], onChange, single, readOnly, "aria-label": ariaLabel, className }: ChipGroupProps) {
+export function ChipGroup({ options: optionsProp, value, defaultValue = [], onChange, single, readOnly, variant = "soft", size = "md", "aria-label": ariaLabel, className }: ChipGroupProps) {
   const options = arr(optionsProp);
   const { n } = useKashiLocale();
   const [inner, setInner] = useState(() => arr(defaultValue));
@@ -46,7 +50,7 @@ export function ChipGroup({ options: optionsProp, value, defaultValue = [], onCh
     onChange?.(next);
   };
   return (
-    <div role="group" aria-label={ariaLabel} aria-readonly={readOnly || undefined} data-readonly={readOnly || undefined} className={cx("k-chips", className)}>
+    <div role="group" aria-label={ariaLabel} aria-readonly={readOnly || undefined} data-readonly={readOnly || undefined} className={cx("k-chips", variant === "solid" && "k-chips--solid", size === "sm" && "k-chips--sm", className)}>
       {options.map((o) => (
         <button key={o.value} type="button" className="k-chip" aria-pressed={current.includes(o.value)} disabled={o.disabled} onClick={() => toggle(o.value)}>
           <Check />

@@ -1,6 +1,7 @@
 // ابزارهای کوچک مشترک عنصرهایی که محتوای خود کاربر را در ساختار کاشی می‌چینند (نشان، کارت، هشدار، فهرست‌ها…).
 
 import { fromISODate, toXlsx, type XlsxCell } from "@kashi-ui/persian";
+import { esc } from "./base.js";
 
 /** کلاس‌ها بدون مقدارهای خالی */
 export const cx = (...list: (string | false | null | undefined)[]) => list.filter(Boolean).join(" ");
@@ -268,3 +269,8 @@ export function saveXlsx(fileName: string, header: string[], rows: XlsxCell[][],
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
+
+/** نشان دستیار کاشی، همان Shamse در React */
+export const shamse = (cls = "") => `<svg class="k-shamse${cls ? ` ${cls}` : ""}" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><rect x="4.75" y="4.75" width="10.5" height="10.5" rx="1.25"/><rect x="4.75" y="4.75" width="10.5" height="10.5" rx="1.25"/></svg>`;
+/** لایهٔ گلیچ روی متن، همان Glitch در React */
+export const glitch = (text: string) => `<span class="k-glitch" data-text="${esc(text)}" aria-hidden="true"></span>`;

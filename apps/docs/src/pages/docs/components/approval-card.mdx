@@ -5,7 +5,7 @@ description: "کارت تأیید پیش از کاری که دستیار هوش 
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { ApprovalDemo, AssistantDemo } from "../../../components/demos-ai";
+import { ApprovalCompactDemo, ApprovalDemo, AssistantDemo } from "../../../components/demos-ai";
 
 ```tsx
 import { ApprovalCard } from "@kashi-ui/react";
@@ -32,6 +32,15 @@ import { ApprovalCard } from "@kashi-ui/react";
 - در `tone="danger"` تیک «دیگر نپرس» نشان داده نمی‌شود؛ کار برگشت‌ناپذیر هر بار پرسیده می‌شود.
 
 این کارت فقط رابط است. اجازه را سمت سرور هم بررسی کنید.
+
+## فشرده
+
+برای کارهای کوچک، `variant="compact"` عنوان و دکمه‌ها را در یک ردیف می‌گذارد. اگر جا نباشد دکمه‌ها زیر عنوان می‌روند.
+
+<Demo align="stretch" html={false} code={`<ApprovalCard variant="compact" title="خواندن تقویم" description="فقط رویدادهای این هفته" />
+<ApprovalCard variant="compact" tone="danger" title="حذف ۳ پیش‌نویس" approveLabel="حذف کن" />`}>
+  <ApprovalCompactDemo client:load />
+</Demo>
 
 ## کنار بقیهٔ قطعه‌ها
 
@@ -60,6 +69,7 @@ import { ApprovalCard } from "@kashi-ui/react";
   ["approveLabel / rejectLabel / rememberLabel", "string", "", "متن دکمه‌ها"],
   ["headingLevel", "2 تا 6", "3", "سطح عنوان"],
   ["children", "ReactNode", "", "پیش‌نمایش"],
+  ["variant", '"card" | "compact"', '"card"', "کارت کامل یا یک ردیف"],
 ]} />
 
 متغیر CSS: `--k-approval-padding`.
