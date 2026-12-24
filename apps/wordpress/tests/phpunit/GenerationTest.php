@@ -58,7 +58,7 @@ final class GenerationTest extends TestCase {
 
 		$tabs = Kashi_Registry::get( 'kashi-tabs' );
 		$this->assertStringContainsString( 'data-tab=', $tabs['content'] );
-		$this->assertSame( array( '', 'line', 'pill', 'segmented' ), array_map( 'strval', array_keys( $tabs['attributes']['variant']['options'] ) ) );
+		$this->assertSame( array( '', 'line', 'pill', 'segmented', 'enclosed' ), array_map( 'strval', array_keys( $tabs['attributes']['variant']['options'] ) ) );
 
 		$table = Kashi_Registry::get( 'kashi-data-table' );
 		$this->assertContains( 'columns', $table['properties'] );
