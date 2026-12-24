@@ -41,6 +41,9 @@ import info from "@kashi-ui/icons/svg/info.svg?raw";
 import more from "@kashi-ui/icons/svg/more.svg?raw";
 import share from "@kashi-ui/icons/svg/share.svg?raw";
 import warning from "@kashi-ui/icons/svg/warning.svg?raw";
+import bell from "@kashi-ui/icons/svg/bell.svg?raw";
+import chevronLeft from "@kashi-ui/icons/svg/chevron-left.svg?raw";
+import minus from "@kashi-ui/icons/svg/minus.svg?raw";
 
 const inner = (svg: string) => svg.replace(/^[\s\S]*?<svg[^>]*>/, "").replace(/<\/svg>\s*$/, "");
 const map: Record<string, string> = Object.fromEntries(
@@ -49,6 +52,7 @@ const map: Record<string, string> = Object.fromEntries(
     "drag-handle": dragHandle, edit, filter, history, home, inbox, italic, link, list, mail, paperclip, plus,
     search, settings, trash, upload, user, users, wallet,
     "chevron-down": chevronDown, file, folder, grid, info, more, share, warning,
+    bell, "chevron-left": chevronLeft, minus,
   }).map(([k, v]) => [k, inner(v)]),
 );
 
