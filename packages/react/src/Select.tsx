@@ -140,6 +140,8 @@ function CustomSelect({
     const idx = to ?? Math.max(0, opts.findIndex((o) => o.value === current));
     setActive(idx);
     setOpen(true);
+    // Safari دکمهٔ کلیک‌شده را فوکوس نمی‌کند و کلیدها به فهرست نمی‌رسیدند
+    triggerRef.current?.focus({ preventScroll: true });
   };
   const close = (focus = true) => { setOpen(false); if (focus) triggerRef.current?.focus(); };
 

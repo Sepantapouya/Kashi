@@ -52,13 +52,13 @@
 /* نمای بزرگ (lightbox) روی <dialog> بومی: Esc، فوکوس داخل پنجره، کلیدهای جهت */
 .k-carousel[data-lightbox] .k-carousel__slide { cursor: zoom-in; }
 .k-carousel__lightbox { inline-size: 100vw; max-inline-size: none; block-size: 100dvh; max-block-size: none; margin: 0; padding: var(--k-space-4); border: 0; background: rgb(8 10 12 / 0.92); color: #fff; }
-.k-carousel__lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--k-space-3); }
+.k-carousel__lightbox[open] { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto; gap: var(--k-space-3); }
 .k-carousel__lightbox::backdrop { background: transparent; }
 .k-carousel__lightbox-head { display: flex; align-items: center; justify-content: space-between; }
 .k-carousel__lightbox-count { font-size: var(--k-text-sm); font-variant-numeric: tabular-nums; }
 .k-carousel__lightbox .k-btn--tertiary { color: #fff; }
 .k-carousel__lightbox .k-btn--tertiary:hover { background: rgb(255 255 255 / 0.12); }
-.k-carousel__lightbox-stage { display: grid; grid-template-areas: "stack"; min-block-size: 0; touch-action: pan-y; }
+.k-carousel__lightbox-stage { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "stack"; min-block-size: 0; touch-action: pan-y; }
 .k-carousel__lightbox-slide { grid-area: stack; display: grid; place-items: center; min-block-size: 0; opacity: 0; visibility: hidden; transition: opacity var(--k-duration-slow) var(--k-ease-standard), visibility 0s linear var(--k-duration-slow); }
 .k-carousel__lightbox-slide[data-active] { opacity: 1; visibility: visible; transition-delay: 0s; }
 .k-carousel__lightbox-slide > * { max-inline-size: 100%; max-block-size: 100%; }

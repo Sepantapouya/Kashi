@@ -4,7 +4,7 @@ import { Children, useEffect, useId, useRef, useState, type CSSProperties, type 
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCarousel, faCommon } from "@kashi-ui/persian";
-import { useHeldFocus } from "./utils.js";
+import { useHeldFocus, reducedMotion, openerOf } from "./utils.js";
 
 export interface CarouselProps {
   /** هر فرزند یک اسلاید */
@@ -177,7 +177,7 @@ export function Carousel({
   const [hold, setHold] = useState({ hover: false, focus: false, hidden: false });
   useEffect(() => {
     if (!interval) return;
-    if (matchMedia?.("(prefers-reduced-motion: reduce)").matches) setPlaying(false);
+    if (reducedMotion()) setPlaying(false);
     const onVis = () => setHold((h) => ({ ...h, hidden: document.hidden }));
     document.addEventListener("visibilitychange", onVis);
     return () => document.removeEventListener("visibilitychange", onVis);
@@ -199,10 +199,14 @@ export function Carousel({
   }, [running, index]);
 
   // ---- نمای بزرگ
+  const boxOpener = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const d = dialog.current as (HTMLDialogElement & { showModal?: () => void }) | null;
     if (!d) return;
-    if (boxIndex !== null && !d.open) d.showModal?.();
+    if (boxIndex !== null && !d.open) {
+      boxOpener.current = openerOf();
+      d.showModal?.();
+    }
     if (boxIndex === null && d.open) d.close();
   }, [boxIndex !== null]);
   const openBox = (i: number) => lightbox && setBoxIndex(i);
@@ -322,7 +326,7 @@ export function Carousel({
           ref={dialog}
           className="k-carousel__lightbox"
           aria-label={M.carousel.lightbox(label)}
-          onClose={closeBox}
+          onClose={() => { closeBox(); boxOpener.current?.focus({ preventScroll: true }); }}
           onCancel={(e) => {
             e.preventDefault();
             closeBox();

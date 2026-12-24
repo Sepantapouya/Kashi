@@ -390,6 +390,14 @@ code, pre, kbd {
 @media (max-width: 40rem) {
   .prose > table { display: block; }
 }
+/* ستون اول هم می‌شکند تا جدول از ستون متن بیرون نزند و روی فهرست مطالب نیفتد؛ جدول پنج‌ستونه اسکرول افقی دارد */
+@media (min-width: 64.01rem) {
+  .prose > table:has(thead th:nth-child(5)) { display: block; inline-size: fit-content; }
+}
+/* Safari کمینهٔ پهنای ستون را بدون شکستن کدها حساب می‌کند و جدول باز بیرون می‌زند */
+@supports (font: -apple-system-body) {
+  .prose > table code { overflow-wrap: anywhere; }
+}
 /* تبلت: جدول تمام‌عرض می‌ماند و نام‌های بلند کد می‌شکنند */
 @media (min-width: 40.01rem) and (max-width: 64rem) {
   .prose > table code { overflow-wrap: anywhere; }
@@ -403,7 +411,7 @@ code, pre, kbd {
 }
 .prose > table thead th { background: var(--k-bg-secondary); color: var(--k-text-tertiary); font-weight: var(--k-weight-semibold); white-space: nowrap; }
 .prose > table tbody tr:last-child > * { border-block-end: 0; }
-.prose > table tbody td:first-child { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); white-space: nowrap; }
+.prose > table tbody td:first-child { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
 .ref-table tbody th { font-weight: inherit; white-space: nowrap; }
 .ref-table tbody th code { color: var(--k-text-primary); font-size: 0.8125rem; }
 .ref-table code.type { color: var(--k-text-info); font-size: 0.8125rem; }

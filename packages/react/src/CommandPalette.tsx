@@ -1,6 +1,6 @@
 "use client";
 
-import { arr } from "./utils.js";
+import { arr, openerOf } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { defaultFilter, highlight, type ComboboxOption } from "./Combobox.js";
@@ -74,7 +74,7 @@ export function CommandPalette({
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) {
-      opener.current = document.activeElement;
+      opener.current = openerOf();
       setQuery("");
       setActive(0);
       d.showModal();

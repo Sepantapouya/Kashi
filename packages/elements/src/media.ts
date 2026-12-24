@@ -1,5 +1,5 @@
 // گالری تصاویر با نمایش تمام‌صفحه، و کد QR بدون کتابخانهٔ جانبی.
-import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, showModal } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, openerOf, showModal } from "./base.js";
 import { closeAnimated, icon, isRtl, jsonAttr, numAttr, shaped, takeSlot, toList } from "./parts.js";
 import { encodeQr, type QrLevel } from "./qr.js";
 
@@ -90,7 +90,7 @@ export class KashiGallery extends HTMLBase {
   /** باز کردن نمایش تمام‌صفحه روی تصویر index */
   openAt(index: number, opener?: HTMLElement) {
     if (!this.images.length) return;
-    this.opener = opener ?? (document.activeElement as HTMLElement | null);
+    this.opener = opener ?? openerOf();
     this.index = Math.max(0, Math.min(index, this.images.length - 1));
     this.zoom = null;
     if (!this.box) this.buildBox();

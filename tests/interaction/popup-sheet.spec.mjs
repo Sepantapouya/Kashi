@@ -113,3 +113,30 @@ for (const [tag, html] of Object.entries(ELEMENTS)) {
     await page.close();
   });
 }
+
+const T = JSON.stringify([{ value: "1", label: "یک", children: [{ value: "11", label: "یازده" }] }, { value: "2", label: "دو" }]).replaceAll('"', "&quot;");
+const POPUPS = {
+  ...ELEMENTS,
+  "kashi-multi-select": '<kashi-multi-select label="شهر"><option value="1">تهران</option><option value="2">شیراز</option></kashi-multi-select>',
+  "kashi-color-picker": '<kashi-color-picker label="رنگ"></kashi-color-picker>',
+  "kashi-plate-input": '<kashi-plate-input label="پلاک"></kashi-plate-input>',
+  "kashi-cascader": `<kashi-cascader label="دسته" options="${T}"></kashi-cascader>`,
+  "kashi-tree-select": `<kashi-tree-select label="دسته" options="${T}"></kashi-tree-select>`,
+};
+// Safari دکمهٔ کلیک‌شده را فوکوس نمی‌کند؛ کلیدها باز هم باید کار کنند و فوکوس گم نشود
+test("پنجره‌ای که با ماوس باز شده با کیبورد بسته می‌شود و فوکوس در همان عنصر می‌ماند", async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.goto("/test/interaction/");
+  for (const [tag, html] of Object.entries(POPUPS)) {
+    await page.evaluate((h) => { document.body.innerHTML = `<main style="padding: 40px">${h}</main>`; }, html);
+    const t = page.locator("main [aria-haspopup]:visible, main [role=combobox]:visible").first();
+    await t.click();
+    await expect(page.locator('main [aria-expanded="true"]').first(), tag).toBeAttached();
+    await page.keyboard.press("ArrowDown");
+    await page.keyboard.press("Escape");
+    await expect(page.locator('main [aria-expanded="true"]'), tag).toHaveCount(0);
+    expect(await page.evaluate(() => !!document.activeElement.closest("main")), tag).toBe(true);
+  }
+  expect(errors).toEqual([]);
+});

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { formatTime, jalaliMonthLength, parseTime, toGregorian, toISODate, toJalali, faWheel } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { validDate, arr } from "./utils.js";
+import { validDate, arr, reducedMotion } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
@@ -71,7 +71,7 @@ function Wheel({ column, value, disabled, onPick }: { column: WheelColumn; value
     const s = scroller.current, h = rowHeight();
     if (!s || !h) return;
     const top = index * h;
-    const calm = first.current || matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const calm = first.current || reducedMotion();
     first.current = false;
     if (Math.abs(s.scrollTop - top) <= 1) return;
     aim.current = calm ? null : top;

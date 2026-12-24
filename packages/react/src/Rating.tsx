@@ -1,6 +1,6 @@
 "use client";
 
-import { finite } from "./utils.js";
+import { finite, radioArrows } from "./utils.js";
 import { useId, useState } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
@@ -71,7 +71,7 @@ export function Rating({
   }
 
   return (
-    <fieldset className={cls} onPointerLeave={() => setHover(null)}>
+    <fieldset className={cls} onKeyDown={radioArrows} onPointerLeave={() => setHover(null)}>
       <legend className="k-sr-only">{label}</legend>
       {stars.map((n) => (
         <label key={n} className="k-rating__star" data-filled={n <= shown ? "" : undefined} onPointerEnter={() => !disabled && setHover(n)}>

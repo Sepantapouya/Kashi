@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { faToc } from "@kashi-ui/persian";
-import { arr } from "./utils.js";
+import { arr, reducedMotion } from "./utils.js";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 
@@ -121,7 +121,7 @@ export function TableOfContents({
     const el = document.getElementById(id);
     if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = reducedMotion();
     const b = typeof scrollRoot === "string" ? document.querySelector<HTMLElement>(scrollRoot) : scrollRoot;
     if (b) b.scrollTo({ top: el.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - offset, behavior: reduce ? "auto" : "smooth" });
     else scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset, behavior: reduce ? "auto" : "smooth" });

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type RefObject } from "react";
+import { openerOf } from "./utils.js";
 
 const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -19,7 +20,7 @@ export function useModalDialog(ref: RefObject<HTMLDialogElement | null>, open: b
       if (d.open && !d.hasAttribute("data-closing")) return;
       d.removeAttribute("data-closing");
       if (!d.open) {
-        opener.current = document.activeElement;
+        opener.current = openerOf();
         d.showModal();
       }
       return;

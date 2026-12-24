@@ -723,7 +723,7 @@ export class KashiToc extends HTMLBase {
         const el = document.getElementById(id);
         if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
         const b = this.box();
         if (b) b.scrollTo({ top: el.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - this.gap(), behavior: reduce ? "auto" : "smooth" });
         else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - this.gap(), behavior: reduce ? "auto" : "smooth" });

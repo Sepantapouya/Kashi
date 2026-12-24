@@ -1,6 +1,6 @@
 import { numAttr } from "./parts.js";
 import { formatNumber, normalizePersian, parseNumber, toEnDigits, toFaDigits } from "@kashi-ui/persian";
-import { bool, define, digitsOf, emit, esc, fieldHTML, HTMLBase, returnFocus, msg, num, setMessages, uid } from "./base.js";
+import { bool, define, digitsOf, emit, esc, fieldHTML, HTMLBase, returnFocus, msg, num, setMessages, uid, radioArrows } from "./base.js";
 
 const REMOVE = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 6 8 8M14 6l-8 8"/></svg>';
 
@@ -321,6 +321,7 @@ export class KashiRating extends HTMLBase {
     const off = this.hasAttribute("disabled");
     this.innerHTML = `<fieldset class="${cls}"><legend class="k-sr-only">${esc(label)}</legend>${stars.map((n) => `<label class="k-rating__star"${n <= c ? ' data-filled=""' : ""}><input type="radio" class="k-sr-only" name="${esc(name)}" value="${n}"${c === n ? " checked" : ""}${off ? " disabled" : ""} aria-label="${esc(msg().common.of(faNum(n), faNum(max)))}">${STAR}</label>`).join("")}${valueHtml}</fieldset>`;
     const fs = this.querySelector("fieldset")!;
+    fs.addEventListener("keydown", radioArrows);
     const fill = (upto: number) => fs.querySelectorAll(".k-rating__star").forEach((s, i) => s.toggleAttribute("data-filled", i + 1 <= upto));
     fs.addEventListener("change", (e) => {
       this.current = Number((e.target as HTMLInputElement).value);

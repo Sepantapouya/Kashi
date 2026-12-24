@@ -209,7 +209,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   // ارتفاع خودکار: در مرورگرهای جدید با field-sizing، وگرنه با اندازه‌گیری scrollHeight
   const resize = () => {
     const el = inner.current;
-    if (!el || !autoResize || CSS.supports?.("field-sizing", "content")) return;
+    if (!el || !autoResize || (typeof CSS !== "undefined" && CSS.supports?.("field-sizing", "content"))) return;
     el.style.blockSize = "auto";
     el.style.blockSize = `${el.scrollHeight}px`;
   };

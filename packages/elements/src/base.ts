@@ -1049,3 +1049,26 @@ export function retagHeadings(host: Element, selector: string, fallback: number,
     h.replaceWith(n);
   }
 }
+
+/**
+ * فلش چپ و راست رادیو در راست‌به‌چپ: Safari برخلاف Chrome همیشه «چپ = قبلی» می‌گیرد و انتخاب برعکسِ چشم حرکت می‌کند.
+ * در همهٔ مرورگرها چپ در راست‌به‌چپ یعنی گزینهٔ بعد.
+ */
+export function radioArrows(e: { key: string; target: EventTarget | null; defaultPrevented: boolean; ctrlKey: boolean; metaKey: boolean; altKey: boolean; preventDefault(): void }) {
+  const t = e.target as HTMLInputElement;
+  if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (t.type !== "radio" || getComputedStyle(t).direction !== "rtl") return;
+  const all = [...(t.closest("[role=radiogroup], fieldset") ?? document).querySelectorAll<HTMLInputElement>("input[type=radio]")].filter((r) => r.name === t.name && !r.disabled);
+  const next = all[(all.indexOf(t) + (e.key === "ArrowLeft" ? 1 : -1) + all.length) % all.length];
+  e.preventDefault();
+  if (!next || next === t) return;
+  next.focus();
+  next.click();
+}
+
+/** عنصری که پنجره را باز کرد. Safari دکمهٔ کلیک‌شده را فوکوس نمی‌کند، پس خود کلیک هم نگاه می‌شود */
+export function openerOf(): HTMLElement | null {
+  const at = document.activeElement as HTMLElement | null, ev = window.event;
+  const hit = ev?.type === "click" && ev.target instanceof Element ? ev.target.closest<HTMLElement>("button, a[href], [tabindex]") : null;
+  return hit && (!at || at === document.body || (at !== hit && at.contains(hit))) ? hit : at;
+}

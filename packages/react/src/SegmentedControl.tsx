@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useIsomorphicLayoutEffect, arr } from "./utils.js";
+import { useIsomorphicLayoutEffect, arr, radioArrows } from "./utils.js";
 
 export interface SegmentedOption {
   value: string;
@@ -52,6 +52,7 @@ export function SegmentedControl({
       setBox(item ? { x: item.offsetLeft, w: item.offsetWidth } : null);
     };
     measure();
+    if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
@@ -60,6 +61,7 @@ export function SegmentedControl({
     <div
       ref={ref}
       role="radiogroup"
+      onKeyDown={radioArrows}
       aria-label={ariaLabel}
       aria-labelledby={labelledBy}
       aria-readonly={readOnly || undefined}

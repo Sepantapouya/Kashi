@@ -1,7 +1,7 @@
 import { toList } from "./parts.js";
 // نسخهٔ ۲: کامپوننت‌های فروشگاهی — جستجو با پیشنهاد، بازهٔ قیمت و نمونهٔ رنگ؛ همان کلاس‌ها و رفتار نسخهٔ React
 import { formatNumber, normalizePersian, persianFilter, toEnDigits } from "@kashi-ui/persian";
-import { define, digitsOf, emit, esc, HTMLBase, lang, msg, uid } from "./base.js";
+import { define, digitsOf, emit, esc, HTMLBase, lang, msg, sel, uid } from "./base.js";
 
 const norm = (s: string) => normalizePersian(s).replace(/[‌\s]+/g, " ").trim().toLowerCase();
 const list = (v: string | null) => (v ?? "").split(/[,،]/).map((s) => s.trim()).filter(Boolean);
@@ -149,7 +149,7 @@ export class KashiSwatchGroup extends HTMLBase {
         if (single && this.sel[0] === i.value) { e.preventDefault(); this.sel = []; }
         else this.sel = single ? [i.value] : this.sel.includes(i.value) ? this.sel.filter((x) => x !== i.value) : [...this.sel, i.value];
         this.render();
-        this.querySelector<HTMLInputElement>(`input[value="${CSS.escape(i.value)}"]`)?.focus();
+        this.querySelector<HTMLInputElement>(`input[value="${sel(i.value)}"]`)?.focus();
         emit(this, "kashi-change", { value: this.value });
       });
     });

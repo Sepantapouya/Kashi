@@ -55,6 +55,7 @@ export function Toolbar({ orientation = "horizontal", plain, loop = true, overfl
   useIsomorphicLayoutEffect(() => { fit(); });
   useEffect(() => {
     if (!collapse || !root.current) return;
+    if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(() => latest.current());
     ro.observe(root.current);
     return () => ro.disconnect();

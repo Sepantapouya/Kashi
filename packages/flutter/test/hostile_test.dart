@@ -40,6 +40,7 @@ void main() {
     'price range, no products yet': () => KashiPriceRange(min: 0, max: 0, values: const (0, 0), onChanged: n),
     'price range, min over max': () => KashiPriceRange(min: 10, max: 0, values: const (3, 4), onChanged: n),
     'skeleton, 0 lines': () => const KashiSkeleton.text(lines: 0),
+    'otp, 6 and 8 digits on a narrow phone': () => const Column(children: [KashiOtp(length: 6), KashiOtp(length: 8, groupAfter: 4)]),
     'list without rows': () => const KashiList(children: []),
     'list, long title and description': () => KashiList(children: [KashiListItem(title: long, description: long * 3, trailing: const Text('۱۲۳۴۵۶'), onTap: () {})]),
     'empty state, long text': () => const KashiEmptyState(title: long, description: long),

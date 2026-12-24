@@ -172,6 +172,7 @@ export class KashiListItem extends HTMLBase {
   disconnectedCallback() {
     clearTimeout(this.timer);
     document.removeEventListener("pointerdown", this.onOutside);
+    document.removeEventListener("keydown", this.onEscape);
   }
   attributeChangedCallback(_n: string, old: string | null, next: string | null) {
     if (this.row && old !== next) this.update();
@@ -330,9 +331,18 @@ export class KashiListItem extends HTMLBase {
     this.setX(open ? this.panel.offsetWidth : 0);
     this.toggleAttribute("data-open", open);
     this.more?.setAttribute("aria-expanded", String(open));
-    if (open) document.addEventListener("pointerdown", this.onOutside);
-    else document.removeEventListener("pointerdown", this.onOutside);
+    document.removeEventListener("keydown", this.onEscape);
+    if (open) {
+      document.addEventListener("pointerdown", this.onOutside);
+      document.addEventListener("keydown", this.onEscape);
+    } else document.removeEventListener("pointerdown", this.onOutside);
   }
+  // پس از کشیدن، فوکوس داخل ردیف نیست (در Safari پس از کلیک هم)؛ Esc باز هم باید ردیف را ببندد
+  private onEscape = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    this.reveal(false);
+    if (document.activeElement === document.body) this.more?.focus();
+  };
   private onOutside = (e: PointerEvent) => {
     if (!this.contains(e.target as Node)) this.reveal(false);
   };

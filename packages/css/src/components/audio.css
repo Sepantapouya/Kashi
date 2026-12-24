@@ -25,7 +25,7 @@
 .k-audio__track[data-wave] .k-audio__seek::-moz-range-thumb { inline-size: 2px; block-size: 100%; border-radius: 1px; }
 .k-audio__seek:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; border-radius: var(--k-radius-sm); }
 .k-audio__time { flex: none; min-inline-size: 2.75rem; color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-variant-numeric: tabular-nums; text-align: center; }
-.k-audio__time[role="alert"] { color: var(--k-text-error); }
+.k-audio__time[role="alert"] { flex: 0 1 auto; min-inline-size: 0; color: var(--k-text-error); }
 .k-audio__rate { flex: none; min-inline-size: 2.5rem; block-size: 1.75rem; padding: 0 var(--k-space-2); border: 0; border-radius: var(--k-radius-full); background: var(--k-bg-muted); color: var(--k-text-secondary); font: inherit; font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); cursor: pointer; }
 .k-audio__rate:hover { background: var(--k-bg-active); color: var(--k-text-primary); }
 

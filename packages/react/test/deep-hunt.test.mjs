@@ -155,3 +155,18 @@ test("Splitter: فرزند تنها یا خالی، صفحه را نمی‌ان�
     root = undefined;
   }
 });
+
+test("رادیو در راست‌به‌چپ: فلش چپ گزینهٔ بعد است، در Safari هم", async () => {
+  const picked = [];
+  const box = await mount(h("div", { style: { direction: "rtl" } }, h(K.SegmentedControl, { "aria-label": "بازه", options: [{ value: "a", label: "الف" }, { value: "b", label: "ب" }, { value: "c", label: "پ" }], defaultValue: "a", onChange: (v) => picked.push(v) })));
+  for (const i of box.querySelectorAll("input")) i.style.direction = "rtl";
+  const arrow = (el, key) => act(async () => { el.dispatchEvent(new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true })); });
+  await arrow(box.querySelector("input"), "ArrowLeft");
+  assert.deepEqual(picked, ["b"]);
+  await arrow(box.querySelectorAll("input")[1], "ArrowRight");
+  assert.deepEqual(picked, ["b", "a"]);
+  // چپ‌به‌راست دست مرورگر می‌ماند
+  for (const i of box.querySelectorAll("input")) i.style.direction = "ltr";
+  await arrow(box.querySelector("input"), "ArrowRight");
+  assert.deepEqual(picked, ["b", "a"]);
+});

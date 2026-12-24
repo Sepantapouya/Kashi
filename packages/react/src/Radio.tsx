@@ -2,7 +2,7 @@
 
 import { createContext, forwardRef, useContext, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { isDev } from "./utils.js";
+import { isDev, radioArrows } from "./utils.js";
 
 interface Ctx { name: string; value: string | undefined; setValue: (v: string) => void; invalid?: boolean; disabled?: boolean; readOnly?: boolean }
 const RadioCtx = createContext<Ctx | null>(null);
@@ -38,6 +38,7 @@ export function RadioGroup({
   return (
     <fieldset
       className={cx("k-radio-group", variant !== "list" && `k-radio-group--${variant}`, className)}
+      onKeyDown={radioArrows}
       aria-describedby={describedBy}
       aria-required={required || undefined}
       aria-invalid={error ? true : undefined}

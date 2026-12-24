@@ -96,8 +96,11 @@ export function ListItem({ title, description, leading, trailing, href, onClick,
   useEffect(() => {
     if (!open) return;
     const onDown = (e: globalThis.PointerEvent) => { if (!item.current?.contains(e.target as Node)) setOpen(false); };
+    // پس از کشیدن، فوکوس داخل ردیف نیست (در Safari پس از کلیک هم)؛ Esc باز هم باید ردیف را ببندد
+    const onKey = (e: globalThis.KeyboardEvent) => { if (e.key === "Escape" && !e.defaultPrevented) close(document.activeElement === document.body || !!item.current?.contains(document.activeElement)); };
     document.addEventListener("pointerdown", onDown);
-    return () => document.removeEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown); document.removeEventListener("keydown", onKey); };
   }, [open]);
 
   const down = (e: PointerEvent) => {

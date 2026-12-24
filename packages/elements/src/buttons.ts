@@ -1,5 +1,5 @@
 // دکمه، گروه دکمه، کنترل تکه‌ای، مسیر صفحه و آکاردئون.
-import { afterParse, bool, define, emit, esc, HTMLBase, msg, uid, warnIfUnnamed } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, msg, uid, warnIfUnnamed, radioArrows } from "./base.js";
 import { cx } from "./parts.js";
 
 // ---------- دکمه ----------
@@ -231,6 +231,7 @@ export class KashiSegmentedControl extends HTMLBase {
       if (bool(this, "readonly") && (e.target as Element).closest("input")) e.preventDefault();
     });
     this.append(box);
+    box.addEventListener("keydown", radioArrows);
     this.box = box;
   }
   private select(v: string, user: boolean) {

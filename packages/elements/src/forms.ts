@@ -884,9 +884,11 @@ export class KashiPlateInput extends HTMLBase {
   }
 
   private closeList(focusButton = true) {
-    if (!this.list) return;
-    this.list.remove();
+    const list = this.list;
+    if (!list) return;
+    // اول خالی شود: Chrome با برداشتن عنصرِ فوکوس‌دار focusout می‌فرستد و همین تابع دوباره صدا می‌خورد
     this.list = null;
+    list.remove();
     document.removeEventListener("pointerdown", this.onOutside);
     const btn = this.querySelector<HTMLButtonElement>(".k-plate__letter");
     btn?.setAttribute("aria-expanded", "false");

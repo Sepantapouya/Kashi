@@ -3,12 +3,15 @@
 //   npm run test:visual:update    عکس‌های مرجع تازه، وقتی تغییر ظاهری عمدی است
 //   npm run test:a11y             axe روی همهٔ نمونه‌ها در روشن، تیره و کنتراست بالا (tests/a11y)
 //   npm run test:layout           همهٔ صفحه‌ها در چهار عرض: بیرون‌زدگی، خطای JavaScript و فایل گم‌شده (tests/layout)
+//   npm run test:safari        دو تست layout و interaction در WebKit (یک بار: npx playwright install webkit)
 //   npm run test:interaction      صفحه‌کلید، تلهٔ فوکوس و رفتار کامپوننت‌ها (tests/interaction)
 // عکس‌ها به سیستم‌عامل وابسته‌اند (فونت و رندر)؛ برای هر سیستم جدا ذخیره می‌شوند.
 import { defineConfig } from "@playwright/test";
 
 // پورت جدا از سرورهای توسعه؛ اگر اشغال باشد تست خطا می‌دهد (به سرور دیگری وصل نمی‌شود)
 const PORT = 4417;
+// npm run test:safari همان تست‌های چیدمان و رفتار را در WebKit (موتور Safari) اجرا می‌کند
+const SAFARI = process.env.KASHI_BROWSER === "webkit";
 export default defineConfig({
   testDir: "tests",
   snapshotPathTemplate: "tests/visual/__screenshots__/{platform}/{projectName}/{arg}{ext}",
@@ -25,7 +28,7 @@ export default defineConfig({
     locale: "fa-IR",
     timezoneId: "Asia/Tehran",
     // روی کامپیوتر خودتان از Chrome نصب‌شده؛ در CI مرورگر Playwright
-    channel: process.env.CI ? undefined : "chrome",
+    ...(SAFARI ? { browserName: "webkit" } : { channel: process.env.CI ? undefined : "chrome" }),
   },
   projects: [
     { name: "light", testDir: "tests/visual", use: { colorScheme: "light" } },

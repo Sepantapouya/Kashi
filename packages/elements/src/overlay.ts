@@ -1,4 +1,4 @@
-import { afterParse, bool, define, emit, esc, fitRow, HTMLBase, ICONS, msg, num, placeTip, svg, uid, unplaceTip, type TipPlacement, isModal, showModal } from "./base.js";
+import { afterParse, bool, define, emit, esc, fitRow, HTMLBase, ICONS, msg, num, placeTip, svg, uid, unplaceTip, type TipPlacement, isModal, showModal, openerOf } from "./base.js";
 import { hasContent } from "./parts.js";
 import "./menu.js";
 
@@ -104,7 +104,7 @@ export class KashiDialog extends HTMLBase {
     const d = this.dialog;
     if (!d || !this.isConnected) return;
     if (this.open && !isModal(d)) {
-      this.opener = document.activeElement;
+      this.opener = openerOf();
       showModal(d);
       emit(this, "kashi-open", {});
     } else if (!this.open && d.open) d.close();

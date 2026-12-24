@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEv
 import { toFaDigits } from "@kashi-ui/persian";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
+import { radioArrows } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faColorPicker, faCommon } from "@kashi-ui/persian";
 
@@ -226,7 +227,7 @@ export function ColorPicker({ label, hint, value, defaultValue = "#0b8077", onCh
     <Field id={`${fieldId}-hex`} label={label} hint={hint} error={invalid ? M.colorPicker.invalid : undefined} className={className}>
       <div className="k-color" style={{ "--_sw": current, "--_ink": ink } as CSSProperties}>
         {swatches.length > 0 && (
-          <div className="k-color__swatches" role="radiogroup" aria-label={M.colorPicker.swatches}>
+          <div className="k-color__swatches" role="radiogroup" onKeyDown={radioArrows} aria-label={M.colorPicker.swatches}>
             {swatches.map((s) => (
               <label key={s.value} className="k-color__swatch" style={{ "--_sw": s.value, "--_ink": contrastRatio(s.value, "#ffffff") >= 3 ? "#fff" : "#000" } as CSSProperties} title={s.name}>
                 <input type="radio" className="k-sr-only" name={`${fieldId}-sw`} checked={norm(s.value) === current} aria-label={s.name} onChange={() => set(norm(s.value)!)} />
