@@ -5,7 +5,7 @@
  */
 
 import {
-  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faNavigationBar, faList, faSplitButton, faOverflow, faGauge, faActivityRings, faWheel, faInfoLabel, faLink, faJson, faGroup, faPivot, faOrgChart, faBarcode, faScanner, faAudio, faRecorder, faDataImport,
+  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faNavigationBar, faList, faSplitButton, faOverflow, faGauge, faActivityRings, faWheel, faInfoLabel, faLink, faJson, faGroup, faPivot, faOrgChart, faBarcode, faScanner, faAudio, faRecorder, faDataImport, faReasoning, faSources, faToolCall, faApproval, faFeedback, faProduct, faPricing, faAnnouncement, faSiteFooter,
 } from "./messages-fa.js";
 
 export type KashiLocale = "fa" | "en";
@@ -119,6 +119,15 @@ export const faMessages = {
   audio: faAudio,
   recorder: faRecorder,
   dataImport: faDataImport,
+  reasoning: faReasoning,
+  sources: faSources,
+  toolCall: faToolCall,
+  approval: faApproval,
+  feedback: faFeedback,
+  product: faProduct,
+  pricing: faPricing,
+  announcement: faAnnouncement,
+  siteFooter: faSiteFooter,
 };
 
 export type KashiMessages = typeof faMessages;
@@ -497,6 +506,25 @@ export const enMessages: KashiMessages = {
       email: "Invalid email address.", select: (names) => `Must be one of: ${names}`, duplicate: (row) => `Duplicate of row ${row}.`,
     },
   },
+  reasoning: {
+    thinking: "Thinking", label: "Steps to the answer", thought: (time) => `Thought for ${time}`, ready: "Finished thinking",
+    time: (minutes, seconds) => [minutes && `${minutes} ${minutes === "1" ? "minute" : "minutes"}`, seconds && `${seconds} ${seconds === "1" ? "second" : "seconds"}`].filter(Boolean).join(" and "),
+    pending: "Queued", running: "In progress", done: "Done", error: "Failed",
+  },
+  sources: { label: "Sources", count: (n) => `${n} ${n === "1" ? "source" : "sources"}`, more: (n) => `${n} more ${n === "1" ? "source" : "sources"}`, less: "Show less", source: (n, title) => `Source ${n}: ${title}` },
+  toolCall: { running: "Running", done: "Done", error: "Failed", waiting: "Waiting for approval", input: "Input", output: "Result", retry: "Run again", cancel: "Stop", label: (name) => `${name} tool`, time: (seconds) => `${seconds} s` },
+  approval: { approve: "Allow", reject: "Don't allow", remember: "Don't ask again in this conversation", approved: "Allowed", rejected: "Not allowed", expired: "The request expired", failed: "Could not save this; try again." },
+  feedback: {
+    question: "Was this answer useful?", up: "Good answer", down: "Bad answer", why: "What went wrong?", comment: "Tell us more (optional)", submit: "Send", skip: "Skip", thanks: "Thanks for your feedback.", failed: "Could not send this; try again.",
+    reasons: ["Incorrect", "Incomplete", "Not what I asked", "Out of date", "Wrong tone"],
+  },
+  product: {
+    add: "Add to cart", adding: "Adding", added: "Added to cart", soldOut: "Sold out", low: (n) => `Only ${n} left`, was: "Previous price", now: "Price", off: (percent) => `${percent} off`,
+    favorite: "Add to favorites", rating: (value, max) => `Rated ${value} out of ${max}`, reviews: (n) => `${n} ${n === "1" ? "review" : "reviews"}`, ask: "Contact us", failed: "Could not add this to the cart; try again.",
+  },
+  pricing: { free: "Free", ask: "Contact us", select: "Choose this plan", current: "Your current plan", excluded: "Not included", included: "Included", was: "Previous price", featured: "Recommended", features: (name) => `${name} features` },
+  announcement: { label: "Site announcement", close: "Dismiss announcement", next: "Next announcement", previous: "Previous announcement", pause: "Stop rotating", play: "Rotate automatically", position: (n, total) => `${n} of ${total}`, left: "Time left" },
+  siteFooter: { label: "Site footer", social: "Social media", contact: "Contact", phone: "Phone", email: "Email", address: "Address", legal: "Legal" },
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends (...a: never[]) => unknown ? T[K] : T[K] extends readonly unknown[] ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K] };

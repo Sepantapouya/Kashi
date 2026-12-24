@@ -8,7 +8,7 @@ import Logo from "../components/Logo.astro";
 import HeroApp from "../components/HeroApp";
 import Iso3D from "../components/Iso3D.astro";
 import { BentoCalendar, BentoDirection, BentoPlate } from "../components/HomeBento";
-import { nav } from "../data/nav";
+import { componentItems, nav } from "../data/nav";
 import { author } from "../data/author";
 import { testimonials } from "../data/testimonials";
 import "../styles/home.css";
@@ -24,9 +24,7 @@ const { themes, ...primitives } = tokens as Record<string, any>;
 delete primitives.createTheme;
 delete primitives.brandScale;
 const tokenCount = count(primitives) + Object.keys(themes.dark).length;
-const componentCount = nav
-  .filter((g) => g.title === "کامپوننت‌ها" || g.title === "فارسی")
-  .flatMap((g) => g.items)
+const componentCount = componentItems
   .filter((i) => !i.href.includes("utilities") && !i.href.includes("bank-logos") && !i.href.includes("schemas")).length;
 const newItems = nav.flatMap((g) => g.items).filter((i) => i.badge);
 const version = fa(pkg.version.split(".").slice(0, 2).join("٫"));

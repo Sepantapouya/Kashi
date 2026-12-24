@@ -1,0 +1,76 @@
+---
+layout: ../../../layouts/Docs.astro
+title: کارت محصول
+description: "کارت محصول فروشگاه با قیمت، تخفیف، موجودی، امتیاز و افزودن به سبد."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { ProductDemo, ProductRowDemo } from "../../../components/demos-shop";
+
+```tsx
+import { ProductCard, ProductGrid } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<ProductGrid>
+  <ProductCard
+    title="کاشی هفت‌رنگ، طرح شمسه" href="/p/12" image="/tile.jpg"
+    price={480000} oldPrice={640000} rating={4.7} reviews={128}
+    onAdd={() => addToCart(12)} onFavoriteChange={save}
+  />
+  <ProductCard title="پنل دیواری سفارشی" price={null} note="ساخت در ۳ هفته" />
+</ProductGrid>`}>
+  <ProductDemo client:load />
+</Demo>
+
+- درصد تخفیف از `price` و `oldPrice` حساب می‌شود؛ جدا نمی‌نویسید، پس با قیمت ناهماهنگ نمی‌شود.
+- `price={null}` «تماس بگیرید» است و `stock={0}` دکمه را برمی‌دارد و «ناموجود» می‌نویسد.
+- `onAdd` اگر Promise بدهد، دکمه منتظر می‌ماند و نتیجه یا خطا را می‌گوید.
+- عددها تومان‌اند. اگر داده‌تان ریال است `from="rial"` بگذارید.
+
+## کنار متن
+
+برای سبد خرید و فهرست:
+
+<Demo align="center" html={false} code={`<ProductCard layout="horizontal" title="کاشی هفت‌رنگ، طرح شمسه" image="/tile.jpg" price={480000} subtitle="۲ عدد" />`}>
+  <ProductRowDemo client:load />
+</Demo>
+
+## در Next.js
+
+```tsx
+import Image from "next/image";
+import Link from "next/link";
+
+<ProductCard as={Link} href="/p/12" image={<Image src={photo} alt="" fill />} title="…" price={480000} />
+```
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["title", "string", "", "نام کالا"],
+  ["href", "string", "", "صفحهٔ کالا؛ کل کارت کلیک‌پذیر می‌شود"],
+  ["image / imageAlt", "ReactNode / string", "", "نشانی عکس یا هر عنصر"],
+  ["ratio", "string", '"1 / 1"', "نسبت عکس"],
+  ["price", "number | null", "", "قیمت نهایی"],
+  ["oldPrice", "number", "", "قیمت پیش از تخفیف"],
+  ["unit / from", '"toman" | "rial"', '"toman"', "واحد نمایش و واحد عددها"],
+  ["rating / reviews", "number", "", "امتیاز و تعداد نظر"],
+  ["badge", "ReactNode", "", "برچسب روی عکس"],
+  ["stock / lowStock", "number", "lowStock: 3", "موجودی و مرز «فقط n عدد مانده»"],
+  ["subtitle / note", "ReactNode", "", "زیر عنوان و زیر قیمت"],
+  ["onAdd / addLabel", "() => unknown / string", "", "افزودن به سبد"],
+  ["favorite / onFavoriteChange", "boolean / (favorite) => void", "", "علاقه‌مندی"],
+  ["layout", '"vertical" | "horizontal"', '"vertical"', "عکس بالا یا کنار متن"],
+  ["headingLevel", "2 تا 6", "3", "سطح عنوان"],
+  ["as", "ElementType", '"a"', "کامپوننت پیوند مسیریاب"],
+]} />
+
+متغیرهای CSS: `--k-product-min` کمترین پهنا در ProductGrid، `--k-product-radius`، `--k-product-media` پهنای عکس در حالت افقی.
+
+## دسترس‌پذیری
+
+- هر کارت فقط یک پیوند دارد که کل کارت را می‌پوشاند؛ با Tab از هر کالا یک بار رد می‌شوید.
+- «افزودن به سبد» و قلب نام کالا را هم دارند.
+- قیمت قبلی و قیمت الان برای صفحه‌خوان نام دارند؛ خط خوردن به‌تنهایی خوانده نمی‌شود.

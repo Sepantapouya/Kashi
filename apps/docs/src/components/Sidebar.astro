@@ -3,7 +3,11 @@ import { iconSvg } from "@kashi-ui/icons";
 import { nav } from "../data/nav";
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
 // آیکون هر گروه؛ گروه بی‌آیکون فقط عنوان دارد
-const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پایداری و امنیت": "shield-check", "فارسی": "language", "کامپوننت‌ها": "grid" };
+const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پایداری و امنیت": "shield-check", "فارسی": "language" };
+const firstCategory = nav.findIndex((g) => g.category);
+const total = nav.reduce((n, g) => n + (g.category ? g.items.length : 0), 0);
+// دسته‌های کامپوننت بسته می‌آیند تا همهٔ دسته‌ها یک‌جا دیده شوند؛ دستهٔ صفحهٔ فعلی باز است
+const has = (g: (typeof nav)[number]) => g.items.some((i) => i.href === path);
 ---
 <nav class="sidebar" aria-label="مستندات" data-sidebar>
   <div class="sidebar__filter">
@@ -13,10 +17,16 @@ const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پایدا�
     </div>
   </div>
   <p class="sidebar__empty" hidden data-side-empty>صفحه‌ای با این نام نیست.</p>
-  {nav.map((group, gi) => (
-    <details class="sidebar__group" open data-side-group={gi}>
+  {nav.map((group, gi) => (<>
+    {gi === firstCategory && (
+      <p class="sidebar__section" data-side-section>
+        <a href="/docs/components/">کامپوننت‌ها</a>
+        <span class="k-badge k-badge--sm sidebar__count" aria-hidden="true">{total.toLocaleString("fa-IR")}</span>
+      </p>
+    )}
+    <details class:list={["sidebar__group", { "sidebar__group--cat": group.category }]} open={!group.category || has(group)} data-side-group={group.category ?? `g${gi}`}>
       <summary class="sidebar__title">
-        {GROUP_ICONS[group.title] && <span class="sidebar__gicon" set:html={iconSvg(GROUP_ICONS[group.title], { size: 16 })} />}
+        {(group.icon ?? GROUP_ICONS[group.title]) && <span class="sidebar__gicon" set:html={iconSvg(group.icon ?? GROUP_ICONS[group.title], { size: 16 })} />}
         <span class="sidebar__gname">{group.title}</span>
         <span class="k-badge k-badge--sm sidebar__count" aria-hidden="true">{group.items.length.toLocaleString("fa-IR")}</span>
         <Fragment set:html={iconSvg("chevron-down", { size: 14, className: "sidebar__chev" })} />
@@ -32,27 +42,30 @@ const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پایدا�
         ))}
       </ul>
     </details>
-  ))}
+  </>))}
 </nav>
 
 <script>
   const norm = (s: string) => s.replace(/[يى]/g, "ی").replace(/ك/g, "ک").replace(/[‌\s]+/g, " ").trim().toLowerCase();
-  const KEY = "kashi-side-closed";
-  let closed: string[] = [];
-  try { closed = JSON.parse(localStorage.getItem(KEY) ?? "[]"); } catch { /* حالت خصوصی */ }
+  const KEY = "kashi-side-groups";
+  let saved: Record<string, boolean> = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) ?? "{}"); } catch { /* حالت خصوصی */ }
 
   document.querySelectorAll<HTMLElement>("[data-sidebar]").forEach((side) => {
     const groups = [...side.querySelectorAll<HTMLDetailsElement>("[data-side-group]")];
-    // گروه‌هایی که کاربر بسته، بسته می‌مانند؛ مگر صفحهٔ فعلی داخلشان باشد
+    // باز و بستهٔ هر گروه همان‌طور که کاربر گذاشته می‌ماند؛ مگر صفحهٔ فعلی داخلش باشد
     for (const g of groups) {
-      if (closed.includes(g.dataset.sideGroup!) && !g.querySelector('[aria-current="page"]')) g.open = false;
+      const id = g.dataset.sideGroup!;
+      if (id in saved && !g.querySelector('[aria-current="page"]')) g.open = saved[id];
+      let last = g.open;
       g.addEventListener("toggle", () => {
-        if (side.hasAttribute("data-filtering")) return;
-        const id = g.dataset.sideGroup!;
-        closed = g.open ? closed.filter((x) => x !== id) : [...new Set([...closed, id])];
-        try { localStorage.setItem(KEY, JSON.stringify(closed)); } catch { /* */ }
+        // رویداد toggle برای باز بودنِ اولیه هم می‌آید؛ فقط تغییر واقعی ذخیره می‌شود
+        if (side.hasAttribute("data-filtering") || g.open === last) return;
+        last = saved[id] = g.open;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch { /* */ }
       });
     }
+    const section = side.querySelector<HTMLElement>("[data-side-section]");
 
     const input = side.querySelector<HTMLInputElement>("[data-side-filter]")!;
     const empty = side.querySelector<HTMLElement>("[data-side-empty]")!;
@@ -73,6 +86,7 @@ const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پایدا�
         any ||= hits > 0;
       }
       empty.hidden = any;
+      if (section) section.hidden = !groups.some((g) => g.matches(".sidebar__group--cat") && !g.hidden);
       if (!q && side.hasAttribute("data-filtering")) {
         groups.forEach((g) => (g.open = was.get(g) ?? true));
         // رویداد toggle پس از همین تابع اجرا می‌شود؛ پرچم بعد از آن برداشته می‌شود

@@ -3,7 +3,7 @@ import {
   JALALI_MONTHS, WEEKDAYS, WEEKDAYS_SHORT,
   formatJalali, fromISODate, getIranHoliday, jalaliMonthLength, jalaliWeekday, parseJalali, toFaDigits, toGregorian, toISODate, toJalali,
 } from "@kashi-ui/persian";
-import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, returnFocus, lang, msg, setMessages, syncHidden, uid, keepInView } from "./base.js";
+import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, returnFocus, lang, msg, setMessages, syncHidden, uid, keepInView, focusLeft } from "./base.js";
 
 const sameDay = (a?: Date | null, b?: Date | null) =>
   !!a && !!b && a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
@@ -412,8 +412,7 @@ export class KashiDatePicker extends HTMLBase {
       }
     });
     pop.addEventListener("focusout", (e) => {
-      const next = e.relatedTarget as Node | null;
-      if (next && !this.contains(next)) this.close(false);
+      if (focusLeft(this, (e as FocusEvent).relatedTarget)) this.close(false);
     });
     pop.append(cal);
     wrap.append(pop);

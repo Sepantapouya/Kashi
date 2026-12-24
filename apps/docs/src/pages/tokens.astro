@@ -6,7 +6,7 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import * as tokens from "@kashi-ui/tokens";
 import { iconSvg } from "@kashi-ui/icons";
-import { nav } from "../data/nav";
+import { componentItems } from "../data/nav";
 
 const fa = (n: number) => n.toLocaleString("fa-IR");
 const { palette, space, radius, font, shadow, motion, zIndex, breakpoint, themes } = tokens as Record<string, any>;
@@ -15,9 +15,7 @@ const count = (o: object): number => Object.values(o).reduce((n: number, v) => n
 const paletteCount = count(palette);
 const scaleCount = count(space) + count(radius) + count(font) + count(shadow) + count(motion) + count(zIndex) + count(breakpoint);
 const semanticCount = Object.keys(themes.dark).length;
-const componentCount = nav
-  .filter((g) => g.title === "کامپوننت‌ها" || g.title === "فارسی")
-  .flatMap((g) => g.items)
+const componentCount = componentItems
   .filter((i) => !i.href.includes("utilities") && !i.href.includes("bank-logos")).length;
 
 // ── لایهٔ ۱: پالت. ردیف اول رنگ برند است (همان فیروزه‌ای، با تم‌ساز عوض می‌شود)

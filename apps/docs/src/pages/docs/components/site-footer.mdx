@@ -1,0 +1,52 @@
+---
+layout: ../../../layouts/Docs.astro
+title: پایین سایت
+description: "فوتر سایت با ستون پیوند، راه تماس، شبکه‌ها، نماد اعتماد و خط قوانین."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { FooterDemo } from "../../../components/demos-shop";
+
+```tsx
+import { SiteFooter } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<SiteFooter
+  brand="کارگاه کاشی"
+  description="کاشی دست‌ساز از سال ۱۳۷۲"
+  columns={[{ title: "خرید", links: [{ label: "همهٔ کالاها", href: "/products" }] }]}
+  phone="021-91001234" email="hello@example.ir" address="تهران، خیابان ولی‌عصر، پلاک ۱۲"
+  social={[{ label: "تلگرام", href: "https://t.me/…", icon: <Icon name="brand-telegram" /> }]}
+  trust={<EnamadLogo />}
+  copyright="© ۱۴۰۵ کارگاه کاشی"
+  legal={[{ label: "قوانین", href: "/terms" }]}
+/>`}>
+  <FooterDemo client:load />
+</Demo>
+
+- هر بخشی را که ندهید حذف می‌شود.
+- تلفن و ایمیل پیوند واقعی‌اند؛ تلفن با ارقام فارسی دیده و با ارقام انگلیسی گرفته می‌شود.
+- کد نماد اعتماد را از سایت خودش بگیرید و در `trust` بگذارید. کاشی تصویرش را ندارد، چون هر فروشگاه کد خودش را دارد.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["brand / description", "ReactNode", "", "نشان و معرفی کوتاه"],
+  ["columns", "{ title, links: { label, href, external }[] }[]", "[]", "ستون‌های پیوند"],
+  ["phone / email / address", "string / string / ReactNode", "", "راه تماس"],
+  ["social", "{ label, href, icon }[]", "[]", "شبکه‌ها؛ label برای صفحه‌خوان است"],
+  ["trust", "ReactNode", "", "نماد اعتماد و مجوزها"],
+  ["copyright", "ReactNode", "", "خط آخر"],
+  ["legal", "{ label, href }[]", "[]", "قوانین و حریم خصوصی"],
+  ["linkAs", "ElementType", '"a"', "کامپوننت پیوند مسیریاب"],
+  ["headingLevel", "2 تا 6", "2", "سطح عنوان ستون‌ها"],
+]} />
+
+متغیرهای CSS: `--k-footer-bg` و `--k-footer-max`.
+
+## دسترس‌پذیری
+
+- هر ستون یک `<nav>` نام‌دار است و راه تماس داخل `<address>`.
+- پیوندی که صفحهٔ تازه باز می‌کند این را به صفحه‌خوان می‌گوید.

@@ -20,7 +20,7 @@ after(() => client.close());
 test("instructions and the full tool list", async () => {
   assert.match(client.getInstructions(), /kashi_get_docs/);
   const { tools } = await client.listTools();
-  assert.deepEqual(tools.map((t) => t.name).sort(), ["kashi_create_theme", "kashi_get_docs", "kashi_get_icon", "kashi_get_tokens", "kashi_list_docs", "kashi_persian", "kashi_search_docs", "kashi_search_icons"]);
+  assert.deepEqual(tools.map((t) => t.name).sort(), ["kashi_create_theme", "kashi_get_docs", "kashi_get_icon", "kashi_get_tokens", "kashi_list_docs", "kashi_persian", "kashi_search_docs", "kashi_search_icons", "kashi_setup_project"]);
   for (const t of tools) assert.ok(t.description.length > 40, `${t.name} needs a useful description`);
 });
 
@@ -88,4 +88,14 @@ test("every docs page is a readable resource", async () => {
   const button = resources.find((r) => r.name === "components/button");
   const r = await client.readResource({ uri: button.uri });
   assert.match(r.contents[0].text, /# دکمه/);
+});
+
+test("kashi_setup_project: فایل‌ها با مسیر، هشدار کنتراست و خطای خوانا", async () => {
+  const r = await call("kashi_setup_project", { name: "لاله", brand: "#7c3aed", framework: "vue", agents: ["claude", "cursor"] });
+  for (const p of ["AGENTS.md", "DESIGN.md", "kashi-theme.css", "CLAUDE.md", ".mcp.json", ".cursor/mcp.json"]) assert.ok(r.text.includes(`### ${p}\n`), p);
+  assert.match(r.text, /--k-brand-500: #7c3aed/);
+  assert.match(r.text, /ادغام کنید/);
+  assert.match((await call("kashi_setup_project", { brand: "#ffe100" })).text, /کنتراست کافی ندارد/);
+  const bad = await call("kashi_setup_project", { brand: "red" });
+  assert.match(bad.text, /ساخت فایل‌ها ممکن نشد/);
 });

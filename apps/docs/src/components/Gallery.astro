@@ -7,32 +7,15 @@ import Header from "./Header.astro";
 import Footer from "./Footer.astro";
 import Card from "./GalleryCard.astro";
 import { nav } from "../data/nav";
+import { COMPONENT_CATEGORIES, PERSIAN_CATEGORIES } from "../data/categories";
 
 interface Props { mode?: "components" | "persian" }
 const { mode = "components" } = Astro.props;
 const fa = (n: number | string) => toFaDigits(n);
 const slugOf = (href: string) => href.split("/").filter(Boolean).pop()!;
 
-// دسته‌بندی بر اساس کاربرد
-const CATEGORIES: Record<"components" | "persian", { key: string; label: string; text?: string; slugs: string[] }[]> = {
-  components: [
-    { key: "form", label: "فرم و ورودی", text: "هر چیزی که کاربر با آن داده وارد می‌کند؛ با برچسب، راهنما و پیام خطای فارسی.", slugs: ["form", "button", "input", "select", "checkbox", "radio", "switch", "combobox", "tag-input", "file-upload", "data-import", "audio-recorder", "slider", "number-input", "segmented-control", "toggle-group", "button-group", "split-button", "fab", "wheel-picker", "info-label", "chips", "copy-button", "password-strength", "rating", "inline-edit", "color-picker", "multi-select", "cascader", "tree-select", "transfer-list", "search-suggest", "swatch-group", "rich-text", "signature-pad", "image-cropper"] },
-    { key: "ai", label: "گفتگو و هوش مصنوعی", text: "حباب پیام، کادر پیام با پیوست، متن کلمه‌به‌کلمه و بلوک کد؛ راست‌به‌چپ برای چت‌بات و دستیار فارسی.", slugs: ["chat", "chat-composer", "mention-input", "emoji-picker", "streaming-text", "code-block", "diff-viewer", "json-viewer"] },
-    { key: "work", label: "کار و همکاری", text: "کانبان، فهرست کشیدنی، برنامهٔ زمانی و گانت شمسی و مرکز اعلان‌ها؛ همه با کیبورد هم کار می‌کنند.", slugs: ["kanban", "sortable", "scheduler", "event-calendar", "date-time-picker", "gantt", "notifications"] },
-    { key: "data", label: "نمایش داده", text: "جدول، کارت آمار و خط زمانی برای داشبوردها و پنل‌های مدیریت.", slugs: ["charts", "table", "pivot-table", "org-chart", "filter-builder", "description-list", "list", "persona", "virtual-list", "infinite-scroll", "stat-card", "timeline", "card", "badge", "avatar", "tree-view", "result", "progress", "meter", "gauge", "activity-rings", "carousel", "gallery", "audio-player", "qr-code", "barcode", "barcode-scanner", "skeleton", "empty-state", "divider"] },
-    { key: "nav", label: "ناوبری", text: "تب، منو، صفحه‌بندی و کامند پالت، همه با پیمایش کامل کیبورد.", slugs: ["navbar", "navigation-bar", "link", "toolbar", "table-of-contents", "tabs", "side-nav", "breadcrumb", "pagination", "stepper", "command-palette", "dropdown-menu", "context-menu", "accordion", "splitter"] },
-    { key: "feedback", label: "بازخورد و پنجره", text: "پیام‌ها و پنجره‌هایی که فوکوس و صفحه‌خوان را درست مدیریت می‌کنند.", slugs: ["alert", "toast", "banner", "dialog", "drawer", "bottom-sheet", "popover", "hover-card", "tooltip", "tour"] },
-  ],
-  persian: [
-    { key: "input", label: "فیلدهای فارسی", text: "کد ملی، شناسهٔ شرکت، موبایل، تلفن، کارت، شبا، مبلغ، کد پستی، ساعت، پلاک، چک صیادی، کد اقتصادی، شمارهٔ مالیاتی، شناسهٔ قبض و پرداخت و متن؛ همه در یک کامپوننت با kind.", slugs: ["input", "province", "otp"] },
-    { key: "map", label: "نقشه و نشانی", text: "نقشهٔ ۳۱ استان ایران و فرم نشانی با فهرست بیش از ۱۲۰۰ شهر.", slugs: ["iran-map", "address"] },
-    { key: "date", label: "تاریخ و زمان", text: "تقویم جلالی دقیق برای سال‌های ۱۳۰۰ تا ۱۵۰۰، بدون کتابخانهٔ جانبی.", slugs: ["date-picker", "time-picker", "date-range", "month-picker", "appointment", "business-hours", "date-tile", "countdown", "activity-heatmap"] },
-    { key: "bank", label: "بانکی و مالی", text: "نمایش مبلغ، فیلتر بازهٔ قیمت، کارت بانکی با رنگ و لوگوی بانک، فاکتور رسمی و پیش‌فاکتور، رسید پرداخت و لوگوی ۴۰ بانک.", slugs: ["money", "price-range", "bank-card", "invoice", "receipt", "bank-logos"] },
-    { key: "text", label: "متن فارسی", text: "نیم‌فاصله، «ي» و «ك» عربی و صفحه‌کلید اشتباه؛ مشکلاتی که فقط متن فارسی دارد.", slugs: ["text-fix"] },
-  ],
-};
 const navItems = nav.flatMap((g) => g.items);
-const cats = CATEGORIES[mode].map((c) => ({ ...c, items: c.slugs.map((sl) => navItems.find((i) => slugOf(i.href) === sl)).filter(Boolean).map((i) => ({ ...i!, slug: slugOf(i!.href), cat: c.key })) }));
+const cats = (mode === "persian" ? PERSIAN_CATEGORIES : COMPONENT_CATEGORIES).map((c) => ({ ...c, items: c.slugs.map((sl) => navItems.find((i) => slugOf(i.href) === sl)).filter(Boolean).map((i) => ({ ...i!, slug: slugOf(i!.href), cat: c.key })) }));
 const items = cats.flatMap((c) => c.items);
 const total = items.length;
 const filters = [{ key: "all", label: "همه", count: total }, ...cats.map((c) => ({ key: c.key, label: c.label, count: c.items.length }))];

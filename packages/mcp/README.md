@@ -35,6 +35,7 @@ VS Code (`.vscode/mcp.json`):
 | `kashi_get_icon` | کد React یا SVG یک آیکون در هر شش سبک |
 | `kashi_get_tokens` | توکن‌های طراحی و متغیرهای تم |
 | `kashi_create_theme` | CSS تم برند از یک رنگ |
+| `kashi_setup_project` | فایل‌های `AGENTS.md`، `DESIGN.md`، CSS برند و تنظیم MCP برای دستیار پروژه |
 | `kashi_persian` | کد ملی، شبا، کارت، موبایل، تبدیل تاریخ شمسی، عدد به حروف |
 
 همهٔ صفحه‌ها به شکل resource هم در دسترس‌اند: `kashi://docs/{slug}`.

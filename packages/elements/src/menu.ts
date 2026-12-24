@@ -1,4 +1,4 @@
-import { HTMLBase, afterParse, define, emit, esc, ICONS, uid, keepInView, placeSubmenu, unplaceTip } from "./base.js";
+import { HTMLBase, afterParse, define, emit, esc, ICONS, uid, keepInView, placeSubmenu, unplaceTip, focusLeft } from "./base.js";
 import { cx, said } from "./parts.js";
 
 const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10.5 3.2 3L15 7"/></svg>';
@@ -178,8 +178,7 @@ export class KashiDropdownMenu extends HTMLBase {
     li.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") later(() => toggleSub(item, true), 120); });
     li.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") later(() => toggleSub(item, false), 220); });
     li.addEventListener("focusout", (e) => {
-      const next = e.relatedTarget as Node | null;
-      if (next && !li.contains(next)) toggleSub(item, false);
+      if (focusLeft(li, (e as FocusEvent).relatedTarget)) toggleSub(item, false);
     });
     // detail صفر یعنی Enter یا Space؛ آن وقت فوکوس هم به زیرمنو می‌رود
     item.addEventListener("click", (e) => {
@@ -344,8 +343,7 @@ export class KashiPopover extends HTMLBase {
       }
     });
     panel.addEventListener("focusout", (e) => {
-      const next = e.relatedTarget as Node | null;
-      if (next && !this.contains(next)) this.close(false);
+      if (focusLeft(this, (e as FocusEvent).relatedTarget)) this.close(false);
     });
   }
 

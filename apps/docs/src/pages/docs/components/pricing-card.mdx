@@ -1,0 +1,49 @@
+---
+layout: ../../../layouts/Docs.astro
+title: کارت قیمت
+description: "کارت قیمت طرح‌های اشتراک با امکانات، طرح پیشنهادی و طرح فعلی."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { PricingDemo } from "../../../components/demos-shop";
+
+```tsx
+import { PricingCard, PricingGrid } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<PricingGrid>
+  <PricingCard name="پایه" price={0} features={["۱ پروژه", { text: "پشتیبانی تلفنی", included: false }]} onSelect={start} />
+  <PricingCard name="حرفه‌ای" featured price={300000} period="ماهانه" features={[…]} onSelect={buy} />
+  <PricingCard name="سازمانی" price={null} features={[…]} href="/contact" />
+</PricingGrid>`}>
+  <PricingDemo client:load />
+</Demo>
+
+- `price={0}` «رایگان» و `price={null}` «تماس بگیرید» است.
+- مبلغی که واقعاً پرداخت می‌شود را در `priceNote` بنویسید، مثلاً «سالانه ۲٬۸۸۰٬۰۰۰ تومان».
+- مالیات اگر جداست همان‌جا بگویید.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["name / description", "string / ReactNode", "", "نام و توضیح طرح"],
+  ["price", "number | null", "", "قیمت"],
+  ["oldPrice", "number", "", "پیش از تخفیف"],
+  ["period / priceNote", "ReactNode", "", "کنار و زیر قیمت"],
+  ["unit / from", '"toman" | "rial"', '"toman"', "واحد نمایش و واحد عددها"],
+  ["features", "(string | { text, included })[]", "", "امکانات"],
+  ["featured / badge", "boolean / ReactNode", "", "طرح پیشنهادی و متن نشانش"],
+  ["current", "boolean", "false", "طرح فعلی کاربر؛ دکمه غیرفعال"],
+  ["onSelect / href / actionLabel", "", "", "دکمه یا پیوند"],
+  ["action", "ReactNode", "", "به‌جای دکمهٔ آماده"],
+  ["headingLevel", "2 تا 6", "3", "سطح عنوان"],
+]} />
+
+متغیرهای CSS: `--k-pricing-min` کمترین پهنا در PricingGrid و `--k-pricing-padding`.
+
+## دسترس‌پذیری
+
+- نام هر دکمه نام طرح را هم دارد: «انتخاب: حرفه‌ای».
+- امکانی که در طرح نیست «(ندارد)» خوانده می‌شود، نه فقط کم‌رنگ.

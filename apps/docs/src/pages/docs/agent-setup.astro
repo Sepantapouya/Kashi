@@ -1,0 +1,245 @@
+---
+import Docs from "../../layouts/Docs.astro";
+import CodeBlock from "../../components/CodeBlock.astro";
+import { AGENTS, agentKit } from "@kashi-ui/tokens";
+import { iconSvg } from "@kashi-ui/icons";
+
+// زبان راهنماها همان زبان صفحه است؛ نسخهٔ انگلیسی از همین فایل ساخته می‌شود
+const lang = Astro.url.pathname.startsWith("/en/") ? "en" : "fa";
+const kit = agentKit({ lang });
+const radii: [number, string][] = [[0, "تیز"], [0.5, "کم"], [1, "معمولی"], [1.5, "زیاد"], [2, "خیلی زیاد"]];
+const densities: [number, string][] = [[0.875, "جمع‌وجور"], [1, "معمولی"], [1.125, "جادار"]];
+const frameworks: [string, string][] = [["react", "React"], ["vue", "Vue"], ["svelte", "Svelte"], ["html", "HTML"]];
+const swatches: [string, string][] = [["#0fa89b", "فیروزه‌ای"], ["#2563eb", "آبی"], ["#7c3aed", "بنفش"], ["#db2777", "سرخابی"], ["#c2410c", "آجری"], ["#15803d", "سبز"]];
+const about: [string, string][] = [
+  ["AGENTS.md", "قاعده‌های کار: پیش از نوشتن چه بخواند، چه چیزی را حدس نزند و پیش از تمام شدن چه را بررسی کند. Codex، Cursor، Copilot و Gemini CLI همین را می‌خوانند."],
+  ["DESIGN.md", "تصمیم‌های ظاهری برند شما: طیف رنگ با نتیجهٔ کنتراست، فونت، گردی، چیدمان و لحن متن."],
+  ["kashi-theme.css", "تم برند. بعد از @kashi-ui/css وارد می‌شود و همهٔ کامپوننت‌ها از آن پیروی می‌کنند."],
+  ["CLAUDE.md", "برای Claude Code. فقط دو فایل اول را وارد می‌کند تا متن دو جا نباشد."],
+];
+const headings = [
+  { depth: 2, slug: "build", text: "بسازید" },
+  { depth: 2, slug: "files", text: "هر فایل برای چیست" },
+  { depth: 2, slug: "existing", text: "اگر این فایل‌ها را دارید" },
+  { depth: 2, slug: "mcp", text: "از داخل خود دستیار" },
+];
+---
+<Docs title="راه‌اندازی دستیار" description="رنگ برند، فونت و گردی را انتخاب کنید و AGENTS.md، DESIGN.md، CLAUDE.md و CSS برند را آماده بگیرید. همه‌چیز در مرورگر خودتان ساخته می‌شود." headings={headings}>
+  <p>دستیار هوش مصنوعی در هر گفتگوی تازه، برند شما را از یاد برده است. این فایل‌ها کنار کد می‌مانند و هر بار پیش از کار خوانده می‌شوند.</p>
+
+  <h2 id="build">بسازید</h2>
+  <div class="ag" id="ag" data-lang={lang}>
+    <form class="ag__form" id="ag-form">
+      <div class="k-field">
+        <label class="k-label" for="ag-name">نام پروژه</label>
+        <div class="k-input"><input class="k-input__control" id="ag-name" name="name" maxlength="60" placeholder="مثلاً فروشگاه لاله" autocomplete="off" /></div>
+      </div>
+
+      <div class="k-field">
+        <label class="k-label" for="ag-hex">رنگ برند</label>
+        <div class="k-input">
+          <input class="k-input__control" id="ag-hex" value="#0fa89b" dir="ltr" spellcheck="false" autocomplete="off" aria-describedby="ag-verdict" />
+          <input type="color" id="ag-color" class="ag__color" value="#0fa89b" aria-label="انتخاب رنگ برند از پالت" />
+        </div>
+        <div class="ag__swatches" role="group" aria-label="رنگ‌های نمونه">
+          {swatches.map(([c, n]) => <button type="button" class="ag__swatch" style={`--c: ${c}`} data-color={c} aria-label={n} title={n} aria-pressed={c === "#0fa89b" ? "true" : "false"} />)}
+        </div>
+        <p class="ag__verdict" id="ag-verdict" role="status"><span id="ag-verdict-text">متن و دکمه با این رنگ در هر دو تم خواناست.</span> <button type="button" class="k-btn k-btn--secondary k-btn--sm" id="ag-fix" hidden>نزدیک‌ترین رنگ خوانا: <bdi dir="ltr"></bdi></button></p>
+      </div>
+
+      <div class="k-field">
+        <label class="k-label" for="ag-font">فونت</label>
+        <div class="k-input"><input class="k-input__control" id="ag-font" name="font" maxlength="60" placeholder="فونت کاشی" autocomplete="off" aria-describedby="ag-font-hint" /></div>
+        <p class="k-hint" id="ag-font-hint">خالی یعنی فونت کاشی. برای فونت دیگر فقط نامش را بنویسید؛ فایلش را خودتان بارگذاری می‌کنید.</p>
+      </div>
+
+      <fieldset class="ag__set">
+        <legend class="k-label">گردی گوشه‌ها</legend>
+        <div class="k-segmented k-segmented--sm">
+          {radii.map(([v, l]) => <label class="k-segmented__item"><input type="radio" class="k-sr-only" name="radius" value={v} checked={v === 1} />{l}</label>)}
+        </div>
+      </fieldset>
+
+      <fieldset class="ag__set">
+        <legend class="k-label">تراکم</legend>
+        <div class="k-segmented k-segmented--sm">
+          {densities.map(([v, l]) => <label class="k-segmented__item"><input type="radio" class="k-sr-only" name="density" value={v} checked={v === 1} />{l}</label>)}
+        </div>
+      </fieldset>
+
+      <fieldset class="ag__set">
+        <legend class="k-label">فریم‌ورک</legend>
+        <div class="k-segmented k-segmented--sm" dir="ltr">
+          {frameworks.map(([v, l]) => <label class="k-segmented__item"><input type="radio" class="k-sr-only" name="framework" value={v} checked={v === "react"} />{l}</label>)}
+        </div>
+      </fieldset>
+
+      <fieldset class="ag__set ag__set--wide">
+        <legend class="k-label">دستیارها</legend>
+        <div class="ag__agents">
+          {Object.entries(AGENTS).map(([id, a]) => <label class="k-check"><input type="checkbox" class="k-checkbox" name="agent" value={id} checked={id === "claude"} /><span class="k-check__label" dir="ltr">{a.name}</span></label>)}
+        </div>
+      </fieldset>
+    </form>
+
+    <div class="ag__preview" role="group" aria-label="پیش‌نمایش تم">
+      <button type="button" class="k-btn k-btn--primary">ثبت سفارش</button>
+      <button type="button" class="k-btn k-btn--secondary">انصراف</button>
+      <span class="k-badge k-badge--brand">تازه</span>
+      <label class="k-check"><input type="checkbox" class="k-checkbox" checked /><span class="k-check__label">ارسال رایگان</span></label>
+      <span class="ag__note">تا وقتی در این صفحه‌اید، همهٔ صفحه با تم شماست.</span>
+    </div>
+
+    <div class="ag__out">
+      <div class="ag__bar">
+        <div class="ag__tabs" id="ag-tabs" role="tablist" aria-label="فایل‌ها" dir="ltr">
+          {kit.files.map((f, i) => <button type="button" role="tab" class="ag__tab" id={`ag-tab-${i}`} aria-controls="ag-panel" aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1}>{f.path}</button>)}
+        </div>
+      </div>
+      <div class="ag__panel" id="ag-panel" role="tabpanel" aria-labelledby="ag-tab-0">
+        <pre id="ag-code" tabindex="0">{kit.files[0].content}</pre>
+        <div class="ag__actions">
+          <button type="button" class="k-btn k-btn--secondary k-btn--sm" id="ag-copy" data-copy={kit.files[0].content}><Fragment set:html={iconSvg("copy", { size: 16 })} />کپی این فایل</button>
+          <button type="button" class="k-btn k-btn--primary k-btn--sm" id="ag-zip"><Fragment set:html={iconSvg("download", { size: 16 })} />دانلود همه (zip)</button>
+        </div>
+      </div>
+    </div>
+    <p class="ag__note">چیزی به سرور فرستاده نمی‌شود؛ فایل‌ها در مرورگر خودتان ساخته می‌شوند.</p>
+  </div>
+
+  <h2 id="files">هر فایل برای چیست</h2>
+  <dl class="ag-files">
+    {about.map(([f, t]) => <div><dt><code dir="ltr">{f}</code></dt><dd>{t}</dd></div>)}
+  </dl>
+  <p>برای هر دستیار، فایل تنظیم <a href="/docs/ai/">سرور MCP کاشی</a> هم ساخته می‌شود. Claude Code و Codex پیش از اجرای سرور یک پروژه، از شما اجازه می‌گیرند.</p>
+
+  <h2 id="existing">اگر این فایل‌ها را دارید</h2>
+  <p>zip را روی پروژه باز نکنید؛ فایل شما بازنویسی می‌شود. متن هر فایل را کپی و زیر متن خودتان بگذارید. در فایل‌های JSON فقط بخش <code dir="ltr">kashi</code> را کنار سرورهای دیگر اضافه کنید.</p>
+
+  <h2 id="mcp">از داخل خود دستیار</h2>
+  <p>اگر سرور MCP کاشی را وصل کرده‌اید، لازم نیست چیزی دانلود کنید. همین را بگویید:</p>
+  <CodeBlock code="با ابزار kashi_setup_project پروژه را راه‌اندازی کن. رنگ برند ‎#7c3aed، گوشه‌های گرد، React. اگر فایلی از قبل هست، ادغام کن." lang="text" />
+  <p>بعد از مدتی، <a href="/docs/health/">گزارش سلامت پروژه</a> می‌گوید چه چیزی از این قاعده‌ها عقب مانده است.</p>
+</Docs>
+
+<style>
+  .ag { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-4); margin-block: var(--k-space-5); }
+  .ag__form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--k-space-5); align-items: start; padding: var(--k-space-5); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-secondary); }
+  .ag__form p { margin: 0; }
+  .ag__verdict .k-btn[hidden] { display: none; }
+  .ag__color { flex: none; inline-size: 1.75rem; block-size: 1.75rem; padding: 0; border: 0; background: none; cursor: pointer; }
+  .ag__swatches { display: flex; flex-wrap: wrap; gap: var(--k-space-2); }
+  .ag__swatch { inline-size: 1.75rem; block-size: 1.75rem; padding: 0; border: 0; border-radius: var(--k-radius-full); background: var(--c); cursor: pointer; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.15); }
+  .ag__swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--k-bg-secondary), 0 0 0 4px var(--c); }
+  .ag__swatch:focus-visible { outline: 2px solid var(--k-text-primary); outline-offset: 2px; }
+  .ag__verdict { color: var(--k-text-tertiary); font-size: var(--k-text-xs); line-height: 1.9; }
+  .ag__verdict[data-fail] { color: var(--k-text-error); }
+  .ag__set { display: grid; gap: var(--k-space-2); min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .ag__set legend { padding: 0; margin-block-end: var(--k-space-2); }
+  .ag__set--wide { grid-column: 1 / -1; }
+  .ag__set .k-segmented { max-inline-size: 100%; }
+  .ag__agents { display: flex; flex-wrap: wrap; gap: var(--k-space-3) var(--k-space-5); }
+  .ag__preview { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-3); padding: var(--k-space-4) var(--k-space-5); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); }
+  .ag__note { margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+  .ag__out { overflow: clip; border: 1px solid var(--k-border-primary); border-radius: var(--k-radius-xl); background: var(--k-bg-primary); }
+  .ag__bar { border-block-end: 1px solid var(--k-border-secondary); background: var(--k-bg-secondary); }
+  .ag__tabs { display: flex; overflow-x: auto; scrollbar-width: thin; }
+  .ag__tab { flex: none; min-block-size: 2.75rem; padding-inline: var(--k-space-4); border: 0; border-block-end: 2px solid transparent; background: none; color: var(--k-text-secondary); font: 500 0.8125rem var(--k-font-mono); cursor: pointer; }
+  .ag__tab:hover { color: var(--k-text-primary); }
+  .ag__tab[aria-selected="true"] { border-block-end-color: var(--k-bg-brand); color: var(--k-text-primary); }
+  .ag__tab:focus-visible, .ag__panel pre:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: -2px; }
+  /* هر خط جهت خودش را از اولین حرفش می‌گیرد؛ متن فارسی راست‌چین و کد چپ‌چین */
+  .ag__panel pre { overflow: auto; max-block-size: 28rem; margin: 0; padding: var(--k-space-5); border: 0; border-radius: 0; background: none; color: var(--k-text-secondary); font: 0.8125rem/2 var(--k-font-mono); white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; text-align: start; }
+  .ag__actions { display: flex; flex-wrap: wrap; justify-content: end; gap: var(--k-space-2); padding: var(--k-space-3); border-block-start: 1px solid var(--k-border-secondary); }
+  .ag-files { display: grid; gap: var(--k-space-4); margin-block: var(--k-space-4); }
+  .ag-files dd { margin: var(--k-space-1) 0 0; color: var(--k-text-secondary); }
+</style>
+
+<script>
+  import { agentKit, createTheme, suggestBrand, checkContrast, type AgentId, type AgentKitOptions } from "@kashi-ui/tokens";
+  import { zip } from "../../lib/zip";
+
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>("ag-form"), hex = $<HTMLInputElement>("ag-hex"), color = $<HTMLInputElement>("ag-color");
+  const tabs = $("ag-tabs"), code = $("ag-code"), copy = $<HTMLButtonElement>("ag-copy"), fix = $<HTMLButtonElement>("ag-fix"), verdict = $("ag-verdict"), verdictText = $("ag-verdict-text");
+  const lang = $("ag").dataset.lang as "fa" | "en";
+  const style = document.head.appendChild(document.createElement("style"));
+  const HEX = /^#[0-9a-f]{6}$/i;
+  let brand = color.value, current = "AGENTS.md", files = agentKit({ lang }).files;
+
+  const options = (): AgentKitOptions => {
+    const d = new FormData(form);
+    return {
+      lang, brand, name: String(d.get("name")), fontFamily: String(d.get("font")).trim() || undefined,
+      radius: Number(d.get("radius")), density: Number(d.get("density")),
+      framework: d.get("framework") as AgentKitOptions["framework"], agents: d.getAll("agent") as AgentId[],
+    };
+  };
+
+  function show(path: string, focus = false) {
+    const i = Math.max(0, files.findIndex((f) => f.path === path));
+    current = files[i].path;
+    [...tabs.children].forEach((t, j) => {
+      t.setAttribute("aria-selected", String(i === j));
+      (t as HTMLElement).tabIndex = i === j ? 0 : -1;
+      if (i === j && focus) (t as HTMLElement).focus();
+    });
+    $("ag-panel").setAttribute("aria-labelledby", `ag-tab-${i}`);
+    if (code.textContent !== files[i].content) code.textContent = files[i].content;
+    copy.dataset.copy = files[i].content;
+  }
+
+  function render() {
+    const o = options();
+    files = agentKit(o).files;
+    const paths = files.map((f) => f.path);
+    if (paths.join() !== [...tabs.children].map((t) => t.textContent).join()) {
+      tabs.replaceChildren(...paths.map((p, i) => {
+        const t = document.createElement("button");
+        Object.assign(t, { type: "button", id: `ag-tab-${i}`, className: tabs.children[0].className, textContent: p });
+        t.setAttribute("role", "tab");
+        t.setAttribute("aria-controls", "ag-panel");
+        // ویژگی scoped استایل Astro
+        for (const a of tabs.children[0].attributes) if (a.name.startsWith("data-astro")) t.setAttribute(a.name, a.value);
+        return t;
+      }));
+    }
+    show(current);
+    style.textContent = createTheme({ brand: brand === "#0fa89b" ? undefined : brand, radius: o.radius, density: o.density, fontFamily: o.fontFamily?.replace(/[^\p{L}\p{N} _-]/gu, "") || undefined });
+    for (const b of document.querySelectorAll<HTMLElement>(".ag__swatch")) b.setAttribute("aria-pressed", String(b.dataset.color === brand));
+    const valid = HEX.test(hex.value), pass = checkContrast({ brand }).pass, better = pass ? null : suggestBrand(brand);
+    verdict.toggleAttribute("data-fail", !valid || !pass);
+    hex.toggleAttribute("aria-invalid", !valid);
+    if (!valid) hex.setAttribute("aria-invalid", "true");
+    const message = !valid ? "کد رنگ شش‌رقمی بنویسید." : pass ? "متن و دکمه با این رنگ در هر دو تم خواناست." : "این رنگ برای متن یا دکمه کنتراست کافی ندارد.";
+    if (verdictText.textContent !== message) verdictText.textContent = message;
+    fix.hidden = !valid || !better;
+    if (better) { fix.querySelector("bdi")!.textContent = better; fix.dataset.color = better; }
+  }
+
+  const setBrand = (c: string) => { brand = color.value = hex.value = c.toLowerCase(); render(); };
+  color.addEventListener("input", () => setBrand(color.value));
+  hex.addEventListener("input", () => { if (HEX.test(hex.value)) brand = color.value = hex.value.toLowerCase(); render(); });
+  form.addEventListener("click", (e) => { const b = (e.target as HTMLElement).closest<HTMLElement>("[data-color]"); if (b) setBrand(b.dataset.color!); });
+  form.addEventListener("input", (e) => { if (e.target !== hex && e.target !== color) render(); });
+  form.addEventListener("submit", (e) => e.preventDefault());
+  tabs.addEventListener("click", (e) => { const t = (e.target as HTMLElement).closest('[role="tab"]'); if (t) show(t.textContent!); });
+  // نوار فایل‌ها همیشه چپ‌به‌راست است (نام فایل)، پس فلش راست یعنی بعدی
+  tabs.addEventListener("keydown", (e) => {
+    const n = files.length, i = files.findIndex((f) => f.path === current);
+    const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: n - 1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    show(files[(next + n) % n].path, true);
+  });
+  $("ag-zip").addEventListener("click", () => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(zip(files));
+    a.download = "kashi-agent-setup.zip";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  });
+  // مرورگر با «برگشت» مقدار فیلدها را نگه می‌دارد
+  if (HEX.test(hex.value)) brand = color.value = hex.value.toLowerCase();
+  render();
+</script>

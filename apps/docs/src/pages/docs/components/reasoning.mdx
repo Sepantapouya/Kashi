@@ -1,0 +1,58 @@
+---
+layout: ../../../layouts/Docs.astro
+title: مراحل فکر کردن
+description: "نمایش مراحل فکر کردن دستیار هوش مصنوعی؛ هنگام کار باز است و پس از پاسخ خودش جمع می‌شود."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { ReasoningDemo } from "../../../components/demos-ai";
+
+```tsx
+import { Reasoning } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<Reasoning
+  thinking={isThinking}
+  seconds={6}
+  steps={[
+    { title: "خواندن سفارش ۱۲۴۸", detail: "سه کالا، ارسال به شیراز" },
+    { title: "پیدا کردن قانون بازگشت", status: "running" },
+    { title: "نوشتن پاسخ", status: "pending" },
+  ]}
+/>`}>
+  <ReasoningDemo client:load />
+</Demo>
+
+- تا وقتی `thinking` روشن است بخش باز می‌ماند. با خاموش شدنش جمع می‌شود و «۶ ثانیه فکر کرد» می‌ماند.
+- اگر کاربر خودش بازش کرده باشد، دیگر خودش بسته نمی‌شود.
+- `seconds` را شما می‌دهید؛ کاشی زمان را حدس نمی‌زند.
+
+## متن آزاد
+
+اگر مدل به‌جای مرحله متن پیوسته می‌دهد، آن را درون کامپوننت بگذارید:
+
+```tsx
+<Reasoning thinking={!done} seconds={seconds}>
+  <StreamingText text={thoughts} streaming={!done} />
+</Reasoning>
+```
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["steps", "{ title, detail, status }[]", "[]", "مراحل؛ status یکی از pending، running، done و error"],
+  ["thinking", "boolean", "false", "هنوز در حال فکر کردن است"],
+  ["seconds", "number", "", "زمان فکر کردن، برای عنوان"],
+  ["title", "ReactNode", "", "عنوان دلخواه"],
+  ["open / defaultOpen", "boolean", "", "باز بودن دست شما باشد"],
+  ["onOpenChange", "(open: boolean) => void", "", "کاربر باز یا بست"],
+  ["children", "ReactNode", "", "متن آزاد، پیش از مراحل"],
+]} />
+
+## دسترس‌پذیری
+
+- عنوان یک دکمهٔ واقعی با `aria-expanded` است.
+- برای صفحه‌خوان فقط شروع و پایان فکر کردن اعلام می‌شود، نه هر مرحله؛ وگرنه حرف کاربر را می‌برید.
+- وضعیت مرحله‌ای که تمام نشده با متن هم گفته می‌شود، نه فقط با رنگ و شکل.

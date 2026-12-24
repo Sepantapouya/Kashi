@@ -11,6 +11,9 @@ import { BarChartDemo, BarListDemo, BottomSheetDemo, CarouselDemo, CommandDemo, 
 import { ic, P } from "./demos-mobile";
 import { AudioPlayer, AudioRecorder, Barcode, BarcodeScanner, DataImport, OrgChart, PivotTable, type AudioPlayerProps, type ImportField, type OrgNode } from "@kashi-ui/react";
 import { SALES, useMelody, WAVE, wavePath } from "./demos-records";
+import { AnnouncementBar, ApprovalCard, Citation, MessageFeedback, PricingCard, ProductCard, Reasoning, SiteFooter, Sources, Testimonial, ToolCall, type ProductCardProps } from "@kashi-ui/react";
+import { SOURCES, STEPS as THOUGHTS } from "./demos-ai";
+import { COLUMNS, FooterDemo, PLANS } from "./demos-shop";
 import { ActivityRings, DateWheelPicker, Fab, FabMenu, Gauge, InfoLabel, Link, List, ListItem, NavigationBar, Persona, SplitButton, SubMenu, TimeWheelPicker, WheelPicker } from "@kashi-ui/react";
 import { GalleryDemo, GalleryMaxDemo, KanbanDemo, RichTextDemo, SchedulerDemo, SortableDemo } from "./demos-extra";
 
@@ -1306,6 +1309,88 @@ FIXTURES.link = {
     inline: <p style={{ margin: 0 }}>متن <Link href="#">شرایط استفاده</Link> را بخوانید.</p>,
     standalone: alone(), hover: alone(), focus: alone(), external: alone({ external: true }), disabled: alone({ disabled: true }),
   },
+  motion: {},
+};
+
+// ---- دستیار هوش مصنوعی و فروشگاه
+const later = (ms: number) => () => new Promise<void>((r) => setTimeout(r, ms));
+FIXTURES.reasoning = {
+  anatomy: wide(<Reasoning steps={THOUGHTS} seconds={6} defaultOpen />, "24rem"),
+  states: {
+    thinking: wide(<Reasoning thinking steps={[THOUGHTS[0], { ...THOUGHTS[1], status: "running" }, { ...THOUGHTS[2], status: "pending" }]} />, "20rem"), done: wide(<Reasoning steps={THOUGHTS} seconds={6} />, "20rem"),
+    open: wide(<Reasoning steps={THOUGHTS} seconds={6} defaultOpen />, "20rem"), error: wide(<Reasoning defaultOpen seconds={72} steps={[THOUGHTS[0], { title: "پیدا کردن قانون بازگشت", status: "error", detail: "صفحه باز نشد." }]} />, "20rem"), focus: wide(<Reasoning steps={THOUGHTS} seconds={6} />, "20rem"),
+  },
+  motion: { toggle: wide(<Reasoning steps={THOUGHTS} seconds={6} />, "24rem") },
+};
+const six = [...SOURCES, ...SOURCES];
+FIXTURES.sources = {
+  anatomy: wide(<><p style={{ margin: "0 0 1rem" }}>تا ۷ روز می‌توانید برگردانید<Citation index={1} source={SOURCES[0]} />.</p><Sources items={SOURCES} /></>, "34rem"),
+  states: { cards: wide(<Sources items={SOURCES} />, "30rem"), list: wide(<Sources items={SOURCES} layout="list" />, "26rem"), more: wide(<Sources items={six} max={3} />, "30rem"), focus: wide(<Sources items={SOURCES.slice(0, 2)} />, "22rem") },
+  motion: {},
+};
+const TOOL = { name: "جستجوی سفارش", tool: "find_order", input: { order: 1248 }, output: { status: "delivered", items: 3 }, seconds: 0.8 };
+FIXTURES["tool-call"] = {
+  anatomy: wide(<ToolCall {...TOOL} defaultOpen />, "30rem"),
+  states: {
+    waiting: wide(<ToolCall name="ثبت بازگشت" status="waiting" />, "24rem"), running: wide(<ToolCall name="ثبت بازگشت" status="running" onCancel={() => {}} />, "24rem"), done: wide(<ToolCall {...TOOL} />, "26rem"),
+    error: wide(<ToolCall name="ثبت بازگشت" status="error" error="سرویس انبار جواب نداد." onRetry={() => {}} />, "26rem"), focus: wide(<ToolCall {...TOOL} />, "26rem"),
+  },
+  motion: { toggle: wide(<ToolCall {...TOOL} />, "30rem") },
+};
+const ASK = { title: "ارسال ایمیل به سارا امینی", details: [["گیرنده", "sara@example.ir"], ["موضوع", "بازگشت سفارش ۱۲۴۸"]] as [string, string][] };
+FIXTURES["approval-card"] = {
+  anatomy: wide(<ApprovalCard {...ASK} description="پاسخ درخواست بازگشت" rememberable />, "30rem"),
+  states: {
+    pending: wide(<ApprovalCard {...ASK} />, "24rem"), danger: wide(<ApprovalCard tone="danger" title="حذف پروندهٔ مشتری" description="برگشت‌پذیر نیست." approveLabel="حذف شود" />, "24rem"), approved: wide(<ApprovalCard {...ASK} status="approved" />, "24rem"),
+    rejected: wide(<ApprovalCard {...ASK} status="rejected" />, "24rem"), expired: wide(<ApprovalCard {...ASK} status="expired" />, "24rem"), focus: wide(<ApprovalCard title={ASK.title} />, "24rem"),
+  },
+  motion: { approve: wide(<ApprovalCard {...ASK} onApprove={later(700)} />, "30rem") },
+};
+function FeedbackOpen() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => { ref.current?.querySelector<HTMLElement>("[data-vote=down]")?.click(); setTimeout(() => (document.activeElement as HTMLElement | null)?.blur(), 60); }, []);
+  return <div ref={ref} style={{ inlineSize: "26rem" }}><MessageFeedback onSubmit={() => {}} /></div>;
+}
+FIXTURES["message-feedback"] = {
+  anatomy: <MessageFeedback />,
+  states: { default: <MessageFeedback />, up: <MessageFeedback defaultValue="up" />, form: <FeedbackOpen />, focus: <MessageFeedback /> },
+  motion: { reason: wide(<MessageFeedback onSubmit={later(500)} />, "28rem") },
+};
+const TILE: ProductCardProps = { title: "کاشی هفت‌رنگ، طرح شمسه", href: "#p", image: "/demo/tile-1.svg", price: 480000 };
+FIXTURES["product-card"] = {
+  anatomy: wide(<ProductCard {...TILE} oldPrice={640000} rating={4.7} reviews={128} onAdd={() => {}} onFavoriteChange={() => {}} />, "16rem"),
+  states: {
+    sale: wide(<ProductCard {...TILE} oldPrice={640000} onAdd={() => {}} />, "14rem"), low: wide(<ProductCard {...TILE} stock={2} onAdd={() => {}} />, "14rem"), out: wide(<ProductCard {...TILE} stock={0} onAdd={() => {}} />, "14rem"),
+    ask: wide(<ProductCard {...TILE} price={null} note="ساخت در ۳ هفته" />, "14rem"), row: wide(<ProductCard {...TILE} layout="horizontal" oldPrice={640000} subtitle="۲ عدد" />, "24rem"), focus: wide(<ProductCard {...TILE} />, "14rem"),
+  },
+  motion: { add: wide(<ProductCard {...TILE} oldPrice={640000} onAdd={later(800)} />, "15rem") },
+};
+FIXTURES["pricing-card"] = {
+  anatomy: wide(<PricingCard onSelect={() => {}} {...PLANS[1]} price={300000} period="ماهانه" />, "20rem"),
+  states: {
+    default: wide(<PricingCard onSelect={() => {}} {...PLANS[1]} featured={false} price={300000} period="ماهانه" />, "17rem"), featured: wide(<PricingCard onSelect={() => {}} {...PLANS[1]} price={240000} oldPrice={300000} period="ماهانه" />, "17rem"), free: wide(<PricingCard onSelect={() => {}} {...PLANS[0]} price={0} />, "17rem"),
+    ask: wide(<PricingCard onSelect={() => {}} {...PLANS[2]} price={null} />, "17rem"), current: wide(<PricingCard onSelect={() => {}} {...PLANS[1]} featured={false} current price={300000} period="ماهانه" />, "17rem"), focus: wide(<PricingCard onSelect={() => {}} {...PLANS[1]} featured={false} price={300000} period="ماهانه" />, "17rem"),
+  },
+  motion: {},
+};
+const quote = (p: object) => <Testimonial name="نرگس کریمی" role="مدیر یک فروشگاه پوشاک" {...p}>ثبت سفارش از ده دقیقه به دو دقیقه رسید.</Testimonial>;
+FIXTURES.testimonial = {
+  anatomy: wide(quote({ rating: 5 }), "24rem"),
+  states: { card: wide(quote({ rating: 4.5 }), "20rem"), plain: wide(quote({ variant: "plain" }), "20rem"), large: wide(quote({ variant: "large" }), "30rem") },
+  motion: {},
+};
+const NEWS = ["ارسال رایگان برای خرید بالای ۵۰۰ هزار تومان", "مجموعهٔ زمستان رسید"];
+FIXTURES["announcement-bar"] = {
+  anatomy: wide(<AnnouncementBar items={NEWS} interval={0} />, "40rem"),
+  states: {
+    brand: wide(<AnnouncementBar items={NEWS[1]} />, "28rem"), dark: wide(<AnnouncementBar tone="dark" items="تخفیف یلدا" action={<a href="#sale">خرید</a>} />, "28rem"), subtle: wide(<AnnouncementBar tone="subtle" items={NEWS[1]} />, "28rem"),
+    many: wide(<AnnouncementBar items={NEWS} />, "38rem"), focus: wide(<AnnouncementBar items={NEWS[1]} />, "28rem"),
+  },
+  motion: { turn: wide(<AnnouncementBar items={NEWS} />, "34rem") },
+};
+FIXTURES["site-footer"] = {
+  anatomy: wide(<FooterDemo />, "44rem"),
+  states: { full: wide(<FooterDemo />, "44rem"), simple: wide(<SiteFooter brand="کارگاه کاشی" copyright="© ۱۴۰۵" legal={[{ label: "قوانین", href: "#t" }]} />, "28rem"), narrow: wide(<SiteFooter brand="کارگاه کاشی" columns={COLUMNS} phone="021-91001234" copyright="© ۱۴۰۵" />, "20rem") },
   motion: {},
 };
 

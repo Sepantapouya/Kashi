@@ -90,15 +90,17 @@ const dtcgFiles = writeDtcg(t, "dist/dtcg");
 copyFileSync("src/tokens.js", "dist/tokens.js");
 copyFileSync("src/theme.js", "dist/theme.js");
 copyFileSync("src/contrast.js", "dist/contrast.js");
+copyFileSync("src/agent.js", "dist/agent.js");
 writeFileSync(
   "dist/index.js",
   'export * from "./tokens.js";\nexport { createTheme, brandScale, fontFace, fontStack, FALLBACK_SANS } from "./theme.js";\n' +
-    'export { checkContrast, suggestBrand, brandHexScale, contrastRatio, CONTRAST_PAIRS, HIGH_CONTRAST_PAIRS, CHART_PAIRS } from "./contrast.js";\n',
+    'export { checkContrast, suggestBrand, brandHexScale, contrastRatio, CONTRAST_PAIRS, HIGH_CONTRAST_PAIRS, CHART_PAIRS } from "./contrast.js";\n' +
+    'export { agentKit, AGENTS } from "./agent.js";\n',
 );
 writeFileSync(
   "dist/index.d.ts",
   Object.keys(t)
     .map((name) => `export declare const ${name}: ${JSON.stringify(t[name], null, 2)};`)
-    .join("\n\n") + "\n\n" + readFileSync("src/theme.d.ts", "utf8") + readFileSync("src/contrast.d.ts", "utf8"),
+    .join("\n\n") + "\n\n" + readFileSync("src/theme.d.ts", "utf8") + readFileSync("src/contrast.d.ts", "utf8") + readFileSync("src/agent.d.ts", "utf8"),
 );
 console.log(`tokens: ${primitives.length} primitives, ${Object.keys(t.themes.dark).length} semantic, ${dtcgFiles.length} DTCG files`);

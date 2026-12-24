@@ -13,8 +13,8 @@ export const GROUPS = {
   },
   pay: {
     label: "Kashi: payment and shop|کاشی: پرداخت و فروشگاه",
-    help: "Amount, receipt, invoice, bank card, price range and countdown|مبلغ، رسید، فاکتور، کارت بانکی، بازهٔ قیمت و شمارش معکوس",
-    items: "price money receipt invoice bank-card price-range countdown swatch-group qr-code result",
+    help: "Amount, receipt, invoice, product and pricing cards, announcement bar and footer|مبلغ، رسید، فاکتور، کارت محصول و قیمت، نوار اعلان و پایین سایت",
+    items: "price money receipt invoice bank-card price-range countdown swatch-group qr-code result product-card pricing-card testimonial announcement-bar site-footer",
   },
   date: {
     label: "Kashi: date and time|کاشی: تاریخ و زمان",
@@ -39,13 +39,58 @@ export const GROUPS = {
   work: {
     label: "Kashi: work and chat|کاشی: کار و گفتگو",
     help: "Kanban, Gantt, chat, notifications and code|کانبان، گانت، گفتگو، اعلان‌ها و کد",
-    items: "barcode barcode-scanner audio-player audio-recorder kanban gantt sortable chat chat-message typing-indicator chat-composer streaming-text notification-list notification-center code-block diff-viewer json-viewer",
+    items: "barcode barcode-scanner audio-player audio-recorder kanban gantt sortable chat chat-message typing-indicator chat-composer streaming-text reasoning sources citation tool-call approval-card message-feedback notification-list notification-center code-block diff-viewer json-viewer",
   },
 };
 
 // ---------- برچسب ویژگی‌ها ----------
 
 const LABELS = `
+thinking=Still thinking|در حال فکر کردن
+id-prefix=ID prefix of each source|پیشوند شناسهٔ هر منبع
+index=Number|شماره
+url=Address of the source|نشانی منبع
+site=Site name|نام سایت
+tool=Technical name|نام فنی
+input=Input|ورودی
+output=Result|نتیجه
+cancelable=Stop button|دکمهٔ توقف
+details=Details|جزئیات
+rememberable=“Do not ask again” box|تیک «دیگر نپرس»
+approve-label=Text of the allow button|متن دکمهٔ اجازه
+reject-label=Text of the decline button|متن دکمهٔ رد
+remember-label=Text of the “do not ask again” box|متن تیک «دیگر نپرس»
+reasons=Reasons|دلیل‌ها
+comment=Comment box|کادر توضیح
+quick=Only the two buttons|فقط دو دکمه
+image=Image|تصویر
+image-alt=Image description|توضیح تصویر
+ratio=Image ratio|نسبت تصویر
+price=Price (toman)|قیمت (تومان)
+old-price=Price before discount|قیمت پیش از تخفیف
+rating=Rating (0 to 5)|امتیاز (۰ تا ۵)
+reviews=Number of reviews|تعداد نظر
+badge=Badge text|متن نشان
+stock=Items in stock|موجودی
+low-stock=Show “only a few left” from|مرز «فقط چند عدد مانده»
+subtitle=Line under the name|خط زیر نام
+note=Line under the price|خط زیر قیمت
+favoritable=Favorite button|دکمهٔ علاقه‌مندی
+favorite=Marked as favorite|در علاقه‌مندی‌ها
+period=Period, like “monthly”|دوره، مثل «ماهانه»
+price-note=Line under the price|خط زیر قیمت
+features=Features|امکانات
+featured=Recommended plan|طرح پیشنهادی
+action-label=Button text|متن دکمه
+job=Role and company|سمت و شرکت
+avatar=Photo address|نشانی عکس
+interval=Seconds for each message|ثانیهٔ نمایش هر پیام
+until=Offer ends at|پایان پیشنهاد
+phone=Phone|تلفن
+email=Email|ایمیل
+address=Address|نشانی
+copyright=Copyright line|خط حق نشر
+legal=Links of the last line|پیوندهای خط آخر
 group-by=Group rows by column|گروه‌بندی بر اساس ستون
 groups-collapsed=Groups start closed|گروه‌ها بسته شروع شوند
 file-name=File name|نام فایل

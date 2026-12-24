@@ -1464,6 +1464,177 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     ],
     api: [["kashi-scan", "با { value, format }"], ["element.start() / element.stop()", "روشن و خاموش کردن دوربین"], ["element.detect", "خوانندهٔ اضافه برای QR در Safari و Firefox"]],
   },
+  "/docs/components/reasoning/": {
+    tags: ["kashi-reasoning"],
+    module: "ai",
+    html: `<kashi-reasoning open seconds="6" steps='[{"title":"خواندن سفارش ۱۲۴۸","detail":"سه کالا، ارسال به شیراز"},{"title":"پیدا کردن قانون بازگشت"},{"title":"نوشتن پاسخ","status":"running"}]'></kashi-reasoning>`,
+    note: "متن آزاد مدل را درون عنصر بگذارید؛ پیش از مراحل می‌آید.",
+    attrs: [
+      ["steps", "JSON", "[]", "[{ title, detail, status }]؛ status: pending، running، done، error"],
+      ["thinking", "بولی", "", "در حال فکر کردن؛ باز می‌ماند"],
+      ["seconds", "عدد", "", "زمان فکر کردن"],
+      ["heading", "متن", "", "عنوان دلخواه"],
+      ["open", "بولی", "", "باز یا open=\"false\" بسته"],
+    ],
+    api: [["kashi-toggle", "با { open }"], ["element.steps", "همان مراحل با JavaScript"]],
+  },
+  "/docs/components/sources/": {
+    tags: ["kashi-sources", "kashi-citation"],
+    module: "ai",
+    html: `<p>تا ۷ روز می‌توانید برگردانید<kashi-citation index="1" heading="شرایط بازگشت کالا" url="https://shop.example.ir/returns"></kashi-citation></p>
+<kashi-sources items='[{"title":"شرایط بازگشت کالا","url":"https://shop.example.ir/returns"},{"title":"زمان برگشت پول","url":"https://help.example.com/refund"}]'></kashi-sources>`,
+    note: "نشانی ناامن مثل `javascript:` پیوند نمی‌شود.",
+    attrs: [
+      ["items", "JSON", "[]", "[{ title, url, snippet, site, meta }]"],
+      ["max", "عدد", "4", "بیشتر از این پشت دکمه می‌رود"],
+      ["layout", "cards | list", "cards", ""],
+      ["label", "متن", "منابع", "عنوان"],
+      ["id-prefix", "متن", "", "پیشوند شناسهٔ هر منبع"],
+      ["index / heading / url / site / href", "", "", "ویژگی‌های kashi-citation"],
+    ],
+    api: [["element.items", "همان منابع با JavaScript"]],
+  },
+  "/docs/components/tool-call/": {
+    tags: ["kashi-tool-call"],
+    module: "ai",
+    html: `<kashi-tool-call name="جستجوی سفارش" tool="find_order" seconds="0.8" input='{"order":1248}' output="سفارش پیدا شد: ارسال به شیراز"></kashi-tool-call>
+<kashi-tool-call name="ثبت درخواست بازگشت" status="error" error="سرویس انبار جواب نداد." retry></kashi-tool-call>`,
+    attrs: [
+      ["name", "متن", "", "نامی که کاربر می‌فهمد"],
+      ["tool", "متن", "", "نام فنی"],
+      ["status", "waiting | running | done | error", "done", ""],
+      ["input / output", "متن", "", "ورودی و نتیجه"],
+      ["error", "متن", "", "پیام خطا"],
+      ["seconds", "عدد", "", "زمان اجرا"],
+      ["open", "بولی", "", "جزئیات باز"],
+      ["retry / cancelable", "بولی", "", "دکمهٔ «اجرای دوباره» و «توقف»"],
+    ],
+    api: [["kashi-retry / kashi-cancel", "دکمه‌ها"], ["kashi-toggle", "با { open }"], ["element.input / element.output", "متن یا شیء"]],
+  },
+  "/docs/components/approval-card/": {
+    tags: ["kashi-approval-card"],
+    module: "ai",
+    html: `<kashi-approval-card heading="ارسال ایمیل به سارا امینی" rememberable details='[["گیرنده","sara@example.ir"],["موضوع","بازگشت سفارش ۱۲۴۸"]]'>
+  <p>سلام سارا، درخواست شما ثبت شد.</p>
+</kashi-approval-card>`,
+    attrs: [
+      ["heading / description", "متن", "", ""],
+      ["details", "JSON", "[]", "[[\"عنوان\", \"مقدار\"]]"],
+      ["tone", "neutral | danger", "neutral", "کار برگشت‌ناپذیر"],
+      ["status", "pending | approved | rejected | expired", "", "نتیجه از بیرون"],
+      ["rememberable", "بولی", "", "تیک «دیگر نپرس»"],
+      ["approve-label / reject-label / remember-label", "متن", "", ""],
+      ["heading-level", "1 تا 6", "3", ""],
+    ],
+    api: [["kashi-approve", "با { remember }"], ["kashi-reject", "رد"], ["element.onApprove / element.onReject", "تابعی که می‌تواند Promise بدهد"], ["element.details", "همان جزئیات با JavaScript"]],
+  },
+  "/docs/components/message-feedback/": {
+    tags: ["kashi-message-feedback"],
+    module: "ai",
+    html: `<kashi-message-feedback></kashi-message-feedback>`,
+    attrs: [
+      ["label", "متن", "این پاسخ به کارتان آمد؟", "پرسش"],
+      ["value", "up | down", "", "رأی قبلی"],
+      ["reasons", "JSON", "", "دلیل‌های دلخواه؛ [] بدون دلیل"],
+      ["comment", "false", "", "بدون کادر توضیح"],
+      ["quick", "بولی", "", "فقط رأی، بدون فرم"],
+    ],
+    api: [["kashi-change", "با { value }"], ["kashi-submit", "با { value, reasons, comment }"], ["element.onSubmit", "تابع ارسال؛ خطا نوشته را نگه می‌دارد"]],
+  },
+  "/docs/components/product-card/": {
+    tags: ["kashi-product-card"],
+    module: "shop",
+    html: `<div class="k-product-grid">
+  <kashi-product-card heading="کاشی هفت‌رنگ، طرح شمسه" href="#product" image="/demo/tile-1.svg" price="480000" old-price="640000" rating="4.7" reviews="128" addable favoritable></kashi-product-card>
+  <kashi-product-card heading="کاشی لعاب فیروزه‌ای" href="#product" image="/demo/tile-2.svg" price="320000" stock="2" addable></kashi-product-card>
+</div>`,
+    attrs: [
+      ["heading / href", "متن", "", "نام و صفحهٔ کالا"],
+      ["image / image-alt / ratio", "متن", "ratio: 1 / 1", "عکس"],
+      ["price / old-price", "عدد", "", "تومان؛ بدون price «تماس بگیرید»"],
+      ["unit / from", "toman | rial", "toman", "واحد نمایش و واحد عددها"],
+      ["rating / reviews", "عدد", "", ""],
+      ["badge / subtitle / note", "متن", "", ""],
+      ["stock / low-stock", "عدد", "low-stock: 3", "۰ ناموجود"],
+      ["addable / add-label", "بولی / متن", "", "افزودن به سبد"],
+      ["favoritable / favorite", "بولی", "", "قلب و روشن بودنش"],
+      ["layout", "vertical | horizontal", "vertical", ""],
+      ["heading-level", "1 تا 6", "3", ""],
+    ],
+    api: [["kashi-add", "افزودن به سبد"], ["kashi-favorite", "با { favorite }"], ["element.onAdd", "تابعی که می‌تواند Promise بدهد"]],
+  },
+  "/docs/components/pricing-card/": {
+    tags: ["kashi-pricing-card"],
+    module: "shop",
+    html: `<div class="k-pricing-grid">
+  <kashi-pricing-card heading="پایه" price="0" features='["۱ پروژه",{"text":"پشتیبانی تلفنی","included":false}]'></kashi-pricing-card>
+  <kashi-pricing-card heading="حرفه‌ای" price="300000" period="ماهانه" featured features='["پروژهٔ نامحدود","پشتیبانی تلفنی"]'></kashi-pricing-card>
+</div>`,
+    attrs: [
+      ["heading / description", "متن", "", ""],
+      ["price / old-price", "عدد", "", "۰ رایگان، بدون price «تماس بگیرید»"],
+      ["period / price-note", "متن", "", "کنار و زیر قیمت"],
+      ["unit / from", "toman | rial", "toman", ""],
+      ["features", "JSON", "[]", "متن یا { text, included }"],
+      ["featured / badge", "بولی / متن", "", "طرح پیشنهادی"],
+      ["current", "بولی", "", "طرح فعلی کاربر"],
+      ["href / action-label", "متن", "", "پیوند و متن دکمه"],
+      ["heading-level", "1 تا 6", "3", ""],
+    ],
+    api: [["kashi-select", "با { name }"], ["element.features", "همان امکانات با JavaScript"]],
+  },
+  "/docs/components/testimonial/": {
+    tags: ["kashi-testimonial"],
+    module: "shop",
+    html: `<kashi-testimonial name="نرگس کریمی" job="مدیر یک فروشگاه پوشاک" rating="5">ثبت سفارش از ده دقیقه به دو دقیقه رسید.</kashi-testimonial>`,
+    note: "نشان شرکت را با `slot=\"logo\"` بگذارید.",
+    attrs: [
+      ["name / job", "متن", "", "نام و سمت"],
+      ["avatar", "متن", "", "نشانی عکس؛ false بدون آواتار"],
+      ["rating", "عدد", "", "۰ تا ۵"],
+      ["href", "متن", "", "صفحهٔ اصل نظر"],
+      ["variant", "card | plain | large", "card", ""],
+    ],
+    api: [],
+  },
+  "/docs/components/announcement-bar/": {
+    tags: ["kashi-announcement-bar"],
+    module: "shop",
+    html: `<kashi-announcement-bar>
+  <span>ارسال رایگان برای خرید بالای ۵۰۰ هزار تومان</span>
+  <span>مجموعهٔ زمستان رسید</span>
+  <a slot="action" href="#new">دیدن</a>
+</kashi-announcement-bar>`,
+    note: "هر فرزند یک پیام است.",
+    attrs: [
+      ["tone", "brand | dark | subtle", "brand", ""],
+      ["interval", "عدد", "6", "ثانیه؛ ۰ فقط با دکمه"],
+      ["until", "تاریخ ISO", "", "پایان پیشنهاد و شمارش معکوس"],
+      ["dismissible", "false", "", "بدون دکمهٔ بستن"],
+      ["storage-key", "متن", "", "به یاد ماندن بستن"],
+      ["sticky", "بولی", "", "بالای صفحه بچسبد"],
+      ["label", "متن", "اعلان سایت", "نام برای صفحه‌خوان"],
+    ],
+    api: [["kashi-close", "کاربر بست"]],
+  },
+  "/docs/components/site-footer/": {
+    tags: ["kashi-site-footer"],
+    module: "shop",
+    html: `<kashi-site-footer description="کاشی دست‌ساز از سال ۱۳۷۲" phone="021-91001234" email="hello@example.ir" copyright="© ۱۴۰۵ کارگاه کاشی"
+  columns='[{"title":"خرید","links":[{"label":"همهٔ کالاها","href":"#all"},{"label":"تخفیف‌ها","href":"#sale"}]}]' legal='[{"label":"قوانین","href":"#terms"}]'>
+  <b slot="brand">کارگاه کاشی</b>
+</kashi-site-footer>`,
+    note: "`slot=\"brand\"`، `slot=\"social\"` (هر پیوند با `aria-label`) و `slot=\"trust\"` برای نماد اعتماد.",
+    attrs: [
+      ["description", "متن", "", ""],
+      ["columns", "JSON", "[]", "[{ title, links: [{ label, href, external }] }]"],
+      ["phone / email / address", "متن", "", "راه تماس"],
+      ["copyright", "متن", "", ""],
+      ["legal", "JSON", "[]", "پیوندهای خط آخر"],
+      ["heading-level", "1 تا 6", "2", ""],
+    ],
+    api: [["element.columns / element.legal", "همان داده با JavaScript"]],
+  },
   "/docs/components/audio-player/": {
     tags: ["kashi-audio-player"],
     module: "audio",

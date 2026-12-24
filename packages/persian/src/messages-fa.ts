@@ -548,3 +548,38 @@ export const faDataImport = {
       email: "نشانی ایمیل معتبر نیست.", select: (names: string) => `یکی از این‌ها باشد: ${names}`, duplicate: (row: string) => `تکراری؛ ردیف ${row} همین مقدار را دارد.`,
     },
   };
+
+export const faReasoning = {
+    thinking: "در حال فکر کردن", label: "مراحل پاسخ", thought: (time: string) => `${time} فکر کرد`, ready: "فکر کردن تمام شد",
+    time: (minutes: string, seconds: string) => [minutes && `${minutes} دقیقه`, seconds && `${seconds} ثانیه`].filter(Boolean).join(" و "),
+    pending: "در صف", running: "در حال انجام", done: "انجام شد", error: "ناموفق",
+  };
+
+export const faSources = { label: "منابع", count: (n: string) => `${n} منبع`, more: (n: string) => `${n} منبع دیگر`, less: "نمایش کمتر", source: (n: string, title: string) => `منبع ${n}: ${title}` };
+
+export const faToolCall = {
+    running: "در حال اجرا", done: "انجام شد", error: "ناموفق", waiting: "در انتظار اجازه", input: "ورودی", output: "نتیجه", retry: "اجرای دوباره", cancel: "توقف",
+    label: (name: string) => `ابزار ${name}`, time: (seconds: string) => `${seconds} ثانیه`,
+  };
+
+export const faApproval = {
+    approve: "اجازه می‌دهم", reject: "اجازه نمی‌دهم", remember: "برای این گفتگو دیگر نپرس", approved: "اجازه داده شد", rejected: "اجازه داده نشد", expired: "مهلت پاسخ تمام شد",
+    failed: "ثبت نشد؛ دوباره امتحان کنید.",
+  };
+
+export const faFeedback = {
+    question: "این پاسخ به کارتان آمد؟", up: "پاسخ خوب بود", down: "پاسخ خوب نبود", why: "چه چیزی درست نبود؟", comment: "توضیح بیشتر (اختیاری)", submit: "ارسال", skip: "بدون توضیح", thanks: "ممنون از بازخوردتان.",
+    failed: "ارسال نشد؛ دوباره امتحان کنید.",
+    reasons: ["نادرست بود", "ناقص بود", "به سؤالم ربط نداشت", "قدیمی بود", "لحنش مناسب نبود"] as readonly string[],
+  };
+
+export const faProduct = {
+    add: "افزودن به سبد", adding: "در حال افزودن", added: "به سبد اضافه شد", soldOut: "ناموجود", low: (n: string) => `فقط ${n} عدد مانده`, was: "قیمت قبلی", now: "قیمت", off: (percent: string) => `${percent} تخفیف`,
+    favorite: "افزودن به علاقه‌مندی‌ها", rating: (value: string, max: string) => `امتیاز ${value} از ${max}`, reviews: (n: string) => `${n} نظر`, ask: "تماس بگیرید", failed: "به سبد اضافه نشد؛ دوباره امتحان کنید.",
+  };
+
+export const faPricing = { free: "رایگان", ask: "تماس بگیرید", select: "انتخاب این طرح", current: "طرح فعلی شما", excluded: "ندارد", included: "دارد", was: "قیمت قبلی", featured: "پیشنهاد ما", features: (name: string) => `امکانات ${name}` };
+
+export const faAnnouncement = { label: "اعلان سایت", close: "بستن اعلان", next: "اعلان بعدی", previous: "اعلان قبلی", pause: "توقف تعویض خودکار", play: "تعویض خودکار", position: (n: string, total: string) => `${n} از ${total}`, left: "زمان باقی‌مانده" };
+
+export const faSiteFooter = { label: "پایین سایت", social: "شبکه‌های اجتماعی", contact: "تماس", phone: "تلفن", email: "ایمیل", address: "نشانی", legal: "قوانین" };

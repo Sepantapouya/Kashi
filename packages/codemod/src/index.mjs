@@ -19,6 +19,8 @@ export { migrateSource, LIBRARIES } from "./migrate/index.mjs";
 export { migrateProject } from "./migrate/run.mjs";
 export { buildReport, reportHtml } from "./migrate/report.mjs";
 export { unifiedDiff } from "./migrate/diff.mjs";
+// گزارش سلامت پروژه
+export { projectHealth, healthText, healthHtml } from "./health.mjs";
 
 export const EXTENSIONS = [".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".mts", ".cts"];
 

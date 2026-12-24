@@ -120,6 +120,18 @@ export const PAGES = [
   "docs/persian/index.astro",
   "docs/persian/input.mdx",
   "docs/persian/date-picker.mdx",
+  "docs/components/reasoning.mdx",
+  "docs/components/sources.mdx",
+  "docs/components/tool-call.mdx",
+  "docs/components/approval-card.mdx",
+  "docs/components/message-feedback.mdx",
+  "docs/components/product-card.mdx",
+  "docs/components/pricing-card.mdx",
+  "docs/components/testimonial.mdx",
+  "docs/components/announcement-bar.mdx",
+  "docs/components/site-footer.mdx",
+  "docs/agent-setup.astro",
+  "docs/health.mdx",
 ];
 export const route = (page) => `/${page.replace(/(^|\/)index\.(astro|mdx)$/, "$1").replace(/\.(astro|mdx)$/, "/")}`;
 export const ROUTES = PAGES.map(route);

@@ -22,7 +22,7 @@ const LIST: Record<Level, string[]> = {
   molecule: [
     "components/select", "components/combobox", "components/multi-select", "components/cascader", "components/tree-select", "components/number-input", "components/tag-input",
     "components/search-suggest", "components/mention-input", "components/emoji-picker", "components/color-picker", "components/swatch-group", "components/date-time-picker",
-    "components/file-upload", "components/audio-player", "components/audio-recorder", "components/barcode-scanner", "components/signature-pad", "components/inline-edit", "components/password-strength", "components/segmented-control", "components/toggle-group",
+    "components/file-upload", "components/audio-player", "components/audio-recorder", "components/reasoning", "components/sources", "components/tool-call", "components/message-feedback", "components/testimonial", "components/announcement-bar", "components/barcode-scanner", "components/signature-pad", "components/inline-edit", "components/password-strength", "components/segmented-control", "components/toggle-group",
     "components/button-group", "components/split-button", "components/navigation-bar", "components/list", "components/activity-rings", "components/wheel-picker", "components/persona", "components/info-label", "components/chips", "components/toolbar", "components/tabs", "components/accordion", "components/breadcrumb", "components/pagination",
     "components/stepper", "components/table-of-contents", "components/tree-view", "components/dropdown-menu", "components/context-menu", "components/popover",
     "components/hover-card", "components/tour", "components/dialog", "components/drawer", "components/bottom-sheet", "components/alert", "components/banner",
@@ -32,7 +32,7 @@ const LIST: Record<Level, string[]> = {
     "persian/countdown", "persian/business-hours", "persian/bank-card", "persian/text-fix", "persian/activity-heatmap", "persian/iran-map",
   ],
   organism: [
-    "components/form", "components/navbar", "components/side-nav", "components/command-palette", "components/table", "components/pivot-table", "components/data-import", "components/org-chart", "components/filter-builder", "components/transfer-list",
+    "components/form", "components/navbar", "components/side-nav", "components/command-palette", "components/table", "components/pivot-table", "components/data-import", "components/org-chart", "components/approval-card", "components/product-card", "components/pricing-card", "components/site-footer", "components/filter-builder", "components/transfer-list",
     "components/kanban", "components/scheduler", "components/event-calendar", "components/gantt", "components/notifications", "components/chat", "components/chat-composer",
     "components/rich-text", "components/image-cropper", "components/gallery",
     "persian/address", "persian/appointment", "persian/invoice", "persian/receipt",

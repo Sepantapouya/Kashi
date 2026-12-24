@@ -1,5 +1,13 @@
+import { COMPONENT_CATEGORIES } from "./categories.ts";
+
 export interface NavItem { title: string; href: string; badge?: string }
-export interface NavGroup { title: string; items: NavItem[] }
+export interface NavGroup {
+  title: string;
+  items: NavItem[];
+  /** دستهٔ کامپوننت: کلید و آیکون از data/categories.ts */
+  category?: string;
+  icon?: string;
+}
 
 const RAW: NavGroup[] = [
   {
@@ -18,6 +26,7 @@ const RAW: NavGroup[] = [
       { title: "دوزبانه، فارسی و انگلیسی", href: "/docs/i18n/" },
       { title: "پلاگین‌های فیگما", href: "/docs/figma/" },
       { title: "استفاده با هوش مصنوعی", href: "/docs/ai/" },
+      { title: "راه‌اندازی دستیار", href: "/docs/agent-setup/", badge: "جدید" },
       { title: "افزونهٔ VS Code", href: "/docs/vscode/" },
       { title: "لینت فارسی و RTL", href: "/docs/lint/" },
       { title: "آیکون‌ها", href: "/docs/icons/" },
@@ -45,6 +54,7 @@ const RAW: NavGroup[] = [
     items: [
       { title: "سیاست تغییرات", href: "/docs/versioning/" },
       { title: "مهاجرت به ۲.۰", href: "/docs/migration/" },
+      { title: "گزارش سلامت پروژه", href: "/docs/health/", badge: "جدید" },
       { title: "مهاجرت از MUI", href: "/docs/migrate-from-mui/" },
       { title: "مهاجرت از Ant Design", href: "/docs/migrate-from-antd/" },
       { title: "امنیت", href: "/docs/security/" },
@@ -132,6 +142,16 @@ const RAW: NavGroup[] = [
       { title: "اسکن بارکد", href: "/docs/components/barcode-scanner/", badge: "جدید" },
       { title: "پخش صدا", href: "/docs/components/audio-player/", badge: "جدید" },
       { title: "ضبط صدا", href: "/docs/components/audio-recorder/", badge: "جدید" },
+      { title: "مراحل فکر کردن", href: "/docs/components/reasoning/", badge: "جدید" },
+      { title: "منابع پاسخ", href: "/docs/components/sources/", badge: "جدید" },
+      { title: "اجرای ابزار", href: "/docs/components/tool-call/", badge: "جدید" },
+      { title: "کارت تأیید", href: "/docs/components/approval-card/", badge: "جدید" },
+      { title: "بازخورد پیام", href: "/docs/components/message-feedback/", badge: "جدید" },
+      { title: "کارت محصول", href: "/docs/components/product-card/", badge: "جدید" },
+      { title: "کارت قیمت", href: "/docs/components/pricing-card/", badge: "جدید" },
+      { title: "نظر مشتری", href: "/docs/components/testimonial/", badge: "جدید" },
+      { title: "نوار اعلان", href: "/docs/components/announcement-bar/", badge: "جدید" },
+      { title: "پایین سایت", href: "/docs/components/site-footer/", badge: "جدید" },
       { title: "نوار پیمایش پایین", href: "/docs/components/navigation-bar/" },
       { title: "فهرست", href: "/docs/components/list/" },
       { title: "دکمهٔ دوبخشی", href: "/docs/components/split-button/" },
@@ -192,10 +212,27 @@ const RAW: NavGroup[] = [
   },
 ];
 
-// کامپوننت‌ها به ترتیب الفبای فارسی
-export const nav: NavGroup[] = RAW.map((g) =>
-  g.title === "کامپوننت‌ها" ? { ...g, items: [...g.items].sort((a, b) => a.title.localeCompare(b.title, "fa")) } : g,
-);
+// گروه «کامپوننت‌ها» به دسته‌های data/categories.ts باز می‌شود، به همان ترتیب
+function byCategory(items: NavItem[]): NavGroup[] {
+  const left = new Map(items.map((i) => [i.href.split("/").filter(Boolean).pop()!, i]));
+  const groups = COMPONENT_CATEGORIES.map((c) => ({
+    title: c.label,
+    category: c.key,
+    icon: c.icon,
+    items: c.slugs.map((slug) => {
+      const item = left.get(slug);
+      if (!item) throw new Error(`data/categories.ts: «${slug}» در nav.ts نیست یا در دو دسته آمده است`);
+      left.delete(slug);
+      return item;
+    }),
+  }));
+  if (left.size) throw new Error(`data/categories.ts: این کامپوننت‌ها دسته ندارند: ${[...left.keys()].join("، ")}`);
+  return groups;
+}
+export const nav: NavGroup[] = RAW.flatMap((g) => (g.title === "کامپوننت‌ها" ? byCategory(g.items) : [g]));
+
+/** همهٔ صفحه‌های کامپوننت، عمومی و فارسی */
+export const componentItems: NavItem[] = nav.filter((g) => g.category || g.title === "فارسی").flatMap((g) => g.items);
 
 /** صفحهٔ قبل و بعد برای پیمایش پایین صفحه */
 export function siblings(path: string) {

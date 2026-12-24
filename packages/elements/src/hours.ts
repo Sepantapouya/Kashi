@@ -1,8 +1,8 @@
-// ساعت کاری هفتگی؛ جدا از cards.ts چون فیلد ساعت (forms.js) را با خودش می‌آورد.
+// ساعت کاری هفتگی؛ جدا از cards.ts چون انتخاب‌گر ساعت (time.js) را با خودش می‌آورد.
 import { defaultWeekHours, invalidRanges, isOpenAt, summarizeHours, type DayHours, type WeekHours } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, num, syncHidden, uid } from "./base.js";
 import { icon, toDate } from "./parts.js";
-import "./forms.js";
+import "./time.js";
 
 // ---------- ساعت کاری ----------
 const X = icon('<path d="M6 6l8 8M14 6l-8 8"/>');
@@ -10,7 +10,7 @@ const PLUS = icon('<path d="M10 5v10M5 10h10"/>');
 const clone = (w: WeekHours): WeekHours => w.map((d) => ({ open: d.open, ranges: d.ranges.map((r) => ({ ...r })) }));
 
 /**
- * ساعت کاری هفتگی: هر روز باز یا تعطیل با یک یا چند بازهٔ ساعت (kashi-time-input). value (JSON هفت روز از شنبه) یا پیش‌فرض
+ * ساعت کاری هفتگی: هر روز باز یا تعطیل با یک یا چند بازهٔ ساعت (kashi-time-picker). value (JSON هفت روز از شنبه) یا پیش‌فرض
  * شنبه تا چهارشنبه ۹ تا ۱۷ و پنجشنبه ۹ تا ۱۳. step، max-ranges، summary="false"، now، name (JSON در فرم) و disabled.
  * kashi-change با detail { value, valid }.
  */
@@ -79,7 +79,7 @@ export class KashiBusinessHours extends HTMLBase {
   }
   private onTime(e: CustomEvent<{ value: string }>) {
     const t = e.target as HTMLElement;
-    if (t === this || !t.matches("kashi-time-input")) return;
+    if (t === this || !t.matches("kashi-time-picker")) return;
     e.stopPropagation();
     if (!e.detail?.value) return;
     const i = this.dayOf(t), j = Number(t.dataset.range);
@@ -102,7 +102,7 @@ export class KashiBusinessHours extends HTMLBase {
       const last = w[i].ranges[w[i].ranges.length - 1]?.to ?? "09:00";
       const h = Math.min(23, Number(last.slice(0, 2)) + 1);
       w[i].ranges.push({ from: `${String(h).padStart(2, "0")}:00`, to: `${String(Math.min(23, h + 3)).padStart(2, "0")}:00` });
-      this.commit(w, `[data-day="${i}"] kashi-time-input[data-range="${w[i].ranges.length - 1}"][data-part=from]`);
+      this.commit(w, `[data-day="${i}"] kashi-time-picker[data-range="${w[i].ranges.length - 1}"][data-part=from]`);
     } else if (b.dataset.act === "copy") {
       const first = w.find((d) => d.open && d.ranges.length);
       if (first) this.commit(w.map((d) => (d.open ? { open: true, ranges: first.ranges.map((r) => ({ ...r })) } : d)), ".k-hours__copy");
@@ -123,7 +123,10 @@ export class KashiBusinessHours extends HTMLBase {
       const errId = `${this.key}-e${i}`;
       const ranges = day.ranges.map((r, j) => {
         const group = B.rangeOf(weekdays[i], num(this, j + 1));
-        const field = (part: "from" | "to") => `<kashi-time-input data-part="${part}" data-range="${j}" value="${esc(r[part])}" step="${esc(step)}" digits="${digits}" aria-label="${esc(`${group}${M.common.list}${part === "from" ? B.from : B.to}`)}"></kashi-time-input>`;
+        const field = (part: "from" | "to") => {
+          const name = `${group}${M.common.list}${part === "from" ? B.from : B.to}`;
+          return `<kashi-time-picker no-now data-part="${part}" data-range="${j}" value="${esc(r[part])}" step="${esc(step)}" digits="${digits}" aria-label="${esc(name)}" open-label="${esc(`${M.timePicker.open}${M.common.list}${name}`)}"></kashi-time-picker>`;
+        };
         return `<div class="k-hours__range" role="group" aria-label="${esc(group)}">${field("from")}<span class="k-hours__sep" aria-hidden="true">${esc(B.to)}</span>${field("to")}${day.ranges.length > 1 ? `<button type="button" class="k-hours__icon" data-act="remove" data-range="${j}" aria-label="${esc(`${B.removeRange}${M.common.list}${group}`)}">${X}</button>` : ""}</div>`;
       }).join("");
       return `<div class="k-hours__day" data-day="${i}"${day.open ? " data-open" : ""}><label class="k-hours__toggle"><input type="checkbox" role="switch" class="k-switch k-switch--sm"${day.open ? " checked" : ""}><span class="k-hours__name">${esc(weekdays[i])}</span></label><div class="k-hours__body"><div class="k-hours__inner">${day.open ? `${ranges}${day.ranges.length < maxRanges ? `<button type="button" class="k-hours__add" data-act="add">${PLUS}${esc(B.addRange)}</button>` : ""}<p class="k-hint k-hint--error k-hours__error" id="${errId}" hidden>${esc(B.invalid)}</p>` : `<span class="k-hours__closed">${esc(B.closed)}</span>`}</div></div></div>`;
@@ -144,7 +147,7 @@ export class KashiBusinessHours extends HTMLBase {
       const err = row.querySelector<HTMLElement>(".k-hours__error");
       if (err) err.hidden = !bad.length;
       row.querySelectorAll<HTMLElement>(".k-hours__range").forEach((r, j) => r.toggleAttribute("data-invalid", bad.includes(j)));
-      row.querySelectorAll<HTMLElement>("kashi-time-input").forEach((t) => {
+      row.querySelectorAll<HTMLElement>("kashi-time-picker").forEach((t) => {
         const input = t.querySelector("input");
         if (input && bad.length) input.setAttribute("aria-describedby", `${this.key}-e${i}`);
       });

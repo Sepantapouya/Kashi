@@ -1,0 +1,52 @@
+---
+layout: ../../../layouts/Docs.astro
+title: نظر مشتری
+description: "نظر مشتری با نام، سمت، عکس و امتیاز؛ کارت، ساده و درشت."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { TestimonialDemo, TestimonialLargeDemo } from "../../../components/demos-shop";
+
+```tsx
+import { Testimonial } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<Testimonial name="نرگس کریمی" role="مدیر یک فروشگاه پوشاک" rating={5}>
+  ثبت سفارش از ده دقیقه به دو دقیقه رسید.
+</Testimonial>`}>
+  <TestimonialDemo client:load />
+</Demo>
+
+فقط نظر واقعی و با اجازهٔ صاحبش بگذارید. نشانی اصل نظر را با `href` بدهید.
+
+## درشت
+
+<Demo align="stretch" html={false} code={`<Testimonial variant="large" name="مینا صدر" role="بنیان‌گذار یک کارگاه سفال">
+  اولین بار بود که مشتری‌ها بدون راهنمایی ما خرید کردند.
+</Testimonial>`}>
+  <TestimonialLargeDemo client:load />
+</Demo>
+
+برای چند نظر پشت هم آن‌ها را داخل [کاروسل](/docs/components/carousel/) بگذارید.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["children", "ReactNode", "", "متن نظر"],
+  ["name", "string", "", "نام"],
+  ["role", "ReactNode", "", "سمت و شرکت"],
+  ["avatar", "string | null", "", "عکس؛ بدون آن حروف اول نام و با null هیچ"],
+  ["rating", "number", "", "۰ تا ۵"],
+  ["logo", "ReactNode", "", "نشان شرکت"],
+  ["href", "string", "", "صفحهٔ اصل نظر"],
+  ["variant", '"card" | "plain" | "large"', '"card"', "ظاهر"],
+]} />
+
+متغیر CSS: `--k-testimonial-padding`.
+
+## دسترس‌پذیری
+
+- ساختارش `<figure>`، `<blockquote>` و `<figcaption>` است.
+- امتیاز با متن خوانده می‌شود: «۵ از ۵».

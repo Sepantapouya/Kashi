@@ -1,0 +1,366 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/approval-card/anatomy-light.webp",
+  "ratio": "640 / 355",
+  "dark": "/spec/approval-card/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "کارت",
+   "box": {
+    "x": 0.125,
+    "y": 0.18023409310921412,
+    "w": 0.75,
+    "h": 0.6395318137815718
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 16,
+     "tokens": [
+      "--k-approval-padding-default"
+     ],
+     "hooks": [
+      "--k-approval-padding"
+     ],
+     "source": "padding: var(--k-approval-padding, var(--k-approval-padding-default))"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-xl)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-primary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-primary)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#b1b9c9"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.5270263671875,
+    "y": 0.2281087740913491,
+    "w": 0.2464111328125,
+    "h": 0.0718120214732025
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "جزئیات",
+   "box": {
+    "x": 0.1515625,
+    "y": 0.4142391973950541,
+    "w": 0.696875,
+    "h": 0.22247645868168617
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 6,
+     "tokens": [
+      "--k-space-1_5"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1_5)"
+    },
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#f6f7f9",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#0b0c0f",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "دیگر نپرس",
+   "box": {
+    "x": 0.5786376953125,
+    "y": 0.6867024553374989,
+    "w": 0.2697998046875,
+    "h": 0.06899586376837102
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3e4350",
+     "bg": "#ffffff",
+     "ratio": 9.89
+    },
+    "dark": {
+     "fg": "#d5d9e2",
+     "bg": "#101216",
+     "ratio": 13.26
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "پاسخ",
+   "box": {
+    "x": 0.1515625,
+    "y": 0.6705095485347179,
+    "w": 0.160693359375,
+    "h": 0.10138167737393294
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 36,
+     "tokens": [
+      "--k-control-height-md"
+     ],
+     "hooks": [
+      "--k-btn-height-md"
+     ],
+     "source": "block-size: var(--k-btn-height-md, var(--k-control-height-md))"
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [
+      "--k-radius-control"
+     ],
+     "hooks": [
+      "--k-btn-radius"
+     ],
+     "source": "border-radius: var(--k-btn-radius, var(--k-radius-control))"
+    },
+    {
+     "k": "bg",
+     "value": [
+      11,
+      128,
+      119,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [
+      "--k-btn-secondary-bg"
+     ],
+     "source": "background: var(--k-btn-secondary-bg, var(--k-bg-elevated))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "pending",
+   "img": {
+    "light": "/spec/approval-card/state-pending-light.webp",
+    "dark": "/spec/approval-card/state-pending-dark.webp"
+   }
+  },
+  {
+   "key": "danger",
+   "img": {
+    "light": "/spec/approval-card/state-danger-light.webp",
+    "dark": "/spec/approval-card/state-danger-dark.webp"
+   }
+  },
+  {
+   "key": "approved",
+   "img": {
+    "light": "/spec/approval-card/state-approved-light.webp",
+    "dark": "/spec/approval-card/state-approved-dark.webp"
+   }
+  },
+  {
+   "key": "rejected",
+   "img": {
+    "light": "/spec/approval-card/state-rejected-light.webp",
+    "dark": "/spec/approval-card/state-rejected-dark.webp"
+   }
+  },
+  {
+   "key": "expired",
+   "img": {
+    "light": "/spec/approval-card/state-expired-light.webp",
+    "dark": "/spec/approval-card/state-expired-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/approval-card/state-focus-light.webp",
+    "dark": "/spec/approval-card/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "approve",
+   "dur": 2.7,
+   "src": {
+    "light": {
+     "webm": "/spec/approval-card/motion-approve-light.webm",
+     "mp4": "/spec/approval-card/motion-approve-light.mp4",
+     "poster": "/spec/approval-card/motion-approve-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/approval-card/motion-approve-dark.webm",
+     "mp4": "/spec/approval-card/motion-approve-dark.mp4",
+     "poster": "/spec/approval-card/motion-approve-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 102.8,
+   "h": 36
+  }
+ },
+ "bytes": 313093
+}

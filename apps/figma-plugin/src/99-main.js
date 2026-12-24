@@ -157,6 +157,7 @@ async function run(opts) {
     buildWork();
     buildMobile();
     buildRecords();
+    buildAiShop();
 
     for (const p of Object.values(kitPages())) if (p.loadAsync) await p.loadAsync();
     const order = [];

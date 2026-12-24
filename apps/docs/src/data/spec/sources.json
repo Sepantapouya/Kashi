@@ -1,0 +1,354 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/sources/anatomy-light.webp",
+  "ratio": "704 / 270",
+  "dark": "/spec/sources/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "شمارهٔ داخل متن",
+   "box": {
+    "x": 0.6399369673295454,
+    "y": 0.2383266793959382,
+    "w": 0.022128018465909092,
+    "h": 0.08517039865764045
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 23,
+     "tokens": [],
+     "hooks": [],
+     "source": "block-size: 1.25rem"
+    },
+    {
+     "k": "radius",
+     "value": 6,
+     "tokens": [
+      "--k-radius-sm"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-sm)"
+    },
+    {
+     "k": "font-size",
+     "value": 11,
+     "tokens": [],
+     "hooks": [],
+     "source": "font-size: 0.6875rem"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3e4350",
+     "bg": "#eceef2",
+     "ratio": 8.51
+    },
+    "dark": {
+     "fg": "#d5d9e2",
+     "bg": "#121419",
+     "ratio": 13.03
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#eceef2",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#121419",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "عنوان",
+   "box": {
+    "x": 0.11363636363636363,
+    "y": 0.3934502111901869,
+    "w": 0.7727272727272727,
+    "h": 0.07776427703523693
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      62,
+      67,
+      80,
+      255
+     ],
+     "tokens": [
+      "--k-text-secondary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-secondary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#3e4350",
+     "bg": "#ffffff",
+     "ratio": 9.89
+    },
+    "dark": {
+     "fg": "#d5d9e2",
+     "bg": "#07080a",
+     "ratio": 14.17
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "کارت منبع",
+   "box": {
+    "x": 0.6363636363636364,
+    "y": 0.5008389747150379,
+    "w": 0.25,
+    "h": 0.26216513336804953
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 12,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "padding-block",
+     "value": 10,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 16,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "سایت",
+   "box": {
+    "x": 0.7130015980113636,
+    "y": 0.5415726436382573,
+    "w": 0.11796431107954546,
+    "h": 0.07776427703523693
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#101216",
+     "ratio": 6.01
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "نام منبع",
+   "box": {
+    "x": 0.6548295454545454,
+    "y": 0.6341491639183012,
+    "w": 0.21306818181818182,
+    "h": 0.08812127524156686
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-sm"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-sm)"
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [
+      "--k-weight-medium"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-medium)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "cards",
+   "img": {
+    "light": "/spec/sources/state-cards-light.webp",
+    "dark": "/spec/sources/state-cards-dark.webp"
+   }
+  },
+  {
+   "key": "list",
+   "img": {
+    "light": "/spec/sources/state-list-light.webp",
+    "dark": "/spec/sources/state-list-dark.webp"
+   }
+  },
+  {
+   "key": "more",
+   "img": {
+    "light": "/spec/sources/state-more-light.webp",
+    "dark": "/spec/sources/state-more-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/sources/state-focus-light.webp",
+    "dark": "/spec/sources/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 176,
+   "h": 70.8
+  }
+ },
+ "bytes": 169528
+}

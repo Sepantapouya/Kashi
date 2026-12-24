@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { formatTime, parseTime, toFaDigits } from "@kashi-ui/persian";
 import { TimeClock, type TimeClockView } from "./TimeClock.js";
 import { TimeInput, type TimeInputProps } from "./TimeInput.js";
-import { keepInView, useIsomorphicLayoutEffect } from "./utils.js";
+import { keepInView, useIsomorphicLayoutEffect, focusLeft } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTimePicker } from "@kashi-ui/persian";
 
@@ -136,8 +136,7 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
             }
           }}
           onBlur={(e) => {
-            const next = e.relatedTarget as Node | null;
-            if (next && !wrap.current?.contains(next)) setOpen(false);
+            if (focusLeft(wrap.current, e.relatedTarget)) setOpen(false);
           }}
         >
           <TimeClock

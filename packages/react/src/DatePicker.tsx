@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useRef, useState, type ReactNode } from "
 import { formatJalali, parseJalali, toISODate } from "@kashi-ui/persian";
 import { Calendar, sameDay, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Input, type InputProps } from "./Input.js";
-import { keepInView, mergeRefs, useIsomorphicLayoutEffect, validDate } from "./utils.js";
+import { keepInView, mergeRefs, useIsomorphicLayoutEffect, validDate, focusLeft } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faDatePicker } from "@kashi-ui/persian";
 
@@ -162,8 +162,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
           }}
           onBlur={(e) => {
             // اگر فوکوس (با Tab) از تقویم و کل فیلد بیرون رفت، ببند؛ کلیک بیرون را pointerdown می‌گیرد
-            const next = e.relatedTarget as Node | null;
-            if (next && !wrap.current?.contains(next)) setOpen(false);
+            if (focusLeft(wrap.current, e.relatedTarget)) setOpen(false);
           }}
         >
           <Calendar

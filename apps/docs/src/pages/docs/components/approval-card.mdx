@@ -1,0 +1,71 @@
+---
+layout: ../../../layouts/Docs.astro
+title: کارت تأیید
+description: "کارت تأیید پیش از کاری که دستیار هوش مصنوعی به نام کاربر انجام می‌دهد."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { ApprovalDemo, AssistantDemo } from "../../../components/demos-ai";
+
+```tsx
+import { ApprovalCard } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<ApprovalCard
+  title="ارسال ایمیل به سارا امینی"
+  details={[["گیرنده", "sara@example.ir"], ["موضوع", "بازگشت سفارش ۱۲۴۸"]]}
+  rememberable
+  onApprove={(remember) => send(remember)}
+  onReject={skip}
+>
+  {draft}
+</ApprovalCard>
+
+<ApprovalCard tone="danger" title="برگرداندن ۱٬۲۵۰٬۰۰۰ تومان" approveLabel="پول را برگردان" />`}>
+  <ApprovalDemo client:load />
+</Demo>
+
+- `onApprove` می‌تواند Promise برگرداند: دکمه منتظر می‌ماند و اگر شکست خورد، پرسش با پیام خطا برمی‌گردد.
+- کارت پس از پاسخ نتیجه را نشان می‌دهد. اگر نتیجه را سرور می‌گوید، `status` را خودتان بدهید.
+- در `tone="danger"` تیک «دیگر نپرس» نشان داده نمی‌شود؛ کار برگشت‌ناپذیر هر بار پرسیده می‌شود.
+
+این کارت فقط رابط است. اجازه را سمت سرور هم بررسی کنید.
+
+## کنار بقیهٔ قطعه‌ها
+
+<Demo align="stretch" html={false} code={`<ChatMessage name="دستیار">
+  <Reasoning steps={steps} seconds={6} />
+  <ToolCall name="جستجوی سفارش" input={input} output={output} />
+  <p>بله، تا ۷ روز فرصت دارید<Citation index={1} source={sources[0]} />.</p>
+  <Sources items={sources} />
+  <ApprovalCard title="ثبت درخواست بازگشت" onApprove={submit} />
+  <MessageFeedback />
+</ChatMessage>`}>
+  <AssistantDemo client:load />
+</Demo>
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["title", "ReactNode", "", "کاری که انجام می‌شود"],
+  ["description", "ReactNode", "", "یک خط توضیح"],
+  ["details", "[ReactNode, ReactNode][]", "", "جزئیاتی که کاربر باید ببیند"],
+  ["tone", '"neutral" | "danger"', '"neutral"', "danger برای کار برگشت‌ناپذیر"],
+  ["status", '"pending" | "approved" | "rejected" | "expired"', "", "نتیجه از بیرون"],
+  ["onApprove", "(remember: boolean) => unknown", "", "اجازه؛ remember یعنی «دیگر نپرس»"],
+  ["onReject", "() => unknown", "", "رد"],
+  ["rememberable", "boolean", "false", "تیک «برای این گفتگو دیگر نپرس»"],
+  ["approveLabel / rejectLabel / rememberLabel", "string", "", "متن دکمه‌ها"],
+  ["headingLevel", "2 تا 6", "3", "سطح عنوان"],
+  ["children", "ReactNode", "", "پیش‌نمایش"],
+]} />
+
+متغیر CSS: `--k-approval-padding`.
+
+## دسترس‌پذیری
+
+- کارت با عنوانش نام دارد و دکمهٔ «اجازه می‌دهم» پس از جزئیات می‌آید تا صفحه‌خوان اول آن‌ها را بخواند.
+- فوکوس خودش روی دکمهٔ اجازه نمی‌رود تا با Enter اتفاقی تأیید نشود.
+- پس از پاسخ، فوکوس روی نتیجه می‌ماند و گم نمی‌شود.
