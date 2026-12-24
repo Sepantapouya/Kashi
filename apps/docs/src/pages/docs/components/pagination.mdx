@@ -5,6 +5,7 @@ description: پیمایش بین صفحه‌های یک فهرست، با ارق
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { PaginationVariants } from "../../../components/demos-variants";
 import { PaginationDemo, PaginationToolsDemo } from "../../../components/demos";
 
 ```tsx
@@ -44,6 +45,18 @@ import { Pagination } from "@kashi-ui/react";
   jumper summary="۴۱ تا ۶۰ از ۴۸۷" />`}>
   <PaginationToolsDemo client:load />
 </Demo>
+
+## حالت‌های بیشتر
+
+`variant="simple"` فقط قبلی، «۳ از ۱۲» و بعدی را نشان می‌دهد؛ برای موبایل و کارت‌های باریک.
+
+<Demo align="stretch" html={false} code={`<Pagination variant="simple" page={page} total={12} onChange={setPage} />`}>
+  <PaginationVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["variant", '"pages" | "simple"', '"pages"', "شماره‌ها یا خلاصهٔ کوتاه"],
+]} />
 
 ## دسترس‌پذیری
 

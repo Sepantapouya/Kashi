@@ -17,7 +17,7 @@ const npx = "npx -y @kashi-ui/mcp";
 const claudeCmd = `claude mcp add kashi -- ${npx}`;
 
 const stats: [string, string][] = [
-  [fa(8), "ابزار برای دستیار"],
+  [fa(9), "ابزار برای دستیار"],
   [fa(docCount), "صفحهٔ مستندات"],
   [fa(iconCount), "آیکون قابل جستجو"],
   [fa(0), "کلید API و سرور"],
@@ -45,6 +45,7 @@ const toolGroups: { title: string; icon: string; tools: [string, string, string]
     ["kashi_get_icon", "کد آیکون", "کامپوننت React یا SVG در هر شش سبک"],
     ["kashi_get_tokens", "توکن‌های طراحی", "رنگ، فاصله، سایه و متغیرهای تم"],
     ["kashi_create_theme", "ساخت تم برند", "یک رنگ بدهید، CSS کامل تم بگیرید"],
+    ["kashi_setup_project", "راه‌اندازی پروژه", "AGENTS.md، DESIGN.md و تم برند، آمادهٔ نوشتن در پروژه"],
   ] },
   { title: "ابزارهای فارسی", icon: "id-card", tools: [
     ["kashi_persian", "اعتبارسنجی و تبدیل", "کد ملی، شبا و کارت با نام بانک، موبایل با اپراتور، تاریخ شمسی، عدد به حروف"],
@@ -205,6 +206,8 @@ const headings = [
       </div>
     </li>
   </ol>
+
+  <p>قدم بعد: رنگ، فونت و گردی برندتان را در <a href="/docs/agent-setup/">راه‌اندازی دستیار</a> انتخاب کنید تا فایل‌هایی بگیرید که دستیار در هر گفتگو از رویشان کار می‌کند.</p>
 
   <!-- ───── ابزارها ───── -->
   <h2 id="tools">ابزارها</h2>

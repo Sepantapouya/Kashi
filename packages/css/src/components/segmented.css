@@ -69,3 +69,13 @@
 @media (forced-colors: active) {
   .k-segmented__item:has(:checked) { outline: 2px solid Highlight; }
 }
+
+.k-segmented--lg { --_h: var(--k-control-height-lg); }
+.k-segmented--lg .k-segmented__item { padding-inline: var(--k-space-4); font-size: var(--k-text-md); }
+/* گزینهٔ انتخاب‌شده به رنگ برند */
+.k-segmented--brand { --k-segmented-active: var(--k-bg-brand); }
+.k-segmented--brand .k-segmented__item:has(:checked) { color: var(--k-text-on-brand); }
+/* ریل با حاشیه */
+.k-segmented--outline { --k-segmented-bg: transparent; --k-segmented-active: var(--k-bg-brand-subtle); box-shadow: inset 0 0 0 1px var(--k-border-primary); }
+.k-segmented--outline .k-segmented__item:has(:checked) { color: var(--k-text-brand); }
+.k-segmented--icons .k-segmented__item { min-inline-size: calc(var(--_h) - 2 * var(--k-segmented-inset, var(--k-segmented-inset-default))); padding-inline: var(--k-space-2); }

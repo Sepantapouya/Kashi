@@ -188,6 +188,7 @@ export const component = {
   // حلقه‌های فعالیت: قطر
   activity: { size: "10rem" },
   alert: { padding: { sm: d(0.75) } },
+  approval: { padding: d(1) },
   appt: { "day-width": "4.75rem", "time-width": "5.25rem" },
   // پخش‌کنندهٔ صدا: قطر دکمهٔ پخش و بلندی شکل موج
   audio: { "play-size": "2.5rem", "wave-height": "2rem" },
@@ -225,6 +226,7 @@ export const component = {
   evcal: { "day-height": "7rem", hour: "3rem" },
   // حالت خالی: کاشی آیکون، بیشینهٔ پهنای توضیح، قطر دایره‌های پشت آیکون و فاصلهٔ آن‌ها
   empty: { icon: { sm: "2.25rem", md: "3rem", lg: "3.5rem" }, "max-width": { md: "22rem", lg: "26rem" }, rings: "20rem", "ring-gap": "2.4rem" },
+  footer: { max: "72rem" },
   // پهنای هر روز، ارتفاع هر ردیف و پهنای ستون نام کارها در گانت
   gantt: { day: "2.5rem", row: "2.75rem", "label-width": "11rem" },
   // سنجهٔ عقربه‌ای: پهنا
@@ -252,6 +254,10 @@ export const component = {
   pagination: { size: "2.5rem" },
   plate: { height: "3.5rem" },
   popover: { width: "20rem" },
+  // کمترین پهنای کارت در PricingGrid
+  pricing: { min: "13rem", padding: d(1.5) },
+  // کمترین پهنای کارت در ProductGrid و پهنای عکس در حالت افقی
+  product: { min: "13rem", media: "7rem" },
   progress: { height: "0.5rem", "ring-size": { sm: "2.5rem", md: "3.5rem", lg: "5rem" } },
   radio: { size: "1.125rem" },
   // صفحهٔ نتیجه: اندازهٔ نشان وضعیت و بیشینهٔ پهنای متن
@@ -267,17 +273,20 @@ export const component = {
   // ارتفاع کادر امضا
   signature: { height: "11rem" },
   sidenav: { width: "17rem", "item-height": "2.5rem" },
+  sources: { "card-width": "11rem" },
   step: { size: "2rem" },
   swatch: { size: { sm: "2.5rem", md: "3.5rem", lg: "4.5rem" } },
   switch: { width: { sm: "1.75rem", md: "2.25rem", lg: "2.75rem" }, height: { sm: "1rem", md: "1.25rem", lg: "1.5rem" } },
   // دستگیرهٔ سگمنت: ۳px کوچک‌تر از گوشهٔ ریلش
   tab: { radius: "calc(var(--k-radius-control) - 3px)" },
   tabs: { "list-width": "13rem" },
+  testimonial: { padding: d(1.5) },
   // فهرست مطالب: پهنا و تورفتگی سطح دوم
   toc: { width: "14rem", indent: "0.875rem" },
   // دکمه‌های تغییر وضعیت (مثل پررنگ و کج) و نوار ابزار
   toggle: { size: { sm: "2rem", md: "2.5rem" } },
   toast: { width: "24rem" },
+  tool: { "max-height": "14rem" },
   tooltip: { "max-width": "16rem" },
   // ارتفاع هر فهرست در انتقال‌دهنده
   transfer: { height: "17rem" },

@@ -1,7 +1,7 @@
 // عنصرهای نمایشی: نشان، آواتار، جداکننده، اسکلت، کارت، حالت خالی، کارت شاخص، هشدار، سنجه، نوار پیشرفت، خط زمانی و مراحل.
 // همان کلاس‌های k-* نسخهٔ React؛ محتوای خود کاربر یک بار در ساختار چیده می‌شود و تغییر ویژگی‌ها همان‌جا اعمال می‌شود.
 import { formatNumber, formatRelative } from "@kashi-ui/persian";
-import { afterParse, bool, define, digitsOf, esc, HTMLBase, ICONS, lang, msg, num } from "./base.js";
+import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num } from "./base.js";
 import { cx, hasContent, icon, numAttr, takeSlot, toDate, toList, unslotted } from "./parts.js";
 
 /** پایهٔ عنصرهایی که فرزندانشان را یک بار در ساختار کاشی می‌چینند */
@@ -34,7 +34,7 @@ const X = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-wid
  * با removable دکمهٔ حذف می‌گیرد؛ رویداد kashi-remove قابل لغو است و بدون لغو خود نشان حذف می‌شود.
  */
 export class KashiBadge extends Wrap {
-  static observedAttributes = ["tone", "variant", "size", "dot", "square", "removable", "remove-label"];
+  static observedAttributes = ["tone", "variant", "size", "dot", "pulse", "square", "removable", "remove-label"];
   private box!: HTMLSpanElement;
   private text!: HTMLSpanElement;
   protected build() {
@@ -68,9 +68,9 @@ export class KashiBadge extends Wrap {
     this.box.className = cx("k-badge", tone !== "neutral" && `k-badge--${tone}`, variant !== "soft" && `k-badge--${variant}`, size !== "md" && `k-badge--${size}`, bool(this, "square") && "k-badge--square", removable && "k-badge--removable");
     this.box.dataset.tone = tone;
     this.box.dataset.variant = variant;
-    const dot = this.box.querySelector(":scope > .k-badge__dot");
-    if (bool(this, "dot") && !dot) this.box.insertAdjacentHTML("afterbegin", '<span class="k-badge__dot" aria-hidden="true"></span>');
-    else if (!bool(this, "dot")) dot?.remove();
+    const pulse = bool(this, "pulse");
+    this.box.querySelector(":scope > .k-badge__dot")?.remove();
+    if (bool(this, "dot") || pulse) this.box.insertAdjacentHTML("afterbegin", `<span class="${cx("k-badge__dot", pulse && "k-badge__dot--pulse")}" aria-hidden="true"></span>`);
     const btn = this.box.querySelector<HTMLButtonElement>(":scope > .k-badge__remove");
     if (removable) {
       const text = this.text.textContent?.trim() ?? "";
@@ -151,7 +151,7 @@ export class KashiAvatarGroup extends Wrap {
 // ---------- جداکننده ----------
 /** خط جداکننده، با label متن وسط (مثل «یا») و vertical برای ستون */
 export class KashiDivider extends HTMLBase {
-  static observedAttributes = ["label", "vertical"];
+  static observedAttributes = ["label", "vertical", "variant", "align"];
   connectedCallback() {
     this.render();
   }
@@ -160,8 +160,8 @@ export class KashiDivider extends HTMLBase {
   }
   private render() {
     const label = this.getAttribute("label");
-    const vertical = bool(this, "vertical");
-    this.innerHTML = `<div role="separator"${vertical ? ' aria-orientation="vertical"' : ""} class="${cx("k-divider", vertical && "k-divider--vertical")}">${label ? `<span>${esc(label)}</span>` : ""}</div>`;
+    const vertical = bool(this, "vertical"), variant = this.getAttribute("variant"), align = this.getAttribute("align");
+    this.innerHTML = `<div role="separator"${vertical ? ' aria-orientation="vertical"' : ""} class="${cx("k-divider", vertical && "k-divider--vertical", variant === "dashed" && "k-divider--dashed", (align === "start" || align === "end") && `k-divider--${align}`)}">${label ? `<span>${esc(label)}</span>` : variant === "star" ? '<span class="k-divider__star" aria-hidden="true"></span>' : ""}</div>`;
   }
 }
 
@@ -169,7 +169,7 @@ export class KashiDivider extends HTMLBase {
 const size = (v: string | null) => (v === null ? null : /^\d+(\.\d+)?$/.test(v) ? `${v}px` : v);
 /** جای خالی هنگام بارگذاری؛ width، height، circle و lines. روی ظرف والد aria-busy="true" بگذارید */
 export class KashiSkeleton extends HTMLBase {
-  static observedAttributes = ["width", "height", "circle", "lines"];
+  static observedAttributes = ["width", "height", "circle", "lines", "animation"];
   connectedCallback() {
     this.render();
   }
@@ -182,10 +182,10 @@ export class KashiSkeleton extends HTMLBase {
     const h = size(this.getAttribute("height")) ?? (circle ? w : null);
     const style = [w && `--k-skeleton-width: ${w}`, h && `--k-skeleton-height: ${h}`].filter(Boolean).join("; ");
     const st = style ? ` style="${esc(style)}"` : "";
-    const lines = numAttr(this, "lines", 0);
+    const lines = numAttr(this, "lines", 0), anim = this.getAttribute("animation"), move = (anim === "pulse" || anim === "none") && `k-skeleton--${anim}`;
     this.innerHTML = lines > 0
-      ? `<span class="k-skeleton-group" aria-hidden="true"${st}>${'<span class="k-skeleton k-skeleton--text"></span>'.repeat(Math.min(50, lines))}</span>`
-      : `<span class="${cx("k-skeleton", circle && "k-skeleton--circle")}" aria-hidden="true"${st}></span>`;
+      ? `<span class="k-skeleton-group" aria-hidden="true"${st}>${`<span class="${cx("k-skeleton k-skeleton--text", move)}"></span>`.repeat(Math.min(50, lines))}</span>`
+      : `<span class="${cx("k-skeleton", circle && "k-skeleton--circle", move)}" aria-hidden="true"${st}></span>`;
   }
 }
 
@@ -195,7 +195,7 @@ export class KashiSkeleton extends HTMLBase {
  * بقیهٔ محتوا بدنهٔ کارت است. variant، padding، flat و interactive مثل React.
  */
 export class KashiCard extends Wrap {
-  static observedAttributes = ["heading", "description", "heading-level", "variant", "padding", "flat", "interactive"];
+  static observedAttributes = ["heading", "description", "heading-level", "variant", "padding", "flat", "interactive", "selected", "orientation", "loading"];
   private box!: HTMLElement;
   private header!: HTMLElement;
   protected build() {
@@ -235,7 +235,10 @@ export class KashiCard extends Wrap {
   protected update() {
     const variant = this.getAttribute("variant") ?? "outlined";
     const pad = this.getAttribute("padding") ?? "md";
-    this.box.className = cx("k-card", bool(this, "flat") && "k-card--flat", bool(this, "interactive") && "k-card--interactive", variant !== "outlined" && `k-card--${variant}`, pad !== "md" && `k-card--pad-${pad}`);
+    this.box.className = cx("k-card", bool(this, "flat") && "k-card--flat", bool(this, "interactive") && "k-card--interactive", variant !== "outlined" && `k-card--${variant}`, pad !== "md" && `k-card--pad-${pad}`, this.getAttribute("orientation") === "horizontal" && "k-card--horizontal");
+    this.box.toggleAttribute("data-selected", bool(this, "selected"));
+    if (bool(this, "loading")) this.box.setAttribute("aria-busy", "true");
+    else this.box.removeAttribute("aria-busy");
     this.box.dataset.variant = variant;
     const heading = this.getAttribute("heading");
     const desc = this.getAttribute("description");
@@ -318,7 +321,7 @@ const ARROW = (up: boolean) => icon(up ? '<path d="M10 15V5m0 0-4 4m4-4 4 4"/>' 
  * slot="icon" آیکون و بقیهٔ محتوا (مثلاً kashi-sparkline) پایین کارت.
  */
 export class KashiStatCard extends Wrap {
-  static observedAttributes = ["label", "value", "unit", "change", "invert-trend", "caption", "loading", "up-label", "down-label", "flat-label"];
+  static observedAttributes = ["label", "value", "unit", "change", "invert-trend", "caption", "loading", "up-label", "down-label", "flat-label", "variant", "size"];
   private box!: HTMLDivElement;
   protected build() {
     const ic = takeSlot(this, "icon")[0];
@@ -351,6 +354,8 @@ export class KashiStatCard extends Wrap {
     const unit = this.box.querySelector<HTMLElement>(".k-stat__unit")!;
     unit.textContent = this.getAttribute("unit") ?? "";
     unit.hidden = !unit.textContent;
+    const variant = this.getAttribute("variant");
+    this.box.className = cx("k-stat", (variant === "tinted" || variant === "plain") && `k-stat--${variant}`, this.getAttribute("size") === "sm" && "k-stat--sm");
     if (bool(this, "loading")) this.box.setAttribute("aria-busy", "true");
     else this.box.removeAttribute("aria-busy");
     const dir = change === undefined ? null : change > 0 ? "up" : change < 0 ? "down" : "flat";
@@ -479,7 +484,7 @@ export class KashiMeter extends HTMLBase {
 // ---------- پیشرفت ----------
 /** نوار یا حلقهٔ پیشرفت (variant="circular")؛ بدون value «نامعین». label، show-value، size و tone */
 export class KashiProgress extends HTMLBase {
-  static observedAttributes = ["value", "max", "label", "show-value", "size", "tone", "variant", "aria-label"];
+  static observedAttributes = ["value", "max", "label", "show-value", "size", "tone", "variant", "striped", "segments", "aria-label"];
   private kind = "";
   connectedCallback() {
     this.update();
@@ -522,7 +527,10 @@ export class KashiProgress extends HTMLBase {
       val.hidden = !val.textContent;
       return;
     }
-    bar.className = cx("k-progress", size !== "md" && `k-progress--${size}`, tone !== "brand" && `k-progress--${tone}`);
+    const parts = Math.min(50, Math.floor(numAttr(this, "segments", 0)));
+    bar.className = cx("k-progress", size !== "md" && `k-progress--${size}`, tone !== "brand" && `k-progress--${tone}`, bool(this, "striped") && "k-progress--striped", parts >= 2 && "k-progress--segments");
+    if (parts >= 2) bar.style.setProperty("--_n", String(parts));
+    else bar.style.removeProperty("--_n");
     const fill = bar.querySelector<HTMLElement>(".k-progress__bar")!;
     if (pct === undefined) fill.style.removeProperty("--k-value");
     else fill.style.setProperty("--k-value", `${pct}%`);
@@ -540,7 +548,9 @@ export interface TimelineItem {
   title: string;
   /** تاریخ ISO به شکل نسبی («۵ دقیقه پیش») یا هر متن دیگر */
   time?: string;
-  tone?: "neutral" | "brand" | "success" | "error";
+  tone?: "neutral" | "brand" | "success" | "warning" | "error";
+  /** هنوز رخ نداده یا در راه است */
+  pending?: boolean;
   /** متن کادر زیر عنوان */
   content?: string;
 }
@@ -553,7 +563,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}([T ][\d:.]+(Z|[+-]\d{2}:?\d{2})?)?$/;
  */
 export class KashiTimeline extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["digits"];
+  static observedAttributes = ["digits", "variant"];
   private list: HTMLOListElement | null = null;
   private data: { item: TimelineItem; nodes: Node[] }[] = [];
   private timer: ReturnType<typeof setInterval> | null = null;
@@ -563,7 +573,7 @@ export class KashiTimeline extends HTMLBase {
       if (!this.list) {
         if (!this.data.length) this.data = [...this.children].filter((c) => c.hasAttribute("data-title")).map((c) => {
           const el = c as HTMLElement;
-          return { item: { title: el.dataset.title ?? "", time: el.dataset.time, tone: el.dataset.tone as TimelineItem["tone"] }, nodes: [...el.childNodes] };
+          return { item: { title: el.dataset.title ?? "", time: el.dataset.time, tone: el.dataset.tone as TimelineItem["tone"], pending: el.hasAttribute("data-pending") }, nodes: [...el.childNodes] };
         });
         this.list = document.createElement("ol");
         this.list.className = "k-timeline";
@@ -597,11 +607,14 @@ export class KashiTimeline extends HTMLBase {
   }
   private render() {
     const list = this.list!;
+    const variant = this.getAttribute("variant");
+    list.className = cx("k-timeline", (variant === "compact" || variant === "alternate") && `k-timeline--${variant}`);
     list.replaceChildren();
     for (const { item, nodes } of this.data) {
       const li = document.createElement("li");
       li.className = "k-timeline__item";
       if (item.tone && item.tone !== "neutral") li.dataset.tone = item.tone;
+      li.toggleAttribute("data-pending", !!item.pending);
       const time = item.time ? (ISO.test(item.time) ? `<time class="k-timeline__time" data-iso datetime="${esc(item.time)}">${esc(this.timeText(item.time))}</time>` : `<span class="k-timeline__time">${esc(item.time)}</span>`) : "";
       li.innerHTML = `<span class="k-timeline__marker" aria-hidden="true">${DOT}</span><div class="k-timeline__body"><p class="k-timeline__title">${esc(item.title)}</p>${time}</div>`;
       if (hasContent(nodes) || item.content) {
@@ -620,15 +633,17 @@ export class KashiTimeline extends HTMLBase {
 export interface Step {
   title: string;
   description?: string;
+  error?: boolean;
+  optional?: boolean;
 }
 const CHECK = icon('<path d="m5 10.5 3.2 3L15 7"/>', 2.2);
 /**
  * مراحل یک فرایند: current شمارهٔ مرحلهٔ فعلی از صفر. هر فرزند <li> یک مرحله است (data-description توضیح)،
- * یا steps='[{"title":"…"}]'. orientation="vertical" برای ستون.
+ * یا steps='[{"title":"…"}]'؛ data-error و data-optional هم دارد. variant="bar" نوار باریک؛ با clickable مرحله‌های انجام‌شده دکمه می‌شوند و رویداد kashi-step با { index } می‌فرستند. orientation="vertical" برای ستون.
  */
 export class KashiStepper extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["current", "orientation", "label", "steps", "complete-label", "current-label", "digits"];
+  static observedAttributes = ["current", "orientation", "label", "steps", "complete-label", "current-label", "variant", "clickable", "digits"];
   private list: HTMLOListElement | null = null;
   private data: Step[] = [];
   connectedCallback() {
@@ -636,9 +651,13 @@ export class KashiStepper extends HTMLBase {
       if (!this.isConnected) return;
       if (!this.list) {
         if (!this.data.length && !this.hasAttribute("steps")) {
-          this.data = [...this.children].filter((c) => c.tagName === "LI").map((c) => ({ title: c.textContent?.trim() ?? "", description: (c as HTMLElement).dataset.description }));
+          this.data = [...this.children].filter((c) => c.tagName === "LI").map((c) => ({ title: c.textContent?.trim() ?? "", description: (c as HTMLElement).dataset.description, error: c.hasAttribute("data-error"), optional: c.hasAttribute("data-optional") }));
         }
         this.list = document.createElement("ol");
+        this.list.addEventListener("click", (e) => {
+          const b = (e.target as Element).closest<HTMLElement>("[data-step]");
+          if (b) emit(this, "kashi-step", { index: Number(b.dataset.step) });
+        });
         this.replaceChildren(this.list);
       }
       this.render();
@@ -676,13 +695,15 @@ export class KashiStepper extends HTMLBase {
     const list = this.list!;
     const steps = this.steps;
     const current = this.current;
-    list.className = cx("k-steps", this.getAttribute("orientation") === "vertical" && "k-steps--vertical");
+    list.className = cx("k-steps", this.getAttribute("orientation") === "vertical" && "k-steps--vertical", this.getAttribute("variant") === "bar" && "k-steps--bar");
     list.setAttribute("aria-label", this.getAttribute("label") ?? M.stepper.label);
     const complete = this.getAttribute("complete-label") ?? M.stepper.complete;
     const currentLabel = this.getAttribute("current-label") ?? M.stepper.current;
     list.innerHTML = steps.map((s, i) => {
       const status = i < current ? "complete" : i === current ? "current" : "upcoming";
-      return `<li class="k-steps__step" data-status="${status}"${status === "current" ? ' aria-current="step"' : ""}><span class="k-steps__marker" aria-hidden="true">${status === "complete" ? CHECK : num(this, i + 1)}</span><span class="k-steps__title">${esc(s.title)}${status !== "upcoming" ? `<span class="k-sr-only">${esc(`${M.common.list}${status === "complete" ? complete : currentLabel}`)}</span>` : ""}</span>${s.description ? `<span class="k-steps__description">${esc(s.description)}</span>` : ""}</li>`;
+      const state = s.error ? M.stepper.error : status === "complete" ? complete : status === "current" ? currentLabel : "";
+      const title = `${esc(s.title)}${s.optional ? `<span class="k-steps__optional"> (${esc(M.common.optional)})</span>` : ""}${state ? `<span class="k-sr-only">${esc(`${M.common.list}${state}`)}</span>` : ""}`;
+      return `<li class="k-steps__step" data-status="${status}"${s.error ? ' data-error=""' : ""}${status === "current" ? ' aria-current="step"' : ""}><span class="k-steps__marker" aria-hidden="true">${s.error ? "!" : status === "complete" ? CHECK : num(this, i + 1)}</span>${status === "complete" && bool(this, "clickable") ? `<button type="button" class="k-steps__title k-steps__go" data-step="${i}">${title}</button>` : `<span class="k-steps__title">${title}</span>`}${s.description ? `<span class="k-steps__description">${esc(s.description)}</span>` : ""}</li>`;
     }).join("");
   }
 }

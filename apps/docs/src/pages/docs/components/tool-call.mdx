@@ -1,0 +1,57 @@
+---
+layout: ../../../layouts/Docs.astro
+title: اجرای ابزار
+description: "نمایش اجرای ابزار توسط دستیار هوش مصنوعی: در صف، در حال اجرا، نتیجه و خطا."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { ToolCallDemo, ToolPlainDemo } from "../../../components/demos-ai";
+
+```tsx
+import { ToolCall } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<ToolCall name="جستجوی سفارش" tool="find_order" input={{ order: 1248 }} output={result} seconds={0.8} />
+
+<ToolCall name="ثبت درخواست بازگشت" status="error" error="سرویس انبار جواب نداد." onRetry={retry} />`}>
+  <ToolCallDemo client:load />
+</Demo>
+
+- `name` را به زبان کاربر بنویسید؛ نام فنی در `tool` می‌آید.
+- ورودی و نتیجه بسته‌اند و با کلیک باز می‌شوند. خطا همیشه دیده می‌شود.
+- ورودی ممکن است شمارهٔ کارت یا توکن داشته باشد؛ پیش از دادن به کامپوننت حذفش کنید. کاشی چیزی را پنهان نمی‌کند.
+
+## بدون قاب
+
+وقتی دستیار چند ابزار را پشت سر هم اجرا می‌کند، `variant="plain"` آن‌ها را مثل یک فهرست سبک نشان می‌دهد.
+
+<Demo align="stretch" html={false} code={`<ToolCall variant="plain" name="جستجوی سفارش" seconds={0.8} />
+<ToolCall variant="plain" name="ثبت درخواست بازگشت" status="running" />`}>
+  <ToolPlainDemo client:load />
+</Demo>
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["name", "string", "", "نامی که کاربر می‌فهمد"],
+  ["tool", "string", "", "نام فنی"],
+  ["status", '"waiting" | "running" | "done" | "error"', '"done"', "وضعیت"],
+  ["input", "unknown", "", "ورودی؛ شیء به شکل JSON"],
+  ["output", "unknown", "", "نتیجه: متن، شیء یا محتوای React"],
+  ["error", "ReactNode", "", "پیام خطا"],
+  ["seconds", "number", "", "زمان اجرا"],
+  ["onRetry", "() => void", "", "دکمهٔ «اجرای دوباره» هنگام خطا"],
+  ["onCancel", "() => void", "", "دکمهٔ «توقف» هنگام اجرا"],
+  ["open / defaultOpen / onOpenChange", "boolean", "", "باز بودن جزئیات"],
+  ["variant", '"card" | "plain"', '"card"', "با قاب یا بدون قاب"],
+]} />
+
+متغیر CSS: `--k-tool-max-height` بیشترین ارتفاع ورودی و نتیجه.
+
+## دسترس‌پذیری
+
+- هر اجرا گروهی نام‌دار است و وضعیت آن متن دارد.
+- کادر ورودی و نتیجه با کیبورد اسکرول می‌شود.
+- خطا با `role="alert"` همان لحظه خوانده می‌شود.

@@ -2,6 +2,7 @@
 
 import type { CSSProperties, HTMLAttributes, ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
+import { Shamse } from "./StepMark.js";
 import { cx } from "./cx.js";
 import { finite } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
@@ -21,9 +22,13 @@ export interface ProgressProps extends HTMLAttributes<HTMLDivElement> {
   tone?: "brand" | "success" | "warning" | "error";
   /** «circular»: حلقهٔ پیشرفت با درصد در وسط @default "linear" */
   variant?: "linear" | "circular";
+  /** راه‌راه متحرک، برای کاری که همین حالا پیش می‌رود (فقط خطی) */
+  striped?: boolean;
+  /** نوار به این تعداد تکه بریده می‌شود، مثل «۳ از ۵ مرحله» (فقط خطی) */
+  segments?: number;
 }
 
-export function Progress({ value, max = 100, label, showValue, size = "md", tone = "brand", variant = "linear", className, "aria-label": ariaLabel, ...rest }: ProgressProps) {
+export function Progress({ value, max = 100, label, showValue, size = "md", tone = "brand", variant = "linear", striped, segments, className, "aria-label": ariaLabel, ...rest }: ProgressProps) {
   const M = useMessages({ common: faCommon });
   const { n } = useKashiLocale();
   // max صفر (مثلاً «۰ از ۰ فایل») به‌جای «NaN٪» صفر درصد است
@@ -52,6 +57,7 @@ export function Progress({ value, max = 100, label, showValue, size = "md", tone
       </div>
     );
   }
+  const parts = Number.isFinite(segments) && segments! >= 2 ? Math.min(Math.floor(segments!), 50) : undefined;
   const bar = (
     <div
       role="progressbar"
@@ -60,8 +66,9 @@ export function Progress({ value, max = 100, label, showValue, size = "md", tone
       aria-valuenow={value}
       aria-valuetext={text}
       aria-label={ariaLabel ?? (typeof label === "string" ? label : undefined)}
-      className={cx("k-progress", size !== "md" && `k-progress--${size}`, tone !== "brand" && `k-progress--${tone}`, !label && className)}
+      className={cx("k-progress", size !== "md" && `k-progress--${size}`, tone !== "brand" && `k-progress--${tone}`, striped && "k-progress--striped", !!parts && "k-progress--segments", !label && className)}
       {...rest}
+      style={parts ? ({ "--_n": parts, ...rest.style } as CSSProperties) : rest.style}
     >
       <div className="k-progress__bar" style={pct === undefined ? undefined : ({ "--k-value": `${pct}%` } as CSSProperties)} />
     </div>
@@ -82,15 +89,17 @@ export interface SpinnerProps extends HTMLAttributes<HTMLSpanElement> {
   /** @default "در حال بارگذاری" */
   label?: string;
   size?: "sm" | "md" | "lg";
+  /** حلقه، سه نقطه یا شمسهٔ کاشی @default "ring" */
+  variant?: "ring" | "dots" | "star";
 }
 
 /** اسپینر با متن صفحه‌خوان */
-export function Spinner({ label, size = "md", className, ...rest }: SpinnerProps) {
+export function Spinner({ label, size = "md", variant = "ring", className, ...rest }: SpinnerProps) {
   const M = useMessages({ common: faCommon });
   label ??= M.common.loading;
   return (
     <span role="status" className={className} {...rest}>
-      <span className={cx("k-spinner", size !== "md" && `k-spinner--${size}`)} aria-hidden="true" />
+      <span className={cx("k-spinner", size !== "md" && `k-spinner--${size}`, variant !== "ring" && `k-spinner--${variant}`)} aria-hidden="true">{variant === "star" && <Shamse />}</span>
       <span className="k-sr-only">{label}</span>
     </span>
   );

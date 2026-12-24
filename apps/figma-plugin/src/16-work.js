@@ -13,9 +13,9 @@ function chatBubble(text, { from = "assistant", time, status, w } = {}) {
   return F({ name: user ? "Message · user" : "Message · assistant", dir: "V", gap: "space/1", cross: user ? "end" : "start", w: "fill" }, [bubble, meta]);
 }
 
-/** سه نقطهٔ «در حال نوشتن» (k-typing) */
+/** «در حال نوشتن» با ستارهٔ هشت‌پر (k-typing) */
 function typingDots() {
-  return F({ name: "Typing", dir: "H", gap: 4, px: "space/4", py: "space/3", radius: "radius/xl", fill: "bg-secondary", cross: "center" }, [0, 1, 2].map(() => R({ ellipse: true, w: 6.4, h: 6.4, fill: "text-tertiary", name: "Dot" })));
+  return F({ name: "Typing", dir: "H", gap: "space/2", px: "space/4", py: "space/2.5", radius: "radius/xl", fill: "bg-secondary", cross: "center" }, [I("persian-star", 18, "text-brand"), T("در حال نوشتن", { style: "Text sm/Medium", color: "text-tertiary" })]);
 }
 
 function buildWork() {

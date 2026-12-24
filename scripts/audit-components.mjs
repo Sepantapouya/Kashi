@@ -10,7 +10,7 @@ const pages = ["components", "persian"].flatMap((sec) =>
   readdirSync(`${docs}/pages/docs/${sec}`).filter((f) => f.endsWith(".mdx")).map((f) => ({ sec, slug: f.replace(".mdx", "") })),
 );
 const nav = read(`${docs}/data/nav.ts`);
-const gallery = read(`${docs}/components/Gallery.astro`);
+const gallery = read(`${docs}/data/categories.ts`);
 const previews = read(`${docs}/components/Previews.tsx`);
 const en = read(`${docs}/data/en.ts`);
 const guide = read(`${docs}/data/guidelines.ts`);

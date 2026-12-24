@@ -5,6 +5,7 @@ description: برای انتخاب یک یا چند گزینه، یا تأیید
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { CheckboxVariants } from "../../../components/demos-variants";
 import Vars from "../../../components/Vars.astro";
 import { Checkbox } from "@kashi-ui/react";
 
@@ -49,6 +50,18 @@ import { Checkbox } from "@kashi-ui/react";
 <Vars rows={[
   ["--k-checkbox-size", "1.125rem", "اندازه"],
   ["--k-checkbox-radius", "0.3125rem × radius-factor", "گردی گوشه‌ها"],
+]} />
+
+## حالت‌های بیشتر
+
+`variant="card"` کل ردیف را یک کارت قابل‌کلیک می‌کند؛ برای افزودنی‌های سفارش.
+
+<Demo align="stretch" html={false} code={`<Checkbox variant="card" label="بسته‌بندی هدیه" description="۵۰٬۰۰۰ تومان" />`}>
+  <CheckboxVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["variant", '"plain" | "card"', '"plain"', "ردیف ساده یا کارت"],
 ]} />
 
 ## دسترس‌پذیری

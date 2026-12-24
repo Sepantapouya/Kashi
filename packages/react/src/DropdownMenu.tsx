@@ -5,7 +5,7 @@ import {
   type KeyboardEvent, type ReactElement, type ReactNode,
 } from "react";
 import { cx } from "./cx.js";
-import { keepInView, placeSubmenu, unplaceTip, useIsomorphicLayoutEffect } from "./utils.js";
+import { keepInView, placeSubmenu, unplaceTip, useIsomorphicLayoutEffect, focusLeft } from "./utils.js";
 
 export const MenuCtx = createContext<{ close: (focusTrigger?: boolean) => void; open?: boolean } | null>(null);
 
@@ -239,8 +239,7 @@ export function SubMenu({ label, icon, disabled, children }: SubMenuProps) {
       onPointerEnter={(e) => e.pointerType === "mouse" && later(() => show(false), 120)}
       onPointerLeave={(e) => e.pointerType === "mouse" && later(() => setOpen(false), 220)}
       onBlur={(e) => {
-        const next = e.relatedTarget as Node | null;
-        if (next && !e.currentTarget.contains(next)) setOpen(false);
+        if (focusLeft(e.currentTarget, e.relatedTarget)) setOpen(false);
       }}
     >
       <button

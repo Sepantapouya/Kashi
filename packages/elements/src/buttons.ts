@@ -163,7 +163,7 @@ export class KashiButtonGroup extends HTMLBase {
  */
 export class KashiSegmentedControl extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["value", "name", "size", "block", "disabled", "readonly", "label", "aria-label"];
+  static observedAttributes = ["value", "name", "size", "block", "disabled", "readonly", "label", "aria-label", "variant"];
   private box: HTMLDivElement | null = null;
   private current = "";
   private ro: ResizeObserver | null = null;
@@ -242,7 +242,8 @@ export class KashiSegmentedControl extends HTMLBase {
   }
   private update() {
     const box = this.box!;
-    box.className = cx("k-segmented", this.getAttribute("size") === "sm" && "k-segmented--sm", bool(this, "block") && "k-segmented--block");
+    const size = this.getAttribute("size"), variant = this.getAttribute("variant");
+    box.className = cx("k-segmented", (size === "sm" || size === "lg") && `k-segmented--${size}`, (variant === "brand" || variant === "outline") && `k-segmented--${variant}`, bool(this, "block") && "k-segmented--block");
     const label = this.getAttribute("label") ?? this.getAttribute("aria-label");
     if (label) box.setAttribute("aria-label", label);
     else box.removeAttribute("aria-label");
@@ -280,11 +281,11 @@ export class KashiSegmentedControl extends HTMLBase {
 // ---------- مسیر صفحه ----------
 /**
  * مسیر صفحه از فرزندان <a href> (و آخری صفحهٔ فعلی، معمولاً <span>). با max-items وسط مسیر به «…» جمع می‌شود.
- * data-icon-only روی یک پیوند (مثل «خانه» با آیکون) متن را فقط برای صفحه‌خوان نگه می‌دارد. separator="slash" برای «/».
+ * data-icon-only روی یک پیوند (مثل «خانه» با آیکون) متن را فقط برای صفحه‌خوان نگه می‌دارد. separator="slash" برای «/» و "dot" برای نقطه؛ variant="contained" داخل یک نوار.
  */
 export class KashiBreadcrumb extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["max-items", "separator", "label", "expand-label"];
+  static observedAttributes = ["max-items", "separator", "label", "expand-label", "variant"];
   private nav: HTMLElement | null = null;
   private items: HTMLElement[] = [];
   private expanded = false;
@@ -327,7 +328,8 @@ export class KashiBreadcrumb extends HTMLBase {
   }
   private update() {
     const nav = this.nav!;
-    nav.className = cx("k-breadcrumb", this.getAttribute("separator") === "slash" && "k-breadcrumb--slash");
+    const sep = this.getAttribute("separator");
+    nav.className = cx("k-breadcrumb", (sep === "slash" || sep === "dot") && `k-breadcrumb--${sep}`, this.getAttribute("variant") === "contained" && "k-breadcrumb--contained");
     nav.setAttribute("aria-label", this.getAttribute("label") ?? msg().breadcrumb.label);
     const max = Number(this.getAttribute("max-items")) || 0;
     const items = this.items;
@@ -350,11 +352,11 @@ export class KashiBreadcrumb extends HTMLBase {
 // ---------- آکاردئون ----------
 /**
  * آکاردئون روی <details> بومی: فرزندان <details><summary>عنوان</summary>…</details>، یا هر عنصر با data-title.
- * type="single" باز شدن هر بخش بقیه را می‌بندد؛ flush بدون پس‌زمینه. data-open بخش را باز شروع می‌کند.
+ * type="single" باز شدن هر بخش بقیه را می‌بندد؛ flush بدون پس‌زمینه، variant="outlined" همه در یک قاب و indicator="plus" به‌علاوه و منها. data-open بخش را باز شروع می‌کند.
  */
 export class KashiAccordion extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["type", "flush", "size"];
+  static observedAttributes = ["type", "flush", "size", "variant", "indicator"];
   private box: HTMLDivElement | null = null;
   private key = uid("k-acc");
   connectedCallback() {
@@ -422,7 +424,7 @@ export class KashiAccordion extends HTMLBase {
     }, true);
   }
   private update() {
-    this.box!.className = cx("k-accordion", bool(this, "flush") && "k-accordion--flush", this.getAttribute("size") === "sm" && "k-accordion--sm");
+    this.box!.className = cx("k-accordion", bool(this, "flush") && "k-accordion--flush", this.getAttribute("variant") === "outlined" && "k-accordion--outlined", this.getAttribute("indicator") === "plus" && "k-accordion--plus", this.getAttribute("size") === "sm" && "k-accordion--sm");
     const single = this.getAttribute("type") === "single";
     for (const d of this.details) {
       if (single) d.setAttribute("name", this.key);

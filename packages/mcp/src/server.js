@@ -93,6 +93,7 @@ const server = new McpServer(
       "Labels, messages and digits in examples should be Persian. Prefer the built-in Persian inputs (DatePicker, NationalIdInput, IbanInput, CardNumberInput, MobileInput, PriceInput, PlateInput) over custom validation.",
       "For form validation with Zod or Yup, use @kashi-ui/schemas (import from @kashi-ui/schemas/zod or @kashi-ui/schemas/yup): nationalId(), iranMobile(), cardNumber(), iban(), postalCode(), jalaliDate(), price(), bill(), plate(); they accept Persian digits and return normalized values with Persian error messages. See kashi_get_docs(\"schemas\").",
       "Write right-to-left-safe code: logical CSS (margin-inline-start, inset-inline-end, text-align: start; Tailwind ms-*/pe-*/text-start) instead of left/right, Persian ی/ک (not Arabic ي/ك), ZWNJ in words like «می‌شود» and «کتاب‌ها», and Persian digits in Persian text. In the user's project, suggest @kashi-ui/eslint-plugin and @kashi-ui/stylelint-plugin to catch these with autofix; see kashi_get_docs(\"lint\").",
+      "When the user starts a project or asks to make their AI agent follow the brand, call kashi_setup_project; it returns AGENTS.md, DESIGN.md, the brand CSS and MCP configs. To check an existing project, suggest `npx @kashi-ui/codemod@latest health` (local, read-only).",
       "Find icons with kashi_search_icons (Persian or English queries) and import them from @kashi-ui/icons/react.",
     ].join("\n"),
   },
@@ -228,6 +229,38 @@ server.registerTool(
       return text(`در زمان اجرا:\n\`\`\`ts\nimport { createTheme } from "@kashi-ui/tokens";\nconst css = createTheme({ ${args} });\n\`\`\`\n\nیا همین CSS را بعد از "@kashi-ui/css" وارد کنید:\n\`\`\`css\n${css}\n\`\`\``);
     } catch (e) {
       return fail(`ساخت تم ممکن نشد: ${e.message}`);
+    }
+  },
+);
+
+server.registerTool(
+  "kashi_setup_project",
+  {
+    title: "Set up a project for Kashi and AI agents",
+    description: "Generate the files that make a project's AI agent follow the brand: AGENTS.md, DESIGN.md, kashi-theme.css, CLAUDE.md and the MCP config of each agent. Ask the user for the brand color, font and corner radius first. Returns file contents only: write them yourself, and when a file already exists merge the new content into it instead of overwriting.",
+    inputSchema: {
+      name: z.string().optional().describe("Project name for the headings"),
+      brand: z.string().optional().describe("Six-digit hex brand color, e.g. #7c3aed; omit for Kashi's turquoise"),
+      radius: z.number().min(0).max(3).optional().describe("0 sharp, 1 default, 2 very rounded"),
+      density: z.number().min(0.75).max(1.25).optional().describe("0.875 compact, 1 normal, 1.125 roomy"),
+      fontFamily: z.string().optional().describe("Font the project loads itself; omit for the Kashi font"),
+      framework: z.enum(["react", "vue", "svelte", "html"]).optional(),
+      agents: z.array(z.enum(Object.keys(tokens.AGENTS))).min(1).optional().describe("Which agents to configure; default claude"),
+      lang: z.enum(["fa", "en"]).optional().describe("Language of the guides; default fa"),
+    },
+    annotations: { readOnlyHint: true },
+  },
+  async (opts) => {
+    try {
+      const kit = tokens.agentKit(opts);
+      // حصار بلندتر از حصارهای داخل خود فایل‌ها، تا Markdown تودرتو نشکند
+      return text([
+        ...kit.warnings.map((w) => `> ${w}`),
+        "این فایل‌ها را در ریشهٔ پروژه بنویسید. اگر فایلی از قبل هست، بازنویسی نکنید؛ محتوای تازه را در آن ادغام کنید.",
+        ...kit.files.map((f) => `### ${f.path}\n\n\`\`\`\`${f.lang}\n${f.content}\`\`\`\``),
+      ].join("\n\n"));
+    } catch (e) {
+      return fail(`ساخت فایل‌ها ممکن نشد: ${e.message}`);
     }
   },
 );

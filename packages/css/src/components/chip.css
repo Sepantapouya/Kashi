@@ -33,3 +33,13 @@
 @media (forced-colors: active) {
   .k-chip[aria-pressed="true"] { border-width: 2px; border-color: Highlight; }
 }
+
+.k-chips--sm { gap: var(--k-space-1_5); }
+.k-chips--sm .k-chip { block-size: 1.625rem; padding-inline: var(--k-space-2); font-size: var(--k-text-xs); }
+.k-chips--sm .k-chip svg { inline-size: 0.875rem; block-size: 0.875rem; }
+/* چیپ روشن پررنگ */
+.k-chips--solid .k-chip { border-color: transparent; background: var(--k-bg-tertiary); box-shadow: none; }
+.k-chips--solid .k-chip:hover { background: var(--k-bg-active); }
+.k-chips--solid .k-chip:focus-visible { box-shadow: var(--k-ring-brand); }
+.k-chips--solid .k-chip[aria-pressed="true"] { background: var(--k-bg-brand); color: var(--k-text-on-brand); }
+.k-chips--solid .k-chip[aria-pressed="true"] .k-chip__count { background: var(--k-text-on-brand); color: var(--k-bg-brand); }

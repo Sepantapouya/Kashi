@@ -15,6 +15,8 @@ export interface CountdownProps {
   onComplete?: () => void;
   /** «clock» مثل ۰۲:۳۴، «blocks» کادرهای روز/ساعت/دقیقه/ثانیه @default "clock" */
   variant?: "clock" | "blocks";
+  /** از این تعداد ثانیه به پایان، رنگ هشدار می‌گیرد */
+  warnAt?: number;
   /** @default "fa" */
   digits?: "fa" | "latin";
   /** نام برای صفحه‌خوان، مثل «زمان باقی‌مانده تا ارسال دوباره» */
@@ -26,7 +28,7 @@ export interface CountdownProps {
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** شمارش معکوس با ارقام فارسی؛ هر ثانیه به‌روز می‌شود و در پایان onComplete را صدا می‌زند */
-export function Countdown({ to, seconds, onComplete, variant = "clock", digits, "aria-label": ariaLabel, className, labels = {} }: CountdownProps) {
+export function Countdown({ to, seconds, onComplete, variant = "clock", warnAt, digits, "aria-label": ariaLabel, className, labels = {} }: CountdownProps) {
   const M = useMessages({ common: faCommon, countdown: faCountdown });
   const { digits: D } = useKashiLocale();
   digits ??= D;
@@ -59,10 +61,11 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", digits, 
   // متن کامل برای صفحه‌خوان؛ role="timer" به‌طور پیش‌فرض هر ثانیه خوانده نمی‌شود
   const spoken = [d && `${f(d)} ${days}`, h && `${f(h)} ${hours}`, m && `${f(m)} ${minutes}`, `${f(s)} ${secLabel}`].filter(Boolean).join(M.common.and);
 
+  const urgent = warnAt !== undefined && left > 0 && left <= warnAt ? "" : undefined;
   if (variant === "blocks") {
     const units: [number, string][] = [...(d ? [[d, days] as [number, string]] : []), [h, hours], [m, minutes], [s, secLabel]];
     return (
-      <div suppressHydrationWarning role="timer" aria-label={ariaLabel ? `${ariaLabel}: ${spoken}` : spoken} className={cx("k-countdown k-countdown--blocks", className)} data-done={left === 0 ? "" : undefined}>
+      <div suppressHydrationWarning role="timer" aria-label={ariaLabel ? `${ariaLabel}: ${spoken}` : spoken} className={cx("k-countdown k-countdown--blocks", className)} data-done={left === 0 ? "" : undefined} data-urgent={urgent}>
         {units.map(([v, name]) => (
           <span key={name} className="k-countdown__unit" aria-hidden="true">
             <span className="k-countdown__num" suppressHydrationWarning>{f(pad(v))}</span>
@@ -74,7 +77,7 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", digits, 
   }
   const clock = (d ? `${d}:` : "") + (h || d ? `${pad(h)}:` : "") + `${pad(m)}:${pad(s)}`;
   return (
-    <span suppressHydrationWarning role="timer" aria-label={ariaLabel ? `${ariaLabel}: ${spoken}` : spoken} className={cx("k-countdown", className)} data-done={left === 0 ? "" : undefined} dir="ltr">
+    <span suppressHydrationWarning role="timer" aria-label={ariaLabel ? `${ariaLabel}: ${spoken}` : spoken} className={cx("k-countdown", className)} data-done={left === 0 ? "" : undefined} data-urgent={urgent} dir="ltr">
       <span aria-hidden="true" suppressHydrationWarning>{f(clock)}</span>
     </span>
   );

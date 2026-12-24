@@ -5,7 +5,7 @@ import { faDateRange, fiscalYearOf, fiscalYearRange, formatJalali, jalaliSeason,
 import { Calendar, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
-import { keepInView, validDate } from "./utils.js";
+import { keepInView, validDate, focusLeft } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 
@@ -216,8 +216,7 @@ export function DateRangePicker({
               }
             }}
             onBlur={(e) => {
-              const next = e.relatedTarget as Node | null;
-              if (next && !wrap.current?.contains(next)) setOpen(false);
+              if (focusLeft(wrap.current, e.relatedTarget)) setOpen(false);
             }}
           >
             {presets.length > 0 && (

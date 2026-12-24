@@ -79,6 +79,12 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
 .sidebar__chev { color: var(--k-text-quaternary); rotate: 0deg; transition: rotate var(--k-duration-normal) var(--k-ease-spring); }
 .sidebar__group:not([open]) .sidebar__chev { rotate: 90deg; }
 [dir="ltr"] .sidebar__group:not([open]) .sidebar__chev { rotate: -90deg; }
+/* دسته‌های کامپوننت: یک عنوان بالا و گروه‌های فشردهٔ زیر آن */
+.sidebar__section { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-2); margin: var(--k-space-6) 0 var(--k-space-2); padding: var(--k-space-4) var(--k-space-3) 0; border-block-start: 1px solid var(--k-border-secondary); font-size: var(--k-text-sm); font-weight: var(--k-weight-bold); }
+.sidebar .sidebar__section a { padding: 0; background: none; color: var(--k-text-primary); font-weight: inherit; }
+.sidebar .sidebar__section a:hover { padding: 0; color: var(--k-text-brand); }
+.sidebar__section[hidden] { display: none; }
+.sidebar__group--cat + .sidebar__group--cat, .sidebar__section + .sidebar__group { margin-block-start: 0; }
 .sidebar__group > ul { margin-inline-start: calc(var(--k-space-3) + 0.75rem - 1px); padding-inline-start: var(--k-space-2); border-inline-start: 1px solid var(--k-border-secondary); }
 .sidebar__group > ul a[aria-current="page"]::before { inset-inline-start: calc(-1 * var(--k-space-2) - 1px); inset-block: 0.35rem; inline-size: 2px; }
 /* باز و بسته شدن نرم (مرورگرهای دارای ::details-content) */
@@ -192,6 +198,8 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
   transition: background-size var(--k-duration-slow) var(--k-ease-standard), color var(--k-duration-fast);
   box-shadow: inset 0 -1px color-mix(in srgb, currentColor 30%, transparent);
 }
+/* داخل نوار اعلان رنگ پیوند از خود نوار می‌آید */
+.prose .k-announce a:not([class]) { background: none; box-shadow: none; color: inherit; }
 [dir="ltr"] .prose a:not([class]) { background-position: 0 100%; }
 .prose a:not([class]):hover { background-size: 100% 1px; }
 .prose > h2 { font-weight: var(--k-weight-bold); letter-spacing: -0.005em; }

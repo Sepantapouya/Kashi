@@ -5,6 +5,7 @@ description: فیلترهای روشن و خاموش‌شونده با تعدا�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { ChipsVariants } from "../../../components/demos-variants";
 import { ChipsDemo } from "../../../components/demos";
 
 ```tsx
@@ -27,6 +28,20 @@ import { ChipGroup } from "@kashi-ui/react";
   ["onChange", "(value: string[]) => void", "", ""],
   ["single", "boolean", "false", "فقط یکی روشن؛ کلیک دوباره خاموشش می‌کند"],
   ["aria-label", "string", "", "نام گروه"],
+]} />
+
+## حالت‌های بیشتر
+
+`variant="solid"` چیپ روشن را پررنگ می‌کند و `size="sm"` برای نوار فیلتر فشرده است.
+
+<Demo align="stretch" html={false} code={`<ChipGroup variant="solid" single options={options} aria-label="دسته" />
+<ChipGroup size="sm" options={options} aria-label="دسته" />`}>
+  <ChipsVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["variant", '"soft" | "solid"', '"soft"', "ظاهر چیپ روشن"],
+  ["size", '"sm" | "md"', '"md"', "اندازه"],
 ]} />
 
 ## دسترس‌پذیری

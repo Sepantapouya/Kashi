@@ -444,6 +444,7 @@ abstract final class KashiText {
 abstract final class KashiComponent {
   static const activitySize = 160.0;
   static const alertPaddingSm = 12.0;
+  static const approvalPadding = 16.0;
   static const apptDayWidth = 76.0;
   static const apptTimeWidth = 84.0;
   static const audioPlaySize = 40.0;
@@ -499,6 +500,7 @@ abstract final class KashiComponent {
   static const emptyMaxWidthLg = 416.0;
   static const emptyRings = 320.0;
   static const emptyRingGap = 38.4;
+  static const footerMax = 1152.0;
   static const ganttDay = 40.0;
   static const ganttRow = 44.0;
   static const ganttLabelWidth = 176.0;
@@ -531,6 +533,10 @@ abstract final class KashiComponent {
   static const paginationSize = 40.0;
   static const plateHeight = 56.0;
   static const popoverWidth = 320.0;
+  static const pricingMin = 208.0;
+  static const pricingPadding = 24.0;
+  static const productMin = 208.0;
+  static const productMedia = 112.0;
   static const progressHeight = 8.0;
   static const progressRingSizeSm = 40.0;
   static const progressRingSizeMd = 56.0;
@@ -548,6 +554,7 @@ abstract final class KashiComponent {
   static const signatureHeight = 176.0;
   static const sidenavWidth = 272.0;
   static const sidenavItemHeight = 40.0;
+  static const sourcesCardWidth = 176.0;
   static const stepSize = 32.0;
   static const swatchSizeSm = 40.0;
   static const swatchSizeMd = 56.0;
@@ -559,11 +566,13 @@ abstract final class KashiComponent {
   static const switchHeightMd = 20.0;
   static const switchHeightLg = 24.0;
   static const tabsListWidth = 208.0;
+  static const testimonialPadding = 24.0;
   static const tocWidth = 224.0;
   static const tocIndent = 14.0;
   static const toggleSizeSm = 32.0;
   static const toggleSizeMd = 40.0;
   static const toastWidth = 384.0;
+  static const toolMaxHeight = 224.0;
   static const tooltipMaxWidth = 256.0;
   static const transferHeight = 272.0;
   static const treeIndent = 20.0;
@@ -615,8 +624,11 @@ class KashiMetrics extends ThemeExtension<KashiMetrics> {
   double get radiusControl => radiusMd;
   double get radiusSurface => radiusXl;
   double get componentAlertPaddingSm => KashiComponent.alertPaddingSm * density;
+  double get componentApprovalPadding => KashiComponent.approvalPadding * density;
   double get componentCheckboxRadius => KashiComponent.checkboxRadius * radiusFactor;
   double get componentListRowHeight => KashiComponent.listRowHeight * density;
+  double get componentPricingPadding => KashiComponent.pricingPadding * density;
+  double get componentTestimonialPadding => KashiComponent.testimonialPadding * density;
   double get fontSizeXs => KashiFontSize.xs * textScale;
   double get fontSizeSm => KashiFontSize.sm * textScale;
   double get fontSizeMd => KashiFontSize.md * textScale;

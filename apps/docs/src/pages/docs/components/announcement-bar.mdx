@@ -1,0 +1,49 @@
+---
+layout: ../../../layouts/Docs.astro
+title: نوار اعلان
+description: "نوار اعلان بالای سایت با چند پیام، شمارش معکوس و بستن ماندگار."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { AnnouncementDemo } from "../../../components/demos-shop";
+
+```tsx
+import { AnnouncementBar } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<AnnouncementBar items={["ارسال رایگان برای خرید بالای ۵۰۰ هزار تومان", <>مجموعهٔ زمستان رسید، <a href="/new">ببینید</a></>]} storageKey="winter-1405" />
+
+<AnnouncementBar tone="dark" until={new Date("2026-12-22T20:30:00Z")} items="تخفیف یلدا" action={<a href="/sale">خرید</a>} />`}>
+  <AnnouncementDemo client:load />
+</Demo>
+
+- چند پیام هر ۶ ثانیه عوض می‌شوند. با hover، فوکوس و ورق زدن دستی می‌ایستد و دکمهٔ مکث هم دارد.
+- با `storageKey` بستن نوار در همان مرورگر به یاد می‌ماند. برای اعلان بعدی نام تازه بدهید.
+- `until` شمارش معکوس نشان می‌دهد و سر وقت نوار را برمی‌دارد. پایان تخفیف را سمت سرور هم بررسی کنید.
+
+خبر مهم صفحه مثل قطعی سرویس را با [بنر](/docs/components/banner/) بگویید.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["items", "ReactNode | ReactNode[]", "", "یک یا چند پیام"],
+  ["tone", '"brand" | "dark" | "subtle"', '"brand"', "رنگ"],
+  ["interval", "number", "6", "فاصلهٔ عوض شدن به ثانیه؛ ۰ فقط با دکمه"],
+  ["until", "Date", "", "پایان پیشنهاد"],
+  ["action", "ReactNode", "", "دکمه یا پیوند"],
+  ["dismissible", "boolean", "true", "دکمهٔ بستن"],
+  ["storageKey", "string", "", "به یاد ماندن بستن"],
+  ["onClose", "() => void", "", "بسته شد"],
+  ["sticky", "boolean", "false", "بالای صفحه بچسبد"],
+  ["label", "string", '"اعلان سایت"', "نام برای صفحه‌خوان"],
+]} />
+
+متغیرهای CSS: `--k-announce-bg` و `--k-announce-fg`. اگر عوضشان کردید کنتراست را دست‌کم ۴٫۵ نگه دارید.
+
+## دسترس‌پذیری
+
+- عوض شدن خودکار برای صفحه‌خوان خوانده نمی‌شود؛ وقتی کاربر خودش ورق بزند خوانده می‌شود.
+- با «کاهش حرکت» در سیستم، پیام‌ها خودشان عوض نمی‌شوند.
+- همیشه راهی برای مکث هست (WCAG 2.2.2).

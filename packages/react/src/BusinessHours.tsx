@@ -4,8 +4,8 @@ import { useId, useState } from "react";
 import { defaultWeekHours, invalidRanges, isOpenAt, summarizeHours, type DayHours, type WeekHours } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
-import { faBusinessHours, faCommon } from "@kashi-ui/persian";
-import { TimeInput } from "./TimeInput.js";
+import { faBusinessHours, faCommon, faTimePicker } from "@kashi-ui/persian";
+import { TimePicker } from "./TimePicker.js";
 import { toFaDigits } from "@kashi-ui/persian";
 import { ClockBoundary } from "./ClockBoundary.js";
 import { useHeldFocus, arr } from "./utils.js";
@@ -52,7 +52,7 @@ export interface BusinessHoursProps {
   onChange?: (week: WeekHours, valid: boolean) => void;
   /** @default "ساعت کاری" */
   label?: string;
-  /** گام ساعت‌ها با کلیدهای ↑↓ به دقیقه @default 30 */
+  /** گام دقیقه‌ها روی صفحهٔ ساعت و با ↑↓ در فیلد @default 30 */
   step?: number;
   /** حداکثر بازه در هر روز (مثلاً صبح و عصر) @default 3 */
   maxRanges?: number;
@@ -76,7 +76,7 @@ export function BusinessHours(props: BusinessHoursProps) {
 function BusinessHoursView({
   value, defaultValue, onChange, label, step = 30, maxRanges = 3, summary = true, now, name, digits, disabled, className,
 }: BusinessHoursProps) {
-  const M = useMessages({ businessHours: faBusinessHours, common: faCommon });
+  const M = useMessages({ businessHours: faBusinessHours, common: faCommon, timePicker: faTimePicker });
   const { weekdays, locale, digits: D } = useKashiLocale();
   digits ??= D;
   const B = M.businessHours;
@@ -124,9 +124,11 @@ function BusinessHoursView({
                         const group = B.rangeOf(weekdays[i], digits === "fa" ? toFaDigits(n) : n);
                         return (
                           <div key={j} className="k-hours__range" role="group" aria-label={group} data-invalid={bad.includes(j) ? "" : undefined}>
-                            <TimeInput
+                            <TimePicker
                               size="sm"
                               aria-label={`${group}${M.common.list}${B.from}`}
+                              openLabel={`${M.timePicker.open}${M.common.list}${group}${M.common.list}${B.from}`}
+                              showNow={false}
                               value={r.from}
                               step={step}
                               digits={digits}
@@ -134,9 +136,11 @@ function BusinessHoursView({
                               onChange={(t) => t && setDay(i, { ...day, ranges: day.ranges.map((x, k) => (k === j ? { ...x, from: t } : x)) })}
                             />
                             <span className="k-hours__sep" aria-hidden="true">{B.to}</span>
-                            <TimeInput
+                            <TimePicker
                               size="sm"
                               aria-label={`${group}${M.common.list}${B.to}`}
+                              openLabel={`${M.timePicker.open}${M.common.list}${group}${M.common.list}${B.to}`}
+                              showNow={false}
                               value={r.to}
                               step={step}
                               digits={digits}

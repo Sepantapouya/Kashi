@@ -5,7 +5,7 @@ import { cx } from "./cx.js";
 import { formatBytes } from "./FileUpload.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faComposer } from "@kashi-ui/persian";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { arr, useIsomorphicLayoutEffect } from "./utils.js";
 
 export interface ChatComposerSend {
   text: string;
@@ -39,6 +39,10 @@ export interface ChatComposerProps {
   showHint?: boolean;
   /** دکمه‌های دلخواه کنار پیوست، مثل انتخاب مدل */
   tools?: ReactNode;
+  /** پیشنهادهای آماده؛ تا کادر خالی است بالای آن دیده می‌شوند و با یک کلیک فرستاده می‌شوند */
+  suggestions?: readonly string[];
+  /** «line» همه‌چیز در یک ردیف، برای پنجرهٔ کوچک پشتیبانی @default "card" */
+  variant?: "card" | "line";
   disabled?: boolean;
   autoFocus?: boolean;
   className?: string;
@@ -59,7 +63,7 @@ const Doc = () => svg(<><path d="M11.5 3H6a1.5 1.5 0 0 0-1.5 1.5v11A1.5 1.5 0 0 
  */
 export function ChatComposer({
   onSend, streaming, onStop, value, onValueChange, attach, maxFiles = 5, maxSize, maxLength, maxRows = 8,
-  placeholder, label, showHint, tools, disabled, autoFocus, className,
+  placeholder, label, showHint, tools, suggestions, variant = "card", disabled, autoFocus, className,
 }: ChatComposerProps) {
   const M = useMessages({ composer: faComposer });
   const { locale, n } = useKashiLocale();
@@ -120,8 +124,9 @@ export function ChatComposer({
   const hintId = `${id}-hint`;
   const errId = `${id}-err`;
 
-  return (
-    <div className={cx("k-composer", className)} data-disabled={disabled ? "" : undefined} data-invalid={error ? "" : undefined}>
+  const ideas = arr(suggestions);
+  const box = (
+    <div className={cx("k-composer", suggestions === undefined && className)} data-variant={variant} data-disabled={disabled ? "" : undefined} data-invalid={error ? "" : undefined}>
       {files.length > 0 && (
         <ul className="k-composer__files" aria-label={C.attachments}>
           {files.map((f, i) => (
@@ -193,6 +198,17 @@ export function ChatComposer({
       </div>
       {error && <p className="k-hint k-hint--error k-composer__error" id={errId} role="alert">{error}</p>}
       {showHint && <p className="k-composer__hint" id={hintId}>{C.hint}</p>}
+    </div>
+  );
+  if (suggestions === undefined) return box;
+  return (
+    <div className={cx("k-composer-wrap", className)}>
+      {ideas.length > 0 && !text && !files.length && !streaming && (
+        <div className="k-composer__ideas" role="group" aria-label={C.suggestions}>
+          {ideas.map((t) => <button key={t} type="button" className="k-composer__idea" disabled={disabled} onClick={() => { onSend({ text: t, files: [] }); area.current?.focus(); }}>{t}</button>)}
+        </div>
+      )}
+      {box}
     </div>
   );
 }

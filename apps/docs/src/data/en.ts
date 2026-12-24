@@ -88,7 +88,22 @@ export const EN_COMPONENTS: { title: string; items: Entry[] }[] = [
       ["mention-input", "Mention input", "Type @ to mention someone, with Persian search."],
       ["emoji-picker", "Emoji picker", "Emoji with Persian search and Persian names for screen readers."],
       ["streaming-text", "Streaming text", "Word-by-word text for live AI responses, quiet for screen readers until done."],
+      ["reasoning", "Reasoning", "The assistant's thinking steps: open while it works, folded to one line when it is done."],
+      ["sources", "Sources", "Answer sources with numbered citations inside the text; unsafe links never become clickable."],
+      ["tool-call", "Tool call", "A tool run by the assistant: waiting, running, result or error, with input and output on demand."],
+      ["approval-card", "Approval card", "Asks before the assistant sends, pays or deletes something in the user's name."],
+      ["message-feedback", "Message feedback", "Thumbs up or down on an answer, with reasons and a short comment."],
       ["code-block", "Code block", "Always-LTR code with language label, copy, line numbers and wrap."],
+    ],
+  },
+  {
+    title: "Shop and marketing",
+    items: [
+      ["product-card", "Product card", "Price, automatic discount, stock, rating, favorite and add to cart, vertical or beside the text."],
+      ["pricing-card", "Pricing card", "Plans with features, a recommended plan, a free plan and the user's current plan."],
+      ["testimonial", "Testimonial", "A customer quote with name, role, photo and rating, as a card, plain or large."],
+      ["announcement-bar", "Announcement bar", "Site-wide news with rotating messages, a countdown and a remembered close button."],
+      ["site-footer", "Site footer", "Link columns, contact details, social links, trust seals and legal links."],
     ],
   },
   {

@@ -5,7 +5,7 @@ description: کادر نوشتن پیام برای چت و دستیار هوش �
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { ComposerDemo } from "../../../components/demos-extra";
+import { ComposerDemo, ComposerIdeasDemo } from "../../../components/demos-extra";
 
 ```tsx
 import { ChatComposer } from "@kashi-ui/react";
@@ -34,6 +34,18 @@ Enter پیام را می‌فرستد و Shift+Enter خط تازه می‌ساز
 
 تا وقتی پاسخ در حال نوشتن است (`streaming`)، دکمهٔ ارسال به «توقف» تبدیل می‌شود. فایل بزرگ‌تر از `maxSize` یا بیشتر از `maxFiles` با پیام خطای فارسی رد می‌شود.
 
+## یک‌ردیفه با پیشنهاد
+
+`variant="line"` همه‌چیز را در یک ردیف می‌گذارد. `suggestions` تا وقتی کادر خالی است بالای آن می‌آید و با یک کلیک فرستاده می‌شود.
+
+<Demo html={false} code={`<ChatComposer
+  variant="line"
+  suggestions={["سفارشم کجاست؟", "می‌خواهم کالا را پس بدهم"]}
+  onSend={send}
+/>`}>
+  <ComposerIdeasDemo client:load />
+</Demo>
+
 ## ویژگی‌ها
 
 <Props rows={[
@@ -51,6 +63,8 @@ Enter پیام را می‌فرستد و Shift+Enter خط تازه می‌ساز
   ["showHint", "boolean", "false", "راهنمای کلیدها زیر کادر"],
   ["tools", "ReactNode", "", "دکمه‌های دلخواه کنار پیوست، مثل انتخاب مدل"],
   ["disabled / autoFocus", "boolean", "", ""],
+  ["variant", '"card" | "line"', '"card"', "کادر دو ردیفه یا یک‌ردیفه"],
+  ["suggestions", "string[]", "", "پیشنهادهای آماده؛ onSend را با متن همان پیشنهاد صدا می‌زند"],
 ]} />
 
 ## دسترس‌پذیری

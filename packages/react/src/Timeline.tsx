@@ -12,12 +12,16 @@ export interface TimelineItem {
   time?: Date | ReactNode;
   /** آیکون یا آواتار داخل نشانگر */
   icon?: ReactNode;
-  tone?: "neutral" | "brand" | "success" | "error";
+  tone?: "neutral" | "brand" | "success" | "warning" | "error";
+  /** هنوز رخ نداده یا در راه است؛ خط بعدش خط‌چین و نشانگر کم‌رنگ می‌شود */
+  pending?: boolean;
   /** متن یا محتوای اضافه در کادر زیر عنوان، مثل متن کامنت */
   content?: ReactNode;
 }
 
 export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
+  /** «compact» نقطهٔ کوچک و فاصلهٔ کم، «alternate» یکی این سو و یکی آن سوی خط (در جای کم، یک‌طرفه) @default "default" */
+  variant?: "default" | "compact" | "alternate";
   items: TimelineItem[];
   /** @default "fa" */
   digits?: "fa" | "latin";
@@ -26,12 +30,12 @@ export interface TimelineProps extends HTMLAttributes<HTMLOListElement> {
 const Dot = () => <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="3" fill="currentColor" /></svg>;
 
 /** خط زمانی رویدادها و فعالیت‌ها، به ترتیب داده‌شده */
-export function Timeline({ items: itemsProp, digits, className, ...rest }: TimelineProps) {
+export function Timeline({ items: itemsProp, digits, variant = "default", className, ...rest }: TimelineProps) {
   const items = arr(itemsProp);
   return (
-    <ol className={cx("k-timeline", className)} {...rest}>
+    <ol className={cx("k-timeline", variant !== "default" && `k-timeline--${variant}`, className)} {...rest}>
       {items.map((it, i) => (
-        <li key={it.id ?? i} className="k-timeline__item" data-tone={it.tone && it.tone !== "neutral" ? it.tone : undefined}>
+        <li key={it.id ?? i} className="k-timeline__item" data-tone={it.tone && it.tone !== "neutral" ? it.tone : undefined} data-pending={it.pending || undefined}>
           <span className="k-timeline__marker" aria-hidden="true">{it.icon ?? <Dot />}</span>
           <div className="k-timeline__body">
             <p className="k-timeline__title">{it.title}</p>

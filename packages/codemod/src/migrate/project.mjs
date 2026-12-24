@@ -71,10 +71,10 @@ function ignored(rules, abs, isDir) {
 }
 
 /** همهٔ فایل‌های کد و استایل زیر مسیرها؛ در git با ls-files و بیرون از git با خواندن .gitignore */
-export function findFiles(paths, { cwd = process.cwd(), useGitignore = true } = {}) {
+export function findFiles(paths, { cwd = process.cwd(), useGitignore = true, extra = new Set() } = {}) {
   const files = new Set();
   const root = gitRoot(cwd);
-  const want = (f) => CODE_EXT.has(extname(f)) || STYLE_EXT.has(extname(f));
+  const want = (f) => CODE_EXT.has(extname(f)) || STYLE_EXT.has(extname(f)) || extra.has(extname(f));
   const skipPath = (f) => f.split(/[\\/]/).some((p) => ALWAYS_SKIP.has(p)) || /\.d\.[cm]?ts$/.test(f);
   if (root && useGitignore) {
     const abs = paths.map((p) => resolve(cwd, p));

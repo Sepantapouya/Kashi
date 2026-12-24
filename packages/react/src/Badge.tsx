@@ -16,6 +16,8 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   size?: "sm" | "md" | "lg";
   /** نقطهٔ رنگی ابتدای متن */
   dot?: boolean;
+  /** نقطه آرام می‌تپد، برای وضعیت زنده مثل «آنلاین» یا «در حال پخش» (همراه dot) */
+  pulse?: boolean;
   /** آیکون ابتدای متن */
   icon?: ReactNode;
   /** گوشهٔ کم به‌جای گرد */
@@ -27,7 +29,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
 }
 
 export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
-  { tone = "neutral", variant = "soft", size = "md", dot = false, icon, square = false, onRemove, removeLabel, className, children, ...rest },
+  { tone = "neutral", variant = "soft", size = "md", dot = false, pulse = false, icon, square = false, onRemove, removeLabel, className, children, ...rest },
   ref,
 ) {
   const M = useMessages({ common: faCommon });
@@ -48,7 +50,7 @@ export const Badge = forwardRef<HTMLSpanElement, BadgeProps>(function Badge(
       )}
       {...rest}
     >
-      {dot && <span className="k-badge__dot" aria-hidden="true" />}
+      {(dot || pulse) && <span className={cx("k-badge__dot", pulse && "k-badge__dot--pulse")} aria-hidden="true" />}
       {icon && <span className="k-badge__icon" aria-hidden="true">{icon}</span>}
       {children}
       {onRemove && (

@@ -2,7 +2,7 @@
 
 import { cloneElement, isValidElement, useEffect, useId, useRef, useState, type ReactElement, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { keepInView } from "./utils.js";
+import { keepInView, focusLeft } from "./utils.js";
 
 export interface PopoverProps {
   /** دکمه‌ای که پنجره را باز می‌کند */
@@ -83,8 +83,7 @@ export function Popover({ trigger, title, children, open, onOpenChange, placemen
           }
         }}
         onBlur={(e) => {
-          const next = e.relatedTarget as Node | null;
-          if (next && !anchor.current?.contains(next)) set(false);
+          if (focusLeft(anchor.current, e.relatedTarget)) set(false);
         }}
       >
         {title && <p className="k-popover__title" id={`${id}-title`}>{title}</p>}

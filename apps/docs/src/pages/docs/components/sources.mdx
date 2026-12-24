@@ -1,0 +1,81 @@
+---
+layout: ../../../layouts/Docs.astro
+title: منابع پاسخ
+description: "منابع پاسخ دستیار هوش مصنوعی و شمارهٔ منبع داخل متن."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { SourcesChipsDemo, SourcesDemo, SourcesListDemo } from "../../../components/demos-ai";
+
+```tsx
+import { Citation, Sources } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo align="stretch" html={false} code={`<p>
+  کالای باز نشده را تا ۷ روز می‌توانید برگردانید
+  <Citation index={1} source={sources[0]} href="#src-1" />.
+</p>
+<Sources items={sources} idPrefix="src" />`}>
+  <SourcesDemo client:load />
+</Demo>
+
+- `Citation` شمارهٔ منبع را داخل متن می‌گذارد و با hover و فوکوس نام منبع را نشان می‌دهد.
+- با `idPrefix="src"` شناسهٔ منبع‌ها `src-1`، `src-2` می‌شود تا شماره‌ها به آن‌ها بروند. بدون `href` شماره خود صفحهٔ منبع را باز می‌کند.
+- نام سایت از نشانی ساخته می‌شود؛ `site` آن را عوض می‌کند.
+
+## فهرست با تکهٔ متن
+
+<Demo align="stretch" html={false} code={`<Sources items={sources} layout="list" label="از این صفحه‌ها" />`}>
+  <SourcesListDemo client:load />
+</Demo>
+
+## یک خط کوچک
+
+`layout="chips"` فقط شماره و عنوان را نشان می‌دهد؛ برای پاسخ‌های کوتاه و پنجرهٔ کوچک گفتگو.
+
+<Demo align="stretch" html={false} code={`<Sources items={sources} layout="chips" />`}>
+  <SourcesChipsDemo client:load />
+</Demo>
+
+## نشانی‌هایی که مدل می‌سازد
+
+نشانی منبع از خروجی مدل می‌آید و ممکن است خراب یا خطرناک باشد. فقط `http`، `https`، `mailto`، `tel` و نشانی نسبی پیوند می‌شوند؛ بقیه بدون پیوند دیده می‌شوند. همین بررسی جدا هم هست:
+
+```ts
+import { safeUrl } from "@kashi-ui/persian";
+
+safeUrl("https://example.ir");   // "https://example.ir"
+safeUrl("javascript:alert(1)");  // undefined
+```
+
+این بررسی نمی‌گوید صفحه وجود دارد یا حرف مدل را تأیید می‌کند؛ آن را سمت سرور بسنجید.
+
+## ویژگی‌ها
+
+### Sources
+
+<Props rows={[
+  ["items", "{ title, url, snippet, site, meta }[]", "", "منابع به ترتیب شماره"],
+  ["max", "number", "4", "بیشتر از این پشت دکمهٔ «منبع دیگر» می‌رود"],
+  ["layout", '"cards" | "list" | "chips"', '"cards"', "list تکهٔ متن را هم نشان می‌دهد"],
+  ["label", "string", '"منابع"', "عنوان"],
+  ["idPrefix", "string", "", "پیشوند شناسهٔ هر منبع"],
+]} />
+
+### Citation
+
+<Props rows={[
+  ["index", "number", "", "شمارهٔ منبع، از ۱"],
+  ["source", "Source", "", "همان منبع؛ برای نام و نشانی"],
+  ["href", "string", "", "مقصد دیگر، مثل #src-1"],
+]} />
+
+متغیر CSS: `--k-sources-card-width`.
+
+## دسترس‌پذیری
+
+- شماره برای صفحه‌خوان «منبع ۱: شرایط بازگشت کالا» است، نه فقط «۱».
+- فهرست منابع یک بخش نام‌دار است و تعدادش خوانده می‌شود.
+- پیوندها `rel="noopener noreferrer nofollow"` دارند.

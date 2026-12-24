@@ -133,3 +133,23 @@
 .k-tabs--line .k-tabs__bar { border-block-end: 1px solid var(--k-border-secondary); }
 .k-tabs--line .k-tabs__bar > .k-tabs__list { border-block-end: 0; }
 .k-tabs--segmented .k-tabs__bar > .k-tabs__list { flex: 0 1 auto; }
+
+.k-tabs__icon { display: inline-grid; place-items: center; }
+.k-tabs__icon svg { inline-size: 1.125rem; block-size: 1.125rem; }
+.k-tabs__count { min-inline-size: 1.25rem; padding-inline: 0.375rem; border-radius: var(--k-radius-full); background: var(--k-bg-tertiary); color: var(--k-text-secondary); font-size: var(--k-text-xs); line-height: 1.25rem; text-align: center; }
+.k-tabs__tab[aria-selected="true"] .k-tabs__count { background: var(--k-bg-brand-subtle); color: var(--k-text-brand); }
+.k-tabs__close { display: inline-grid; place-items: center; inline-size: 1.25rem; block-size: 1.25rem; margin-inline-end: calc(var(--k-space-1) * -1); border-radius: var(--k-radius-sm); color: var(--k-text-tertiary); }
+.k-tabs__close:hover { background: var(--k-bg-active); color: var(--k-text-primary); }
+.k-tabs__close svg { inline-size: 0.875rem; block-size: 0.875rem; }
+/* پوشه‌ای: زبانهٔ فعال به پنل زیرش می‌چسبد */
+.k-tabs--enclosed { gap: 0; }
+.k-tabs--enclosed .k-tabs__list { gap: 0; border-block-end: 1px solid var(--k-border-secondary); overflow-y: hidden; }
+.k-tabs--enclosed .k-tabs__tab { padding-inline: var(--k-space-4); border: 1px solid transparent; border-block-end: 0; border-radius: var(--k-radius-lg) var(--k-radius-lg) 0 0; }
+.k-tabs--enclosed .k-tabs__tab[aria-selected="true"] { border-color: var(--k-border-secondary); background: var(--k-bg-elevated); color: var(--k-text-brand); }
+.k-tabs--enclosed .k-tabs__indicator { display: none; }
+.k-tabs--enclosed .k-tabs__panel { padding: var(--k-space-5); border: 1px solid var(--k-border-secondary); border-block-start: 0; border-radius: 0 0 var(--k-radius-lg) var(--k-radius-lg); background: var(--k-bg-elevated); }
+.k-tabs--enclosed.k-tabs--vertical { gap: var(--k-tabs-gap, var(--k-space-4)); }
+.k-tabs--enclosed.k-tabs--vertical .k-tabs__list { border: 0; }
+.k-tabs--enclosed.k-tabs--vertical .k-tabs__tab { border-block-end: 1px solid transparent; border-radius: var(--k-radius-lg); }
+.k-tabs--enclosed.k-tabs--vertical .k-tabs__tab[aria-selected="true"] { border-color: var(--k-border-secondary); }
+.k-tabs--enclosed.k-tabs--vertical .k-tabs__panel { border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); }

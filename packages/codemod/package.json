@@ -17,6 +17,7 @@
     "README.md"
   ],
   "scripts": {
+    "build": "node build.mjs",
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {

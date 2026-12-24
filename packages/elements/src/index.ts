@@ -56,6 +56,8 @@ import { KashiDataImport } from "./importer.js";
 import { KashiPivotTable, KashiOrgChart } from "./reports.js";
 import { KashiBarcode, KashiBarcodeScanner } from "./barcode.js";
 import { KashiAudioPlayer, KashiAudioRecorder } from "./audio.js";
+import { KashiReasoning, KashiSources, KashiCitation, KashiToolCall, KashiApprovalCard, KashiMessageFeedback } from "./ai.js";
+import { KashiProductCard, KashiPricingCard, KashiTestimonial, KashiAnnouncementBar, KashiSiteFooter } from "./shop.js";
 import { KashiWheelPicker, KashiDateWheelPicker, KashiTimeWheelPicker } from "./wheel.js";
 
 export {
@@ -90,6 +92,8 @@ export {
   KashiSplitButton, KashiFab, KashiFabMenu, KashiLink, KashiInfoLabel,
   KashiGauge, KashiActivityRings, KashiPersona,
   KashiDataImport, KashiPivotTable, KashiOrgChart, KashiBarcode, KashiBarcodeScanner, KashiAudioPlayer, KashiAudioRecorder,
+  KashiReasoning, KashiSources, KashiCitation, KashiToolCall, KashiApprovalCard, KashiMessageFeedback,
+  KashiProductCard, KashiPricingCard, KashiTestimonial, KashiAnnouncementBar, KashiSiteFooter,
   KashiWheelPicker, KashiDateWheelPicker, KashiTimeWheelPicker,
 };
 export { KashiDigitsInput } from "./inputs.js";
@@ -120,6 +124,8 @@ export type { TreeSelectNode } from "./tree-select.js";
 export type { TransferItem } from "./transfer.js";
 export type { ActivityRingData } from "./gauges.js";
 export type { PivotColumn, OrgNode } from "./reports.js";
+export type { ReasoningStep, SourceItem } from "./ai.js";
+export type { PricingFeature, FooterColumn, FooterLink } from "./shop.js";
 export type { WheelColumn, WheelOption } from "./wheel.js";
 export type { FilterField, FilterGroup, FilterRule } from "./filter-builder.js";
 
@@ -156,6 +162,8 @@ export const KASHI_ELEMENTS = [
   "kashi-split-button", "kashi-fab", "kashi-fab-menu", "kashi-link", "kashi-info-label",
   "kashi-gauge", "kashi-activity-rings", "kashi-persona",
   "kashi-data-import", "kashi-pivot-table", "kashi-org-chart", "kashi-barcode", "kashi-barcode-scanner", "kashi-audio-player", "kashi-audio-recorder",
+  "kashi-reasoning", "kashi-sources", "kashi-citation", "kashi-tool-call", "kashi-approval-card", "kashi-message-feedback",
+  "kashi-product-card", "kashi-pricing-card", "kashi-testimonial", "kashi-announcement-bar", "kashi-site-footer",
   "kashi-wheel-picker", "kashi-date-wheel-picker", "kashi-time-wheel-picker",
 ] as const;
 
@@ -208,6 +216,17 @@ declare global {
     "kashi-barcode-scanner": KashiBarcodeScanner;
     "kashi-audio-player": KashiAudioPlayer;
     "kashi-audio-recorder": KashiAudioRecorder;
+    "kashi-reasoning": KashiReasoning;
+    "kashi-sources": KashiSources;
+    "kashi-citation": KashiCitation;
+    "kashi-tool-call": KashiToolCall;
+    "kashi-approval-card": KashiApprovalCard;
+    "kashi-message-feedback": KashiMessageFeedback;
+    "kashi-product-card": KashiProductCard;
+    "kashi-pricing-card": KashiPricingCard;
+    "kashi-testimonial": KashiTestimonial;
+    "kashi-announcement-bar": KashiAnnouncementBar;
+    "kashi-site-footer": KashiSiteFooter;
     "kashi-activity-rings": KashiActivityRings;
     "kashi-persona": KashiPersona;
     "kashi-wheel-picker": KashiWheelPicker;

@@ -91,6 +91,8 @@
 }
 
 .k-input__control::placeholder { color: var(--k-text-tertiary); opacity: 1; }
+/* فیلد خالی dir="auto" در مرورگر چپ‌به‌راست است؛ تا متنی نیست از جهت صفحه پیروی کند */
+.k-input__control[dir="auto"]:placeholder-shown { direction: inherit; unicode-bidi: normal; }
 .k-input__control:disabled { color: var(--k-text-quaternary); cursor: not-allowed; }
 
 /* ایمیل، آدرس، شماره و رمز همیشه چپ‌به‌راست تایپ می‌شوند */

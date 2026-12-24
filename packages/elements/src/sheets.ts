@@ -1,6 +1,6 @@
 // کشوی کناری، برگهٔ پایین، نوار ناوبری بالای سایت و مرکز اعلان‌ها.
 import { formatRelative } from "@kashi-ui/persian";
-import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, keepInView, isModal, showModal, headingTag, openerOf } from "./base.js";
+import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, keepInView, isModal, showModal, headingTag, openerOf, focusLeft } from "./base.js";
 import { closeAnimated, cx, icon, jsonAttr, shaped, takeSlot, toDate, toList, unslotted } from "./parts.js";
 
 /**
@@ -577,8 +577,7 @@ export class KashiNotificationCenter extends KashiNotificationList {
       }
     });
     this.panel.addEventListener("focusout", (e) => {
-      const next = e.relatedTarget as Node | null;
-      if (next && !this.contains(next)) this.close(false);
+      if (focusLeft(this, (e as FocusEvent).relatedTarget)) this.close(false);
     });
   }
   /** پس از setLocale */

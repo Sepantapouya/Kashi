@@ -15,3 +15,17 @@ test("فیلد کارت: پاک کردن فاصله مکان‌نما را به 
   await page.keyboard.type("9");
   await expect(input).toHaveValue("۶۱۰۴ ۹۳۳۷ ۸");
 });
+
+test("کادر پیام خالی: راهنما از راست شروع می‌شود و متن انگلیسی از چپ", async ({ page }) => {
+  await page.goto("/docs/components/chat-composer/", { waitUntil: "networkidle" });
+  const area = page.locator(".demo__preview .k-composer__input").first();
+  await area.scrollIntoViewIfNeeded();
+  await expect(page.locator(".demo__preview astro-island[ssr]")).toHaveCount(0);
+  const dir = () => area.evaluate((e) => getComputedStyle(e).direction);
+  await area.fill("");
+  expect(await dir()).toBe("rtl");
+  await area.fill("Where is my order?");
+  expect(await dir()).toBe("ltr");
+  await area.fill("سفارشم کجاست؟");
+  expect(await dir()).toBe("rtl");
+});

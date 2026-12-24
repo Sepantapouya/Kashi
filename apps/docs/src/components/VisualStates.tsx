@@ -1,6 +1,7 @@
 // حالت‌هایی که نمونه‌های مستندات نشان نمی‌دهند ولی باگ‌های ظاهری معمولاً همان‌جاست:
 // خطا کنار فیلد بی‌خطا، برچسب اختیاری، متن بلند، غیرفعال، و همان کامپوننت‌ها به انگلیسی. فقط برای تست تصویری.
 import { PriceRange, SearchSuggest, SwatchGroup } from "@kashi-ui/react";
+import * as V from "./demos-variants";
 import {
   BusinessHours, ChatComposer, ChatMessage, ChatThread, CodeBlock, EconomicCodeInput, Kanban, NotificationList, SayadInput, Scheduler, SortableList,
   TaxIdInput, TypingIndicator, WeekdayPicker,
@@ -15,6 +16,9 @@ import {
 
 import { AudioPlayer, AudioRecorder, Barcode, BarcodeScanner, DataImport, OrgChart, PivotTable } from "@kashi-ui/react";
 import { COMPANY, SALES, WAVE } from "./demos-records";
+import { AnnouncementBar, ApprovalCard, MessageFeedback, Reasoning, Sources, ToolCall } from "@kashi-ui/react";
+import { SOURCES, STEPS } from "./demos-ai";
+import { FooterDemo, PricingDemo, ProductDemo, ProductRowDemo, TestimonialDemo, TestimonialLargeDemo } from "./demos-shop";
 import { ActivityRings, DateWheelPicker, Fab, Gauge, InfoLabel, Link, List, ListItem, NavigationBar, Persona, SplitButton, TimeWheelPicker, Toolbar } from "@kashi-ui/react";
 
 const day = new Date(2026, 10, 7);
@@ -285,6 +289,18 @@ export default function VisualStates() {
         <SplitButton menu={null} variant="danger" disabled>حذف</SplitButton>
         <Fab icon={dot} label="تازه" /><Fab icon={dot} label="سفارش تازه" extended variant="secondary" /><Fab icon={dot} label="تازه" variant="surface" size="lg" /><Fab icon={dot} label="تازه" disabled />
       </section>
+      <section data-visual="ai-parts" style={{ display: "grid", gap: 16, inlineSize: 520 }}>
+        <Reasoning steps={STEPS} seconds={72} defaultOpen /><Reasoning steps={[STEPS[0], { ...STEPS[1], status: "running" }, { ...STEPS[2], status: "pending" }]} thinking /><Sources items={SOURCES} /><Sources items={SOURCES} layout="list" />
+        <ToolCall name="جستجوی سفارش" tool="find_order" input={{ order: 1248 }} output="پیدا شد" seconds={0.8} defaultOpen /><ToolCall name="ثبت بازگشت" status="error" error="سرویس جواب نداد." onRetry={() => {}} />
+        <ApprovalCard title="ارسال ایمیل" details={[["گیرنده", "sara@example.ir"]]} rememberable /><ApprovalCard tone="danger" title="حذف پرونده" /><ApprovalCard title="ارسال ایمیل" status="approved" /><MessageFeedback defaultValue="down" />
+      </section>
+      <section data-visual="shop-products" style={{ inlineSize: 960 }}><ProductDemo /><ProductRowDemo /></section>
+      <section data-visual="shop-pricing" style={{ inlineSize: 900 }}><PricingDemo /></section>
+      <section data-visual="shop-page" style={{ display: "grid", gap: 16, inlineSize: 900 }}>
+        <AnnouncementBar items={["ارسال رایگان", "مجموعهٔ زمستان"]} interval={0} /><AnnouncementBar tone="dark" items="تخفیف یلدا" /><AnnouncementBar tone="subtle" items="پشتیبانی تعطیلات" dismissible={false} />
+        <TestimonialDemo /><TestimonialLargeDemo /><FooterDemo />
+      </section>
+      <section data-visual="shop-footer-narrow" style={{ inlineSize: 340 }}><FooterDemo /></section>
       <section data-visual="records-pivot" style={{ inlineSize: 720 }}>
         <PivotTable data={SALES} fields={[{ key: "category", label: "دسته" }, { key: "product", label: "کالا" }, { key: "month", label: "ماه", order: ["فروردین", "اردیبهشت", "خرداد"] }, { key: "qty", label: "تعداد", kind: "measure" }]} caption="تعداد فروش" configurable defaultLayout={{ rows: ["category", "product"], columns: ["month"], values: ["qty"] }} />
       </section>
@@ -307,6 +323,10 @@ export default function VisualStates() {
         <WideTabs />
         <WideTabs variant="pill" />
         <WideTabs variant="segmented" />
+      </section>
+      <section data-visual="v241-variants" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32, alignItems: "start" }}>
+        <V.AccordionVariants /><V.StepperVariants /><V.TimelineVariants /><V.CardVariants /><V.TabsVariants /><V.SwitchVariants /><V.CheckboxVariants /><V.StatVariants />
+        <V.SegmentedVariants /><V.ChipsVariants /><V.BreadcrumbVariants /><V.PaginationVariants /><V.ProgressVariants /><V.BadgeVariants /><V.RatingVariants /><V.DividerVariants />
       </section>
     </div>
   );

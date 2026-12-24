@@ -315,7 +315,7 @@ export class KashiSlider extends HTMLBase {
 /** گروه چیپ برای فیلتر: هر فرزند <button> (با data-value، data-count) یک چیپ است؛ با single فقط یکی */
 export class KashiChipGroup extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["label", "single", "name"];
+  static observedAttributes = ["label", "single", "name", "variant", "size"];
   private built = false;
   /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
   private pending: string[] | null = null;
@@ -327,6 +327,7 @@ export class KashiChipGroup extends HTMLBase {
     if (!this.built) return;
     const label = this.getAttribute("label");
     if (label) this.setAttribute("aria-label", label);
+    this.look();
     this.sync(false);
   }
   /** مقدار چیپ‌های روشن */
@@ -343,9 +344,14 @@ export class KashiChipGroup extends HTMLBase {
     this.sync(false);
   }
 
+  private look() {
+    this.classList.add("k-chips");
+    this.classList.toggle("k-chips--solid", this.getAttribute("variant") === "solid");
+    this.classList.toggle("k-chips--sm", this.getAttribute("size") === "sm");
+  }
   private build() {
     this.built = true;
-    this.classList.add("k-chips");
+    this.look();
     this.setAttribute("role", "group");
     const label = this.getAttribute("label");
     if (label) this.setAttribute("aria-label", label);

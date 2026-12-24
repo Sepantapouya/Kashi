@@ -101,7 +101,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 /** شمارش معکوس با ارقام فارسی؛ در پایان رویداد kashi-complete را می‌فرستد */
 export class KashiCountdown extends HTMLBase {
-  static observedAttributes = ["to", "seconds", "variant", "digits", "label"];
+  static observedAttributes = ["to", "seconds", "variant", "digits", "label", "warn-at"];
   private end = 0;
   private timer: ReturnType<typeof setInterval> | undefined;
   private done = false;
@@ -140,7 +140,7 @@ export class KashiCountdown extends HTMLBase {
     const spoken = [d && `${f(d)} ${C.days}`, h && `${f(h)} ${C.hours}`, m && `${f(m)} ${C.minutes}`, `${f(s)} ${C.seconds}`].filter(Boolean).join(msg().common.and);
     const label = this.getAttribute("label");
     const aria = esc(label ? `${label}: ${spoken}` : spoken);
-    const doneAttr = left === 0 ? ' data-done=""' : "";
+    const doneAttr = left === 0 ? ' data-done=""' : left <= numAttr(this, "warn-at", 0) ? ' data-urgent=""' : "";
     if (this.getAttribute("variant") === "blocks") {
       const units: [number, string][] = [...(d ? [[d, C.days] as [number, string]] : []), [h, C.hours], [m, C.minutes], [s, C.seconds]];
       this.innerHTML = `<div role="timer" aria-label="${aria}" class="k-countdown k-countdown--blocks"${doneAttr}>${units.map(([v, name]) => `<span class="k-countdown__unit" aria-hidden="true"><span class="k-countdown__num">${f(pad(v))}</span><span class="k-countdown__name">${name}</span></span>`).join("")}</div>`;

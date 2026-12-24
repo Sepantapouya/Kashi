@@ -358,3 +358,10 @@ export function openerOf(): HTMLElement | null {
 
 /** «کاهش حرکت» روشن است؟ در jsdom که matchMedia ندارد هم خطا نمی‌دهد */
 export const reducedMotion = () => typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/**
+ * فوکوس واقعاً از box بیرون رفته است؟ کلیک روی دکمه در Safari به خود دکمه فوکوس نمی‌دهد و relatedTarget نزدیک‌ترین والد فوکوس‌پذیر می‌شود
+ * (مثل <main tabindex="-1">)؛ آن بیرون رفتن نیست، وگرنه پنجره پیش از رسیدن کلیک بسته می‌شود و انتخاب کاربر گم می‌شود.
+ */
+export const focusLeft = (box: Node | null | undefined, next: EventTarget | null) =>
+  !!next && !box?.contains(next as Node) && !(box && (next as Node).contains(box));

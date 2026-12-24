@@ -5,6 +5,7 @@ description: نمایش پیشرفت یک کار طولانی، به‌همرا�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { ProgressVariants } from "../../../components/demos-variants";
 import { ProgressDemo, ProgressRingDemo } from "../../../components/demos";
 
 ```tsx
@@ -38,6 +39,23 @@ import { Progress, Spinner } from "@kashi-ui/react";
   ["showValue", "boolean", "false", "نمایش درصد"],
   ["size", '"sm" | "md" | "lg"', '"md"', "ضخامت"],
   ["tone", '"brand" | "success" | "warning" | "error"', '"brand"', "رنگ"],
+]} />
+
+## حالت‌های بیشتر
+
+`striped` برای کاری که همین حالا پیش می‌رود و `segments` برای «۳ از ۵ مرحله». اسپینر سه‌نقطه و شمسه هم دارد.
+
+<Demo align="stretch" html={false} code={`<Progress label="بارگذاری ویدیو" value={62} showValue striped size="lg" />
+<Progress label="تکمیل پروفایل، ۳ از ۵" value={3} max={5} segments={5} />
+<Spinner variant="dots" />
+<Spinner variant="star" />`}>
+  <ProgressVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["striped", "boolean", "false", "راه‌راه متحرک (خطی)"],
+  ["segments", "number", "", "تعداد تکه‌های نوار (خطی)"],
+  ["Spinner variant", '"ring" | "dots" | "star"', '"ring"', "حلقه، سه نقطه یا شمسه"],
 ]} />
 
 ## دسترس‌پذیری

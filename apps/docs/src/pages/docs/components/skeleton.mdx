@@ -5,6 +5,7 @@ description: جای خالی محتوا هنگام بارگذاری؛ از پر�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { SkeletonVariants } from "../../../components/demos-variants";
 import { SkeletonDemo } from "../../../components/demos";
 
 ```tsx
@@ -28,6 +29,18 @@ import { Skeleton } from "@kashi-ui/react";
   ["width / height", "string | number", "100% / 1em", "اندازه"],
   ["circle", "boolean", "false", "شکل دایره"],
   ["lines", "number", "", "چند خط متن؛ خط آخر کوتاه‌تر است"],
+]} />
+
+## حالت‌های بیشتر
+
+وقتی صفحه پر از اسکلت است، `pulse` آرام‌تر از `wave` است و `none` حرکت ندارد.
+
+<Demo align="stretch" html={false} code={`<Skeleton lines={3} animation="pulse" />`}>
+  <SkeletonVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["animation", '"wave" | "pulse" | "none"', '"wave"', "نوع حرکت"],
 ]} />
 
 ## دسترس‌پذیری

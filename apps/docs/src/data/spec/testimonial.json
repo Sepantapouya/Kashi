@@ -1,0 +1,259 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/testimonial/anatomy-light.webp",
+  "ratio": "544 / 302",
+  "dark": "/spec/testimonial/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "امتیاز",
+   "box": {
+    "x": 0.6268382352941176,
+    "y": 0.29451913133402274,
+    "w": 0.1801470588235294,
+    "h": 0.05956566701137539
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 2,
+     "tokens": [],
+     "hooks": [],
+     "source": "gap: 2px"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "متن",
+   "box": {
+    "x": 0.32433363970588236,
+    "y": 0.40703205791106517,
+    "w": 0.4826516544117647,
+    "h": 0.09927611168562564
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [
+      "--k-text-md"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-md)"
+    },
+    {
+     "k": "line-height",
+     "value": 30,
+     "tokens": [],
+     "hooks": [],
+     "source": "line-height: 2"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "نام",
+   "box": {
+    "x": 0.48426011029411764,
+    "y": 0.5592554291623578,
+    "w": 0.22713694852941177,
+    "h": 0.07874870734229576
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "سمت",
+   "box": {
+    "x": 0.48426011029411764,
+    "y": 0.6380041365046536,
+    "w": 0.22713694852941177,
+    "h": 0.06747673216132369
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [
+      "--k-text-tertiary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-tertiary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#ffffff",
+     "ratio": 6.55
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#101216",
+     "ratio": 6.01
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#ffffff",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#101216",
+     "border": "#8792ab"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "card",
+   "img": {
+    "light": "/spec/testimonial/state-card-light.webp",
+    "dark": "/spec/testimonial/state-card-dark.webp"
+   }
+  },
+  {
+   "key": "plain",
+   "img": {
+    "light": "/spec/testimonial/state-plain-light.webp",
+    "dark": "/spec/testimonial/state-plain-dark.webp"
+   }
+  },
+  {
+   "key": "large",
+   "img": {
+    "light": "/spec/testimonial/state-large-light.webp",
+    "dark": "/spec/testimonial/state-large-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 384,
+   "h": 174.2
+  }
+ },
+ "bytes": 92054
+}

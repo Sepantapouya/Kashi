@@ -5,6 +5,7 @@ description: برای روشن و خاموش کردن تنظیمی که بلاف
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { SwitchVariants } from "../../../components/demos-variants";
 import { SettingsListDemo } from "../../../components/demos";
 import Vars from "../../../components/Vars.astro";
 import { Switch } from "@kashi-ui/react";
@@ -70,6 +71,22 @@ import { Switch } from "@kashi-ui/react";
   ["--k-switch-track-on", "var(--k-bg-brand)", "رنگ مسیر در حالت روشن"],
   ["--k-switch-track-off", "var(--k-border-input)", "رنگ مسیر در حالت خاموش"],
   ["--k-switch-thumb", "#fff", "رنگ دستگیره"],
+]} />
+
+## حالت‌های بیشتر
+
+`icons` روشن و خاموش را با تیک و ضربدر هم می‌گوید. `loading` تا پاسخ سرور دستگیره را می‌چرخاند و فوکوس را نگه می‌دارد. `variant="card"` کل ردیف را کارت می‌کند.
+
+<Demo align="stretch" html={false} code={`<Switch label="با تیک و ضربدر" icons />
+<Switch label="ذخیره روی سرور" checked={on} loading={saving} onChange={save} />
+<Switch variant="card" labelPosition="start" label="ورود دومرحله‌ای" />`}>
+  <SwitchVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["loading", "boolean", "false", "در حال ذخیره؛ تا پایان عوض نمی‌شود"],
+  ["icons", "boolean", "false", "تیک و ضربدر داخل ریل"],
+  ["variant", '"plain" | "card"', '"plain"', "ردیف ساده یا کارت"],
 ]} />
 
 ## دسترس‌پذیری

@@ -192,7 +192,7 @@
  "motion": [
   {
    "key": "send",
-   "dur": 4.1,
+   "dur": 5.2,
    "src": {
     "light": {
      "webm": "/spec/chat-composer/motion-send-light.webm",
@@ -213,5 +213,5 @@
    "h": 36
   }
  },
- "bytes": 140644
+ "bytes": 151703
 }

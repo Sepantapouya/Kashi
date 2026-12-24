@@ -5,6 +5,7 @@ description: نمایش رویدادها و فعالیت‌ها به ترتیب 
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { TimelineVariants } from "../../../components/demos-variants";
 import { TimelineDemo } from "../../../components/demos";
 
 ```tsx
@@ -28,6 +29,22 @@ import { Timeline } from "@kashi-ui/react";
   ["items", "{ id?, title, time?, icon?, tone?, content? }[]", "", "رویدادها به ترتیب نمایش"],
   ["items[].tone", '"neutral" | "brand" | "success" | "error"', '"neutral"', "رنگ نشانگر"],
   ["digits", '"fa" | "latin"', '"fa"', "ارقام زمان نسبی"],
+]} />
+
+## حالت‌های بیشتر
+
+`alternate` رویدادها را یکی در میان دو سوی خط می‌چیند و در جای کم یک‌طرفه می‌شود. `compact` برای تاریخچهٔ کنار صفحه است. رویدادی که هنوز نرسیده `pending` می‌گیرد.
+
+<Demo align="stretch" html={false} code={`<Timeline variant="alternate" items={[
+  { title: "پیک در راه است", time: "امروز", tone: "brand" },
+  { title: "تحویل", time: "فردا، ۱۰ تا ۱۴", pending: true },
+]} />`}>
+  <TimelineVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["variant", '"default" | "compact" | "alternate"', '"default"', "چیدمان"],
+  ["items[].pending", "boolean", "false", "هنوز رخ نداده؛ خط‌چین"],
 ]} />
 
 ## دسترس‌پذیری

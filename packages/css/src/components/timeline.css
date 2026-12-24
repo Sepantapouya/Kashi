@@ -34,3 +34,26 @@
 .k-timeline__title strong { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
 .k-timeline__time { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .k-timeline__content { margin-block-start: var(--k-space-2); padding: var(--k-space-3) var(--k-space-4); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-secondary); color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+
+.k-timeline__item[data-tone="warning"] .k-timeline__marker { border-color: transparent; background: var(--k-bg-warning-subtle); color: var(--k-text-warning); }
+/* در راه: نشانگر خط‌چین و خط پیش از آن هم خط‌چین */
+.k-timeline__item[data-pending] .k-timeline__marker { border-style: dashed; background: none; color: var(--k-text-quaternary); }
+.k-timeline__item[data-pending] .k-timeline__title { color: var(--k-text-tertiary); }
+.k-timeline__item:has(+ .k-timeline__item[data-pending])::before, .k-timeline__item[data-pending]::before { background: repeating-linear-gradient(var(--k-border-primary) 0 4px, transparent 4px 8px); }
+/* فشرده: نقطهٔ کوچک */
+.k-timeline--compact .k-timeline__item { gap: var(--k-space-2); padding-block-end: var(--k-space-3); }
+.k-timeline--compact .k-timeline__marker { inline-size: 1.25rem; block-size: 1.25rem; border: 0; background: none; }
+.k-timeline--compact .k-timeline__item:not([data-tone], [data-pending]) .k-timeline__marker { color: var(--k-text-quaternary); }
+.k-timeline--compact .k-timeline__item[data-tone] .k-timeline__marker { background: none; }
+.k-timeline--compact .k-timeline__item:not(:last-child)::before { inset-block: 1.25rem 0; inset-inline-start: calc(0.625rem - 0.5px); inline-size: 1px; }
+.k-timeline--compact .k-timeline__body { padding-block-start: 0; }
+/* یکی این سو، یکی آن سو؛ در ظرف باریک یک‌طرفه می‌ماند */
+.k-timeline--alternate { container-type: inline-size; }
+@container (min-width: 34rem) {
+  .k-timeline--alternate > .k-timeline__item { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
+  .k-timeline--alternate > .k-timeline__item > .k-timeline__marker { grid-column: 2; grid-row: 1; }
+  .k-timeline--alternate > .k-timeline__item > .k-timeline__body { grid-column: 3; grid-row: 1; }
+  .k-timeline--alternate > .k-timeline__item:nth-child(even) > .k-timeline__body { grid-column: 1; text-align: end; }
+  .k-timeline--alternate > .k-timeline__item:nth-child(even) .k-timeline__content { text-align: start; }
+  .k-timeline--alternate > .k-timeline__item:not(:last-child)::before { inset-inline-start: calc(50% - 1px); }
+}

@@ -87,3 +87,30 @@
   .k-card { border-color: CanvasText; }
   .k-card--interactive:has(:focus-visible) { outline: 2px solid Highlight; }
 }
+
+/* انتخاب‌شده: قاب برند و تیک در گوشه */
+.k-card[data-selected] { position: relative; border-color: var(--k-border-brand); box-shadow: 0 0 0 1px var(--k-border-brand), var(--k-highlight); }
+.k-card[data-selected]::after {
+  content: "";
+  position: absolute;
+  inset-block-start: var(--k-space-3);
+  inset-inline-end: var(--k-space-3);
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  border-radius: 50%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5.5 10.5 3 3 6-6.5'/%3E%3C/svg%3E") center / contain var(--k-bg-brand);
+  pointer-events: none;
+  animation: k-check-pop var(--k-duration-normal) var(--k-ease-spring);
+}
+.k-card[data-selected]:has(> .k-card__header--actions)::after { content: none; }
+/* تصویر کنار محتوا؛ در ظرف باریک زیر هم */
+.k-card--horizontal { display: grid; grid-template-columns: minmax(8rem, 2fr) minmax(0, 3fr); grid-auto-rows: auto; }
+.k-card--horizontal > * { grid-column: 2; }
+.k-card--horizontal > .k-card__media:first-child { grid-column: 1; grid-row: 1 / span 4; block-size: 100%; min-block-size: 100%; border-radius: 0; border-start-start-radius: calc(var(--k-card-radius, var(--k-radius-xl)) - 1px); border-end-start-radius: calc(var(--k-card-radius, var(--k-radius-xl)) - 1px); }
+@media (max-width: 30rem) { .k-card--horizontal { display: flex; } .k-card--horizontal > .k-card__media:first-child { block-size: auto; min-block-size: 0; } }
+/* داده در راه است */
+.k-card[aria-busy="true"] { position: relative; }
+.k-card[aria-busy="true"]::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; z-index: var(--k-z-raised); block-size: 2px; background: linear-gradient(90deg, transparent, var(--k-bg-brand), transparent) 0 0 / 40% 100% no-repeat; animation: k-card-load 1.4s var(--k-ease-standard) infinite alternate; }
+@keyframes k-card-load { from { background-position: 0 0; } to { background-position: 100% 0; } }
+@media (prefers-reduced-motion: reduce) { .k-card[aria-busy="true"]::before { background-position: 50% 0; animation: none; } }
+@media (forced-colors: active) { .k-card[data-selected] { outline: 2px solid Highlight; } }

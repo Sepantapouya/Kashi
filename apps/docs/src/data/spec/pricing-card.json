@@ -1,0 +1,369 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/pricing-card/anatomy-light.webp",
+  "ratio": "480 / 480",
+  "dark": "/spec/pricing-card/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "کارت",
+   "box": {
+    "x": 0.16666666666666666,
+    "y": 0.1334245415160103,
+    "w": 0.6666666666666666,
+    "h": 0.7331509169679794
+   },
+   "metrics": [
+    {
+     "k": "padding-inline",
+     "value": 24,
+     "tokens": [
+      "--k-pricing-padding-default"
+     ],
+     "hooks": [
+      "--k-pricing-padding"
+     ],
+     "source": "padding: var(--k-pricing-padding, var(--k-pricing-padding-default))"
+    },
+    {
+     "k": "radius",
+     "value": 28,
+     "tokens": [
+      "--k-radius-2xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-2xl)"
+    },
+    {
+     "k": "border",
+     "value": 1,
+     "tokens": [
+      "--k-border-secondary"
+     ],
+     "hooks": [],
+     "source": "border: 1px solid var(--k-border-secondary)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      255,
+      255,
+      255,
+      255
+     ],
+     "tokens": [
+      "--k-bg-elevated"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-elevated)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#0b8077"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#22c2b4"
+    }
+   }
+  },
+  {
+   "name": "نام طرح",
+   "box": {
+    "x": 0.67119140625,
+    "y": 0.1855435030457018,
+    "w": 0.11005859375,
+    "h": 0.05667937066353953
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 17,
+     "tokens": [
+      "--k-text-lg"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-lg)"
+    },
+    {
+     "k": "font-weight",
+     "value": 700,
+     "tokens": [
+      "--k-weight-bold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-bold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "نشان",
+   "box": {
+    "x": 0.21875,
+    "y": 0.18782370761262582,
+    "w": 0.1517578125,
+    "h": 0.05211896152969152
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 12,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "radius",
+     "value": 9999,
+     "tokens": [
+      "--k-radius-full"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-full)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      230,
+      251,
+      248,
+      255
+     ],
+     "tokens": [
+      "--k-bg-brand-subtle"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-brand-subtle)"
+    },
+    {
+     "k": "color",
+     "value": [
+      10,
+      107,
+      101,
+      255
+     ],
+     "tokens": [
+      "--k-text-brand"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-brand)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0a6b65",
+     "bg": "#e6fbf8",
+     "ratio": 5.91
+    },
+    "dark": {
+     "fg": "#4fd8cb",
+     "bg": "#101216",
+     "ratio": 10.73
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0a6b65",
+     "bg": "#e6fbf8",
+     "border": "#0a6b65"
+    },
+    "dark": {
+     "color": "#4fd8cb",
+     "bg": "#101216",
+     "border": "#4fd8cb"
+    }
+   }
+  },
+  {
+   "name": "قیمت",
+   "box": {
+    "x": 0.21875,
+    "y": 0.34769862210495456,
+    "w": 0.5625,
+    "h": 0.1094498192123522
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 8,
+     "tokens": [
+      "--k-space-1",
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1) var(--k-space-2)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "امکانات",
+   "box": {
+    "x": 0.21875,
+    "y": 0.6239291182123197,
+    "w": 0.5625,
+    "h": 0.19052737874197856
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 10,
+     "tokens": [
+      "--k-space-2_5"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-2_5)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#d5d9e2"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/pricing-card/state-default-light.webp",
+    "dark": "/spec/pricing-card/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "featured",
+   "img": {
+    "light": "/spec/pricing-card/state-featured-light.webp",
+    "dark": "/spec/pricing-card/state-featured-dark.webp"
+   }
+  },
+  {
+   "key": "free",
+   "img": {
+    "light": "/spec/pricing-card/state-free-light.webp",
+    "dark": "/spec/pricing-card/state-free-dark.webp"
+   }
+  },
+  {
+   "key": "ask",
+   "img": {
+    "light": "/spec/pricing-card/state-ask-light.webp",
+    "dark": "/spec/pricing-card/state-ask-dark.webp"
+   }
+  },
+  {
+   "key": "current",
+   "img": {
+    "light": "/spec/pricing-card/state-current-light.webp",
+    "dark": "/spec/pricing-card/state-current-dark.webp"
+   }
+  },
+  {
+   "key": "focus",
+   "img": {
+    "light": "/spec/pricing-card/state-focus-light.webp",
+    "dark": "/spec/pricing-card/state-focus-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 270,
+   "h": 40
+  }
+ },
+ "bytes": 225692
+}

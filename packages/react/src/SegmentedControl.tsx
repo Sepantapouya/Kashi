@@ -23,7 +23,11 @@ export interface SegmentedControlProps {
   "aria-labelledby"?: string;
   name?: string;
   /** @default "md" */
-  size?: "sm" | "md";
+  size?: "sm" | "md" | "lg";
+  /** «brand» گزینهٔ انتخاب‌شده به رنگ برند، «outline» ریل با حاشیه @default "soft" */
+  variant?: "soft" | "brand" | "outline";
+  /** فقط آیکون دیده می‌شود؛ label برای صفحه‌خوان و راهنمای ماوس می‌ماند */
+  iconOnly?: boolean;
   /** تمام‌عرض با بخش‌های هم‌اندازه */
   block?: boolean;
   disabled?: boolean;
@@ -34,7 +38,7 @@ export interface SegmentedControlProps {
 
 /** انتخاب یکی از چند گزینهٔ کوتاه، مثل «فهرست / جدول / کارت»؛ روی رادیوی بومی با پیمایش ↑↓←→ */
 export function SegmentedControl({
-  options: optionsProp, value, defaultValue, onChange, name, size = "md", block, disabled, readOnly, className,
+  options: optionsProp, value, defaultValue, onChange, name, size = "md", variant = "soft", iconOnly, block, disabled, readOnly, className,
   "aria-label": ariaLabel, "aria-labelledby": labelledBy,
 }: SegmentedControlProps) {
   const options = arr(optionsProp);
@@ -66,13 +70,13 @@ export function SegmentedControl({
       aria-labelledby={labelledBy}
       aria-readonly={readOnly || undefined}
       data-readonly={readOnly || undefined}
-      className={cx("k-segmented", size === "sm" && "k-segmented--sm", block && "k-segmented--block", className)}
+      className={cx("k-segmented", size !== "md" && `k-segmented--${size}`, variant !== "soft" && `k-segmented--${variant}`, iconOnly && "k-segmented--icons", block && "k-segmented--block", className)}
       data-indicator={box ? "" : undefined}
       style={box ? ({ "--_ix": `${box.x}px`, "--_iw": `${box.w}px` } as CSSProperties) : undefined}
     >
       {box && <span className="k-segmented__indicator" aria-hidden="true" />}
       {options.map((o) => (
-        <label key={o.value} className="k-segmented__item">
+        <label key={o.value} className="k-segmented__item" title={iconOnly && o.icon && typeof o.label === "string" ? o.label : undefined}>
           <input
             type="radio"
             className="k-sr-only"
@@ -88,7 +92,7 @@ export function SegmentedControl({
             }}
           />
           {o.icon}
-          {o.label}
+          {iconOnly && o.icon ? <span className="k-sr-only">{o.label}</span> : o.label}
         </label>
       ))}
     </div>

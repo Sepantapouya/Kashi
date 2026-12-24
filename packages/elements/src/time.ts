@@ -1,6 +1,6 @@
 // صفحهٔ ساعت و انتخاب ساعت؛ همتای TimeClock و TimePicker در @kashi-ui/react با همان کلاس‌های k-clock و k-timepicker.
 import { formatTime, parseTime, toFaDigits } from "@kashi-ui/persian";
-import { define, digitsOf, emit, esc, fieldHTML, HTMLBase, msg, setMessages, syncHidden, uid, keepInView } from "./base.js";
+import { define, digitsOf, emit, esc, fieldHTML, HTMLBase, msg, setMessages, syncHidden, uid, keepInView, focusLeft } from "./base.js";
 
 type View = "hour" | "minute";
 const DAY = 24 * 60;
@@ -400,8 +400,7 @@ export class KashiTimePicker extends HTMLBase {
     pop.addEventListener("focusout", (e) => {
       // رویداد دیررسِ پنجرهٔ قبلی (پس از Esc و باز کردن دوباره) نباید پنجرهٔ تازه را ببندد
       if (this.pop !== pop) return;
-      const next = (e as FocusEvent).relatedTarget as Node | null;
-      if (next && !this.contains(next)) this.close(false);
+      if (focusLeft(this, (e as FocusEvent).relatedTarget)) this.close(false);
     });
     pop.append(clock, footer);
     wrap.append(pop);

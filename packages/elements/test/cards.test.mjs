@@ -33,7 +33,7 @@ test("kashi-business-hours: پیش‌فرض، تعطیل کردن روز، با�
   const h = f.querySelector("kashi-business-hours");
   assert.equal(h.querySelectorAll(".k-hours__day").length, 7);
   assert.equal(h.value[6].open, false, "جمعه تعطیل");
-  assert.equal(h.querySelectorAll("kashi-time-input").length, 12);
+  assert.equal(h.querySelectorAll("kashi-time-picker").length, 12);
   assert.ok(h.querySelector(".k-hours__status").hasAttribute("data-open"), "شنبه ساعت ۱۰ باز است");
   let got;
   h.addEventListener("kashi-change", (e) => (got = e.detail));
@@ -48,4 +48,22 @@ test("kashi-business-hours: پیش‌فرض، تعطیل کردن روز، با�
   assert.equal(h.valid, false);
   assert.ok(h.querySelector('[data-day="2"]').hasAttribute("data-invalid"));
   assert.equal(new FormData(f).get("hours"), "");
+});
+
+test("پنجرهٔ ساعت و تاریخ: رفتن فوکوس به والد (Safari) نمی‌بندد، رفتن به فیلد دیگر می‌بندد", async () => {
+  for (const tag of ["kashi-time-picker", "kashi-date-picker"]) {
+    const el = await mount(`<${tag} label="الف"></${tag}>`);
+    const other = document.createElement("button");
+    document.body.append(other);
+    el.querySelector(".k-datepicker__toggle").click();
+    const pop = () => { const p = el.querySelector(".k-datepicker__popover"); return !!p && !p.hidden; };
+    assert.ok(pop(), `${tag} باز شد`);
+    const inside = el.querySelector(".k-datepicker__popover button, .k-datepicker__popover [tabindex]");
+    const blur = (to) => inside.dispatchEvent(new window.FocusEvent("focusout", { bubbles: true, relatedTarget: to }));
+    blur(document.body);
+    assert.ok(pop(), `${tag} با رفتن فوکوس به والد باز ماند`);
+    blur(other);
+    assert.ok(!pop(), `${tag} با رفتن فوکوس به بیرون بسته شد`);
+    other.remove();
+  }
 });

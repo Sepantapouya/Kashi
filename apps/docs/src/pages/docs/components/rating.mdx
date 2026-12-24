@@ -5,6 +5,7 @@ description: دریافت یا نمایش امتیاز ۱ تا ۵، با نیم�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { RatingVariants } from "../../../components/demos-variants";
 import { RatingDemo } from "../../../components/demos";
 
 ```tsx
@@ -28,6 +29,20 @@ import { Rating } from "@kashi-ui/react";
   ["size", '"sm" | "md" | "lg"', '"md"', ""],
   ["label", "string", "«امتیاز»", "نام گروه"],
   ["starLabel", "(n, max) => string", "«n از max»", "نام هر ستاره"],
+]} />
+
+## حالت‌های بیشتر
+
+قلب به‌جای ستاره؛ با `clearable` کلیک دوباره امتیاز را پاک می‌کند.
+
+<Demo align="stretch" html={false} code={`<Rating icon="heart" clearable defaultValue={3} />
+<Rating icon="heart" readOnly value={3.5} />`}>
+  <RatingVariants client:load />
+</Demo>
+
+<Props caption="ویژگی‌های این حالت‌ها" rows={[
+  ["icon", '"star" | "heart"', '"star"', "شکل"],
+  ["clearable", "boolean", "false", "کلیک دوباره امتیاز را صفر می‌کند"],
 ]} />
 
 ## دسترس‌پذیری

@@ -71,3 +71,12 @@
   .k-switch:checked { background: Highlight; }
   .k-switch:checked::before { background: HighlightText; }
 }
+
+/* تیک و ضربدر داخل ریل */
+.k-switch--icons { position: relative; }
+.k-switch--icons::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: calc((var(--_h) - var(--_h) * 0.6) / 2); inline-size: calc(var(--_h) * 0.6); background: #fff; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M4 4l6 6M10 4l-6 6'/%3E%3C/svg%3E") center / contain no-repeat; }
+.k-switch--icons:checked::after { inset-inline: calc((var(--_h) - var(--_h) * 0.6) / 2) auto; background: var(--k-text-on-brand); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m3.5 7.5 2.5 2.5 4.5-5'/%3E%3C/svg%3E"); }
+/* در حال ذخیره: حلقه داخل دستگیره */
+.k-switch[aria-busy="true"] { cursor: progress; }
+.k-switch[aria-busy="true"]::before { background: radial-gradient(closest-side, var(--k-switch-thumb, #fff) 52%, transparent 56% 74%, var(--k-switch-thumb, #fff) 78%), conic-gradient(var(--k-switch-thumb, #fff), var(--k-bg-brand)); animation: k-spin 0.8s linear infinite; }
+@media (forced-colors: active) { .k-switch--icons::after { background: ButtonText; } }
