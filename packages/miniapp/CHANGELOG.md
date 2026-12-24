@@ -1,5 +1,13 @@
 # @kashi-ui/miniapp
 
+## 2.40.0
+
+### Patch Changes
+
+- Updated dependencies [4a934d2]
+- Updated dependencies [1320f10]
+  - @kashi-ui/css@2.40.0
+
 ## 2.39.0
 
 ### Patch Changes
