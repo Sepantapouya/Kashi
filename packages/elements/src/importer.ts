@@ -50,6 +50,8 @@ export class KashiDataImport extends HTMLBase {
     this.step = 0;
     this.render();
   }
+  /** پس از setLocale */
+  relocale() { this.render(); }
   connectedCallback() {
     if (this.firstElementChild?.classList.contains("k-import")) return;
     this.addEventListener("paste", (e) => this.paste(e));

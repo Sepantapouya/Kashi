@@ -168,6 +168,8 @@ export class KashiSearchSuggest extends HTMLBase {
   private ready = false;
   private key = uid("kashi-search");
 
+  /** پس از setLocale */
+  relocale() { this.render(); }
   connectedCallback() {
     if (!this.ready) this.render();
     document.addEventListener("pointerdown", this.outside);

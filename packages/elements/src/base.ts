@@ -645,13 +645,39 @@ const LOCALE: { locale: KashiLocale; messages: KashiMessages; digits: Digits } =
 
 /**
  * زبان متن‌های داخلی همهٔ عنصرها: setLocale("en") برچسب دکمه‌ها، متن صفحه‌خوان، پیام‌های خطا، نام ماه‌ها و ارقام را انگلیسی می‌کند.
- * پیش از ساخته شدن عنصرها صدا بزنید (بالای صفحه، بعد از import). با messages هر متنی را عوض کنید.
+ * بالای صفحه و بعد از import صدا بزنید؛ عنصرهایی که ساخته شده‌اند هم به‌روز می‌شوند. با messages هر متنی را عوض کنید.
  */
 export function setLocale(locale: KashiLocale, { messages, digits }: { messages?: KashiMessagesInput; digits?: Digits } = {}) {
+  const before = { ...LOCALE };
   LOCALE.locale = locale;
   LOCALE.messages = getMessages(locale, messages);
   LOCALE.digits = digits ?? (locale === "en" ? "latin" : "fa");
+  if (messages || before.locale !== locale || before.digits !== LOCALE.digits) relocalize();
 }
+/** import پیش از setLocale اجرا می‌شود و عنصرهای داخل HTML همان لحظه ساخته شده‌اند؛ با زبان تازه دوباره ساخته می‌شوند */
+function relocalize() {
+  if (typeof document === "undefined" || !ALL_TAGS.length) return;
+  for (const el of document.querySelectorAll<HTMLElement>(ALL_TAGS.join(","))) {
+    const s = sources.get(el);
+    // نوشتهٔ نیمه‌کارهٔ کاربر از زبان برچسب‌ها مهم‌تر است
+    if (!s || !el.isConnected || typed.has(el) || el.contains(document.activeElement)) continue;
+    const own = (el as { relocale?: () => void }).relocale;
+    if (own) own.call(el);
+    else if ((el.constructor as { slotted?: boolean }).slotted) s.remake();
+    else {
+      const me = el as unknown as Record<string, unknown>;
+      const now = STATE.filter((k) => k in el && settable(el, k)).map((k) => [k, me[k]] as const);
+      (el as { disconnectedCallback?: () => void }).disconnectedCallback?.();
+      (el as { connectedCallback?: () => void }).connectedCallback?.();
+      for (const [k, v] of now) if (!same(me[k], v)) me[k] = v;
+    }
+  }
+}
+/** عنصرهایی که کاربر در آن‌ها چیزی نوشته یا انتخاب کرده است */
+const typed = new WeakSet<Element>();
+if (typeof document !== "undefined") document.addEventListener("input", (e) => {
+  for (let n = e.target as Element | null; n; n = n.parentElement) if (sources.has(n as HTMLElement)) typed.add(n);
+}, true);
 /** ارقام پیش‌فرض زبان فعلی */
 export const localeDigits = () => LOCALE.digits;
 /** فرهنگ متن‌های فعلی */

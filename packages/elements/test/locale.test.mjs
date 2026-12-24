@@ -149,6 +149,25 @@ function visible(el) {
   return parts.join(" | ");
 }
 
+// import عنصرهای داخل HTML را پیش از setLocale می‌سازد؛ متن فارسیِ همان ساخت نباید بماند
+for (const tag of K.KASHI_ELEMENTS) {
+  test(`setLocale پس از ساخته شدن <${tag}>`, async () => {
+    const html = `<${tag} ${ATTRS[tag] ?? ""}>${CHILDREN[tag] ?? ""}</${tag}>`, tick = () => new Promise((r) => setTimeout(r, 0));
+    K.setLocale("en");
+    const fresh = mount(html);
+    await tick();
+    const want = visible(fresh), count = fresh.querySelectorAll("*").length;
+    fresh.remove();
+    K.setLocale("fa");
+    const el = mount(html);
+    await tick();
+    K.setLocale("en");
+    await tick();
+    assert.equal(visible(el), want);
+    assert.equal(el.querySelectorAll("*").length, count);
+  });
+}
+
 for (const tag of K.KASHI_ELEMENTS) {
   test(`setLocale("en"): <${tag}> بدون متن فارسی`, async () => {
     const el = mount(`<${tag} ${ATTRS[tag] ?? ""}>${CHILDREN[tag] ?? ""}</${tag}>`);
@@ -164,4 +183,27 @@ test('setLocale("en"): تاریخ، عدد و مبلغ انگلیسی', () => {
   assert.match(mount('<kashi-money value="1250000"></kashi-money>').textContent, /1,250,000/);
   const price = mount('<kashi-price value="1250000"></kashi-price>');
   assert.match(price.textContent, /one million two hundred fifty thousand Toman/);
+});
+
+test("setLocale وسط کار: نوشتهٔ کاربر و مقدارِ گذاشته‌شده با کد می‌مانند", async () => {
+  K.setLocale("fa");
+  const typed = mount('<kashi-input label="Name"></kashi-input>'), set = mount('<kashi-input label="City"></kashi-input>');
+  const input = typed.querySelector("input");
+  input.value = "Sara";
+  input.dispatchEvent(new window.Event("input", { bubbles: true }));
+  set.value = "Tehran";
+  K.setLocale("en");
+  assert.equal(typed.querySelector("input").value, "Sara");
+  assert.equal(set.value, "Tehran");
+  assert.equal(set.querySelector("input").value, "Tehran");
+});
+
+test("setLocale: همهٔ متن‌های جدول", () => {
+  K.setLocale("fa");
+  const el = mount('<kashi-data-table selectable searchable editable exportable><table class="k-table"><thead><tr><th data-edit="text">City</th></tr></thead><tbody><tr data-id="1"><td>Tehran</td></tr></tbody></table></kashi-data-table>');
+  K.setLocale("en");
+  assert.equal(el.querySelector("thead input").getAttribute("aria-label"), "Select all rows");
+  assert.match(el.querySelector("input[type=search]").placeholder, /^Search/);
+  assert.equal(el.querySelectorAll(".k-table__export").length, 1);
+  assert.doesNotMatch(visible(el), PERSIAN);
 });

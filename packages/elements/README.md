@@ -30,7 +30,7 @@ import "@kashi-ui/elements";
 
 ```ts
 import { setLocale } from "@kashi-ui/elements";
-setLocale("en"); // پیش از ساخته شدن عنصرها
+setLocale("en"); // عنصرهای داخل HTML هم انگلیسی می‌شوند
 ```
 
 راهنما: https://kashi.sepantapouya.com/docs/i18n/

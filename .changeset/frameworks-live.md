@@ -21,3 +21,5 @@ Safari: فلش چپ و راست در `Rating`، `SegmentedControl`، `RadioGroup
 آزمون‌های خودتان: `Tabs`، `SegmentedControl`، `Toolbar`، نمودارها، `Textarea` و `Carousel` در jsdom که `ResizeObserver` و `matchMedia` ندارد خطا نمی‌دهند. متن خطای `AudioPlayer` در صفحهٔ باریک دکمه‌ها را بیرون نمی‌راند.
 
 `Select` که با ماوس باز شود در Safari هم به Esc، فلش‌ها و تایپ جواب می‌دهد. پنل حرف `kashi-plate-input` در Chrome با Esc خطا نمی‌دهد و فوکوس را گم نمی‌کند. نمای بزرگ `Carousel` پس از بسته شدن فوکوس را به دکمه‌اش برمی‌گرداند.
+
+`setLocale("en")` که بعد از `import` صدا زده شود، عنصرهایی را هم که از قبل در HTML بوده‌اند انگلیسی می‌کند؛ پیش از این با زبان فارسی می‌ماندند. عنصری که کاربر در آن نوشته باشد دست نمی‌خورد.

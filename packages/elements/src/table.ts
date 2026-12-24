@@ -45,6 +45,17 @@ export class KashiDataTable extends HTMLBase {
   /** شناسهٔ ردیف در حالت JavaScript @default row.id */
   getRowId: (row: Record<string, unknown>) => string = (r) => String(r.id ?? "");
 
+  /** پس از setLocale؛ ستون انتخاب با زبان تازه ساخته می‌شود و ردیف‌های انتخاب‌شده می‌مانند */
+  relocale() {
+    const M = msg().table;
+    this.headRow()?.querySelector(".k-table__check input")?.setAttribute("aria-label", M.selectAll);
+    const search = this.querySelector(":scope > .k-table-search input");
+    for (const a of ["placeholder", "aria-label"]) search?.setAttribute(a, M.search);
+    const hint = this.querySelector(`#${this.key}-edit-hint`);
+    if (hint) hint.textContent = M.editHint;
+    this.querySelector(".k-table__export")?.remove();
+    this.connectedCallback();
+  }
   connectedCallback() {
     afterParse(() => this.isConnected && this.setup());
   }
@@ -315,7 +326,7 @@ export class KashiDataTable extends HTMLBase {
   }
 
   private headRow() {
-    return this.table!.querySelector<HTMLTableRowElement>(":scope > thead > tr");
+    return this.table?.querySelector<HTMLTableRowElement>(":scope > thead > tr") ?? null;
   }
   private headCells() {
     return [...(this.headRow()?.children ?? [])] as HTMLTableCellElement[];

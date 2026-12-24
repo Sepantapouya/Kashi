@@ -24,6 +24,8 @@ export class KashiVirtualList extends HTMLBase {
   private overflowed = false;
   private pending: { index: number; align: "start" | "center" | "end" } | null = null;
 
+  /** پس از setLocale */
+  relocale() { this.measureAll(); }
   connectedCallback() {
     if (!this.box) this.build();
     this.update();

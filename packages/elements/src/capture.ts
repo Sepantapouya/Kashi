@@ -21,6 +21,8 @@ export class KashiSignaturePad extends HTMLBase {
   private ro: ResizeObserver | null = null;
   private built = false;
 
+  /** پس از setLocale */
+  relocale() { this.build(); }
   connectedCallback() {
     if (!this.built) this.build();
   }
@@ -241,6 +243,8 @@ export class KashiImageCropper extends HTMLBase {
   private moved = false;
   private pinch: { d: number; zoom: number } | null = null;
 
+  /** پس از setLocale */
+  relocale() { this.build(); }
   connectedCallback() {
     if (!this.stage) this.build();
   }

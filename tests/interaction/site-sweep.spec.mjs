@@ -74,3 +74,12 @@ test("تب فریمورک‌ها در صفحهٔ کامپوننت: باز می�
     await expect(fw).toBeVisible();
   }
 });
+
+test("نمونه‌های وب کامپوننت در صفحه‌های انگلیسی برچسب فارسی ندارند", async ({ page }) => {
+  for (const c of ["carousel", "table", "alert", "file-upload"]) {
+    await page.goto(`/en/docs/components/${c}/`);
+    await page.waitForFunction(() => document.querySelector("main :defined[class], main kashi-carousel, main kashi-data-table, main kashi-alert, main kashi-file-upload")?.matches(":defined"));
+    await expect.poll(() => page.evaluate(() => [...document.querySelectorAll("main [aria-label], main [placeholder]")]
+      .flatMap((e) => [e.getAttribute("aria-label"), e.getAttribute("placeholder")]).filter((v) => /[آ-ی]{3}/.test(v ?? ""))), { message: c }).toEqual([]);
+  }
+});

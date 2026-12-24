@@ -581,6 +581,8 @@ export class KashiNotificationCenter extends KashiNotificationList {
       if (next && !this.contains(next)) this.close(false);
     });
   }
+  /** پس از setLocale */
+  relocale() { this.last = -1; this.connectedCallback(); }
   disconnectedCallback() {
     document.removeEventListener("pointerdown", this.onOutside);
   }

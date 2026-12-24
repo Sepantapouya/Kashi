@@ -386,6 +386,8 @@ export class KashiFileUpload extends HTMLBase {
   private key = uid("kashi-upload");
   private input!: HTMLInputElement;
 
+  /** پس از setLocale */
+  relocale() { this.render(); }
   connectedCallback() {
     if (!this.rendered) this.render();
   }
