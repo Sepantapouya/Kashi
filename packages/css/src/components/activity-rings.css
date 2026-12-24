@@ -2,7 +2,7 @@
  * .k-rings > .k-rings__chart (svg با دایره‌ها، و .k-rings__center) + ul.k-rings__legend — k-rings--stacked راهنما زیر نمودار
  * متغیر: --k-activity-size
  */
-.k-rings { display: inline-flex; align-items: center; gap: var(--k-space-5); max-inline-size: 100%; }
+.k-rings { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-5); max-inline-size: 100%; }
 .k-rings--stacked { flex-direction: column; gap: var(--k-space-4); }
 .k-rings__chart { position: relative; flex-shrink: 0; inline-size: var(--k-activity-size, var(--k-activity-size-default)); aspect-ratio: 1; }
 .k-rings__chart > svg { display: block; inline-size: 100%; block-size: 100%; rotate: -90deg; }

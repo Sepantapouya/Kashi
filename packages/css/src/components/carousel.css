@@ -16,8 +16,8 @@
 .k-carousel__track:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
 .k-carousel__slide { min-inline-size: 0; scroll-snap-align: start; }
 .k-carousel__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-3); }
-.k-carousel__nav { display: flex; gap: var(--k-space-1_5); }
-.k-carousel__dots { display: flex; margin: 0; padding: 0; list-style: none; }
+.k-carousel__nav { display: flex; flex: none; gap: var(--k-space-1_5); }
+.k-carousel__dots { display: flex; flex-wrap: wrap; min-inline-size: 0; margin: 0; padding: 0; list-style: none; }
 /* دکمه ۲۴×۲۴ (WCAG 2.5.8)؛ نقطهٔ دیدنی ۸ پیکسلی داخل آن کشیده می‌شود */
 .k-carousel__dot { display: grid; place-items: center; inline-size: 1.5rem; block-size: 1.5rem; padding: 0; border: 0; border-radius: var(--k-radius-full); background: none; cursor: pointer; }
 .k-carousel__dot::before { content: ""; inline-size: 0.5rem; block-size: 0.5rem; border-radius: var(--k-radius-full); background: var(--k-border-primary); transition: inline-size var(--k-duration-normal) var(--k-ease-standard), background-color var(--k-duration-fast); }

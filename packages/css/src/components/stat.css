@@ -29,6 +29,7 @@
 /* ارقام فارسی با عرض ثابت (tabular-nums) از هم فاصله می‌گیرند؛ عرض طبیعی خواناتر است */
 .k-stat__value {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   gap: var(--k-space-1_5);
   margin: 0;
