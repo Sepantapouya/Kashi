@@ -45,6 +45,7 @@ const isCheck = (el: Element) => el.tagName === "KASHI-CHECKBOX" || el.tagName =
  * فرم درست kashi-submit (قابل لغو، detail.values) می‌فرستد و بعد مثل همیشه ارسال می‌شود.
  */
 export class KashiForm extends HTMLBase {
+  static on = ["summary"];
   static slotted = true;
   static live = true;
   static observedAttributes = ["validate-on", "summary"];

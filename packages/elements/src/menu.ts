@@ -212,9 +212,13 @@ export class KashiDropdownMenu extends HTMLBase {
     el.querySelector(".k-menu__check")!.innerHTML = on ? CHECK : "";
   }
 
+  /** لبه‌ای که منو به آن می‌چسبد */
+  protected edge() {
+    return this.getAttribute("align");
+  }
   private decorate() {
     const label = this.getAttribute("label");
-    this.menu!.className = cx("k-menu", this.getAttribute("align") === "end" && "k-menu--end", this.getAttribute("side") === "top" && "k-menu--top", this.menuClass);
+    this.menu!.className = cx("k-menu", this.edge() === "end" && "k-menu--end", this.getAttribute("side") === "top" && "k-menu--top", this.menuClass);
     if (label) {
       this.menu!.setAttribute("aria-label", label);
       this.menu!.removeAttribute("aria-labelledby");

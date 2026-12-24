@@ -242,7 +242,7 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
           </button>
         </div>
         <ul id={listId} role="listbox" aria-labelledby={label ? undefined : inputId} aria-label={typeof label === "string" ? label : undefined} className="k-listbox" hidden={!open} style={{ insetBlockStart: "calc(100% + 6px)" }}>
-          {filtered.length === 0 && <li className="k-listbox__empty" role="presentation">{loading ? M.common.searching : emptyMessage}</li>}
+          {filtered.length === 0 && <li className="k-listbox__empty" role="option" aria-disabled="true" aria-selected={false}>{loading ? M.common.searching : emptyMessage}</li>}
           {filtered.map((o, i) => {
             const header = o.group && o.group !== lastGroup ? o.group : null;
             lastGroup = o.group;

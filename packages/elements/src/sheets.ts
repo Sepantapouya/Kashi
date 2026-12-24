@@ -344,7 +344,12 @@ export class KashiNavbar extends HTMLBase {
       mobile.className = "k-navbar__mobile";
       for (const a of links) {
         nav.append(decorate(a, "k-navbar__link"));
-        const copy = () => decorate(a.cloneNode(true) as HTMLAnchorElement, "k-navbar__mobile-link");
+        const copy = () => {
+          const c = a.cloneNode(true) as HTMLAnchorElement;
+          // رونوشت متن آماده دارد؛ x-text و @click در Alpine بیرون از x-for خطا می‌دهند
+          for (const n of [c, ...c.querySelectorAll("*")]) for (const { name } of [...n.attributes]) if (/^(x-|@|:)/.test(name)) n.removeAttribute(name);
+          return decorate(c, "k-navbar__mobile-link");
+        };
         let twin = copy();
         mobile.append(twin);
         // پیوند منوی گوشی رونوشت است؛ متن یا نشانی تازهٔ پیوند اصلی به آن هم می‌رسد

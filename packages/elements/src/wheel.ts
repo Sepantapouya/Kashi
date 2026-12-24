@@ -21,10 +21,12 @@ const two = (x: number) => String(x).padStart(2, "0");
 abstract class Wheels extends HTMLBase {
   private box: HTMLDivElement | null = null;
   private timers = new Map<HTMLElement, ReturnType<typeof setTimeout>>();
+  /** مقصد حرکت نرمِ خود چرخ؛ اگر دستگاه وسطش مکث کند، گزینهٔ میانی انتخاب کاربر حساب نمی‌شود */
+  private aims = new WeakMap<HTMLElement, number>();
   private drawn = new WeakMap<HTMLElement, string>();
   private ro: ResizeObserver | null = null;
-  protected separator = "";
-  protected ltr = false;
+  protected between = "";
+  protected latin = false;
   protected abstract cols(): WheelColumn[];
   protected abstract current(): Values;
   protected abstract picked(v: Values): void;
@@ -52,21 +54,22 @@ abstract class Wheels extends HTMLBase {
     const cols = this.cols().filter((c) => c && Array.isArray(c.options)).map((c) => ({ ...c, options: c.options.map((o) => (typeof o === "object" ? o : { value: String(o), label: String(o) })) }));
     const now = this.current();
     const disabled = bool(this, "disabled");
-    const sig = cols.map((c) => c.key).join();
+    const sig = [...cols.map((c) => c.key), this.between].join();
     if (!this.box || this.box.dataset.cols !== sig) {
       this.box?.remove();
       this.box = document.createElement("div");
       this.box.className = "k-wheels";
       this.box.dataset.cols = sig;
       this.box.setAttribute("role", "group");
-      if (this.ltr) this.box.dir = "ltr";
-      this.box.innerHTML = cols.map((c, i) => `${i && this.separator ? `<span class="k-wheels__separator" aria-hidden="true">${esc(this.separator)}</span>` : ""}<div class="k-wheel" role="spinbutton" data-key="${esc(c.key)}" aria-valuemin="1"><div class="k-wheel__scroll" tabindex="-1" aria-hidden="true"></div></div>`).join("");
+      this.box.innerHTML = cols.map((c, i) => `${i && this.between ? `<span class="k-wheels__separator" aria-hidden="true">${esc(this.between)}</span>` : ""}<div class="k-wheel" role="spinbutton" data-key="${esc(c.key)}" aria-valuemin="1"><div class="k-wheel__scroll" tabindex="-1" aria-hidden="true"></div></div>`).join("");
       this.prepend(this.box);
       this.ro?.disconnect();
       this.ro?.observe(this.box);
       for (const w of this.box.querySelectorAll<HTMLElement>(".k-wheel")) this.wire(w);
       first = true;
     }
+    if (this.latin) this.box.dir = "ltr";
+    else this.box.removeAttribute("dir");
     this.box.setAttribute("aria-label", this.name());
     if (disabled) this.box.setAttribute("aria-disabled", "true");
     else this.box.removeAttribute("aria-disabled");
@@ -92,7 +95,11 @@ abstract class Wheels extends HTMLBase {
       [...s.children].forEach((o, j) => o.toggleAttribute("data-selected", j === index));
       const place = () => {
         const h = (s.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
-        if (h && Math.abs(s.scrollTop - index * h) > 1) s.scrollTo?.({ top: index * h, behavior: first || reduced() ? "auto" : "smooth" });
+        if (!h || Math.abs(s.scrollTop - index * h) <= 1) return;
+        const calm = first || reduced();
+        if (calm) this.aims.delete(w);
+        else this.aims.set(w, index * h);
+        s.scrollTo?.({ top: index * h, behavior: calm ? "auto" : "smooth" });
       };
       place();
       // CSS یا قلم ممکن است پس از عنصر برسد
@@ -127,11 +134,17 @@ abstract class Wheels extends HTMLBase {
       clearTimeout(this.timers.get(w));
       if (held) return;
       this.timers.set(w, setTimeout(() => {
-        const h = (s.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
+        const h = (s.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0, to = this.aims.get(w);
+        this.aims.delete(w);
+        if (to !== undefined) {
+          if (Math.abs(s.scrollTop - to) > 1) s.scrollTo?.({ top: to });
+          return;
+        }
         if (h) this.pick(w, Math.round(s.scrollTop / h));
       }, 110));
     };
     s.addEventListener("scroll", rest);
+    for (const e of ["wheel", "pointerdown", "touchstart"]) s.addEventListener(e, () => this.aims.delete(w), { passive: true });
     // انگشتی که وسط چرخاندن مکث کرده هنوز انتخاب نکرده است
     s.addEventListener("touchstart", () => { held = true; clearTimeout(this.timers.get(w)); }, { passive: true });
     for (const e of ["touchend", "touchcancel"]) s.addEventListener(e, () => { held = false; rest(); });
@@ -175,8 +188,8 @@ export class KashiWheelPicker extends Wheels {
     emit(this, "kashi-change", { value: v });
   }
   protected render(first = false) {
-    this.separator = this.getAttribute("separator") ?? "";
-    this.ltr = bool(this, "ltr");
+    this.between = this.getAttribute("separator") ?? "";
+    this.latin = bool(this, "ltr");
     super.render(first);
   }
 }
@@ -231,9 +244,9 @@ export class KashiDateWheelPicker extends Wheels {
 /** ساعت ۲۴ساعته با دو چرخ: value به‌صورت HH:MM، step گام دقیقه‌ها و name برای فرم. رویداد kashi-change با { value }. */
 export class KashiTimeWheelPicker extends Wheels {
   static observedAttributes = ["value", "step", "name", "label", "visible", "disabled", "digits"];
-  protected separator = ":";
+  protected between = ":";
   // مثل نوشتن «۱۴:۳۰»، ساعت چپ و دقیقه راست است
-  protected ltr = true;
+  protected latin = true;
   /** "HH:MM" با ارقام لاتین */
   get value() {
     return this.getAttribute("value") ?? "";

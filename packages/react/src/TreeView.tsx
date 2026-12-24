@@ -1,6 +1,6 @@
 "use client";
 
-import { arr } from "./utils.js";
+import { arr, quoted } from "./utils.js";
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
@@ -96,7 +96,7 @@ export function TreeView({ items: itemsProp, selected, defaultSelected = null, o
   };
   const focus = (id: string) => {
     setFocusId(id);
-    root.current?.querySelector<HTMLElement>(`[data-id="${CSS.escape(id)}"]`)?.focus();
+    root.current?.querySelector<HTMLElement>(`[data-id="${quoted(id)}"]`)?.focus();
   };
 
   const onKeyDown = (e: KeyboardEvent) => {

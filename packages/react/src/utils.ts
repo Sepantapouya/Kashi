@@ -329,3 +329,6 @@ export function arr<T>(v: readonly T[] | null | undefined): T[] {
   if (!out) cleaned.set(v, (out = v.filter((x) => x != null)));
   return out as T[];
 }
+
+/** مقدار برای انتخابگر ‎[data-x="…"]‎؛ برخلاف CSS.escape بیرون از مرورگر (jsdom، happy-dom) هم کار می‌کند */
+export const quoted = (value: unknown) => String(value ?? "").replace(/["\\]/g, "\\$&").replace(/\n/g, "\\a ");

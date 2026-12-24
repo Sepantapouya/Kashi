@@ -152,7 +152,7 @@ export function CommandPalette({
         />
       </div>
       <ul id={listId} role="listbox" aria-label={title} className="k-listbox k-listbox--inline k-command__list">
-        {filtered.length === 0 && <li role="presentation" className="k-listbox__empty">{emptyMessage}</li>}
+        {filtered.length === 0 && <li role="option" aria-disabled="true" aria-selected={false} className="k-listbox__empty">{emptyMessage}</li>}
         {filtered.map((it, i) => {
           const header = it.group && it.group !== lastGroup ? it.group : null;
           lastGroup = it.group;

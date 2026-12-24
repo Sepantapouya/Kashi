@@ -52,7 +52,7 @@ export class KashiBarcodeScanner extends HTMLBase {
     this.stop();
     this.render();
   }
-  private formats = () => (this.getAttribute("formats")?.split(",").map((s) => s.trim()).filter(Boolean) as ScanFormat[] | undefined) || undefined;
+  private accepted = () => (this.getAttribute("formats")?.split(",").map((s) => s.trim()).filter(Boolean) as ScanFormat[] | undefined) || undefined;
   private q = <T extends HTMLElement>(s: string) => this.querySelector<T>(s)!;
   private say(html: string, error = false) {
     const p = this.q(".k-scanner__status");
@@ -82,7 +82,7 @@ export class KashiBarcodeScanner extends HTMLBase {
   }
   /** روشن کردن دوربین */
   async start() {
-    const mine = ++this.run, S = msg().scanner, formats = this.formats();
+    const mine = ++this.run, S = msg().scanner, formats = this.accepted();
     this.handle?.stop();
     this.handle = null;
     this.say("");
@@ -130,7 +130,7 @@ export class KashiBarcodeScanner extends HTMLBase {
       file.value = "";
       if (!f) return;
       this.say("");
-      const h = await scanImage(f, { formats: this.formats(), detect: this.detect ?? undefined }).catch(() => null);
+      const h = await scanImage(f, { formats: this.accepted(), detect: this.detect ?? undefined }).catch(() => null);
       if (h) this.hit(h); else this.say(esc(msg().scanner.notFound), true);
     });
     this.firstElementChild!.addEventListener("click", (e) => {

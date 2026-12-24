@@ -64,13 +64,18 @@ function Wheel({ column, value, disabled, onPick }: { column: WheelColumn; value
   const index = Math.max(0, options.findIndex((o) => o.value === value));
   const rowHeight = () => (scroller.current?.firstElementChild as HTMLElement | null)?.offsetHeight ?? 0;
 
+  // مقصد حرکت نرمِ خود چرخ؛ اگر دستگاه وسطش مکث کند، گزینهٔ میانی انتخاب کاربر حساب نمی‌شود
+  const aim = useRef<number | null>(null);
+  const free = () => { aim.current = null; };
   const place = () => {
     const s = scroller.current, h = rowHeight();
     if (!s || !h) return;
     const top = index * h;
     const calm = first.current || matchMedia("(prefers-reduced-motion: reduce)").matches;
     first.current = false;
-    if (Math.abs(s.scrollTop - top) > 1) s.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
+    if (Math.abs(s.scrollTop - top) <= 1) return;
+    aim.current = calm ? null : top;
+    s.scrollTo({ top, behavior: calm ? "auto" : "smooth" });
   };
   const latest = useRef(place);
   latest.current = place;
@@ -96,7 +101,12 @@ function Wheel({ column, value, disabled, onPick }: { column: WheelColumn; value
     clearTimeout(timer.current);
     if (held.current) return;
     timer.current = setTimeout(() => {
-      const h = rowHeight();
+      const h = rowHeight(), to = aim.current;
+      aim.current = null;
+      if (to !== null && scroller.current) {
+        if (Math.abs(scroller.current.scrollTop - to) > 1) scroller.current.scrollTo({ top: to });
+        return;
+      }
       if (h && scroller.current) latestPick.current(Math.round(scroller.current.scrollTop / h));
     }, 110);
   };
@@ -134,7 +144,9 @@ function Wheel({ column, value, disabled, onPick }: { column: WheelColumn; value
         aria-hidden="true"
         onScroll={rest}
         // انگشتی که وسط چرخاندن مکث کرده هنوز انتخاب نکرده است
-        onTouchStart={() => { held.current = true; clearTimeout(timer.current); }}
+        onWheel={free}
+        onPointerDown={free}
+        onTouchStart={() => { held.current = true; free(); clearTimeout(timer.current); }}
         onTouchEnd={() => { held.current = false; rest(); }}
         onTouchCancel={() => { held.current = false; rest(); }}
       >

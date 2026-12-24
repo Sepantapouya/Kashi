@@ -15,6 +15,7 @@ const clone = (w: WeekHours): WeekHours => w.map((d) => ({ open: d.open, ranges:
  * kashi-change با detail { value, valid }.
  */
 export class KashiBusinessHours extends HTMLBase {
+  static on = ["summary"];
   static observedAttributes = ["value", "label", "step", "max-ranges", "summary", "now", "name", "digits", "disabled"];
   private week: WeekHours | null = null;
   private root: HTMLFieldSetElement | null = null;

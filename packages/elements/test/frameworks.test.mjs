@@ -1,4 +1,5 @@
 // رفتاری که React، Vue، Svelte، Angular و htmx از عنصرها می‌خواهند: فرزند و ویژگیِ دیررس، property متنی و پاک نشدن فرزندان
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { mount } from "./setup.mjs";
@@ -174,4 +175,46 @@ test("دکمهٔ اصلاح متن پس از عوض شدن ویژگی‌ها ه�
     el.querySelector("[data-fix]").click();
     assert.equal(seen.length, 1, html);
   }
+});
+
+test("هر ویژگی HTML یک property هم هست و با نام‌های داخلی عنصر تداخل ندارد (React 19، Angular، Solid)", async () => {
+  const { KASHI_ELEMENTS } = await import("../dist/index.js");
+  const manifest = JSON.parse(readFileSync(new URL("../dist/manifest.json", import.meta.url), "utf8")).elements;
+  for (const tag of KASHI_ELEMENTS) {
+    const C = customElements.get(tag), el = document.createElement(tag), { properties, onByDefault = [] } = manifest.find((e) => e.tag === tag);
+    for (const attr of C.observedAttributes ?? []) {
+      const key = attr.replace(/-(.)/g, (_, c) => c.toUpperCase());
+      assert.ok(!Object.hasOwn(el, key), `${tag}: فیلد داخلی هم‌نام ویژگی ${attr}`);
+      if (properties.includes(key) || key in HTMLElement.prototype) continue;
+      el[key] = "3";
+      assert.equal(el.getAttribute(attr), "3", `${tag}.${key}`);
+      el[key] = false;
+      // نامی که در عنصر دیگری پیش‌فرض روشن است اینجا هم "false" می‌گیرد؛ bool() هر دو را خاموش می‌خواند
+      assert.ok(el.getAttribute(attr) === "false" || (el.getAttribute(attr) === null && !onByDefault.includes(attr)), `${tag}.${key} = false`);
+      el[key] = undefined;
+    }
+  }
+  const sortable = mount('<kashi-sortable><li>یک</li></kashi-sortable>');
+  await new Promise((r) => setTimeout(r, 5));
+  sortable.label = "ترتیب";
+  sortable.appendChild(Object.assign(document.createElement("li"), { textContent: "دو" }));
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(sortable.getAttribute("label"), "ترتیب");
+  assert.equal(sortable.querySelectorAll("li").length, 2);
+});
+
+test("نشانه‌های Angular و Lit پدر و همسایهٔ درست را می‌گویند و فهرست خالی Solid ساختار عنصر را نمی‌برد", async () => {
+  const el = mount("<kashi-select label=\"شهر\"><option value=\"a\">الف</option><!--end--></kashi-select>");
+  await new Promise((r) => setTimeout(r, 5));
+  const end = [...el.childNodes].find((n) => n.nodeType === 8) ?? null;
+  const mark = document.createComment("m");
+  el.insertBefore(mark, end);
+  assert.equal(mark.parentNode, el);
+  mark.parentNode.insertBefore(Object.assign(document.createElement("option"), { value: "b", textContent: "ب" }), mark);
+  await new Promise((r) => setTimeout(r, 5));
+  assert.deepEqual(el.options.map((o) => o.value), ["a", "b"]);
+  el.textContent = "";
+  await new Promise((r) => setTimeout(r, 5));
+  assert.equal(el.options.length, 0);
+  assert.ok(el.querySelector("button"));
 });

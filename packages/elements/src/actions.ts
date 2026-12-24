@@ -140,6 +140,9 @@ export class KashiFabMenu extends KashiDropdownMenu {
   static slotted = true;
   static observedAttributes = ["label", "extended", "variant", "size", "fixed", "align"];
   protected menuClass = "k-menu--top k-fab-menu";
+  protected edge() {
+    return this.getAttribute("align") ?? (this.getAttribute("fixed") === "start" ? "start" : "end");
+  }
   protected build() {
     const fab = document.createElement("button");
     fab.type = "button";
@@ -148,7 +151,6 @@ export class KashiFabMenu extends KashiDropdownMenu {
     if (icon.length) fab.append(...icon);
     else fab.innerHTML = PLUS;
     this.prepend(fab);
-    if (!this.hasAttribute("align")) this.setAttribute("align", this.getAttribute("fixed") === "start" ? "start" : "end");
     paintFab(this, fab);
     super.build();
   }

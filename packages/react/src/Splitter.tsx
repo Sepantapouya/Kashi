@@ -35,6 +35,8 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
   const M = useMessages({ common: faCommon, splitter: faSplitter });
   const { n } = useKashiLocale();
   label ??= M.splitter.label;
+  // {open && <Panel />} یا یک فرزند تنها: بخش دیگر خالی می‌ماند
+  const pane = (i: number) => (Array.isArray(children) ? children[i] : i ? null : children) as ReactNode;
   const [inner, setInner] = useState(defaultSize);
   const ask = size ?? inner;
   const current = Number.isFinite(ask) ? ask : 40;
@@ -73,7 +75,7 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
       data-dragging={dragging ? "" : undefined}
       style={{ blockSize: height } as CSSProperties}
     >
-      <div className="k-splitter__pane" style={vertical ? { blockSize: `${current}%` } : { inlineSize: `${current}%` }}>{children[0]}</div>
+      <div className="k-splitter__pane" style={vertical ? { blockSize: `${current}%` } : { inlineSize: `${current}%` }}>{pane(0)}</div>
       <div
         className="k-splitter__handle"
         role="separator"
@@ -108,7 +110,7 @@ export function Splitter({ children, orientation = "horizontal", size, defaultSi
         }}
         onDoubleClick={() => set(defaultSize)}
       />
-      <div className="k-splitter__pane">{children[1]}</div>
+      <div className="k-splitter__pane">{pane(1)}</div>
       {menu && (
         <MoveMenu
           anchor={menu}

@@ -201,7 +201,7 @@ export class KashiTabs extends HTMLBase {
     const variant = this.getAttribute("variant") ?? "line";
     const vertical = this.getAttribute("orientation") === "vertical";
     for (const c of [...this.classList]) if (c.startsWith("k-tabs")) this.classList.remove(c);
-    this.classList.add("k-tabs", `k-tabs--${variant}`);
+    this.classList.add("k-tabs", `k-tabs--${variant.trim().replace(/\s+/g, "-")}`);
     if (bool(this, "block")) this.classList.add("k-tabs--block");
     if (vertical) this.classList.add("k-tabs--vertical");
     if (this.getAttribute("size") === "sm") this.classList.add("k-tabs--sm");

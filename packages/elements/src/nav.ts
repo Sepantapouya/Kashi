@@ -23,6 +23,7 @@ export interface CommandItem {
  * یا element.items؛ انتخاب هر دستور بدون href رویداد kashi-select می‌فرستد.
  */
 export class KashiCommandPalette extends HTMLBase {
+  static on = ["shortcut"];
   static slotted = true;
   static observedAttributes = ["placeholder", "label", "shortcut"];
   private list: CommandItem[] | null = null;
@@ -106,7 +107,7 @@ export class KashiCommandPalette extends HTMLBase {
     list.addEventListener("pointerdown", (e) => e.preventDefault());
     list.addEventListener("click", (e) => {
       const li = (e.target as Element).closest<HTMLElement>('[role="option"]');
-      if (li) this.run(this.filtered()[Number(li.dataset.i)]);
+      if (li?.dataset.i) this.run(this.filtered()[Number(li.dataset.i)]);
     });
     d.addEventListener("click", (e) => e.target === d && this.close());
     d.addEventListener("close", () => (this.opener as HTMLElement | null)?.focus?.());
@@ -154,7 +155,7 @@ export class KashiCommandPalette extends HTMLBase {
           last = it.group;
           return `${header}<li id="${this.key}-list-${i}" data-i="${i}" role="option" aria-selected="${i === this.active}"${i === this.active ? " data-active" : ""} class="k-option"><span class="k-option__body"><span>${mark(it.label)}</span>${it.description ? `<span class="k-option__desc">${esc(it.description)}</span>` : ""}</span>${it.shortcut ? `<span class="k-menu__shortcut" aria-hidden="true">${esc(it.shortcut)}</span>` : ""}</li>`;
         }).join("")
-      : `<li role="presentation" class="k-listbox__empty">${esc(msg().command.empty)}</li>`;
+      : `<li role="option" aria-disabled="true" aria-selected="false" class="k-listbox__empty">${esc(msg().command.empty)}</li>`;
     const input = d.querySelector("input")!;
     if (list.length) input.setAttribute("aria-activedescendant", `${this.key}-list-${this.active}`);
     else input.removeAttribute("aria-activedescendant");

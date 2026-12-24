@@ -5,7 +5,7 @@ import { faGroup, faOrgChart } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Avatar } from "./Avatar.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
-import { arr } from "./utils.js";
+import { arr, quoted } from "./utils.js";
 
 export interface OrgNode {
   id: string;
@@ -80,7 +80,7 @@ export function OrgChart({
   };
   const focus = (id: string) => {
     setFocusId(id);
-    root.current?.querySelector<HTMLElement>(`[role="treeitem"][data-id="${CSS.escape(id)}"]`)?.focus();
+    root.current?.querySelector<HTMLElement>(`[role="treeitem"][data-id="${quoted(id)}"]`)?.focus();
   };
 
   // ردیف‌های دیدنی به ترتیب خواندن

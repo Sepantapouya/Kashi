@@ -105,7 +105,7 @@ export class KashiMultiSelect extends HTMLBase {
     this.listbox.addEventListener("pointerdown", (e) => e.preventDefault());
     this.listbox.addEventListener("click", (e) => {
       const li = (e.target as Element).closest<HTMLElement>('[role="option"]');
-      if (li) this.toggle(this.filtered()[Number(li.dataset.i)]);
+      if (li?.dataset.i) this.toggle(this.filtered()[Number(li.dataset.i)]);
     });
     this.paint();
   }
@@ -216,7 +216,7 @@ export class KashiMultiSelect extends HTMLBase {
           const on = this.chosen.includes(o.value);
           return `<li id="${this.key}-list-${i}" data-i="${i}" role="option" aria-selected="${on}"${o.disabled || (!on && full) ? ' aria-disabled="true"' : ""}${i === this.active ? " data-active" : ""} class="k-option k-option--check"><span class="k-multiselect__box" aria-hidden="true">${on ? CHECK : ""}</span><span class="k-option__body"><span>${mark(o.label)}</span>${o.description ? `<span class="k-option__desc">${esc(o.description)}</span>` : ""}</span></li>`;
         }).join("")
-      : `<li class="k-listbox__empty" role="presentation">${esc(msg().common.noResults)}</li>`;
+      : `<li class="k-listbox__empty" role="option" aria-disabled="true" aria-selected="false">${esc(msg().common.noResults)}</li>`;
     const act = this.active >= 0 ? this.listbox.querySelector<HTMLElement>(`[data-i="${this.active}"]`) : null;
     if (act) {
       this.input.setAttribute("aria-activedescendant", act.id);

@@ -142,9 +142,9 @@ export function MultiSelect({
             </button>
           )}
         </div>
-        <ul id={listId} role="listbox" aria-multiselectable="true" aria-label={typeof label === "string" ? label : undefined} className="k-listbox" hidden={!open} style={{ insetBlockStart: "calc(100% + 6px)" }}>
+        <ul id={listId} role="listbox" aria-busy={(loading && filtered.length === 0) || undefined} aria-multiselectable="true" aria-label={typeof label === "string" ? label : undefined} className="k-listbox" hidden={!open} style={{ insetBlockStart: "calc(100% + 6px)" }}>
           {loading && filtered.length === 0 && [0, 1, 2].map((k) => <li key={`l${k}`} className="k-listbox__loading" role="presentation" />)}
-          {!loading && filtered.length === 0 && <li className="k-listbox__empty" role="presentation">{emptyMessage}</li>}
+          {!loading && filtered.length === 0 && <li className="k-listbox__empty" role="option" aria-disabled="true" aria-selected={false}>{emptyMessage}</li>}
           {filtered.map((o, i) => {
             const on = chosen.includes(o.value);
             return (

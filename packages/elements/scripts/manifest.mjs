@@ -6,7 +6,7 @@ import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 await import(new URL("../test/setup.mjs", import.meta.url));
-const { HTMLBase } = await import(new URL("../dist/base.js", import.meta.url));
+const { HTMLBase, attributeOnly } = await import(new URL("../dist/base.js", import.meta.url));
 const { KASHI_ELEMENTS } = await import(new URL("../dist/index.js", import.meta.url));
 
 // تگ ← ماژول (فایل src که define می‌کند)
@@ -52,7 +52,7 @@ const elements = KASHI_ELEMENTS.map((tag) => {
   const props = new Set();
   // HTMLBase خودش property ندارد؛ در happy-dom چند روکش (innerHTML) دارد که API نیست
   for (let p = C.prototype; p && p !== HTMLBase.prototype; p = Object.getPrototypeOf(p)) {
-    for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(p))) if (d.set && !LIFECYCLE.has(k) && !k.startsWith("_")) props.add(k);
+    for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(p))) if (d.set && !attributeOnly.has(d.set) && !LIFECYCLE.has(k) && !k.startsWith("_")) props.add(k);
   }
   if (!moduleOf[tag]) throw new Error(`${tag}: no define() found in src`);
   const model = MODEL_OVERRIDES[tag] ?? (props.has("value") ? { prop: "value", events: ["kashi-change"] } : null);

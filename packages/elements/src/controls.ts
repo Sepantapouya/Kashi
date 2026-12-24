@@ -312,7 +312,7 @@ export class KashiRating extends HTMLBase {
     const cls = `k-rating${size === "sm" || size === "lg" ? ` k-rating--${size}` : ""}`;
     const c = this.current;
     const stars = Array.from({ length: max }, (_, i) => i + 1);
-    const valueHtml = this.hasAttribute("show-value") ? `<span class="k-rating__value" aria-hidden="true">${faNum(c)}</span>` : "";
+    const valueHtml = bool(this, "show-value") ? `<span class="k-rating__value" aria-hidden="true">${faNum(c)}</span>` : "";
     if (this.hasAttribute("readonly")) {
       this.innerHTML = `<span class="${cls}" data-readonly="" role="img" aria-label="${esc(`${label}: ${msg().common.of(faNum(c), faNum(max))}`)}">${stars.map((n) => `<span class="k-rating__star"${n <= Math.floor(c) ? ' data-filled=""' : ""}${n === Math.ceil(c) && c % 1 >= 0.25 ? ' data-half=""' : ""}>${STAR}</span>`).join("")}${valueHtml}</span>`;
       return;

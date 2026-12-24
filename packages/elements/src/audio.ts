@@ -28,7 +28,7 @@ export class KashiAudioPlayer extends HTMLBase {
   attributeChangedCallback(_n: string, old: string | null, next: string | null) {
     if (this.isConnected && old !== next) this.render();
   }
-  private rates = () => (this.getAttribute("rates") ?? "1,1.5,2").split(",").map(Number).filter((n) => n > 0);
+  private speeds = () => (this.getAttribute("rates") ?? "1,1.5,2").split(",").map(Number).filter((n) => n > 0);
   play() {
     const a = this.audio;
     if (!a) return;
@@ -48,7 +48,7 @@ export class KashiAudioPlayer extends HTMLBase {
   }
   private render() {
     this.audio?.pause();
-    const M = msg().audio, title = this.getAttribute("heading"), peaks = this.getAttribute("peaks"), rates = this.rates(), src = this.getAttribute("src") ?? "";
+    const M = msg().audio, title = this.getAttribute("heading"), peaks = this.getAttribute("peaks"), rates = this.speeds(), src = this.getAttribute("src") ?? "";
     this.length = numAttr(this, "duration", 0);
     this.rate = rates[0] ?? 1;
     this.innerHTML = `<div class="k-audio" role="group" aria-label="${esc(this.getAttribute("label") ?? title ?? M.label)}"><audio preload="${esc(this.getAttribute("preload") ?? "metadata")}"${src ? ` src="${esc(src)}"` : ""}></audio><button type="button" class="k-audio__play" aria-label="${esc(M.play)}">${PLAY}</button><div class="k-audio__body">${title ? `<span class="k-audio__title">${esc(title)}</span>` : ""}<div class="k-audio__track" dir="ltr"><input type="range" class="k-audio__seek" min="0" step="any" value="0" aria-label="${esc(M.seek)}"></div></div><span class="k-audio__time"><bdi dir="ltr"></bdi></span>${rates.length > 1 ? '<button type="button" class="k-audio__rate"><bdi dir="ltr"></bdi></button>' : ""}</div>`;

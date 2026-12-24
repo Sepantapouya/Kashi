@@ -483,8 +483,8 @@ export class KashiEventCalendar extends HTMLBase {
     this.data = toList(v);
     if (this.built) this.render();
   }
-  private now = () => parseWhen(this.getAttribute("now") ?? undefined) ?? new Date();
-  private current = () => sod(this.cursor ?? parseWhen(this.getAttribute("date") ?? undefined) ?? this.now());
+  private clock = () => parseWhen(this.getAttribute("now") ?? undefined) ?? new Date();
+  private current = () => sod(this.cursor ?? parseWhen(this.getAttribute("date") ?? undefined) ?? this.clock());
   private setCursor(d: Date) {
     this.cursor = sod(d);
     emit(this, "kashi-date-change", { date: this.cursor, value: toISODate(this.cursor) });
@@ -499,7 +499,7 @@ export class KashiEventCalendar extends HTMLBase {
     const n = (v: number | string) => num(this, v);
     const view = this.getAttribute("view") === "week" ? "week" : "month";
     const date = this.current();
-    const now = this.now();
+    const now = this.clock();
     const j = toJalali(date);
     const focus = this.focusDay && (view === "week" || toJalali(this.focusDay).jm === j.jm) ? this.focusDay : date;
     const holidays = bool(this, "holidays", true);

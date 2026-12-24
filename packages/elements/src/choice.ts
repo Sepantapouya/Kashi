@@ -398,7 +398,9 @@ export class KashiSelect extends HTMLBase {
       const on = o.value === this.current;
       return `${head}<li id="${listId}-${i}" data-index="${i}" role="option" class="k-option" aria-selected="${on}"${o.disabled ? ' aria-disabled="true"' : ""}><span class="k-option__label">${esc(o.label)}</span>${on ? CHECK : ""}</li>`;
     });
-    if (!opts.length) rows.push(bool(this, "loading") ? '<li class="k-listbox__loading" role="presentation"></li>'.repeat(3) : `<li class="k-listbox__empty" role="presentation">${esc(this.getAttribute("empty-message") ?? msg().common.noOptions)}</li>`);
+    if (!opts.length && bool(this, "loading")) lb.setAttribute("aria-busy", "true");
+    else lb.removeAttribute("aria-busy");
+    if (!opts.length) rows.push(bool(this, "loading") ? '<li class="k-listbox__loading" role="presentation"></li>'.repeat(3) : `<li class="k-listbox__empty" role="option" aria-disabled="true" aria-selected="false">${esc(this.getAttribute("empty-message") ?? msg().common.noOptions)}</li>`);
     lb.innerHTML = rows.join("");
     this.setActive(this.active);
   }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { move, useFlip } from "./dnd.js";
-import { useIsomorphicLayoutEffect, arr } from "./utils.js";
+import { useIsomorphicLayoutEffect, arr, quoted } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { MoveMenu } from "./MoveMenu.js";
 import { faSortable } from "@kashi-ui/persian";
@@ -67,12 +67,15 @@ export function SortableList<T>({ items: itemsProp, getId, getLabel, onReorder, 
     const current = preview;
     const it = current?.find((x) => getId(x) === active);
     if (it && current) {
-      if (commit) {
-        onReorder(current);
-        say(S.dropped, it, current.indexOf(it));
+      // فهرست شاید هنگام کشیدن از سرور عوض شده باشد؛ جابه‌جایی روی دادهٔ تازه می‌نشیند تا ردیف تازه گم نشود
+      const from = items.findIndex((x) => getId(x) === active);
+      if (commit && from >= 0) {
+        const to = Math.min(current.indexOf(it), items.length - 1);
+        onReorder(move(items, from, to));
+        say(S.dropped, it, to);
       } else setLive(S.cancelled(getLabel(it)));
     }
-    const el = active ? root.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(active)}"]`) : null;
+    const el = active ? root.current?.querySelector<HTMLElement>(`[data-flip="${quoted(active)}"]`) : null;
     if (el) el.style.translate = "";
     drag.current = null;
     setPreview(null);
@@ -82,7 +85,7 @@ export function SortableList<T>({ items: itemsProp, getId, getLabel, onReorder, 
 
   // کلیک بدون کشیدن: حالت کشیدن بی‌صدا پاک می‌شود و منو باز می‌شود
   const release = () => {
-    const el = active ? root.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(active)}"]`) : null;
+    const el = active ? root.current?.querySelector<HTMLElement>(`[data-flip="${quoted(active)}"]`) : null;
     if (el) el.style.translate = "";
     drag.current = null;
     setPreview(null);
@@ -103,7 +106,7 @@ export function SortableList<T>({ items: itemsProp, getId, getLabel, onReorder, 
   const refocusing = useRef(false);
   useIsomorphicLayoutEffect(() => {
     if (mode !== "keyboard" || !active) return;
-    const el = root.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(active)}"] .k-sortable__handle`);
+    const el = root.current?.querySelector<HTMLElement>(`[data-flip="${quoted(active)}"] .k-sortable__handle`);
     if (el && document.activeElement !== el) el.focus();
     refocusing.current = false;
   }, [preview, mode, active]);
@@ -116,7 +119,7 @@ export function SortableList<T>({ items: itemsProp, getId, getLabel, onReorder, 
   // جای مورد کشیده‌شده زیر اشاره‌گر
   const follow = (clientY: number) => {
     const d = drag.current;
-    const el = d && root.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(d.id)}"]`);
+    const el = d && root.current?.querySelector<HTMLElement>(`[data-flip="${quoted(d.id)}"]`);
     if (!d || !el || !preview) return;
     if (!d.moved) {
       if (Math.abs(clientY - d.sy) < 4) return;

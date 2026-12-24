@@ -214,3 +214,19 @@ test("وب کامپوننت‌ها: جابه‌جا شدن در صفحه و عو
   });
   expect(got).toEqual({ json: '"id"', wheel: ["aa", "xx", "cc"] });
 });
+
+test("نوار منو: منوی آخر در صفحهٔ باریک از لبه بیرون نمی‌زند", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/docs/components/toolbar/", { waitUntil: "networkidle" });
+  const bars = page.locator("main .k-menubar:visible");
+  await expect(bars.first()).toBeVisible();
+  for (const bar of await bars.all()) {
+    await bar.locator(".k-menubar__trigger").last().click();
+    const menu = bar.locator('[role="menu"]:not([hidden])');
+    await expect(menu).toBeVisible();
+    await expect.poll(async () => { const b = await menu.boundingBox(); return b.x >= 0 && b.x + b.width <= 360; }).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
+  }
+});

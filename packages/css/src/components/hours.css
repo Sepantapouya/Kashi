@@ -31,7 +31,7 @@
 .k-hours__days { display: grid; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); }
 .k-hours__day {
   display: grid;
-  grid-template-columns: 8.5rem 1fr;
+  grid-template-columns: 8.5rem minmax(0, 1fr);
   align-items: start;
   gap: var(--k-space-3);
   padding: var(--k-space-3) var(--k-space-4);
@@ -47,7 +47,7 @@
 /* باز و بسته شدن نرم بدنهٔ روز */
 .k-hours__body { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--k-duration-normal) var(--k-ease-emphasized); }
 .k-hours__inner { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); min-block-size: 2rem; min-inline-size: 0; }
-.k-hours__range { display: inline-flex; align-items: center; gap: var(--k-space-2); animation: k-hours-in var(--k-duration-normal) var(--k-ease-emphasized); }
+.k-hours__range { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); animation: k-hours-in var(--k-duration-normal) var(--k-ease-emphasized); }
 .k-hours__range .k-field { inline-size: 5.5rem; }
 .k-hours__range[data-invalid] .k-input { border-color: var(--k-border-error); }
 .k-hours__sep { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }

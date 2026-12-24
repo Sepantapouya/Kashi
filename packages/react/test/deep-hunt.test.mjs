@@ -117,3 +117,41 @@ test("Kanban و SortableList: بسته شدن وسط کشیدن، شنونده�
   window.addEventListener = add;
   window.removeEventListener = rm;
 });
+
+test("Kanban و SortableList: داده‌ای که هنگام کشیدن از سرور برسد با رها کردن گم نمی‌شود", async () => {
+  const id = (x) => x.id, key = (el, k) => act(async () => { el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true })); });
+  const [a, b, c, d] = ["a", "b", "c", "d"].map((x) => ({ id: x }));
+  let got;
+  const list = (items) => h(K.SortableList, { items, getId: id, getLabel: id, onReorder: (v) => { got = v.map(id); }, "aria-label": "x" });
+  let box = await mount(list([a, b, c]));
+  await key(box.querySelector(".k-sortable__handle"), " ");
+  await key(box.querySelector(".k-sortable__handle"), "ArrowDown");
+  await act(async () => root.render(list([a, b, c, d])));
+  await key(box.querySelectorAll(".k-sortable__handle")[1], " ");
+  assert.deepEqual(got, ["b", "a", "c", "d"]);
+
+  const board = (one, two) => h(K.Kanban, { columns: [{ id: "1", title: "یک", items: one }, { id: "2", title: "دو", items: two }], getId: id, getLabel: id, onChange: (v) => { got = v.map((x) => x.items.map(id)); }, "aria-label": "x" });
+  await act(async () => root.unmount());
+  box = await mount(board([a, b], [c]));
+  await key(box.querySelector(".k-kanban__handle"), " ");
+  await key(box.querySelector(".k-kanban__handle"), "ArrowDown");
+  await act(async () => root.render(board([a, b], [c, d])));
+  await key(box.querySelectorAll(".k-kanban__handle")[1], " ");
+  assert.deepEqual(got, [["b", "a"], ["c", "d"]]);
+  // کارتی که از داده رفته ولی هنوز دیده می‌شود، تابلو را نمی‌اندازد
+  await key(box.querySelector(".k-kanban__handle"), " ");
+  await act(async () => root.render(board([], [c])));
+  got = null;
+  await key(box.querySelectorAll(".k-kanban__handle")[1], " ");
+  assert.equal(got, null);
+});
+
+test("Splitter: فرزند تنها یا خالی، صفحه را نمی‌اندازد", async () => {
+  for (const kids of [undefined, null, "تنها", [], ["یک", false]]) {
+    const box = await mount(h(K.Splitter, { label: "x" }, ...(Array.isArray(kids) ? kids : [kids])));
+    assert.equal(box.querySelectorAll(".k-splitter__pane").length, 2);
+    if (kids === "تنها") assert.equal(box.querySelector(".k-splitter__pane").textContent, "تنها");
+    await act(async () => root.unmount());
+    root = undefined;
+  }
+});

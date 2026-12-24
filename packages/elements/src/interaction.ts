@@ -1,4 +1,4 @@
-import { afterParse, define, emit, esc, fitRow, HTMLBase, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
+import { bool, afterParse, define, emit, esc, fitRow, HTMLBase, keepInView, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
 import { jsonAttr, templateNodes, toList } from "./parts.js";
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([disabled])';
@@ -372,6 +372,7 @@ export class KashiMenubar extends HTMLBase {
     document.removeEventListener("pointerdown", this.onOutside);
     if (i !== null) {
       document.addEventListener("pointerdown", this.onOutside);
+      keepInView(this.querySelectorAll<HTMLElement>("[role=menu]")[i]);
       const list = this.menuItems(i);
       if (focus) (focus === "last" ? list[list.length - 1] : list[0])?.focus();
     }
@@ -626,6 +627,13 @@ export class KashiResult extends HTMLBase {
 
 const slugify = (s: string) => s.trim().toLowerCase().replace(/[\s‌]+/g, "-").replace(/[^\p{L}\p{N}-]/gu, "") || "section";
 
+/** متن سرتیتر بدون بخش‌های تزئینی (شماره، نشانهٔ پیوند) که از صفحه‌خوان هم پنهان‌اند */
+const headingText = (h: Element) => {
+  const c = h.cloneNode(true) as Element;
+  c.querySelectorAll('[aria-hidden="true"]').forEach((x) => x.remove());
+  return c.textContent?.trim() ?? "";
+};
+
 /**
  * فهرست مطالب با دنبال کردن اسکرول: پیوندهای واقعی به headingهای container (پیش‌فرض main، با headings="h2, h3").
  * اگر بخش‌ها داخل جعبهٔ اسکرول‌شونده‌اند، scroll-root را selector آن بدهید
@@ -692,10 +700,10 @@ export class KashiToc extends HTMLBase {
           for (let i = 2; document.getElementById(id); i++) id = `${slugify(h.textContent ?? "")}-${i}`;
           h.id = id;
         }
-        return { id: h.id, label: h.textContent?.trim() ?? "", level: Math.min(3, Math.max(1, Number(h.tagName[1]) - base + 1)) };
+        return { id: h.id, label: headingText(h), level: Math.min(3, Math.max(1, Number(h.tagName[1]) - base + 1)) };
       });
   }
-  private offset = () => Number(this.getAttribute("offset")) || 0;
+  private gap = () => Number(this.getAttribute("offset")) || 0;
   private box = () => (this.getAttribute("scroll-root") ? document.querySelector<HTMLElement>(this.getAttribute("scroll-root")!) : null);
   private render() {
     const list = this.list ?? [];
@@ -705,8 +713,8 @@ export class KashiToc extends HTMLBase {
       this.innerHTML = "";
       return;
     }
-    const sticky = this.hasAttribute("sticky");
-    this.innerHTML = `<nav class="k-toc${sticky ? " k-toc--sticky" : ""}${this.hasAttribute("plain") ? " k-toc--plain" : ""}" aria-label="${esc(heading || T.label)}"${sticky && this.offset() ? ` style="--k-toc-top:${this.offset() + 16}px"` : ""}>${heading ? `<p class="k-toc__title" aria-hidden="true">${esc(heading)}</p>` : ""}<ul class="k-toc__list">${list
+    const sticky = bool(this, "sticky");
+    this.innerHTML = `<nav class="k-toc${sticky ? " k-toc--sticky" : ""}${this.hasAttribute("plain") ? " k-toc--plain" : ""}" aria-label="${esc(heading || T.label)}"${sticky && this.gap() ? ` style="--k-toc-top:${this.gap() + 16}px"` : ""}>${heading ? `<p class="k-toc__title" aria-hidden="true">${esc(heading)}</p>` : ""}<ul class="k-toc__list">${list
       .map((it) => `<li><a href="#${esc(it.id)}" class="k-toc__link" data-level="${it.level}"${it.id === this.active ? ' aria-current="location"' : ""}>${esc(it.label)}</a></li>`)
       .join("")}</ul></nav>`;
     this.querySelectorAll<HTMLAnchorElement>(".k-toc__link").forEach((a) =>
@@ -717,8 +725,8 @@ export class KashiToc extends HTMLBase {
         e.preventDefault();
         const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
         const b = this.box();
-        if (b) b.scrollTo({ top: el.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - this.offset(), behavior: reduce ? "auto" : "smooth" });
-        else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - this.offset(), behavior: reduce ? "auto" : "smooth" });
+        if (b) b.scrollTo({ top: el.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - this.gap(), behavior: reduce ? "auto" : "smooth" });
+        else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - this.gap(), behavior: reduce ? "auto" : "smooth" });
         if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
         el.focus({ preventScroll: true });
         history.replaceState(null, "", `#${id}`);
@@ -741,7 +749,7 @@ export class KashiToc extends HTMLBase {
       const list = this.list ?? [];
       if (!list.length) return;
       const b = this.box();
-      const line = (b ? b.getBoundingClientRect().top : 0) + this.offset() + 8;
+      const line = (b ? b.getBoundingClientRect().top : 0) + this.gap() + 8;
       let cur: string | null = null;
       for (const it of list) {
         const el = document.getElementById(it.id);

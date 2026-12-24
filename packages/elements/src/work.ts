@@ -10,7 +10,7 @@ function arrange(order: HTMLElement[], active: HTMLElement) {
   for (const el of order.slice(0, k)) active.parentElement!.insertBefore(el, active);
   let ref = active;
   for (const el of order.slice(k + 1)) {
-    ref.after(el);
+    ref.parentElement!.insertBefore(el, ref.nextElementSibling);
     ref = el;
   }
 }
