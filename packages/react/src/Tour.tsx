@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
-import { useIsomorphicLayoutEffect, arr } from "./utils.js";
+import { useIsomorphicLayoutEffect, arr, reducedMotion } from "./utils.js";
 import { toFaDigits } from "@kashi-ui/persian";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTour } from "@kashi-ui/persian";
@@ -51,7 +51,7 @@ export function Tour({ steps: stepsProp, open, onOpenChange, onFinish, labels = 
     if (!open || !s) return;
     const el = document.querySelector<HTMLElement>(s.target);
     if (!el) return setRect(null);
-    el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    el.scrollIntoView({ block: "center", behavior: reducedMotion() ? "auto" : "smooth" });
     const update = () => setRect(el.getBoundingClientRect());
     update();
     const t = setTimeout(update, 400);

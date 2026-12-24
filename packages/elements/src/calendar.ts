@@ -46,7 +46,7 @@ export class KashiCalendar extends HTMLBase {
     this.refocus = !!(document.activeElement as HTMLElement | null)?.classList.contains("k-calendar__day") && this.contains(document.activeElement);
     this.render();
   }
-  /** نام تعطیلی هر روز؛ اگر ویژگی holidays گذاشته شود، تعطیلات ثابت ایران و جمعه‌ها */
+  /** نام تعطیلی هر روز؛ اگر ویژگی holidays گذاشته شود، تعطیلات رسمی ایران و جمعه‌ها */
   holidayOf?: (date: Date) => string | null | false | undefined;
   private selected: Date | null = null;
   private valueSet = false;

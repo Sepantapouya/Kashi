@@ -1,0 +1,55 @@
+/* پخش و ضبط صدا
+ * <div class="k-audio" role="group"><audio></audio><button class="k-audio__play">…</button><div class="k-audio__body"><div class="k-audio__track" dir="ltr">…</div></div></div>
+ * متغیرها: --k-audio-play-size  --k-audio-wave-height  --k-audio-color */
+.k-audio { --_c: var(--k-audio-color, var(--k-bg-brand)); display: flex; align-items: center; gap: var(--k-space-3); min-inline-size: 0; padding: var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); box-shadow: var(--k-shadow-xs), var(--k-highlight); }
+.k-audio__play { display: grid; place-items: center; flex: none; inline-size: var(--k-audio-play-size, var(--k-audio-play-size-default)); block-size: var(--k-audio-play-size, var(--k-audio-play-size-default)); padding: 0; border: 0; border-radius: 50%; background: var(--_c); color: var(--k-text-on-brand); cursor: pointer; transition: background-color var(--k-duration-fast), scale var(--k-duration-fast); }
+.k-audio__play:hover:not(:disabled) { background: color-mix(in srgb, var(--_c), black 12%); }
+.k-audio__play:active:not(:disabled) { scale: 0.95; }
+.k-audio__play:focus-visible, .k-audio__rate:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
+.k-audio__play:disabled { opacity: 0.45; cursor: not-allowed; }
+.k-audio__play svg { inline-size: 1.25rem; block-size: 1.25rem; }
+.k-audio__body { display: grid; flex: 1; gap: var(--k-space-1); min-inline-size: 0; }
+.k-audio__title { overflow: hidden; color: var(--k-text-primary); font-size: var(--k-text-sm); font-weight: var(--k-weight-medium); text-overflow: ellipsis; white-space: nowrap; }
+/* نوار ساده: ریل و بخش پخش‌شده؛ با شکل موج جایشان را ستون‌ها می‌گیرند */
+.k-audio__track { position: relative; block-size: 1.5rem; }
+.k-audio__track[data-wave] { block-size: var(--k-audio-wave-height, var(--k-audio-wave-height-default)); }
+.k-audio__track:not([data-wave])::before, .k-audio__track:not([data-wave])::after { content: ""; position: absolute; inset-block: calc(50% - 2px); inset-inline-start: 0; inline-size: 100%; border-radius: 2px; background: var(--k-border-primary); }
+.k-audio__track:not([data-wave])::after { inline-size: calc(var(--_p, 0) * 100%); background: var(--_c); }
+.k-audio__wave { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; fill: none; stroke: var(--k-border-input); stroke-width: 2; }
+.k-audio__wave path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.k-audio__wave-on { stroke: var(--_c); clip-path: inset(-2px calc(100% - var(--_p, 0) * 100%) -2px -2px); }
+.k-audio__seek { -webkit-appearance: none; appearance: none; position: absolute; inset: 0; inline-size: 100%; block-size: 100%; margin: 0; background: none; cursor: pointer; }
+.k-audio__seek::-webkit-slider-thumb { -webkit-appearance: none; inline-size: 0.75rem; block-size: 0.75rem; border: 0; border-radius: 50%; background: var(--_c); }
+.k-audio__seek::-moz-range-thumb { inline-size: 0.75rem; block-size: 0.75rem; border: 0; border-radius: 50%; background: var(--_c); }
+.k-audio__track[data-wave] .k-audio__seek::-webkit-slider-thumb { inline-size: 2px; block-size: var(--k-audio-wave-height, var(--k-audio-wave-height-default)); border-radius: 1px; }
+.k-audio__track[data-wave] .k-audio__seek::-moz-range-thumb { inline-size: 2px; block-size: 100%; border-radius: 1px; }
+.k-audio__seek:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; border-radius: var(--k-radius-sm); }
+.k-audio__time { flex: none; min-inline-size: 2.75rem; color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-variant-numeric: tabular-nums; text-align: center; }
+.k-audio__time[role="alert"] { flex: 0 1 auto; min-inline-size: 0; color: var(--k-text-error); }
+.k-audio__rate { flex: none; min-inline-size: 2.5rem; block-size: 1.75rem; padding: 0 var(--k-space-2); border: 0; border-radius: var(--k-radius-full); background: var(--k-bg-muted); color: var(--k-text-secondary); font: inherit; font-size: var(--k-text-xs); font-weight: var(--k-weight-semibold); cursor: pointer; }
+.k-audio__rate:hover { background: var(--k-bg-active); color: var(--k-text-primary); }
+
+/* ضبط صدا
+ * <div class="k-recorder" data-state="idle | recording | paused | done">…</div> */
+.k-recorder { display: flex; align-items: center; gap: var(--k-space-3); min-block-size: 4rem; min-inline-size: 0; padding: var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); box-shadow: var(--k-shadow-xs), var(--k-highlight); }
+.k-recorder[data-invalid] { border-color: var(--k-border-error); }
+.k-recorder .k-audio { flex: 1; padding: 0; border: 0; background: none; box-shadow: none; }
+.k-recorder__max { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+.k-recorder__time { min-inline-size: 2.75rem; color: var(--k-text-primary); font-size: var(--k-text-sm); font-variant-numeric: tabular-nums; }
+.k-recorder__dot { flex: none; inline-size: 0.625rem; block-size: 0.625rem; border-radius: 50%; background: var(--k-bg-error); }
+.k-recorder[data-state="recording"] .k-recorder__dot { animation: k-rec 1.4s ease-in-out infinite; }
+.k-recorder[data-state="paused"] .k-recorder__dot { background: var(--k-text-quaternary); }
+@keyframes k-rec { 50% { opacity: 0.3; } }
+.k-recorder__wave { flex: 1; min-inline-size: 2rem; block-size: var(--k-audio-wave-height, var(--k-audio-wave-height-default)); fill: none; stroke: var(--k-bg-brand); stroke-width: 2; }
+.k-recorder__wave path { vector-effect: non-scaling-stroke; stroke-linecap: round; }
+.k-recorder[data-state="paused"] .k-recorder__wave { stroke: var(--k-border-input); }
+@media (max-width: 30rem) { .k-recorder { flex-wrap: wrap; } .k-recorder .k-audio { flex-basis: 100%; } }
+@media (prefers-reduced-motion: reduce) { .k-recorder[data-state="recording"] .k-recorder__dot { animation: none; } }
+@media (forced-colors: active) {
+  .k-audio__play, .k-audio__rate { border: 1px solid ButtonText; }
+  .k-audio__wave { stroke: GrayText; }
+  .k-audio__wave-on, .k-recorder__wave { stroke: Highlight; }
+  .k-audio__track:not([data-wave])::before { background: GrayText; }
+  .k-audio__track:not([data-wave])::after { background: Highlight; }
+  .k-recorder__dot { background: Highlight; forced-color-adjust: none; }
+}

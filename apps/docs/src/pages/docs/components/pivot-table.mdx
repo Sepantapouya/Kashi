@@ -1,0 +1,85 @@
+---
+layout: ../../../layouts/Docs.astro
+title: جدول محوری
+description: "گزارش فروش یا مالی به تفکیک هر چیزی: سطر، ستون و محاسبه را کاربر خودش عوض می‌کند، با خروجی اکسل."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { PivotStaticDemo, PivotTableDemo } from "../../../components/demos-records";
+
+```tsx
+import { PivotTable } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<PivotTable
+  data={invoices}
+  caption="فروش بهار ۱۴۰۵"
+  configurable
+  exportable={{ fileName: "sales" }}
+  defaultLayout={{ rows: ["category", "product"], columns: ["month"], values: ["amount"] }}
+  fields={[
+    { key: "category", label: "دسته" },
+    { key: "product", label: "کالا" },
+    { key: "city", label: "شهر" },
+    { key: "month", label: "ماه", order: ["فروردین", "اردیبهشت", "خرداد"] },
+    { key: "amount", label: "فروش (تومان)", kind: "measure" },
+    { key: "qty", label: "تعداد", kind: "measure" },
+  ]}
+/>`}>
+  <PivotTableDemo client:load />
+</Demo>
+
+داده همان ردیف‌های خام است؛ جمع و گروه را خود کامپوننت حساب می‌کند. «جمع کل» با «میانگین» از ردیف‌های خام حساب می‌شود، نه از میانگینِ میانگین‌ها.
+
+## چند مقدار کنار هم
+
+بدون ستون، هر مقدار یک ستون می‌گیرد و محاسبهٔ خودش را دارد.
+
+<Demo html={false} code={`defaultLayout={{
+  rows: ["city"],
+  values: [
+    { key: "amount", aggregate: "avg", label: "میانگین فروش" },
+    { key: "qty", label: "تعداد فروخته‌شده" },
+    { key: "product", aggregate: "distinct", label: "کالای متفاوت" },
+  ],
+}}`}>
+  <PivotStaticDemo client:load />
+</Demo>
+
+## گروه بر اساس ماه شمسی
+
+`value` مقدار گروه را از هر ردیف می‌سازد:
+
+```tsx
+import { formatJalali, JALALI_MONTHS, toJalali } from "@kashi-ui/persian";
+
+{ key: "month", label: "ماه", value: (r) => JALALI_MONTHS[toJalali(r.date).jm - 1], order: JALALI_MONTHS }
+```
+
+برای جدولی که ردیف‌هایش هم باید دیده شوند، [گروه‌بندی جدول داده](/docs/components/table/#group) بهتر است.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["data", "T[]", "", "ردیف‌های خام"],
+  ["fields", "PivotColumn[]", "", "{ key, label, kind, value, order, format }؛ kind: \"measure\" یعنی عدد"],
+  ["layout / defaultLayout / onLayoutChange", "{ rows, columns, values }", "", "چینش، کنترل‌شده یا آغازین"],
+  ["configurable", "boolean", "false", "انتخاب سطر، ستون، مقدار و محاسبه به دست کاربر"],
+  ["caption / hideCaption", "ReactNode / boolean", "", "عنوان جدول؛ الزامی"],
+  ["defaultExpanded", "boolean", "true", "گروه‌ها از اول باز باشند"],
+  ["totals", "boolean", "true", "جمع سطرها و ستون‌ها"],
+  ["exportable", "boolean | { fileName?, sheetName? }", "false", "خروجی اکسل با همهٔ سطرها، باز یا بسته"],
+  ["maxHeight", "string", "", "با آن سرستون هنگام اسکرول می‌ماند"],
+]} />
+
+محاسبه‌ها: `sum`، `count`، `avg`، `min`، `max` و `distinct` (تعداد مقدار متفاوت).
+
+متغیرهای CSS: `--k-pivot-indent`، `--k-pivot-total-bg`.
+
+## دسترس‌پذیری
+
+- جدول واقعی HTML است: سرستون‌های گروهی `scope="colgroup"` و نام هر سطر `scope="row"` دارد.
+- باز و بسته شدن گروه یک دکمهٔ واقعی با `aria-expanded` است.
+- ستون نام سطرها هنگام اسکرول افقی می‌ماند و جدول با کیبورد اسکرول می‌شود.

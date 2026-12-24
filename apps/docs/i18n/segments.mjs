@@ -153,6 +153,11 @@ function script(out, offset, text, jsx = true) {
   visit(file);
 }
 
+/** گیومهٔ پایانی، با رد شدن از \\" */
+function closeQuote(s, i) {
+  for (let j = i + 1; j < s.length; j++) { if (s[j] === "\\") j++; else if (s[j] === s[i]) return j; }
+  return -1;
+}
 /** انتهای {…} با درنظرگرفتن رشته، قالب و توضیح */
 function closeBrace(s, i) {
   let depth = 0;
@@ -160,7 +165,7 @@ function closeBrace(s, i) {
     const c = s[i];
     if (c === '"' || c === "'") {
       // آپاستروف داخل متن نشانه‌گذاری رشته نیست
-      const j = s.indexOf(c, i + 1), nl = s.indexOf("\n", i + 1);
+      const j = closeQuote(s, i), nl = s.indexOf("\n", i + 1);
       if (j > 0 && (nl < 0 || j < nl)) i = j;
     } else if (c === "`") i = closeTick(s, i);
     else if (s.startsWith("/*", i)) i = s.indexOf("*/", i) + 1;
@@ -247,7 +252,7 @@ function expression(out, start, end) {
   let i = start;
   while (i < end) {
     const c = s[i];
-    if (c === '"' || c === "'") { const k = s.indexOf(c, i + 1); out.add(i + 1, k, c); i = k + 1; continue; }
+    if (c === '"' || c === "'") { const k = closeQuote(s, i); if (k < 0) return; out.add(i + 1, k, c); i = k + 1; continue; }
     if (c === "`") {
       const k = closeTick(s, i);
       const raw = s.slice(i + 1, k);
@@ -255,7 +260,7 @@ function expression(out, start, end) {
       i = k + 1;
       continue;
     }
-    if (s.startsWith("/*", i)) { i = s.indexOf("*/", i) + 2; continue; }
+    if (s.startsWith("/*", i)) { const k = s.indexOf("*/", i); if (k < 0) return; i = k + 2; continue; }
     if (s.startsWith("//", i) && /[\s{;,)]/.test(s[i - 1])) { i = s.indexOf("\n", i); if (i < 0) return; continue; }
     if (c === "<" && /[A-Za-z>]/.test(s[i + 1]) && /[(&?:>{,[=]\s*$|^\s*$/.test(s.slice(start, i))) {
       const k = closeElement(s, i);

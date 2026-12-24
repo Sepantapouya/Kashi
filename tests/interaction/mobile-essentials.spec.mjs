@@ -65,7 +65,7 @@ for (const kind of ["react", "elements"]) {
       await expect(value("size")).toHaveText("s");
     });
 
-    test("فهرست: کشیدن دکمه‌ها را نشان می‌دهد، Esc می‌بندد و حذف فوکوس را گم نمی‌کند", async ({ page }) => {
+    test("فهرست: کشیدن دکمه‌ها را نشان می‌دهد، Esc می‌بندد و حذف فوکوس را گم نمی‌کند", async ({ page, browserName }) => {
       const box = part("list");
       const row = box.locator(".k-list__item").first();
       await row.scrollIntoViewIfNeeded();
@@ -88,10 +88,12 @@ for (const kind of ["react", "elements"]) {
       await row.locator(".k-list__more").click();
       await row.getByRole("button", { name: "حذف", exact: true }).click();
       await expect(box.locator(".k-list__item")).toHaveCount(2);
-      expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
+      // Safari با کلیک ماوس به هیچ دکمه‌ای فوکوس نمی‌دهد؛ چیزی برای گم شدن نیست
+      if (browserName === "chromium") expect(await page.evaluate(() => document.activeElement !== document.body)).toBe(true);
     });
 
-    test("فهرست: پس از کشیدن با انگشت، Enter ردیف را باز می‌کند", async () => {
+    test("فهرست: پس از کشیدن با انگشت، Enter ردیف را باز می‌کند", async ({ browserName }) => {
+      test.skip(browserName !== "chromium", "لمس فقط با ابزار Chrome شبیه‌سازی می‌شود");
       const main = part("list").locator(".k-list__main").first();
       await main.scrollIntoViewIfNeeded();
       const b = await main.boundingBox(), y = b.y + b.height / 2;
@@ -213,4 +215,20 @@ test("وب کامپوننت‌ها: جابه‌جا شدن در صفحه و عو
     return { json: json.querySelector(".k-json__key")?.textContent, wheel: [...wheel.querySelectorAll(".k-wheel__option")].map((o) => o.textContent) };
   });
   expect(got).toEqual({ json: '"id"', wheel: ["aa", "xx", "cc"] });
+});
+
+test("نوار منو: منوی آخر در صفحهٔ باریک از لبه بیرون نمی‌زند", async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 740 });
+  await page.goto("/docs/components/toolbar/", { waitUntil: "networkidle" });
+  const bars = page.locator("main .k-menubar:visible");
+  await expect(bars.first()).toBeVisible();
+  for (const bar of await bars.all()) {
+    await bar.locator(".k-menubar__trigger").last().click();
+    const menu = bar.locator('[role="menu"]:not([hidden])');
+    await expect(menu).toBeVisible();
+    await expect.poll(async () => { const b = await menu.boundingBox(); return b.x >= 0 && b.x + b.width <= 360; }).toBe(true);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
+    await page.keyboard.press("Escape");
+    await expect(menu).toHaveCount(0);
+  }
 });

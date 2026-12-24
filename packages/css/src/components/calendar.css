@@ -49,7 +49,8 @@
 .k-calendar__select:focus-visible { outline: 2px solid transparent; border-color: var(--k-border-brand); box-shadow: var(--k-ring-brand); }
 .k-calendar__select option { background: var(--k-bg-elevated); color: var(--k-text-primary); }
 
-.k-calendar__grid { border-collapse: collapse; margin-inline: auto; }
+/* در ستون باریک‌تر از هفت روز، ستون‌ها هم‌اندازه جمع می‌شوند و روزها دایره می‌مانند */
+.k-calendar__grid { table-layout: fixed; inline-size: calc((var(--_day) + 2px) * 7); max-inline-size: 100%; border-collapse: collapse; margin-inline: auto; }
 .k-calendar__grid th {
   block-size: 2rem;
   padding: 0;
@@ -65,7 +66,8 @@
   display: inline-grid;
   place-items: center;
   inline-size: var(--_day);
-  block-size: var(--_day);
+  max-inline-size: 100%;
+  aspect-ratio: 1;
   padding: 0;
   border: 0;
   border-radius: var(--k-calendar-radius, var(--k-radius-full));

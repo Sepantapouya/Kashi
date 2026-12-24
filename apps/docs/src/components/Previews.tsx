@@ -10,11 +10,13 @@ import {
   NumberInput, OtpInput, Pagination, PasswordStrength, PlateInput, PostalCodeInput, PriceInput, Progress, Radio, RadioGroup, Rating,
   SegmentedControl, Select, Skeleton, Slider, StatCard, Stepper, Switch, Tab, TabList, Tabs, TagInput, Textarea, Timeline,
   PriceRange, SwatchGroup, QRCode, WeekdayPicker, TimeClock,
-  ActivityRings, Fab, Gauge, Link, List, ListItem, NavigationBar, Persona, Result, Toggle, ToggleGroup, DiffViewer, JsonViewer, TableOfContents,
+  AudioPlayer, Barcode, OrgChart, ActivityRings, Fab, Gauge, Link, List, ListItem, NavigationBar, Persona, Result, Toggle, ToggleGroup, DiffViewer, JsonViewer, TableOfContents,
 } from "@kashi-ui/react";
 
 const I = ({ d }: { d: IconName }) => <Icon name={d} />;
 const folder = "folder";
+const PEAKS = [0.2, 0.35, 0.6, 0.45, 0.8, 1, 0.7, 0.4, 0.25, 0.5, 0.75, 0.9, 0.55, 0.3, 0.2, 0.45, 0.65, 0.85, 0.6, 0.4];
+const wavePath = (p: number[]) => p.map((v, i) => `M${i * 3 + 1} ${16 - v * 14}v${(v * 28).toFixed(1)}`).join("");
 const Box = ({ children, cls = "" }: { children: ReactNode; cls?: string }) => <div className={`pv ${cls}`}>{children}</div>;
 
 const menu = (
@@ -259,6 +261,13 @@ export const previews: Record<string, ReactNode> = {
   fab: <Box><Fab size="sm" variant="surface" icon={<I d="edit" />} label="نوشتن" /><Fab icon={<I d="plus" />} label="سفارش تازه" /></Box>,
   link: <Box cls="pv--col"><span>متن <Link href="#">شرایط استفاده</Link></span><Link variant="standalone" href="#">همهٔ سفارش‌ها</Link></Box>,
   "info-label": <Box><span className="k-info-label"><span className="k-label">نرخ سود</span><span className="k-info-label__button"><Icon name="info" size={18} /></span></span></Box>,
+  "data-import": <Box cls="pv--field pv--col"><div className="pv-row"><span className="k-badge k-badge--success">۴ ردیف درست</span><span className="k-badge k-badge--error">۱ خطا</span></div><div className="k-input" data-invalid=""><input className="k-input__control" dir="ltr" defaultValue="0499370898" aria-invalid="true" readOnly /></div><span className="k-hint k-hint--error">کد ملی معتبر نیست.</span></Box>,
+  "pivot-table": <Box cls="pv--field"><table className="k-table k-table--compact pv-pivot" role="presentation"><tbody>{[["ادویه", "۴۰", "۶۵"], ["نوشیدنی", "۲۸", "۳۱"], ["جمع کل", "۶۸", "۹۶"]].map((r, i) => <tr key={r[0]}>{r.map((c, k) => <td key={k} className={i === 2 || k === 2 ? "k-pivot__total" : undefined}>{c}</td>)}</tr>)}</tbody></table></Box>,
+  "org-chart": <Box cls="pv-org"><OrgChart collapsible={false} items={[{ id: "a", name: "نرگس", title: "مدیرعامل", children: [{ id: "b", name: "سامان", title: "فنی" }, { id: "c", name: "رضا", title: "مالی" }] }]} layout="list" /></Box>,
+  barcode: <Box><Barcode value="626000000001" format="ean13" moduleWidth={1.5} height={56} /></Box>,
+  "barcode-scanner": <Box cls="pv-scan"><div className="k-scanner__stage" style={{ background: "#4b5058" }}><span style={{ placeSelf: "center", opacity: 0.8 }}><Barcode value="9638507" format="ean8" moduleWidth={1} height={36} showText={false} /></span><span className="k-scanner__frame" /></div></Box>,
+  "audio-player": <Box cls="pv--field"><AudioPlayer src="" title="پیام صوتی" duration={75} rates={[]} preload="none" peaks={PEAKS} /></Box>,
+  "audio-recorder": <Box cls="pv--field"><div className="k-recorder" data-state="recording"><span className="k-recorder__dot" /><bdi className="k-recorder__time" dir="ltr">۰:۱۸</bdi><svg className="k-recorder__wave" viewBox={`0 0 ${PEAKS.length * 3 - 1} 32`} preserveAspectRatio="none" aria-hidden="true"><path d={wavePath(PEAKS)} /></svg></div></Box>,
   gauge: <Box><Gauge label="امتیاز" value={72} size="sm" /></Box>,
   "activity-rings": <Box><ActivityRings size="6rem" legend="hidden" rings={[{ label: "قدم", value: 74 }, { label: "ورزش", value: 83 }, { label: "آب", value: 50 }]} /></Box>,
   persona: <Box><Persona name="عطیه عبائیان" secondary="مدیر محصول" status="online" /></Box>,

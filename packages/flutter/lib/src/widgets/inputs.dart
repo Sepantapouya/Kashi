@@ -497,7 +497,11 @@ class _KashiOtpState extends State<KashiOtp> with SingleTickerProviderStateMixin
           child: Directionality(
             textDirection: TextDirection.ltr,
             child: Stack(children: [
-              GestureDetector(onTap: () => _node.requestFocus(), child: Row(mainAxisSize: MainAxisSize.min, children: slots)),
+              GestureDetector(
+                onTap: () => _node.requestFocus(),
+                // Six slots are 352px wide: on a 320px phone they shrink together instead of overflowing.
+                child: FittedBox(fit: BoxFit.scaleDown, alignment: Alignment.centerLeft, child: Row(mainAxisSize: MainAxisSize.min, children: slots)),
+              ),
               Positioned.fill(
                 child: Opacity(
                   opacity: 0,

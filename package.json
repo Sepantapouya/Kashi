@@ -37,6 +37,7 @@
     "test:a11y": "playwright test --project=a11y-light --project=a11y-dark --project=a11y-contrast",
     "test:layout": "playwright test --project=layout",
     "test:interaction": "playwright test --project=interaction",
+    "test:safari": "KASHI_BROWSER=webkit playwright test --project=layout --project=interaction",
     "hunt": "node tests/hunt/run.mjs",
     "hunt:test": "node --test tests/hunt/self.test.mjs",
     "dev": "npx --yes serve . -l 4321",

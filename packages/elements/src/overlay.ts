@@ -1,4 +1,5 @@
-import { afterParse, bool, define, emit, esc, fitRow, HTMLBase, ICONS, msg, num, placeTip, svg, uid, unplaceTip, type TipPlacement, isModal, showModal } from "./base.js";
+import { afterParse, bool, define, emit, esc, fitRow, HTMLBase, ICONS, msg, num, placeTip, svg, uid, unplaceTip, type TipPlacement, isModal, showModal, openerOf } from "./base.js";
+import { hasContent } from "./parts.js";
 import "./menu.js";
 
 /**
@@ -8,6 +9,7 @@ import "./menu.js";
  */
 export class KashiDialog extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["open", "heading", "description", "tone", "size", "placement", "dismissible", "close-label"];
   private dialog: HTMLDialogElement | null = null;
   private opener: Element | null = null;
@@ -49,7 +51,7 @@ export class KashiDialog extends HTMLBase {
     const d = document.createElement("dialog");
     d.setAttribute("aria-labelledby", `${this.key}-title`);
     d.innerHTML = `<div class="k-dialog__header"><div class="k-dialog__heading"><h2 class="k-dialog__title" id="${this.key}-title"></h2><p class="k-dialog__description" id="${this.key}-desc"></p></div><button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm k-dialog__close">${ICONS.close}</button></div>`;
-    const hasBody = body.some((n) => n.nodeType === 1 || n.textContent?.trim());
+    const hasBody = hasContent(body);
     if (hasBody) {
       const b = document.createElement("div");
       b.className = "k-dialog__body";
@@ -102,7 +104,7 @@ export class KashiDialog extends HTMLBase {
     const d = this.dialog;
     if (!d || !this.isConnected) return;
     if (this.open && !isModal(d)) {
-      this.opener = document.activeElement;
+      this.opener = openerOf();
       showModal(d);
       emit(this, "kashi-open", {});
     } else if (!this.open && d.open) d.close();
@@ -199,7 +201,7 @@ export class KashiTabs extends HTMLBase {
     const variant = this.getAttribute("variant") ?? "line";
     const vertical = this.getAttribute("orientation") === "vertical";
     for (const c of [...this.classList]) if (c.startsWith("k-tabs")) this.classList.remove(c);
-    this.classList.add("k-tabs", `k-tabs--${variant}`);
+    this.classList.add("k-tabs", `k-tabs--${variant.trim().replace(/\s+/g, "-")}`);
     if (bool(this, "block")) this.classList.add("k-tabs--block");
     if (vertical) this.classList.add("k-tabs--vertical");
     if (this.getAttribute("size") === "sm") this.classList.add("k-tabs--sm");
@@ -207,6 +209,7 @@ export class KashiTabs extends HTMLBase {
     this.list!.setAttribute("aria-orientation", vertical ? "vertical" : "horizontal");
     const label = this.getAttribute("label");
     if (label) this.list!.setAttribute("aria-label", label);
+    else this.list!.removeAttribute("aria-label");
     this.collapse(!vertical && this.getAttribute("overflow") === "menu");
     this.measure();
   }
@@ -309,6 +312,7 @@ export class KashiTabs extends HTMLBase {
  */
 export class KashiTooltip extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["content", "placement", "heading", "shortcut", "delay", "close-delay", "disabled", "open"];
   private tip: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;

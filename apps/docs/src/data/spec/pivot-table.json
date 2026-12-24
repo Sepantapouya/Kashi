@@ -1,0 +1,314 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/pivot-table/anatomy-light.webp",
+  "ratio": "736 / 694",
+  "dark": "/spec/pivot-table/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "سرستون",
+   "box": {
+    "x": 0.5291270380434783,
+    "y": 0.25775054073540016,
+    "w": 0.13971212635869565,
+    "h": 0.07137707281903388
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-weight",
+     "value": 500,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      83,
+      93,
+      120,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#535d78",
+     "bg": "#eceef2",
+     "ratio": 5.64
+    },
+    "dark": {
+     "fg": "#8792ab",
+     "bg": "#14161b",
+     "ratio": 5.8
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#535d78",
+     "bg": "#eceef2",
+     "border": "#535d78"
+    },
+    "dark": {
+     "color": "#8792ab",
+     "bg": "#14161b",
+     "border": "#8792ab"
+    }
+   }
+  },
+  {
+   "name": "دکمهٔ گروه",
+   "box": {
+    "x": 0.7922469429347826,
+    "y": 0.34066330209084356,
+    "w": 0.07052479619565218,
+    "h": 0.04686373467916366
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 6,
+     "tokens": [
+      "--k-space-1_5"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-1_5)"
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [],
+     "hooks": [],
+     "source": "color: inherit"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "سطر گروه",
+   "box": {
+    "x": 0.5291270380434783,
+    "y": 0.32912761355443404,
+    "w": 0.13971212635869565,
+    "h": 0.07317952415284787
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 50.75,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [
+      "--k-weight-semibold"
+     ],
+     "hooks": [],
+     "source": "font-weight: var(--k-weight-semibold)"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#ffffff",
+     "ratio": 19.3
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#101216",
+     "ratio": 17.49
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#101216",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "ستون جمع",
+   "box": {
+    "x": 0.11005434782608696,
+    "y": 0.32912761355443404,
+    "w": 0.14202615489130435,
+    "h": 0.07317952415284787
+   },
+   "metrics": [
+    {
+     "k": "bg",
+     "value": [
+      236,
+      238,
+      242,
+      255
+     ],
+     "tokens": [
+      "--k-bg-muted"
+     ],
+     "hooks": [
+      "--k-pivot-total-bg"
+     ],
+     "source": "background: var(--k-pivot-total-bg, var(--k-bg-muted))"
+    },
+    {
+     "k": "color",
+     "value": [
+      13,
+      14,
+      17,
+      255
+     ],
+     "tokens": [
+      "--k-text-primary"
+     ],
+     "hooks": [],
+     "source": "color: var(--k-text-primary)"
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#0d0e11",
+     "bg": "#eceef2",
+     "ratio": 16.62
+    },
+    "dark": {
+     "fg": "#f6f7f9",
+     "bg": "#14161b",
+     "ratio": 16.88
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#eceef2",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#14161b",
+     "border": "#f6f7f9"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "default",
+   "img": {
+    "light": "/spec/pivot-table/state-default-light.webp",
+    "dark": "/spec/pivot-table/state-default-dark.webp"
+   }
+  },
+  {
+   "key": "collapsed",
+   "img": {
+    "light": "/spec/pivot-table/state-collapsed-light.webp",
+    "dark": "/spec/pivot-table/state-collapsed-dark.webp"
+   }
+  },
+  {
+   "key": "multi",
+   "img": {
+    "light": "/spec/pivot-table/state-multi-light.webp",
+    "dark": "/spec/pivot-table/state-multi-dark.webp"
+   }
+  },
+  {
+   "key": "empty",
+   "img": {
+    "light": "/spec/pivot-table/state-empty-light.webp",
+    "dark": "/spec/pivot-table/state-empty-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "toggle",
+   "dur": 3.1,
+   "src": {
+    "light": {
+     "webm": "/spec/pivot-table/motion-toggle-light.webm",
+     "mp4": "/spec/pivot-table/motion-toggle-light.mp4",
+     "poster": "/spec/pivot-table/motion-toggle-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/pivot-table/motion-toggle-dark.webm",
+     "mp4": "/spec/pivot-table/motion-toggle-dark.mp4",
+     "poster": "/spec/pivot-table/motion-toggle-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 51.9,
+   "h": 32.5
+  }
+ },
+ "bytes": 447031
+}

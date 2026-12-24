@@ -3,7 +3,7 @@
 import { createContext, forwardRef, useContext, useEffect, useId, useRef, useState, type CSSProperties, type HTMLAttributes, type KeyboardEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { rovingKeyDown, syncRoving } from "./roving.js";
-import { fitRow, useIsomorphicLayoutEffect, arr } from "./utils.js";
+import { fitRow, keepInView, useIsomorphicLayoutEffect, arr } from "./utils.js";
 import { useMessages } from "./KashiProvider.js";
 import { faOverflow } from "@kashi-ui/persian";
 
@@ -55,6 +55,7 @@ export function Toolbar({ orientation = "horizontal", plain, loop = true, overfl
   useIsomorphicLayoutEffect(() => { fit(); });
   useEffect(() => {
     if (!collapse || !root.current) return;
+    if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(() => latest.current());
     ro.observe(root.current);
     return () => ro.disconnect();
@@ -181,6 +182,10 @@ export function Menubar({ menus: menusProp, "aria-label": label, className }: Me
   const triggers = () => [...(bar.current?.querySelectorAll<HTMLElement>(":scope > li > .k-menubar__trigger") ?? [])];
   const menuItems = (i: number) => [...(bar.current?.querySelectorAll<HTMLElement>(`#${CSS_ID(id)}-m${i} [role^=menuitem]:not([aria-disabled=true])`) ?? [])];
 
+  // منوی آخر نوار در صفحهٔ باریک از لبه بیرون می‌زد
+  useIsomorphicLayoutEffect(() => {
+    if (open !== null) keepInView(bar.current?.querySelector<HTMLElement>(`#${CSS_ID(id)}-m${open}`));
+  }, [open]);
   useEffect(() => {
     if (open === null) return;
     const list = menuItems(open);

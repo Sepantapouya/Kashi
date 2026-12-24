@@ -59,7 +59,7 @@ const PATCHES = {
   "layouts/Base.astro": [['lang = "fa"', 'lang = "en"']],
   "layouts/Docs.astro": [
     ['file.split("/apps/docs/")[1]', 'file.split("/apps/docs/")[1].replace(".en-src/", "src/")'],
-    [/"([\w -]+)": "(spec|a11y)"/g, (_, id, tab) => `"${slug(id)}": "${tab}"`],
+    [/"([\w -]+)": "(spec|a11y|frameworks)"/g, (_, id, tab) => `"${slug(id)}": "${tab}"`],
     [/\["([A-Z][\w ]+)", "\1"\]/g, (_, t) => `["${slug(t)}", "${t}"]`],
     ['getElementById("Anatomy")', 'getElementById("anatomy")'],
     ['import.meta.glob("../data/spec/', 'import.meta.glob("../../src/data/spec/'],
@@ -79,12 +79,15 @@ const PATCHES = {
     ["${faName(it)} ${it.description}`", "${faName(it)}`"],
   ],
   "data/nav.ts": [["const flat = nav.flatMap((g) => g.items);", 'const flat = nav.flatMap((g) => g.items).filter((i) => i.href.startsWith("/en/"));'], ['title: "card"', 'title: "Card"']],
+  // عبارت {…} برای مترجم یک شمارهٔ بسته است؛ نام کلیدهای داخلش این‌جا
+  "data/elements.ts": [["{ ستون: [شناسه‌ها] }", "{ column: [ids] }"], [/<b>ب<\/b>/g, "<b>B</b>"], [/label="Italic"( size="sm")?>ک</g, (all) => all.replace("ک", "I")]],
   "lib/demo-source.ts": [["${process.cwd()}/src/components", "${process.cwd()}/.en-src/components"]],
 };
 
 function tokens(list, lookup) {
   // متن فارسی داخل خود تگ (label="…") یا عبارت ({x ? "…" : ""})
-  return list.map(([name, raw]) => [name, FA.test(raw) ? raw.replace(/(["'`])((?:(?!\1)[^\\$]|\\.|\$(?!\{))*)\1/g, (all, q, inner) => (FA.test(inner) ? q + lookup(inner) + q : all)).replace(/؛ (\$\{[^`]*\}) عنصر در این صفحه/, "; $1 elements on this page").replace(/(?<=^\{)[؀-ۿ‌]+(?=\}$)/, lookup) : raw]);
+  // و متن میان دو تگ داخل عبارت: menuFooter={<Button>…</Button>}
+  return list.map(([name, raw]) => [name, FA.test(raw) ? raw.replace(/>([^<>{}"'`]*[ء-ی][^<>{}"'`]*)</g, (_, inner) => `>${lookup(inner)}<`).replace(/(["'`])((?:(?!\1)[^\\$]|\\.|\$(?!\{))*)\1/g, (all, q, inner) => (FA.test(inner) ? q + lookup(inner) + q : all)).replace(/؛ (\$\{[^`]*\}) عنصر در این صفحه/, "; $1 elements on this page").replace(/(?<=^\{)[؀-ۿ‌]+(?=\}$)/, lookup) : raw]);
 }
 
 /** فایل ورودی مسیر، نسبت به .en-src */

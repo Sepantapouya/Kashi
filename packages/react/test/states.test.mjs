@@ -86,3 +86,11 @@ test("فیلدهای عدد، کد، تاریخ و اسلایدر: فقط‌خو
   assert.match(render(h(K.DateRangePicker, { label: "بازه", readOnly: true })), /data-readonly="true"/);
   assert.match(render(h(K.Slider, { label: "حجم", defaultValue: 30, readOnly: true })), /data-readonly="true"[\s\S]*aria-readonly="true"/);
 });
+
+test("فهرست خالی یا در حال بارگذاری برای صفحه‌خوان هم معنا دارد", () => {
+  const off = /<li class="k-listbox__empty" role="option" aria-disabled="true" aria-selected="false"/;
+  assert.match(render(h(K.Select, { label: "شهر", options: [] })), off);
+  assert.match(render(h(K.MultiSelect, { label: "شهر", options: [] })), off);
+  assert.match(render(h(K.Combobox, { label: "شهر", options: [] })), off);
+  assert.match(render(h(K.Select, { label: "شهر", options: [], loading: true })), /role="listbox" aria-busy="true"/);
+});

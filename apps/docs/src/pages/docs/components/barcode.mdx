@@ -1,0 +1,55 @@
+---
+layout: ../../../layouts/Docs.astro
+title: بارکد
+description: "بارکد EAN-13، EAN-8 و Code 128 به شکل SVG، بدون کتابخانه؛ برای برچسب کالا، انبار و مرسوله."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { BarcodeDemo } from "../../../components/demos-records";
+
+```tsx
+import { Barcode } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<Barcode value="626000000001" format="ean13" />
+<Barcode value="9638507" format="ean8" />
+<Barcode value="KSH-1405-0231" />`}>
+  <BarcodeDemo client:load />
+</Demo>
+
+- **رقم کنترل را ندهید**: با ۱۲ رقم EAN-13 یا ۷ رقم EAN-8 رقم آخر خودش حساب می‌شود. رقم کنترل غلط، به‌جای بارکدی که خوانده نمی‌شود پیام خطا می‌دهد.
+- ارقام فارسی لاتین می‌شوند.
+- رنگ همیشه تیره روی سفید است، در تم تیره هم؛ اسکنرها بارکد برعکس را نمی‌خوانند.
+- حاشیهٔ سفید دو طرف بخشی از بارکد است؛ آن را نبُرید.
+
+برای نشانی اینترنتی یا متن فارسی [کد QR](/docs/components/qr-code/) لازم است، و برای خواندن بارکد [اسکنر](/docs/components/barcode-scanner/).
+
+## چاپ برچسب
+
+`barcodeSvg` همان بارکد را به شکل متن SVG می‌دهد، در سرور هم کار می‌کند:
+
+```ts
+import { barcodeSvg } from "@kashi-ui/persian";
+
+const svg = barcodeSvg("626000000001", { format: "ean13", moduleWidth: 3, height: 90 });
+```
+
+پهنای باریک‌ترین خط روی کاغذ از ۰٫۲۶ میلی‌متر کمتر نشود؛ با چاپگر برچسب ۲۰۳ نقطه یعنی دست‌کم ۲ نقطه برای هر خط.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["value", "string | number", "", "مقدار؛ برای EAN با یا بدون رقم کنترل"],
+  ["format", '"code128" | "ean13" | "ean8"', '"code128"', "کد کالا یا متن لاتین دلخواه"],
+  ["moduleWidth", "number", "2", "پهنای باریک‌ترین خط، پیکسل"],
+  ["height", "number", "64", "بلندی خط‌ها، پیکسل"],
+  ["showText", "boolean", "true", "نوشتن مقدار زیر خط‌ها"],
+  ["aria-label", "string", '"بارکد …"', "نام برای صفحه‌خوان"],
+]} />
+
+## دسترس‌پذیری
+
+- `role="img"` با نام «بارکد ۶۲۶…» دارد.
+- مقدار زیر خط‌ها را نگه دارید تا وقتی اسکنر کار نمی‌کند، بشود آن را تایپ کرد.

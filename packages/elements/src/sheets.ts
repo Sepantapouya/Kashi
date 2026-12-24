@@ -1,6 +1,6 @@
 // کشوی کناری، برگهٔ پایین، نوار ناوبری بالای سایت و مرکز اعلان‌ها.
 import { formatRelative } from "@kashi-ui/persian";
-import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, keepInView, isModal, showModal, headingTag } from "./base.js";
+import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, keepInView, isModal, showModal, headingTag, openerOf } from "./base.js";
 import { closeAnimated, cx, icon, jsonAttr, shaped, takeSlot, toDate, toList, unslotted } from "./parts.js";
 
 /**
@@ -9,6 +9,7 @@ import { closeAnimated, cx, icon, jsonAttr, shaped, takeSlot, toDate, toList, un
  */
 abstract class Modal extends HTMLBase {
   static slotted = true;
+  static live = true;
   protected dialog: HTMLDialogElement | null = null;
   private opener: Element | null = null;
   protected key = uid("kashi-modal");
@@ -100,7 +101,7 @@ abstract class Modal extends HTMLBase {
     if (this.open) {
       d.removeAttribute("data-closing");
       if (!isModal(d)) {
-        this.opener = document.activeElement;
+        this.opener = openerOf();
         showModal(d);
         this.opened();
         emit(this, "kashi-open", {});
@@ -343,7 +344,16 @@ export class KashiNavbar extends HTMLBase {
       mobile.className = "k-navbar__mobile";
       for (const a of links) {
         nav.append(decorate(a, "k-navbar__link"));
-        mobile.append(decorate(a.cloneNode(true) as HTMLAnchorElement, "k-navbar__mobile-link"));
+        const copy = () => {
+          const c = a.cloneNode(true) as HTMLAnchorElement;
+          // رونوشت متن آماده دارد؛ x-text و @click در Alpine بیرون از x-for خطا می‌دهند
+          for (const n of [c, ...c.querySelectorAll("*")]) for (const { name } of [...n.attributes]) if (/^(x-|@|:)/.test(name)) n.removeAttribute(name);
+          return decorate(c, "k-navbar__mobile-link");
+        };
+        let twin = copy();
+        mobile.append(twin);
+        // پیوند منوی گوشی رونوشت است؛ متن یا نشانی تازهٔ پیوند اصلی به آن هم می‌رسد
+        if (typeof MutationObserver !== "undefined") new MutationObserver(() => { const next = copy(); twin.replaceWith(next); twin = next; }).observe(a, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href", "aria-current", "data-badge"] });
       }
       brandEl.after(nav);
       this.nav = nav;
@@ -571,6 +581,8 @@ export class KashiNotificationCenter extends KashiNotificationList {
       if (next && !this.contains(next)) this.close(false);
     });
   }
+  /** پس از setLocale */
+  relocale() { this.last = -1; this.connectedCallback(); }
   disconnectedCallback() {
     document.removeEventListener("pointerdown", this.onOutside);
   }

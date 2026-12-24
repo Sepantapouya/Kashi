@@ -123,28 +123,35 @@ new Date(2026, 2, 21).toISOString().slice(0, 10); // "2026-03-20" ✗
 
 ## راه کوتاه با کاشی
 
-`getIranHoliday` در `@kashi-ui/persian` همین تابع است، با تعطیلات ثابت شمسی و جمعه‌ها. تعطیلات قمری را با `extra` بدهید؛ کلیدش می‌تواند تاریخ میلادی `YYYY-MM-DD` یا ماه و روز شمسی باشد:
+`getIranHoliday` در `@kashi-ui/persian` همین تابع است. جمعه‌ها و تعطیلات ثابت شمسی را می‌شناسد و تعطیلات قمری سال‌های ۱۴۰۳ تا ۱۴۰۶ را هم در جدول خودش دارد. اگر دو مناسبت روی یک روز افتاده باشند، نام هر دو را می‌دهد:
 
 ```js
-import { getIranHoliday, toGregorian } from "@kashi-ui/persian";
+import { getIranHoliday, getIranHolidays, IRAN_LUNAR_HOLIDAY_YEARS, toGregorian } from "@kashi-ui/persian";
 
 getIranHoliday(toGregorian(1405, 11, 22)); // «پیروزی انقلاب اسلامی»
+getIranHoliday(toGregorian(1405, 4, 4)); // «عاشورای حسینی»
+getIranHoliday(toGregorian(1405, 3, 14)); // «رحلت امام خمینی، عید غدیر خم»
 
-// تعطیلات قمری از تقویم رسمی همان سال
-const extra = { "2026-03-20": "عید فطر" };
-getIranHoliday(new Date(2026, 2, 20), { extra }); // «عید فطر»
+getIranHolidays(1406); // همهٔ تعطیلات سال: [{ date, name }, …]
+IRAN_LUNAR_HOLIDAY_YEARS; // [1403, 1404, 1405, 1406]
 
-// جمعه تعطیل حساب نشود
-getIranHoliday(someFriday, { friday: false }); // null
+// رؤیت هلال روزی را جابه‌جا کرد، یا شرکت شما تعطیلی خودش را دارد
+getIranHoliday(date, { extra: { "2026-12-27": "تعطیلی شرکت" } });
+
+// جمعه یا تعطیلات قمری حساب نشوند
+getIranHoliday(date, { friday: false, lunar: false });
 ```
 
-تقویم و دیت‌پیکر شمسی کاشی با `holidays` جمعه‌ها و تعطیلات ثابت را قرمز نشان می‌دهند و نامشان را برای صفحه‌خوان می‌خوانند. برای تعطیلات قمری یک تابع بدهید:
+تاریخ‌های ۱۴۰۶ از تقویم منتشرشدهٔ همان سال‌اند و پیش از رؤیت هلال نوشته شده‌اند، پس ممکن است روزی یک روز جابه‌جا شود؛ در این حالت `extra` از جدول اولویت دارد. برای سالی که هنوز در جدول نیست، فقط تعطیلات شمسی و جمعه‌ها شناخته می‌شوند.
+
+تقویم و دیت‌پیکر شمسی کاشی با `holidays` همهٔ این روزها را قرمز نشان می‌دهند و نامشان را برای صفحه‌خوان می‌خوانند. برای تعطیلی‌های خودتان یک تابع بدهید:
 
 ```tsx
 import { DatePicker } from "@kashi-ui/react";
 import { getIranHoliday } from "@kashi-ui/persian";
 
-<DatePicker label="تاریخ تحویل" holidays={(d) => getIranHoliday(d, { extra: LUNAR_1405 })} />
+const extra = { "2026-12-27": "تعطیلی شرکت" };
+<DatePicker label="تاریخ تحویل" holidays={(d) => getIranHoliday(d, { extra })} />
 ```
 
 در HTML ساده `<kashi-date-picker holidays>` همین کار را می‌کند و در [Flutter](/docs/flutter/) تابع `iranHoliday` و پارامتر `holidays` در `showJalaliDatePicker` هست. جزئیات در [صفحهٔ دیت‌پیکر شمسی](/docs/persian/date-picker/) و [برگ تقویم](/docs/persian/date-tile/).

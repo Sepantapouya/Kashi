@@ -1,7 +1,7 @@
 // چک‌باکس، سوییچ، گروه رادیو و فهرست انتخاب.
 // کنترل‌های بومی داخل عنصرند، پس name، required و ارسال فرم مثل HTML معمولی کار می‌کنند.
 import { normalizePersian } from "@kashi-ui/persian";
-import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, setMessages, uid, openAsSheet } from "./base.js";
+import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, setMessages, uid, openAsSheet, radioArrows } from "./base.js";
 import { cx, toList } from "./parts.js";
 
 /** ویژگی‌هایی که روی input داخلی می‌روند */
@@ -166,6 +166,7 @@ export class KashiRadioGroup extends HTMLBase {
     const box = document.createElement("fieldset");
     // نقش radiogroup تا aria-required و aria-readonly مجاز باشند؛ نام از همان legend
     box.setAttribute("role", "radiogroup");
+    box.addEventListener("keydown", radioArrows);
     box.setAttribute("aria-labelledby", `${this.key}-legend`);
     box.innerHTML = `<legend class="k-label" id="${this.key}-legend"></legend>`;
     opts.forEach((o, i) => {
@@ -398,7 +399,9 @@ export class KashiSelect extends HTMLBase {
       const on = o.value === this.current;
       return `${head}<li id="${listId}-${i}" data-index="${i}" role="option" class="k-option" aria-selected="${on}"${o.disabled ? ' aria-disabled="true"' : ""}><span class="k-option__label">${esc(o.label)}</span>${on ? CHECK : ""}</li>`;
     });
-    if (!opts.length) rows.push(bool(this, "loading") ? '<li class="k-listbox__loading" role="presentation"></li>'.repeat(3) : `<li class="k-listbox__empty" role="presentation">${esc(this.getAttribute("empty-message") ?? msg().common.noOptions)}</li>`);
+    if (!opts.length && bool(this, "loading")) lb.setAttribute("aria-busy", "true");
+    else lb.removeAttribute("aria-busy");
+    if (!opts.length) rows.push(bool(this, "loading") ? '<li class="k-listbox__loading" role="presentation"></li>'.repeat(3) : `<li class="k-listbox__empty" role="option" aria-disabled="true" aria-selected="false">${esc(this.getAttribute("empty-message") ?? msg().common.noOptions)}</li>`);
     lb.innerHTML = rows.join("");
     this.setActive(this.active);
   }
@@ -421,6 +424,8 @@ export class KashiSelect extends HTMLBase {
     const lb = this.listbox!;
     lb.hidden = false;
     this.trigger.setAttribute("aria-expanded", "true");
+    // Safari دکمهٔ کلیک‌شده را فوکوس نمی‌کند و کلیدها به فهرست نمی‌رسیدند
+    this.trigger.focus({ preventScroll: true });
     this.querySelector(".k-select")!.setAttribute("data-open", "");
     const sel = this.options.findIndex((o) => o.value === this.current);
     this.active = at ?? (sel >= 0 ? sel : this.step(-1, 1));

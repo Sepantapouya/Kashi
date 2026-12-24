@@ -1,8 +1,8 @@
 // ساخت خودکار مشخصات و رسانهٔ صفحه‌های کامپوننت (آناتومی، spec، حالت‌ها، ویدیوی حرکت، دسترس‌پذیری).
 //
-//   npm run build -w @kashi-ui/docs            اول سایت ساخته شود (صفحهٔ /test/spec/<slug>/ لازم است)
-//   npm run media -w @kashi-ui/docs            همهٔ کامپوننت‌های src/data/specs.ts
-//   npm run media -w @kashi-ui/docs -- button  فقط یکی
+//   SPEC_PAGES=1 npm run build -w @kashi-ui/docs   اول سایت ساخته شود (صفحهٔ /test/spec/<slug>/ لازم است)
+//   node apps/docs/scripts/spec-media.mjs         همهٔ کامپوننت‌های src/data/specs.ts
+//   node apps/docs/scripts/spec-media.mjs button  فقط یکی
 //
 // چه می‌سازد:
 //   src/data/spec/<slug>.json   اندازه‌های واقعی هر جزء (getComputedStyle در Chromium)، توکن هر ویژگی (از متن CSS خود
@@ -33,7 +33,7 @@ const VIDEO = { width: 560, height: 280 };
 const NOW = new Date("2026-11-07T10:00:00+03:30");
 
 if (!process.env.SPEC_BASE && !existsSync(join(DOCS, "dist/test/spec"))) {
-  console.error("اول سایت را بسازید: npm run build -w @kashi-ui/docs");
+  console.error("اول سایت را بسازید: SPEC_PAGES=1 npm run build -w @kashi-ui/docs");
   process.exit(1);
 }
 

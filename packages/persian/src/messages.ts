@@ -5,7 +5,7 @@
  */
 
 import {
-  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faNavigationBar, faList, faSplitButton, faOverflow, faGauge, faActivityRings, faWheel, faInfoLabel, faLink, faJson,
+  faCommon, faMoney, faAlert, faBanner, faAvatar, faBankCard, faBreadcrumb, faCalendar, faCarousel, faChart, faCity, faProvince, faColorPicker, faCombobox, faOtp, faCommand, faContextMenu, faCopy, faCountdown, faTable, faDatePicker, faDateRange, faMonthPicker, faTimePicker, faFileUpload, faInput, faInvalid, faSheet, faNavbar, faEmpty, faForm, faInlineEdit, faIranMap, faKeyboardFix, faMeter, faMultiSelect, faNumberInput, faPagination, faPassword, faReceipt, faPersianInput, faTaxCode, faTextFix, faPlate, faRating, faSideNav, faPriceRange, faSearchSuggest, faSwatch, faSlider, faSplitter, faStat, faStepper, faTagInput, faToast, faTour, faHeatmap, faAppointment, faAddress, faBusinessHours, faChat, faComposer, faStreaming, faCodeBlock, faSortable, faKanban, faLightbox, faRichText, faNotifications, faQr, faScheduler, faBill, faInvoice, faSignature, faCropper, faGantt, faInfinite, faVirtualList, faResult, faToc, faMention, faEmoji, faDateTime, faEventCalendar, faDiff, faDescriptionList, faCascader, faTreeSelect, faTransfer, faFilter, faNavigationBar, faList, faSplitButton, faOverflow, faGauge, faActivityRings, faWheel, faInfoLabel, faLink, faJson, faGroup, faPivot, faOrgChart, faBarcode, faScanner, faAudio, faRecorder, faDataImport,
 } from "./messages-fa.js";
 
 export type KashiLocale = "fa" | "en";
@@ -111,6 +111,14 @@ export const faMessages = {
   wheel: faWheel,
   infoLabel: faInfoLabel,
   link: faLink,
+  group: faGroup,
+  pivot: faPivot,
+  orgChart: faOrgChart,
+  barcode: faBarcode,
+  scanner: faScanner,
+  audio: faAudio,
+  recorder: faRecorder,
+  dataImport: faDataImport,
 };
 
 export type KashiMessages = typeof faMessages;
@@ -450,6 +458,45 @@ export const enMessages: KashiMessages = {
   wheel: { date: "Date", time: "Time", day: "Day", month: "Month", year: "Year", hour: "Hour", minute: "Minute" },
   infoLabel: { more: "More information", about: (label) => `About ${label}` },
   link: { newTab: "opens in a new tab" },
+  group: { count: (n) => `${n} ${n === "1" ? "row" : "rows"}`, empty: "No name", expand: (name) => `Expand ${name}`, collapse: (name) => `Collapse ${name}`, total: "Grand total", expandAll: "Expand all", collapseAll: "Collapse all" },
+  pivot: {
+    rows: "Rows", rows2: "Then by", columns: "Columns", value: "Value", aggregate: "Calculate", none: "None", layout: "Table layout", exportExcel: "Export to Excel", empty: "No data for this report.",
+    aggregates: { sum: "Sum", count: "Count", avg: "Average", min: "Lowest", max: "Highest", distinct: "Distinct count" },
+    of: (aggregate, name) => `${aggregate} of ${name}`,
+  },
+  orgChart: { label: "Organization chart", reports: (n) => `${n} ${n === "1" ? "report" : "reports"}` },
+  barcode: { label: (value) => `Barcode ${value}`, invalid: "This value does not fit this barcode type." },
+  scanner: {
+    label: "Scan a barcode", start: "Turn on the camera", stop: "Turn off the camera", aim: "Hold the barcode inside the frame.", found: (value) => `Scanned: ${value}`,
+    torch: "Light", photo: "Read from a photo", manual: "Type the code", submit: "Submit", notFound: "No barcode found in this photo; move closer and use better light.",
+    noQr: "This browser cannot read QR codes; linear barcodes only.",
+    errors: {
+      insecure: "The camera only works on a secure page (https).", unsupported: "This browser does not give access to the camera.", denied: "Camera access was denied; allow it in this site's browser settings.",
+      "no-camera": "No camera found.", busy: "Another app is using the camera; close it and try again.",
+    },
+  },
+  audio: { play: "Play", pause: "Pause", seek: "Position", rate: (n) => `Speed ${n} times`, times: (n) => `${n}×`, position: (at, total) => `${at} of ${total}`, error: "This audio could not be played.", label: "Audio player" },
+  recorder: {
+    label: "Record audio", start: "Start recording", pause: "Pause", resume: "Resume recording", stop: "Finish recording", cancel: "Discard recording", remove: "Delete audio", again: "Record again", recording: "Recording", paused: "Recording is paused",
+    done: (time) => `Recorded, ${time}`, max: (time) => `Up to ${time}`, result: "Recorded audio",
+    errors: {
+      insecure: "The microphone only works on a secure page (https).", unsupported: "This browser cannot record audio.", denied: "Microphone access was denied; allow it in this site's browser settings.",
+      "no-mic": "No microphone found.", busy: "Another app is using the microphone; close it and try again.",
+    },
+  },
+  dataImport: {
+    label: "Import data from a file", steps: ["File", "Columns", "Review"], browse: "Choose an Excel file", drop: "or drop it here", hint: "xlsx or csv; you can also paste rows copied from Excel here.",
+    template: "Download a sample file", reading: "Reading the file", fileInfo: (name, rows) => `${name}, ${rows} ${rows === "1" ? "row" : "rows"}`, change: "Another file",
+    sheet: "Sheet", header: "The first row has the column names", field: "Field", column: "Column in the file", sample: "Sample", unmapped: "Do not import", columnN: (n) => `Column ${n}`, needed: (names) => `Choose a column for: ${names}`,
+    review: "Review rows", back: "Back", ready: (n) => `${n} valid ${n === "1" ? "row" : "rows"}`, bad: (n) => `${n} ${n === "1" ? "row" : "rows"} with errors`, onlyErrors: "Only rows with errors", row: "Row", cell: (field, row) => `${field}, row ${row}`,
+    removeRow: (row) => `Remove row ${row}`, downloadErrors: "Download rows with errors", errorColumn: "Error", submit: (n) => `Import ${n} ${n === "1" ? "row" : "rows"}`, skipped: (n) => `${n} ${n === "1" ? "row" : "rows"} with errors will be skipped.`, importing: "Importing",
+    done: (n) => `${n} ${n === "1" ? "row" : "rows"} imported.`, again: "Import another file", allGood: "Every row is valid.", noRows: "No rows left.", failed: "The import failed; try again.",
+    fileErrors: { "old-xls": "This is an old xls file; save it as xlsx in Excel.", format: "This is not an Excel or CSV file, or it is damaged.", empty: "This file has no rows.", "too-big": "This file is too large." },
+    errors: {
+      required: "This cell must not be empty.", number: "Not a number.", min: (n) => `Must be at least ${n}.`, max: (n) => `Must be at most ${n}.`, date: "Invalid date; write it like 1405/02/10.",
+      email: "Invalid email address.", select: (names) => `Must be one of: ${names}`, duplicate: (row) => `Duplicate of row ${row}.`,
+    },
+  },
 };
 
 type DeepPartial<T> = { [K in keyof T]?: T[K] extends (...a: never[]) => unknown ? T[K] : T[K] extends readonly unknown[] ? T[K] : T[K] extends object ? DeepPartial<T[K]> : T[K] };

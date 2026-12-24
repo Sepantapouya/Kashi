@@ -99,6 +99,7 @@ function paintFab(host: Element, el: HTMLElement) {
 /** مهم‌ترین کار صفحه در گوشی: label نام کار است و با extended کنار آیکون دیده می‌شود. آیکون فرزند عنصر است (پیش‌فرض «+»). */
 export class KashiFab extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["label", "extended", "variant", "size", "fixed", "href", "disabled"];
   private el: HTMLElement | null = null;
   connectedCallback() {
@@ -139,6 +140,9 @@ export class KashiFabMenu extends KashiDropdownMenu {
   static slotted = true;
   static observedAttributes = ["label", "extended", "variant", "size", "fixed", "align"];
   protected menuClass = "k-menu--top k-fab-menu";
+  protected edge() {
+    return this.getAttribute("align") ?? (this.getAttribute("fixed") === "start" ? "start" : "end");
+  }
   protected build() {
     const fab = document.createElement("button");
     fab.type = "button";
@@ -147,7 +151,6 @@ export class KashiFabMenu extends KashiDropdownMenu {
     if (icon.length) fab.append(...icon);
     else fab.innerHTML = PLUS;
     this.prepend(fab);
-    if (!this.hasAttribute("align")) this.setAttribute("align", this.getAttribute("fixed") === "start" ? "start" : "end");
     paintFab(this, fab);
     super.build();
   }
@@ -161,6 +164,7 @@ export class KashiFabMenu extends KashiDropdownMenu {
 /** پیوند با سبک کاشی: variant برابر inline، subtle یا standalone؛ external صفحهٔ تازه باز می‌کند و به صفحه‌خوان خبر می‌دهد. */
 export class KashiLink extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["href", "variant", "size", "external", "disabled", "target", "rel", "download"];
   private a: HTMLAnchorElement | null = null;
   connectedCallback() {
@@ -200,6 +204,7 @@ export class KashiLink extends HTMLBase {
 /** برچسب فیلد (label و for) با دکمهٔ «i»؛ فرزندان توضیحی‌اند که با کلیک باز می‌شود و می‌تواند پیوند داشته باشد. */
 export class KashiInfoLabel extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["label", "for", "required", "placement", "info-label"];
   private text: HTMLElement | null = null;
   private pop!: HTMLElement;

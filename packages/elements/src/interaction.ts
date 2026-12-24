@@ -1,5 +1,5 @@
-import { afterParse, define, emit, esc, fitRow, HTMLBase, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
-import { jsonAttr, toList } from "./parts.js";
+import { bool, afterParse, define, emit, esc, fitRow, HTMLBase, keepInView, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
+import { jsonAttr, templateNodes, toList } from "./parts.js";
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([disabled])';
 
@@ -53,6 +53,7 @@ function rovingKey(e: KeyboardEvent, root: HTMLElement, orientation: string, sel
  */
 export class KashiToggle extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["pressed", "size", "variant", "icon-only", "disabled", "label", "value"];
   private btn: HTMLButtonElement | null = null;
 
@@ -77,6 +78,10 @@ export class KashiToggle extends HTMLBase {
     });
   }
   attributeChangedCallback() {
+    if (this.btn) this.decorate();
+  }
+  /** گروه اندازه یا غیرفعال بودنش را عوض کرده است */
+  refresh() {
     if (this.btn) this.decorate();
   }
   get pressed() {
@@ -152,12 +157,14 @@ export class KashiToggleGroup extends HTMLBase {
     this.setAttribute("role", "group");
     const label = this.getAttribute("label");
     if (label) this.setAttribute("aria-label", label);
+    else this.removeAttribute("aria-label");
     const vertical = this.getAttribute("orientation") === "vertical";
     if (vertical) this.setAttribute("aria-orientation", "vertical");
     else this.removeAttribute("aria-orientation");
     this.className = ["k-toggle-group", this.getAttribute("variant") === "attached" && "k-toggle-group--attached", vertical && "k-toggle-group--vertical"].filter(Boolean).join(" ");
     const on = (this.getAttribute("value") ?? "").split(",").map((s) => s.trim());
     for (const t of this.querySelectorAll<KashiToggle>("kashi-toggle[value]")) t.pressed = on.includes(t.getAttribute("value")!);
+    for (const t of this.querySelectorAll<KashiToggle>("kashi-toggle")) t.refresh?.();
     if (!this.parentElement?.closest("kashi-toolbar")) queueMicrotask(() => syncRoving(this, this.querySelector('button[aria-pressed="true"]'), "button.k-toggle:not([disabled])"));
   }
 }
@@ -365,6 +372,7 @@ export class KashiMenubar extends HTMLBase {
     document.removeEventListener("pointerdown", this.onOutside);
     if (i !== null) {
       document.addEventListener("pointerdown", this.onOutside);
+      keepInView(this.querySelectorAll<HTMLElement>("[role=menu]")[i]);
       const list = this.menuItems(i);
       if (focus) (focus === "last" ? list[list.length - 1] : list[0])?.focus();
     }
@@ -461,6 +469,7 @@ export class KashiMenubar extends HTMLBase {
  */
 export class KashiHoverCard extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["placement", "open-delay", "close-delay", "disabled", "label"];
   private card: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
@@ -477,7 +486,7 @@ export class KashiHoverCard extends HTMLBase {
       card.setAttribute("role", "group");
       card.setAttribute("popover", "manual");
       card.hidden = true;
-      if (src?.tagName === "TEMPLATE") card.append((src as HTMLTemplateElement).content.cloneNode(true));
+      if (src?.tagName === "TEMPLATE") card.append(...[...templateNodes(src).childNodes].map((n) => n.cloneNode(true)));
       else if (src) card.append(...src.childNodes);
       src?.remove();
       this.append(card);
@@ -501,6 +510,7 @@ export class KashiHoverCard extends HTMLBase {
   private decorate() {
     const label = this.getAttribute("label");
     if (label) this.card!.setAttribute("aria-label", label);
+    else this.card!.removeAttribute("aria-label");
   }
   private show(wait: number) {
     if (this.hasAttribute("disabled")) return;
@@ -617,6 +627,13 @@ export class KashiResult extends HTMLBase {
 
 const slugify = (s: string) => s.trim().toLowerCase().replace(/[\s‌]+/g, "-").replace(/[^\p{L}\p{N}-]/gu, "") || "section";
 
+/** متن سرتیتر بدون بخش‌های تزئینی (شماره، نشانهٔ پیوند) که از صفحه‌خوان هم پنهان‌اند */
+const headingText = (h: Element) => {
+  const c = h.cloneNode(true) as Element;
+  c.querySelectorAll('[aria-hidden="true"]').forEach((x) => x.remove());
+  return c.textContent?.trim() ?? "";
+};
+
 /**
  * فهرست مطالب با دنبال کردن اسکرول: پیوندهای واقعی به headingهای container (پیش‌فرض main، با headings="h2, h3").
  * اگر بخش‌ها داخل جعبهٔ اسکرول‌شونده‌اند، scroll-root را selector آن بدهید
@@ -683,10 +700,10 @@ export class KashiToc extends HTMLBase {
           for (let i = 2; document.getElementById(id); i++) id = `${slugify(h.textContent ?? "")}-${i}`;
           h.id = id;
         }
-        return { id: h.id, label: h.textContent?.trim() ?? "", level: Math.min(3, Math.max(1, Number(h.tagName[1]) - base + 1)) };
+        return { id: h.id, label: headingText(h), level: Math.min(3, Math.max(1, Number(h.tagName[1]) - base + 1)) };
       });
   }
-  private offset = () => Number(this.getAttribute("offset")) || 0;
+  private gap = () => Number(this.getAttribute("offset")) || 0;
   private box = () => (this.getAttribute("scroll-root") ? document.querySelector<HTMLElement>(this.getAttribute("scroll-root")!) : null);
   private render() {
     const list = this.list ?? [];
@@ -696,8 +713,8 @@ export class KashiToc extends HTMLBase {
       this.innerHTML = "";
       return;
     }
-    const sticky = this.hasAttribute("sticky");
-    this.innerHTML = `<nav class="k-toc${sticky ? " k-toc--sticky" : ""}${this.hasAttribute("plain") ? " k-toc--plain" : ""}" aria-label="${esc(heading || T.label)}"${sticky && this.offset() ? ` style="--k-toc-top:${this.offset() + 16}px"` : ""}>${heading ? `<p class="k-toc__title" aria-hidden="true">${esc(heading)}</p>` : ""}<ul class="k-toc__list">${list
+    const sticky = bool(this, "sticky");
+    this.innerHTML = `<nav class="k-toc${sticky ? " k-toc--sticky" : ""}${this.hasAttribute("plain") ? " k-toc--plain" : ""}" aria-label="${esc(heading || T.label)}"${sticky && this.gap() ? ` style="--k-toc-top:${this.gap() + 16}px"` : ""}>${heading ? `<p class="k-toc__title" aria-hidden="true">${esc(heading)}</p>` : ""}<ul class="k-toc__list">${list
       .map((it) => `<li><a href="#${esc(it.id)}" class="k-toc__link" data-level="${it.level}"${it.id === this.active ? ' aria-current="location"' : ""}>${esc(it.label)}</a></li>`)
       .join("")}</ul></nav>`;
     this.querySelectorAll<HTMLAnchorElement>(".k-toc__link").forEach((a) =>
@@ -706,10 +723,10 @@ export class KashiToc extends HTMLBase {
         const el = document.getElementById(id);
         if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();
-        const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const reduce = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
         const b = this.box();
-        if (b) b.scrollTo({ top: el.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - this.offset(), behavior: reduce ? "auto" : "smooth" });
-        else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - this.offset(), behavior: reduce ? "auto" : "smooth" });
+        if (b) b.scrollTo({ top: el.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - this.gap(), behavior: reduce ? "auto" : "smooth" });
+        else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - this.gap(), behavior: reduce ? "auto" : "smooth" });
         if (!el.hasAttribute("tabindex")) el.setAttribute("tabindex", "-1");
         el.focus({ preventScroll: true });
         history.replaceState(null, "", `#${id}`);
@@ -732,7 +749,7 @@ export class KashiToc extends HTMLBase {
       const list = this.list ?? [];
       if (!list.length) return;
       const b = this.box();
-      const line = (b ? b.getBoundingClientRect().top : 0) + this.offset() + 8;
+      const line = (b ? b.getBoundingClientRect().top : 0) + this.gap() + 8;
       let cur: string | null = null;
       for (const it of list) {
         const el = document.getElementById(it.id);

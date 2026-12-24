@@ -189,6 +189,8 @@ export const component = {
   activity: { size: "10rem" },
   alert: { padding: { sm: d(0.75) } },
   appt: { "day-width": "4.75rem", "time-width": "5.25rem" },
+  // پخش‌کنندهٔ صدا: قطر دکمهٔ پخش و بلندی شکل موج
+  audio: { "play-size": "2.5rem", "wave-height": "2rem" },
   avatar: { size: { xs: "1.5rem", sm: "2rem", md: "2.5rem", lg: "3rem", xl: "3.5rem", "2xl": "4rem" } },
   badge: { padding: "0.625rem" },
   bankcard: { width: "21rem" },
@@ -244,6 +246,8 @@ export const component = {
   // md: نوار عادی؛ floating: نوار شناور
   navbar: { height: { md: "4rem", floating: "3.5rem" }, "max-width": { md: "80rem", floating: "64rem" } },
   notif: { height: "26rem" },
+  // چارت سازمانی: پهنای هر کارت، فاصلهٔ سطح‌ها و فاصلهٔ کارت‌های کنار هم
+  org: { "card-width": "12.5rem", "level-gap": "2rem", gap: "1rem" },
   otp: { size: { sm: "2.5rem", md: "3.25rem" } },
   pagination: { size: "2.5rem" },
   plate: { height: "3.5rem" },
@@ -256,6 +260,8 @@ export const component = {
   rte: { "max-height": "28rem" },
   // فاصلهٔ ریل کنترل بخش‌بندی و زبانه‌های segmented تا گزینه‌ها
   segmented: { inset: "3px" },
+  // کادر دوربین اسکنر بارکد
+  scanner: { height: "17rem" },
   sched: { height: "36rem" },
   sheet: { height: "50dvh" },
   // ارتفاع کادر امضا

@@ -206,7 +206,7 @@ test("استان‌ها: ۳۱ استان و هماهنگ با پیش‌شمار�
 });
 
 test("تعطیلات: نوروز، ۲۲ بهمن، جمعه و تعطیلی اضافه", () => {
-  assert.equal(P.getIranHoliday(P.toGregorian(1405, 1, 1)), "عید نوروز");
+  assert.equal(P.getIranHoliday(P.toGregorian(1405, 1, 1)), "عید نوروز، عید فطر");
   assert.equal(P.getIranHoliday(P.toGregorian(1405, 11, 22)), "پیروزی انقلاب اسلامی");
   assert.equal(P.getIranHoliday(new Date(2026, 9, 30)), "جمعه"); // جمعه ۸ آبان ۱۴۰۵
   assert.equal(P.getIranHoliday(new Date(2026, 9, 30), { friday: false }), null);
@@ -398,4 +398,32 @@ test("نام بانک و اپراتور به فارسی و انگلیسی", () =
   const op = P.getMobileOperator("0912");
   assert.equal(P.operatorName(op), "همراه اول");
   assert.equal(P.operatorName(op, "en"), "Hamrah-e Aval");
+});
+
+test("تعطیلات قمری: هر سال کامل است و روزها با فاصلهٔ واقعی ماه‌های قمری می‌خوانند", () => {
+  const H = P.IRAN_LUNAR_HOLIDAYS, at = (y, id) => Object.entries(H[y]).filter(([, v]) => v === id).map(([k]) => P.toGregorian(y, ...k.split("-").map(Number)));
+  assert.deepEqual(P.IRAN_LUNAR_HOLIDAY_YEARS, [1403, 1404, 1405, 1406]);
+  const all = P.IRAN_LUNAR_HOLIDAY_YEARS.flatMap((y) => Object.entries(H[y]).map(([k, id]) => ({ y, k, id, date: P.toGregorian(y, ...k.split("-").map(Number)) }))).sort((a, b) => a.date - b.date);
+  // «ماه-روز» قمری هر مناسبت؛ فاصلهٔ دو مناسبت پشت‌سرهم باید با ماه‌های ۲۹ یا ۳۰ روزه جور دربیاید
+  const L = { fitr: [10, 1], fitr2: [10, 2], sadegh: [10, 25], ghorban: [12, 10], ghadir: [12, 18], tasua: [1, 9], ashura: [1, 10], arbaeen: [2, 20], rehlat: [2, 28], askari: [3, 8], milad: [3, 17], zahra: [6, 3], aliBirth: [7, 13], mabas: [7, 27], mahdi: [8, 15], aliMartyr: [9, 21] };
+  const seq = all.filter((x) => x.id !== "reza"); // آخر صفر: ۲۹ یا ۳۰
+  for (let i = 1; i < seq.length; i++) {
+    const a = L[seq[i - 1].id], b = L[seq[i].id], months = (b[0] - a[0] + 12) % 12, gap = Math.round((seq[i].date - seq[i - 1].date) / 864e5), d = b[1] - a[1];
+    assert.ok(gap >= months * 29 + d && gap <= months * 30 + d, `${seq[i - 1].y} ${seq[i - 1].id} ← ${seq[i].id}: ${gap} روز`);
+  }
+  for (const y of P.IRAN_LUNAR_HOLIDAY_YEARS) for (const [k] of Object.entries(H[y])) { const [m, d] = k.split("-").map(Number); assert.ok(P.isValidJalaliDate(y, m, d), `${y}-${k}`); }
+  for (const id of [...Object.keys(L), "reza"]) for (const y of P.IRAN_LUNAR_HOLIDAY_YEARS) assert.ok(at(y, id).length >= 1, `${y}: ${id}`);
+  assert.equal(P.getIranHoliday(P.toGregorian(1405, 4, 4)), "عاشورای حسینی");
+  assert.equal(P.getIranHoliday(P.toGregorian(1405, 4, 4), { locale: "en" }), "Ashura");
+  assert.equal(P.getIranHoliday(P.toGregorian(1405, 3, 14)), "رحلت امام خمینی، عید غدیر خم");
+  assert.equal(P.getIranHoliday(P.toGregorian(1405, 4, 3), { lunar: false }), null);
+  assert.equal(P.getIranHoliday(P.toGregorian(1405, 4, 4), { extra: { "4-4": "جابه‌جا" } }), "جابه‌جا");
+});
+
+test("getIranHolidays: همهٔ تعطیلات سال به ترتیب، ۳۰ اسفند فقط در سال کبیسه", () => {
+  assert.equal(P.getIranHolidays(1405).length, 26);
+  assert.equal(P.getIranHolidays(1406).length, 27);
+  assert.equal(P.getIranHolidays(1403).at(-1).name, "تعطیل پایان سال");
+  assert.equal(P.getIranHolidays(1404).at(-1).name, "ملی شدن صنعت نفت");
+  assert.equal(P.getIranHolidays(1500).length, 10);
 });

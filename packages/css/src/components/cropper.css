@@ -34,7 +34,7 @@
   linear-gradient(to bottom, transparent calc(33.33% - 0.5px), rgb(255 255 255 / 0.5) 0 calc(33.33% + 0.5px), transparent 0 calc(66.66% - 0.5px), rgb(255 255 255 / 0.5) 0 calc(66.66% + 0.5px), transparent 0);
   transition: opacity var(--k-duration-normal); }
 .k-cropper__stage:active .k-cropper__grid, .k-cropper__stage:focus-visible .k-cropper__grid { opacity: 1; }
-.k-cropper__controls { display: flex; align-items: center; gap: var(--k-space-2); }
+.k-cropper__controls { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-space-2); }
 .k-cropper__zoom { flex: 1; min-inline-size: 0; }
 .k-cropper__btn { display: grid; place-items: center; flex-shrink: 0; inline-size: 2.25rem; block-size: 2.25rem; border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-md); background: var(--k-bg-elevated); color: var(--k-text-secondary); cursor: pointer; transition: background-color var(--k-duration-fast), scale var(--k-duration-fast) var(--k-ease-spring); }
 .k-cropper__btn svg { inline-size: 1.125rem; block-size: 1.125rem; }

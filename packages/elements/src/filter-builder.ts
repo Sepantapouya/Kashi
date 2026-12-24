@@ -34,6 +34,7 @@ function findGroup(g: FilterGroup, id: string): FilterGroup | null {
  * رویداد kashi-change پس از هر تغییر، با detail: { value, summary }.
  */
 export class KashiFilterBuilder extends HTMLBase {
+  static on = ["summary"];
   static observedAttributes = ["fields", "value", "name", "max-depth", "summary", "symbols", "disabled", "aria-label"];
   private fieldList: FilterField[] | null = null;
   private group: FilterGroup = emptyFilter();

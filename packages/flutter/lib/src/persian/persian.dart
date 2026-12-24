@@ -160,20 +160,30 @@ DateTime? parseJalali(String text) {
   return isValidJalaliDate(jy, jm, jd) ? toGregorian(jy, jm, jd) : null;
 }
 
-/// Fixed official holidays of the solar calendar, keyed `month-day`. Lunar holidays move every year:
-/// pass them through `extra` (keys `month-day` Jalali, or `yyyy-mm-dd` Gregorian).
+/// Fixed official holidays of the solar calendar, keyed `month-day`. Lunar holidays move every year: see [iranLunarHolidays].
 const iranFixedHolidays = {
   '1-1': 'عید نوروز', '1-2': 'عید نوروز', '1-3': 'عید نوروز', '1-4': 'عید نوروز', '1-12': 'روز جمهوری اسلامی', '1-13': 'روز طبیعت',
-  '3-14': 'رحلت امام خمینی', '3-15': 'قیام ۱۵ خرداد', '11-22': 'پیروزی انقلاب اسلامی', '12-29': 'ملی شدن صنعت نفت',
+  '3-14': 'رحلت امام خمینی', '3-15': 'قیام ۱۵ خرداد', '11-22': 'پیروزی انقلاب اسلامی', '12-29': 'ملی شدن صنعت نفت', '12-30': 'تعطیل پایان سال',
 };
 
-/// The holiday's name, `'جمعه'` for Fridays, or null.
-String? iranHoliday(DateTime date, {Map<String, String> extra = const {}, bool friday = true}) {
+/// Official lunar holidays per Jalali year, from that year's published calendar (they depend on moon sighting, so they
+/// cannot be computed): year → `month-day` → name. If a sighting moves a day, pass that day through `extra`.
+const iranLunarHolidays = <int, Map<String, String>>{
+  1403: {'1-13': 'شهادت امام علی', '1-22': 'عید فطر', '1-23': 'تعطیل به مناسبت عید فطر', '2-15': 'شهادت امام جعفر صادق', '3-28': 'عید قربان', '4-5': 'عید غدیر خم', '4-25': 'تاسوعای حسینی', '4-26': 'عاشورای حسینی', '6-4': 'اربعین حسینی', '6-12': 'رحلت رسول اکرم و شهادت امام حسن مجتبی', '6-14': 'شهادت امام رضا', '6-22': 'شهادت امام حسن عسکری', '6-31': 'ولادت رسول اکرم و امام جعفر صادق', '9-15': 'شهادت حضرت فاطمهٔ زهرا', '10-25': 'ولادت امام علی و روز پدر', '11-9': 'مبعث رسول اکرم', '11-26': 'ولادت حضرت قائم'},
+  1404: {'1-2': 'شهادت امام علی', '1-11': 'عید فطر', '1-12': 'تعطیل به مناسبت عید فطر', '2-4': 'شهادت امام جعفر صادق', '3-16': 'عید قربان', '3-24': 'عید غدیر خم', '4-14': 'تاسوعای حسینی', '4-15': 'عاشورای حسینی', '5-23': 'اربعین حسینی', '5-31': 'رحلت رسول اکرم و شهادت امام حسن مجتبی', '6-2': 'شهادت امام رضا', '6-10': 'شهادت امام حسن عسکری', '6-19': 'ولادت رسول اکرم و امام جعفر صادق', '9-3': 'شهادت حضرت فاطمهٔ زهرا', '10-13': 'ولادت امام علی و روز پدر', '10-27': 'مبعث رسول اکرم', '11-15': 'ولادت حضرت قائم', '12-20': 'شهادت امام علی'},
+  1405: {'1-1': 'عید فطر', '1-2': 'تعطیل به مناسبت عید فطر', '1-25': 'شهادت امام جعفر صادق', '3-6': 'عید قربان', '3-14': 'عید غدیر خم', '4-3': 'تاسوعای حسینی', '4-4': 'عاشورای حسینی', '5-13': 'اربعین حسینی', '5-21': 'رحلت رسول اکرم و شهادت امام حسن مجتبی', '5-22': 'شهادت امام رضا', '5-30': 'شهادت امام حسن عسکری', '6-8': 'ولادت رسول اکرم و امام جعفر صادق', '8-22': 'شهادت حضرت فاطمهٔ زهرا', '10-2': 'ولادت امام علی و روز پدر', '10-16': 'مبعث رسول اکرم', '11-4': 'ولادت حضرت قائم', '12-9': 'شهادت امام علی', '12-19': 'عید فطر', '12-20': 'تعطیل به مناسبت عید فطر'},
+  1406: {'1-14': 'شهادت امام جعفر صادق', '2-27': 'عید قربان', '3-4': 'عید غدیر خم', '3-24': 'تاسوعای حسینی', '3-25': 'عاشورای حسینی', '5-3': 'اربعین حسینی', '5-11': 'رحلت رسول اکرم و شهادت امام حسن مجتبی', '5-12': 'شهادت امام رضا', '5-20': 'شهادت امام حسن عسکری', '5-29': 'ولادت رسول اکرم و امام جعفر صادق', '8-11': 'شهادت حضرت فاطمهٔ زهرا', '9-21': 'ولادت امام علی و روز پدر', '10-5': 'مبعث رسول اکرم', '10-23': 'ولادت حضرت قائم', '11-28': 'شهادت امام علی', '12-8': 'عید فطر', '12-9': 'تعطیل به مناسبت عید فطر'},
+};
+
+/// The holiday's name (both names when two fall on one day), `'جمعه'` for Fridays, or null.
+/// [extra] wins over everything: keys `month-day` Jalali, or `yyyy-mm-dd` Gregorian.
+String? iranHoliday(DateTime date, {Map<String, String> extra = const {}, bool friday = true, bool lunar = true}) {
   // outside the calendar, such as the `0001-01-01` some servers send for "no date": no holiday, not an exception
   if (date.year < 562 || date.year > 3797) return null;
   final j = toJalali(date);
   final iso = '${date.year}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}';
-  return extra[iso] ?? extra['${j.month}-${j.day}'] ?? iranFixedHolidays['${j.month}-${j.day}'] ?? (friday && jalaliWeekday(date) == 6 ? 'جمعه' : null);
+  final md = '${j.month}-${j.day}', names = [iranFixedHolidays[md], if (lunar) iranLunarHolidays[j.year]?[md]].whereType<String>().join('، ');
+  return extra[iso] ?? extra[md] ?? (names.isEmpty ? null : names) ?? (friday && jalaliWeekday(date) == 6 ? 'جمعه' : null);
 }
 
 // ---------------------------------------------------------------- national ID

@@ -105,7 +105,7 @@ export class KashiMultiSelect extends HTMLBase {
     this.listbox.addEventListener("pointerdown", (e) => e.preventDefault());
     this.listbox.addEventListener("click", (e) => {
       const li = (e.target as Element).closest<HTMLElement>('[role="option"]');
-      if (li) this.toggle(this.filtered()[Number(li.dataset.i)]);
+      if (li?.dataset.i) this.toggle(this.filtered()[Number(li.dataset.i)]);
     });
     this.paint();
   }
@@ -216,7 +216,7 @@ export class KashiMultiSelect extends HTMLBase {
           const on = this.chosen.includes(o.value);
           return `<li id="${this.key}-list-${i}" data-i="${i}" role="option" aria-selected="${on}"${o.disabled || (!on && full) ? ' aria-disabled="true"' : ""}${i === this.active ? " data-active" : ""} class="k-option k-option--check"><span class="k-multiselect__box" aria-hidden="true">${on ? CHECK : ""}</span><span class="k-option__body"><span>${mark(o.label)}</span>${o.description ? `<span class="k-option__desc">${esc(o.description)}</span>` : ""}</span></li>`;
         }).join("")
-      : `<li class="k-listbox__empty" role="presentation">${esc(msg().common.noResults)}</li>`;
+      : `<li class="k-listbox__empty" role="option" aria-disabled="true" aria-selected="false">${esc(msg().common.noResults)}</li>`;
     const act = this.active >= 0 ? this.listbox.querySelector<HTMLElement>(`[data-i="${this.active}"]`) : null;
     if (act) {
       this.input.setAttribute("aria-activedescendant", act.id);
@@ -528,7 +528,8 @@ export class KashiPersianTextarea extends TextField {
       const r = this.result();
       if (bool(this, "fix-on-blur") && r.count) this.replace(r.text);
     });
-    this.addEventListener("click", (e) => {
+    // روی خود فیلد، نه عنصر: فیلد با هر ویژگی تازه از نو ساخته می‌شود و شنونده نباید روی هم جمع شود
+    this.querySelector(":scope > .k-field")!.addEventListener("click", (e) => {
       if ((e.target as Element).closest("[data-fix]")) this.replace(this.result().text);
     });
   }
@@ -554,7 +555,8 @@ export class KashiKeyboardFix extends TextField {
   }
   protected render() {
     super.render();
-    this.addEventListener("click", (e) => {
+    // روی خود فیلد، نه عنصر: فیلد با هر ویژگی تازه از نو ساخته می‌شود و شنونده نباید روی هم جمع شود
+    this.querySelector(":scope > .k-field")!.addEventListener("click", (e) => {
       if ((e.target as Element).closest("[data-fix]")) this.replace(fixKeyboardLayout(this.text));
     });
   }
@@ -882,9 +884,11 @@ export class KashiPlateInput extends HTMLBase {
   }
 
   private closeList(focusButton = true) {
-    if (!this.list) return;
-    this.list.remove();
+    const list = this.list;
+    if (!list) return;
+    // اول خالی شود: Chrome با برداشتن عنصرِ فوکوس‌دار focusout می‌فرستد و همین تابع دوباره صدا می‌خورد
     this.list = null;
+    list.remove();
     document.removeEventListener("pointerdown", this.onOutside);
     const btn = this.querySelector<HTMLButtonElement>(".k-plate__letter");
     btn?.setAttribute("aria-expanded", "false");
@@ -926,6 +930,7 @@ const PENCIL = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strok
  */
 export class KashiInlineEdit extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["value", "label", "placeholder"];
   private text = "";
   private editing = false;

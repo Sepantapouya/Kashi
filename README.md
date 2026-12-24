@@ -134,7 +134,7 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 | **تاریخ و زمان شمسی** | Calendar · DatePicker · DateRangePicker (سال مالی و فصل) · MonthPicker · TimeInput · TimePicker · TimeClock · AppointmentPicker · BusinessHours · WeekdayPicker · Scheduler · DateTile · Countdown · RelativeTime · ActivityHeatmap |
 | **بانکی و مالی** | Money · BankCard · Invoice (فاکتور رسمی و پیش‌فاکتور) · PaymentReceipt |
 | **نقشه و نشانی** | IranMap · AddressForm · ProvinceSelect · CitySelect |
-| **نمایش داده** | DataTable (ستون ثابت، ویرایش داخل خانه، خروجی اکسل) · VirtualList · InfiniteScroll · StatCard · StatGrid · Timeline · TreeView · Meter · Progress · BarChart · LineChart · PieChart · BarList · ProportionBar · Sparkline · Carousel · Gallery · Lightbox · QRCode · Badge · Avatar · Card · Accordion · Kbd · Divider · Skeleton · DescriptionList · FilterBuilder |
+| **نمایش داده** | DataTable (ستون ثابت، ویرایش داخل خانه، خروجی اکسل، گروه‌بندی) · PivotTable · DataImport (ورود از اکسل) · OrgChart · Barcode · BarcodeScanner · AudioPlayer · AudioRecorder · VirtualList · InfiniteScroll · StatCard · StatGrid · Timeline · TreeView · Meter · Progress · BarChart · LineChart · PieChart · BarList · ProportionBar · Sparkline · Carousel · Gallery · Lightbox · QRCode · Badge · Avatar · Card · Accordion · Kbd · Divider · Skeleton · DescriptionList · FilterBuilder |
 | **گفتگو و هوش مصنوعی** | ChatThread · ChatMessage · TypingIndicator · ChatComposer · StreamingText · CodeBlock |
 | **کار و همکاری** | Kanban · Gantt (گانت شمسی) · SortableList · RichTextEditor · NotificationCenter · Splitter |
 | **ناوبری** | Navbar · SideNav · Tabs · Breadcrumb · Pagination · Stepper · DropdownMenu · ContextMenu · CommandPalette · Tour |

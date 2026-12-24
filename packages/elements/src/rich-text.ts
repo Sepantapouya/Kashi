@@ -75,6 +75,7 @@ const q = (c: string) => {
  */
 export class KashiRichText extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["label", "aria-label", "placeholder", "tools", "min-height", "show-count", "name", "hint", "error", "disabled", "value"];
   private root: HTMLDivElement | null = null;
   private area!: HTMLDivElement;

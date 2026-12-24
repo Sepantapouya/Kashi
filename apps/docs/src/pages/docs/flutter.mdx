@@ -136,6 +136,8 @@ JalaliWheelPicker(value: date, onChanged: (d) => setState(() => date = d));     
 KashiTimeWheelPicker(value: time, step: 5, onChanged: (t) => setState(() => time = t));
 KashiGauge(label: 'امتیاز اعتباری', value: 640, max: 900, warning: 500, critical: 350);
 KashiActivityRings(rings: const [KashiActivityRing('قدم', value: 6200, max: 8000), KashiActivityRing('آب', value: 5, max: 8)]);
+KashiBarcode('626000000001', format: KashiBarcodeFormat.ean13);                          // بدون بستهٔ دیگر
+KashiOrgChart(items: company, selected: id, onSelect: (node) => open(node));
 KashiSplitButton(label: 'انتشار', onPressed: publish, items: [KashiMenuItem('زمان‌بندی انتشار', onSelected: schedule)]);
 KashiPersona(name: 'عطیه عبائیان', secondary: 'مدیر محصول', status: KashiAvatarStatus.online);
 KashiInfoLabel('نرخ سود', info: 'سالانه حساب می‌شود.');
@@ -213,7 +215,7 @@ JalaliDateField(label: 'تاریخ تولد', onChanged: (DateTime? d) {});
 
 final d = await showJalaliDatePicker(context,
     initialDate: DateTime.now(),
-    holidays: {'2026-03-20': 'تعطیل رسمی'}); // تعطیلات قمری هر سال جابه‌جا می‌شوند؛ خودتان بدهید
+    holidays: {'2026-12-27': 'تعطیلی شرکت'}); // تعطیلات رسمی شمسی و قمری خودشان هستند
 
 JalaliCalendar(selected: d, onSelected: (day) {});
 ```

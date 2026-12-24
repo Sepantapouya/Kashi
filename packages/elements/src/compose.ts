@@ -3,7 +3,7 @@ import {
   persianFilter, searchEmoji, toGregorian, toISODate, toJalali, type EmojiCategory, type EmojiItem,
 } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
-import { jsonAttr, toList } from "./parts.js";
+import { jsonAttr, templateNodes, toList } from "./parts.js";
 
 // ---------- Mention ----------
 
@@ -483,8 +483,8 @@ export class KashiEventCalendar extends HTMLBase {
     this.data = toList(v);
     if (this.built) this.render();
   }
-  private now = () => parseWhen(this.getAttribute("now") ?? undefined) ?? new Date();
-  private current = () => sod(this.cursor ?? parseWhen(this.getAttribute("date") ?? undefined) ?? this.now());
+  private clock = () => parseWhen(this.getAttribute("now") ?? undefined) ?? new Date();
+  private current = () => sod(this.cursor ?? parseWhen(this.getAttribute("date") ?? undefined) ?? this.clock());
   private setCursor(d: Date) {
     this.cursor = sod(d);
     emit(this, "kashi-date-change", { date: this.cursor, value: toISODate(this.cursor) });
@@ -499,7 +499,7 @@ export class KashiEventCalendar extends HTMLBase {
     const n = (v: number | string) => num(this, v);
     const view = this.getAttribute("view") === "week" ? "week" : "month";
     const date = this.current();
-    const now = this.now();
+    const now = this.clock();
     const j = toJalali(date);
     const focus = this.focusDay && (view === "week" || toJalali(this.focusDay).jm === j.jm) ? this.focusDay : date;
     const holidays = bool(this, "holidays", true);
@@ -643,8 +643,8 @@ export class KashiDiffViewer extends HTMLBase {
       if (!this.isConnected) return;
       const ta = this.querySelector<HTMLTemplateElement>(":scope > template[data-before]");
       const tb = this.querySelector<HTMLTemplateElement>(":scope > template[data-after]");
-      if (ta) this.a = ta.content.textContent?.replace(/^\n/, "") ?? "";
-      if (tb) this.b = tb.content.textContent?.replace(/^\n/, "") ?? "";
+      if (ta) this.a = templateNodes(ta).textContent?.replace(/^\n/, "") ?? "";
+      if (tb) this.b = templateNodes(tb).textContent?.replace(/^\n/, "") ?? "";
       this.built = true;
       this.render();
     });
@@ -753,6 +753,7 @@ export class KashiJsonViewer extends HTMLBase {
   }
   attributeChangedCallback(name: string) {
     if (name === "json" && this.built && !this.hasData) this.parse(this.getAttribute("json") ?? "");
+    if (this.built && /^(expand-depth|root-name)$/.test(name)) this.resetOpen();
     if (this.built) this.render();
   }
   get data() {

@@ -1,7 +1,7 @@
 // رابط گفتگو و دستیار هوش مصنوعی: ظرف گفتگو، حباب پیام، «در حال نوشتن»، کادر نوشتن، متن کلمه‌به‌کلمه و نمایش کد.
 import { formatRelative } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, lang, localeDigits, msg, num, uid } from "./base.js";
-import { copyText, icon, numAttr, reduced, takeSlot, toDate, unslotted } from "./parts.js";
+import { copyText, icon, numAttr, reduced, takeSlot, templateNodes, toDate, unslotted } from "./parts.js";
 import { toFaDigits } from "@kashi-ui/persian";
 
 const ARROW_DOWN = icon('<path d="M10 4v12m0 0-4.5-4.5M10 16l4.5-4.5"/>', 1.9);
@@ -13,6 +13,7 @@ const ARROW_DOWN = icon('<path d="M10 4v12m0 0-4.5-4.5M10 16l4.5-4.5"/>', 1.9);
  */
 export class KashiChat extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["label", "auto-scroll"];
   private scroller: HTMLDivElement | null = null;
   private jump!: HTMLButtonElement;
@@ -110,6 +111,7 @@ const ISO = /^\d{4}-\d{2}-\d{2}T/;
  */
 export class KashiChatMessage extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["from", "name", "time", "status", "edited", "copyable", "copy-text", "retry", "feedback", "rated"];
   private box: HTMLDivElement | null = null;
   private bubble!: HTMLDivElement;
@@ -600,12 +602,12 @@ export class KashiCodeBlock extends HTMLBase {
       if (!this.fig) {
         if (this.source === null && !this.hasAttribute("code")) {
           const t = this.querySelector("template");
-          this.source = (t ? t.innerHTML : this.querySelector("pre, code")?.textContent ?? this.textContent ?? "").replace(/^\n/, "");
+          this.source = (t ? (templateNodes(t) === t ? t.textContent! : t.innerHTML) : this.querySelector("pre, code")?.textContent ?? this.textContent ?? "").replace(/^\n/, "");
           // تورفتگی مشترک خط‌ها (از HTML صفحه) برداشته می‌شود
           const lines = this.source.split("\n");
           const indent = Math.min(...lines.filter((l) => l.trim()).map((l) => l.match(/^\s*/)![0].length));
           if (indent > 0 && Number.isFinite(indent)) this.source = lines.map((l) => l.slice(indent)).join("\n");
-          if (t) this.source = this.source.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+          if (t && templateNodes(t) !== t) this.source = this.source.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
         }
         this.wrapped = bool(this, "wrap");
         this.fig = document.createElement("figure");

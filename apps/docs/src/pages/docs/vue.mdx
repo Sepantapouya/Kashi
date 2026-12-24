@@ -49,6 +49,19 @@ const open = ref(false);
 - **رویدادها:** همان رویدادهای `kashi-*`؛ `@kashi-change`، `@kashi-select`، `@kashi-sort`. جزئیات در `$event.detail` است.
 - **دسترسی به خود عنصر:** با `ref` روی کامپوننت، `el` همان عنصر `kashi-*` است: `picker.value.el.focus()`.
 
+## فرزندان و دادهٔ سرور
+
+گزینه‌ها، زبانه‌ها، ردیف‌ها و موردهای فهرست را با `v-for` و `v-if` بگذارید. هر وقت داده برسد یا عوض شود، عنصر هم به‌روز می‌شود و انتخاب کاربر و فوکوس می‌ماند:
+
+```vue
+<KashiSelect v-model="city" label="شهر">
+  <option v-for="c in cities" :key="c.id" :value="c.id">{{ c.name }}</option>
+</KashiSelect>
+```
+
+- **ویژگی‌های روشن:** ویژگی‌ای که پیش‌فرضش روشن است با `:words="false"` خاموش می‌شود.
+- **کد و متن چندخطی:** Vue فاصله و خط تازه را در قالب فشرده می‌کند؛ در `KashiCodeBlock` و `KashiDiffViewer` متن را با `:code` یا `:newText` و `:oldText` بدهید، نه با `<template>`.
+
 ## v-model
 
 | کامپوننت | v-model به | به‌روز می‌شود پس از |
@@ -61,7 +74,7 @@ const open = ref(false);
 
 ## Nuxt
 
-کامپوننت‌ها در رندر سرور هم کار می‌کنند: HTML با ویژگی‌ها روی سرور ساخته می‌شود و عنصر در مرورگر فعال می‌شود. فقط فایل CSS را در `nuxt.config.ts` اضافه کنید:
+کامپوننت‌ها در رندر سرور هم کار می‌کنند: HTML با ویژگی‌ها روی سرور ساخته می‌شود و عنصر پس از hydration در مرورگر فعال می‌شود، بدون هشدار «Hydration node mismatch». فقط فایل CSS را در `nuxt.config.ts` اضافه کنید:
 
 ```ts
 export default defineNuxtConfig({ css: ["@kashi-ui/css"] });

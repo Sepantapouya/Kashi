@@ -1,5 +1,5 @@
-import { toList } from "./parts.js";
-import { formatNumber, normalizePersian, parseNumber, toFaDigits, toXlsx, type XlsxCell } from "@kashi-ui/persian";
+import { saveXlsx, toList } from "./parts.js";
+import { aggregate, formatNumber, groupRows, normalizePersian, parseNumber, toFaDigits, type PivotAggregate, type XlsxCell } from "@kashi-ui/persian";
 import { afterParse, bool, define, digitsOf, emit, esc, HTMLBase, msg, num, uid } from "./base.js";
 import { cellNumber } from "./controls.js";
 
@@ -14,6 +14,8 @@ export interface TableColumn {
   pin?: "start" | "end";
   /** ویرایش داخل خانه (رویداد kashi-cell-edit) */
   editable?: boolean;
+  /** جمع این ستون در ردیف هر گروه (با group-by)؛ در جدول HTML ویژگی data-aggregate روی th */
+  aggregate?: PivotAggregate;
 }
 
 const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCase();
@@ -23,11 +25,13 @@ const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCa
  * رویداد kashi-cell-edit) و خروجی اکسل (ویژگی exportable، با تاریخ شمسی و برگهٔ راست‌به‌چپ). دو راه:
  * ۱) یک <table> معمولی داخلش بگذارید: ستون‌های th[data-sort] مرتب‌شدنی‌اند (data-numeric برای عدد) و tr[data-id] شناسهٔ ردیف است.
  * ۲) یا با JavaScript: element.columns = [...] و element.rows = [...].
+ * group-by="کلید ستون" ردیف‌ها را زیر گروه‌های بازشدنی می‌برد (در جدول HTML، data-key یا نوشتهٔ سرستون)؛ groups-collapsed گروه‌ها را بسته شروع می‌کند.
  * بدون JavaScript همان جدول معمولی با ظاهر کاشی دیده می‌شود.
  */
 export class KashiDataTable extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["selectable", "searchable", "compact", "striped", "sticky-header", "caption", "name", "exportable", "export-name"];
+  static live = true;
+  static observedAttributes = ["selectable", "searchable", "compact", "striped", "sticky-header", "caption", "name", "exportable", "export-name", "group-by", "groups-collapsed"];
   private ro: ResizeObserver | null = null;
   private live: HTMLElement | null = null;
   private cols: TableColumn[] | null = null;
@@ -35,15 +39,38 @@ export class KashiDataTable extends HTMLBase {
   private table: HTMLTableElement | null = null;
   private sort: { index: number; dir: "ascending" | "descending" } | null = null;
   private query = "";
+  /** گروه‌هایی که برخلاف حالت آغازین‌اند */
+  private flipped = new Set<string>();
   private key = uid("kashi-table");
   /** شناسهٔ ردیف در حالت JavaScript @default row.id */
   getRowId: (row: Record<string, unknown>) => string = (r) => String(r.id ?? "");
 
+  /** پس از setLocale؛ ستون انتخاب با زبان تازه ساخته می‌شود و ردیف‌های انتخاب‌شده می‌مانند */
+  relocale() {
+    const M = msg().table;
+    this.headRow()?.querySelector(".k-table__check input")?.setAttribute("aria-label", M.selectAll);
+    const search = this.querySelector(":scope > .k-table-search input");
+    for (const a of ["placeholder", "aria-label"]) search?.setAttribute(a, M.search);
+    const hint = this.querySelector(`#${this.key}-edit-hint`);
+    if (hint) hint.textContent = M.editHint;
+    this.querySelector(".k-table__export")?.remove();
+    this.connectedCallback();
+  }
   connectedCallback() {
     afterParse(() => this.isConnected && this.setup());
   }
   attributeChangedCallback(_n: string, old: string | null, next: string | null) {
     if (this.table && old !== next) this.setup();
+  }
+  /**
+   * ردیف‌ها و سرستون‌هایی که پس از ساخته شدن می‌رسند یا عوض می‌شوند (v-for، {#each} و htmx روی دادهٔ سرور) هم چک‌باکس، دکمهٔ
+   * مرتب‌سازی و گروه می‌گیرند. تغییرهای خود عنصر با takeRecords کنار گذاشته می‌شوند.
+   */
+  private watch: MutationObserver | null = null;
+  private observe() {
+    if (this.watch || typeof MutationObserver === "undefined") return;
+    this.watch = new MutationObserver(() => { if (!(this.cols && this.data) && !this.querySelector(".k-table__editor")) this.setup(); });
+    this.watch.observe(this, { childList: true, subtree: true, characterData: true });
   }
 
   /** ستون‌ها در حالت JavaScript */
@@ -70,7 +97,7 @@ export class KashiDataTable extends HTMLBase {
   private setup() {
     if (this.cols && this.data) this.buildFromData();
     let table = this.querySelector<HTMLTableElement>(":scope table");
-    if (!table) return;
+    if (!table) return this.observe();
     const wrap = table.closest(".k-table-wrap") ?? this.wrap(table);
     wrap.className = `k-table-wrap${bool(this, "sticky-header") ? " k-table-wrap--sticky" : ""}`;
     table.classList.add("k-table");
@@ -89,11 +116,15 @@ export class KashiDataTable extends HTMLBase {
     this.pins();
     this.editing();
     this.exportButton();
+    this.observe();
+    this.watch?.takeRecords();
   }
 
   disconnectedCallback() {
     this.ro?.disconnect();
     this.ro = null;
+    this.watch?.disconnect();
+    this.watch = null;
   }
 
   // ---------- ستون ثابت
@@ -114,7 +145,7 @@ export class KashiDataTable extends HTMLBase {
       for (let i = cells.length - 1; i >= 0; i--) if (side(i) === "end") { off.set(i, acc); acc += cells[i].offsetWidth; }
       const lastStart = Math.max(-1, ...[...off.keys()].filter((i) => side(i) === "start"));
       const firstEnd = Math.min(cells.length, ...[...off.keys()].filter((i) => side(i) === "end"));
-      for (const tr of [this.headRow()!, ...this.bodyRows()]) {
+      for (const tr of [this.headRow()!, ...this.groupRowsEls(), ...this.bodyRows()]) {
         [...tr.children].forEach((cell, i) => {
           const el = cell as HTMLElement;
           const s = side(i);
@@ -195,6 +226,7 @@ export class KashiDataTable extends HTMLBase {
         emit(this, "kashi-cell-edit", { id: tr.dataset.id, column: th.dataset.key ?? this.dataIndex([...th.parentElement!.children].indexOf(th)), value });
       }
       box.focus();
+      this.watch?.takeRecords();
     };
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); finish(true); }
@@ -229,14 +261,7 @@ export class KashiDataTable extends HTMLBase {
       const text = td?.dataset.value ?? td?.textContent?.trim() ?? "";
       return ths[i].hasAttribute("data-numeric") ? cellNumber(text) : text;
     }));
-    const bytes = toXlsx(header, rows);
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(new Blob([bytes as BlobPart], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
-    a.download = fileName.endsWith(".xlsx") ? fileName : `${fileName}.xlsx`;
-    document.body.append(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    saveXlsx(fileName, header, rows);
   }
 
   private wrap(table: HTMLTableElement) {
@@ -250,9 +275,9 @@ export class KashiDataTable extends HTMLBase {
 
   private buildFromData() {
     const cols = this.cols!;
-    const caption = this.getAttribute("caption") ?? "";
+    const caption = this.getAttribute("caption") ?? "", by = this.getAttribute("group-by");
     const cell = (c: TableColumn, r: Record<string, unknown>) => (c.format ? c.format(r[c.key], r) : String(r[c.key] ?? ""));
-    const html = `<table>${caption ? `<caption><span class="k-table__caption-title">${esc(caption)}</span></caption>` : ""}<thead><tr>${cols.map((c) => `<th scope="col" data-key="${esc(c.key)}"${c.sortable ? " data-sort" : ""}${c.numeric ? " data-numeric" : ""}${c.pin ? ` data-pin="${c.pin}"` : ""}${c.editable ? " data-editable" : ""}>${esc(c.header ?? c.key)}</th>`).join("")}</tr></thead><tbody>${this.data!.map((r) => `<tr data-id="${esc(this.getRowId(r))}">${cols.map((c) => `<td>${esc(cell(c, r))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+    const html = `<table>${caption ? `<caption><span class="k-table__caption-title">${esc(caption)}</span></caption>` : ""}<thead><tr>${cols.map((c) => `<th scope="col" data-key="${esc(c.key)}"${c.sortable ? " data-sort" : ""}${c.numeric ? " data-numeric" : ""}${c.pin ? ` data-pin="${c.pin}"` : ""}${c.editable ? " data-editable" : ""}${c.aggregate ? ` data-aggregate="${esc(c.aggregate)}"` : ""}>${esc(c.header ?? c.key)}</th>`).join("")}</tr></thead><tbody>${this.data!.map((r) => `<tr data-id="${esc(this.getRowId(r))}"${by ? ` data-group="${esc(r[by])}"` : ""}>${cols.map((c) => `<td${c.aggregate && r[c.key] != null ? ` data-value="${esc(r[c.key])}"` : ""}>${esc(cell(c, r))}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
     this.querySelector(":scope > .k-table-wrap, :scope > table")?.remove();
     this.insertAdjacentHTML("beforeend", html);
   }
@@ -301,13 +326,17 @@ export class KashiDataTable extends HTMLBase {
   }
 
   private headRow() {
-    return this.table!.querySelector<HTMLTableRowElement>(":scope > thead > tr");
+    return this.table?.querySelector<HTMLTableRowElement>(":scope > thead > tr") ?? null;
   }
   private headCells() {
     return [...(this.headRow()?.children ?? [])] as HTMLTableCellElement[];
   }
   private bodyRows() {
-    return [...this.table!.querySelectorAll<HTMLTableRowElement>(":scope > tbody > tr")];
+    return [...this.table!.querySelectorAll<HTMLTableRowElement>(":scope > tbody > tr:not(.k-table__group)")];
+  }
+
+  private groupRowsEls() {
+    return [...this.table!.querySelectorAll<HTMLTableRowElement>(":scope > tbody > .k-table__group")];
   }
 
   /** شمارهٔ ستون بدون ستون چک‌باکس */
@@ -323,7 +352,8 @@ export class KashiDataTable extends HTMLBase {
     const rows = this.bodyRows();
     rows.forEach((tr, i) => {
       tr.dataset.id ||= String(i + 1);
-      tr.dataset.order ||= String(i);
+      // بدون مرتب‌سازی، ترتیب صفحه همان ترتیب داده است؛ ردیف تازه می‌تواند میانهٔ جدول بیاید
+      if (!this.sort || !tr.dataset.order) tr.dataset.order = String(i);
       const cell = tr.querySelector(".k-table__check");
       if (selectable && !cell) {
         const td = document.createElement("td");
@@ -336,6 +366,9 @@ export class KashiDataTable extends HTMLBase {
           this.setRow(tr, (e.target as HTMLInputElement).checked);
           this.selectionChanged();
         });
+      } else if (selectable && cell) {
+        const label = tr.children[1]?.textContent?.trim();
+        cell.querySelector("input")?.setAttribute("aria-label", label ? msg().table.selectNamed(label) : msg().table.selectRow);
       } else if (!selectable && cell) {
         cell.remove();
         tr.removeAttribute("aria-selected");
@@ -359,13 +392,19 @@ export class KashiDataTable extends HTMLBase {
       all.indeterminate = on > 0 && on < rows.length;
     }
     const name = this.getAttribute("name");
+    for (const g of this.groupRowsEls()) {
+      const box = g.querySelector<HTMLInputElement>(".k-table__check input"), mine = this.members.get(g) ?? [];
+      const picked = mine.filter((tr) => tr.getAttribute("aria-selected") === "true").length;
+      if (box) { box.checked = picked > 0 && picked === mine.length; box.indeterminate = picked > 0 && picked < mine.length; }
+    }
     this.querySelectorAll(":scope > input[type=hidden]").forEach((el) => el.remove());
     if (name) for (const id of this.selected) this.insertAdjacentHTML("beforeend", `<input type="hidden" name="${esc(name)}" value="${esc(id)}">`);
     if (fire) emit(this, "kashi-change", { selected: this.selected });
   }
 
   private visibleRows() {
-    return this.bodyRows().filter((tr) => !tr.hidden && !tr.classList.contains("k-table__empty"));
+    // ردیف‌های گروه بسته هم جزو جدول‌اند: در انتخاب همه و خروجی اکسل می‌آیند
+    return this.bodyRows().filter((tr) => (!tr.hidden || tr.hasAttribute("data-collapsed")) && !tr.classList.contains("k-table__empty"));
   }
 
   private searchBox() {
@@ -386,11 +425,47 @@ export class KashiDataTable extends HTMLBase {
     });
   }
 
+  private members = new WeakMap<Element, HTMLTableRowElement[]>();
+  /** ردیف‌های دیدنی را زیر گروه‌ها می‌برد؛ جمع هر گروه از همان ردیف‌هاست */
+  private group(body: HTMLElement, rows: HTMLTableRowElement[]) {
+    this.groupRowsEls().forEach((g) => g.remove());
+    const by = this.getAttribute("group-by");
+    if (!by) return;
+    const ths = this.headCells(), G = msg().group, closed = bool(this, "groups-collapsed");
+    const at = ths.findIndex((th) => th.dataset.key === by || th.textContent?.trim() === by);
+    const text = (tr: Element, i: number) => { const td = tr.children[i] as HTMLElement | undefined; return td?.dataset.value ?? td?.textContent?.trim() ?? ""; };
+    const first = this.offset();
+    for (const g of groupRows(rows, { key: by, value: (tr) => tr.dataset.group ?? (at >= 0 ? text(tr, at) : "") })) {
+      const name = g.key || G.empty, row = document.createElement("tr");
+      row.className = "k-table__group";
+      row.innerHTML = ths.map((th, i) => {
+        if (i < first) return `<td class="k-table__check"><input type="checkbox" class="k-checkbox" aria-label="${esc(msg().table.selectNamed(name))}"></td>`;
+        if (i === first) return `<th scope="row" class="k-table__group-name"><button type="button" class="k-group-toggle"><svg class="k-group-toggle__icon" viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg>${esc(name)}<span class="k-table__group-count">${esc(G.count(num(this, g.rows.length)))}</span></button></th>`;
+        const kind = th.dataset.aggregate as PivotAggregate | undefined, v = kind ? aggregate(g.rows, kind, (tr) => (kind === "distinct" ? text(tr, i) : cellNumber(text(tr, i)))) : null;
+        return `<td class="${[...th.classList].filter((c) => /^k-table__(num|align|hide)/.test(c)).join(" ")}">${v === null ? "" : esc(formatNumber(Number.isInteger(v) ? v : Number(v.toFixed(2)), { digits: digitsOf(this) }))}</td>`;
+      }).join("");
+      // ردیف‌های گروه پشت سر هم، به ترتیب مرتب‌سازی فعلی
+      body.append(row, ...g.rows);
+      this.members.set(row, g.rows);
+      const button = row.querySelector("button")!;
+      const show = () => {
+        const open = this.flipped.has(g.key) === closed;
+        button.setAttribute("aria-expanded", String(open));
+        for (const tr of g.rows) { tr.hidden = !open; tr.toggleAttribute("data-collapsed", !open); }
+      };
+      button.addEventListener("click", () => { if (!this.flipped.delete(g.key)) this.flipped.add(g.key); show(); });
+      row.querySelector<HTMLInputElement>(".k-table__check input")?.addEventListener("change", (e) => { for (const tr of g.rows) this.setRow(tr, (e.target as HTMLInputElement).checked); this.selectionChanged(); });
+      show();
+    }
+    if (this.table!.classList.contains("k-table--pinned")) this.pins();
+  }
+
   /** مرتب‌سازی و جستجو را روی ردیف‌ها اعمال می‌کند */
   private apply() {
     const t = this.table!;
     const body = t.querySelector<HTMLTableSectionElement>(":scope > tbody");
     if (!body) return;
+    const focused = body.contains(document.activeElement) ? (document.activeElement as HTMLElement) : null;
     const off = this.offset();
     const rows = this.bodyRows().filter((tr) => !tr.classList.contains("k-table__empty"));
     const ths = this.headCells();
@@ -417,16 +492,25 @@ export class KashiDataTable extends HTMLBase {
       });
     }
     const q = search(this.query.trim());
+    // نشانهٔ v-for و {#each} پس از ردیف‌ها می‌ماند و ردیفی که سر جایش است جابه‌جا نمی‌شود، وگرنه ردیف‌های بعدی جای اشتباه می‌نشینند
+    const inPlace = this.bodyRows();
+    const end = inPlace[inPlace.length - 1]?.nextSibling ?? null;
+    const moved = ordered.some((tr, i) => tr !== inPlace[i]);
     for (const tr of ordered) {
       tr.hidden = !!q && !search(tr.textContent ?? "").includes(q);
-      body.append(tr);
+      tr.removeAttribute("data-collapsed");
+      if (moved) body.insertBefore(tr, end);
     }
+    this.group(body, ordered.filter((tr) => !tr.hidden));
     body.querySelector(".k-table__empty")?.remove();
     if (q && !this.visibleRows().length) {
       const cols = ths.length;
       body.insertAdjacentHTML("beforeend", `<tr class="k-table__empty"><td colspan="${cols}"><p style="padding: 2rem; margin: 0; text-align: center">${esc(msg().common.noResults)}</p></td></tr>`);
     }
     this.selectionChanged(false);
+    // جابه‌جا شدن ردیف در صفحه فوکوس را می‌اندازد
+    if (focused?.isConnected && document.activeElement !== focused) focused.focus({ preventScroll: true });
+    this.watch?.takeRecords();
   }
 }
 

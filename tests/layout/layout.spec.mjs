@@ -65,6 +65,11 @@ for (const path of found) {
       wide.push(...(await page.evaluate((w) => {
         const out = [], root = document.documentElement;
         if (root.scrollWidth > root.clientWidth) out.push(`${w}px: صفحه ${root.scrollWidth - root.clientWidth} پیکسل پهن‌تر است`);
+        // جدولی که از ستون متن بیرون بزند صفحه را پهن نمی‌کند، ولی روی فهرست مطالب می‌افتد
+        for (const t of document.querySelectorAll(".prose > table")) {
+          const over = t.offsetWidth - t.parentElement.clientWidth;
+          if (over > 2) out.push(`${w}px: جدول ${over} پیکسل از ستون متن بیرون است`);
+        }
         const clipper = (e) => {
           for (let a = e.parentElement; a; a = a.parentElement) if (getComputedStyle(a).overflowX !== "visible") return a;
           return null;

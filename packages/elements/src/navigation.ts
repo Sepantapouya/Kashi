@@ -1,6 +1,6 @@
 // نوار پیمایش پایین و فهرست ردیف‌ها. فرزندان جابه‌جا نمی‌شوند، پس v-for و {#each} و innerHTML هم ردیف کم و زیاد می‌کنند.
 import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, num, svg, uid } from "./base.js";
-import { cx, isRtl, takeSlot } from "./parts.js";
+import { cx, isRtl, takeSlot, said } from "./parts.js";
 
 const DOTS = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>';
 const TRASH = svg('<path d="M3.5 5.5h13M8 5.5V3.75h4V5.5M5 5.5l.75 11h8.5l.75-11M8.25 8.5v5M11.75 8.5v5"/>');
@@ -143,6 +143,7 @@ export class KashiList extends HTMLBase {
  */
 export class KashiListItem extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["value", "heading", "description", "href", "interactive", "chevron", "selected", "disabled", "removable"];
   private key = uid("kashi-item");
   private row: HTMLDivElement | null = null;
@@ -171,6 +172,7 @@ export class KashiListItem extends HTMLBase {
   disconnectedCallback() {
     clearTimeout(this.timer);
     document.removeEventListener("pointerdown", this.onOutside);
+    document.removeEventListener("keydown", this.onEscape);
   }
   attributeChangedCallback(_n: string, old: string | null, next: string | null) {
     if (this.row && old !== next) this.update();
@@ -189,7 +191,7 @@ export class KashiListItem extends HTMLBase {
     this.lead = takeSlot(this, "leading");
     this.trail = takeSlot(this, "trailing");
     this.actions = takeSlot(this, "action");
-    this.body = [...this.childNodes].filter((n) => n.nodeType === 1 || n.textContent?.trim());
+    this.body = [...this.childNodes].filter((n) => n.nodeType === 1 || said(n).trim());
     this.titleEl = document.createElement("span");
     this.titleEl.className = "k-list__title";
     this.titleEl.id = `${this.key}-t`;
@@ -329,9 +331,18 @@ export class KashiListItem extends HTMLBase {
     this.setX(open ? this.panel.offsetWidth : 0);
     this.toggleAttribute("data-open", open);
     this.more?.setAttribute("aria-expanded", String(open));
-    if (open) document.addEventListener("pointerdown", this.onOutside);
-    else document.removeEventListener("pointerdown", this.onOutside);
+    document.removeEventListener("keydown", this.onEscape);
+    if (open) {
+      document.addEventListener("pointerdown", this.onOutside);
+      document.addEventListener("keydown", this.onEscape);
+    } else document.removeEventListener("pointerdown", this.onOutside);
   }
+  // پس از کشیدن، فوکوس داخل ردیف نیست (در Safari پس از کلیک هم)؛ Esc باز هم باید ردیف را ببندد
+  private onEscape = (e: KeyboardEvent) => {
+    if (e.key !== "Escape" || e.defaultPrevented) return;
+    this.reveal(false);
+    if (document.activeElement === document.body) this.more?.focus();
+  };
   private onOutside = (e: PointerEvent) => {
     if (!this.contains(e.target as Node)) this.reveal(false);
   };

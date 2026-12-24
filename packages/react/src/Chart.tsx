@@ -517,6 +517,7 @@ export function LineChart({ title, labels: labelsProp, series: seriesProp, forma
     if (!el) return;
     const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight, rtl: getComputedStyle(el).direction === "rtl" });
     measure();
+    if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();

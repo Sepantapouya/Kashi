@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from "react";
 import { faToc } from "@kashi-ui/persian";
-import { arr } from "./utils.js";
+import { arr, reducedMotion } from "./utils.js";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 
@@ -38,6 +38,14 @@ export interface TableOfContentsProps {
 
 const slug = (s: string) => s.trim().toLowerCase().replace(/[\s‌]+/g, "-").replace(/[^\p{L}\p{N}-]/gu, "") || "section";
 
+/** متن سرتیتر بدون بخش‌های تزئینی (شماره، نشانهٔ پیوند) که از صفحه‌خوان هم پنهان‌اند */
+const headingText = (h: Element) => {
+  if (!h.querySelector('[aria-hidden="true"]')) return h.textContent?.trim() ?? "";
+  const c = h.cloneNode(true) as Element;
+  c.querySelectorAll('[aria-hidden="true"]').forEach((x) => x.remove());
+  return c.textContent?.trim() ?? "";
+};
+
 /**
  * فهرست مطالب برای صفحه‌های بلند و مستندات: پیوندهای واقعی به بخش‌ها (بدون JavaScript هم کار می‌کنند)
  * که با اسکرول جلو می‌روند؛ بخش دیده‌شده aria-current="location" می‌گیرد. پرش نرم است، مگر کاربر حرکت را کم کرده باشد،
@@ -69,7 +77,7 @@ export function TableOfContents({
       }
       seen.add(h.id);
       const level = Number(h.tagName[1]) - Number(headings.trim()[1] ?? 2) + 1;
-      list.push({ id: h.id, label: h.textContent?.trim() ?? "", level: Math.min(3, Math.max(1, level)) as 1 | 2 | 3 });
+      list.push({ id: h.id, label: headingText(h), level: Math.min(3, Math.max(1, level)) as 1 | 2 | 3 });
     });
     setFound(list);
   }, [given, container, headings]);
@@ -113,7 +121,7 @@ export function TableOfContents({
     const el = document.getElementById(id);
     if (!el || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
-    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduce = reducedMotion();
     const b = typeof scrollRoot === "string" ? document.querySelector<HTMLElement>(scrollRoot) : scrollRoot;
     if (b) b.scrollTo({ top: el.getBoundingClientRect().top - b.getBoundingClientRect().top + b.scrollTop - offset, behavior: reduce ? "auto" : "smooth" });
     else scrollTo({ top: el.getBoundingClientRect().top + scrollY - offset, behavior: reduce ? "auto" : "smooth" });

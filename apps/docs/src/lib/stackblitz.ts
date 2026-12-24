@@ -36,7 +36,8 @@ function expressions(code: string) {
 /** شناسه‌هایی که کد از بیرون انتظار دارد (نه پارامتر arrow، نه کلید شیء، نه property) */
 function freeIdentifiers(expr: string) {
   if (/^\s*\/\*[\s\S]*\*\/\s*$/.test(expr)) return [];
-  const body = expr.replace(/(["'`])(?:\\.|(?!\1).)*\1/g, '""').replace(/<\/?[A-Za-z][\w.]*/g, " ");
+  // متن میان دو تگ (<>The name</>) شناسه نیست
+  const body = expr.replace(/(?<!=)>[^<>{}]*</g, "><").replace(/(["'`])(?:\\.|(?!\1).)*\1/g, '""').replace(/<\/?[A-Za-z][\w.]*/g, " ");
   // «…» داخل کد (مثل items={[…]}) در مستندات یعنی «بقیه‌اش»؛ در برنامهٔ واقعی خطای نحوی است
   if (body.includes("…")) return ["…"];
   const params = new Set<string>();

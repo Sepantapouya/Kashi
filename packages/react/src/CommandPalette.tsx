@@ -1,6 +1,6 @@
 "use client";
 
-import { arr } from "./utils.js";
+import { arr, openerOf } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { defaultFilter, highlight, type ComboboxOption } from "./Combobox.js";
@@ -74,7 +74,7 @@ export function CommandPalette({
     const d = ref.current;
     if (!d) return;
     if (open && !d.open) {
-      opener.current = document.activeElement;
+      opener.current = openerOf();
       setQuery("");
       setActive(0);
       d.showModal();
@@ -152,7 +152,7 @@ export function CommandPalette({
         />
       </div>
       <ul id={listId} role="listbox" aria-label={title} className="k-listbox k-listbox--inline k-command__list">
-        {filtered.length === 0 && <li role="presentation" className="k-listbox__empty">{emptyMessage}</li>}
+        {filtered.length === 0 && <li role="option" aria-disabled="true" aria-selected={false} className="k-listbox__empty">{emptyMessage}</li>}
         {filtered.map((it, i) => {
           const header = it.group && it.group !== lastGroup ? it.group : null;
           lastGroup = it.group;

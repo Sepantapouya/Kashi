@@ -13,10 +13,11 @@ for (const e of elements) {
   writeFileSync(
     `src/components/${e.name}.ts`,
     HEAD +
-      `import "@kashi-ui/elements/${e.module}.js";\n` +
-      `import { defineKashiElement } from "../define.js";\n\n` +
+      // define.js اول: پیش از ثبت عنصر باید بداند صفحه HTML سرور دارد
+      `import { defineKashiElement } from "../define.js";\n` +
+      `import "@kashi-ui/elements/${e.module}.js";\n\n` +
       `/** \`<${e.tag}>\`${e.model ? ` با v-model روی ${e.model.prop}` : ""} */\n` +
-      `export const ${e.name} = defineKashiElement("${e.tag}", ${JSON.stringify(e.model)}, ${JSON.stringify(e.properties)});\n`,
+      `export const ${e.name} = defineKashiElement("${e.tag}", ${JSON.stringify(e.model)}, ${JSON.stringify(e.properties)}${e.onByDefault ? `, ${JSON.stringify(e.onByDefault)}` : ""});\n`,
   );
 }
 writeFileSync(

@@ -140,6 +140,8 @@ function CustomSelect({
     const idx = to ?? Math.max(0, opts.findIndex((o) => o.value === current));
     setActive(idx);
     setOpen(true);
+    // Safari دکمهٔ کلیک‌شده را فوکوس نمی‌کند و کلیدها به فهرست نمی‌رسیدند
+    triggerRef.current?.focus({ preventScroll: true });
   };
   const close = (focus = true) => { setOpen(false); if (focus) triggerRef.current?.focus(); };
 
@@ -254,11 +256,11 @@ function CustomSelect({
           <span className={cx("k-select__value", !selected && "k-select__value--placeholder")}>{selected ? selected.label : placeholder ?? " "}</span>
           <Chevron />
         </button>
-        <ul id={listId} ref={listRef} role="listbox" aria-labelledby={selectId} className={cx("k-listbox", "k-select__list", up && "k-select__list--up")} hidden={!open} tabIndex={-1}
+        <ul id={listId} ref={listRef} role="listbox" aria-busy={(loading && opts.length === 0) || undefined} aria-labelledby={selectId} className={cx("k-listbox", "k-select__list", up && "k-select__list--up")} hidden={!open} tabIndex={-1}
           {...({ popover: "manual" } as Record<string, string>)}
           style={pos ? { position: "fixed", insetBlock: "auto", top: pos.top, bottom: pos.bottom, left: pos.left, width: pos.width, right: "auto" } : undefined}>
           {loading && opts.length === 0 && [0, 1, 2].map((k) => <li key={`l${k}`} className="k-listbox__loading" role="presentation" />)}
-          {!loading && opts.length === 0 && <li className="k-listbox__empty" role="presentation">{emptyMessage ?? M.common.noOptions}</li>}
+          {!loading && opts.length === 0 && <li className="k-listbox__empty" role="option" aria-disabled="true" aria-selected={false}>{emptyMessage ?? M.common.noOptions}</li>}
           {items.map((it, i) => {
             if (it.kind === "group") return <li key={`g${i}`} role="presentation" className="k-listbox__group">{it.label}</li>;
             index += 1;

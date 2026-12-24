@@ -129,6 +129,7 @@ const fa = (s: string) => toFaDigits(s).replace(".", "٫");
   .builder__split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--k-space-4); }
   .builder__preview, .builder__contrast {
     display: grid;
+    min-inline-size: 0;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
     gap: var(--k-space-4);
@@ -169,6 +170,7 @@ const fa = (s: string) => toFaDigits(s).replace(".", "٫");
   td[data-fail] .builder__ratio::after { content: " ✗"; }
   td:not([data-fail]) .builder__ratio::after { content: " ✓"; color: var(--k-text-success); }
   @media (max-width: 30rem) {
+    .builder__table { table-layout: fixed; }
     .builder__table tbody th { white-space: normal; }
     .builder__table tbody th small { display: block; margin-inline-start: 0; }
     .builder__table td { inline-size: 5.5rem; }

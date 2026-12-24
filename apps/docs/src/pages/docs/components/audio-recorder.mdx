@@ -1,0 +1,56 @@
+---
+layout: ../../../layouts/Docs.astro
+title: ضبط صدا
+description: "ضبط پیام صوتی با میکروفن: موج زنده، مکث، پیش‌شنیدن و ارسال با فرم."
+---
+import Demo from "../../../components/Demo.astro";
+import Props from "../../../components/Props.astro";
+import { AudioRecorderDemo } from "../../../components/demos-records";
+
+```tsx
+import { AudioRecorder } from "@kashi-ui/react";
+```
+
+## نمونه
+
+<Demo html={false} code={`<AudioRecorder
+  label="توضیح صوتی"
+  hint="مشکل سفارش را با صدای خودتان بگویید."
+  maxDuration={120}
+  onChange={(recording) => setRecording(recording)}
+/>`}>
+  <AudioRecorderDemo client:load />
+</Demo>
+
+صدا تا وقتی خودتان نفرستید در مرورگر می‌ماند. با حذف یا رفتن از صفحه میکروفن آزاد می‌شود.
+
+## ارسال
+
+با `name` صدا مثل یک فایل معمولی همراه فرم می‌رود. با JavaScript:
+
+```ts
+const body = new FormData();
+body.append("voice", recording.blob, "voice.m4a");
+body.append("peaks", JSON.stringify(recording.peaks));   // برای موج AudioPlayer
+await fetch("/api/voice", { method: "POST", body });
+```
+
+قالب را مرورگر تعیین می‌کند: در Safari معمولاً `audio/mp4` و در Chrome و Firefox معمولاً `audio/webm`. نوع واقعی در `recording.blob.type` است؛ اگر فایل باید همه‌جا پخش شود، در سرور به یک قالب تبدیلش کنید.
+
+میکروفن فقط در صفحهٔ HTTPS (یا localhost) باز می‌شود. اگر سایت هدر `Permissions-Policy` دارد، `microphone=(self)` را در آن بگذارید.
+
+## ویژگی‌ها
+
+<Props rows={[
+  ["onChange", "({ blob, duration, peaks } | null) => void", "", "پایان ضبط، یا null پس از حذف"],
+  ["label / hint / error / required", "ReactNode / boolean", "", "مثل بقیهٔ فیلدها"],
+  ["maxDuration", "number", "300", "بیشترین زمان به ثانیه؛ سر آن خودش تمام می‌شود"],
+  ["name", "string", "", "نام فیلد در فرم"],
+  ["disabled", "boolean", "false", "غیرفعال"],
+]} />
+
+## دسترس‌پذیری
+
+- شروع، مکث و پایان ضبط با `role="status"` اعلام می‌شود؛ گذر ثانیه‌ها خوانده نمی‌شود تا روی صدای کاربر نیفتد.
+- راه دیگری هم بگذارید: کنار توضیح صوتی یک کادر متن، برای کسی که نمی‌خواهد یا نمی‌تواند حرف بزند.
+- اجازه ندادن به میکروفن پیام روشن کنار فیلد دارد.

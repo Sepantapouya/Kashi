@@ -224,3 +224,38 @@ test("سرریز: زبانه‌ها و نوار ابزار ساختار «بیش
   b.removeAttribute("overflow");
   assert.equal(b.querySelectorAll(":scope > button").length, 2);
 });
+
+test("wheel-picker: مکث وسط حرکت نرم، گزینهٔ میانی را انتخاب نمی‌کند", async () => {
+  const el = mount(`<kashi-wheel-picker label="عدد" value='{"a":"1"}' columns='[{"key":"a","label":"عدد","options":["1","2","3","4","5","6","7","8","9"]}]'></kashi-wheel-picker>`);
+  const s = el.querySelector(".k-wheel__scroll");
+  for (const o of s.children) Object.defineProperty(o, "offsetHeight", { value: 40, configurable: true });
+  s.scrollTo = ({ top, behavior }) => { s.scrollTop = behavior === "smooth" ? top / 2 : top; s.dispatchEvent(new Event("scroll")); };
+  await new Promise((r) => setTimeout(r, 50));
+  let n = 0;
+  el.addEventListener("kashi-change", () => n++);
+  el.setAttribute("value", '{"a":"9"}');
+  await new Promise((r) => setTimeout(r, 300));
+  assert.equal(n, 0);
+  assert.deepEqual(el.value, { a: "9" });
+  assert.equal(s.scrollTop, 320);
+  // کاربر که خودش بچرخاند، انتخاب می‌شود
+  s.dispatchEvent(new Event("wheel"));
+  s.scrollTop = 80;
+  s.dispatchEvent(new Event("scroll"));
+  await new Promise((r) => setTimeout(r, 300));
+  assert.equal(n, 1);
+  assert.deepEqual(el.value, { a: "3" });
+});
+
+test("ویژگی‌هایی که بعداً عوض می‌شوند: ltr چرخ، align منوی شناور، variant زبانه", () => {
+  const w = mount(`<kashi-wheel-picker label="عدد" columns='[{"key":"a","label":"عدد","options":["1"]}]'></kashi-wheel-picker>`);
+  w.setAttribute("ltr", "");
+  assert.equal(w.querySelector(".k-wheels").getAttribute("dir"), "ltr");
+  w.removeAttribute("ltr");
+  assert.equal(w.querySelector(".k-wheels").hasAttribute("dir"), false);
+  const f = mount(`<kashi-fab-menu label="افزودن" align="start"><button>یک</button></kashi-fab-menu>`);
+  f.removeAttribute("align");
+  assert.ok(f.querySelector(".k-menu--end"));
+  const t = mount(`<kashi-tabs label="x"><div data-label="یک">۱</div></kashi-tabs>`);
+  assert.doesNotThrow(() => t.setAttribute("variant", "دو بخشی"));
+});

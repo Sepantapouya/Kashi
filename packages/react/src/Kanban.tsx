@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { isRtl, useFlip } from "./dnd.js";
-import { headingTag, useIsomorphicLayoutEffect, type HeadingLevel, arr } from "./utils.js";
+import { headingTag, useIsomorphicLayoutEffect, type HeadingLevel, arr, quoted } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { MoveMenu } from "./MoveMenu.js";
 import { faCommon, faKanban } from "@kashi-ui/persian";
@@ -92,7 +92,7 @@ export function Kanban<T>({ columns: columnsProp, getId, getLabel, onChange, ren
     next[to.col].items.splice(to.index, 0, it);
     return next;
   };
-  const cardEl = (id: string) => root.current?.querySelector<HTMLElement>(`[data-flip="${CSS.escape(id)}"]`) ?? null;
+  const cardEl = (id: string) => root.current?.querySelector<HTMLElement>(`[data-flip="${quoted(id)}"]`) ?? null;
 
   const finish = (commit: boolean) => {
     const id = active;
@@ -100,8 +100,10 @@ export function Kanban<T>({ columns: columnsProp, getId, getLabel, onChange, ren
       const p = find(preview, id);
       const item = preview[p.col]?.items[p.index];
       if (item !== undefined) {
-        if (commit) {
-          onChange(preview);
+        // تابلو شاید هنگام کشیدن از سرور عوض شده باشد؛ جابه‌جایی روی دادهٔ تازه می‌نشیند، نه روی عکسِ لحظهٔ برداشتن
+        const from = find(columns, id), col = columns.findIndex((c) => c.id === preview[p.col].id);
+        if (commit && from.col >= 0 && col >= 0) {
+          onChange(relocate(columns, from, { col, index: Math.min(p.index, columns[col].items.length) }));
           setLive(K.dropped(getLabel(item), colName(preview[p.col]), n(p.index + 1)));
         } else setLive(K.cancelled(getLabel(item)));
       }
@@ -223,6 +225,8 @@ export function Kanban<T>({ columns: columnsProp, getId, getLabel, onChange, ren
       if (active === id && mode === "keyboard") finish(true);
       else {
         const p = find(columns, id);
+        // کارت در نمای پیش از رها کردن دیده می‌شود ولی از داده رفته است
+        if (p.col < 0) return finish(false);
         setPreview(columns);
         setActive(id);
         setMode("keyboard");

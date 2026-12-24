@@ -2,8 +2,8 @@
 
 import { arr } from "./utils.js";
 import { useState, type ReactNode } from "react";
-import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { useKashiLocale } from "./KashiProvider.js";
 
 export interface ChipOption {
   value: string;
@@ -35,6 +35,7 @@ const Check = () => (
 /** چیپ‌های فیلتر روشن و خاموش‌شونده، مثل دسته‌بندی‌ها یا وضعیت سفارش */
 export function ChipGroup({ options: optionsProp, value, defaultValue = [], onChange, single, readOnly, "aria-label": ariaLabel, className }: ChipGroupProps) {
   const options = arr(optionsProp);
+  const { n } = useKashiLocale();
   const [inner, setInner] = useState(() => arr(defaultValue));
   const current = value ?? inner;
   const toggle = (v: string) => {
@@ -51,7 +52,7 @@ export function ChipGroup({ options: optionsProp, value, defaultValue = [], onCh
           <Check />
           {o.icon}
           {o.label}
-          {o.count !== undefined && <span className="k-chip__count">{toFaDigits(o.count)}</span>}
+          {o.count !== undefined && <span className="k-chip__count">{n(o.count)}</span>}
         </button>
       ))}
     </div>

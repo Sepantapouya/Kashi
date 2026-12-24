@@ -11,15 +11,18 @@ rmSync("src/components", { recursive: true, force: true });
 mkdirSync("src/components", { recursive: true });
 for (const e of elements) {
   const m = e.model;
+  // Svelte فرزندِ slot="footer" را جدا از بقیه می‌فرستد؛ اگر اینجا گرفته نشود، دکمه‌های دیالوگ و کارت بی‌صدا گم می‌شوند
+  const named = e.slots?.length ? `>\n  {#snippet named()}\n${e.slots.map((s) => `    {#if $$slots["${s}"]}<slot name="${s}" />{/if}`).join("\n")}\n  {/snippet}\n</Kashi>` : " />";
+  const on = e.onByDefault ? ` onByDefault={${JSON.stringify(e.onByDefault)}}` : "";
   const script = m
     ? `  let { ${m.prop} = $bindable(), element = $bindable(), ...rest } = $props();`
     : `  let { element = $bindable(), ...rest } = $props();`;
   const tagLine = m
-    ? `<Kashi tag="${e.tag}" model={${JSON.stringify(m)}} bind:value={${m.prop}} bind:element {...rest} />`
-    : `<Kashi tag="${e.tag}" bind:element {...rest} />`;
+    ? `<Kashi tag="${e.tag}" model={${JSON.stringify(m)}} bind:value={${m.prop}} bind:element${on} {...rest}${named}`
+    : `<Kashi tag="${e.tag}" bind:element${on} {...rest}${named}`;
   writeFileSync(
     `src/components/${e.name}.svelte`,
-    `<!-- ${NOTE} -->\n<!-- \`<${e.tag}>\`${m ? `، bind:${m.prop}` : ""} -->\n<script>\n  import "@kashi-ui/elements/${e.module}.js";\n  import Kashi from "../Kashi.svelte";\n${script}\n</script>\n\n${tagLine}\n`,
+    `<!-- ${NOTE} -->\n<!-- \`<${e.tag}>\`${m ? `، bind:${m.prop}` : ""} -->\n<script>\n  import Kashi from "../Kashi.svelte";\n  import "@kashi-ui/elements/${e.module}.js";\n${script}\n</script>\n\n${tagLine}\n`,
   );
 }
 writeFileSync(

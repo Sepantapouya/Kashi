@@ -1,0 +1,199 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/barcode-scanner/anatomy-light.webp",
+  "ratio": "608 / 485",
+  "dark": "/spec/barcode-scanner/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "کادر دوربین",
+   "box": {
+    "x": 0.13157894736842105,
+    "y": 0.13195876288659794,
+    "w": 0.7368421052631579,
+    "h": 0.5608247422680412
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 272,
+     "tokens": [
+      "--k-scanner-height-default"
+     ],
+     "hooks": [
+      "--k-scanner-height"
+     ],
+     "source": "block-size: var(--k-scanner-height, var(--k-scanner-height-default))"
+    },
+    {
+     "k": "radius",
+     "value": 20,
+     "tokens": [
+      "--k-radius-xl"
+     ],
+     "hooks": [],
+     "source": "border-radius: var(--k-radius-xl)"
+    },
+    {
+     "k": "bg",
+     "value": [
+      246,
+      247,
+      249,
+      255
+     ],
+     "tokens": [
+      "--k-bg-secondary"
+     ],
+     "hooks": [],
+     "source": "background: var(--k-bg-secondary)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#f6f7f9",
+     "border": "#d5d9e2"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#0b0c0f",
+     "border": "#ffffff"
+    }
+   }
+  },
+  {
+   "name": "روشن کردن",
+   "box": {
+    "x": 0.3853310032894737,
+    "y": 0.43711340206185567,
+    "w": 0.22936369243421054,
+    "h": 0.08247422680412371
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [
+      "--k-control-height-md"
+     ],
+     "hooks": [
+      "--k-btn-height-md"
+     ],
+     "source": "block-size: var(--k-btn-height-md, var(--k-control-height-md))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    },
+    "dark": {
+     "color": "#ffffff",
+     "bg": "#0b8077",
+     "border": "#000000"
+    }
+   }
+  },
+  {
+   "name": "کد دستی",
+   "box": {
+    "x": 0.4461862664473684,
+    "y": 0.7855670103092783,
+    "w": 0.4222347861842105,
+    "h": 0.08247422680412371
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#5a637a"
+    }
+   }
+  },
+  {
+   "name": "از عکس",
+   "box": {
+    "x": 0.13157894736842105,
+    "y": 0.7855670103092783,
+    "w": 0.20068359375,
+    "h": 0.08247422680412371
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 40,
+     "tokens": [
+      "--k-control-height-md"
+     ],
+     "hooks": [
+      "--k-btn-height-md"
+     ],
+     "source": "block-size: var(--k-btn-height-md, var(--k-control-height-md))"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#848fa7"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#101216",
+     "border": "#5a637a"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "idle",
+   "img": {
+    "light": "/spec/barcode-scanner/state-idle-light.webp",
+    "dark": "/spec/barcode-scanner/state-idle-dark.webp"
+   }
+  },
+  {
+   "key": "live",
+   "img": {
+    "light": "/spec/barcode-scanner/state-live-light.webp",
+    "dark": "/spec/barcode-scanner/state-live-dark.webp"
+   }
+  },
+  {
+   "key": "error",
+   "img": {
+    "light": "/spec/barcode-scanner/state-error-light.webp",
+    "dark": "/spec/barcode-scanner/state-error-dark.webp"
+   }
+  }
+ ],
+ "motion": [],
+ "a11y": {
+  "target": {
+   "w": 139.5,
+   "h": 40
+  }
+ },
+ "bytes": 93702
+}

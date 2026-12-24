@@ -92,3 +92,25 @@ test("رویداد فرزند حباب‌زده v-model عنصر بیرونی ر
   assert.deepEqual(model.value, el.value);
   assert.equal(typeof model.value, "object");
 });
+
+test("گزینه‌هایی که بعداً از سرور می‌رسند در KashiSelect دیده می‌شوند و انتخاب کاربر می‌ماند", async () => {
+  const cities = ref(["تهران"]), city = ref("تهران"), host = document.createElement("div");
+  document.body.replaceChildren(host);
+  const app = createApp({ render: () => h(KV.KashiSelect, { label: "شهر", modelValue: city.value }, () => cities.value.map((c) => h("option", { value: c, key: c }, c))) });
+  app.mount(host);
+  cities.value = ["تهران", "کاشان", "رشت"];
+  await nextTick();
+  await nextTick();
+  assert.deepEqual(host.firstElementChild.options.map((o) => o.value), ["تهران", "کاشان", "رشت"]);
+  assert.equal(host.firstElementChild.value, "تهران");
+  app.unmount();
+});
+
+test(":words=\"false\" پیش‌فرضِ روشن را خاموش می‌کند و :required=\"false\" ویژگی را برمی‌دارد", () => {
+  const { el } = mountModel(KV.KashiInput, "", { required: false });
+  assert.equal(el.hasAttribute("required"), false);
+  const host = document.createElement("div");
+  document.body.replaceChildren(host);
+  createApp({ render: () => h(KV.KashiMoney, { value: 1000, words: false }) }).mount(host);
+  assert.doesNotMatch(host.textContent, /هزار/);
+});

@@ -127,7 +127,7 @@ test("formatMoney: مبلغ نامعتبر متن خالی است، نه «تو�
 
 test("getIranHoliday: تاریخ نامعتبر تعطیلی ندارد و خطا نمی‌دهد", () => {
   assert.equal(P.getIranHoliday(new Date("x")), null);
-  assert.equal(P.getIranHoliday(new Date(2026, 2, 21)), "عید نوروز");
+  assert.equal(P.getIranHoliday(new Date(2026, 2, 21), { lunar: false }), "عید نوروز");
 });
 
 test("numberToWords: NaN خطای روشن می‌دهد، نه خطای داخلی BigInt", () => {

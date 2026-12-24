@@ -153,6 +153,13 @@
   .k-navbar--collapse-lg .k-navbar__nav { display: none; }
   .k-navbar--collapse-lg .k-navbar__menu { display: inline-flex; }
 }
+/* گوشی خیلی باریک: فاصله‌ها جمع می‌شوند و نام برند کوتاه می‌شود تا دکمه‌ها از قاب بیرون نروند */
+@container k-navbar (max-width: 24rem) {
+  .k-navbar .k-navbar__inner { display: flex; gap: var(--k-space-2); padding-inline: var(--k-space-3); }
+  .k-navbar .k-navbar__brand { flex: 0 1 auto; min-inline-size: 0; overflow: hidden; white-space: nowrap; }
+  .k-navbar .k-navbar__brand:not(:has(> *)) { display: block; text-overflow: ellipsis; }
+  .k-navbar .k-navbar__actions { gap: var(--k-space-1); margin-inline-start: auto; }
+}
 @media (prefers-reduced-motion: reduce) {
   .k-navbar, .k-navbar__pill, .k-navbar__link { transition: none; }
   .k-navbar__drawer[open] .k-navbar__mobile-link { animation: none; }

@@ -15,6 +15,374 @@ export class HTMLBase extends NativeBase {
     // در HTML آماده (یا innerHTML) مرورگر سازنده را وقتی صدا می‌زند که عنصر با فرزندانش در صفحه است؛ با createElement هنوز وصل نیست
     if (this.isConnected) complete.add(this);
   }
+  // فریمورک‌ها فرزند را فقط با این چند متد می‌گذارند و برمی‌دارند و پدر را همین عنصر می‌دانند؛ خود کاشی append و innerHTML را به کار می‌برد
+  insertBefore<T extends Node>(node: T, before: Node | null): T {
+    const s = outside(this);
+    if (!s) return super.insertBefore(node, before);
+    place(this, s, node, before, (n, b) => super.insertBefore(n, b));
+    return node;
+  }
+  appendChild<T extends Node>(node: T): T {
+    const s = outside(this);
+    if (!s) return super.appendChild(node);
+    place(this, s, node, null, (n, b) => super.insertBefore(n, b));
+    return node;
+  }
+  removeChild<T extends Node>(child: T): T {
+    const s = outside(this);
+    if (!s) return super.removeChild(child);
+    const at = s.kids.indexOf(child as unknown as ChildNode), from = up(child);
+    if (at < 0 && from === this) return super.removeChild(child);
+    s.kids.splice(at, at < 0 ? 0 : 1);
+    from?.removeChild(child);
+    if (at >= 0 && solid(child) && !s.live) later(this, s);
+    return child;
+  }
+  replaceChild<T extends Node>(node: Node, child: T): T {
+    const s = outside(this);
+    if (!s || !s.kids.includes(child as unknown as ChildNode)) return super.replaceChild(node, child);
+    this.insertBefore(node, child);
+    return this.removeChild(child);
+  }
+  /** Preact تازه گره را با این جابه‌جا می‌کند */
+  moveBefore(node: Node, before: Node | null) {
+    const s = outside(this), base = NativeBase.prototype as { moveBefore?: (n: Node, b: Node | null) => void };
+    if (s || !base.moveBefore) this.insertBefore(node, before);
+    else base.moveBefore.call(this, node, before);
+  }
+  get textContent(): string {
+    return super.textContent ?? "";
+  }
+  // Solid فهرست خالی را با textContent = "" پاک می‌کند؛ ساختار خود عنصر نباید با آن برود
+  set textContent(v: string | null) {
+    const s = outside(this);
+    if (!s) { super.textContent = v; return; }
+    for (const n of [...s.kids]) this.removeChild(n);
+    if (v) this.appendChild(document.createTextNode(v));
+  }
+}
+// بیرون کلاس، تا تایپ رویدادها (KeyboardEvent و …) همان تایپ مرورگر بماند
+const listen = NativeBase.prototype.addEventListener;
+if (listen) HTMLBase.prototype.addEventListener = function (this: HTMLElement, ...args: Listener) {
+  const s = sources.get(this);
+  if (s?.busy) s.listeners.push(args);
+  listen.apply(this, args);
+} as typeof listen;
+let simulated = false;
+// jsdom و happy-dom (تست پروژهٔ کاربر) append و innerHTML را با همین appendChild و insertBefore می‌سازند؛ مرورگر نه
+if (typeof document !== "undefined") {
+  const probe = document.createElement("div");
+  let emulated = false;
+  probe.appendChild = probe.insertBefore = ((n: Node) => { emulated = true; return n; }) as never;
+  probe.append(document.createElement("i"));
+  probe.innerHTML = "<i></i>";
+  simulated = emulated;
+  if (emulated) {
+    const quiet = <T>(el: HTMLElement, run: () => T): T => {
+      const s = sources.get(el), was = s?.busy;
+      if (s) s.busy = true;
+      try { return run(); } finally { if (s) s.busy = !!was; }
+    };
+    for (const k of ["append", "prepend", "replaceChildren", "insertAdjacentHTML", "insertAdjacentElement", "innerHTML"]) {
+      let p: object | null = NativeBase.prototype;
+      while (p && !Object.getOwnPropertyDescriptor(p, k)) p = Object.getPrototypeOf(p);
+      const d = p && Object.getOwnPropertyDescriptor(p, k);
+      if (!d) continue;
+      Object.defineProperty(HTMLBase.prototype, k, d.set
+        ? { ...d, set(this: HTMLElement, v: unknown) { quiet(this, () => d.set!.call(this, v)); } }
+        : { ...d, value(this: HTMLElement, ...args: unknown[]) { return quiet(this, () => d.value.apply(this, args)); } });
+    }
+  }
+}
+
+// ---------- فرزندانی که کاربر گذاشته است ----------
+/*
+ * عنصرها هنگام ساخته شدن فرزندان خود را می‌خوانند (<option> در kashi-select) یا به بخش‌های داخلی می‌برند (متن دیالوگ). فریمورک از
+ * این خبر ندارد: v-for، {#each}، *ngFor و map در React هر وقت داده از سرور برسد، روی همان گره‌ها کار می‌کنند.
+ * اینجا فهرست منطقی فرزندان نگه داشته می‌شود؛ گرهٔ تازه کنار همسایه‌اش می‌نشیند و عنصری که فرزندانش را یک بار می‌خواند از نو ساخته
+ * می‌شود، با همان مقدار، فوکوس و شنونده‌ها. عنصری که فرزندانش را فقط جابه‌جا می‌کند (static live = true) ساخته نمی‌شود.
+ */
+/** getter خود مرورگر؛ پدر و همسایهٔ گره‌های کاربر پایین‌تر پوشانده می‌شود */
+const getter = (key: "parentNode" | "nextSibling") => {
+  let p: object | null = typeof document === "undefined" ? null : document.createComment("");
+  while (p) {
+    const get = Object.getOwnPropertyDescriptor(p, key)?.get as ((this: Node) => ChildNode | null) | undefined;
+    if (get) return (n: Node) => get.call(n);
+    p = Object.getPrototypeOf(p);
+  }
+  return (n: Node) => n[key] as ChildNode | null;
+};
+const up = getter("parentNode") as (n: Node) => ParentNode | null;
+const beside = getter("nextSibling");
+/*
+ * Angular، Lit، Solid، Alpine و Preact هنگام تغییر از خود گره می‌پرسند پدر و همسایه‌ات کیست. گره شاید در بخش داخلی عنصر یا کنار گذاشته
+ * شده باشد؛ جواب باید همان ترتیبی باشد که کاربر نوشته است، وگرنه فهرست جابه‌جا نمی‌شود یا ساختار عنصر پاک می‌شود.
+ */
+const homes = new WeakMap<Node, HTMLElement>();
+/** یک عنصر دارد خودش را می‌سازد (شاید درونِ دیگری: منوی دکمهٔ دوبخشی)؛ گره‌ها در این مدت جواب واقعی مرورگر را می‌دهند */
+let working = 0;
+const homeOf = (n: Node, beside = false) => {
+  if (working) return null;
+  const el = homes.get(n), s = el && outside(el);
+  // جای فرزند عنصر live همان است که در صفحه دیده می‌شود (پدرش داخل دیالوگ است)؛ فقط ترتیبش را از فهرست کاربر می‌گیرد
+  return el && s && s.kids.includes(n as ChildNode) && (beside || !s.live || !solid(n)) ? { el, s } : null;
+};
+const toNode = (list: (Node | string)[]) => {
+  if (list.length === 1 && typeof list[0] !== "string") return list[0];
+  const f = document.createDocumentFragment();
+  for (const n of list) f.appendChild(typeof n === "string" ? document.createTextNode(n) : n);
+  return f;
+};
+const step = (n: Node, by: number) => { const h = homeOf(n, true); return h && (h.s.kids[h.s.kids.indexOf(n as ChildNode) + by] ?? null); };
+const find = (n: Node, key: string) => { let p: object | null = Object.getPrototypeOf(n); while (p && !Object.getOwnPropertyDescriptor(p, key)) p = Object.getPrototypeOf(p); return p && Object.getOwnPropertyDescriptor(p, key); };
+const seen = (key: string, get: (n: Node) => unknown) => ({ configurable: true, get(this: Node) { return homeOf(this, key !== "parentNode") ? get(this) : find(this, key)?.get?.call(this); } });
+const does = (key: string, run: (h: { el: HTMLElement }, n: ChildNode, args: (Node | string)[]) => void) => ({
+  configurable: true, writable: true,
+  value(this: ChildNode, ...args: (Node | string)[]) { const h = homeOf(this); return h ? run(h, this, args) : find(this, key)?.value.apply(this, args); },
+});
+const VIEW: PropertyDescriptorMap = {
+  parentNode: seen("parentNode", (n) => homes.get(n)),
+  nextSibling: seen("nextSibling", (n) => step(n, 1)),
+  previousSibling: seen("previousSibling", (n) => step(n, -1)),
+  before: does("before", ({ el }, n, args) => { el.insertBefore(toNode(args), n); }),
+  after: does("after", ({ el }, n, args) => { const node = toNode(args); let next = step(n, 1); while (next && next === node) next = step(next, 1); el.insertBefore(node, next); }),
+  remove: does("remove", ({ el }, n) => { el.removeChild(n); }),
+  replaceWith: does("replaceWith", ({ el }, n, args) => { el.insertBefore(toNode(args), n); el.removeChild(n); }),
+};
+function claim(el: HTMLElement, s: Sources) {
+  // happy-dom مسیر رویداد را از همین parentNode می‌سازد؛ آنجا فقط نشانه‌های فریمورک
+  for (const n of s.kids) {
+    if (homes.get(n) === el || (simulated && solid(n))) continue;
+    homes.set(n, el);
+    if (!Object.prototype.hasOwnProperty.call(n, "replaceWith")) Object.defineProperties(n, VIEW);
+  }
+}
+
+type Listener = Parameters<HTMLElement["addEventListener"]>;
+interface Look { nodes: ChildNode[]; attrs: Map<string, string>; built?: ChildNode[]; builtAttrs?: Map<string, string> }
+interface Sources {
+  kids: ChildNode[];
+  live: boolean;
+  busy: boolean;
+  /** شکل هر گره پیش و پس از ساخته شدن، تا تزیین‌های عنصر پیش از خواندن دوباره برداشته شود */
+  looks: Map<Element, Look>;
+  stash: DocumentFragment | null;
+  fields: Record<string, unknown>;
+  listeners: Listener[];
+  /** propertyهایی که پس از ساخته شدن داده شده‌اند */
+  sets: Map<string, unknown>;
+  first: Record<string, unknown>;
+  watch: MutationObserver | null;
+  heard: MutationCallback;
+  queued: boolean;
+  remake: () => void;
+}
+const sources = new WeakMap<Node, Sources>();
+const looks = new WeakMap<Element, Look>();
+const STATE = ["value", "open", "page", "checked"];
+/** تغییر از بیرون آمده است، نه از ساخته شدن خود عنصر */
+const outside = (el: HTMLElement) => {
+  const s = sources.get(el);
+  return s && !s.busy && (el.constructor as { slotted?: boolean }).slotted ? s : null;
+};
+/** <template x-for> در Alpine؛ خودش فرزند نیست، دستور ساختن فرزند است */
+const recipe = (n: Element) => n.localName === "template" && (n.hasAttribute("x-for") || n.hasAttribute("x-if"));
+/** عنصر یا متن؛ نشانه‌های فریمورک (توضیح، متن خالی) و فاصلهٔ میان تگ‌ها چیزی نمی‌گویند */
+const solid = (n: Node) => (n.nodeType === 1 && !recipe(n as Element)) || (n.nodeType === 3 && !!n.nodeValue?.trim());
+/** نشانه‌ای که Svelte و Vue گرهٔ تازه را پیش از آن می‌گذارند؛ فاصلهٔ میان تگ‌های HTML نشانه نیست */
+const mark = (n: Node) => n.nodeType === 8 || (n.nodeType === 3 && !n.nodeValue);
+const same = (a: unknown, b: unknown) => a === b || (typeof a === "object" && JSON.stringify(a) === JSON.stringify(b));
+const attrsOf = (el: Element) => new Map([...el.attributes].map((a) => [a.name, a.value]));
+const later = (el: HTMLElement, s: Sources) => {
+  if (s.queued) return;
+  s.queued = true;
+  queueMicrotask(() => { if (el.isConnected && sources.get(el) === s) s.remake(); });
+};
+
+function place(el: HTMLElement, s: Sources, node: Node, before: Node | null, native: (n: Node, b: Node | null) => void) {
+  const nodes = (node.nodeType === 11 ? [...node.childNodes] : [node]) as ChildNode[];
+  const empty = !s.kids.some(solid);
+  // insertBefore(node, node) در مرورگر یعنی سر جای خودش
+  while (before && nodes.includes(before as ChildNode)) before = s.kids[s.kids.indexOf(before as ChildNode) + 1] ?? null;
+  s.kids = s.kids.filter((k) => !nodes.includes(k));
+  const at = before ? s.kids.indexOf(before as ChildNode) : -1;
+  const last = s.kids[s.kids.length - 1];
+  const near = before ?? (last ? beside(last) : null), home = (before ?? last) && up((before ?? last)!);
+  s.kids.splice(at < 0 ? s.kids.length : at, 0, ...nodes);
+  if (home && home !== el) home.insertBefore(node, near);
+  else native(node, home ? near : null);
+  claim(el, s);
+  if (nodes.some(solid) && (!s.live || empty || nodes.some((n) => (n as Element).hasAttribute?.("slot")))) later(el, s);
+}
+
+/**
+ * کار خود عنصر پس از ساخته شدن (ویژگی یا property تازه، تغییر زبان). گره‌هایی که اینجا می‌سازد فرزند کاربر نیستند؛
+ * بدون این، فیلد تازه‌ای که کنار نشانهٔ Vue و Svelte می‌نشیند فرزند شمرده می‌شد و با ساخته شدن بعدی دو تا می‌شد.
+ */
+function quiet<T>(el: HTMLElement, work: () => T): T {
+  const s = sources.get(el);
+  if (!s || s.busy) return work();
+  const before = s.watch?.takeRecords();
+  if (before?.length) s.heard(before, s.watch!);
+  s.busy = true;
+  working++;
+  try { return work(); } finally { working--; s.busy = false; s.watch?.takeRecords(); }
+}
+
+/** connectedCallback را اجرا می‌کند و به یاد می‌سپارد عنصر با فرزندانش چه کرده است */
+function building(el: HTMLElement, build: () => void) {
+  const known = sources.get(el);
+  if (known) {
+    if (known.queued) return known.remake();
+    return quiet(el, build);
+  }
+  const ctor = el.constructor as { slotted?: boolean; live?: boolean };
+  const me = el as unknown as Record<string, unknown>;
+  const kids = [...el.childNodes], live = !!ctor.live;
+  const s: Sources = { kids, live, busy: true, looks: new Map(), stash: null, fields: {}, listeners: [], sets: new Map(), first: {}, watch: null, heard: () => {}, queued: false, remake: () => {} };
+  sources.set(el, s);
+  if (!ctor.slotted) { working++; try { return build(); } finally { working--; s.busy = false; } }
+  const copy = (v: unknown) => (Array.isArray(v) ? [...v] : v instanceof Set ? new Set(v) : v instanceof Map ? new Map(v) : v);
+  for (const [k, v] of Object.entries(el)) s.fields[k] = copy(v);
+  // درون عنصرهای دیگر کاشی به خودشان مربوط است
+  const all: ChildNode[] = [];
+  const collect = (list: Iterable<ChildNode>, deep: boolean) => {
+    for (const n of list) {
+      all.push(n);
+      if (n.nodeType !== 1) continue;
+      // عنصر تودرتو (منوی داخل دکمهٔ دوبخشی) همان گره را می‌آراید؛ شکل اصلی گره یکی است و هر دو همان را می‌بینند
+      const e = n as Element, look: Look = looks.get(e) ?? { nodes: [], attrs: new Map() };
+      const built = look.built ?? [];
+      const dressed = built.length === n.childNodes.length && built.some((c) => !look.nodes.includes(c)) && built.every((c, i) => c === n.childNodes[i]);
+      if (!dressed) { look.nodes = [...n.childNodes]; look.attrs = attrsOf(e); }
+      looks.set(e, look);
+      s.looks.set(e, look);
+      if (deep && !n.nodeName.includes("-")) collect(n.childNodes, deep);
+    }
+  };
+  collect(kids, !live);
+  // شنونده‌ای که عنصر روی فرزند کاربر می‌گذارد (دکمهٔ بازکنندهٔ منو) با ساخته شدن دوباره نباید دو تا شود
+  let proto = Object.getPrototypeOf(NativeBase.prototype) as EventTarget;
+  while (!Object.prototype.hasOwnProperty.call(proto, "addEventListener")) proto = Object.getPrototypeOf(proto);
+  const add = proto.addEventListener, onKids: [EventTarget, Listener][] = [];
+  if (s.looks.size) proto.addEventListener = function (this: EventTarget, ...args: Listener) {
+    if (s.looks.has(this as Element)) onKids.push([this, args]);
+    return add.apply(this, args as Parameters<typeof add>);
+  } as typeof add;
+  const recipes = kids.filter((n) => n.nodeType === 1 && recipe(n as Element));
+  for (const n of recipes) (n as Element).remove();
+  working++;
+  try { build(); } finally { working--; s.busy = false; if (s.looks.size) proto.addEventListener = add; }
+  // Alpine قالبی را که از صفحه برود تمام‌شده می‌داند
+  if (recipes.length) { s.busy = true; el.append(...recipes); s.busy = false; }
+  claim(el, s);
+
+  const targets = new Set<Node>(), roots = new Set<ChildNode>();
+  for (const n of all) {
+    if (el.contains(n)) continue;
+    let top: Node = n;
+    for (let p = up(top); p; p = up(top)) top = p;
+    // عنصر کاشیِ درونی (منوی دکمهٔ دوبخشی) همین گره را پیش خودش نگه داشته است
+    if (top.nodeType === 11) { if (solid(n)) targets.add(top); }
+    else if (top.nodeType !== 9) roots.add(top as ChildNode);
+  }
+  if (roots.size) {
+    s.stash = document.createDocumentFragment();
+    s.stash.append(...roots);
+    targets.add(s.stash);
+  }
+  const dressed: Element[] = [];
+  for (const [n, look] of s.looks) {
+    look.built = [...n.childNodes];
+    look.builtAttrs = attrsOf(n);
+    if (!live && el.contains(n) && (look.built.length !== look.nodes.length || look.built.some((c, i) => c !== look.nodes[i]))) dressed.push(n);
+  }
+  for (const k of STATE) if (k in el) s.first[k] = me[k];
+
+  s.remake = () => {
+    const now: Record<string, unknown> = {};
+    // ترتیب kashi-sortable خود فرزندان‌اند، نه حالتی جدا
+    for (const k of STATE) if (k in el && !(k === "value" && (ctor as { ordered?: boolean }).ordered) && (s.sets.has(k) || !same(me[k], s.first[k]))) now[k] = me[k];
+    // جایی که کاربر هست ولی مقدار نیست، مثل اسلاید فعلی carousel
+    const back = (el as { carry?: () => () => void }).carry?.();
+    holdFocus(el, "", () => {
+      s.busy = true;
+      s.watch?.disconnect();
+      (el as { disconnectedCallback?: () => void }).disconnectedCallback?.();
+      for (const l of s.listeners) el.removeEventListener(...l);
+      for (const [n, l] of onKids) n.removeEventListener(...(l as Parameters<typeof add>));
+      for (const k of Object.keys(el)) if (k in s.fields) me[k] = copy(s.fields[k]); else delete me[k];
+      for (const [n, look] of s.looks) undress(n, look);
+      // Vue و Svelte گره را از پدر واقعی‌اش برمی‌دارند؛ گرهٔ بی‌پدر دیگر فرزند این عنصر نیست
+      el.replaceChildren(...s.kids.filter((n) => up(n)));
+      sources.delete(el);
+      building(el, build);
+      for (const [k, v] of s.sets) if (!STATE.includes(k)) me[k] = v;
+      for (const [k, v] of Object.entries(now)) {
+        if (same(me[k], v)) continue;
+        if (settable(el, k)) me[k] = v;
+        // open منو فقط خواندنی است؛ منوی باز پس از رسیدن گزینهٔ تازه باز می‌ماند
+        else if (k === "open" && v && typeof me.show === "function") (me.show as () => void)();
+      }
+      back?.();
+      const next = sources.get(el)!;
+      for (const [k, v] of s.sets) next.sets.set(k, v);
+    });
+  };
+  if (typeof MutationObserver === "undefined") return;
+  s.heard = (list) => {
+    let changed = false;
+    for (const m of list) {
+      if (m.type !== "childList") continue;
+      if ([...m.removedNodes].some((n) => !up(n) && solid(n) && s.kids.includes(n as ChildNode))) changed = true;
+      const next = m.nextSibling as ChildNode | null;
+      if (!next || !s.kids.includes(next)) continue;
+      // Svelte گرهٔ تازه را پیش از نشانهٔ خودش می‌گذارد، هر جا که آن نشانه باشد
+      const nodes = ([...m.addedNodes] as ChildNode[]).filter((n) => up(n) && (s.kids.includes(n) || mark(next)));
+      if (!nodes.length) continue;
+      const was = s.kids.filter(solid);
+      if (nodes.some((n) => solid(n) && !s.kids.includes(n) && (!live || !s.kids.some(solid) || (n as Element).hasAttribute?.("slot")))) changed = true;
+      s.kids = s.kids.filter((k) => !nodes.includes(k));
+      s.kids.splice(s.kids.indexOf(next), 0, ...nodes);
+      claim(el, s);
+      if (!live && mark(next) && s.kids.filter(solid).some((k, i) => k !== was[i])) changed = true;
+    }
+    if (changed || (!live && list.some((m) => {
+      if (m.target !== s.stash && !dressed.includes(m.target as Element) && el.contains(m.target)) return false;
+      if (dressed.includes(m.target as Element)) {
+        // متن تازه‌ای که فریمورک با textContent گذاشته، قالب عنصر را هم پاک کرده است
+        const { built } = s.looks.get(m.target as Element)!;
+        return built!.length > 0 && !built!.some((n) => up(n) === m.target);
+      }
+      // عنصری که گره را از کنار دوباره به صفحه می‌آورد (آیکون ذخیره‌شده) چیزی را عوض نکرده است
+      return m.type !== "childList" || m.addedNodes.length > 0 || [...m.removedNodes].some((n) => !el.contains(n));
+    }))) later(el, s);
+  };
+  s.watch = new MutationObserver(s.heard);
+  for (const t of targets) s.watch.observe(t, { childList: true, subtree: true, characterData: true, attributes: true });
+  s.watch.observe(el, { childList: true, subtree: true });
+}
+
+function settable(el: object, key: string): boolean {
+  for (let p = el; p; p = Object.getPrototypeOf(p)) {
+    const d = Object.getOwnPropertyDescriptor(p, key);
+    if (d) return Boolean(d.set || d.writable);
+  }
+  return true;
+}
+
+/** گره را به شکل پیش از ساخته شدن برمی‌گرداند، ولی آنچه فریمورک پس از آن عوض کرده می‌ماند */
+function undress(n: Element, { nodes, attrs, built = [], builtAttrs = new Map() }: Look) {
+  for (const k of new Set([...attrs.keys(), ...builtAttrs.keys()])) {
+    if (attrs.get(k) === builtAttrs.get(k) || (n.getAttribute(k) ?? undefined) !== builtAttrs.get(k)) continue;
+    if (attrs.has(k)) n.setAttribute(k, attrs.get(k)!);
+    else n.removeAttribute(k);
+  }
+  if (n.nodeName.includes("-") || (built.length === nodes.length && built.every((c, i) => c === nodes[i]))) return;
+  const now = [...n.childNodes], fresh = now.filter((c) => !built.includes(c));
+  // textContent تازه روی گره‌ای که متنش را عنصر به جای دیگری برده بود
+  if (fresh.length === now.length && (built.length || (fresh.length && nodes.every((c) => c.nodeType === 3)))) return;
+  n.replaceChildren(...nodes, ...fresh.filter((c) => !nodes.includes(c)));
 }
 
 const BLOCK_TAGS: string[] = [];
@@ -37,29 +405,36 @@ function keepFocus(ctor: CustomElementConstructor) {
   const changed = proto.attributeChangedCallback;
   if (!changed) return;
   proto.attributeChangedCallback = function (name, old, next) {
-    const before = this.isConnected ? (document.activeElement as HTMLInputElement | null) : null;
-    if (!before || before === (this as HTMLElement) || !this.contains(before)) return changed.call(this, name, old, next);
-    const tag = before.tagName;
-    const cls = before.classList[0];
-    const at = [...this.getElementsByTagName(tag)].indexOf(before);
-    const text = /^(INPUT|TEXTAREA)$/.test(tag) && !/^(checkbox|radio|range|color|file|button|submit)$/.test(before.type);
-    const typed = before.value;
-    let caret: [number | null, number | null] | null = null;
-    if (text) try { caret = [before.selectionStart, before.selectionEnd]; } catch { /* email و number نشانگر ندارند */ }
-    // برداشتن فیلد از صفحه blur می‌فرستد؛ کاربر جایی نرفته است، پس نه فیلد و نه فرم نباید آن را ببینند
-    for (const e of FOCUS_EVENTS) document.addEventListener(e, swallow, true);
-    try {
-      changed.call(this, name, old, next);
-      if (document.activeElement === before) return;
-      const now = before.isConnected ? before : ((before.id && this.querySelector<HTMLInputElement>(`[id="${sel(before.id)}"]`)) || (this.getElementsByTagName(tag)[at] as HTMLInputElement | undefined));
-      if (!now || !this.contains(now) || now.tagName !== tag || now.classList[0] !== cls) return;
-      if (text && now !== before && now.value !== typed && !SETS_TEXT.has(name)) now.value = typed;
-      now.focus({ preventScroll: true });
-      if (caret && caret[0] !== null) try { now.setSelectionRange(caret[0], caret[1]); } catch { /* همان */ }
-    } finally {
-      for (const e of FOCUS_EVENTS) document.removeEventListener(e, swallow, true);
-    }
+    // اسکریپت معمولاً پس از HTML می‌رسد: مرورگر اول برای هر ویژگی این تابع و بعد connectedCallback را صدا می‌زند. عنصری که اینجا
+    // خودش را بسازد فرزندانش را نخوانده پاک می‌کند؛ connectedCallback همهٔ ویژگی‌ها را می‌خواند.
+    if (held(this) || (this.isConnected && !sources.has(this) && (ctor as { slotted?: boolean }).slotted)) return;
+    holdFocus(this, name, () => quiet(this, () => changed.call(this, name, old, next)));
   };
+}
+
+function holdFocus(el: HTMLElement, name: string, change: () => void) {
+  const before = el.isConnected ? (document.activeElement as HTMLInputElement | null) : null;
+  if (!before || before === (el as HTMLElement) || !el.contains(before)) return change();
+  const tag = before.tagName;
+  const cls = before.classList[0];
+  const at = [...el.getElementsByTagName(tag)].indexOf(before);
+  const text = /^(INPUT|TEXTAREA)$/.test(tag) && !/^(checkbox|radio|range|color|file|button|submit)$/.test(before.type);
+  const typed = before.value;
+  let caret: [number | null, number | null] | null = null;
+  if (text) try { caret = [before.selectionStart, before.selectionEnd]; } catch { /* email و number نشانگر ندارند */ }
+  // برداشتن فیلد از صفحه blur می‌فرستد؛ کاربر جایی نرفته است، پس نه فیلد و نه فرم نباید آن را ببینند
+  for (const e of FOCUS_EVENTS) document.addEventListener(e, swallow, true);
+  try {
+    change();
+    if (document.activeElement === before) return;
+    const now = before.isConnected ? before : ((before.id && el.querySelector<HTMLInputElement>(`[id="${sel(before.id)}"]`)) || (el.getElementsByTagName(tag)[at] as HTMLInputElement | undefined));
+    if (!now || !el.contains(now) || now.tagName !== tag || now.classList[0] !== cls) return;
+    if (text && now !== before && now.value !== typed && !SETS_TEXT.has(name)) now.value = typed;
+    now.focus({ preventScroll: true });
+    if (caret && caret[0] !== null) try { now.setSelectionRange(caret[0], caret[1]); } catch { /* همان */ }
+  } finally {
+    for (const e of FOCUS_EVENTS) document.removeEventListener(e, swallow, true);
+  }
 }
 
 /** ثبت عنصر، فقط در مرورگر و فقط یک بار (اگر پکیج دو بار بارگذاری شود خطا نمی‌دهد) */
@@ -68,6 +443,7 @@ export function define(tag: string, ctor: CustomElementConstructor, display: "bl
   ALL_TAGS.push(tag);
   if (display === "block") BLOCK_TAGS.push(tag);
   if (display === "contents") CONTENTS_TAGS.push(tag);
+  textProperties(ctor);
   upgradeProperties(ctor);
   keepFocus(ctor);
   customElements.define(tag, ctor);
@@ -101,6 +477,88 @@ export function define(tag: string, ctor: CustomElementConstructor, display: "bl
 }
 
 /**
+ * React 19، Vue، Svelte و Angular هر ویژگی‌ای را که عنصر setter دارد property می‌دهند، حتی وقتی کاربر آن را مثل HTML نوشته است:
+ * data='{"تهران":1200}' یا open="". متنی که به property فهرست، شیء یا بولی برسد همان معنای ویژگی HTML را دارد.
+ */
+/** ویژگی‌هایی که پیش‌فرضشان روشن است: false باید "false" بنویسد، برداشتن ویژگی خاموششان نمی‌کند. نام‌های دوپهلو با static on در خود کلاس */
+const ON = new Set("allow-custom allow-typed area auto-scroll bank-logo closed collapsible cursor dismissible divided dots fix-digits fixed-size gregorian highlight holidays icon label-max line-numbers logo manual multiple percent photo presets preview print-button reschedule-menu revealable rotatable rounded searchable selectable-parents show-capital show-contrast show-count show-meta show-rules show-text show-value show-words signatures skip-invalid sticky template thumbnails totals words".split(" "));
+
+function textProperties(ctor: CustomElementConstructor) {
+  const observed = (ctor as { observedAttributes?: string[] }).observedAttributes ?? [];
+  /*
+   * React 19، Angular و Preact هر نامی را که در عنصر باشد مستقیم مقدار می‌دهند: slider.min = 0 روی getter بدون setter خطا می‌دهد و
+   * sortable.label = "…" متد داخلی هم‌نام را پاک می‌کند. این نام‌ها همان ویژگی HTML را می‌گذارند. نامی هم که در عنصر نبود
+   * ([label]="title" در Angular و Solid) بی‌صدا گم می‌شد؛ حالا هر ویژگی HTML یک property هم هست.
+   */
+  const on = (ctor as { on?: string[] }).on ?? [];
+  for (const attr of observed) {
+    const k = attr.replace(/-(.)/g, (_, c: string) => c.toUpperCase());
+    // title، dir و ariaLabel را خود مرورگر دارد
+    if (k in NativeBase.prototype) continue;
+    let p = ctor.prototype;
+    while (p && p !== HTMLBase.prototype && !Object.prototype.hasOwnProperty.call(p, k)) p = Object.getPrototypeOf(p);
+    const d = p && p !== HTMLBase.prototype && Object.getOwnPropertyDescriptor(p, k);
+    if (d && (d.set || (!d.get && typeof d.value !== "function"))) continue;
+    const set = function (this: HTMLElement, v: unknown) {
+      if (v === false && (ON.has(attr) || on.includes(attr))) this.setAttribute(attr, "false");
+      else if (v === null || v === undefined || v === false) this.removeAttribute(attr);
+      else this.setAttribute(attr, v === true ? "" : typeof v === "object" ? JSON.stringify(v) : String(v));
+    };
+    textWrapped.add(set);
+    attributeOnly.add(set);
+    Object.defineProperty(ctor.prototype, k, { configurable: true, enumerable: false, get: d ? (d.get ?? (() => d.value)) : function (this: HTMLElement) { return this.getAttribute(attr); }, set });
+    // Angular نام‌های readonly و for را مثل عنصرهای خود مرورگر به readOnly و htmlFor برمی‌گرداند
+    const alias = attr === "readonly" ? "readOnly" : attr === "for" ? "htmlFor" : null;
+    if (alias && !(alias in ctor.prototype)) Object.defineProperty(ctor.prototype, alias, Object.getOwnPropertyDescriptor(ctor.prototype, k)!);
+  }
+  for (let p = ctor.prototype; p && p !== HTMLBase.prototype; p = Object.getPrototypeOf(p)) {
+    for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(p))) {
+      const attr = k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`), set = d.set;
+      if (!set || textWrapped.has(set)) continue;
+      const wrapped = function (this: HTMLElement, v: unknown) {
+        outside(this)?.sets.set(k, v);
+        if (typeof v === "string" && observed.includes(attr)) {
+          const now = d.get?.call(this) as unknown;
+          if (typeof now === "boolean" || (typeof now === "object" && now !== null) || (now == null && /^\s*[[{]/.test(v))) {
+            if (this.getAttribute(attr) === v) this.removeAttribute(attr);
+            return this.setAttribute(attr, v);
+          }
+        }
+        quiet(this, () => set.call(this, v));
+      };
+      textWrapped.add(wrapped);
+      Object.defineProperty(p, k, { ...d, set: wrapped });
+    }
+  }
+}
+const textWrapped = new WeakSet<object>();
+/** setterهایی که فقط ویژگی HTML را می‌گذارند؛ در فهرست propertyها نمی‌آیند */
+export const attributeOnly = new WeakSet<object>();
+
+/*
+ * رندر سمت سرور (Nuxt، SvelteKit): اسکریپت عنصرها زودتر از hydration اجرا می‌شود و عنصرِ ساخته‌شده با HTML سرور فرق دارد.
+ * پوشش Vue و Svelte روی سرور این نشانه را می‌گذارند و پس از سوار شدن کامپوننت release را صدا می‌زنند؛ ساختن تا آن لحظه صبر می‌کند.
+ */
+const HOLD = "data-kashi-ssr";
+let holding = false;
+/** پوشش فریمورک، پیش از ثبت اولین عنصر */
+export function holdForHydration() {
+  if (holding || typeof document === "undefined") return;
+  holding = true;
+  // جزیره‌ای که هیچ‌وقت hydrate نمی‌شود (Astro بدون client:*) هم باید زنده شود
+  const rest = () => setTimeout(() => document.querySelectorAll<HTMLElement>(`[${HOLD}]`).forEach(release), 5000);
+  if (document.readyState === "complete") rest();
+  else addEventListener("load", rest, { once: true });
+}
+/** کامپوننت سوار شد؛ عنصر از HTML سرور ساخته می‌شود */
+export function release(el: HTMLElement) {
+  if (!el.hasAttribute?.(HOLD)) return;
+  el.removeAttribute(HOLD);
+  if (el.isConnected) (el as { connectedCallback?: () => void }).connectedCallback?.();
+}
+const held = (el: HTMLElement) => holding && el.hasAttribute(HOLD);
+
+/**
  * ویژگی‌هایی که پیش از ثبت عنصر با JavaScript گذاشته شده‌اند (مثلاً Vue، یا element.data پیش از بارگذاری تنبل)
  * روی خود نمونه می‌نشینند و setter کلاس را می‌پوشانند؛ پیش از اولین اتصال، از نمونه برداشته و دوباره از setter گذاشته می‌شوند.
  */
@@ -109,8 +567,10 @@ function upgradeProperties(ctor: CustomElementConstructor) {
   for (let p = ctor.prototype; p && p !== HTMLBase.prototype; p = Object.getPrototypeOf(p)) {
     for (const [k, d] of Object.entries(Object.getOwnPropertyDescriptors(p))) if (d.set) setters.add(k);
   }
-  const original = ctor.prototype.connectedCallback as (() => void) | undefined;
+  const connected = ctor.prototype.connectedCallback as (() => void) | undefined;
+  const original = connected && function (this: HTMLElement) { building(this, () => connected.call(this)); };
   ctor.prototype.connectedCallback = function (this: HTMLElement & Record<string, unknown>) {
+    if (held(this)) return;
     for (const k of setters) {
       if (!Object.prototype.hasOwnProperty.call(this, k)) continue;
       const v = this[k];
@@ -185,13 +645,39 @@ const LOCALE: { locale: KashiLocale; messages: KashiMessages; digits: Digits } =
 
 /**
  * زبان متن‌های داخلی همهٔ عنصرها: setLocale("en") برچسب دکمه‌ها، متن صفحه‌خوان، پیام‌های خطا، نام ماه‌ها و ارقام را انگلیسی می‌کند.
- * پیش از ساخته شدن عنصرها صدا بزنید (بالای صفحه، بعد از import). با messages هر متنی را عوض کنید.
+ * بالای صفحه و بعد از import صدا بزنید؛ عنصرهایی که ساخته شده‌اند هم به‌روز می‌شوند. با messages هر متنی را عوض کنید.
  */
 export function setLocale(locale: KashiLocale, { messages, digits }: { messages?: KashiMessagesInput; digits?: Digits } = {}) {
+  const before = { ...LOCALE };
   LOCALE.locale = locale;
   LOCALE.messages = getMessages(locale, messages);
   LOCALE.digits = digits ?? (locale === "en" ? "latin" : "fa");
+  if (messages || before.locale !== locale || before.digits !== LOCALE.digits) relocalize();
 }
+/** import پیش از setLocale اجرا می‌شود و عنصرهای داخل HTML همان لحظه ساخته شده‌اند؛ با زبان تازه دوباره ساخته می‌شوند */
+function relocalize() {
+  if (typeof document === "undefined" || !ALL_TAGS.length) return;
+  for (const el of document.querySelectorAll<HTMLElement>(ALL_TAGS.join(","))) {
+    const s = sources.get(el);
+    // نوشتهٔ نیمه‌کارهٔ کاربر از زبان برچسب‌ها مهم‌تر است
+    if (!s || !el.isConnected || typed.has(el) || el.contains(document.activeElement)) continue;
+    const own = (el as { relocale?: () => void }).relocale;
+    if (own) own.call(el);
+    else if ((el.constructor as { slotted?: boolean }).slotted) s.remake();
+    else {
+      const me = el as unknown as Record<string, unknown>;
+      const now = STATE.filter((k) => k in el && settable(el, k)).map((k) => [k, me[k]] as const);
+      (el as { disconnectedCallback?: () => void }).disconnectedCallback?.();
+      (el as { connectedCallback?: () => void }).connectedCallback?.();
+      for (const [k, v] of now) if (!same(me[k], v)) me[k] = v;
+    }
+  }
+}
+/** عنصرهایی که کاربر در آن‌ها چیزی نوشته یا انتخاب کرده است */
+const typed = new WeakSet<Element>();
+if (typeof document !== "undefined") document.addEventListener("input", (e) => {
+  for (let n = e.target as Element | null; n; n = n.parentElement) if (sources.has(n as HTMLElement)) typed.add(n);
+}, true);
 /** ارقام پیش‌فرض زبان فعلی */
 export const localeDigits = () => LOCALE.digits;
 /** فرهنگ متن‌های فعلی */
@@ -588,4 +1074,27 @@ export function retagHeadings(host: Element, selector: string, fallback: number,
     n.append(...h.childNodes);
     h.replaceWith(n);
   }
+}
+
+/**
+ * فلش چپ و راست رادیو در راست‌به‌چپ: Safari برخلاف Chrome همیشه «چپ = قبلی» می‌گیرد و انتخاب برعکسِ چشم حرکت می‌کند.
+ * در همهٔ مرورگرها چپ در راست‌به‌چپ یعنی گزینهٔ بعد.
+ */
+export function radioArrows(e: { key: string; target: EventTarget | null; defaultPrevented: boolean; ctrlKey: boolean; metaKey: boolean; altKey: boolean; preventDefault(): void }) {
+  const t = e.target as HTMLInputElement;
+  if ((e.key !== "ArrowLeft" && e.key !== "ArrowRight") || e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (t.type !== "radio" || getComputedStyle(t).direction !== "rtl") return;
+  const all = [...(t.closest("[role=radiogroup], fieldset") ?? document).querySelectorAll<HTMLInputElement>("input[type=radio]")].filter((r) => r.name === t.name && !r.disabled);
+  const next = all[(all.indexOf(t) + (e.key === "ArrowLeft" ? 1 : -1) + all.length) % all.length];
+  e.preventDefault();
+  if (!next || next === t) return;
+  next.focus();
+  next.click();
+}
+
+/** عنصری که پنجره را باز کرد. Safari دکمهٔ کلیک‌شده را فوکوس نمی‌کند، پس خود کلیک هم نگاه می‌شود */
+export function openerOf(): HTMLElement | null {
+  const at = document.activeElement as HTMLElement | null, ev = window.event;
+  const hit = ev?.type === "click" && ev.target instanceof Element ? ev.target.closest<HTMLElement>("button, a[href], [tabindex]") : null;
+  return hit && (!at || at === document.body || (at !== hit && at.contains(hit))) ? hit : at;
 }

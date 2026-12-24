@@ -1,0 +1,70 @@
+---
+// تب «فریمورک‌ها» در صفحه‌های کامپوننت: این کامپوننت کجاها هست، آن‌جا چه نامی دارد و با چه کدی شروع می‌شود.
+import CodeBlock from "./CodeBlock.astro";
+import { iconSvg } from "@kashi-ui/icons";
+import { toFaDigits } from "@kashi-ui/persian";
+import { frameworksOf, available } from "../data/frameworks";
+
+const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
+const list = frameworksOf(path);
+const on = list.filter(available), off = list.filter((f) => !available(f));
+const VUE = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5h4L12 14l5.5-9.5h4L12 20.5zM9 4.5l3 5 3-5"/></svg>';
+const logo = (name: string) => (name === "vue" ? VUE : iconSvg(name, { size: 22 }) ?? "");
+const NOTE: Record<string, string> = {
+  react: "کامپوننت React با TypeScript؛ در Next.js و Vite هم کار می‌کند.",
+  shadcn: "کد خود کامپوننت در پروژهٔ شما کپی می‌شود.",
+  html: "وب کامپوننت؛ در هر صفحه‌ای بدون فریمورک.",
+  vue: "برای Vue 3 و Nuxt.",
+  svelte: "برای Svelte 5 و SvelteKit.",
+  angular: "همان وب کامپوننت، داخل قالب Angular.",
+  wordpress: "بلوک، ویجت المنتور و شورت‌کد.",
+  flutter: "ویجت بومی برای اپ موبایل.",
+  figma: "کامپوننت آماده در کیت فیگما، با متغیر و حالت‌ها.",
+};
+---
+<section class="fw" aria-labelledby="کدام-فریمورک‌ها">
+  <h2 id="کدام-فریمورک‌ها">فریمورک‌ها</h2>
+  <p>این کامپوننت در {toFaDigits(on.length)} محیط از {toFaDigits(list.length)} محیط کاشی آماده است. نام و کد شروع هر کدام را پایین می‌بینید.</p>
+  <ul class="fw__map" role="list" aria-label="فهرست محیط‌ها">
+    {list.map((f) => (
+      <li class="fw__chip" data-off={available(f) ? undefined : ""}>
+        <span class="fw__logo" set:html={logo(f.icon)} /><bdi>{f.name}</bdi>
+        <span class="fw__state"><Fragment set:html={iconSvg(available(f) ? "check" : "minus", { size: 14 }) ?? ""} /><span class="k-sr-only">{available(f) ? "آماده" : "فعلاً نیست"}</span></span>
+      </li>
+    ))}
+  </ul>
+  {on.map((f) => (
+    <article class="fw__item">
+      <header class="fw__head">
+        <span class="fw__logo" set:html={logo(f.icon)} />
+        <h3><bdi>{f.name}</bdi></h3>
+        <a href={f.guide}>راهنما<span class="k-sr-only"> {f.name}</span><span aria-hidden="true"> ←</span></a>
+      </header>
+      <p class="fw__note">{f.functions ? "تابع‌های این صفحه در هر پروژهٔ JavaScript با همین import کار می‌کنند." : NOTE[f.key]}</p>
+      {f.names.length > 0 && <p class="fw__names" dir="ltr">{f.names.map((n) => <code>{n}</code>)}</p>}
+      {f.code && <CodeBlock code={f.code} lang={f.lang} />}
+    </article>
+  ))}
+  {off.length > 0 && (
+    <p class="fw__off">فعلاً نیست: {off.map((f, i) => <>{i > 0 && "، "}<a href={f.guide}><bdi>{f.name}</bdi></a></>)}. راهنمای هر محیط می‌گوید چه چیزهای دیگری از کاشی آن‌جا هست.</p>
+  )}
+</section>
+
+<style>
+  .fw__map { display: flex; flex-wrap: wrap; gap: var(--k-space-2); margin: var(--k-space-5) 0 var(--k-space-6); padding: 0; list-style: none; }
+  .fw__chip { display: inline-flex; align-items: center; gap: var(--k-space-2); margin: 0; padding: var(--k-space-2) var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-primary); color: var(--k-text-primary); font-size: var(--k-text-sm); }
+  .fw__chip[data-off] { border-style: dashed; color: var(--k-text-tertiary); }
+  .fw__logo { display: grid; flex: none; place-items: center; color: inherit; }
+  .fw__chip .fw__logo :global(svg) { inline-size: 1.125rem; block-size: 1.125rem; }
+  .fw__state { display: grid; color: var(--k-text-success); }
+  .fw__chip[data-off] .fw__state { color: var(--k-text-tertiary); }
+  .fw__item { min-inline-size: 0; margin-block: 0 var(--k-space-4); padding: var(--k-space-5); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-primary); }
+  .fw__head { display: flex; align-items: center; gap: var(--k-space-3); }
+  .fw__head h3 { flex: 1; margin: 0; font-size: var(--k-text-md); }
+  .fw__head a { font-size: var(--k-text-sm); }
+  .fw__note { margin: var(--k-space-2) 0 0; color: var(--k-text-secondary); font-size: var(--k-text-sm); }
+  .fw__names { display: flex; flex-wrap: wrap; gap: var(--k-space-2); margin: var(--k-space-3) 0 0; }
+  .fw__names code { overflow-wrap: anywhere; }
+  .fw__item :global(.codeblock) { margin-block: var(--k-space-3) 0; }
+  .fw__off { color: var(--k-text-secondary); }
+</style>

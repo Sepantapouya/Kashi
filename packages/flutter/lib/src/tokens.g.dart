@@ -446,6 +446,8 @@ abstract final class KashiComponent {
   static const alertPaddingSm = 12.0;
   static const apptDayWidth = 76.0;
   static const apptTimeWidth = 84.0;
+  static const audioPlaySize = 40.0;
+  static const audioWaveHeight = 32.0;
   static const avatarSizeXs = 24.0;
   static const avatarSizeSm = 32.0;
   static const avatarSizeMd = 40.0;
@@ -521,6 +523,9 @@ abstract final class KashiComponent {
   static const navbarMaxWidthMd = 1280.0;
   static const navbarMaxWidthFloating = 1024.0;
   static const notifHeight = 416.0;
+  static const orgCardWidth = 200.0;
+  static const orgLevelGap = 32.0;
+  static const orgGap = 16.0;
   static const otpSizeSm = 40.0;
   static const otpSizeMd = 52.0;
   static const paginationSize = 40.0;
@@ -538,6 +543,7 @@ abstract final class KashiComponent {
   static const ratingSizeLg = 32.0;
   static const rteMaxHeight = 448.0;
   static const segmentedInset = 3.0;
+  static const scannerHeight = 272.0;
   static const schedHeight = 576.0;
   static const signatureHeight = 176.0;
   static const sidenavWidth = 272.0;

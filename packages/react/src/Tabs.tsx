@@ -104,6 +104,7 @@ export function TabList({ className, children, overflow = "scroll", ...rest }: T
       setBox({ x: tab.offsetLeft, y: tab.offsetTop, w: tab.offsetWidth, h: tab.offsetHeight });
     };
     measure();
+    if (typeof ResizeObserver === "undefined") return;
     const ro = new ResizeObserver(measure);
     ro.observe(bar.current ?? list);
     return () => ro.disconnect();

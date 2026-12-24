@@ -4,6 +4,7 @@ import react from "@astrojs/react";
 import { pmGateDev } from "./src/lib/pm-gate-dev.ts";
 import stripNul from "./integrations/strip-nul.mjs";
 import english from "./i18n/integration.mjs";
+import trimFiles from "./integrations/trim-files.mjs";
 import sitemap from "./integrations/sitemap.mjs";
 import { readableCode } from "./src/lib/code-colors.mjs";
 import { articleDates } from "./integrations/article-dates.mjs";
@@ -12,7 +13,7 @@ import { aliases as iconAliases } from "@kashi-ui/icons";
 export default defineConfig({
   site: "https://kashi.sepantapouya.com",
   // pmGateDev فقط سرور توسعه را رمزدار می‌کند؛ در بیلد ایستا کاری نمی‌کند
-  integrations: [mdx(), react(), pmGateDev(), stripNul(), english(), sitemap({ site: "https://kashi.sepantapouya.com", lastmod: articleDates() })],
+  integrations: [mdx(), react(), pmGateDev(), stripNul(), english(), sitemap({ site: "https://kashi.sepantapouya.com", lastmod: articleDates() }), trimFiles()],
   devToolbar: { enabled: false },
   redirects: {
     // «کاشی برای shadcn/ui» حالا بخشی از صفحهٔ نصب است

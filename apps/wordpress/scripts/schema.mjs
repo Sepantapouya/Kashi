@@ -34,18 +34,44 @@ export const GROUPS = {
   data: {
     label: "Kashi: tables and charts|کاشی: جدول و نمودار",
     help: "Data table, charts, stat card, progress and tree|جدول، نمودار، کارت آمار، پیشرفت و درخت",
-    items: "data-table bar-chart line-chart pie-chart bar-list proportion-bar sparkline activity-heatmap stat-card gauge activity-rings meter progress tree-view virtual-list",
+    items: "data-table pivot-table data-import org-chart bar-chart line-chart pie-chart bar-list proportion-bar sparkline activity-heatmap stat-card gauge activity-rings meter progress tree-view virtual-list",
   },
   work: {
     label: "Kashi: work and chat|کاشی: کار و گفتگو",
     help: "Kanban, Gantt, chat, notifications and code|کانبان، گانت، گفتگو، اعلان‌ها و کد",
-    items: "kanban gantt sortable chat chat-message typing-indicator chat-composer streaming-text notification-list notification-center code-block diff-viewer json-viewer",
+    items: "barcode barcode-scanner audio-player audio-recorder kanban gantt sortable chat chat-message typing-indicator chat-composer streaming-text notification-list notification-center code-block diff-viewer json-viewer",
   },
 };
 
 // ---------- برچسب ویژگی‌ها ----------
 
 const LABELS = `
+group-by=Group rows by column|گروه‌بندی بر اساس ستون
+groups-collapsed=Groups start closed|گروه‌ها بسته شروع شوند
+file-name=File name|نام فایل
+page-size=Rows per page|ردیف در هر صفحه
+max-size=Largest file (bytes)|بیشترین اندازهٔ فایل (بایت)
+skip-invalid=Leave out rows with errors|کنار گذاشتن ردیف‌های خطادار
+template=Sample file button|دکمهٔ فایل نمونه
+fields=Columns|ستون‌ها
+aggregate=Calculation|محاسبه
+hide-caption=Hide the title|پنهان کردن عنوان
+configurable=People can change the layout|تغییر چینش توسط کاربر
+collapsed=Closed at first|بسته در شروع
+collapsible=Branches can close|باز و بسته شدن شاخه‌ها
+totals=Totals|جمع‌ها
+module-width=Narrowest bar (pixels)|پهنای باریک‌ترین خط (پیکسل)
+show-text=Write the value under the bars|نوشتن مقدار زیر خط‌ها
+formats=Barcode types|نوع بارکدها
+continuous=Keep scanning|ادامهٔ اسکن پس از هر کد
+auto-start=Start with the page|شروع با باز شدن صفحه
+manual=Type the code|نوشتن دستی کد
+photo=Read from a photo|خواندن از عکس
+duration=Length (seconds)|زمان (ثانیه)
+peaks=Waveform|موج صدا
+rates=Playback speeds|سرعت‌های پخش
+preload=Load before playing|بارگذاری پیش از پخش
+max-duration=Longest recording (seconds)|بیشترین زمان ضبط (ثانیه)
 overflow=When it does not fit|وقتی جا نمی‌شود
 fixed=Fixed at the bottom of the page|چسبیده به پایین صفحه
 mobile-only=Only on phones|فقط در گوشی

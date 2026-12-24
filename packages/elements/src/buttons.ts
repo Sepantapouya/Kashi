@@ -1,5 +1,5 @@
 // دکمه، گروه دکمه، کنترل تکه‌ای، مسیر صفحه و آکاردئون.
-import { afterParse, bool, define, emit, esc, HTMLBase, msg, uid, warnIfUnnamed } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, msg, uid, warnIfUnnamed, radioArrows } from "./base.js";
 import { cx } from "./parts.js";
 
 // ---------- دکمه ----------
@@ -12,6 +12,7 @@ const PASS = ["name", "value", "form", "target", "rel", "download", "aria-contro
  */
 export class KashiButton extends HTMLBase {
   static slotted = true;
+  static live = true;
   static observedAttributes = ["variant", "size", "shape", "loading", "loading-label", "block", "icon-only", "disabled", "type", "href", "label", ...PASS];
   private el: HTMLElement | null = null;
   connectedCallback() {
@@ -142,6 +143,7 @@ export class KashiButtonGroup extends HTMLBase {
     if (label) this.box!.setAttribute("aria-label", label);
     else this.box!.removeAttribute("aria-label");
     if (this.getAttribute("toggle")) for (const b of this.buttons) if (!b.hasAttribute("aria-pressed")) b.setAttribute("aria-pressed", "false");
+    if (!this.getAttribute("toggle")) for (const b of this.buttons) b.removeAttribute("aria-pressed");
   }
   private onClick(e: Event) {
     const mode = this.getAttribute("toggle");
@@ -229,6 +231,7 @@ export class KashiSegmentedControl extends HTMLBase {
       if (bool(this, "readonly") && (e.target as Element).closest("input")) e.preventDefault();
     });
     this.append(box);
+    box.addEventListener("keydown", radioArrows);
     this.box = box;
   }
   private select(v: string, user: boolean) {

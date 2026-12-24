@@ -210,7 +210,8 @@ const compose = async (page, text) => {
   await cdp.send("Input.insertText", { text });
 };
 
-test("فیلدهای فارسی: رقمی که کیبورد مرحله‌به‌مرحله می‌فرستد تکرار نمی‌شود (پیش‌تر ۰۹۱۲ می‌شد ۰۰۹۰۹۱۰۹۱۲)", async ({ page }) => {
+test("فیلدهای فارسی: رقمی که کیبورد مرحله‌به‌مرحله می‌فرستد تکرار نمی‌شود (پیش‌تر ۰۹۱۲ می‌شد ۰۰۹۰۹۱۰۹۱۲)", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "ورودی IME فقط با ابزار Chrome شبیه‌سازی می‌شود");
   const fx = page.locator('[data-fixture="digits"]');
   const nid = fx.getByLabel("کد ملی");
   await nid.click();

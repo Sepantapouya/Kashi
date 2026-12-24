@@ -120,6 +120,14 @@ test("typesSurface: exports and own props with optionality and @deprecated", () 
   assert.equal(s.get("prop .:ButtonProps.id").optional, true);
 });
 
+test("typesSurface: private and protected class members are not API, public ones still are", () => {
+  const d = tmp();
+  put(d, "dist/index.d.ts", `export declare class KashiToc {\n  private offset;\n  protected separator: string;\n  items: string[];\n  /** @deprecated use items */\n  get list(): string[];\n}\n`);
+  const s = typesSurface(d, { types: "./dist/index.d.ts" });
+  assert.deepEqual([...s.keys()].sort(), ["export .:KashiToc", "prop .:KashiToc.items", "prop .:KashiToc.list"]);
+  assert.equal(s.get("prop .:KashiToc.list").deprecated, true);
+});
+
 test("manifestSurface: export subpaths and bin names", () => {
   const s = manifestSurface({ name: "@kashi-ui/codemod", exports: { ".": "./a.js", "./x": "./x.js" }, bin: { "kashi-codemod": "./cli.mjs" } });
   assert.deepEqual([...s.keys()], ["exports .", "exports ./x", "bin kashi-codemod"]);

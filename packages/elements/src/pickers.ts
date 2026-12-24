@@ -1,6 +1,6 @@
 import { toDate } from "./parts.js";
 import { JALALI_MONTHS, fiscalYearOf, fiscalYearRange, formatJalali, fromISODate, jalaliSeason, parseJalali, seasonRange, toFaDigits, toGregorian, toISODate, toJalali, type KashiMessages } from "@kashi-ui/persian";
-import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, returnFocus, lang, localeDigits, msg, num, setMessages, uid, keepInView } from "./base.js";
+import { bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, returnFocus, lang, localeDigits, msg, num, setMessages, uid, keepInView, radioArrows } from "./base.js";
 import type { KashiCalendar } from "./calendar.js";
 import "./calendar.js";
 
@@ -386,6 +386,8 @@ export class KashiFileUpload extends HTMLBase {
   private key = uid("kashi-upload");
   private input!: HTMLInputElement;
 
+  /** پس از setLocale */
+  relocale() { this.render(); }
   connectedCallback() {
     if (!this.rendered) this.render();
   }
@@ -619,6 +621,7 @@ export class KashiColorPicker extends HTMLBase {
     this.querySelector(":scope > .k-field")?.remove();
     this.insertAdjacentHTML("afterbegin", fieldHTML({ id: `${k}-hex`, label: this.getAttribute("label") ?? msg().colorPicker.label, control }));
     this.rendered = true;
+    this.querySelector<HTMLElement>(".k-color__swatches")?.addEventListener("keydown", radioArrows);
     this.querySelector(".k-color__swatches")?.addEventListener("change", (e) => this.pick((e.target as HTMLInputElement).value));
     const hex = this.querySelector<HTMLInputElement>(`#${k}-hex`)!;
     hex.addEventListener("input", () => {

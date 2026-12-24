@@ -249,6 +249,7 @@ const LABELS = (): Record<Field, string> => {
  * با name="shipping" فیلدها به‌شکل shipping[province]، shipping[city]، … در فرم HTML ارسال می‌شوند.
  */
 export class KashiAddressForm extends HTMLBase {
+  static on = ["required"];
   static observedAttributes = ["legend", "name", "value", "map", "required", "disabled", "label-province", "label-city", "label-street", "label-plaque", "label-unit", "label-postal-code"];
   private address: IranAddress = { ...EMPTY_ADDRESS };
   private built = false;

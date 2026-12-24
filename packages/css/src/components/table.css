@@ -1,5 +1,5 @@
 /* جدول داده
- * متغیرها: --k-table-radius  --k-table-cell-px  --k-table-cell-py  --k-table-header-bg  --k-table-stripe  --k-table-row-hover
+ * متغیرها: --k-table-radius  --k-table-cell-px  --k-table-cell-py  --k-table-header-bg  --k-table-stripe  --k-table-row-hover  --k-table-group-bg
  */
 .k-table-wrap { /* متن‌های پنهان صفحه‌خوان داخل همین قاب بمانند تا صفحه در گوشی افقی اسکرول نشود */ position: relative;
   overflow-x: auto;
@@ -102,3 +102,28 @@
 @keyframes k-table-edit { from { opacity: 0.4; scale: 0.98; } }
 @media (prefers-reduced-motion: reduce) { .k-table__editor { animation: none; } }
 @media print { .k-table__export { display: none; } }
+
+/* گروه‌بندی ردیف‌ها (groupBy) و دکمهٔ باز و بسته کردن گروه، مشترک با جدول محوری */
+.k-group-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--k-space-1_5);
+  margin: 0;
+  padding: var(--k-space-1) 0;
+  border: 0;
+  border-radius: var(--k-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+.k-group-toggle:focus-visible { outline: 2px solid var(--k-border-brand); outline-offset: 2px; }
+.k-group-toggle__icon { flex: none; color: var(--k-text-tertiary); transition: rotate var(--k-duration-fast) var(--k-ease-standard); }
+.k-group-toggle__icon:dir(rtl) { scale: -1 1; }
+.k-group-toggle[aria-expanded="true"] .k-group-toggle__icon { rotate: 90deg; }
+.k-group-toggle[aria-expanded="true"] .k-group-toggle__icon:dir(rtl) { rotate: -90deg; }
+.k-table tbody .k-table__group > * { background: var(--k-table-group-bg, var(--k-bg-muted)); color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
+.k-table__group-name { white-space: nowrap; }
+.k-table__group-count { color: var(--k-text-tertiary); font-size: var(--k-text-xs); font-weight: var(--k-weight-regular); }
+@media (prefers-reduced-motion: reduce) { .k-group-toggle__icon { transition: none; } }

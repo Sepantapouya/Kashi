@@ -53,6 +53,8 @@
   user-select: none;
   transition: color var(--k-duration-fast);
 }
+/* نام ماه‌های لاتین (Ordibehesht) در گوشی ۳۲۰ پیکسلی هم جا شود */
+@media (max-width: 22rem) { .k-wheel__option { padding-inline: var(--k-space-1); } }
 .k-wheel__option[data-selected] { color: var(--k-text-primary); font-weight: var(--k-weight-semibold); }
 .k-wheels[aria-disabled="true"] { opacity: 0.5; pointer-events: none; }
 /* خمیدگی استوانه، فقط در مرورگرهایی که انیمیشن وابسته به اسکرول دارند */

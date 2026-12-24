@@ -1,0 +1,279 @@
+{
+ "generated": "scripts/spec-media.mjs",
+ "anatomy": {
+  "light": "/spec/data-import/anatomy-light.webp",
+  "ratio": "768 / 447",
+  "dark": "/spec/data-import/anatomy-dark.webp"
+ },
+ "parts": [
+  {
+   "name": "گام‌ها",
+   "box": {
+    "x": 0.10416666666666667,
+    "y": 0.14321177581203454,
+    "w": 0.7916666666666666,
+    "h": 0.14433061781056605
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 16,
+     "tokens": [
+      "--k-space-4"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-4)"
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#0d0e11"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#f6f7f9"
+    }
+   }
+  },
+  {
+   "name": "شمارش",
+   "box": {
+    "x": 0.62628173828125,
+    "y": 0.35131638753889727,
+    "w": 0.2695515950520833,
+    "h": 0.06041746792070207
+   },
+   "metrics": [
+    {
+     "k": "gap",
+     "value": 8,
+     "tokens": [
+      "--k-space-2"
+     ],
+     "hooks": [],
+     "source": "gap: var(--k-space-2)"
+    },
+    {
+     "k": "height",
+     "value": 27,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#3e4350",
+     "bg": "#ffffff",
+     "border": "#3e4350"
+    },
+    "dark": {
+     "color": "#d5d9e2",
+     "bg": "#07080a",
+     "border": "#d5d9e2"
+    }
+   }
+  },
+  {
+   "name": "شمارهٔ ردیف",
+   "box": {
+    "x": 0.8237101236979166,
+    "y": 0.5694905772525436,
+    "w": 0.07082112630208333,
+    "h": 0.15974965910282857
+   },
+   "metrics": [
+    {
+     "k": "font-weight",
+     "value": 600,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "color",
+     "value": [
+      193,
+      20,
+      32,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#c11420",
+     "bg": "#ffffff",
+     "ratio": 6.2
+    },
+    "dark": {
+     "fg": "#ff6972",
+     "bg": "#101216",
+     "ratio": 6.71
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#c11420",
+     "bg": "#ffffff",
+     "border": "#c11420"
+    },
+    "dark": {
+     "color": "#ff6972",
+     "bg": "#101216",
+     "border": "#ff6972"
+    }
+   }
+  },
+  {
+   "name": "خانه",
+   "box": {
+    "x": 0.4094441731770833,
+    "y": 0.5885108912275795,
+    "w": 0.19150797526041666,
+    "h": 0.08055662389426943
+   },
+   "metrics": [
+    {
+     "k": "height",
+     "value": 36,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "radius",
+     "value": 12,
+     "tokens": [],
+     "hooks": []
+    },
+    {
+     "k": "font-size",
+     "value": 15,
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {},
+   "colors": {
+    "light": {
+     "color": "#0d0e11",
+     "bg": "#ffffff",
+     "border": "#f83b47"
+    },
+    "dark": {
+     "color": "#f6f7f9",
+     "bg": "#07080a",
+     "border": "#ff6972"
+    }
+   }
+  },
+  {
+   "name": "پیام خطا",
+   "box": {
+    "x": 0.4094441731770833,
+    "y": 0.6690675151218489,
+    "w": 0.19150797526041666,
+    "h": 0.042271249257018986
+   },
+   "metrics": [
+    {
+     "k": "font-size",
+     "value": 14,
+     "tokens": [
+      "--k-text-xs"
+     ],
+     "hooks": [],
+     "source": "font-size: var(--k-text-xs)"
+    },
+    {
+     "k": "color",
+     "value": [
+      193,
+      20,
+      32,
+      255
+     ],
+     "tokens": [],
+     "hooks": []
+    }
+   ],
+   "contrast": {
+    "light": {
+     "fg": "#c11420",
+     "bg": "#ffffff",
+     "ratio": 6.2
+    },
+    "dark": {
+     "fg": "#ff6972",
+     "bg": "#101216",
+     "ratio": 6.71
+    }
+   },
+   "colors": {
+    "light": {
+     "color": "#c11420",
+     "bg": "#ffffff",
+     "border": "#c11420"
+    },
+    "dark": {
+     "color": "#ff6972",
+     "bg": "#101216",
+     "border": "#ff6972"
+    }
+   }
+  }
+ ],
+ "states": [
+  {
+   "key": "file",
+   "img": {
+    "light": "/spec/data-import/state-file-light.webp",
+    "dark": "/spec/data-import/state-file-dark.webp"
+   }
+  },
+  {
+   "key": "columns",
+   "img": {
+    "light": "/spec/data-import/state-columns-light.webp",
+    "dark": "/spec/data-import/state-columns-dark.webp"
+   }
+  },
+  {
+   "key": "good",
+   "img": {
+    "light": "/spec/data-import/state-good-light.webp",
+    "dark": "/spec/data-import/state-good-dark.webp"
+   }
+  }
+ ],
+ "motion": [
+  {
+   "key": "fix",
+   "dur": 3.9,
+   "src": {
+    "light": {
+     "webm": "/spec/data-import/motion-fix-light.webm",
+     "mp4": "/spec/data-import/motion-fix-light.mp4",
+     "poster": "/spec/data-import/motion-fix-light.webp"
+    },
+    "dark": {
+     "webm": "/spec/data-import/motion-fix-dark.webm",
+     "mp4": "/spec/data-import/motion-fix-dark.mp4",
+     "poster": "/spec/data-import/motion-fix-dark.webp"
+    }
+   }
+  }
+ ],
+ "a11y": {
+  "target": {
+   "w": 147.1,
+   "h": 36
+  }
+ },
+ "bytes": 488401
+}
