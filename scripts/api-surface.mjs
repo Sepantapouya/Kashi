@@ -126,6 +126,8 @@ export function typesSurface(dir, pkg) {
         const decls = p.getDeclarations() || [];
         if (!decls.length || !decls.every(own)) continue;
         if (p.name.startsWith("_") || p.name.startsWith("__")) continue;
+        // private و protected در d.ts می‌آیند ولی TypeScript به مصرف‌کننده اجازهٔ استفاده نمی‌دهد؛ API عمومی نیستند
+        if (decls.every((d) => ts.getCombinedModifierFlags(d) & (ts.ModifierFlags.Private | ts.ModifierFlags.Protected))) continue;
         out.set(`prop ${sub}:${exp.name}.${p.name}`, {
           deprecated: deprecated || hasDeprecatedTag(p, checker),
           optional: Boolean(p.flags & ts.SymbolFlags.Optional),
