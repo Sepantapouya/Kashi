@@ -14,9 +14,9 @@ export const featured: {
   /** پیش‌نمایش کوچک داخل کارت */
   art: FeaturedArt;
 } = {
-  since: "2.40",
-  href: "/docs/components/data-import/",
-  title: "ورود داده از اکسل",
-  text: "کاربر فایل اکسل را می‌اندازد، ستون‌ها وصل می‌شوند و خطای کد ملی، شبا و موبایل همان‌جا درست می‌شود.",
+  since: "2.41",
+  href: "/docs/agent-setup/",
+  title: "راه‌اندازی دستیار",
+  text: "رنگ، فونت و گردی برند را انتخاب کنید و AGENTS.md، DESIGN.md، CLAUDE.md و تم آماده بگیرید.",
   art: "sheet",
 };
