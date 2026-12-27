@@ -1,5 +1,27 @@
 # @kashi-ui/react
 
+## 2.42.0
+
+### Minor Changes
+
+- 3f925cf: کارت بانکی: دوازده طرح با `variant` (کاشی، شفق، هولوگرام، فلز، مینیمال، دماوند، شمسه، هندسی، اسکناس، پوستر، شب و ایستاده)، همه با رنگ همان بانک. طرح پیش‌فرض هم زیباتر شد: نقش ستاره و چلیپا، تراشهٔ تازه و کنتراست بیشتر متن
+
+### Patch Changes
+
+- Updated dependencies [3f925cf]
+  - @kashi-ui/css@2.42.0
+  - @kashi-ui/bank-logos@2.42.0
+  - @kashi-ui/persian@2.42.0
+
+## 2.41.1
+
+### Patch Changes
+
+- 08b153b: ویرایشگر متن: هر Enter در متن سادهٔ `onChange` (و `kashi-change` و `text` در وب‌کامپوننت) یک `\n` است، نه دو تا (#149)
+- @kashi-ui/bank-logos@2.41.1
+  - @kashi-ui/css@2.41.1
+  - @kashi-ui/persian@2.41.1
+
 ## 2.41.0
 
 ### Minor Changes
