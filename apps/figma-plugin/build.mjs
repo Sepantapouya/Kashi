@@ -7,6 +7,7 @@ import { palette, space, radius, font, shadow, themes, contrastThemes, control, 
 import { icons as ICON_SOURCE, categories as ICON_CATEGORIES } from "../../packages/icons/src/icons.js";
 import { coreIcons as ICON_CORE } from "../../packages/icons/src/core.js";
 import { renderBody, variants as ICON_VARIANTS } from "../../packages/icons/src/render.js";
+import { BANK_COLORS, CARD, CHIP, VARIANTS as CARD_VARIANTS, VERTICAL, background, flat, ink } from "../../scripts/bank-card-art.mjs";
 import { withIconHtmlNotice, iconJsNotice, iconLicenseZipEntries } from "../../scripts/icon-attribution.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -211,11 +212,18 @@ if (/\?\.|\?\?/.test(renderSrc.replace(/\/\/.*$/gm, ""))) throw new Error("rende
 // آیکون‌هایی که خود کامپوننت‌های کیت به کار می‌برند؛ وقتی صفحهٔ آیکون‌ها ساخته نمی‌شود فقط همین‌ها ساخته می‌شوند
 const srcAll = parts.map((f) => readFileSync(join(srcDir, f), "utf8")).join("\n");
 const usedIcons = Object.keys(ICON_SOURCE).filter((n) => new RegExp(`["'\`]${n}["'\`]`).test(srcAll));
+// دوازده طرح کارت بانکی از روی bank-card.css، برای چهار بانک نمونه
+const CARD_SAMPLE = ["mellat", "melli", "saman", "pasargad"];
+const cards = {
+  size: { w: CARD.w, h: CARD.h, q: CARD.cqi }, standing: { w: VERTICAL.w, h: VERTICAL.h, q: VERTICAL.cqi }, chip: CHIP, banks: CARD_SAMPLE,
+  designs: Object.fromEntries(CARD_VARIANTS.map((v) => [v, Object.fromEntries(CARD_SAMPLE.map((b) => [b, { ink: ink(v, BANK_COLORS[b]), flat: flat(v, BANK_COLORS[b]), svg: background(v, BANK_COLORS[b]) }]))])),
+};
 const code = [
   "// Kashi UI Kit — این فایل خودکار ساخته شده است؛ src/ را ویرایش کنید و npm run figma:build بزنید",
   "(function () {",
   `const TOKENS = ${JSON.stringify(TOKENS)};`,
   `const BANKS = ${JSON.stringify(banks)};`,
+  `const CARD_ART = ${JSON.stringify(cards)};`,
   // آیکون‌ها از همان منبع @kashi-ui/icons؛ فیگما و کد همیشه یک شکل دارند
   `const ICONS = ${JSON.stringify(Object.fromEntries(Object.entries(ICON_SOURCE).map(([n, i]) => [n, i.body])))};`,
   `const ICON_USED = ${JSON.stringify(usedIcons)};`,

@@ -46,7 +46,7 @@ export const faBanner = { label: "اطلاعیه", close: "بستن اطلاعی
 
 export const faAvatar = { online: "آنلاین", offline: "آفلاین", busy: "مشغول", away: "غایب", more: (n: string) => `${n} نفر دیگر` };
 
-export const faBankCard = { card: "کارت بانکی", cardOf: (bank: string) => `کارت ${bank}`, bank: "بانکی", endingIn: (last4: string) => `مختوم به ${last4}`, expiry: "انقضا" };
+export const faBankCard = { card: "کارت بانکی", cardOf: (bank: string) => `کارت ${bank}`, bank: "بانکی", endingIn: (last4: string) => `مختوم به ${last4}`, expiry: "انقضا", iban: "شبا" };
 
 export const faBreadcrumb = { label: "مسیر", expand: "نمایش مسیر کامل" };
 

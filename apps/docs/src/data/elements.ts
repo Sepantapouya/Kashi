@@ -2347,8 +2347,9 @@ toFaDigits("1405"); // ۱۴۰۵</template>
     html: `<kashi-bank-card number="6037991234567893" holder="عطیه عبائیان" expiry="08/05" style="max-width: 22rem"></kashi-bank-card>`,
     attrs: [
       ["number", "شمارهٔ کارت", "", "بانک از شش رقم اول تشخیص داده می‌شود"],
+      ["iban", "شمارهٔ شبا", "", "زیر شمارهٔ کارت، با یا بدون IR"],
       ["holder / expiry", "متن", "", "نام دارنده و تاریخ انقضا"],
-      ["masked", "بولی", "", "پنهان کردن ارقام میانی"],
+      ["masked", "بولی", "", "پنهان کردن ارقام میانی شمارهٔ کارت"],
       ["variant", "tile | aurora | holo | metal | minimal | damavand | shamsa | geometric | banknote | poster | night | vertical", "tile", "طرح کارت"],
       ["logo / digits", "false / fa | latin", "", "بدون لوگو و خط ارقام"],
     ],

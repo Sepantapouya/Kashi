@@ -1,6 +1,6 @@
 // نمایش‌های فارسی: کارت بانکی، رسید پرداخت و کاشی تاریخ شمسی.
 import {
-  bankName, formatCardNumber, formatJalali, formatMoney, formatTime, getBankByCard, getIranHoliday, jalaliWeekday, numberToWords, onlyDigits,
+  bankName, formatCardNumber, formatIban, formatJalali, formatMoney, formatTime, getBankByCard, getIranHoliday, jalaliWeekday, numberToWords, onlyDigits,
   toISODate, toJalali, type Bank,
 } from "@kashi-ui/persian";
 import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, HTMLBase, ICONS, lang, msg, num, uid, headingTag } from "./base.js";
@@ -25,9 +25,9 @@ const COLORS: Record<string, string> = {
 };
 const CHIP = '<svg class="k-bankcard__chip" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 10H11Q14 10 14 7V0M0 20H11Q14 20 14 23V30M40 10H29Q26 10 26 7V0M40 20H29Q26 20 26 23V30M14 10H26V20H14ZM0 15H14M26 15H40"/></svg>';
 
-/** کارت بانکی با رنگ و لوگوی بانک (از شش رقم اول)، شمارهٔ چهاررقمی، holder و expiry («08/05»)؛ masked ارقام میانی را می‌پوشاند؛ variant طرح کارت (tile، aurora، holo، metal، minimal، damavand، shamsa، geometric، banknote، poster، night، vertical) */
+/** کارت بانکی با رنگ و لوگوی بانک (از شش رقم اول)، شمارهٔ چهاررقمی، iban (شبا، زیر شمارهٔ کارت)، holder و expiry («08/05»)؛ masked ارقام میانی شمارهٔ کارت را می‌پوشاند؛ variant طرح کارت (tile، aurora، holo، metal، minimal، damavand، shamsa، geometric، banknote، poster، night، vertical) */
 export class KashiBankCard extends HTMLBase {
-  static observedAttributes = ["number", "holder", "expiry", "masked", "logo", "digits", "variant"];
+  static observedAttributes = ["number", "iban", "holder", "expiry", "masked", "logo", "digits", "variant"];
   connectedCallback() {
     this.render();
   }
@@ -43,10 +43,11 @@ export class KashiBankCard extends HTMLBase {
     const d = (s: string) => num(this, s);
     const exp = this.getAttribute("expiry");
     const holder = this.getAttribute("holder");
+    const sheba = formatIban(this.getAttribute("iban") ?? "");
     const spoken = masked ? M.bankCard.endingIn(d(raw.slice(-4))) : d(formatCardNumber(raw));
     const color = bank ? COLORS[bank.slug] : undefined;
     const name = bank ? bankName(bank, locale) : M.bankCard.card;
-    this.innerHTML = `<figure class="k-bankcard" data-variant="${esc(this.getAttribute("variant") || "tile")}"${color ? ` style="--k-bankcard-color: ${color}"` : ""} aria-label="${esc(`${bank ? M.bankCard.cardOf(name) : M.bankCard.card}${M.common.list}${spoken}`)}"><div class="k-bankcard__top"><span class="k-bankcard__bank">${esc(name)}</span>${CHIP}</div><div class="k-bankcard__number" dir="ltr" aria-hidden="true">${esc(d(shown.replace(/(.{4})(?=.)/g, "$1 ")))}</div><div class="k-bankcard__bottom"${holder || exp ? "" : ' aria-hidden="true"'}>${holder ? `<span class="k-bankcard__holder">${esc(holder)}</span>` : ""}${exp ? `<span class="k-bankcard__exp"><small>${esc(M.bankCard.expiry)}</small><span dir="ltr">${esc(d(exp))}</span></span>` : ""}</div></figure>`;
+    this.innerHTML = `<figure class="k-bankcard" data-variant="${esc(this.getAttribute("variant") || "tile")}"${color ? ` style="--k-bankcard-color: ${color}"` : ""} aria-label="${esc(`${bank ? M.bankCard.cardOf(name) : M.bankCard.card}${M.common.list}${spoken}`)}"><div class="k-bankcard__top"><span class="k-bankcard__bank">${esc(name)}</span>${CHIP}</div><div class="k-bankcard__number" dir="ltr" aria-hidden="true">${esc(d(shown.replace(/(.{4})(?=.)/g, "$1 ")))}</div>${sheba ? `<div class="k-bankcard__iban"><span class="k-sr-only">${esc(M.bankCard.iban)} </span><bdi dir="ltr">${esc(d(sheba))}</bdi></div>` : ""}<div class="k-bankcard__bottom"${holder || exp ? "" : ' aria-hidden="true"'}>${holder ? `<span class="k-bankcard__holder">${esc(holder)}</span>` : ""}${exp ? `<span class="k-bankcard__exp"><small>${esc(M.bankCard.expiry)}</small><span dir="ltr">${esc(d(exp))}</span></span>` : ""}</div></figure>`;
     if (this.getAttribute("logo") !== "false") {
       loadLogo(bank, (uri) => {
         const host = this.querySelector(".k-bankcard__bank");

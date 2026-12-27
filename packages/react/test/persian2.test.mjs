@@ -42,6 +42,14 @@ test("BankCard: تشخیص بانک، پوشاندن و نام دسترس‌پذ
   assert.match(html, /<span dir="ltr">۰۸\/۰۵<\/span>/);
 });
 
+test("BankCard: شبا زیر شمارهٔ کارت، با و بدون IR (#96)", () => {
+  const card = (iban, more) => render(h(K.BankCard, { number: "6037991234567890", iban, ...more }));
+  for (const v of ["IR270170000000100324200001", "۲۷۰۱۷۰۰۰۰۰۰۰۱۰۰۳۲۴۲۰۰۰۰۱"])
+    assert.match(card(v, { masked: true }), /<div class="k-bankcard__iban"><span class="k-sr-only">شبا <\/span><bdi dir="ltr">IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱<\/bdi><\/div>/);
+  assert.match(card("IR270170000000100324200001", { digits: "latin" }), /<bdi dir="ltr">IR27 0170 0000 0010 0324 2000 01<\/bdi>/);
+  for (const v of [undefined, null, ""]) assert.doesNotMatch(card(v), /k-bankcard__iban/);
+});
+
 test("BankCard: طرح پیش‌فرض و طرح دلخواه", () => {
   const card = (props) => render(h(K.BankCard, { number: "6104337712345678", ...props }));
   assert.match(card(), /class="k-bankcard" data-variant="tile"/);

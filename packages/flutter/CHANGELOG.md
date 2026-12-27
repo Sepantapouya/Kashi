@@ -1,5 +1,7 @@
 ## Unreleased
 
+- `KashiBankCard.iban` shows the IBAN (شبا) under the card number.
+- `KashiBankCard.variant`: the twelve designs of the web (`tile`, `aurora`, `holo`, `metal`, `minimal`, `damavand`, `shamsa`, `geometric`, `banknote`, `poster`, `night`, `vertical`), drawn from the same source and tinted with each bank's color. The default is now `tile` in the bank's color, not a turquoise gradient. `logo` places your own bank logo.
 - 49 more components, so 99 of the web's 137 pages now have a Flutter counterpart:
   - Assistant: `KashiChatMessage`, `KashiTypingIndicator` (star, dots, or an optional glitch), `KashiChatComposer`, `KashiStreamingText` (never breaks a Persian word), `KashiReasoning`, `KashiToolCall`, `KashiApprovalCard`, `KashiSources` / `KashiCitation`, `KashiMessageFeedback`.
   - Shop and payment: `KashiPrice`, `KashiRating`, `KashiProductCard`, `KashiPricingCard`, `KashiTestimonial`, `KashiStatCard`, `KashiCountdown`, `KashiSwatchGroup`, `KashiBankCard`, `KashiPaymentReceipt`, `KashiInvoice`, `KashiDateTile`.

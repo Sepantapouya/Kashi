@@ -1381,6 +1381,12 @@ export const BankCardDemo = () => (
   </div>
 );
 
+export const BankCardIbanDemo = () => (
+  <div style={{ display: "flex", justifyContent: "center" }}>
+    <BankCard number="6037991234567890" iban="IR270170000000100324200001" holder="مریم رضایی" expiry="07/11" masked />
+  </div>
+);
+
 const CARD_VARIANTS = [
   ["tile", "کاشی", "6104337712345678"],
   ["aurora", "شفق", "6037991234567890"],
@@ -1396,16 +1402,22 @@ const CARD_VARIANTS = [
   ["vertical", "ایستاده", "6274121234567890"],
 ] as const;
 
-export const BankCardVariantsDemo = () => (
-  <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--k-space-6)", justifyContent: "center", alignItems: "center" }}>
-    {CARD_VARIANTS.map(([variant, label, number]) => (
-      <div key={variant} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--k-space-2)", justifyItems: "center", maxInlineSize: "100%" }}>
-        <BankCard variant={variant} number={number} holder="سپنتا پویا" expiry="08/05" masked />
-        <span style={{ color: "var(--k-text-secondary)", fontSize: "var(--k-text-sm)" }}>{label} · <code dir="ltr">{variant}</code></span>
+export const BankCardVariantsDemo = () => {
+  const [iban, setIban] = useState(false);
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--k-space-6)", justifyItems: "center" }}>
+      <Switch label="با شمارهٔ شبا" checked={iban} onChange={(e) => setIban(e.currentTarget.checked)} />
+      <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--k-space-6)", justifyContent: "center", alignItems: "center" }}>
+        {CARD_VARIANTS.map(([variant, label, number]) => (
+          <div key={variant} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--k-space-2)", justifyItems: "center", maxInlineSize: "100%" }}>
+            <BankCard variant={variant} number={number} iban={iban ? "IR270170000000100324200001" : undefined} holder="سپنتا پویا" expiry="08/05" masked />
+            <span style={{ color: "var(--k-text-secondary)", fontSize: "var(--k-text-sm)" }}>{label} · <code dir="ltr">{variant}</code></span>
+          </div>
+        ))}
       </div>
-    ))}
-  </div>
-);
+    </div>
+  );
+};
 
 export const ReceiptDemo = () => {
   const [status, setStatus] = useState<"success" | "failed" | "pending">("success");

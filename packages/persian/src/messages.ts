@@ -172,7 +172,7 @@ export const enMessages: KashiMessages = {
   alert: { close: "Close" },
   banner: { label: "Announcement", close: "Dismiss announcement" },
   avatar: { online: "Online", offline: "Offline", busy: "Busy", away: "Away", more: (n) => `${n} more` },
-  bankCard: { card: "Bank card", cardOf: (bank) => `${bank} card`, bank: "Bank", endingIn: (last4) => `ending in ${last4}`, expiry: "Expires" },
+  bankCard: { card: "Bank card", cardOf: (bank) => `${bank} card`, bank: "Bank", endingIn: (last4) => `ending in ${last4}`, expiry: "Expires", iban: "IBAN" },
   breadcrumb: { label: "Breadcrumb", expand: "Show full path" },
   calendar: { label: "Calendar", prevMonth: "Previous month", nextMonth: "Next month", month: "Month", year: "Year", holiday: "Holiday" },
   carousel: { slider: "carousel", slide: "slide", slideOf: (n, total) => `${n} of ${total}`, slides: (label) => `${label} slides`,

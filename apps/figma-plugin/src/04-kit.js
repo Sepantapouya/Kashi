@@ -170,12 +170,13 @@ function componentSet(section, name, opts) {
     S.stats.components++;
   } else {
     const byName = {};
-    if (old) for (const c of old.children) byName[c.name] = c;
+    // renamed: نام variant در نسخهٔ قبلی کیت به نام تازه، تا instance های موجود بعد از اضافه شدن یک ویژگی وصل بمانند
+    if (old) for (const c of old.children) byName[opts.renamed ? opts.renamed(c.name) : c.name] = c;
     for (const props of list) {
       const frame = opts.build(props);
       const vn = variantName(props);
       let comp;
-      if (byName[vn]) { comp = updateComponent(byName[vn], frame); delete byName[vn]; } else { comp = toComponent(frame); comp.name = vn; }
+      if (byName[vn]) { comp = updateComponent(byName[vn], frame); comp.name = vn; delete byName[vn]; } else { comp = toComponent(frame); comp.name = vn; }
       comps.push(comp);
       S.stats.components++;
     }
