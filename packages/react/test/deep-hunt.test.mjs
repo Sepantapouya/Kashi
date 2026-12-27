@@ -170,3 +170,20 @@ test("رادیو در راست‌به‌چپ: فلش چپ گزینهٔ بعد ا
   await arrow(box.querySelector("input"), "ArrowRight");
   assert.deepEqual(picked, ["b", "a"]);
 });
+
+test("RichTextEditor: هر Enter یک «\\n» در متن سادهٔ onChange است (#149)", async () => {
+  let got;
+  const box = await mount(h(K.RichTextEditor, { label: "متن", onChange: (_, text) => { got = text; } }));
+  const area = box.querySelector(".k-rte__area");
+  for (const [html, text] of [
+    ["<p>تست</p><p>تست</p>", "تست\nتست"],
+    ["<p>الف</p><p><br></p><p>ب</p>", "الف\n\nب"],
+    ["<p>الف<br>ب</p>", "الف\nب"],
+    ["الف<div>ب</div>", "الف\nب"],
+    ["<h2>عنوان</h2>\n<ul>\n<li>یک</li>\n<li><b>دو</b> سه</li>\n</ul>", "عنوان\nیک\nدو سه"],
+  ]) {
+    area.innerHTML = html;
+    await act(async () => { area.dispatchEvent(new window.Event("input", { bubbles: true })); });
+    assert.equal(got, text, html);
+  }
+});
