@@ -183,6 +183,8 @@ seconds=Duration in seconds|مدت به ثانیه
 variant=Style|ظاهر
 open=Open at first|باز در شروع
 heading=Title|عنوان
+alert=Must be answered|نیاز به جواب کاربر
+initial-focus=Focus at first (CSS selector)|فوکوس شروع (انتخابگر CSS)
 description=Description|توضیح
 tone=Tone|رنگ معنایی
 placement=Position|جای نمایش
@@ -479,7 +481,7 @@ export const LABELS_FOR = {
 
 /** ویژگی‌های فنی که بیشتر کاربران لازم ندارند؛ در بخش «تنظیمات فنی» می‌آیند */
 export const TECHNICAL = new Set(
-  "label-province label-city label-street label-plaque label-unit label-postal-code delay timeout remember role-items name aria-label aria-describedby aria-controls aria-expanded aria-haspopup aria-pressed autocomplete inputmode pattern spellcheck dir form rel download title for minlength storage-key recent-key root-margin estimate-size overscan now refresh trigger level scroll-root container headings open-delay close-delay close-label remove-label open-label expand-label more-label up-label down-label flat-label ok-label warning-label critical-label complete-label current-label status-label loading-label copied-label level-labels hour-height native".split(" "),
+  "label-province label-city label-street label-plaque label-unit label-postal-code delay timeout remember role-items name aria-label aria-describedby aria-controls aria-expanded aria-haspopup aria-pressed autocomplete inputmode pattern spellcheck dir form rel download title for minlength storage-key recent-key root-margin estimate-size overscan now refresh trigger level scroll-root container headings open-delay close-delay close-label initial-focus remove-label open-label expand-label more-label up-label down-label flat-label ok-label warning-label critical-label complete-label current-label status-label loading-label copied-label level-labels hour-height native".split(" "),
 );
 
 // ---------- گزینه‌ها ----------

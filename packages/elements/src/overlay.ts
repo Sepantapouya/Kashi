@@ -6,11 +6,13 @@ import "./menu.js";
  * پنجرهٔ گفتگو روی <dialog> بومی با showModal: فوکوس داخل پنجره می‌ماند، Esc می‌بندد،
  * بقیهٔ صفحه از دسترس صفحه‌خوان خارج می‌شود و پس از بستن، فوکوس به دکمهٔ بازکننده برمی‌گردد.
  * محتوای عنصر بدنهٔ پنجره است و عنصرهای slot="footer" در پایین پنجره می‌آیند.
+ * با alert پنجره alertdialog است: کلیک روی پس‌زمینه نمی‌بندد و فوکوس روی اولین دکمهٔ footer می‌رود.
+ * initial-focus انتخابگر CSS عنصری است که با باز شدن فوکوس می‌گیرد.
  */
 export class KashiDialog extends HTMLBase {
   static slotted = true;
   static live = true;
-  static observedAttributes = ["open", "heading", "description", "tone", "size", "placement", "dismissible", "close-label"];
+  static observedAttributes = ["open", "heading", "description", "tone", "size", "placement", "dismissible", "close-label", "alert", "initial-focus"];
   private dialog: HTMLDialogElement | null = null;
   private opener: Element | null = null;
   private key = uid("kashi-dialog");
@@ -72,7 +74,7 @@ export class KashiDialog extends HTMLBase {
     d.querySelector(".k-dialog__close")!.addEventListener("click", () => this.close());
     d.addEventListener("click", (e) => {
       // کلیک روی خود <dialog> یعنی کلیک روی پس‌زمینه
-      if (e.target === d && bool(this, "dismissible", true)) this.close();
+      if (e.target === d && bool(this, "dismissible", !bool(this, "alert"))) this.close();
       const closer = (e.target as Element).closest("[data-kashi-close]");
       if (closer && d.contains(closer)) this.close(closer.getAttribute("data-kashi-close") || undefined);
     });
@@ -90,6 +92,8 @@ export class KashiDialog extends HTMLBase {
     const placement = this.getAttribute("placement") ?? "center";
     d.className = ["k-dialog", size !== "md" && `k-dialog--${size}`, placement !== "center" && `k-dialog--${placement}`, this.getAttribute("tone") === "danger" && "k-dialog--danger"].filter(Boolean).join(" ");
     d.dataset.placement = placement;
+    if (bool(this, "alert")) d.setAttribute("role", "alertdialog");
+    else d.removeAttribute("role");
     d.querySelector(".k-dialog__title")!.textContent = this.getAttribute("heading") ?? "";
     const desc = d.querySelector<HTMLElement>(".k-dialog__description")!;
     const description = this.getAttribute("description");
@@ -100,12 +104,24 @@ export class KashiDialog extends HTMLBase {
     d.querySelector(".k-dialog__close")!.setAttribute("aria-label", this.getAttribute("close-label") ?? msg().common.close);
   }
 
+  /** عنصر initial-focus، وگرنه در alert اولین دکمهٔ footer؛ null یعنی انتخاب با مرورگر */
+  private focusTarget(d: HTMLDialogElement) {
+    let el: HTMLElement | null = null;
+    try {
+      el = d.querySelector<HTMLElement>(this.getAttribute("initial-focus") || ":not(*)");
+    } catch {
+      // انتخابگر نامعتبر: مثل نبودن آن
+    }
+    return el ?? (bool(this, "alert") ? d.querySelector<HTMLElement>(":scope > .k-dialog__footer :is(button:not(:disabled), a[href], input:not(:disabled))") : null);
+  }
+
   private sync() {
     const d = this.dialog;
     if (!d || !this.isConnected) return;
     if (this.open && !isModal(d)) {
       this.opener = openerOf();
       showModal(d);
+      this.focusTarget(d)?.focus();
       emit(this, "kashi-open", {});
     } else if (!this.open && d.open) d.close();
   }

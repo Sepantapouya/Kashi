@@ -1,6 +1,6 @@
 // نمونه‌های ثابت برای تست تعامل (tests/interaction): صفحه‌کلید، تلهٔ فوکوس و بازگشت فوکوس.
 // متن‌ها و گزینه‌ها عمداً ساده و پایدارند تا تست به محتوای مستندات وابسته نباشد. در فهرست سایت نیست.
-import { useState } from "react";
+import { useRef, useState } from "react";
 import {
   Accordion, AccordionItem, Button, Combobox, Dialog, Drawer, DropdownMenu, Input, MenuItem,
   Radio, RadioGroup, Select, Tab, TabList, TabPanel, Tabs,
@@ -18,6 +18,9 @@ const CITIES = [
 
 export default function InteractionFixtures() {
   const [dialog, setDialog] = useState(false);
+  const [alertDialog, setAlertDialog] = useState(false);
+  const [focusDialog, setFocusDialog] = useState(false);
+  const nameField = useRef<HTMLInputElement>(null);
   const [drawer, setDrawer] = useState(false);
   const [city, setCity] = useState<string | null>(null);
   const [picked, setPicked] = useState("");
@@ -87,6 +90,14 @@ export default function InteractionFixtures() {
         >
           <Input label="نام فایل" defaultValue="گزارش" />
         </Dialog>
+      </section>
+
+      <section data-fixture="alertdialog">
+        <Button id="alert-trigger" onClick={() => setAlertDialog(true)}>حذف پروژه</Button>
+        <Dialog role="alertdialog" tone="danger" open={alertDialog} onOpenChange={setAlertDialog} title="پروژه حذف شود؟"
+          footer={<><Button onClick={() => setAlertDialog(false)}>انصراف</Button><Button variant="danger" onClick={() => setAlertDialog(false)}>حذف</Button></>} />
+        <Button id="focus-trigger" onClick={() => setFocusDialog(true)}>تغییر نام</Button>
+        <Dialog open={focusDialog} onOpenChange={setFocusDialog} initialFocus={nameField} title="تغییر نام"><Input label="نام تازه" ref={nameField} /></Dialog>
       </section>
 
       <section data-fixture="drawer">

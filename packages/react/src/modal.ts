@@ -9,9 +9,14 @@ const reduced = () => typeof matchMedia === "function" && matchMedia("(prefers-r
  * باز و بسته کردن <dialog> بومی با showModal و انیمیشن خروج:
  * هنگام بستن data-closing می‌گیرد، پایان انیمیشن را صبر می‌کند و بعد close() می‌شود؛
  * فوکوس به عنصری که پنجره را باز کرده برمی‌گردد. با «کاهش حرکت» فوراً بسته می‌شود.
+ * initialFocus عنصری را می‌دهد که با باز شدن فوکوس می‌گیرد؛ بدون آن (یا با null) انتخاب با مرورگر است.
  */
-export function useModalDialog(ref: RefObject<HTMLDialogElement | null>, open: boolean) {
+export function useModalDialog(ref: RefObject<HTMLDialogElement | null>, open: boolean, initialFocus?: (dialog: HTMLDialogElement) => HTMLElement | null | undefined) {
   const opener = useRef<Element | null>(null);
+  const focusOn = useRef(initialFocus);
+  useEffect(() => {
+    focusOn.current = initialFocus;
+  });
 
   useEffect(() => {
     const d = ref.current;
@@ -22,6 +27,7 @@ export function useModalDialog(ref: RefObject<HTMLDialogElement | null>, open: b
       if (!d.open) {
         opener.current = openerOf();
         d.showModal();
+        focusOn.current?.(d)?.focus();
       }
       return;
     }
