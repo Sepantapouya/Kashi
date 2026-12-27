@@ -115,9 +115,9 @@
   {
    "name": "دارنده",
    "box": {
-    "x": 0.6754977318548387,
+    "x": 0.662077872983871,
     "y": 0.6899388702486556,
-    "w": 0.1180695564516129,
+    "w": 0.13148941532258066,
     "h": 0.06296824010663235
    },
    "metrics": [
@@ -150,6 +150,20 @@
     "light": "/spec/fa-bank-card/state-banks-light.webp",
     "dark": "/spec/fa-bank-card/state-banks-dark.webp"
    }
+  },
+  {
+   "key": "iban",
+   "img": {
+    "light": "/spec/fa-bank-card/state-iban-light.webp",
+    "dark": "/spec/fa-bank-card/state-iban-dark.webp"
+   }
+  },
+  {
+   "key": "variants",
+   "img": {
+    "light": "/spec/fa-bank-card/state-variants-light.webp",
+    "dark": "/spec/fa-bank-card/state-variants-dark.webp"
+   }
   }
  ],
  "motion": [],
@@ -159,5 +173,5 @@
    "h": 212
   }
  },
- "bytes": 88726
+ "bytes": 291598
 }

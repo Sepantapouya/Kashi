@@ -370,6 +370,37 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
+    testWidgets('bank card shows the IBAN under the number', (t) async {
+      await t.pumpWidget(app(const KashiBankCard(number: '6037991234567890', iban: 'IR270170000000100324200001')));
+      final iban = find.text('IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱');
+      expect(iban, findsOneWidget);
+      expect(t.getTopLeft(iban).dy, greaterThanOrEqualTo(t.getBottomLeft(find.text('۶۰۳۷ ۹۹•• •••• ۷۸۹۰')).dy));
+      expect(find.bySemanticsLabel(RegExp('شمارهٔ شبا IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱')), findsOneWidget);
+      await t.pumpWidget(app(const KashiBankCard(number: '6037991234567890')));
+      expect(find.textContaining('IR'), findsNothing);
+      expect(t.takeException(), isNull);
+    });
+
+    for (final v in KashiBankCardVariant.values) {
+      testWidgets('bank card ${v.name}: every text is inside the card, in both directions', (t) async {
+        for (final en in [false, true]) {
+          for (final width in [200.0, 336.0]) {
+            await t.pumpWidget(app(Align(child: SizedBox(width: width, child: KashiBankCard(variant: v, number: '6037991234567890', iban: 'IR270170000000100324200001', holder: 'سپنتا پویا', expiry: '08/05', logo: const FlutterLogo()))), en: en));
+            await t.pumpAndSettle();
+            expect(t.takeException(), isNull);
+            final card = t.getRect(find.byType(AspectRatio).first);
+            expect(card.width / card.height, closeTo(v == KashiBankCardVariant.vertical ? 54 / 85.6 : 85.6 / 54, 0.01));
+            for (final text in find.descendant(of: find.byType(KashiBankCard), matching: find.byType(RichText)).evaluate()) {
+              final r = t.getRect(find.byWidget(text.widget));
+              expect(card.inflate(0.5).contains(r.topLeft) && card.inflate(0.5).contains(r.bottomRight), isTrue, reason: '${(text.widget as RichText).text.toPlainText()} at $r, card $card');
+            }
+            final iban = t.getRect(find.textContaining('IR')), bottom = t.getRect(find.text('سپنتا پویا'));
+            expect(iban.bottom, lessThanOrEqualTo(bottom.top + 0.5));
+          }
+        }
+      });
+    }
+
     testWidgets('bank card and receipt hide the middle digits', (t) async {
       expect(KashiBankCard.mask('۶۰۳۷۹۹۱۲۳۴۵۶۷۸۹۰'), '6037 99•• •••• 7890');
       await t.pumpWidget(app(KashiPaymentReceipt(status: KashiReceiptStatus.success, amount: 1250000, cardNumber: '6037991234567890', trackingCode: '982134', date: DateTime(2026, 12, 24, 9, 5))));

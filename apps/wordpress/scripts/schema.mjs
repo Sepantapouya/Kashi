@@ -391,6 +391,7 @@ tools=Toolbar buttons|دکمه‌های نوار ابزار
 min-height=Smallest height|کمترین ارتفاع
 validate-on=When to check|زمان بررسی
 number=Card number|شمارهٔ کارت
+iban=IBAN|شمارهٔ شبا
 holder=Card holder|نام دارنده
 expiry=Expiry date|تاریخ انقضا
 masked=Hide middle digits|پنهان کردن رقم‌های میانی

@@ -1,5 +1,11 @@
 # @kashi-ui/persian
 
+## 2.43.0
+
+### Minor Changes
+
+- a46bfc8: کارت بانکی: `iban` شمارهٔ شبا را زیر شمارهٔ کارت نشان می‌دهد؛ روی هر دوازده طرح، در React، وب‌کامپوننت، Vue، Svelte، وردپرس، Flutter و کیت فیگما. پیشنهاد از rasoulian در #96
+
 ## 2.42.0
 
 No changes in this release.

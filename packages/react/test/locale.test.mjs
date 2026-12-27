@@ -65,7 +65,7 @@ const CASES = {
   TimeClockMinutes: h(K.TimeClock, { defaultValue: "07:05", defaultView: "minute" }),
   PriceInput: h(K.PriceInput, { label: "Amount", defaultValue: 1250000 }),
   Money: h(K.Money, { value: 1250000, signed: true }),
-  BankCard: h(K.BankCard, { number: "6104337812345678", expiry: "05/08", masked: true }),
+  BankCard: h(K.BankCard, { number: "6104337812345678", iban: "IR270170000000100324200001", expiry: "05/08", masked: true }),
   PaymentReceipt: h(K.PaymentReceipt, { status: "success", amount: 250000, merchant: "Shop", trackingCode: "123", cardNumber: "6104337812345678", date: day }),
   PasswordStrength: h(K.PasswordStrength, { password: "abc" }),
   PersianTextarea: h(K.PersianTextarea, { label: "Text", defaultValue: "two  spaces" }),
