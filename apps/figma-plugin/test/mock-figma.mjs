@@ -36,7 +36,7 @@ const MIXED = Symbol("mixed");
 function checkPaint(p) {
   if (!p || typeof p !== "object") fail("paint must be object");
   if (p.type === "IMAGE") { if (!p.imageHash) fail("image paint needs imageHash"); return; }
-  if (p.type === "GRADIENT_LINEAR") { if (!Array.isArray(p.gradientTransform) || !p.gradientStops.length) fail("bad gradient"); for (const st of p.gradientStops) if (Object.keys(st.color).sort().join() !== "a,b,g,r") fail("gradient stop needs rgba"); return; }
+  if (["GRADIENT_LINEAR", "GRADIENT_ANGULAR"].includes(p.type)) { if (!Array.isArray(p.gradientTransform) || !p.gradientStops.length) fail("bad gradient"); for (const st of p.gradientStops) if (Object.keys(st.color).sort().join() !== "a,b,g,r") fail("gradient stop needs rgba"); return; }
   if (p.type !== "SOLID") fail(`paint type ${p.type}`);
   const keys = Object.keys(p.color || {});
   if (keys.sort().join() !== "b,g,r") fail(`SOLID color must have only r,g,b: ${keys}`);

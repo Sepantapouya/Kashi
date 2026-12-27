@@ -38,38 +38,66 @@ function plate(type = "Private", { first = "۱۲", letter = "ب", middle = "۳۶
   ]);
 }
 
-/** گرادیان کارت بانکی (k-bankcard) از رنگ برند کارت */
-function cardGradient(hex) {
-  const [r, g, b] = hexToRgba(hex);
-  const mix = (t, w) => ({ r: r * (1 - w) + t * w, g: g * (1 - w) + t * w, b: b * (1 - w) + t * w, a: 1 });
-  return { type: "GRADIENT_LINEAR", gradientTransform: [[0.7071, 0.7071, -0.2071], [-0.7071, 0.7071, 0.5]], gradientStops: [
-    { position: 0, color: mix(1, 0.22) }, { position: 0.45, color: { r, g, b, a: 1 } }, { position: 1, color: mix(0, 0.3) },
-  ] };
-}
+/** k-bankcard: عرض ۳۳۶ با نسبت کارت ۸۵٫۶×۵۴؛ q یک صدم عرض محتواست (1cqi). نقش زمینه از bank-card.css ساخته شده (scripts/bank-card-art.mjs) */
+function bankCard(slug, design) {
+  const art = CARD_ART.designs[design][slug], stands = design === "vertical";
+  const size = stands ? CARD_ART.standing : CARD_ART.size, q = size.q, px = stands ? 20 : 22.4;
+  const W = +size.w.toFixed(2), Hh = +size.h.toFixed(2);
+  const minimal = design === "minimal", poster = design === "poster", note = design === "banknote", geometric = design === "geometric";
+  const atStart = minimal || poster, small = Math.max(12, (stands ? 6.6 : 4.2) * q);
+  const ink = art.ink;
 
-function bankCard(slug) {
-  const num = CARD_BANKS[slug] || CARD_BANKS.mellat;
-  const color = { mellat: "#c8102e", melli: "#1f4fa8", saman: "#0b6bb3", pasargad: "#2b2b2b" }[slug] || paletteHex("firoozeh", 700);
-  // k-bankcard: عرض ۳۳۶ با نسبت کارت ۸۵٫۶×۵۴، فاصلهٔ ۲۰/۲۲٫۴، متن سفید
-  const W = 336, Hh = Math.round((W * 54) / 85.6);
-  const f = F({ name: "Bank card", dir: "V", gap: 0, w: W, h: Hh, py: 20, px: 22.4, align: "between", radius: 17.6, clip: true, shadow: "Shadow/md" }, [
-    F({ name: "Top", dir: "H", gap: "space/2", w: "fill", align: "between", cross: "center" }, [
-      F({ name: "Bank", dir: "H", gap: "space/2", cross: "center" }, [
-        F({ name: "Logo", dir: "H", w: 28, h: 28, p: 2, radius: "radius/md", fill: "#ffffff", align: "center", cross: "center" }, [bankLogo(slug, 24)]),
-        T(bankName(slug), { style: "Text sm/Semibold", color: "#ffffff", size: 14, weight: "semibold", leading: 1.5, name: "Bank" }),
-      ]),
-      R({ w: 38.6, h: 29, radius: 5, fill: "#e9c46a", stroke: [0.47, 0.31, 0.04, 0.45], name: "Chip" }),
-    ]),
-    F({ name: "Numbers", dir: "V", gap: 0, w: "fill", cross: "center" }, [
-      T(num, { style: "Text sm/Semibold", color: "#ffffff", align: "center", w: "fill", ltr: true, name: "Number", size: 23, weight: "semibold", leading: 1.75, letterSpacing: 6 }),
-      T("IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱", { style: "Text sm/Regular", color: "#ffffff", align: "center", w: "fill", ltr: true, name: "IBAN", size: 14.5, leading: 1.4, opacity: 0.9 }),
-    ]),
-    F({ name: "Bottom", dir: "H", gap: "space/3", w: "fill", align: "between", cross: "end" }, [
-      T("سپنتا پویا", { style: "Text sm/Medium", color: "#ffffff", size: 14, weight: "medium", leading: 1.5, name: "Holder" }),
-      F({ dir: "V", gap: 0, cross: "end" }, [T("انقضا", { style: "Text xs/Regular", color: "#ffffff", size: 11.2, leading: 1.3, opacity: 0.75 }), T("۰۵/۰۸", { style: "Text sm/Regular", color: "#ffffff", size: 14, leading: 1.3, ltr: true, name: "Expiry" })]),
-    ]),
+  const back = figma.createNodeFromSvg(art.svg);
+  back.name = "Art";
+  SIZING.set(back, { absolute: true, x: 0, y: 0 });
+  const chipW = (stands ? 17 : 12.5) * q;
+  const chip = () => {
+    const stops = design === "metal" ? [["0", "#fafafa"], ["0.55", "#a9afb7"], ["1", "#e4e7ea"]] : [["0", "#fbe7ae"], ["0.5", "#d9a545"], ["1", "#f5d88b"]];
+    const n = figma.createNodeFromSvg(`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="30" viewBox="0 0 40 30"><defs><linearGradient id="c" gradientUnits="userSpaceOnUse" x1="2.5" y1="-2.5" x2="37.5" y2="32.5">${stops.map((s) => `<stop offset="${s[0]}" stop-color="${s[1]}"/>`).join("")}</linearGradient></defs><rect width="40" height="30" rx="6.4" fill="url(#c)"/><path d="${CARD_ART.chip}" fill="none" stroke="#462d05" stroke-opacity="0.5"/></svg>`);
+    n.name = "Chip";
+    n.rescale(chipW / 40);
+    return n;
+  };
+  const plate = () => F({ name: "Logo", dir: "H", w: 28, h: 28, p: 2, radius: "radius/md", fill: "#ffffff", align: "center", cross: "center" }, [bankLogo(slug, 24)]);
+  const name = T(bankName(slug), poster
+    ? { style: "Text sm/Bold", color: ink, size: 12.5 * q, weight: "bold", leading: 1.25, name: "Bank" }
+    : { style: "Text sm/Semibold", color: geometric ? "#1b1b1f" : ink, size: small, weight: "semibold", leading: 1.6, name: "Bank" });
+  const bank = atStart ? name : F({ name: "Bank", dir: "H", gap: "space/2", cross: "center", px: geometric ? 3 * q : 0, py: geometric ? 1.2 * q : 0, radius: geometric ? "radius/full" : undefined, fill: geometric ? "#ffffff" : undefined }, [plate(), name]);
+  const hasChip = !poster && !geometric && design !== "shamsa";
+  const top = minimal
+    ? F({ name: "Top", dir: "V", gap: "space/2", w: "fill" }, [bank, chip()])
+    : F({ name: "Top", dir: "H", gap: "space/2", w: "fill", align: hasChip ? "between" : "start", cross: "center" }, [bank, hasChip && chip()].filter(Boolean));
+
+  const numberSize = (stands ? 13.5 : poster ? 5.6 : 6.9) * q, number = CARD_BANKS[slug];
+  const lines = [
+    T(stands ? number.split(" ").join("\n") : number, { style: "Text sm/Semibold", color: ink, align: "center", ltr: true, name: "Number", size: numberSize, weight: "semibold", leading: 1.35, letterSpacing: 6 }),
+    T("IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱", { style: "Text sm/Regular", color: ink, align: "center", ltr: true, name: "IBAN", size: (stands ? 6.7 : 5) * q, leading: 1.4, opacity: note ? 1 : 0.9 }),
+  ];
+  const group = F({ name: "Lines", dir: "V", gap: stands ? 3 * q : 0, cross: atStart ? "start" : "center", px: note ? 2.6 * q : 0, py: note ? 0.6 * q : 0, radius: note ? 1.6 * q : undefined, fill: note ? "#fdf8ea" : undefined, fillOpacity: note ? 0.86 : undefined }, lines);
+  const middle = design === "tile" || design === "metal" || note || stands;
+  const numbers = F({ name: "Numbers", dir: "V", gap: 0, w: "fill", h: "fill", align: middle ? "center" : "end", cross: atStart ? "start" : "center", pb: middle ? 0 : 2.4 * q }, [group]);
+  const bottom = F({ name: "Bottom", dir: "H", gap: "space/3", w: "fill", align: "between", cross: "end" }, [
+    T("سپنتا پویا", { style: "Text sm/Medium", color: ink, size: small, weight: "medium", leading: 1.6, name: "Holder" }),
+    F({ dir: "V", gap: 0, cross: "end" }, [T("انقضا", { style: "Text xs/Regular", color: ink, size: 11.2, leading: 1.3, opacity: 0.92 }), T("۰۵/۰۸", { style: "Text sm/Regular", color: ink, size: small, leading: 1.3, ltr: true, name: "Expiry" })]),
   ]);
-  f.fills = [cardGradient(color)];
+
+  // لوگوی بیرون از ردیف بالا: در مینیمال خیلی بزرگ و بریده در گوشه (اندازهٔ حالت «با شبا»، چون Show IBAN فقط نمایش را عوض می‌کند)، در پوستر روی خشت سفید
+  let corner = null;
+  if (minimal) {
+    corner = bankLogo(slug, 44 * q);
+    SIZING.set(corner, { absolute: true, x: W - 35 * q, y: -9 * q });
+  } else if (poster) {
+    corner = F({ name: "Logo", dir: "H", w: 13 * q, h: 13 * q, radius: "radius/md", fill: "#ffffff", align: "center", cross: "center", absolute: true, x: W - 19.5 * q, y: 6.5 * q }, [bankLogo(slug, 10.6 * q)]);
+  }
+  const f = F({ name: "Bank card", dir: "V", gap: 0, w: W, h: Hh, py: 20, px, radius: 17.6, clip: true, shadow: "Shadow/md", fill: art.flat }, [back, corner, top, numbers, bottom].filter(Boolean));
+  if (design === "holo") {
+    // conic-gradient(from 210deg at 70% 20%): صفرِ گرادیان زاویه‌ای فیگما سمت راست است و صفر CSS بالا، پس ۱۲۰ درجه
+    const c = Math.cos((-120 * Math.PI) / 180), s = Math.sin((-120 * Math.PI) / 180), k = Hh / W;
+    f.fills = [{ type: "GRADIENT_ANGULAR", gradientTransform: [[c, -s * k, 0.5 - c * 0.7 + s * k * 0.2], [s, c * k, 0.5 - s * 0.7 - c * k * 0.2]], gradientStops: ["#ffd6e8", "#d9d4ff", "#bfe9ff", "#c9ffe9", "#fff6c9", "#ffd9c4", "#ffd6e8"].map((hex, i) => {
+      const rgba = hexToRgba(hex);
+      return { position: i / 6, color: { r: rgba[0], g: rgba[1], b: rgba[2], a: 1 } };
+    }) }];
+  }
   return f;
 }
 
@@ -381,7 +409,7 @@ function buildPersian() {
   }));
 
   safe("BankCard", () => section(root, "Bank card · کارت بانکی", "نمایش کارت با لوگو و نام بانک.", (h) => {
-    componentSet(h, "Bank card", { axes: { Bank: ["mellat", "melli", "saman", "pasargad"] }, build: (p) => bankCard(p.Bank), bools: { "Show IBAN": ["IBAN", false] }, cols: 2, docs: "bank-card" });
+    componentSet(h, "Bank card", { axes: { Bank: CARD_ART.banks, Design: Object.keys(CARD_ART.designs) }, build: (p) => bankCard(p.Bank, p.Design), renamed: (n) => (n.includes("Design=") ? n : `${n}, Design=tile`), bools: { "Show IBAN": ["IBAN", false] }, colAxis: "Bank", docs: "bank-card" });
   }));
 
   safe("BankBadge", () => section(root, "Bank badge · نشان بانک", "لوگو و نام همهٔ بانک‌ها و درگاه‌های پرداخت.", (h) => {

@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import '../persian/persian.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
+import 'bank_card.dart' show KashiBankCard;
 import 'display.dart' show KashiAvatar, kashiDigits;
 import 'fields.dart';
 import 'flow.dart' show KashiCopyButton;
@@ -598,63 +599,6 @@ class KashiSwatchGroup<T> extends StatelessWidget {
 }
 
 // ─── Persian money and dates ────────────────────────────────────────────────────────────────────────────────
-
-/// A bank card (`.k-bank-card`): the bank is read from the number; the middle digits stay hidden unless
-/// [reveal]ed. An [iban] (شبا, with or without `IR`) sits under the number, always in full.
-class KashiBankCard extends StatelessWidget {
-  const KashiBankCard({super.key, required this.number, this.iban, this.holder, this.expiry, this.reveal = false, this.onTap, this.color});
-  final String number;
-  final String? iban, holder, expiry;
-  final bool reveal;
-  final VoidCallback? onTap;
-  final Color? color;
-
-  /// `6037991234567890` → `6037 99•• •••• 7890`
-  static String mask(String number) {
-    final d = onlyDigits(number);
-    if (d.length < 16) return d;
-    return '${d.substring(0, 4)} ${d.substring(4, 6)}•• •••• ${d.substring(12, 16)}';
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final m = KashiMetrics.of(context), s = KashiStrings.of(context), d = onlyDigits(number), bank = bankByCard(d);
-    final base = color ?? KashiPalette.firoozeh700, deep = Color.lerp(base, Colors.black, 0.45)!;
-    // white text needs a dark enough card, whatever color it is given
-    final from = base.computeLuminance() > 0.18 ? Color.lerp(base, Colors.black, 0.5)! : base;
-    final shown = kashiDigits(context, reveal ? formatCardNumber(d) : mask(d)), soft = m.text(KashiText.caption, color: Colors.white.withValues(alpha: 0.8));
-    final sheba = kashiDigits(context, formatIban(iban ?? ''));
-    final last = d.length >= 4 ? kashiDigits(context, d.substring(d.length - 4)) : '';
-    final card = AspectRatio(
-      aspectRatio: 1.586,
-      child: FittedBox(
-        child: DecoratedBox(
-          decoration: BoxDecoration(borderRadius: BorderRadius.circular(m.radiusXl), gradient: LinearGradient(begin: AlignmentDirectional.topStart, end: AlignmentDirectional.bottomEnd, colors: [from, deep])),
-          child: MediaQuery.withNoTextScaling(
-            child: SizedBox(width: 340, height: 340 / 1.586, child: Padding(padding: const EdgeInsets.all(KashiSpace.s5), child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-              Text(bank?.name ?? s.bankCard, style: m.text(KashiText.title, color: Colors.white)),
-              const Spacer(),
-              FittedBox(fit: BoxFit.scaleDown, child: Text(shown, textDirection: TextDirection.ltr, style: m.text(KashiText.heading, color: Colors.white).copyWith(fontSize: 22, letterSpacing: 1.5))),
-              if (sheba.isNotEmpty) FittedBox(fit: BoxFit.scaleDown, child: Text(sheba, textDirection: TextDirection.ltr, style: m.text(KashiText.label, color: Colors.white.withValues(alpha: 0.9)))),
-              const Spacer(),
-              Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
-                Expanded(child: Text(holder ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: m.text(KashiText.label, color: Colors.white))),
-                if (expiry != null) Column(mainAxisSize: MainAxisSize.min, children: [Text(s.expiry, style: soft), Text(kashiDigits(context, expiry!), textDirection: TextDirection.ltr, style: m.text(KashiText.label, color: Colors.white))]),
-              ]),
-            ]))),
-          ),
-        ),
-      ),
-    );
-    final name = [bank?.name ?? s.bankCard, if (last.isNotEmpty) last, if (sheba.isNotEmpty) '${s.iban} $sheba', if (holder != null) holder!].join(s.listSeparator);
-    if (onTap == null) return Semantics(image: true, label: name, child: ExcludeSemantics(child: card));
-    return KashiPressable(
-      onTap: onTap,
-      semantics: (c) => Semantics(button: true, label: name, onTap: onTap, child: ExcludeSemantics(child: c)),
-      builder: (context, _, focus, down) => AnimatedScale(scale: down ? 0.98 : 1, duration: KashiMotion.fast, child: DecoratedBox(decoration: BoxDecoration(borderRadius: BorderRadius.circular(m.radiusXl), boxShadow: focus ? kashiRing(context.kashi.ringBrand, m) : null), child: card)),
-    );
-  }
-}
 
 enum KashiReceiptStatus { success, failed, pending }
 

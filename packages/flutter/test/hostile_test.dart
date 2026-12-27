@@ -56,7 +56,7 @@ void main() {
     'price, broken': () => const Column(children: [KashiPrice(nan), KashiPrice(100, oldAmount: inf), KashiPrice(1e15)]),
     'product, long, no price': () => const Column(children: [KashiProductCard(title: long, subtitle: long, price: null, rating: nan, badge: 'تازه'), KashiProductCard(title: long, price: 1e12, oldPrice: 2e12, horizontal: true, rating: 4, reviews: 100000)]),
     'plan, long': () => const KashiPricingCard(name: long, price: 1e12, oldPrice: 2e12, period: long, featured: true, features: [KashiPlanFeature(long)]),
-    'bank card, half a number': () => const Column(children: [KashiBankCard(number: ''), KashiBankCard(number: '6037', holder: long, expiry: '')]),
+    'bank card, half a number': () => Column(children: [const KashiBankCard(number: ''), const KashiBankCard(number: '6037', holder: long, expiry: ''), for (final v in KashiBankCardVariant.values) KashiBankCard(number: '6037991234567890', iban: '1', holder: long, expiry: long, variant: v)]),
     'receipt, long and out of the calendar': () => KashiPaymentReceipt(status: KashiReceiptStatus.failed, amount: nan, merchant: long, trackingCode: '1' * 40, date: DateTime(1)),
     'date tile, year 1': () => KashiDateTile(DateTime(1)),
     'countdown, long ago': () => KashiCountdown(until: DateTime(1)),

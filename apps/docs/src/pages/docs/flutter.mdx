@@ -164,6 +164,7 @@ KashiChatComposer(onSend: send, streaming: running, onStop: stop, suggestions: c
 KashiProductCard(title: 'بوف کور', price: 180000, oldPrice: 240000, rating: 4.6, stock: 3, onAdd: addToCart);
 KashiPricingCard(name: 'حرفه‌ای', price: 490000, period: 'ماهانه', featured: true, onSelect: buy);
 KashiBankCard(number: '6037991234567890', holder: 'عطیه عبائیان');   // بانک از شماره پیدا می‌شود؛ رقم‌های وسط پنهان‌اند
+KashiBankCard(number: '6274121234567890', variant: KashiBankCardVariant.damavand, iban: 'IR270170000000100324200001');   // یکی از دوازده طرح، با شبا
 KashiPaymentReceipt(status: KashiReceiptStatus.success, amount: 1250000, trackingCode: '982134');
 KashiInvoice(number: '1042', date: now, seller: seller, buyer: buyer, items: items, vatRate: 10);
 KashiCountdown(until: end, warnAt: Duration(minutes: 5));

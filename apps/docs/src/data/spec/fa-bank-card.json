@@ -157,6 +157,13 @@
     "light": "/spec/fa-bank-card/state-iban-light.webp",
     "dark": "/spec/fa-bank-card/state-iban-dark.webp"
    }
+  },
+  {
+   "key": "variants",
+   "img": {
+    "light": "/spec/fa-bank-card/state-variants-light.webp",
+    "dark": "/spec/fa-bank-card/state-variants-dark.webp"
+   }
   }
  ],
  "motion": [],
@@ -166,5 +173,5 @@
    "h": 212
   }
  },
- "bytes": 126848
+ "bytes": 291598
 }
