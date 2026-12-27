@@ -290,7 +290,7 @@ class _PersianDigitsField extends StatefulWidget {
   final String? hint, initialValue;
   final ValueChanged<String>? onChanged;
   final bool persianDigits, required;
-  /// when to show the error: by default once the field has its full length
+  /// when to show the error while typing: by default once the field has its full length; after leaving the field, always
   final bool Function(String digits)? validateWhen;
   @override
   State<_PersianDigitsField> createState() => _PersianDigitsFieldState();
@@ -317,7 +317,7 @@ class _PersianDigitsFieldState extends State<_PersianDigitsField> {
 
   String? _error(String d) {
     if (d.isEmpty) return widget.required && _touched ? KashiStrings.of(context).required : null;
-    final ready = widget.validateWhen?.call(d) ?? d.length >= widget.maxDigits;
+    final ready = _touched || (widget.validateWhen?.call(d) ?? d.length >= widget.maxDigits);
     return ready && !widget.valid(d) ? widget.invalidText : null;
   }
 
