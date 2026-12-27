@@ -50,6 +50,12 @@ test("BankCard: شبا زیر شمارهٔ کارت، با و بدون IR (#96)"
   for (const v of [undefined, null, ""]) assert.doesNotMatch(card(v), /k-bankcard__iban/);
 });
 
+test("BankCard: طرح پیش‌فرض و طرح دلخواه", () => {
+  const card = (props) => render(h(K.BankCard, { number: "6104337712345678", ...props }));
+  assert.match(card(), /class="k-bankcard" data-variant="tile"/);
+  assert.match(card({ variant: "damavand" }), /data-variant="damavand"/);
+});
+
 test("DateTile: شمسی، مناسبت و میلادی", () => {
   const html = render(h(K.DateTile, { date: new Date(2026, 2, 21) }));
   assert.match(html, /<time datetime="2026-03-21" class="k-datetile k-datetile--md" data-holiday="">/i);

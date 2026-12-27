@@ -2350,6 +2350,7 @@ toFaDigits("1405"); // ۱۴۰۵</template>
       ["iban", "شمارهٔ شبا", "", "زیر شمارهٔ کارت، با یا بدون IR"],
       ["holder / expiry", "متن", "", "نام دارنده و تاریخ انقضا"],
       ["masked", "بولی", "", "پنهان کردن ارقام میانی شمارهٔ کارت"],
+      ["variant", "tile | aurora | holo | metal | minimal | damavand | shamsa | geometric | banknote | poster | night | vertical", "tile", "طرح کارت"],
       ["logo / digits", "false / fa | latin", "", "بدون لوگو و خط ارقام"],
     ],
   },

@@ -185,7 +185,7 @@ export type { PersianTextareaProps } from "./PersianTextarea.js";
 export { Money } from "./Money.js";
 export type { MoneyProps } from "./Money.js";
 export { BankCard } from "./BankCard.js";
-export type { BankCardProps } from "./BankCard.js";
+export type { BankCardProps, BankCardVariant } from "./BankCard.js";
 export { DateTile } from "./DateTile.js";
 export type { DateTileProps } from "./DateTile.js";
 export { PaymentReceipt } from "./PaymentReceipt.js";
