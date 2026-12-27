@@ -1,0 +1,115 @@
+/* طرح‌های کارت بانکی: <figure class="k-bankcard" data-variant="…">؛ اسکلت و طرح پیش‌فرض (tile) در persian-extra.css
+ * همهٔ طرح‌ها از --k-bankcard-color رنگ می‌گیرند و با cqi هم‌پای عرض کارت بزرگ و کوچک می‌شوند */
+.k-bankcard[data-variant] { background: var(--_bg); color: var(--_ink, #fff); }
+.k-bankcard[data-variant]::before, .k-bankcard[data-variant]::after { inset: 0; inline-size: auto; block-size: auto; opacity: 1; background: none; mask: none; }
+.k-bankcard:is([data-variant="holo"], [data-variant="metal"], [data-variant="minimal"], [data-variant="banknote"], [data-variant="night"], [data-variant="geometric"], [data-variant="poster"]) .k-bankcard__number { text-shadow: none; }
+
+/* کاشی: ستارهٔ هشت‌پر و چلیپا، با چند خشت لعابی */
+.k-bankcard[data-variant="tile"]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff'%3E%3Cpath fill='%23fff' fill-opacity='.06' stroke-opacity='.4' stroke-width='.7' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3Cpath stroke-opacity='.4' stroke-width='.5' transform='translate(9.6 9.6) scale(.6)' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3Cpath stroke-opacity='.3' stroke-width='.5' d='M17 17H31V31H17ZM24 14 34 24 24 34 14 24Z'/%3E%3C/svg%3E") 0 0 / 20cqi; mask-image: linear-gradient(to top, transparent 8%, rgb(0 0 0 / 0.35) 45%, #000); }
+.k-bankcard[data-variant="tile"]::after { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 144' fill='%23fff'%3E%3Cg fill-opacity='.1'%3E%3Cpath transform='translate(48 0) scale(1)' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3Cpath transform='translate(144 96) scale(1)' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3C/g%3E%3Cg fill='%23f3cf7a' fill-opacity='.26'%3E%3Cpath transform='translate(96 48) scale(1)' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3Cpath transform='translate(9.6 105.6) scale(0.6)' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3C/g%3E%3Cg fill='%237fe3da' fill-opacity='.18'%3E%3Cpath transform='translate(144 0) scale(1)' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3Cpath transform='translate(48 96) scale(1)' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3Cpath transform='translate(9.6 57.6) scale(0.6)' d='M48 24 41 31V41H31L24 48 17 41H7V31L0 24 7 17V7H17L24 0 31 7H41V17Z'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 80cqi; mask-image: linear-gradient(to top, transparent 30%, #000 85%); }
+
+/* شفق: لکه‌های نور و دانهٔ ریز */
+.k-bankcard[data-variant="aurora"] {
+  --_bg:
+    linear-gradient(to top, rgb(0 0 0 / 0.55), rgb(0 0 0 / 0.1) 60%, rgb(0 0 0 / 0.3)),
+    radial-gradient(60% 75% at 12% 8%, color-mix(in oklab, var(--_c) 40%, #f4694a), transparent),
+    radial-gradient(60% 80% at 55% 48%, color-mix(in oklab, var(--_c) 30%, #d946ef), transparent),
+    radial-gradient(70% 90% at 100% 100%, color-mix(in oklab, var(--_c) 35%, #06b6d4), transparent),
+    color-mix(in oklab, var(--_c) 70%, #000);
+}
+.k-bankcard[data-variant="aurora"]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E"); mix-blend-mode: overlay; }
+.k-bankcard[data-variant="aurora"] .k-bankcard__number { align-self: end; margin-block-end: 3cqi; }
+
+/* هولوگرام: صدف رنگین‌کمانی با جوهر تیره */
+.k-bankcard[data-variant="holo"] {
+  --_ink: #1d1b2e;
+  --_bg:
+    linear-gradient(115deg, transparent 30%, rgb(255 255 255 / 0.75) 42%, transparent 52%, transparent 62%, rgb(255 255 255 / 0.55) 70%, transparent 80%),
+    conic-gradient(from 210deg at 70% 20%, #ffd6e8, #d9d4ff, #bfe9ff, #c9ffe9, #fff6c9, #ffd9c4, #ffd6e8);
+}
+.k-bankcard[data-variant="holo"]::before { background: linear-gradient(120deg, color-mix(in srgb, var(--_c) 34%, transparent), transparent 45%); }
+.k-bankcard[data-variant="holo"] .k-bankcard__number { align-self: end; margin-block-end: 3cqi; }
+
+/* فلز: تیتانیوم برس‌خورده و شمارهٔ حکاکی‌شده */
+.k-bankcard[data-variant="metal"] {
+  --_ink: #24272c;
+  --_bg:
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.13) 0 1px, transparent 1px 2px, rgb(0 0 0 / 0.045) 2px 3px, transparent 3px 5px),
+    linear-gradient(105deg, #c3c7cd, #eef0f2 22%, #c9cdd3 40%, #f6f7f8 58%, #bfc4cb 78%, #dfe2e6);
+}
+.k-bankcard[data-variant="metal"]::before { inset-block-start: auto; block-size: 2.4cqi; background: var(--_c); }
+.k-bankcard[data-variant="metal"]::after { inset: 2.2cqi; inset-block-end: 4.4cqi; border: 1px solid rgb(0 0 0 / 0.16); border-radius: 3cqi; box-shadow: 0 1px 0 rgb(255 255 255 / 0.8), 0 1px 0 rgb(255 255 255 / 0.8) inset; }
+.k-bankcard[data-variant="metal"] :is(.k-bankcard__number, .k-bankcard__bank, .k-bankcard__holder) { text-shadow: 0 1px 0 rgb(255 255 255 / 0.85); }
+.k-bankcard[data-variant="metal"] .k-bankcard__chip { --_chip: linear-gradient(135deg, #fafafa, #a9afb7 55%, #e4e7ea); }
+
+/* مینیمال: کاغذ سفید و لوگوی خیلی بزرگ */
+.k-bankcard[data-variant="minimal"] { --_ink: color-mix(in oklab, var(--_c) 60%, #000); --_bg: linear-gradient(160deg, #fff 40%, color-mix(in srgb, var(--_c) 9%, #fff)); }
+.k-bankcard[data-variant="minimal"] .k-bankcard__logo { position: absolute; inset-block-start: -9cqi; inset-inline-end: -9cqi; inline-size: 50cqi; block-size: 50cqi; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.k-bankcard[data-variant="minimal"] .k-bankcard__top { flex-direction: column; align-items: start; }
+@container (inline-size < 14rem) {
+  .k-bankcard[data-variant="minimal"] .k-bankcard__chip { display: none; }
+}
+.k-bankcard[data-variant="minimal"] .k-bankcard__bank { max-inline-size: 58cqi; }
+.k-bankcard[data-variant="minimal"] .k-bankcard__number { align-self: end; justify-self: start; margin-block-end: 2cqi; }
+
+/* دماوند: لایه‌های کوه زیر آسمانی به رنگ بانک */
+.k-bankcard[data-variant="damavand"] { --_bg: linear-gradient(color-mix(in oklab, var(--_c) 72%, #000), var(--_c) 38%, color-mix(in oklab, var(--_c) 45%, #f2a566) 72%); }
+.k-bankcard[data-variant="damavand"]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 856 540' preserveAspectRatio='none'%3E%3Ccircle cx='250' cy='190' r='58' fill='%23fff3d6' fill-opacity='.92'/%3E%3Ccircle cx='250' cy='190' r='92' fill='%23fff3d6' fill-opacity='.16'/%3E%3Cpath fill-opacity='.2' d='M0 330 90 285 170 318 260 262 350 310 450 255 560 312 680 262 770 300 856 270V540H0Z'/%3E%3Cpath fill-opacity='.42' d='M0 440C200 390 325 268 402 178Q428 152 452 176C520 262 650 380 856 440V540H0Z'/%3E%3Cpath fill='%23fff' fill-opacity='.93' d='M402 178Q428 152 452 176C474 204 498 231 524 257L498 250 484 282 462 252 444 296 424 254 402 288 388 250 352 268 336 252C360 228 382 203 402 178Z'/%3E%3Cpath fill-opacity='.55' d='M0 340C130 300 230 366 370 350S640 300 856 356V540H0Z'/%3E%3Cpath fill-opacity='.5' d='M0 452C190 392 330 462 500 440S740 420 856 446V540H0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.k-bankcard[data-variant="damavand"]:dir(ltr)::before { scale: -1 1; }
+.k-bankcard[data-variant="damavand"] .k-bankcard__number { align-self: end; }
+
+/* شمسه: تذهیب طلایی روی لاجورد */
+.k-bankcard[data-variant="shamsa"] {
+  --_gold: linear-gradient(135deg, #fff0bd, #d9a441 45%, #f8dd92 70%, #b67f26);
+  --_ink: #f6e2ae;
+  --_bg: radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--_c) 60%, #0a1024), color-mix(in oklab, var(--_c) 22%, #070b18));
+}
+.k-bankcard[data-variant="shamsa"]::before { inset: auto; inset-block-start: -36cqi; inset-inline-end: -30cqi; inline-size: 78cqi; block-size: 78cqi; background: var(--_gold); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='none' stroke='%23000' stroke-width='.8'%3E%3Cg id='g'%3E%3Cg id='h'%3E%3Cg id='a'%3E%3Cpath d='M0-30C14-44 14-58 0-72-14-58-14-44 0-30Z'/%3E%3Cpath fill='%23000' fill-opacity='.35' d='M0-38C7-46 7-56 0-64-7-56-7-46 0-38Z'/%3E%3Cpath d='M0-72C9-78 10-86 0-97-10-86-9-78 0-72ZM0-12C5-18 5-24 0-30-5-24-5-18 0-12Z'/%3E%3Cpath transform='rotate(11.25)' d='M0-54C6-62 6-72 0-82-6-72-6-62 0-54Z'/%3E%3C/g%3E%3Cuse href='%23a' transform='rotate(22.5)'/%3E%3C/g%3E%3Cuse href='%23h' transform='rotate(45)'/%3E%3C/g%3E%3Cuse href='%23g' transform='rotate(90)'/%3E%3Cuse href='%23g' transform='rotate(180)'/%3E%3Cuse href='%23g' transform='rotate(270)'/%3E%3Ccircle r='30'/%3E%3Ccircle r='12'/%3E%3Ccircle r='98' stroke-width='.5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.k-bankcard[data-variant="shamsa"]::after { inset: 2.4cqi; border: 1px solid rgb(233 190 98 / 0.55); border-radius: 3.4cqi; }
+.k-bankcard[data-variant="shamsa"] .k-bankcard__chip { display: none; }
+.k-bankcard[data-variant="shamsa"] .k-bankcard__number { align-self: end; margin-block-end: 3cqi; }
+
+/* هندسی: موزاییک باهاوسی در نیمهٔ بالا */
+.k-bankcard[data-variant="geometric"] { --_bg: var(--_v); }
+.k-bankcard[data-variant="geometric"]::before { inset-block-end: auto; block-size: 46%; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 20'%3E%3Cpath fill-opacity='.28' d='M10 0h10v10H10zM40 0h10v10H40zM0 10h10v10H0zM30 10h10v10H30z'/%3E%3Cpath fill='%23fff' fill-opacity='.16' d='M30 0h10v10H30zM50 10h10v10H50z'/%3E%3Cpath fill='%23fbf3e4' d='M0 0H10A10 10 0 0 1 0 10ZM40 10V20H30A10 10 0 0 1 40 10ZM50 0A10 10 0 0 1 60 10H50Z'/%3E%3Cpath fill='%23f4b63f' d='M20 0V10H10A10 10 0 0 1 20 0ZM40 10H50V20A10 10 0 0 1 40 10Z'/%3E%3Ccircle cx='25' cy='15' r='5' fill='%23f4b63f'/%3E%3Ccircle cx='45' cy='5' r='3' fill='%23fbf3e4'/%3E%3Cpath fill='%23fff' fill-opacity='.45' d='M20 0H30V10A10 10 0 0 1 20 0ZM10 10A10 10 0 0 1 20 20H10Z'/%3E%3Cpath fill='%23fbf3e4' d='M35 1 36.2 3.8 39 5 36.2 6.2 35 9 33.8 6.2 31 5 33.8 3.8ZM5 11 6.2 13.8 9 15 6.2 16.2 5 19 3.8 16.2 1 15 3.8 13.8Z'/%3E%3Cpath d='M50 10 60 20H50Z' fill='%23fff' fill-opacity='.5'/%3E%3C/svg%3E") 0 100% / 100% auto; }
+.k-bankcard[data-variant="geometric"] .k-bankcard__bank { padding: 1.2cqi 3cqi; border-radius: var(--k-radius-full); background: #fff; color: #1b1b1f; }
+.k-bankcard[data-variant="geometric"] .k-bankcard__logo { box-shadow: none; }
+.k-bankcard[data-variant="geometric"] .k-bankcard__chip { display: none; }
+.k-bankcard[data-variant="geometric"] .k-bankcard__number { align-self: end; margin-block-end: 1cqi; }
+
+/* اسکناس: گیوشهٔ ظریف روی کاغذ */
+.k-bankcard[data-variant="banknote"] { --_ink: color-mix(in oklab, var(--_c) 52%, #000); --_bg: linear-gradient(120deg, color-mix(in srgb, var(--_c) 16%, #fdf8ea), #fdf8ea 50%, color-mix(in srgb, var(--_c) 22%, #f7ecd0)); }
+.k-bankcard[data-variant="banknote"]::before { background: var(--_c); opacity: 0.5; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-100 -100 200 200' fill='none' stroke='%23000' stroke-width='.55'%3E%3Cellipse rx='96' ry='34' transform='rotate(0)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(10)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(20)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(30)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(40)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(50)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(60)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(70)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(80)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(90)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(100)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(110)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(120)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(130)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(140)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(150)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(160)'/%3E%3Cellipse rx='96' ry='34' transform='rotate(170)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(0)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(15)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(30)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(45)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(60)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(75)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(90)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(105)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(120)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(135)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(150)'/%3E%3Cellipse rx='46' ry='20' transform='rotate(165)'/%3E%3Ccircle r='98'/%3E%3C/svg%3E") 50% 46% / 62cqi no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 12' fill='none' stroke='%23000' stroke-width='.35'%3E%3Cpath id='a' d='M0 3Q15-3 30 3T60 3'/%3E%3Cuse href='%23a' y='3'/%3E%3Cuse href='%23a' y='6'/%3E%3Cuse href='%23a' y='9'/%3E%3Cuse href='%23a' y='12'/%3E%3Cuse href='%23a' y='-3'/%3E%3C/svg%3E") 0 0 / 20cqi; }
+.k-bankcard[data-variant="banknote"]::after { inset: 2.4cqi; border: 3px double color-mix(in srgb, var(--_c) 60%, transparent); border-radius: 2.6cqi; }
+.k-bankcard[data-variant="banknote"] .k-bankcard__number { justify-self: center; padding: 0.6cqi 2.6cqi; border-radius: 1.6cqi; background: rgb(253 248 234 / 0.86); }
+
+/* پوستر: نام بانک، درشت و تخت */
+.k-bankcard[data-variant="poster"] { --_ink: #fff8ea; --_bg: linear-gradient(118deg, var(--_v) 62%, color-mix(in oklab, var(--_v) 74%, #000) 62.2%); }
+.k-bankcard[data-variant="poster"] .k-bankcard__top { align-items: start; }
+.k-bankcard[data-variant="poster"] .k-bankcard__bank { display: block; max-inline-size: 72cqi; font-size: 12.5cqi; font-weight: var(--k-weight-bold); line-height: 1.25; margin-block-start: -1.5cqi; }
+.k-bankcard[data-variant="poster"] .k-bankcard__logo { position: absolute; inset-block-start: 6.5cqi; inset-inline-end: 6.5cqi; inline-size: 13cqi; block-size: 13cqi; padding: 1.2cqi; }
+.k-bankcard[data-variant="poster"] .k-bankcard__chip { display: none; }
+.k-bankcard[data-variant="poster"] .k-bankcard__number { align-self: end; justify-self: start; font-size: 5.6cqi; margin-block-end: 1cqi; }
+
+/* شب: خط‌های نوری روی سیاه */
+.k-bankcard[data-variant="night"] { --_glow: color-mix(in oklab, var(--_c) 55%, #fff); --_bg: radial-gradient(80% 90% at 20% 30%, color-mix(in oklab, var(--_c) 38%, #08090c), #08090c); }
+.k-bankcard[data-variant="night"]::before { background: linear-gradient(100deg, var(--_glow), color-mix(in oklab, var(--_c) 80%, #fff) 50%, color-mix(in oklab, var(--_c) 30%, transparent)); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 856 540' preserveAspectRatio='none' fill='none' stroke='%23000' stroke-width='1.4'%3E%3Cpath d='M0 120C220 -60 380 520 856 60M0 128C220 -40 380 506 856 74M0 137C220 -21 380 493 856 87M0 145C220 -1 380 479 856 101M0 154C220 18 380 466 856 114M0 162C220 38 380 452 856 128M0 170C220 58 380 438 856 142M0 179C220 77 380 425 856 155M0 187C220 97 380 411 856 169M0 196C220 116 380 398 856 182M0 204C220 136 380 384 856 196M0 212C220 156 380 370 856 210M0 221C220 175 380 357 856 223M0 229C220 195 380 343 856 237M0 238C220 214 380 330 856 250M0 246C220 234 380 316 856 264M0 254C220 254 380 302 856 278M0 263C220 273 380 289 856 291M0 271C220 293 380 275 856 305M0 280C220 312 380 262 856 318M0 288C220 332 380 248 856 332M0 296C220 352 380 234 856 346M0 305C220 371 380 221 856 359M0 313C220 391 380 207 856 373M0 322C220 410 380 194 856 386M0 330C220 430 380 180 856 400'/%3E%3C/svg%3E") 0 0 / 100% 100%; opacity: 0.75; }
+.k-bankcard[data-variant="night"]::after { border: 1px solid color-mix(in srgb, var(--_glow) 45%, transparent); border-radius: inherit; }
+.k-bankcard[data-variant="night"] .k-bankcard__number { align-self: end; margin-block-end: 3cqi; }
+
+/* ایستاده: کارت عمودی، چهار سطر شماره زیر طاق */
+.k-bankcard[data-variant="vertical"] {
+  --_bg: linear-gradient(200deg, var(--_v) 35%, color-mix(in oklab, var(--_v) 50%, #000));
+  inline-size: calc(var(--k-bankcard-width, var(--k-bankcard-width-default)) * 0.631);
+  aspect-ratio: 54 / 85.6;
+  padding: var(--k-space-5);
+}
+.k-bankcard[data-variant="vertical"]::before { background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 158.5' preserveAspectRatio='none' fill='%23fff' fill-opacity='.045' stroke='%23fff' stroke-width='.5'%3E%3Cpath stroke-opacity='0.50' d='M36 160V85.2C36 50.2 43.7 36 50 23.9C56.3 36 64 50.2 64 85.2V160'/%3E%3Cpath stroke-opacity='0.42' d='M29 160V83.8C29 45.3 40.55 29 50 15.85C59.45 29 71 45.3 71 83.8V160'/%3E%3Cpath stroke-opacity='0.34' d='M22 160V82.4C22 40.4 37.4 22 50 7.8C62.6 22 78 40.4 78 82.4V160'/%3E%3Cpath stroke-opacity='0.26' d='M15 160V81C15 35.5 34.25 15 50 -0.25C65.75 15 85 35.5 85 81V160'/%3E%3Cpath stroke-opacity='0.18' d='M8 160V79.6C8 30.6 31.1 8 50 -8.3C68.9 8 92 30.6 92 79.6V160'/%3E%3C/svg%3E") 0 0 / 100% 100%; }
+.k-bankcard[data-variant="vertical"] .k-bankcard__chip { inline-size: 17cqi; }
+.k-bankcard[data-variant="vertical"] :is(.k-bankcard__bank, .k-bankcard__bottom) { font-size: max(0.75rem, 6.6cqi); }
+.k-bankcard[data-variant="vertical"] .k-bankcard__number { justify-self: center; inline-size: min-content; white-space: normal; font-size: 13.5cqi; line-height: 1.35; }
+
+@media (forced-colors: active) {
+  .k-bankcard { border: 1px solid; background: none; }
+  .k-bankcard[data-variant]::before, .k-bankcard[data-variant]::after { display: none; }
+}

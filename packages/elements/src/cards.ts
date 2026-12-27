@@ -23,11 +23,11 @@ const COLORS: Record<string, string> = {
   ayandeh: "#5a3a26", shahr: "#b3232a", resalat: "#23853a", postbank: "#0a703a", dey: "#00676d", sina: "#1d4a92",
   karafarin: "#00877c", "mehr-iran": "#178e42", tosee: "#3b3f8f", gardeshgari: "#8a1f4c", "iran-zamin": "#6a1f7a", sarmayeh: "#2b2b6e",
 };
-const CHIP = '<svg class="k-bankcard__chip" viewBox="0 0 40 30" aria-hidden="true"><rect x="0.5" y="0.5" width="39" height="29" rx="5"/><path d="M14 1v28M26 1v28M1 10h13M26 10h13M1 20h13M26 20h13"/></svg>';
+const CHIP = '<svg class="k-bankcard__chip" viewBox="0 0 40 30" aria-hidden="true"><path d="M0 10H11Q14 10 14 7V0M0 20H11Q14 20 14 23V30M40 10H29Q26 10 26 7V0M40 20H29Q26 20 26 23V30M14 10H26V20H14ZM0 15H14M26 15H40"/></svg>';
 
-/** کارت بانکی با رنگ و لوگوی بانک (از شش رقم اول)، شمارهٔ چهاررقمی، holder و expiry («08/05»)؛ masked ارقام میانی را می‌پوشاند */
+/** کارت بانکی با رنگ و لوگوی بانک (از شش رقم اول)، شمارهٔ چهاررقمی، holder و expiry («08/05»)؛ masked ارقام میانی را می‌پوشاند؛ variant طرح کارت (tile، aurora، holo، metal، minimal، damavand، shamsa، geometric، banknote، poster، night، vertical) */
 export class KashiBankCard extends HTMLBase {
-  static observedAttributes = ["number", "holder", "expiry", "masked", "logo", "digits"];
+  static observedAttributes = ["number", "holder", "expiry", "masked", "logo", "digits", "variant"];
   connectedCallback() {
     this.render();
   }
@@ -46,7 +46,7 @@ export class KashiBankCard extends HTMLBase {
     const spoken = masked ? M.bankCard.endingIn(d(raw.slice(-4))) : d(formatCardNumber(raw));
     const color = bank ? COLORS[bank.slug] : undefined;
     const name = bank ? bankName(bank, locale) : M.bankCard.card;
-    this.innerHTML = `<figure class="k-bankcard"${color ? ` style="--k-bankcard-color: ${color}"` : ""} aria-label="${esc(`${bank ? M.bankCard.cardOf(name) : M.bankCard.card}${M.common.list}${spoken}`)}"><div class="k-bankcard__top"><span class="k-bankcard__bank">${esc(name)}</span>${CHIP}</div><div class="k-bankcard__number" dir="ltr" aria-hidden="true">${esc(d(shown.replace(/(.{4})(?=.)/g, "$1 ")))}</div><div class="k-bankcard__bottom"${holder || exp ? "" : ' aria-hidden="true"'}>${holder ? `<span class="k-bankcard__holder">${esc(holder)}</span>` : ""}${exp ? `<span class="k-bankcard__exp"><small>${esc(M.bankCard.expiry)}</small><span dir="ltr">${esc(d(exp))}</span></span>` : ""}</div></figure>`;
+    this.innerHTML = `<figure class="k-bankcard" data-variant="${esc(this.getAttribute("variant") || "tile")}"${color ? ` style="--k-bankcard-color: ${color}"` : ""} aria-label="${esc(`${bank ? M.bankCard.cardOf(name) : M.bankCard.card}${M.common.list}${spoken}`)}"><div class="k-bankcard__top"><span class="k-bankcard__bank">${esc(name)}</span>${CHIP}</div><div class="k-bankcard__number" dir="ltr" aria-hidden="true">${esc(d(shown.replace(/(.{4})(?=.)/g, "$1 ")))}</div><div class="k-bankcard__bottom"${holder || exp ? "" : ' aria-hidden="true"'}>${holder ? `<span class="k-bankcard__holder">${esc(holder)}</span>` : ""}${exp ? `<span class="k-bankcard__exp"><small>${esc(M.bankCard.expiry)}</small><span dir="ltr">${esc(d(exp))}</span></span>` : ""}</div></figure>`;
     if (this.getAttribute("logo") !== "false") {
       loadLogo(bank, (uri) => {
         const host = this.querySelector(".k-bankcard__bank");

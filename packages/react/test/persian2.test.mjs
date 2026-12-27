@@ -42,6 +42,12 @@ test("BankCard: تشخیص بانک، پوشاندن و نام دسترس‌پذ
   assert.match(html, /<span dir="ltr">۰۸\/۰۵<\/span>/);
 });
 
+test("BankCard: طرح پیش‌فرض و طرح دلخواه", () => {
+  const card = (props) => render(h(K.BankCard, { number: "6104337712345678", ...props }));
+  assert.match(card(), /class="k-bankcard" data-variant="tile"/);
+  assert.match(card({ variant: "damavand" }), /data-variant="damavand"/);
+});
+
 test("DateTile: شمسی، مناسبت و میلادی", () => {
   const html = render(h(K.DateTile, { date: new Date(2026, 2, 21) }));
   assert.match(html, /<time datetime="2026-03-21" class="k-datetile k-datetile--md" data-holiday="">/i);
