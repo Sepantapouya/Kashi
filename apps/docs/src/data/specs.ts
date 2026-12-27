@@ -1853,7 +1853,7 @@ export const SPECS: Record<string, Spec> = {
       { name: "شماره", sel: ".k-bankcard__number", pin: { side: "top", at: 0.4 }, desc: "چهار گروه، چپ‌به‌راست.", css: [".k-bankcard__number"], measure: ["font-size"] },
       { name: "دارنده", sel: ".k-bankcard__holder", pin: { side: "bottom", at: 0.7 }, desc: "نام صاحب کارت.", css: [".k-bankcard__holder"], measure: ["font-size"] },
     ],
-    states: [{ key: "banks", label: "بانک‌ها", desc: "رنگ هر بانک." }],
+    states: [{ key: "banks", label: "بانک‌ها", desc: "رنگ هر بانک." }, { key: "variants", label: "طرح‌ها", desc: "دو طرح از دوازده طرح variant." }],
     motion: [],
     a11y: {
       role: "figure با aria-label کامل («کارت بانک ملی، ۶۰۳۷ …»)",

@@ -7,6 +7,11 @@ import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faBankCard, faCommon } from "@kashi-ui/persian";
 
+/** طرح کارت؛ همه با رنگ همان بانک ساخته می‌شوند */
+export type BankCardVariant =
+  | "tile" | "aurora" | "holo" | "metal" | "minimal" | "damavand"
+  | "shamsa" | "geometric" | "banknote" | "poster" | "night" | "vertical";
+
 export interface BankCardProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** شمارهٔ کارت با هر خطی؛ بانک از شش رقم اول تشخیص داده می‌شود */
   number: string;
@@ -22,6 +27,8 @@ export interface BankCardProps extends Omit<HTMLAttributes<HTMLElement>, "childr
   digits?: "fa" | "latin";
   /** نمایش لوگوی بانک @default true */
   showLogo?: boolean;
+  /** طرح کارت؛ «vertical» ایستاده است و بقیه خوابیده @default "tile" */
+  variant?: BankCardVariant;
 }
 
 // رنگ تقریبی هویت بصری بانک‌ها؛ برای بقیه رنگ برند کاشی
@@ -34,14 +41,13 @@ const COLORS: Record<string, string> = {
 
 const Chip = () => (
   <svg className="k-bankcard__chip" viewBox="0 0 40 30" aria-hidden="true">
-    <rect x="0.5" y="0.5" width="39" height="29" rx="5" />
-    <path d="M14 1v28M26 1v28M1 10h13M26 10h13M1 20h13M26 20h13" />
+    <path d="M0 10H11Q14 10 14 7V0M0 20H11Q14 20 14 23V30M40 10H29Q26 10 26 7V0M40 20H29Q26 20 26 23V30M14 10H26V20H14ZM0 15H14M26 15H40" />
   </svg>
 );
 
 /** نمایش کارت بانکی با رنگ و لوگوی بانک، شمارهٔ چهاررقمی و تاریخ انقضا؛ برای کیف پول و انتخاب کارت ذخیره‌شده */
 export const BankCard = forwardRef<HTMLElement, BankCardProps>(function BankCard(
-  { number, holder, expiry, masked, bank, digits, showLogo = true, className, style, ...rest },
+  { number, holder, expiry, masked, bank, digits, showLogo = true, variant = "tile", className, style, ...rest },
   ref,
 ) {
   const M = useMessages({ bankCard: faBankCard, common: faCommon });
@@ -62,6 +68,7 @@ export const BankCard = forwardRef<HTMLElement, BankCardProps>(function BankCard
     <figure
       ref={ref as never}
       className={cx("k-bankcard", className)}
+      data-variant={variant}
       style={color ? { ...style, ["--k-bankcard-color" as string]: color } : style}
       aria-label={`${detected ? M.bankCard.cardOf(bankName(detected, locale)) : M.bankCard.card}${M.common.list}${spokenNumber}`}
       {...rest}

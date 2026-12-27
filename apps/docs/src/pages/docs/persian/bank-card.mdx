@@ -5,7 +5,7 @@ description: نمایش کارت بانکی با رنگ و لوگوی بانک،
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { BankCardDemo } from "../../../components/demos";
+import { BankCardDemo, BankCardVariantsDemo } from "../../../components/demos";
 
 ```tsx
 import { BankCard } from "@kashi-ui/react";
@@ -20,6 +20,15 @@ import { BankCard } from "@kashi-ui/react";
 
 بانک از شش رقم اول تشخیص داده می‌شود و کارت رنگ و لوگوی همان بانک را می‌گیرد. برای بانک‌های ناشناخته رنگ برند استفاده می‌شود و با `--k-bankcard-color` قابل تغییر است. برای کیف پول، انتخاب کارت ذخیره‌شده و صفحهٔ پرداخت مناسب است. با `masked` فقط شش رقم اول و چهار رقم آخر دیده می‌شود.
 
+## طرح‌ها
+
+با `variant` یکی از دوازده طرح را انتخاب کنید. همه با رنگ همان بانک ساخته می‌شوند، پس یک طرح روی هر بانک حال‌وهوای خودش را دارد. `vertical` کارت ایستاده است و بقیه خوابیده‌اند. در یک کیف پول، یک طرح را برای همهٔ کارت‌ها نگه دارید تا بانک‌ها با رنگ از هم جدا شوند.
+
+<Demo html={false} code={`<BankCard variant="damavand" number="6274121234567890"
+  holder="سپنتا پویا" expiry="08/05" masked />`}>
+  <BankCardVariantsDemo client:load />
+</Demo>
+
 <Props rows={[
   ["number", "string", "", "با هر خطی"],
   ["holder", "ReactNode", "", "نام دارنده"],
@@ -27,6 +36,7 @@ import { BankCard } from "@kashi-ui/react";
   ["masked", "boolean", "false", "پنهان کردن ارقام میانی"],
   ["bank", "Bank | null", "", "بانک دستی"],
   ["showLogo", "boolean", "true", ""],
+  ["variant", '"tile" | "aurora" | "holo" | "metal" | "minimal" | "damavand" | "shamsa" | "geometric" | "banknote" | "poster" | "night" | "vertical"', '"tile"', "طرح کارت"],
   ["digits", '"fa" | "latin"', '"fa"', ""],
 ]} />
 

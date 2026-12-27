@@ -1381,6 +1381,32 @@ export const BankCardDemo = () => (
   </div>
 );
 
+const CARD_VARIANTS = [
+  ["tile", "کاشی", "6104337712345678"],
+  ["aurora", "شفق", "6037991234567890"],
+  ["holo", "هولوگرام", "5022291234567890"],
+  ["metal", "فلز", "6219861012345678"],
+  ["minimal", "مینیمال", "6280231234567890"],
+  ["damavand", "دماوند", "6274121234567890"],
+  ["shamsa", "شمسه", "6104337712345678"],
+  ["geometric", "هندسی", "6037991234567890"],
+  ["banknote", "اسکناس", "5022291234567890"],
+  ["poster", "پوستر", "6219861012345678"],
+  ["night", "شب", "6280231234567890"],
+  ["vertical", "ایستاده", "6274121234567890"],
+] as const;
+
+export const BankCardVariantsDemo = () => (
+  <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--k-space-6)", justifyContent: "center", alignItems: "center" }}>
+    {CARD_VARIANTS.map(([variant, label, number]) => (
+      <div key={variant} style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: "var(--k-space-2)", justifyItems: "center", maxInlineSize: "100%" }}>
+        <BankCard variant={variant} number={number} holder="سپنتا پویا" expiry="08/05" masked />
+        <span style={{ color: "var(--k-text-secondary)", fontSize: "var(--k-text-sm)" }}>{label} · <code dir="ltr">{variant}</code></span>
+      </div>
+    ))}
+  </div>
+);
+
 export const ReceiptDemo = () => {
   const [status, setStatus] = useState<"success" | "failed" | "pending">("success");
   return (

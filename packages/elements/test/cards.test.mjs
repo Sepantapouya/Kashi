@@ -9,6 +9,9 @@ test("kashi-bank-card و kashi-receipt: بانک از شماره، پوشاند�
   assert.match(fig.getAttribute("aria-label"), /ملی.*مختوم به ۷۸۹۳/);
   assert.equal(c.querySelector(".k-bankcard__number").textContent, "۶۰۳۷ ۹۹** **** ۷۸۹۳");
   assert.ok(fig.getAttribute("style").includes("--k-bankcard-color"));
+  assert.equal(fig.dataset.variant, "tile");
+  c.setAttribute("variant", "shamsa");
+  assert.equal(c.querySelector(".k-bankcard").dataset.variant, "shamsa");
   const r = mount('<kashi-receipt status="failed" amount="1250000" tracking-code="583920" card-number="6037991234567893" date="2026-11-07T10:24:00" rows=\'[["توضیح","خرید کتاب"]]\'><a href="#">بازگشت</a></kashi-receipt>');
   assert.equal(r.querySelector(".k-receipt").dataset.status, "failed");
   assert.equal(r.querySelector(".k-receipt__title").textContent, "پرداخت ناموفق");

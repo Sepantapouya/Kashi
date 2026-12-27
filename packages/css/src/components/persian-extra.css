@@ -32,7 +32,7 @@
 .k-money[data-tone="negative"] .k-money__amount { color: var(--k-text-error); }
 
 /* کارت بانکی — نسبت استاندارد ۸۵٫۶ × ۵۴ میلی‌متر
- * متغیرها: --k-bankcard-color  --k-bankcard-width */
+ * متغیرها: --k-bankcard-color  --k-bankcard-width؛ طرح‌ها در bank-card.css */
 .k-bankcard {
   --_c: var(--k-bankcard-color, var(--k-firoozeh-700));
   position: relative;
@@ -47,36 +47,30 @@
   padding: 1.25rem 1.4rem;
   overflow: hidden;
   border-radius: calc(var(--k-radius-xl) * 1.1);
-  background:
-    radial-gradient(120% 90% at 0% 0%, rgb(255 255 255 / 0.22), transparent 55%),
-    linear-gradient(135deg, color-mix(in srgb, var(--_c) 78%, #fff 22%), var(--_c) 45%, color-mix(in srgb, var(--_c) 70%, #000 30%));
+  /* رنگ بانک، با سقف روشنی برای خوانایی متن سفید؛ مرورگر قدیمی همه را کمی تیره می‌کند */
+  --_v: color-mix(in oklab, var(--_c) 76%, #000);
+  --_bg: linear-gradient(150deg, var(--_v) 42%, color-mix(in oklab, var(--_v) 58%, #000));
+  background: var(--_bg);
   color: #fff;
   box-shadow: 0 1px 0 rgb(255 255 255 / 0.25) inset, 0 18px 36px -14px color-mix(in srgb, var(--_c) 70%, #000), var(--k-shadow-md);
   font-family: var(--k-font-sans);
   container-type: inline-size;
 }
-/* نقش کاشی‌کاری در پس‌زمینه */
-.k-bankcard::before {
-  content: "";
-  position: absolute;
-  inset-block: -20%;
-  inset-inline-start: 38%;
-  inline-size: 90%;
-  z-index: -1;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='none' stroke='white' stroke-width='.6' d='M16 1 11.61 5.39H5.39v6.22L1 16l4.39 4.39v6.22h6.22L16 31l4.39-4.39h6.22v-6.22L31 16l-4.39-4.39V5.39h-6.22Z'/%3E%3C/svg%3E") center / 7rem repeat;
-  opacity: 0.12;
-  mask-image: radial-gradient(closest-side, #000, transparent);
+@supports (color: oklch(from red l c h)) {
+  .k-bankcard { --_v: oklch(from var(--_c) min(l, 0.435) c h); }
 }
+/* نقش هر طرح: bank-card.css */
+.k-bankcard::before, .k-bankcard::after { content: ""; position: absolute; z-index: -1; pointer-events: none; }
 .k-bankcard__top { display: flex; align-items: center; justify-content: space-between; gap: var(--k-space-2); }
 .k-bankcard__bank { display: inline-flex; align-items: center; gap: var(--k-space-2); font-size: max(0.75rem, 4.2cqi); font-weight: var(--k-weight-semibold); }
-.k-bankcard__logo { inline-size: 1.75rem; block-size: 1.75rem; padding: 2px; border-radius: var(--k-radius-md); background: #fff; }
-.k-bankcard__chip { inline-size: 11.5cqi; fill: #e9c46a; stroke: rgb(120 80 10 / 0.45); stroke-width: 1; }
+.k-bankcard__logo { inline-size: 1.75rem; block-size: 1.75rem; padding: 2px; border-radius: var(--k-radius-md); background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 0.25); }
+.k-bankcard__chip { flex-shrink: 0; inline-size: 12.5cqi; border-radius: 2cqi; background: var(--_chip, linear-gradient(135deg, #fbe7ae, #d9a545 50%, #f5d88b)); fill: none; stroke: rgb(70 45 5 / 0.5); stroke-width: 1; }
 /* stylelint-disable-next-line kashi/persian-typography -- ارقام کارت به هم وصل نمی‌شوند؛ فاصلهٔ کم خوانایی گروه‌ها را بیشتر می‌کند */
 .k-bankcard__number { align-self: center; font-size: 6.9cqi; white-space: nowrap; font-weight: var(--k-weight-semibold); letter-spacing: 0.06em; text-align: center; word-spacing: 0.15em; text-shadow: 0 1px 2px rgb(0 0 0 / 0.3); }
 .k-bankcard__bottom { display: flex; align-items: end; justify-content: space-between; gap: var(--k-space-3); min-block-size: 1.5rem; font-size: max(0.75rem, 4.2cqi); }
 .k-bankcard__holder { font-weight: var(--k-weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k-bankcard__exp { display: inline-grid; justify-items: end; line-height: 1.3; margin-inline-start: auto; }
-.k-bankcard__exp small { font-size: 0.7rem; opacity: 0.75; }
+.k-bankcard__exp small { font-size: 0.7rem; opacity: 0.92; }
 
 /* کاشی تاریخ */
 .k-datetile {

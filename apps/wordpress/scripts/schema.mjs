@@ -633,7 +633,18 @@ _self=Same tab|همین زبانه
 read=Seen|دیده‌شده
 sent=Sent|ارسال‌شده
 delivered=Delivered|تحویل‌شده
-sending=Sending|در حال ارسال`;
+sending=Sending|در حال ارسال
+tile=Tilework|کاشی
+aurora=Aurora|شفق
+holo=Hologram|هولوگرام
+metal=Metal|فلز
+minimal=Minimal|مینیمال
+damavand=Damavand|دماوند
+shamsa=Shamsa|شمسه
+geometric=Geometric|هندسی
+banknote=Banknote|اسکناس
+poster=Poster|پوستر
+night=Night|شب`;
 export const OPTION_LABELS = Object.fromEntries(OPTIONS_TEXT.trim().split("\n").map((l) => [l.slice(0, l.indexOf("=")), l.slice(l.indexOf("=") + 1)]));
 
 /** گزینه‌های ویژگی‌هایی که مستندات برایشان فهرست ندارد. کلید: «عنصر.ویژگی» یا فقط «ویژگی» */
