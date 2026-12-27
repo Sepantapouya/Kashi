@@ -45,6 +45,32 @@ export function sanitizeRichText(html: string): string {
   return tpl.innerHTML;
 }
 
+/** متن ساده: هر بند، عنوان یا مورد فهرست و هر <br> یک خط. innerText میان دو <p> دو «\n» می‌گذارد و یک Enter را خط خالی نشان می‌داد */
+function plainText(root: Node): string {
+  const lines: string[] = [];
+  let line = "";
+  const end = (force: boolean) => {
+    const t = line.replace(/[ \t\n\r\f]+/g, " ").replace(/^ | $/g, "");
+    if (t || force) lines.push(t);
+    line = "";
+  };
+  const walk = (node: Node) => {
+    node.childNodes.forEach((child) => {
+      if (child.nodeType === 3) line += child.nodeValue ?? "";
+      else if (child.nodeName === "BR") end(true);
+      else if (child.nodeType === 1) {
+        const block = /^(P|DIV|H[1-6]|LI|UL|OL|BLOCKQUOTE)$/.test(child.nodeName);
+        if (block) end(false);
+        walk(child);
+        if (block) end(false);
+      }
+    });
+  };
+  walk(root);
+  end(false);
+  return lines.join("\n");
+}
+
 const I = (d: string) => icon(d, 1.8);
 const ICONS: Record<string, string> = {
   bold: I('<path d="M6 4h5a3 3 0 0 1 0 6H6zm0 6h6a3 3 0 0 1 0 6H6z"/>'),
@@ -115,9 +141,9 @@ export class KashiRichText extends HTMLBase {
     if (this.area.innerHTML !== this.html) this.area.innerHTML = this.html;
     this.update();
   }
-  /** متن ساده */
+  /** متن ساده؛ هر بند یک خط */
   get text() {
-    return (this.area?.innerText ?? this.area?.textContent ?? "").trim();
+    return this.area ? plainText(this.area).trim() : "";
   }
   focus(options?: FocusOptions) {
     this.area?.focus(options);
@@ -307,7 +333,7 @@ export class KashiRichText extends HTMLBase {
 
   private paintFoot() {
     const R = msg().richText;
-    const text = this.area.innerText ?? this.area.textContent ?? "";
+    const text = plainText(this.area);
     const words = text.trim() ? text.trim().split(/\s+/).length : 0;
     const foot = this.root!.querySelector<HTMLElement>(".k-rte__foot")!;
     foot.hidden = this.getAttribute("show-count") === "false";

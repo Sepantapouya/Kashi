@@ -12,7 +12,7 @@ export interface RichTextEditorProps {
   /** HTML کنترل‌شده؛ پیش از نمایش پاک‌سازی می‌شود */
   value?: string;
   defaultValue?: string;
-  /** با هر تغییر: HTML پاک‌شده و متن ساده */
+  /** با هر تغییر: HTML پاک‌شده و متن ساده (هر بند یک خط) */
   onChange?: (html: string, text: string) => void;
   /** @default "ویرایشگر متن" */
   label?: string;
@@ -108,6 +108,32 @@ export function sanitizeRichText(html: string): string {
   return tpl.innerHTML;
 }
 
+/** متن ساده: هر بند، عنوان یا مورد فهرست و هر <br> یک خط. innerText میان دو <p> دو «\n» می‌گذارد و یک Enter را خط خالی نشان می‌داد */
+function plainText(root: Node): string {
+  const lines: string[] = [];
+  let line = "";
+  const end = (force: boolean) => {
+    const t = line.replace(/[ \t\n\r\f]+/g, " ").replace(/^ | $/g, "");
+    if (t || force) lines.push(t);
+    line = "";
+  };
+  const walk = (node: Node) => {
+    node.childNodes.forEach((child) => {
+      if (child.nodeType === 3) line += child.nodeValue ?? "";
+      else if (child.nodeName === "BR") end(true);
+      else if (child.nodeType === 1) {
+        const block = /^(P|DIV|H[1-6]|LI|UL|OL|BLOCKQUOTE)$/.test(child.nodeName);
+        if (block) end(false);
+        walk(child);
+        if (block) end(false);
+      }
+    });
+  };
+  walk(root);
+  end(false);
+  return lines.join("\n");
+}
+
 const I = (d: ReactNode) => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">{d}</svg>;
 const ICONS: Record<Exclude<RichTextTool, "|" | "direction">, ReactNode> = {
   bold: I(<path d="M6 4h5a3 3 0 0 1 0 6H6zm0 6h6a3 3 0 0 1 0 6H6z" />),
@@ -150,7 +176,7 @@ export function RichTextEditor({
     if (!el) return;
     const next = sanitizeRichText(value ?? html);
     if (el.innerHTML !== next) el.innerHTML = next;
-    setText(el.innerText ?? el.textContent ?? "");
+    setText(plainText(el));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
 
@@ -188,7 +214,7 @@ export function RichTextEditor({
     const el = area.current;
     if (!el) return;
     const out = sanitizeRichText(el.innerHTML === "<p><br></p>" || el.innerHTML === "<br>" ? "" : el.innerHTML);
-    const plain = el.innerText ?? el.textContent ?? "";
+    const plain = plainText(el);
     setHtml(out);
     setText(plain);
     onChange?.(out, plain.trim());
