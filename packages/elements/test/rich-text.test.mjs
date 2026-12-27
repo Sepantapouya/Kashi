@@ -22,3 +22,22 @@ test("kashi-rich-text: پاک‌سازی مقدار، نوار ابزار با �
   el.setAttribute("error", "خالی است");
   assert.equal(area.getAttribute("aria-invalid"), "true");
 });
+
+test("kashi-rich-text: هر Enter یک «\\n» در متن ساده است (#149)", () => {
+  const el = mount('<kashi-rich-text label="متن"></kashi-rich-text>').querySelector?.("kashi-rich-text") ?? document.querySelector("kashi-rich-text");
+  const area = el.querySelector(".k-rte__area");
+  let got;
+  el.addEventListener("kashi-change", (e) => { got = e.detail.text; });
+  for (const [html, text] of [
+    ["<p>تست</p><p>تست</p>", "تست\nتست"],
+    ["<p>الف</p><p><br></p><p>ب</p>", "الف\n\nب"],
+    ["<p>الف<br>ب</p>", "الف\nب"],
+    ["الف<div>ب</div>", "الف\nب"],
+    ["<h2>عنوان</h2>\n<ul>\n<li>یک</li>\n<li><b>دو</b> سه</li>\n</ul>", "عنوان\nیک\nدو سه"],
+  ]) {
+    area.innerHTML = html;
+    area.dispatchEvent(new Event("input", { bubbles: true }));
+    assert.equal(got, text, html);
+    assert.equal(el.text, text);
+  }
+});
