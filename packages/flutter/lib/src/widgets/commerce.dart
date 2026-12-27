@@ -600,11 +600,11 @@ class KashiSwatchGroup<T> extends StatelessWidget {
 // ─── Persian money and dates ────────────────────────────────────────────────────────────────────────────────
 
 /// A bank card (`.k-bank-card`): the bank is read from the number; the middle digits stay hidden unless
-/// [reveal]ed.
+/// [reveal]ed. An [iban] (شبا, with or without `IR`) sits under the number, always in full.
 class KashiBankCard extends StatelessWidget {
-  const KashiBankCard({super.key, required this.number, this.holder, this.expiry, this.reveal = false, this.onTap, this.color});
+  const KashiBankCard({super.key, required this.number, this.iban, this.holder, this.expiry, this.reveal = false, this.onTap, this.color});
   final String number;
-  final String? holder, expiry;
+  final String? iban, holder, expiry;
   final bool reveal;
   final VoidCallback? onTap;
   final Color? color;
@@ -623,6 +623,7 @@ class KashiBankCard extends StatelessWidget {
     // white text needs a dark enough card, whatever color it is given
     final from = base.computeLuminance() > 0.18 ? Color.lerp(base, Colors.black, 0.5)! : base;
     final shown = kashiDigits(context, reveal ? formatCardNumber(d) : mask(d)), soft = m.text(KashiText.caption, color: Colors.white.withValues(alpha: 0.8));
+    final sheba = kashiDigits(context, formatIban(iban ?? ''));
     final last = d.length >= 4 ? kashiDigits(context, d.substring(d.length - 4)) : '';
     final card = AspectRatio(
       aspectRatio: 1.586,
@@ -634,6 +635,7 @@ class KashiBankCard extends StatelessWidget {
               Text(bank?.name ?? s.bankCard, style: m.text(KashiText.title, color: Colors.white)),
               const Spacer(),
               FittedBox(fit: BoxFit.scaleDown, child: Text(shown, textDirection: TextDirection.ltr, style: m.text(KashiText.heading, color: Colors.white).copyWith(fontSize: 22, letterSpacing: 1.5))),
+              if (sheba.isNotEmpty) FittedBox(fit: BoxFit.scaleDown, child: Text(sheba, textDirection: TextDirection.ltr, style: m.text(KashiText.label, color: Colors.white.withValues(alpha: 0.9)))),
               const Spacer(),
               Row(crossAxisAlignment: CrossAxisAlignment.end, children: [
                 Expanded(child: Text(holder ?? '', maxLines: 1, overflow: TextOverflow.ellipsis, style: m.text(KashiText.label, color: Colors.white))),
@@ -644,7 +646,7 @@ class KashiBankCard extends StatelessWidget {
         ),
       ),
     );
-    final name = [bank?.name ?? s.bankCard, if (last.isNotEmpty) last, if (holder != null) holder!].join(s.listSeparator);
+    final name = [bank?.name ?? s.bankCard, if (last.isNotEmpty) last, if (sheba.isNotEmpty) '${s.iban} $sheba', if (holder != null) holder!].join(s.listSeparator);
     if (onTap == null) return Semantics(image: true, label: name, child: ExcludeSemantics(child: card));
     return KashiPressable(
       onTap: onTap,

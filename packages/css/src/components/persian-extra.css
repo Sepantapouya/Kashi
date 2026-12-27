@@ -73,6 +73,9 @@
 .k-bankcard__chip { inline-size: 11.5cqi; fill: #e9c46a; stroke: rgb(120 80 10 / 0.45); stroke-width: 1; }
 /* stylelint-disable-next-line kashi/persian-typography -- ارقام کارت به هم وصل نمی‌شوند؛ فاصلهٔ کم خوانایی گروه‌ها را بیشتر می‌کند */
 .k-bankcard__number { align-self: center; font-size: 6.9cqi; white-space: nowrap; font-weight: var(--k-weight-semibold); letter-spacing: 0.06em; text-align: center; word-spacing: 0.15em; text-shadow: 0 1px 2px rgb(0 0 0 / 0.3); }
+/* شبا زیر شماره: ۲۶ نویسه در یک خط، در هر عرضی */
+.k-bankcard__number:has(+ .k-bankcard__iban) { align-self: end; }
+.k-bankcard__iban { margin-block-end: 3cqi; font-size: min(6cqi, max(0.6875rem, 5cqi)); line-height: 1.4; white-space: nowrap; text-align: center; opacity: 0.9; }
 .k-bankcard__bottom { display: flex; align-items: end; justify-content: space-between; gap: var(--k-space-3); min-block-size: 1.5rem; font-size: max(0.75rem, 4.2cqi); }
 .k-bankcard__holder { font-weight: var(--k-weight-medium); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k-bankcard__exp { display: inline-grid; justify-items: end; line-height: 1.3; margin-inline-start: auto; }

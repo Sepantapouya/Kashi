@@ -1,5 +1,6 @@
 ## Unreleased
 
+- `KashiBankCard.iban` shows the IBAN (شبا) under the card number.
 - 49 more components, so 99 of the web's 137 pages now have a Flutter counterpart:
   - Assistant: `KashiChatMessage`, `KashiTypingIndicator` (star, dots, or an optional glitch), `KashiChatComposer`, `KashiStreamingText` (never breaks a Persian word), `KashiReasoning`, `KashiToolCall`, `KashiApprovalCard`, `KashiSources` / `KashiCitation`, `KashiMessageFeedback`.
   - Shop and payment: `KashiPrice`, `KashiRating`, `KashiProductCard`, `KashiPricingCard`, `KashiTestimonial`, `KashiStatCard`, `KashiCountdown`, `KashiSwatchGroup`, `KashiBankCard`, `KashiPaymentReceipt`, `KashiInvoice`, `KashiDateTile`.

@@ -5,7 +5,7 @@ description: نمایش کارت بانکی با رنگ و لوگوی بانک،
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { BankCardDemo } from "../../../components/demos";
+import { BankCardDemo, BankCardIbanDemo } from "../../../components/demos";
 
 ```tsx
 import { BankCard } from "@kashi-ui/react";
@@ -20,11 +20,21 @@ import { BankCard } from "@kashi-ui/react";
 
 بانک از شش رقم اول تشخیص داده می‌شود و کارت رنگ و لوگوی همان بانک را می‌گیرد. برای بانک‌های ناشناخته رنگ برند استفاده می‌شود و با `--k-bankcard-color` قابل تغییر است. برای کیف پول، انتخاب کارت ذخیره‌شده و صفحهٔ پرداخت مناسب است. با `masked` فقط شش رقم اول و چهار رقم آخر دیده می‌شود.
 
+## با شمارهٔ شبا
+
+با `iban` شمارهٔ شبا زیر شمارهٔ کارت می‌آید؛ برای جایی که کاربر می‌خواهد به این حساب پول انتقال دهد. با یا بدون `IR` فرقی ندارد. `masked` فقط شمارهٔ کارت را می‌پوشاند و شبا همیشه کامل دیده می‌شود، پس آن را فقط جایی بدهید که باید دیده شود.
+
+<Demo html={false} code={`<BankCard number="6037991234567890" iban="IR270170000000100324200001"
+  holder="مریم رضایی" expiry="07/11" masked />`}>
+  <BankCardIbanDemo client:load />
+</Demo>
+
 <Props rows={[
   ["number", "string", "", "با هر خطی"],
+  ["iban", "string", "", "شمارهٔ شبا زیر شمارهٔ کارت، با یا بدون IR"],
   ["holder", "ReactNode", "", "نام دارنده"],
   ["expiry", "string | { year, month }", "", "«۰۸/۰۵» یا سال و ماه شمسی"],
-  ["masked", "boolean", "false", "پنهان کردن ارقام میانی"],
+  ["masked", "boolean", "false", "پنهان کردن ارقام میانی شمارهٔ کارت"],
   ["bank", "Bank | null", "", "بانک دستی"],
   ["showLogo", "boolean", "true", ""],
   ["digits", '"fa" | "latin"', '"fa"', ""],
@@ -32,4 +42,4 @@ import { BankCard } from "@kashi-ui/react";
 
 ## دسترس‌پذیری
 
-کارت یک `figure` با نام کامل است، مثل «کارت بانک ملت، مختوم به ۵۶۷۸»، تا صفحه‌خوان ۱۶ رقم را جدا جدا نخواند. لوگو تزئینی است. رنگ‌ها تقریبی‌اند و رسمی نیستند.
+کارت یک `figure` با نام کامل است، مثل «کارت بانک ملت، مختوم به ۵۶۷۸»، تا صفحه‌خوان ۱۶ رقم را جدا جدا نخواند. شبا با برچسب «شبا» جدا خوانده می‌شود. لوگو تزئینی است. رنگ‌ها تقریبی‌اند و رسمی نیستند.

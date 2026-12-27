@@ -1381,6 +1381,12 @@ export const BankCardDemo = () => (
   </div>
 );
 
+export const BankCardIbanDemo = () => (
+  <div style={{ display: "flex", justifyContent: "center" }}>
+    <BankCard number="6037991234567890" iban="IR270170000000100324200001" holder="مریم رضایی" expiry="07/11" masked />
+  </div>
+);
+
 export const ReceiptDemo = () => {
   const [status, setStatus] = useState<"success" | "failed" | "pending">("success");
   return (

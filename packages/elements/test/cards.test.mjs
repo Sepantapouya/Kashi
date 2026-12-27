@@ -18,6 +18,14 @@ test("kashi-bank-card و kashi-receipt: بانک از شماره، پوشاند�
   assert.ok(r.querySelector(".k-receipt__actions a"));
 });
 
+test("kashi-bank-card: iban زیر شمارهٔ کارت و با تغییر ویژگی (#96)", () => {
+  const c = mount('<kashi-bank-card number="6037991234567893" iban="IR270170000000100324200001"></kashi-bank-card>');
+  assert.equal(c.querySelector(".k-bankcard__number + .k-bankcard__iban bdi").textContent, "IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱");
+  assert.equal(c.querySelector(".k-bankcard__iban .k-sr-only").textContent.trim(), "شبا");
+  c.removeAttribute("iban");
+  assert.equal(c.querySelector(".k-bankcard__iban"), null);
+});
+
 test("kashi-date-tile: نوروز، روز هفته و معادل میلادی", () => {
   const t = mount('<kashi-date-tile date="2026-03-21"></kashi-date-tile>');
   assert.equal(t.querySelector(".k-datetile__day").textContent, "۱");

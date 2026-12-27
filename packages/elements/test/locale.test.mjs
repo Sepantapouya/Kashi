@@ -107,7 +107,7 @@ const ATTRS = {
   "kashi-scheduler": 'date="2026-11-07" now="2026-11-07T10:00:00" events=\'[{"id":"1","title":"Standup","start":"2026-11-07T09:00:00","end":"2026-11-07T09:30:00"}]\'',
   "kashi-qr-code": 'value="hello"',
   "kashi-rich-text": 'label="Bio"',
-  "kashi-bank-card": 'number="6037991234567893" holder="Sara" expiry="08/05" masked',
+  "kashi-bank-card": 'number="6037991234567893" iban="IR270170000000100324200001" holder="Sara" expiry="08/05" masked',
   "kashi-receipt": 'amount="1250000" merchant="Shop" tracking-code="583920" reference-id="12" card-number="6037991234567893" date="2026-11-07T10:24:00"',
   "kashi-date-tile": 'date="2026-03-21"',
   "kashi-business-hours": 'now="2026-11-07T10:00:00"',

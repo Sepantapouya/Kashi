@@ -370,6 +370,17 @@ void main() {
       await t.pumpWidget(const SizedBox());
     });
 
+    testWidgets('bank card shows the IBAN under the number', (t) async {
+      await t.pumpWidget(app(const KashiBankCard(number: '6037991234567890', iban: 'IR270170000000100324200001')));
+      final iban = find.text('IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱');
+      expect(iban, findsOneWidget);
+      expect(t.getTopLeft(iban).dy, greaterThanOrEqualTo(t.getBottomLeft(find.text('۶۰۳۷ ۹۹•• •••• ۷۸۹۰')).dy));
+      expect(find.bySemanticsLabel(RegExp('شمارهٔ شبا IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱')), findsOneWidget);
+      await t.pumpWidget(app(const KashiBankCard(number: '6037991234567890')));
+      expect(find.textContaining('IR'), findsNothing);
+      expect(t.takeException(), isNull);
+    });
+
     testWidgets('bank card and receipt hide the middle digits', (t) async {
       expect(KashiBankCard.mask('۶۰۳۷۹۹۱۲۳۴۵۶۷۸۹۰'), '6037 99•• •••• 7890');
       await t.pumpWidget(app(KashiPaymentReceipt(status: KashiReceiptStatus.success, amount: 1250000, cardNumber: '6037991234567890', trackingCode: '982134', date: DateTime(2026, 12, 24, 9, 5))));

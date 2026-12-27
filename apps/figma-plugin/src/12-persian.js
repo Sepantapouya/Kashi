@@ -60,7 +60,10 @@ function bankCard(slug) {
       ]),
       R({ w: 38.6, h: 29, radius: 5, fill: "#e9c46a", stroke: [0.47, 0.31, 0.04, 0.45], name: "Chip" }),
     ]),
-    T(num, { style: "Text sm/Semibold", color: "#ffffff", align: "center", w: "fill", ltr: true, name: "Number", size: 23, weight: "semibold", leading: 1.75, letterSpacing: 6 }),
+    F({ name: "Numbers", dir: "V", gap: 0, w: "fill", cross: "center" }, [
+      T(num, { style: "Text sm/Semibold", color: "#ffffff", align: "center", w: "fill", ltr: true, name: "Number", size: 23, weight: "semibold", leading: 1.75, letterSpacing: 6 }),
+      T("IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱", { style: "Text sm/Regular", color: "#ffffff", align: "center", w: "fill", ltr: true, name: "IBAN", size: 14.5, leading: 1.4, opacity: 0.9 }),
+    ]),
     F({ name: "Bottom", dir: "H", gap: "space/3", w: "fill", align: "between", cross: "end" }, [
       T("سپنتا پویا", { style: "Text sm/Medium", color: "#ffffff", size: 14, weight: "medium", leading: 1.5, name: "Holder" }),
       F({ dir: "V", gap: 0, cross: "end" }, [T("انقضا", { style: "Text xs/Regular", color: "#ffffff", size: 11.2, leading: 1.3, opacity: 0.75 }), T("۰۵/۰۸", { style: "Text sm/Regular", color: "#ffffff", size: 14, leading: 1.3, ltr: true, name: "Expiry" })]),
@@ -378,7 +381,7 @@ function buildPersian() {
   }));
 
   safe("BankCard", () => section(root, "Bank card · کارت بانکی", "نمایش کارت با لوگو و نام بانک.", (h) => {
-    componentSet(h, "Bank card", { axes: { Bank: ["mellat", "melli", "saman", "pasargad"] }, build: (p) => bankCard(p.Bank), cols: 2, docs: "bank-card" });
+    componentSet(h, "Bank card", { axes: { Bank: ["mellat", "melli", "saman", "pasargad"] }, build: (p) => bankCard(p.Bank), bools: { "Show IBAN": ["IBAN", false] }, cols: 2, docs: "bank-card" });
   }));
 
   safe("BankBadge", () => section(root, "Bank badge · نشان بانک", "لوگو و نام همهٔ بانک‌ها و درگاه‌های پرداخت.", (h) => {

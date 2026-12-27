@@ -880,7 +880,7 @@ FIXTURES["fa-money"] = {
 
 FIXTURES["fa-bank-card"] = {
   anatomy: <BankCard number="6037991234567890" holder="عطیه عبائیان" />,
-  states: { banks: <div style={{ display: "grid", gap: "var(--k-space-3)" }}><BankCard number="6104337912345678" holder="سپنتا پویا" /><BankCard number="6219861012345678" holder="مریم کریمی" /></div> },
+  states: { banks: <div style={{ display: "grid", gap: "var(--k-space-3)" }}><BankCard number="6104337912345678" holder="سپنتا پویا" /><BankCard number="6219861012345678" holder="مریم کریمی" /></div>, iban: <BankCard number="6037991234567890" iban="IR270170000000100324200001" holder="عطیه عبائیان" /> },
   motion: {},
 };
 

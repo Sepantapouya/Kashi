@@ -42,6 +42,14 @@ test("BankCard: تشخیص بانک، پوشاندن و نام دسترس‌پذ
   assert.match(html, /<span dir="ltr">۰۸\/۰۵<\/span>/);
 });
 
+test("BankCard: شبا زیر شمارهٔ کارت، با و بدون IR (#96)", () => {
+  const card = (iban, more) => render(h(K.BankCard, { number: "6037991234567890", iban, ...more }));
+  for (const v of ["IR270170000000100324200001", "۲۷۰۱۷۰۰۰۰۰۰۰۱۰۰۳۲۴۲۰۰۰۰۱"])
+    assert.match(card(v, { masked: true }), /<div class="k-bankcard__iban"><span class="k-sr-only">شبا <\/span><bdi dir="ltr">IR۲۷ ۰۱۷۰ ۰۰۰۰ ۰۰۱۰ ۰۳۲۴ ۲۰۰۰ ۰۱<\/bdi><\/div>/);
+  assert.match(card("IR270170000000100324200001", { digits: "latin" }), /<bdi dir="ltr">IR27 0170 0000 0010 0324 2000 01<\/bdi>/);
+  for (const v of [undefined, null, ""]) assert.doesNotMatch(card(v), /k-bankcard__iban/);
+});
+
 test("DateTile: شمسی، مناسبت و میلادی", () => {
   const html = render(h(K.DateTile, { date: new Date(2026, 2, 21) }));
   assert.match(html, /<time datetime="2026-03-21" class="k-datetile k-datetile--md" data-holiday="">/i);

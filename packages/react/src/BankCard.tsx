@@ -1,7 +1,7 @@
 "use client";
 
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
-import { formatCardNumber, getBankByCard, onlyDigits, toFaDigits, type Bank, bankName } from "@kashi-ui/persian";
+import { formatCardNumber, formatIban, getBankByCard, onlyDigits, toFaDigits, type Bank, bankName } from "@kashi-ui/persian";
 import { useBankLogo } from "./BankBadge.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
@@ -10,6 +10,8 @@ import { faBankCard, faCommon } from "@kashi-ui/persian";
 export interface BankCardProps extends Omit<HTMLAttributes<HTMLElement>, "children"> {
   /** شمارهٔ کارت با هر خطی؛ بانک از شش رقم اول تشخیص داده می‌شود */
   number: string;
+  /** شمارهٔ شبا، با یا بدون IR؛ زیر شمارهٔ کارت و همیشه کامل (masked فقط شمارهٔ کارت را می‌پوشاند) */
+  iban?: string;
   /** نام دارندهٔ کارت */
   holder?: ReactNode;
   /** تاریخ انقضا: «۰۸/۰۵» یا { year: 1408, month: 5 } */
@@ -41,7 +43,7 @@ const Chip = () => (
 
 /** نمایش کارت بانکی با رنگ و لوگوی بانک، شمارهٔ چهاررقمی و تاریخ انقضا؛ برای کیف پول و انتخاب کارت ذخیره‌شده */
 export const BankCard = forwardRef<HTMLElement, BankCardProps>(function BankCard(
-  { number, holder, expiry, masked, bank, digits, showLogo = true, className, style, ...rest },
+  { number, iban, holder, expiry, masked, bank, digits, showLogo = true, className, style, ...rest },
   ref,
 ) {
   const M = useMessages({ bankCard: faBankCard, common: faCommon });
@@ -56,6 +58,7 @@ export const BankCard = forwardRef<HTMLElement, BankCardProps>(function BankCard
   const exp = expiry && typeof expiry === "object" ? `${pad(expiry.year % 100)}/${pad(expiry.month)}` : expiry;
   const d = (s: string) => (digits === "fa" ? toFaDigits(s) : s);
   const spokenNumber = masked ? M.bankCard.endingIn(d(raw.slice(-4))) : d(formatCardNumber(raw));
+  const sheba = formatIban(iban ?? "");
   const color = detected ? COLORS[detected.slug] : undefined;
 
   return (
@@ -74,6 +77,7 @@ export const BankCard = forwardRef<HTMLElement, BankCardProps>(function BankCard
         <Chip />
       </div>
       <div className="k-bankcard__number" dir="ltr" aria-hidden="true">{d(grouped)}</div>
+      {sheba && <div className="k-bankcard__iban"><span className="k-sr-only">{M.bankCard.iban} </span><bdi dir="ltr">{d(sheba)}</bdi></div>}
       <div className="k-bankcard__bottom" aria-hidden={holder || exp ? undefined : true}>
         {holder && <span className="k-bankcard__holder">{holder}</span>}
         {exp && <span className="k-bankcard__exp"><small>{M.bankCard.expiry}</small><span dir="ltr">{d(exp)}</span></span>}
