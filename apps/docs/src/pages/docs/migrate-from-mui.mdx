@@ -49,7 +49,7 @@ description: پروژهٔ React ساخته‌شده با MUI را با یک دس
 
 | MUI | کاشی | propها |
 | --- | --- | --- |
-| `Button`، `LoadingButton` | `Button` | `variant`×`color`: contained ← `primary`، outlined ← `outline`، text ← `tertiary`، رنگ error ← `danger` / `danger-secondary`؛ `size` small/medium/large ← `sm`/`md`/`lg`؛ `fullWidth` ← `block`؛ `startIcon`/`endIcon` ← `iconStart`/`iconEnd`؛ `loading`، `href` |
+| `Button`، `LoadingButton` | `Button` | `variant`×`color`: contained ← `primary`، outlined ← `outline`، text ← `ghost` (با رنگ `inherit` یا `secondary`: `tertiary`)، رنگ error ← `danger` / `danger-secondary`؛ `size` small/medium/large ← `sm`/`md`/`lg`؛ `fullWidth` ← `block`؛ `startIcon`/`endIcon` ← `iconStart`/`iconEnd`؛ `loading`، `href` |
 | `IconButton` | `Button iconOnly` | `size`؛ `aria-label` می‌ماند |
 | `TextField` | `Input`، `Textarea` یا `Select` | `helperText` ← `hint`؛ `error` + `helperText` ← `error` (پیام) و `hint`؛ `multiline`/`minRows`/`maxRows` ← `Textarea rows autoResize maxRows`؛ `select` ← `Select`؛ `InputProps.startAdornment`/`endAdornment` ← `addonStart`/`addonEnd`؛ `inputProps` (pattern، maxLength، …) روی خود فیلد |
 | `TextField` با الگوی کد ملی، موبایل، کارت یا شبا | `NationalIdInput`، `MobileInput`، `CardNumberInput`، `IbanInput`، `PostalCodeInput` | `onChange(e)` ← `onValueChange(value)`؛ اعتبارسنجی و ارقام فارسی را خود فیلد دارد |

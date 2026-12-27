@@ -310,16 +310,21 @@ function buildPersian() {
     });
   }));
 
-  safe("Mobile", () => section(root, "Mobile input · شمارهٔ موبایل", "+۹۸ و ۰۰۹۸ خودکار نرمال می‌شوند؛ اپراتور تشخیص داده می‌شود.", (h) => {
+  safe("Mobile", () => section(root, "Mobile input · شمارهٔ موبایل", "+۹۸ و ۰۰۹۸ خودکار نرمال می‌شوند؛ اپراتور تشخیص داده می‌شود و نشانش هنگام خطا هم می‌ماند.", (h) => {
     const ops = { "همراه اول": ["۰۹۱۲ ۳۴۵ ۶۷۸۹", "lajvard"], "ایرانسل": ["۰۹۳۵ ۱۲۳ ۴۵۶۷", "zafaran"], "رایتل": ["۰۹۲۱ ۱۲۳ ۴۵۶۷", "anar"] };
     componentSet(h, "Mobile input", {
-      axes: { Operator: ["Empty", ...Object.keys(ops)] },
+      axes: { Operator: ["Empty", ...Object.keys(ops)], State: ["Default", "Invalid"] },
+      renamed: (n) => (n.includes("State=") ? n : `${n}, State=Default`),
       build: (p) => {
         const op = ops[p.Operator];
+        const bad = p.State === "Invalid";
         return field({
           label: "شمارهٔ موبایل",
+          error: !bad ? undefined : op ? "شماره موبایل معتبر نیست." : "شمارهٔ موبایل را وارد کنید.",
           control: inputBox({
-            text: op ? op[0] : "", placeholder: "۰۹۱۲ ۰۰۰ ۰۰۰۰", ltr: true, iconStart: "phone",
+            state: bad ? "Error" : "Default",
+            // نامعتبر: شمارهٔ نیمه‌کاره؛ اپراتور از همان چهار رقم اول معلوم است
+            text: op ? (bad ? op[0].slice(0, 8) : op[0]) : "", placeholder: "۰۹۱۲ ۰۰۰ ۰۰۰۰", ltr: true, iconStart: "phone",
             end: op ? [F({ name: "Operator", dir: "H", px: 8, h: 22, cross: "center", radius: "radius/full", fill: `${op[1]}/500`, fillOpacity: 0.16 }, [T(p.Operator, { style: "Text xs/Semibold", color: `${op[1]}/300` })])] : [],
           }),
         });

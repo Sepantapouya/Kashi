@@ -1830,7 +1830,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
 <kashi-button variant="link" href="/docs/">مستندات</kashi-button>`,
     note: "یک `<button>` واقعی داخل عنصر است، پس `type=\"submit\"` فرم را ارسال می‌کند؛ با `href` به پیوند تبدیل می‌شود. بدون نیاز به JavaScript همان کلاس `k-btn` را روی دکمهٔ بومی بگذارید.",
     attrs: [
-      ["variant", "primary | secondary | outline | tertiary | link | danger | danger-secondary", "secondary", "ظاهر"],
+      ["variant", "primary | secondary | outline | ghost | tertiary | link | danger | danger-secondary", "secondary", "ظاهر"],
       ["size", "xs | sm | md | lg | xl", "md", "اندازه"],
       ["shape", "pill | square", "", "شکل"],
       ["loading / loading-label", "بولی / متن", "در حال بارگذاری", "اسپینر؛ فوکوس می‌ماند ولی کلیک نمی‌گیرد"],

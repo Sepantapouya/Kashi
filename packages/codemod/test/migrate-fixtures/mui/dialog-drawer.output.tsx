@@ -7,7 +7,7 @@ export function Overlays() {
   return (
     <>
       <Dialog open={open} onOpenChange={(open) => { if (!open) setOpen(false); }} title="ویرایش" footer={<>
-          <Button onClick={() => setOpen(false)} variant="tertiary">نه</Button>
+          <Button onClick={() => setOpen(false)} variant="ghost">نه</Button>
           <Button onClick={() => setOpen(false)} variant="primary">بله</Button>
         </>}>
         <p>تغییرها ذخیره شوند؟</p>

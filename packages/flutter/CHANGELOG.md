@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fixed: a half-typed number (mobile, card, national ID and the like) showed no error after leaving the field; now it does, like the web, and the operator or bank name stays next to it.
+- `KashiButtonVariant.ghost`: brand-colored text with no border or background, and a soft brand fill on hover (`.k-btn--ghost`).
 - `KashiBankCard.iban` shows the IBAN (شبا) under the card number.
 - `KashiBankCard.variant`: the twelve designs of the web (`tile`, `aurora`, `holo`, `metal`, `minimal`, `damavand`, `shamsa`, `geometric`, `banknote`, `poster`, `night`, `vertical`), drawn from the same source and tinted with each bank's color. The default is now `tile` in the bank's color, not a turquoise gradient. `logo` places your own bank logo.
 - 49 more components, so 99 of the web's 137 pages now have a Flutter counterpart:

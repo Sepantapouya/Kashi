@@ -709,6 +709,7 @@ class KashiSplitButton extends StatelessWidget {
       KashiButtonVariant.primary => k.textOnBrand,
       KashiButtonVariant.danger => k.textOnError,
       KashiButtonVariant.dangerSecondary => k.textError,
+      KashiButtonVariant.ghost => k.textBrand,
       _ => k.textSecondary,
     };
     final main = KashiButton(label: label, icon: icon, onPressed: onPressed, variant: variant, size: size, expand: expand, borderRadius: BorderRadiusDirectional.horizontal(start: r));

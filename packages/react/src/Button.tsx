@@ -6,7 +6,7 @@ import { isDev } from "./utils.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 
-export type ButtonVariant = "primary" | "secondary" | "outline" | "tertiary" | "link" | "danger" | "danger-secondary";
+export type ButtonVariant = "primary" | "secondary" | "outline" | "ghost" | "tertiary" | "link" | "danger" | "danger-secondary";
 export type ButtonSize = "xs" | "sm" | "md" | "lg" | "xl";
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "type"> {
