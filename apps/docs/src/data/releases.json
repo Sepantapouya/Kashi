@@ -1,853 +1,156 @@
 {
- "generated": "2026-12-27T13:52:58+03:30",
+ "generated": "2026-12-22T14:57:47+03:30",
  "totals": {
-  "commits": 839,
-  "versions": 96,
-  "added": 1367855,
+  "commits": 801,
+  "versions": 92,
+  "added": 1330277,
   "first": "2026-10-26T23:11:45+03:30"
  },
  "unreleased": [
   {
-   "sha": "d4ab68604ba92776e9398d32fcd40eed59f2826f",
-   "short": "d4ab6860",
-   "date": "2026-12-27T13:52:58+03:30",
-   "author": "Sepanta Pouya",
-   "subject": "Merge pull request #150 from Sepantapouya/fix/rich-text-enter-newline",
+   "sha": "44d3c72a644e47626b26ca675ae66608fadc69fb",
+   "short": "44d3c72a",
+   "date": "2026-12-22T14:57:47+03:30",
+   "author": "sepantapouya",
+   "subject": "Fix wheel pickers shown from hidden panels, stale options, and list keyboard use; add behaviour tests",
    "details": [
-    "fix(rich-text): one Enter is one newline in the plain text"
+    "Also keeps kashi-json-viewer intact when it moves in the page, and device labels apart on narrow phones."
+   ],
+   "files": 13,
+   "added": 385,
+   "removed": 19
+  },
+  {
+   "sha": "a3b37601cdd531be905bda4b6f8d09440d8c8945",
+   "short": "a3b37601",
+   "date": "2026-12-22T14:20:48+03:30",
+   "author": "sepantapouya",
+   "subject": "Merge branch 'main' of github-sepantapouya:Sepantapouya/Kashi into feat/mobile-essentials",
+   "details": [],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "0fefdb0b78249d625b2ca368c09fee38d3288c56",
+   "short": "0fefdb0b",
+   "date": "2026-12-22T14:20:44+03:30",
+   "author": "sepantapouya",
+   "subject": "Fix English device-fit pages, nested elements in WordPress, and caption tokens in the navigation bar",
+   "details": [],
+   "files": 8,
+   "added": 26,
+   "removed": 10
+  },
+  {
+   "sha": "6575310aa22139ddf6d7429157b9c0bc46eab600",
+   "short": "6575310a",
+   "date": "2026-12-22T14:20:05+03:30",
+   "author": "Sepanta Pouya",
+   "subject": "Merge pull request #138 from Sepantapouya/fix/first-click",
+   "details": [
+    "Fix/first click"
    ],
    "files": 0,
    "added": 0,
    "removed": 0
   },
   {
-   "sha": "08b153b0284713466ff15359d806cfef7816b279",
-   "short": "08b153b0",
-   "date": "2026-12-27T13:17:42+03:30",
+   "sha": "a6ddc997c4ed8a4238cda66ca463e79edf91da98",
+   "short": "a6ddc997",
+   "date": "2026-12-22T13:42:09+03:30",
    "author": "sepantapouya",
-   "subject": "fix(rich-text): one Enter is one newline in the plain text",
-   "details": [
-    "innerText puts two \"\\n\" between <p> blocks, so onChange (React) and",
-    "kashi-change / text (web component) showed a blank line for a single",
-    "Enter. Build the plain text from the blocks instead: one line per block",
-    "or <br>.",
-    "Fixes #149"
-   ],
-   "files": 5,
-   "added": 100,
-   "removed": 6
+   "subject": "Merge fix/first-click (with main 2.38.0) into feat/mobile-essentials",
+   "details": [],
+   "files": 0,
+   "added": 0,
+   "removed": 0
   },
   {
-   "sha": "40ed5539e2b7e239c385b59e1a5e8bff25ed4f0b",
-   "short": "40ed5539",
-   "date": "2026-12-25T21:57:27+03:30",
+   "sha": "ba4c2b6e41f6307419485e658a59c4559bb9fb30",
+   "short": "ba4c2b6e",
+   "date": "2026-12-22T13:38:43+03:30",
+   "author": "sepantapouya",
+   "subject": "Add mobile essentials: navigation bar, list, FAB, split button, gauge, rings, wheel picker, persona, info label, link",
+   "details": [
+    "React, CSS, web components, Vue, Svelte, Flutter, Figma, VS Code and WordPress, with docs in Persian and English."
+   ],
+   "files": 329,
+   "added": 14539,
+   "removed": 183
+  },
+  {
+   "sha": "1a22ca0f770b2b9833048e85d81b08227cadf1bb",
+   "short": "1a22ca0f",
+   "date": "2026-12-22T13:33:43+03:30",
+   "author": "sepantapouya",
+   "subject": "Merge main (2.38.0) into fix/first-click",
+   "details": [],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "d162bb92dd2dcd877a9bbfb23aa1f25ab37529ca",
+   "short": "d162bb92",
+   "date": "2026-12-22T13:32:19+03:30",
+   "author": "sepantapouya",
+   "subject": "Merge main into fix/first-click",
+   "details": [
+    "Sheets no longer flash the desktop size for one frame with reduced motion."
+   ],
+   "files": 0,
+   "added": 0,
+   "removed": 0
+  },
+  {
+   "sha": "8d4ef1c07d8cca172f402cf15df92576c5d0634b",
+   "short": "8d4ef1c0",
+   "date": "2026-12-22T13:20:50+03:30",
    "author": "Sepanta Pouya",
-   "subject": "Merge pull request #148 from Sepantapouya/changeset-release/main",
+   "subject": "Merge pull request #139 from Sepantapouya/changeset-release/main",
    "details": [
     "نسخهٔ جدید کاشی"
    ],
    "files": 0,
    "added": 0,
    "removed": 0
+  },
+  {
+   "sha": "16e8522fd3a5f90e90bd562da5300bd1d2b352cd",
+   "short": "16e8522f",
+   "date": "2026-12-22T11:57:02+03:30",
+   "author": "sepantapouya",
+   "subject": "fix: month picker stops at min and max, diff viewer keeps focus when lines unfold",
+   "details": [],
+   "files": 10,
+   "added": 65,
+   "removed": 15
+  },
+  {
+   "sha": "0fc6c28c9386b4d53abfb5a7c5c97f3e1c0578d5",
+   "short": "0fc6c28c",
+   "date": "2026-12-22T11:48:32+03:30",
+   "author": "sepantapouya",
+   "subject": "fix: first click in transfer list, focus after a button disables or removes itself, yesterday across DST, null text",
+   "details": [],
+   "files": 24,
+   "added": 196,
+   "removed": 34
+  },
+  {
+   "sha": "e51b67b618a481fd23a9886b383545687868c005",
+   "short": "e51b67b6",
+   "date": "2026-12-22T11:31:11+03:30",
+   "author": "sepantapouya",
+   "subject": "fix(ci): release Flutter with hand-written Unreleased notes; share one GitHub stats request between languages",
+   "details": [],
+   "files": 3,
+   "added": 36,
+   "removed": 11
   }
  ],
  "versions": [
-  {
-   "version": "2.41.0",
-   "date": "2026-12-24T22:19:52Z",
-   "releaseCommit": "6d36420c",
-   "commits": [
-    {
-     "sha": "6d36420c5ede4258cc010121d457c3ba5ce0b216",
-     "short": "6d36420c",
-     "date": "2026-12-24T22:19:52Z",
-     "author": "github-actions[bot]",
-     "subject": "chore: version packages",
-     "details": [],
-     "files": 38,
-     "added": 366,
-     "removed": 112
-    },
-    {
-     "sha": "25b865940e84a580a1c817e4c027c09973dcaf08",
-     "short": "25b86594",
-     "date": "2026-12-25T01:48:14+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #147 from Sepantapouya/feat/ai-commerce",
-     "details": [
-      "AI and shop components, agent setup, project health report, component…"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "e5b43d150b426e52bfdb1714081901fc6dc0b2be",
-     "short": "e5b43d15",
-     "date": "2026-12-24T21:43:08Z",
-     "author": "github-actions[bot]",
-     "subject": "test(visual): Linux baselines",
-     "details": [],
-     "files": 423,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "ad6c7807929502f059a9567f8b3314704ddc8b62",
-     "short": "ad6c7807",
-     "date": "2026-12-25T00:02:02+03:30",
-     "author": "sepantapouya",
-     "subject": "test(wordpress): expect the new enclosed tabs variant",
-     "details": [],
-     "files": 1,
-     "added": 1,
-     "removed": 1
-    },
-    {
-     "sha": "0b5548eb257b97148b0ec873e6b98fc817659f8d",
-     "short": "0b5548eb",
-     "date": "2026-12-24T23:40:58+03:30",
-     "author": "sepantapouya",
-     "subject": "feat: richer AI looks, variants for 19 components, 49 more Flutter widgets",
-     "details": [
-      "- AI: card/line variants, star/glitch/dots typing indicator (glitch is opt-in)",
-      "- 19 general components: new variants and states in React, elements and CSS",
-      "- Flutter: assistant, shop, flow and workspace widgets (50 to 99 docs pages)",
-      "- Fix: readOnly/loading Checkbox no longer calls onChange",
-      "- Fix: Tab ids with whitespace, focus after closing a tab, narrow Stepper overflow",
-      "- Fix: empty dir=\"auto\" fields follow the page direction for their placeholder",
-      "- CI: add the missing size caps (Build job and the /docs/sizes layout test)"
-     ],
-     "files": 221,
-     "added": 7107,
-     "removed": 344
-    },
-    {
-     "sha": "bad88c14ec4569195904603d36956e926cac069a",
-     "short": "bad88c14",
-     "date": "2026-12-24T21:46:32+03:30",
-     "author": "sepantapouya",
-     "subject": "Merge main (2.40.0) into feat/ai-commerce",
-     "details": [
-      "Figma plugin output rebuilt from source. The docs gallery no longer loads the whole icon catalogue for three icons."
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "1e7586de1be1def5d204cb276f2d3850c7dd84f7",
-     "short": "1e7586de",
-     "date": "2026-12-24T21:39:13+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #146 from Sepantapouya/changeset-release/main",
-     "details": [
-      "نسخهٔ جدید کاشی"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "ccbd6a47ec3ade6e4f62f3c23cb4ef8b48548bb5",
-     "short": "ccbd6a47",
-     "date": "2026-12-24T20:46:33+03:30",
-     "author": "sepantapouya",
-     "subject": "AI and shop components, agent setup, project health report, component categories",
-     "details": [
-      "- BusinessHours opens a clock picker instead of making people type the time",
-      "- AI: Reasoning, Sources, Citation, ToolCall, ApprovalCard, MessageFeedback",
-      "- Shop: ProductCard, PricingCard, Testimonial, AnnouncementBar, SiteFooter",
-      "- agentKit in tokens, kashi_setup_project in MCP and /docs/agent-setup/ generate AGENTS.md, DESIGN.md, CLAUDE.md and the brand CSS",
-      "- `npx @kashi-ui/codemod health` reports used, deprecated and outdated parts, locally",
-      "- Component categories in the docs sidebar and gallery",
-      "- Safari: pickers and menus no longer close before a click inside them is handled"
-     ],
-     "files": 276,
-     "added": 10666,
-     "removed": 130
-    }
-   ],
-   "notes": [
-    {
-     "kind": "minor",
-     "text": "<!-- featured: /docs/agent-setup/ | راه‌اندازی دستیار | رنگ، فونت و گردی برند را انتخاب کنید و AGENTS.md، DESIGN.md، CLAUDE.md و تم آماده بگیرید. -->",
-     "sub": [
-      "<!-- featured: /docs/components/approval-card/ | قطعه‌های رابط هوش مصنوعی | مراحل فکر کردن، منابع پاسخ، اجرای ابزار، کارت تأیید و بازخورد پیام. -->",
-      "<!-- featured: /docs/components/product-card/ | فروشگاه و معرفی | کارت محصول، کارت قیمت، نظر مشتری، نوار اعلان و پایین سایت. -->",
-      "ده کامپوننت تازه در React، Vue، Svelte، HTML و وردپرس. برای دستیار هوش مصنوعی: `Reasoning` (مراحل فکر کردن)، `Sources` و `Citation` (منابع پاسخ)، `ToolCall` (اجرای ابزار)، `ApprovalCard` (کارت تأیید) و `MessageFeedback` (بازخورد). برای فروشگاه و صفحهٔ معرفی: `ProductCard`، `PricingCard`، `Testimonial`، `AnnouncementBar` و `SiteFooter`.",
-      "`BusinessHours` حالا صفحهٔ انتخاب ساعت دارد؛ لازم نیست کاربر ساعت را بنویسد.",
-      "کامپوننت‌های هوش مصنوعی ظاهر تازه گرفتند: ستارهٔ هشت‌پر کاشی به‌جای سه نقطه، نور روی عنوان هنگام فکر کردن و کارت‌های تمیزتر. `TypingIndicator` با `variant=\"dots\"` همان سه نقطهٔ قبلی و با `variant=\"glitch\"` افکت گلیچ می‌گیرد. `ChatMessage` و `ToolCall` حالت `plain`، `Reasoning` حالت `card`، `ApprovalCard` حالت `compact`، `Sources` چیدمان `list` و `chips` و `ChatComposer` پیشنهاد آماده (`suggestions`) دارند.",
-      "حالت‌های بیشتر برای ۱۹ کامپوننت دیگر، همه اختیاری: `Accordion` (`variant`، `indicator=\"plus\"`)، `Tabs` (`enclosed`، آیکون، شمارش و بستن زبانه)، `Stepper` (`bar`، خطا، مرحلهٔ اختیاری، `onStepClick`)، `Timeline` (`compact`، `alternate`، `pending`)، `Card` (`selected`، `orientation`، `loading`)، `Switch` (`loading`، `icons`، `card`)، `Checkbox` (`card`)، `StatCard` (`tinted`، `plain`، `size`)، `Pagination` (`simple`)، `Skeleton` (`animation`)، `Progress` (`striped`، `segments`)، `Spinner` (`dots`، `star`)، `SegmentedControl`، `ChipGroup`، `Rating` (`heart`، `clearable`)، `Badge` (`pulse`)، `Breadcrumb`، `Divider` و `Countdown` (`warnAt`).",
-      "`npx @kashi-ui/codemod health` می‌گوید پروژه کدام کامپوننت‌ها را استفاده کرده، چه چیزی منسوخ یا عقب است و قدم بعدی چیست. همه‌چیز روی کامپیوتر خودتان است و فایلی عوض نمی‌شود.",
-      "`agentKit` در `@kashi-ui/tokens` و ابزار `kashi_setup_project` در سرور MCP، از روی رنگ و فونت برند فایل‌های راه‌اندازی Claude Code، Codex، Cursor، VS Code و Gemini CLI را می‌سازند.",
-      "اصلاح در Safari: `TimePicker`، `DatePicker`، `DateRangePicker`، `Popover` و `DropdownMenu` در صفحه‌ای که `<main tabindex=\"-1\">` دارد با کلیک روی دکمهٔ داخلشان، پیش از ثبت انتخاب بسته می‌شدند.",
-      "اصلاح: `Checkbox` و `Switch` با `readOnly` هنگام کلیک `onChange` را صدا می‌زدند و مقدار کنترل‌شده عوض می‌شد.",
-      "اصلاح: `Tab` با مقدار فاصله‌دار (`value=\"گزارش فروش\"`) به صفحه‌خوان پنل درستی معرفی نمی‌کرد.",
-      "اصلاح: راهنمای کادر پیام و فیلدهای متن آزاد تا وقتی خالی بودند در صفحهٔ فارسی چپ‌چین دیده می‌شد."
-     ],
-     "packages": [
-      "react",
-      "css",
-      "persian",
-      "tokens",
-      "codemod",
-      "elements",
-      "mcp"
-     ]
-    }
-   ]
-  },
-  {
-   "version": "2.40.0",
-   "date": "2026-12-24T16:21:44Z",
-   "releaseCommit": "67129706",
-   "commits": [
-    {
-     "sha": "671297067b2f348fb881fe19a0d67d1849b096ac",
-     "short": "67129706",
-     "date": "2026-12-24T16:21:44Z",
-     "author": "github-actions[bot]",
-     "subject": "chore: version packages",
-     "details": [],
-     "files": 40,
-     "added": 344,
-     "removed": 126
-    },
-    {
-     "sha": "469f7bfbe42ee7bc7180963cb1279925b10c1b04",
-     "short": "469f7bfb",
-     "date": "2026-12-24T19:49:13+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #145 from Sepantapouya/feat/data-tools",
-     "details": [
-      "Feat/data tools"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "59ce38589f58712faaac63e93a34d29a8d48f6f8",
-     "short": "59ce3858",
-     "date": "2026-12-24T10:34:05Z",
-     "author": "github-actions[bot]",
-     "subject": "test(visual): Linux baselines",
-     "details": [],
-     "files": 67,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "e8dd94608a9a8ab50a5f5848403d0333ff178da4",
-     "short": "e8dd9460",
-     "date": "2026-12-24T13:07:23+03:30",
-     "author": "sepantapouya",
-     "subject": "Narrow columns, centred numbers in English forms, and tests for media helpers",
-     "details": [
-      "Calendar, Navbar, Pagination, Carousel, ImageCropper, ActivityRings and",
-      "StatCard no longer spill out of a narrow card. NumberInput and the page jump",
-      "field stay centred in left-to-right forms. The recorder, scanner, import and",
-      "barcode helpers in @kashi-ui/persian are now covered by tests."
-     ],
-     "files": 12,
-     "added": 308,
-     "removed": 10
-    },
-    {
-     "sha": "eaa6c0477a32f9bfc62028590d5564eefbb31ee6",
-     "short": "eaa6c047",
-     "date": "2026-12-24T11:24:34+03:30",
-     "author": "sepantapouya",
-     "subject": "Public API check ignores private and protected class members",
-     "details": [
-      "TypeScript lists them in d.ts but consumers cannot use them, so renaming one",
-      "is not a breaking change. Removing a public member is still reported."
-     ],
-     "files": 2,
-     "added": 10,
-     "removed": 0
-    },
-    {
-     "sha": "547572121ad399dbcfda2be8050d7b12f897c13b",
-     "short": "54757212",
-     "date": "2026-12-24T07:08:27Z",
-     "author": "github-actions[bot]",
-     "subject": "test(visual): Linux baselines",
-     "details": [],
-     "files": 275,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "6439bfb56a5148aa6717d98f6572f5bd64398f38",
-     "short": "6439bfb5",
-     "date": "2026-12-24T05:19:16+03:30",
-     "author": "sepantapouya",
-     "subject": "setLocale also updates web components that are already on the page",
-     "details": [
-      "- setLocale(\"en\") after the import now rebuilds the elements already in the HTML;",
-      "they used to stay in Persian. Elements the user has typed in are left alone",
-      "- The web component demos on the English pages are in English again",
-      "- The home page film no longer leaves an unhandled error when playback is refused"
-     ],
-     "files": 15,
-     "added": 144,
-     "removed": 38
-    },
-    {
-     "sha": "8936fe39ca903d1fa28544b9ec5cb8228b93c8c0",
-     "short": "8936fe39",
-     "date": "2026-12-24T04:42:02+03:30",
-     "author": "sepantapouya",
-     "subject": "Safari, narrow-screen and test-environment fixes",
-     "details": [
-      "- Safari: RTL arrows in radio-based components, focus returns to the button that",
-      "opened a dialog or lightbox, Select answers the keyboard after a mouse click,",
-      "swiped list rows close with Escape",
-      "- kashi-plate-input: Escape no longer throws or loses focus in Chrome",
-      "- Components mount in jsdom without ResizeObserver, matchMedia or CSS",
-      "- AudioPlayer's error text no longer pushes its buttons out on narrow screens",
-      "- Flutter: a six-digit KashiOtp fits a 320px phone",
-      "- Docs: wide tables stay inside the text column",
-      "- New: npm run test:safari runs the layout and interaction tests in WebKit"
-     ],
-     "files": 49,
-     "added": 281,
-     "removed": 81
-    },
-    {
-     "sha": "bac0773978f0ece3c1166ffc7bb0fd659d85f68f",
-     "short": "bac07739",
-     "date": "2026-12-24T04:00:39+03:30",
-     "author": "sepantapouya",
-     "subject": "Framework, keyboard and mobile fixes from the deep bug hunt",
-     "details": [
-      "- Elements: late lists work in Angular, Solid, Preact, Lit and Alpine; every",
-      "attribute is also a property (React 19, Angular, Solid)",
-      "- Kanban and SortableList keep data that arrives during a drag",
-      "- Splitter accepts one or no children",
-      "- WheelPicker no longer picks an in-between option when scrolling stalls",
-      "- Menubar's last menu stays inside narrow screens",
-      "- Empty and loading lists are announced by screen readers",
-      "- BusinessHours ranges wrap with large text; TOC labels skip decorative numbers",
-      "- Docs: React 19/Solid/Lit/Alpine notes, empty code block removed"
-     ],
-     "files": 46,
-     "added": 492,
-     "removed": 142
-    },
-    {
-     "sha": "4a934d2e246605c446966c70d0e70ada2dd20713",
-     "short": "4a934d2e",
-     "date": "2026-12-24T03:03:30+03:30",
-     "author": "sepantapouya",
-     "subject": "Data import, pivot table, org chart, barcode and scanner, audio player and recorder, grouped table rows",
-     "details": [],
-     "files": 189,
-     "added": 8260,
-     "removed": 247
-    },
-    {
-     "sha": "ac6b3c7f3d61ca800d732d975b49207779b8af98",
-     "short": "ac6b3c7f",
-     "date": "2026-12-24T03:03:29+03:30",
-     "author": "sepantapouya",
-     "subject": "Docs: English component pages, with fewer files per page",
-     "details": [],
-     "files": 9,
-     "added": 5450,
-     "removed": 21
-    },
-    {
-     "sha": "8f65fda5c39cde6a7fa7edea871efc52398e7173",
-     "short": "8f65fda5",
-     "date": "2026-12-24T03:03:29+03:30",
-     "author": "sepantapouya",
-     "subject": "Docs: frameworks tab on every component page",
-     "details": [],
-     "files": 6,
-     "added": 235,
-     "removed": 7
-    },
-    {
-     "sha": "1320f1052ecdb2704231722241f823f74885a7d1",
-     "short": "1320f105",
-     "date": "2026-12-24T03:03:29+03:30",
-     "author": "sepantapouya",
-     "subject": "Web components follow late, changed and server-rendered children in Vue, Svelte and any framework",
-     "details": [],
-     "files": 36,
-     "added": 894,
-     "removed": 89
-    },
-    {
-     "sha": "f6ad4b38977663bdabe4140a463c00d59a7213bf",
-     "short": "f6ad4b38",
-     "date": "2026-12-24T00:26:09+03:30",
-     "author": "sepantapouya",
-     "subject": "Lunar holidays 1403-1406 in the calendar, date pickers, scheduler and Gantt",
-     "details": [],
-     "files": 19,
-     "added": 167,
-     "removed": 40
-    },
-    {
-     "sha": "b7b39e5b1841674e5f318de867a53a95a168f1c6",
-     "short": "b7b39e5b",
-     "date": "2026-12-23T22:39:37+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #142 from Sepantapouya/changeset-release/main",
-     "details": [
-      "نسخهٔ جدید کاشی"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    }
-   ],
-   "notes": [
-    {
-     "kind": "minor",
-     "text": "<!-- featured: /docs/components/data-import/ | ورود داده از اکسل | کاربر فایل اکسل را می‌اندازد، ستون‌ها وصل می‌شوند و خطای کد ملی، شبا و موبایل همان‌جا درست می‌شود. -->",
-     "sub": [
-      "<!-- featured: /docs/components/pivot-table/ | جدول محوری | گزارش فروش و مالی با جمع هر گروه، شش محاسبه و خروجی اکسل. -->",
-      "<!-- featured: /docs/components/barcode-scanner/ | اسکن بارکد | خواندن بارکد کالا با دوربین گوشی، در Safari و Firefox هم. -->",
-      "هفت کامپوننت تازه برای کار با داده، در React، Vue، Svelte، HTML و وردپرس: `DataImport` (ورود از اکسل و CSV با وصل کردن ستون‌ها و درست کردن خطا)، `PivotTable` (جدول محوری)، `OrgChart` (چارت سازمانی)، `Barcode` (EAN-13، EAN-8 و Code 128)، `BarcodeScanner` (اسکن با دوربین یا عکس)، `AudioPlayer` و `AudioRecorder` (پخش و ضبط صدا). جدول داده هم با `groupBy` ردیف‌ها را گروه می‌کند و جمع هر گروه را نشان می‌دهد."
-     ],
-     "packages": [
-      "react",
-      "css",
-      "persian",
-      "tokens",
-      "elements"
-     ]
-    },
-    {
-     "kind": "minor",
-     "text": "تعطیلات رسمی قمری (تاسوعا، عاشورا، عید فطر، عید قربان، اربعین و بقیه) برای سال‌های ۱۴۰۳ تا ۱۴۰۶ در تقویم، انتخاب تاریخ، برنامه‌ریز، گانت و برگ تقویم. `getIranHolidays(سال)` فهرست کامل تعطیلات یک سال را می‌دهد و `lunar: false` رفتار قبلی را برمی‌گرداند.",
-     "sub": [],
-     "packages": [
-      "react",
-      "persian",
-      "elements"
-     ]
-    },
-    {
-     "kind": "patch",
-     "text": "وب کامپوننت‌ها در Vue، Svelte و هر فریمورک دیگری با دادهٔ دیررس درست کار می‌کنند: گزینه، زبانه، ردیف یا متنی که پس از ساخته شدن عنصر اضافه، حذف یا جابه‌جا شود دیده می‌شود و انتخاب کاربر، فوکوس و منوی باز می‌ماند. رندر سرور در Nuxt و SvelteKit بدون هشدار hydration است. در Vue و Svelte ویژگی‌هایی که پیش‌فرضشان روشن است با `false` خاموش می‌شوند و بخش‌های نام‌دار Svelte (`slot=\"footer\"`) به عنصر می‌رسند.",
-     "sub": [
-      "اصلاح‌ها: اسلایدر (React و وب کامپوننت) هنگام رفتن به اسلاید دور، اسلایدهای میانی را فعال نشان نمی‌دهد و با `per-view` بیشتر از یک نقطهٔ درست را روشن می‌کند؛ دکمهٔ «اصلاح متن» و «اصلاح صفحه‌کلید» پس از عوض شدن ویژگی‌ها یک بار کار می‌کنند؛ فیلدی که با ویژگی تازه دوباره ساخته می‌شود دو تا نمی‌شود.",
-      "Angular، Solid، Preact، Lit، Alpine و React 19 هم آزموده شدند: هر ویژگی HTML حالا یک property هم هست (`[label]=\"title\"` و `min={0}` پیش‌تر نادیده گرفته می‌شد یا خطا می‌داد) و فهرستی که مرتب، جابه‌جا یا خالی می‌شود درست می‌ماند. فهرست مطالب شمارهٔ تزئینی سرتیتر را به متن نمی‌چسباند.",
-      "در React، اگر هنگام جابه‌جایی کارت در `Kanban` یا ردیف در `SortableList` دادهٔ تازه‌ای برسد، رها کردن آن را پاک نمی‌کند. `Splitter` با یک فرزند یا فرزند خالی هم خطا نمی‌دهد.",
-      "ریزه‌کاری‌ها: منوی آخر `Menubar` در گوشی از لبهٔ صفحه بیرون نمی‌زند؛ پیام فهرست خالی برای صفحه‌خوان هم خوانده می‌شود؛ `WheelPicker` روی دستگاه کند وسط حرکت، گزینهٔ میانی را انتخاب نمی‌کند؛ بازه‌های `BusinessHours` با متن درشت از کادر بیرون نمی‌زنند.",
-      "Safari: فلش چپ و راست در `Rating`، `SegmentedControl`، `RadioGroup` و نمونه‌رنگ‌ها در راست‌به‌چپ هم‌جهت چشم حرکت می‌کند؛ با بسته شدن پنجره، فوکوس به دکمه‌ای که بازش کرده برمی‌گردد؛ ردیف کشیده‌شدهٔ `ListItem` با Esc بسته می‌شود.",
-      "آزمون‌های خودتان: `Tabs`، `SegmentedControl`، `Toolbar`، نمودارها، `Textarea` و `Carousel` در jsdom که `ResizeObserver` و `matchMedia` ندارد خطا نمی‌دهند. متن خطای `AudioPlayer` در صفحهٔ باریک دکمه‌ها را بیرون نمی‌راند.",
-      "`Select` که با ماوس باز شود در Safari هم به Esc، فلش‌ها و تایپ جواب می‌دهد. پنل حرف `kashi-plate-input` در Chrome با Esc خطا نمی‌دهد و فوکوس را گم نمی‌کند. نمای بزرگ `Carousel` پس از بسته شدن فوکوس را به دکمه‌اش برمی‌گرداند.",
-      "`setLocale(\"en\")` که بعد از `import` صدا زده شود، عنصرهایی را هم که از قبل در HTML بوده‌اند انگلیسی می‌کند؛ پیش از این با زبان فارسی می‌ماندند. عنصری که کاربر در آن نوشته باشد دست نمی‌خورد.",
-      "ستون باریک (کارت، نوار کناری، گوشی ۳۲۰): `Calendar`، `Navbar`، `Pagination`، `Carousel`، `ImageCropper`، `ActivityRings` و عدد بلند `StatCard` از قاب بیرون نمی‌زنند. عدد `NumberInput` و پرش صفحه‌بندی در فرم انگلیسی هم وسط است."
-     ],
-     "packages": [
-      "react",
-      "css",
-      "elements",
-      "svelte",
-      "vue"
-     ]
-    }
-   ]
-  },
-  {
-   "version": "2.39.0",
-   "date": "2026-12-23T15:31:12Z",
-   "releaseCommit": "ab65b157",
-   "commits": [
-    {
-     "sha": "ab65b157ee4723c271675460216f7b5b3c780179",
-     "short": "ab65b157",
-     "date": "2026-12-23T15:31:12Z",
-     "author": "github-actions[bot]",
-     "subject": "chore: version packages",
-     "details": [],
-     "files": 39,
-     "added": 483,
-     "removed": 142
-    },
-    {
-     "sha": "5fb9c4d6288bb479e758b18402288efe5a2d1f37",
-     "short": "5fb9c4d6",
-     "date": "2026-12-23T18:59:52+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #143 from Sepantapouya/fix/deep-hunt",
-     "details": [
-      "Fix/deep hunt"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "f8f44fdf7f2c8c8034fc4c9c5ad7714adbb674f9",
-     "short": "f8f44fdf",
-     "date": "2026-12-23T18:35:28+03:30",
-     "author": "sepantapouya",
-     "subject": "fix: کلیک جستجو پیش از زنده شدن صفحه گم نمی‌شود؛ وابستگی‌های آسیب‌پذیر svgo و hono",
-     "details": [
-      "- آخرین کلیک روی دکمهٔ جزیره‌ای که هنوز آماده نیست پس از آماده شدنش تکرار می‌شود",
-      "- css-select 7 و css-what 8 زیر svgo، و hono 4.13.28 (هشدارهای تازهٔ npm audit)"
-     ],
-     "files": 4,
-     "added": 201,
-     "removed": 31
-    },
-    {
-     "sha": "8763bc7ca2db37366b2105d8b6886911000c3197",
-     "short": "8763bc7c",
-     "date": "2026-12-23T00:59:19+03:30",
-     "author": "sepantapouya",
-     "subject": "docs: چک قرمز تا رسیدن عکس‌های مرجع",
-     "details": [],
-     "files": 2,
-     "added": 2,
-     "removed": 2
-    },
-    {
-     "sha": "9083cb76b10056dc1a16bfb690bac4aca4528ea3",
-     "short": "9083cb76",
-     "date": "2026-12-23T00:58:58+03:30",
-     "author": "sepantapouya",
-     "subject": "ci: چک الزامی تا رسیدن عکس‌های مرجع تازه قرمز می‌ماند",
-     "details": [
-      "پیش‌تر سبز می‌شد و PR پیش از رسیدن عکس‌ها ادغام می‌شد (#141)؛",
-      "عکس‌ها به main نمی‌رسیدند و PR انتشار قرمز می‌ماند."
-     ],
-     "files": 1,
-     "added": 10,
-     "removed": 2
-    },
-    {
-     "sha": "d06fb664cbc1f024006bf4be443b6fb32b60940b",
-     "short": "d06fb664",
-     "date": "2026-12-23T00:57:05+03:30",
-     "author": "sepantapouya",
-     "subject": "feat(ci): شکار خودکار باگ هر هفته، و رفع یافته‌های اولش",
-     "details": [
-      "npm run hunt دادهٔ خراب به همهٔ کامپوننت‌های React و وب کامپوننت‌ها می‌دهد،",
-      "روی همهٔ صفحه‌ها کلیک می‌کند و نشت حافظه را می‌گیرد. هر دوشنبه در CI اجرا",
-      "می‌شود و نتیجه را در یک issue می‌نویسد. یافته‌های اجرای اول هم رفع شده‌اند."
-     ],
-     "files": 43,
-     "added": 798,
-     "removed": 43
-    },
-    {
-     "sha": "e9be786210d1f122980e889f29aaff671629eaae",
-     "short": "e9be7862",
-     "date": "2026-12-22T14:04:15Z",
-     "author": "github-actions[bot]",
-     "subject": "test(visual): Linux baselines",
-     "details": [],
-     "files": 562,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "86c24bc93b874663a5e606cb136ff4c9cd5b0473",
-     "short": "86c24bc9",
-     "date": "2026-12-22T17:30:04+03:30",
-     "author": "sepantapouya",
-     "subject": "fix: باگ‌های پیدا شده در جستجوی عمیق همهٔ لایه‌ها",
-     "details": [
-      "ورودی خراب، دادهٔ نرسیده، فرم تودرتو در ویرایشگر متن و صفحه‌بندی،",
-      "خواندن «۱۲ شب» و ممیز در فلاتر، سنجه با سقف صفر، و جستجوی سایت.",
-      "آزمون‌های دائمی برای React، وب کامپوننت، تابع‌های فارسی و فلاتر."
-     ],
-     "files": 129,
-     "added": 1048,
-     "removed": 295
-    },
-    {
-     "sha": "f9bcc390ca369225bc60c7a4e7c845aa3e19ccc0",
-     "short": "f9bcc390",
-     "date": "2026-12-22T17:03:22+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #141 from Sepantapouya/feat/mobile-essentials",
-     "details": [
-      "Feat/mobile essentials"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "1044392b3ac62266970cfc0f7c4ee1113a5ae450",
-     "short": "1044392b",
-     "date": "2026-12-22T16:25:27+03:30",
-     "author": "sepantapouya",
-     "subject": "Merge main (2.38.1) into feat/mobile-essentials; rebuild the Figma plugin",
-     "details": [],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "9f460493bfbf3a51da55933b41597f506ca9c328",
-     "short": "9f460493",
-     "date": "2026-12-22T15:22:40+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #140 from Sepantapouya/changeset-release/main",
-     "details": [
-      "نسخهٔ جدید کاشی"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "44d3c72a644e47626b26ca675ae66608fadc69fb",
-     "short": "44d3c72a",
-     "date": "2026-12-22T14:57:47+03:30",
-     "author": "sepantapouya",
-     "subject": "Fix wheel pickers shown from hidden panels, stale options, and list keyboard use; add behaviour tests",
-     "details": [
-      "Also keeps kashi-json-viewer intact when it moves in the page, and device labels apart on narrow phones."
-     ],
-     "files": 13,
-     "added": 385,
-     "removed": 19
-    },
-    {
-     "sha": "a3b37601cdd531be905bda4b6f8d09440d8c8945",
-     "short": "a3b37601",
-     "date": "2026-12-22T14:20:48+03:30",
-     "author": "sepantapouya",
-     "subject": "Merge branch 'main' of github-sepantapouya:Sepantapouya/Kashi into feat/mobile-essentials",
-     "details": [],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "0fefdb0b78249d625b2ca368c09fee38d3288c56",
-     "short": "0fefdb0b",
-     "date": "2026-12-22T14:20:44+03:30",
-     "author": "sepantapouya",
-     "subject": "Fix English device-fit pages, nested elements in WordPress, and caption tokens in the navigation bar",
-     "details": [],
-     "files": 8,
-     "added": 26,
-     "removed": 10
-    },
-    {
-     "sha": "a6ddc997c4ed8a4238cda66ca463e79edf91da98",
-     "short": "a6ddc997",
-     "date": "2026-12-22T13:42:09+03:30",
-     "author": "sepantapouya",
-     "subject": "Merge fix/first-click (with main 2.38.0) into feat/mobile-essentials",
-     "details": [],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "ba4c2b6e41f6307419485e658a59c4559bb9fb30",
-     "short": "ba4c2b6e",
-     "date": "2026-12-22T13:38:43+03:30",
-     "author": "sepantapouya",
-     "subject": "Add mobile essentials: navigation bar, list, FAB, split button, gauge, rings, wheel picker, persona, info label, link",
-     "details": [
-      "React, CSS, web components, Vue, Svelte, Flutter, Figma, VS Code and WordPress, with docs in Persian and English."
-     ],
-     "files": 329,
-     "added": 14539,
-     "removed": 183
-    }
-   ],
-   "notes": [
-    {
-     "kind": "minor",
-     "text": "کامپوننت‌های اساسی گوشی و چند کامپوننت که در مقایسه با Fluent، Apple و Material کم بودند؛ در React، CSS، وب کامپوننت، Vue، Svelte، Flutter، فیگما، VS Code و وردپرس.",
-     "sub": [
-      "`NavigationBar`: نوار پیمایش پایین با شمارنده و سه حالت متن.",
-      "`List` و `ListItem`: ردیف‌هایی که با کشیدن انگشت حذف یا بایگانی می‌شوند؛ دکمهٔ «⋯» همان کار را بدون کشیدن می‌کند.",
-      "`SplitButton` و `SubMenu`: دکمهٔ دوبخشی و زیرمنو در `DropdownMenu` و `ContextMenu`.",
-      "`Fab` و `FabMenu`: دکمهٔ شناور، با منو یا بدون آن.",
-      "`Gauge` و `ActivityRings`: گیج عقربه‌ای و حلقه‌های فعالیت؛ عددها متن هم دارند.",
-      "`WheelPicker`، `DateWheelPicker` و `TimeWheelPicker`: چرخ انتخاب، با تاریخ شمسی و ساعت.",
-      "`Persona`، `InfoLabel` و `Link`.",
-      "`Toolbar` و `Tabs`: با `overflow=\"menu\"` گزینه‌هایی که جا نمی‌شوند به «بیشتر» می‌روند.",
-      "هر صفحهٔ کامپوننت می‌گوید برای گوشی، تبلت یا دسکتاپ مناسب است؛ MCP و llms.txt هم همین را دارند.",
-      "`kashi-json-viewer`: با جابه‌جا شدن در صفحه، محتوایش دیگر نمی‌پرد.",
-      "<!-- featured: /docs/components/navigation-bar/ | نوار پیمایش و کامپوننت‌های گوشی | نوار پایین، فهرست کشیدنی، دکمهٔ شناور و چرخ تاریخ شمسی، برای وب و Flutter -->"
-     ],
-     "packages": [
-      "react",
-      "css",
-      "persian",
-      "tokens",
-      "elements",
-      "mcp",
-      "svelte",
-      "vue"
-     ]
-    },
-    {
-     "kind": "patch",
-     "text": "جستجوی عمیق باگ در همهٔ لایه‌ها: ورودی خراب، دادهٔ نرسیده، مقدار پیش از اتصال، و باز و بسته شدن پیاپی. برای رفع‌ها آزمون دائمی اضافه شده است.",
-     "sub": [
-      "**React**",
-      "`RichTextEditor` و پریدن به صفحه در `Pagination`: داخل فرم شما فرم تودرتو می‌ساختند و افزودن پیوند یا رفتن به صفحه، فرم صفحه را هم ارسال می‌کرد.",
-      "دادهٔ نرسیده (`undefined` یا `null`) یا خانهٔ `null` در فهرست، در بیش از چهل کامپوننت (نمودارها، جدول، تقویم، درخت، انتخاب‌ها، کانبان و…) دیگر صفحه را سفید نمی‌کند و فهرست خالی نشان می‌دهد.",
-      "وضعیت ناشناخته در `PaymentReceipt`، `Result` و `Alert`، فاکتور بدون خریدار، هفتهٔ ناقص `BusinessHours` و رویداد بی‌تاریخ خطا نمی‌دهند؛ `Meter` با سقف صفر «NaN» و «سقف تقریباً پر شده» نشان نمی‌دهد.",
-      "`Kanban` و `SortableList`: اگر وسط کشیدن صفحه عوض شود، شنونده‌ای نمی‌ماند و `onChange` پس از بسته شدن صدا نمی‌خورد.",
-      "خانهٔ `null` در زیرفهرست‌ها (کارت‌های `Kanban`، شاخه‌های `TreeView`، `TreeSelect` و `Cascader`، گزینه‌های `FilterBuilder`، منوهای `Menubar`، `TableOfContents` و نشانه‌های `Slider`) کنار گذاشته می‌شود.",
-      "عدد نامعتبر در `Splitter`، `Countdown`، `Scheduler`، `Meter` و `maxLength` متن «NaN» نمی‌سازد؛ ساعت‌های `Scheduler` در یک شبانه‌روز می‌مانند.",
-      "نامی که از سرور نرسیده در نمودار، گانت، تقویم رویداد، گالری و `Persona` «undefined» خوانده نمی‌شود.",
-      "**وب کامپوننت**",
-      "`kashi-data-table` ردیف `null` را کنار می‌گذارد.",
-      "مقداری که پیش از اتصال به صفحه داده می‌شود (کاری که Vue و Svelte می‌کنند) در گروه دکمه، چیپ، بازهٔ قیمت، رنگ، زمان‌بندی، پاپ‌اور و تقسیم‌کننده گم نمی‌شود.",
-      "`kashi-code-block` با `highlight-lines` خیلی بزرگ صفحه را قفل نمی‌کند و `kashi-gantt` با تاریخ `0001-01-01` ده‌ها هزار گره نمی‌سازد.",
-      "`kashi-meter` با `max=\"0\"` «۰ از ۰» نشان می‌دهد، نه «۰ از ۱۰۰».",
-      "دادهٔ `null`، تاریخ نامعتبر و عدد نامتناهی در بقیهٔ عناصر خطا نمی‌دهد.",
-      "**تابع‌های فارسی**",
-      "`parseTime`: «۱۲ شب» یعنی ۰۰:۰۰، و «۸ شب» و «۲ ظهر» درست خوانده می‌شوند.",
-      "`fixPersianText`: نشانه‌های فونت آیکون و متن‌های خیلی بلند خراب نمی‌شوند و اجرای دوباره متن را عوض نمی‌کند.",
-      "`isValidIban`: شبای کپی‌شده با نشانه‌های نامرئی پذیرفته می‌شود.",
-      "`toXlsx`: جدول دویست هزار ردیفی و نام برگهٔ نامجاز خطا نمی‌دهد.",
-      "`formatMoney` با `compact` هزارگان را جدا می‌کند: «۱٬۰۰۰ میلیارد ریال».",
-      "`fixKeyboardLayout`: متنی که با Caps Lock تایپ شده هم درست می‌شود.",
-      "**Svelte**: `bind:value` که به `undefined` برگردد، عنصر را پاک می‌کند."
-     ],
-     "packages": [
-      "react",
-      "persian",
-      "elements",
-      "mcp",
-      "svelte"
-     ]
-    }
-   ]
-  },
-  {
-   "version": "2.38.1",
-   "date": "2026-12-22T10:52:02Z",
-   "releaseCommit": "d78e2a5b",
-   "commits": [
-    {
-     "sha": "d78e2a5b328c19f0e802409e7f69927c4089fecc",
-     "short": "d78e2a5b",
-     "date": "2026-12-22T10:52:02Z",
-     "author": "github-actions[bot]",
-     "subject": "chore: version packages",
-     "details": [],
-     "files": 37,
-     "added": 211,
-     "removed": 90
-    },
-    {
-     "sha": "6575310aa22139ddf6d7429157b9c0bc46eab600",
-     "short": "6575310a",
-     "date": "2026-12-22T14:20:05+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #138 from Sepantapouya/fix/first-click",
-     "details": [
-      "Fix/first click"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "1a22ca0f770b2b9833048e85d81b08227cadf1bb",
-     "short": "1a22ca0f",
-     "date": "2026-12-22T13:33:43+03:30",
-     "author": "sepantapouya",
-     "subject": "Merge main (2.38.0) into fix/first-click",
-     "details": [],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "d162bb92dd2dcd877a9bbfb23aa1f25ab37529ca",
-     "short": "d162bb92",
-     "date": "2026-12-22T13:32:19+03:30",
-     "author": "sepantapouya",
-     "subject": "Merge main into fix/first-click",
-     "details": [
-      "Sheets no longer flash the desktop size for one frame with reduced motion."
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "8d4ef1c07d8cca172f402cf15df92576c5d0634b",
-     "short": "8d4ef1c0",
-     "date": "2026-12-22T13:20:50+03:30",
-     "author": "Sepanta Pouya",
-     "subject": "Merge pull request #139 from Sepantapouya/changeset-release/main",
-     "details": [
-      "نسخهٔ جدید کاشی"
-     ],
-     "files": 0,
-     "added": 0,
-     "removed": 0
-    },
-    {
-     "sha": "16e8522fd3a5f90e90bd562da5300bd1d2b352cd",
-     "short": "16e8522f",
-     "date": "2026-12-22T11:57:02+03:30",
-     "author": "sepantapouya",
-     "subject": "fix: month picker stops at min and max, diff viewer keeps focus when lines unfold",
-     "details": [],
-     "files": 10,
-     "added": 65,
-     "removed": 15
-    },
-    {
-     "sha": "0fc6c28c9386b4d53abfb5a7c5c97f3e1c0578d5",
-     "short": "0fc6c28c",
-     "date": "2026-12-22T11:48:32+03:30",
-     "author": "sepantapouya",
-     "subject": "fix: first click in transfer list, focus after a button disables or removes itself, yesterday across DST, null text",
-     "details": [],
-     "files": 24,
-     "added": 196,
-     "removed": 34
-    },
-    {
-     "sha": "e51b67b618a481fd23a9886b383545687868c005",
-     "short": "e51b67b6",
-     "date": "2026-12-22T11:31:11+03:30",
-     "author": "sepantapouya",
-     "subject": "fix(ci): release Flutter with hand-written Unreleased notes; share one GitHub stats request between languages",
-     "details": [],
-     "files": 3,
-     "added": 36,
-     "removed": 11
-    }
-   ],
-   "notes": [
-    {
-     "kind": "patch",
-     "text": "رفع باگ‌های دور دوم بازبینی:",
-     "sub": [
-      "`kashi-transfer-list`: اولین کلیک روی فهرست گم می‌شد و Enter بعدی مورد دیگری را منتقل می‌کرد.",
-      "فوکوس صفحه‌کلید در `BusinessHours`، `Carousel`، `SignaturePad`، `TransferList`، `ImageCropper`، `Scheduler`، `Lightbox`، `DiffViewer` و `PersianTextarea` پس از غیرفعال یا حذف شدن دکمهٔ زده‌شده در همان کامپوننت می‌ماند.",
-      "`MonthPicker`: کلید جهت‌نما از ماه بیرون از `min` و `max` رد نمی‌شود و فوکوس نمی‌پرد.",
-      "اعلان‌ها: «دیروز» در روز تغییر ساعت درست است و اعلان بی‌زمان دیگر در «امروز» نمی‌آید.",
-      "توابع `@kashi-ui/persian` مقدار `null` و `undefined` را مثل متن خالی می‌گیرند و خطا نمی‌دهند.",
-      "با «کاهش حرکت»، برگهٔ موبایل دیگر یک فریم با اندازهٔ پنجرهٔ دسکتاپ دیده نمی‌شود."
-     ],
-     "packages": [
-      "react",
-      "persian",
-      "elements"
-     ]
-    }
-   ]
-  },
   {
    "version": "2.38.0",
    "date": "2026-12-22T09:25:08Z",
