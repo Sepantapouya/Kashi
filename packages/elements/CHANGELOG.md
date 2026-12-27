@@ -1,5 +1,14 @@
 # @kashi-ui/elements
 
+## 2.41.1
+
+### Patch Changes
+
+- 08b153b: ویرایشگر متن: هر Enter در متن سادهٔ `onChange` (و `kashi-change` و `text` در وب‌کامپوننت) یک `\n` است، نه دو تا (#149)
+- @kashi-ui/bank-logos@2.41.1
+  - @kashi-ui/css@2.41.1
+  - @kashi-ui/persian@2.41.1
+
 ## 2.41.0
 
 ### Minor Changes
