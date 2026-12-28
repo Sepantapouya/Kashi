@@ -69,7 +69,7 @@ export function ToolCall({ name, tool, status = "done", input, output, error, se
     </>
   );
   return (
-    <div ref={root} className={cx("k-tool", className)} data-status={status} data-variant={variant} role="group" aria-label={M.label(name)}>
+    <div ref={root} className={cx("k-tool", className)} data-status={status} data-variant={variant} role="group" aria-label={M.label(name ?? tool ?? "").trim()}>
       <div className="k-tool__bar">
         {body ? (
           <button type="button" className="k-tool__head" aria-expanded={shown} aria-controls={shown ? `${id}-b` : undefined} onClick={() => { setInner(!shown); onOpenChange?.(!shown); }}>

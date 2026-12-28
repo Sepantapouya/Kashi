@@ -142,7 +142,7 @@ export class KashiMultiSelect extends HTMLBase {
   }
 
   private open() {
-    if (this.hasAttribute("disabled")) return;
+    if (!this.isConnected || this.hasAttribute("disabled")) return;
     this.isOpen = true;
     this.listbox.hidden = false;
     this.input.setAttribute("aria-expanded", "true");
@@ -811,7 +811,7 @@ export class KashiPlateInput extends HTMLBase {
 
   private openList() {
     const btn = this.querySelector<HTMLButtonElement>(".k-plate__letter")!;
-    if (btn.disabled || this.list) return;
+    if (!this.isConnected || btn.disabled || this.list) return;
     const id = `${this.key}-letters`;
     this.active = Math.max(0, (PLATE_LETTERS as readonly string[]).indexOf(this.plate.letter));
     const list = document.createElement("div");

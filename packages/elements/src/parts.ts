@@ -166,6 +166,7 @@ let openMove: { anchor: HTMLElement; close: (focus: boolean) => void } | null = 
 export function moveMenu(host: HTMLElement, anchor: HTMLElement, label: string, actions: () => MoveAction[]) {
   if (openMove?.anchor === anchor) return openMove.close(false);
   openMove?.close(false);
+  if (!anchor.isConnected) return;
   const ul = document.createElement("ul") as HTMLUListElement & { showPopover?: () => void };
   ul.className = "k-menu k-menu--context k-move-menu";
   ul.setAttribute("role", "menu");

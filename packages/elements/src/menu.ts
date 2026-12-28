@@ -229,7 +229,7 @@ export class KashiDropdownMenu extends HTMLBase {
 
   /** باز کردن منو و فوکوس روی اولین یا آخرین گزینه */
   show(focus: "first" | "last" = "first") {
-    if (!this.menu) return;
+    if (!this.isConnected || !this.menu) return;
     this.menu.hidden = false;
     keepInView(this.menu);
     this.trigger!.setAttribute("aria-expanded", "true");
@@ -365,7 +365,7 @@ export class KashiPopover extends HTMLBase {
   }
 
   show() {
-    if (!this.panel || this.open) return;
+    if (!this.isConnected || !this.panel || this.open) return;
     this.panel.hidden = false;
     keepInView(this.panel);
     this.trigger!.setAttribute("aria-expanded", "true");

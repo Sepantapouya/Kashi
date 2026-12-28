@@ -204,7 +204,7 @@ export class KashiCombobox extends HTMLBase {
   }
 
   private open(reset = true, at: "first" | "last" | "selected" = "selected") {
-    if (this.hasAttribute("disabled")) return;
+    if (!this.isConnected || this.hasAttribute("disabled")) return;
     this.isOpen = true;
     this.input.setAttribute("aria-expanded", "true");
     this.listbox.hidden = false;

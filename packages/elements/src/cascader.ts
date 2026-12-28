@@ -226,7 +226,7 @@ export class KashiCascader extends HTMLBase {
   }
 
   private open() {
-    if (this.hasAttribute("disabled") || this.hasAttribute("readonly")) return;
+    if (!this.isConnected || this.hasAttribute("disabled") || this.hasAttribute("readonly")) return;
     this.isOpen = true;
     this.input.setAttribute("aria-expanded", "true");
     this.popup.hidden = false;
