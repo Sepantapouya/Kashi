@@ -323,7 +323,7 @@ export class KashiListItem extends HTMLBase {
     this.style.setProperty("--_x", `${v}px`);
   }
   private reveal(open: boolean) {
-    if (!this.panel) return;
+    if (!this.panel || (open && !this.isConnected)) return;
     // تا پایان برگشتن ردیف، دکمه‌های پشتش دیده شوند
     this.setAttribute("data-settling", "");
     clearTimeout(this.timer);

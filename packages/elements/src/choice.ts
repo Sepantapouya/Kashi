@@ -422,7 +422,7 @@ export class KashiSelect extends HTMLBase {
   }
 
   private open(at?: number) {
-    if (bool(this, "disabled") || bool(this, "readonly") || !this.trigger) return;
+    if (!this.isConnected || bool(this, "disabled") || bool(this, "readonly") || !this.trigger) return;
     this.isOpen = true;
     const lb = this.listbox!;
     lb.hidden = false;

@@ -77,3 +77,30 @@ test("kashi-data-table: ردیف null کنار می‌رود و بقیهٔ جد�
   assert.equal(el.querySelectorAll("tbody tr").length, 1);
   assert.match(el.textContent, /عطاری/);
 });
+
+test("کلیکی که به عنصر برداشته‌شده می‌رسد چیزی باز نمی‌کند و شنونده جا نمی‌گذارد", async () => {
+  const live = new Set(), { addEventListener: add, removeEventListener: remove } = document;
+  document.addEventListener = function (t, f, o) { if (t === "pointerdown") live.add(f); return add.call(this, t, f, o); };
+  document.removeEventListener = function (t, f, o) { live.delete(f); return remove.call(this, t, f, o); };
+  try {
+    for (const html of [
+      "<kashi-time-picker></kashi-time-picker>", "<kashi-date-picker></kashi-date-picker>", "<kashi-date-range-picker></kashi-date-range-picker>",
+      '<kashi-select label="شهر"><option value="a">تهران</option></kashi-select>', "<kashi-notification-center></kashi-notification-center>", "<kashi-business-hours></kashi-business-hours>",
+    ]) {
+      const el = mount(html);
+      await tick();
+      const buttons = [...el.querySelectorAll("button")];
+      const start = live.size;
+      buttons.find((b) => !b.dataset.act)?.click();
+      assert.equal(live.size, start + 1, `${html} در صفحه باز می‌شود`);
+      el.remove();
+      await tick();
+      const before = live.size;
+      for (const b of buttons) b.click();
+      assert.equal(live.size, before, html);
+    }
+  } finally {
+    document.addEventListener = add;
+    document.removeEventListener = remove;
+  }
+});

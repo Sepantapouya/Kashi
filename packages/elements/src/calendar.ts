@@ -383,7 +383,7 @@ export class KashiDatePicker extends HTMLBase {
 
   /** باز کردن تقویم */
   open() {
-    if (this.pop || this.hasAttribute("disabled")) return;
+    if (!this.isConnected || this.pop || this.hasAttribute("disabled")) return;
     const wrap = this.querySelector(".k-datepicker")!;
     const box = this.querySelector<HTMLElement>(".k-input")!;
     const pop = document.createElement("div");

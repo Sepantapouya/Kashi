@@ -594,7 +594,7 @@ export class KashiNotificationCenter extends KashiNotificationList {
     else this.close(false);
   }
   show() {
-    if (!this.panel || this.open) return;
+    if (!this.isConnected || !this.panel || this.open) return;
     this.panel.hidden = false;
     keepInView(this.panel);
     this.bell.setAttribute("aria-expanded", "true");

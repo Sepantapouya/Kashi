@@ -6,7 +6,7 @@ import { Button } from "./Button.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { Money } from "./Money.js";
-import { headingTag, type HeadingLevel } from "./utils.js";
+import { finite, headingTag, type HeadingLevel } from "./utils.js";
 
 export interface ProductCardProps {
   title: string;
@@ -107,7 +107,7 @@ export function ProductCard({
           <p className="k-product__rating">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={STAR} /></svg>
             <span aria-hidden="true">{score}</span><span className="k-sr-only">{M.rating(score, n(5))}</span>
-            {!!reviews && <span className="k-product__reviews">{M.reviews(n(reviews))}</span>}
+            {!!finite(reviews) && <span className="k-product__reviews">{M.reviews(n(finite(reviews)))}</span>}
           </p>
         )}
         <div className="k-product__foot">
