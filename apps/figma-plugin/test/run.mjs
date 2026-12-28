@@ -142,7 +142,7 @@ assert.ok(kitPagesList.length > 80, `expected 80+ kit pages, got ${kitPagesList.
 // ویژگی‌های کامپوننت دکمه
 const buttonSet = findSet(full.figma, "Button");
 assert.ok(buttonSet, "Button set exists");
-assert.equal(buttonSet.children.length, 7 * 5 * 4);
+assert.equal(buttonSet.children.length, 8 * 5 * 4);
 const props = Object.keys(buttonSet.componentPropertyDefinitions).map((k) => k.split("#")[0]);
 assert.deepEqual(props.sort(), ["Icon end", "Icon start", "Label"]);
 const label = buttonSet.children[0].findOne((n) => n.name === "Label");

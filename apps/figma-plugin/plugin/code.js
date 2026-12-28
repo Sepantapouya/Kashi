@@ -2201,6 +2201,7 @@ const BTN_VARIANTS = {
   Primary: { bg: "bg-brand", hover: "bg-brand-hover", fg: "text-on-brand" },
   Secondary: { bg: "bg-elevated", overlay: true, fg: "text-secondary", hoverFg: "text-primary", border: "border-control" },
   Outline: { overlay: true, fg: "text-brand", border: "border-brand", ghost: true },
+  Ghost: { hover: "bg-brand-subtle", fg: "text-brand", ghost: true },
   Tertiary: { overlay: true, fg: "text-secondary", hoverFg: "text-primary", ghost: true },
   Link: { fg: "text-brand", link: true },
   Danger: { bg: "bg-error", hover: "bg-error-hover", fg: "text-on-error", danger: true },
@@ -2265,7 +2266,7 @@ function button({ variant = "Secondary", size = "md", state = "Default", label =
 function buildActions() {
   const root = kitPage("🔘", "Actions", "دکمه‌ها و عملیات", "دکمه با سایهٔ اسکئومورفیک و حلقهٔ فوکوس نرم به سبک Untitled UI. ارتفاع و فاصلهٔ داخلی به مجموعهٔ Kashi · Density وصل است.");
 
-  safe("Button", () => section(root, "Button · دکمه", "شش گونه، پنج اندازه و چهار حالت. متن، آیکون ابتدا و انتها از پنل ویژگی‌ها قابل تغییر است.", (h) => {
+  safe("Button", () => section(root, "Button · دکمه", "هشت گونه، پنج اندازه و چهار حالت. متن، آیکون ابتدا و انتها از پنل ویژگی‌ها قابل تغییر است.", (h) => {
     componentSet(h, "Button", {
       axes: { Variant: Object.keys(BTN_VARIANTS), Size: ["xs", "sm", "md", "lg", "xl"], State: ["Default", "Hover", "Focus", "Disabled"] },
       build: (p) => button({ variant: p.Variant, size: p.Size, state: p.State }),
@@ -3625,16 +3626,21 @@ function buildPersian() {
     });
   }));
 
-  safe("Mobile", () => section(root, "Mobile input · شمارهٔ موبایل", "+۹۸ و ۰۰۹۸ خودکار نرمال می‌شوند؛ اپراتور تشخیص داده می‌شود.", (h) => {
+  safe("Mobile", () => section(root, "Mobile input · شمارهٔ موبایل", "+۹۸ و ۰۰۹۸ خودکار نرمال می‌شوند؛ اپراتور تشخیص داده می‌شود و نشانش هنگام خطا هم می‌ماند.", (h) => {
     const ops = { "همراه اول": ["۰۹۱۲ ۳۴۵ ۶۷۸۹", "lajvard"], "ایرانسل": ["۰۹۳۵ ۱۲۳ ۴۵۶۷", "zafaran"], "رایتل": ["۰۹۲۱ ۱۲۳ ۴۵۶۷", "anar"] };
     componentSet(h, "Mobile input", {
-      axes: { Operator: ["Empty", ...Object.keys(ops)] },
+      axes: { Operator: ["Empty", ...Object.keys(ops)], State: ["Default", "Invalid"] },
+      renamed: (n) => (n.includes("State=") ? n : `${n}, State=Default`),
       build: (p) => {
         const op = ops[p.Operator];
+        const bad = p.State === "Invalid";
         return field({
           label: "شمارهٔ موبایل",
+          error: !bad ? undefined : op ? "شماره موبایل معتبر نیست." : "شمارهٔ موبایل را وارد کنید.",
           control: inputBox({
-            text: op ? op[0] : "", placeholder: "۰۹۱۲ ۰۰۰ ۰۰۰۰", ltr: true, iconStart: "phone",
+            state: bad ? "Error" : "Default",
+            // نامعتبر: شمارهٔ نیمه‌کاره؛ اپراتور از همان چهار رقم اول معلوم است
+            text: op ? (bad ? op[0].slice(0, 8) : op[0]) : "", placeholder: "۰۹۱۲ ۰۰۰ ۰۰۰۰", ltr: true, iconStart: "phone",
             end: op ? [F({ name: "Operator", dir: "H", px: 8, h: 22, cross: "center", radius: "radius/full", fill: `${op[1]}/500`, fillOpacity: 0.16 }, [T(p.Operator, { style: "Text xs/Semibold", color: `${op[1]}/300` })])] : [],
           }),
         });

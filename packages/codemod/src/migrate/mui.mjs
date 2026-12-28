@@ -11,7 +11,7 @@ export { MUI_SOURCES, muiMatch } from "./sources.mjs";
 const BUTTON_VARIANT = {
   contained: { primary: "primary", inherit: "secondary", secondary: "secondary", error: "danger" },
   outlined: { primary: "outline", inherit: "secondary", secondary: "secondary", error: "danger-secondary" },
-  text: { primary: "tertiary", inherit: "tertiary", secondary: "tertiary", error: "danger-secondary" },
+  text: { primary: "ghost", inherit: "tertiary", secondary: "tertiary", error: "danger-secondary" },
 };
 const RIPPLE = { disableRipple: null, disableFocusRipple: null, disableTouchRipple: null, centerRipple: null, focusRipple: null, TouchRippleProps: null, touchRippleRef: null, disableElevation: null, focusVisibleClassName: null };
 

@@ -4,7 +4,7 @@ import '../theme.dart';
 import '../tokens.g.dart';
 
 /// `.k-btn--*`
-enum KashiButtonVariant { primary, secondary, tertiary, link, danger, dangerSecondary }
+enum KashiButtonVariant { primary, secondary, tertiary, link, danger, dangerSecondary, ghost }
 
 /// `.k-btn--xs … --xl`
 enum KashiButtonSize { xs, sm, md, lg, xl }
@@ -60,6 +60,7 @@ class _KashiButtonState extends State<KashiButton> {
       KashiButtonVariant.primary => (k.bgBrand, k.bgBrandHover, k.textOnBrand, k.textOnBrand, Colors.transparent, k.ringBrand),
       KashiButtonVariant.secondary => (k.bgElevated, Color.lerp(k.bgElevated, k.textPrimary, 0.05)!, k.textSecondary, k.textPrimary, k.borderControl, k.ringBrand),
       KashiButtonVariant.tertiary => (Colors.transparent, k.bgHover, k.textSecondary, k.textPrimary, Colors.transparent, k.ringBrand),
+      KashiButtonVariant.ghost => (k.bgBrandSubtle.withValues(alpha: 0), k.bgBrandSubtle, k.textBrand, k.textBrand, Colors.transparent, k.ringBrand),
       KashiButtonVariant.link => (Colors.transparent, Colors.transparent, k.textBrand, k.textBrand, Colors.transparent, k.ringBrand),
       KashiButtonVariant.danger => (k.bgError, k.bgErrorHover, k.textOnError, k.textOnError, Colors.transparent, k.ringError),
       KashiButtonVariant.dangerSecondary => (k.bgErrorSubtle, Color.lerp(k.bgErrorSubtle, k.textError, 0.1)!, k.textError, k.textError, Colors.transparent, k.ringError),

@@ -1,6 +1,6 @@
 /* دکمه — به سبک Untitled UI: سایهٔ اسکئومورفیک و حلقهٔ فوکوس نرم
  * <button class="k-btn k-btn--primary k-btn--md">ثبت</button>
- * گونه‌ها: primary | secondary | tertiary | link | danger | danger-secondary
+ * گونه‌ها: primary | secondary | outline | ghost | tertiary | link | danger | danger-secondary
  * اندازه‌ها: xs | sm | md | lg | xl — شکل: k-btn--pill | k-btn--square — حالت‌ها: disabled، aria-disabled، aria-busy="true"
  *
  * متغیرهای قابل‌بازنویسی (روی :root یا هر والدی):
@@ -97,6 +97,21 @@
   --_fg: var(--k-text-brand);
   --_fg-hover: var(--k-text-brand);
   --_border: var(--k-border-brand);
+}
+/* بی‌حاشیه و بی‌زمینه با متن رنگ برند؛ اقدام فرعی ولی مهم‌تر از tertiary («افزودن ردیف»، «ارسال دوباره») */
+.k-btn--ghost {
+  --_bg: transparent;
+  --_bg-hover: var(--k-bg-brand-subtle);
+  --_fg: var(--k-text-brand);
+  --_fg-hover: var(--k-text-brand);
+  --_border: transparent;
+}
+/* غیرفعالش هم بی‌زمینه می‌ماند، وگرنه از حالت فعال سنگین‌تر دیده می‌شد */
+.k-btn.k-btn--ghost:is(:disabled, [aria-disabled="true"]):not([aria-busy="true"]) {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_fg-hover: var(--k-text-quaternary);
+  --_border: transparent;
 }
 .k-btn--tertiary {
   --_bg: transparent;

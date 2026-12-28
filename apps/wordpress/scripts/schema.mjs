@@ -589,6 +589,7 @@ circular=Circular|حلقه‌ای
 primary=Primary|اصلی
 secondary=Secondary|دومی
 tertiary=Text only|فقط متن
+ghost=Text only, brand color|فقط متن، رنگ برند
 link=Link|پیوند
 danger-secondary=Danger, light|خطر، ملایم
 square=Square|مربع

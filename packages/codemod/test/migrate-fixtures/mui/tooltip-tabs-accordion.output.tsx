@@ -7,7 +7,7 @@ export function Panels() {
   return (
     <>
       <Tooltip content="ذخیره در پیش‌نویس" placement="bottom">
-        <Button variant="tertiary">پیش‌نویس</Button>
+        <Button variant="ghost">پیش‌نویس</Button>
       </Tooltip>
       {/* TODO(kashi-migrate): <Tabs> تبدیل نشد: Tab بدون value (اندیس عددی MUI)؛ Tab کاشی value رشته‌ای لازم دارد */}
       <Tabs value={tab} onChange={(e, v) => setTab(v)} aria-label="گزارش‌ها">

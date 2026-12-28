@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { mount } from "./setup.mjs";
 
 test("kashi-button: دکمهٔ واقعی، loading، تبدیل به پیوند و ارسال فرم", () => {
+  assert.match(mount('<kashi-button variant="ghost">افزودن ردیف</kashi-button>').innerHTML, /class="k-btn k-btn--ghost"/);
   const b = mount('<kashi-button variant="primary" size="lg">ذخیره</kashi-button>');
   const btn = b.querySelector("button");
   assert.equal(btn.className, "k-btn k-btn--primary k-btn--lg");

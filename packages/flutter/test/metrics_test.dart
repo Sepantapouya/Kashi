@@ -43,6 +43,25 @@ void main() {
     expect(tester.getSize(find.byType(FilledButton)).height, KashiControl.heightMd);
   });
 
+  testWidgets('KashiButton ghost is brand text with no fill or border, like .k-btn--ghost', (tester) async {
+    await tester.pumpWidget(app(Row(children: [KashiButton(variant: KashiButtonVariant.ghost, label: 'افزودن ردیف', onPressed: () {})])));
+    final k = tester.element(find.byType(KashiButton)).kashi;
+    expect(tester.widget<Text>(find.text('افزودن ردیف')).style!.color, k.textBrand);
+    final box = tester.widget<AnimatedContainer>(find.descendant(of: find.byType(KashiButton), matching: find.byType(AnimatedContainer))).decoration! as BoxDecoration;
+    expect(box.color!.a, 0);
+    expect((box.border! as Border).top.color.a, 0);
+    expect(tester.getSize(find.byType(KashiButton)).height, KashiControl.heightMd);
+  });
+
+  testWidgets('the operator stays next to a mobile number that is not valid', (tester) async {
+    await tester.pumpWidget(app(const MobileField()));
+    await tester.enterText(find.byType(TextField), '0912345');
+    FocusManager.instance.primaryFocus?.unfocus();
+    await tester.pumpAndSettle();
+    expect(find.text(KashiStrings.of(tester.element(find.byType(MobileField))).badMobile), findsOneWidget);
+    expect(find.text('همراه اول'), findsOneWidget);
+  });
+
   testWidgets('calendar is 294 wide with a 32px weekday row, even in a wide parent', (tester) async {
     await tester.pumpWidget(app(JalaliCalendar(selected: toGregorian(1404, 1, 10))));
     expect(tester.getSize(find.byType(Table)).width, moreOrLessEquals(JalaliCalendar.width));

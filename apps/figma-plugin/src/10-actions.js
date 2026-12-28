@@ -5,6 +5,7 @@ const BTN_VARIANTS = {
   Primary: { bg: "bg-brand", hover: "bg-brand-hover", fg: "text-on-brand" },
   Secondary: { bg: "bg-elevated", overlay: true, fg: "text-secondary", hoverFg: "text-primary", border: "border-control" },
   Outline: { overlay: true, fg: "text-brand", border: "border-brand", ghost: true },
+  Ghost: { hover: "bg-brand-subtle", fg: "text-brand", ghost: true },
   Tertiary: { overlay: true, fg: "text-secondary", hoverFg: "text-primary", ghost: true },
   Link: { fg: "text-brand", link: true },
   Danger: { bg: "bg-error", hover: "bg-error-hover", fg: "text-on-error", danger: true },
@@ -69,7 +70,7 @@ function button({ variant = "Secondary", size = "md", state = "Default", label =
 function buildActions() {
   const root = kitPage("🔘", "Actions", "دکمه‌ها و عملیات", "دکمه با سایهٔ اسکئومورفیک و حلقهٔ فوکوس نرم به سبک Untitled UI. ارتفاع و فاصلهٔ داخلی به مجموعهٔ Kashi · Density وصل است.");
 
-  safe("Button", () => section(root, "Button · دکمه", "شش گونه، پنج اندازه و چهار حالت. متن، آیکون ابتدا و انتها از پنل ویژگی‌ها قابل تغییر است.", (h) => {
+  safe("Button", () => section(root, "Button · دکمه", "هشت گونه، پنج اندازه و چهار حالت. متن، آیکون ابتدا و انتها از پنل ویژگی‌ها قابل تغییر است.", (h) => {
     componentSet(h, "Button", {
       axes: { Variant: Object.keys(BTN_VARIANTS), Size: ["xs", "sm", "md", "lg", "xl"], State: ["Default", "Hover", "Focus", "Disabled"] },
       build: (p) => button({ variant: p.Variant, size: p.Size, state: p.State }),

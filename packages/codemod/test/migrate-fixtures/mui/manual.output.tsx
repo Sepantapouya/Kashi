@@ -17,7 +17,7 @@ export function Legacy() {
       <Title>قدیمی</Title>
       {/* TODO(kashi-migrate): <Snackbar> معادل خودکار ندارد. اعلان موقت در کاشی دستوری است: یک بار <Toaster /> در ریشه و هر جا لازم است toast({ title, tone }) را صدا بزنید؛ state باز و بسته لازم نیست. */}
       <Snackbar open message="ذخیره شد" autoHideDuration={3000} />
-      <Button onClick={(e) => setAnchor(e.currentTarget)} variant="tertiary">منو</Button>
+      <Button onClick={(e) => setAnchor(e.currentTarget)} variant="ghost">منو</Button>
       {/* TODO(kashi-migrate): <Menu> معادل خودکار ندارد. منوی کاشی DropdownMenu است با trigger={<Button>…</Button>} و MenuItem با onSelect؛ anchorEl و state باز بودن لازم نیست. */}
       <Menu anchorEl={anchor} open={!!anchor} onClose={() => setAnchor(null)}>
         <MenuItem onClick={() => setAnchor(null)}>خروج</MenuItem>
