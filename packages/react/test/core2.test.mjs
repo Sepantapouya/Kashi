@@ -81,6 +81,12 @@ test("Tabs: نقش‌ها، اتصال زبانه و پنل، فقط زبانه�
   assert.match(html, /role="tabpanel" id="[^"]+-panel-b" aria-labelledby="[^"]+-tab-b" hidden=""/);
 });
 
+test("Dialog: alertdialog فقط با role", () => {
+  const html = (p) => render(h(K.Dialog, { open: false, onOpenChange() {}, title: "حذف پروژه", ...p }));
+  assert.match(html({ role: "alertdialog" }), /^<dialog[^>]*role="alertdialog"/);
+  assert.doesNotMatch(html({}), /role=/);
+});
+
 test("Dialog: عنوان و توضیح متصل، دکمهٔ بستن نام دارد", () => {
   const html = render(h(K.Dialog, { open: false, onOpenChange() {}, title: "حذف پروژه", description: "قابل بازگشت نیست." }, "متن"));
   assert.match(html, /<dialog data-placement="center" class="k-dialog" aria-labelledby="([^"]+)-title" aria-describedby="\1-desc">/);

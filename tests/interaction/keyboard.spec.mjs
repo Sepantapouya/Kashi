@@ -216,3 +216,19 @@ test("scheduler: فوکوس گردشی خانه‌ها و Enter رویداد م�
   await page.keyboard.press("Enter");
   await expect(page.locator("#scheduler-value")).toHaveText("8-8:30");
 });
+
+test("alertdialog: فوکوس روی انصراف، پس‌زمینه نمی‌بندد و Esc می‌بندد", async ({ page }) => {
+  await page.locator("#alert-trigger").click();
+  const dialog = page.getByRole("alertdialog", { name: "پروژه حذف شود؟" });
+  await expect(dialog.getByRole("button", { name: "انصراف" })).toBeFocused();
+  await page.mouse.click(5, 5);
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(page.locator("#alert-trigger")).toBeFocused();
+});
+
+test("دیالوگ با initialFocus: فوکوس روی فیلد", async ({ page }) => {
+  await page.locator("#focus-trigger").click();
+  await expect(page.getByRole("dialog", { name: "تغییر نام" }).getByLabel("نام تازه")).toBeFocused();
+});
