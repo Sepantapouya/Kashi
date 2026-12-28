@@ -209,6 +209,12 @@ function jalaliGrid({ range, selected = 6, w = 300, bare } = {}) {
   ]);
 }
 
+// k-tree__box: چک‌باکس گره در نمای درختی و انتخاب درختی
+const treeBox = (state) => F({ name: "Checkbox", dir: "H", w: 16, h: 16, align: "center", cross: "center", radius: "radius/checkbox", fill: state ? "bg-brand" : "bg-elevated", stroke: state ? "bg-brand" : "border-input" }, [
+  state === "on" && I("check", 12, "text-on-brand"),
+  state === "mixed" && R({ w: 9, h: 2, radius: 1, fill: "text-on-brand", name: "Dash" }),
+]);
+
 function buildForms() {
   const root = kitPage("📝", "Forms", "فرم‌ها", "فیلدها با برچسب، راهنما و پیام خطا؛ حاشیهٔ فیلدها کنتراست ۳:۱ دارد (WCAG 1.4.11) و حلقهٔ فوکوس همیشه دیده می‌شود.");
 
@@ -347,10 +353,6 @@ function buildForms() {
   }));
 
   safe("TreeSelect", () => section(root, "Tree select · انتخاب درختی", "درخت در فهرست بازشو؛ تک‌انتخابی یا چندتایی با چک‌باکس والد و فرزند (نیمه‌تیک).", (h) => {
-    const box = (state) => F({ name: "Checkbox", dir: "H", w: 16, h: 16, align: "center", cross: "center", radius: "radius/checkbox", fill: state ? "bg-brand" : "bg-elevated", stroke: state ? "bg-brand" : "border-input" }, [
-      state === "on" && I("check", 12, "text-on-brand"),
-      state === "mixed" && R({ w: 9, h: 2, radius: 1, fill: "text-on-brand", name: "Dash" }),
-    ]);
     componentSet(h, "Tree select", {
       axes: { Mode: ["Single", "Multiple"], State: ["Default", "Open"] },
       build: (p) => {
@@ -368,7 +370,7 @@ function buildForms() {
             // k-tree__row: ارتفاع ۳۶ و تورفتگی هر سطح ۲۰
             F({ name: "Node", dir: "H", gap: "space/1.5", h: 36, ps: 8 + lvl * 20, pe: 8, w: "fill", cross: "center", radius: "radius/md", fill: sel ? "bg-brand-subtle" : undefined }, [
               F({ name: "Toggle", dir: "H", w: 20, h: 20, align: "center", cross: "center" }, [openNode ? I("chevron-down", 16, "text-tertiary") : closed ? I("chevron-left", 16, "text-tertiary") : null]),
-              multi && box(st),
+              multi && treeBox(st),
               T(label, { style: "Text sm/Medium", color: sel ? "text-brand" : "text-secondary", name: "Label" }),
             ]))));
         }

@@ -1,5 +1,6 @@
 /* درخت (Tree view) — الگوی Tree در WAI-ARIA
  * <ul role="tree" class="k-tree"><li role="treeitem" aria-expanded="true" class="k-tree__item">…<ul role="group">…</ul></li></ul>
+ * تیک‌زدنی: k-tree__box در ردیف و aria-checked روی treeitem (true | false | mixed)
  */
 .k-tree, .k-tree [role="group"] { margin: 0; padding: 0; list-style: none; }
 /* درون grid یا flex تا عرض ظرف کوچک می‌شود و نام بلند با «…» کوتاه می‌شود؛ پیش‌تر کمینهٔ عرض، طول کامل نام بود و صفحه اسکرول افقی می‌خورد */
@@ -35,7 +36,25 @@
 .k-tree__label { flex: 1; min-inline-size: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .k-tree__meta { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
 .k-tree__item[aria-disabled="true"] > .k-tree__row { color: var(--k-text-quaternary); cursor: not-allowed; }
+.k-tree__item[aria-disabled="true"] > .k-tree__row .k-tree__box { opacity: 0.5; }
+/* چک‌باکس گره؛ انتخاب از درخت (TreeSelect) هم از همین استفاده می‌کند */
+:is(.k-tree__box, .k-tree-select__box) {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+  border: 1px solid var(--k-border-input);
+  border-radius: calc(0.3125rem * var(--k-radius-factor));
+  background: var(--k-bg-elevated);
+  color: var(--k-text-on-brand);
+  transition: background-color var(--k-duration-fast), border-color var(--k-duration-fast);
+}
+:is(.k-tree__box, .k-tree-select__box) svg { inline-size: 0.8rem; block-size: 0.8rem; }
+.k-tree__item:is([aria-checked="true"], [aria-checked="mixed"]) > .k-tree__row :is(.k-tree__box, .k-tree-select__box) { border-color: var(--k-bg-brand); background: var(--k-bg-brand); }
+@media (prefers-reduced-motion: reduce) { :is(.k-tree__box, .k-tree-select__box) { transition: none; } }
 @media (forced-colors: active) {
+  .k-tree__item:is([aria-checked="true"], [aria-checked="mixed"]) > .k-tree__row :is(.k-tree__box, .k-tree-select__box) { background: Highlight; border-color: Highlight; forced-color-adjust: none; }
   .k-tree__item[aria-selected="true"] > .k-tree__row { outline: 2px solid Highlight; }
   /* فوکوس جدا از انتخاب: حاشیهٔ خط‌چین بیرونی */
   .k-tree__item:focus-visible > .k-tree__row { outline: 2px dashed CanvasText; outline-offset: 2px; }

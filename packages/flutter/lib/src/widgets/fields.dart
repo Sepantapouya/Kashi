@@ -81,6 +81,7 @@ class KashiStrings {
   String get closeBanner => en ? 'Dismiss announcement' : 'بستن اطلاعیه';
   String get expandSheet => en ? 'Expand sheet' : 'باز کردن کامل برگه';
   String get collapseSheet => en ? 'Collapse sheet' : 'کوچک کردن برگه';
+  String get avatarUnknown => en ? 'User' : 'کاربر';
   String avatarMore(String n) => en ? '$n more' : '$n نفر دیگر';
   String get online => en ? 'Online' : 'آنلاین';
   String get offline => en ? 'Offline' : 'آفلاین';

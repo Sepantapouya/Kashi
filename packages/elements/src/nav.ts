@@ -1,6 +1,7 @@
 import { normalizePersian, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, HTMLBase, msg, num, uid, showModal, openerOf } from "./base.js";
 import { closeMoveMenu, moveMenu, numAttr, toList, said } from "./parts.js";
+import { checkMark, checkState, checkedLeaves, checkedValue, toggleLeaves } from "./tree-core.js";
 
 const search = (s: string) => normalizePersian(s, { digits: "latin" }).toLowerCase();
 const items = (menu: Element) => [...menu.querySelectorAll<HTMLElement>('[role^="menuitem"]:not([aria-disabled="true"])')];
@@ -640,19 +641,27 @@ export interface TreeNode {
   label: string;
   meta?: string;
   disabled?: boolean;
+  /** زیرشاخه ندارد، حتی با loadChildren */
+  isLeaf?: boolean;
   children?: TreeNode[];
 }
 
 /**
  * نمای درختی با الگوی Tree در WAI-ARIA. ساختار از یک فهرست تودرتوی معمولی (<ul><li data-id>…<ul>…</ul></li></ul>)
  * یا element.items؛ ↑↓ حرکت، جهت داخل باز کردن (در RTL فلش چپ)، Enter انتخاب.
+ * با checkable کنار هر گره چک‌باکس با حالت نیمه‌تیک والد؛ checked شناسه‌ها با کاما، check-strategy: child | parent | all.
+ * زیرشاخه‌های تنبل با element.loadChildren = async (node) => [...].
  */
 export class KashiTreeView extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["label", "selected", "expanded"];
+  static observedAttributes = ["label", "selected", "expanded", "checkable", "checked", "check-strategy"];
   private nodes: TreeNode[] | null = null;
   private open = new Set<string>();
   private sel: string | null = null;
+  private vals: string[] | null = null;
+  private loaded: Record<string, TreeNode[]> = {};
+  private busy = new Set<string>();
+  private loader: ((node: TreeNode) => Promise<TreeNode[]>) | null = null;
   private focusId: string | null = null;
   private built = false;
 
@@ -665,7 +674,8 @@ export class KashiTreeView extends HTMLBase {
       }
       if (!this.built) {
         this.sel = this.getAttribute("selected");
-        for (const id of (this.getAttribute("expanded") ?? "").split(/[,،]/).map((s) => s.trim()).filter(Boolean)) this.open.add(id);
+        this.vals ??= this.ids("checked");
+        for (const id of this.ids("expanded")) this.open.add(id);
         this.built = true;
       }
       this.render();
@@ -674,20 +684,44 @@ export class KashiTreeView extends HTMLBase {
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
     if (!this.built || old === next) return;
     if (name === "selected") this.sel = next;
-    if (name === "expanded") this.open = new Set((next ?? "").split(/[,،]/).map((s) => s.trim()).filter(Boolean));
+    if (name === "expanded") this.open = new Set(this.ids("expanded"));
+    if (name === "checked") this.vals = this.ids("checked");
     this.render();
   }
 
+  private ids(attr: string) {
+    return (this.getAttribute(attr) ?? "").split(/[,،]/).map((s) => s.trim()).filter(Boolean);
+  }
   get items(): TreeNode[] {
     return this.nodes ?? [];
   }
   set items(v: TreeNode[]) {
     this.nodes = toList(v);
+    this.loaded = {};
     if (this.built) this.render();
   }
-  /** شناسهٔ گرهٔ انتخاب‌شده */
-  get value() {
-    return this.sel ?? "";
+  /** شناسهٔ گرهٔ انتخاب‌شده؛ با checkable آرایهٔ گره‌های تیک‌خورده */
+  get value(): string | string[] {
+    return bool(this, "checkable") ? this.checked : (this.sel ?? "");
+  }
+  get checked(): string[] {
+    return [...(this.vals ?? [])];
+  }
+  set checked(v: string[]) {
+    this.vals = toList(v);
+    if (this.built) this.render();
+  }
+  /** بارگذاری زیرشاخه‌ها هنگام باز شدن: async (node) => [...] */
+  get loadChildren() {
+    return this.loader;
+  }
+  set loadChildren(fn: ((node: TreeNode) => Promise<TreeNode[]>) | null) {
+    this.loader = typeof fn === "function" ? fn : null;
+    if (this.built) this.render();
+  }
+  private kids = (n: TreeNode): TreeNode[] | undefined => (n.children?.length ? n.children : this.loaded[n.id]);
+  private branch(n: TreeNode) {
+    return !n.isLeaf && (!!this.kids(n)?.length || (!!this.loader && !n.children && !(n.id in this.loaded)));
   }
 
   private parse(ul: Element): TreeNode[] {
@@ -695,7 +729,7 @@ export class KashiTreeView extends HTMLBase {
       const sub = li.querySelector(":scope > ul");
       const label = [...li.childNodes].filter((n) => n !== sub).map(said).join("").trim();
       const el = li as HTMLElement;
-      return { id: el.dataset.id ?? `${label}-${i}`, label, meta: el.dataset.meta, disabled: el.hasAttribute("data-disabled"), children: sub ? this.parse(sub) : undefined };
+      return { id: el.dataset.id ?? `${label}-${i}`, label, meta: el.dataset.meta, disabled: el.hasAttribute("data-disabled"), isLeaf: el.hasAttribute("data-leaf") || undefined, children: sub ? this.parse(sub) : undefined };
     });
   }
 
@@ -704,7 +738,8 @@ export class KashiTreeView extends HTMLBase {
     const walk = (ns: TreeNode[], parent: string | null) => {
       for (const n of ns) {
         out.push({ node: n, parent });
-        if (n.children?.length && this.open.has(n.id)) walk(n.children, n.id);
+        const c = this.kids(n);
+        if (c?.length && this.open.has(n.id)) walk(c, n.id);
       }
     };
     walk(this.items, null);
@@ -714,21 +749,27 @@ export class KashiTreeView extends HTMLBase {
   private render(focus = false) {
     const vis = this.visible();
     const current = this.focusId && vis.some((v) => v.node.id === this.focusId) ? this.focusId : this.sel && vis.some((v) => v.node.id === this.sel) ? this.sel : vis[0]?.node.id;
+    const leaves = bool(this, "checkable") ? checkedLeaves(this.items, this.vals ?? [], this.kids) : null;
     const html = (ns: TreeNode[], level: number): string => ns.map((n) => {
-      const kids = !!n.children?.length;
+      const kids = this.branch(n);
       const open = this.open.has(n.id);
-      return `<li role="treeitem" data-id="${esc(n.id)}" class="k-tree__item" aria-level="${level}"${kids ? ` aria-expanded="${open}"` : ""} aria-selected="${this.sel === n.id}"${n.disabled ? ' aria-disabled="true"' : ""} tabindex="${current === n.id ? 0 : -1}"><div class="k-tree__row">${kids ? `<span class="k-tree__toggle" aria-hidden="true">${CHEVRON}</span>` : '<span class="k-tree__spacer"></span>'}<span class="k-tree__label">${esc(n.label)}</span>${n.meta ? `<span class="k-tree__meta">${esc(n.meta)}</span>` : ""}</div>${kids && open ? `<ul role="group">${html(n.children!, level + 1)}</ul>` : ""}</li>`;
+      const busy = this.busy.has(n.id);
+      const st = leaves ? checkState(n, leaves, this.kids) : false;
+      return `<li role="treeitem" data-id="${esc(n.id)}" class="k-tree__item" aria-level="${level}"${kids ? ` aria-expanded="${open}"` : ""}${leaves ? ` aria-checked="${st}"` : ` aria-selected="${this.sel === n.id}"`}${busy ? ' aria-busy="true"' : ""}${n.disabled ? ' aria-disabled="true"' : ""} tabindex="${current === n.id ? 0 : -1}"><div class="k-tree__row">${kids ? `<span class="k-tree__toggle" aria-hidden="true">${CHEVRON}</span>` : '<span class="k-tree__spacer"></span>'}${busy ? '<span class="k-spinner k-spinner--sm" aria-hidden="true"></span>' : ""}${leaves ? `<span class="k-tree__box" aria-hidden="true">${checkMark(st)}</span>` : ""}<span class="k-tree__label">${esc(n.label)}</span>${n.meta ? `<span class="k-tree__meta">${esc(n.meta)}</span>` : ""}</div>${kids && open && this.kids(n)?.length ? `<ul role="group">${html(this.kids(n)!, level + 1)}</ul>` : ""}</li>`;
     }).join("");
-    this.innerHTML = `<ul role="tree" class="k-tree"${this.getAttribute("label") ? ` aria-label="${esc(this.getAttribute("label"))}"` : ""}>${html(this.items, 1)}</ul>`;
+    this.innerHTML = `<ul role="tree" class="k-tree"${leaves ? ' aria-multiselectable="true"' : ""}${this.getAttribute("label") ? ` aria-label="${esc(this.getAttribute("label"))}"` : ""}>${html(this.items, 1)}</ul>`;
     const tree = this.querySelector<HTMLElement>("ul")!;
     tree.addEventListener("click", (e) => {
       const li = (e.target as Element).closest<HTMLElement>('[role="treeitem"]');
       if (!li || !(e.target as Element).closest(".k-tree__row")) return;
       const node = this.find(li.dataset.id!);
       if (!node) return;
-      if (node.children?.length) this.toggle(node.id);
       this.focusId = node.id;
-      this.choose(node);
+      // با چک‌باکس، ردیف تیک می‌زند و فقط فلش باز و بسته می‌کند
+      const arrow = !!leaves && !!(e.target as Element).closest(".k-tree__toggle");
+      if (this.branch(node) && (arrow || !leaves)) this.toggle(node);
+      if (arrow) this.render(true);
+      else this.choose(node);
     });
     tree.addEventListener("keydown", (e) => this.onKey(e));
     if (focus && current) [...this.querySelectorAll<HTMLElement>("[data-id]")].find((el) => el.dataset.id === current)?.focus();
@@ -737,18 +778,40 @@ export class KashiTreeView extends HTMLBase {
   private find(id: string, ns = this.items): TreeNode | null {
     for (const n of ns) {
       if (n.id === id) return n;
-      const hit = n.children && this.find(id, n.children);
+      const c = this.kids(n);
+      const hit = c && this.find(id, c);
       if (hit) return hit;
     }
     return null;
   }
-  private toggle(id: string, open = !this.open.has(id)) {
-    if (open) this.open.add(id);
-    else this.open.delete(id);
+  private toggle(n: TreeNode, open = !this.open.has(n.id)) {
+    if (open) this.open.add(n.id);
+    else this.open.delete(n.id);
     emit(this, "kashi-expand", { expanded: [...this.open] });
+    if (open) void this.load(n);
+  }
+  private async load(n: TreeNode) {
+    if (!this.loader || this.kids(n) || n.children || this.busy.has(n.id)) return;
+    this.busy.add(n.id);
+    const from = this.loaded;
+    try {
+      const list = toList<TreeNode>(await this.loader(n));
+      // اگر در این بین items عوض شده، این پاسخ مال درخت قبلی است
+      if (from === this.loaded) from[n.id] = list;
+    } catch {
+      this.open.delete(n.id);
+      emit(this, "kashi-load-error", { node: n });
+    }
+    this.busy.delete(n.id);
+    if (this.isConnected) this.render(this.contains(document.activeElement));
   }
   private choose(n: TreeNode) {
-    if (!n.disabled) {
+    if (!n.disabled && bool(this, "checkable")) {
+      const leaves = checkedLeaves(this.items, this.vals ?? [], this.kids);
+      toggleLeaves(n, leaves, this.kids);
+      this.vals = checkedValue(this.items, leaves, this.getAttribute("check-strategy"), this.kids);
+      emit(this, "kashi-change", { value: this.checked, nodes: this.vals.map((id) => this.find(id)) });
+    } else if (!n.disabled) {
       this.sel = n.id;
       emit(this, "kashi-change", { value: n.id, node: n });
     }
@@ -762,7 +825,7 @@ export class KashiTreeView extends HTMLBase {
     const v = vis[i];
     if (!v) return;
     const rtl = getComputedStyle(this).direction === "rtl";
-    const kids = !!v.node.children?.length;
+    const kids = this.branch(v.node);
     const open = this.open.has(v.node.id);
     const focus = (id: string) => {
       this.focusId = id;
@@ -774,12 +837,12 @@ export class KashiTreeView extends HTMLBase {
     else if (e.key === "End") focus(vis[vis.length - 1].node.id);
     else if (e.key === (rtl ? "ArrowLeft" : "ArrowRight")) {
       if (kids && !open) {
-        this.toggle(v.node.id, true);
+        this.toggle(v.node, true);
         focus(v.node.id);
-      } else if (kids) focus(v.node.children![0].id);
+      } else if (this.kids(v.node)?.length) focus(this.kids(v.node)![0].id);
     } else if (e.key === (rtl ? "ArrowRight" : "ArrowLeft")) {
       if (kids && open) {
-        this.toggle(v.node.id, false);
+        this.toggle(v.node, false);
         focus(v.node.id);
       } else if (v.parent) focus(v.parent);
     } else if (e.key === "Enter" || e.key === " ") {
@@ -924,8 +987,10 @@ export class KashiTour extends HTMLBase {
  */
 export class KashiSplitter extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["size", "min", "max", "orientation", "label", "height"];
+  static observedAttributes = ["size", "min", "max", "orientation", "label", "height", "collapsible"];
   private current = 40;
+  /** آخرین اندازهٔ باز، برای برگشتن پس از بستن */
+  private last = 40;
   private built = false;
   /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
   private given: number | null = null;
@@ -935,14 +1000,14 @@ export class KashiSplitter extends HTMLBase {
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected || this.built) return;
-      this.current = this.num("size", 40);
+      this.last = this.current = this.num("size", 40);
       if (this.given !== null) this.set(this.given, false);
       this.build();
     });
   }
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
     if (!this.built || old === next) return;
-    if (name === "size") this.set(Number(next) || 40, false);
+    if (name === "size") this.set(this.num("size", 40), false);
     else this.decorate();
   }
   /** اندازهٔ پنل اول به درصد */
@@ -956,6 +1021,27 @@ export class KashiSplitter extends HTMLBase {
   private num(a: string, d: number) {
     const v = Number(this.getAttribute(a));
     return Number.isFinite(v) && this.getAttribute(a) !== null ? v : d;
+  }
+  /** پنلی که بسته می‌شود: "" و start پنل اول، end پنل دوم؛ null یعنی هیچ‌کدام */
+  private get edge(): 0 | 100 | null {
+    return !bool(this, "collapsible") ? null : this.getAttribute("collapsible") === "end" ? 100 : 0;
+  }
+  /** آیا پنل بسته است (با collapsible) */
+  get collapsed() {
+    return this.edge !== null && this.current === this.edge;
+  }
+  set collapsed(v: boolean) {
+    if (v !== this.collapsed) this.flip(false);
+  }
+  private flip(fire = true) {
+    if (this.edge === null) return;
+    this.set(this.collapsed ? this.last : this.edge, fire, true);
+  }
+  private drag(p: number) {
+    const e = this.edge, min = this.num("min", 15), max = this.num("max", 85);
+    // کشیدن تا نیمهٔ کمینه پنل را می‌بندد
+    if (e !== null && (e ? p > (100 + max) / 2 : p < min / 2)) this.set(e, true, true);
+    else this.set(p);
   }
   private get vertical() {
     return this.getAttribute("orientation") === "vertical";
@@ -992,9 +1078,9 @@ export class KashiSplitter extends HTMLBase {
       if (!p.moved) closeMoveMenu();
       p.moved = true;
       const r = box.getBoundingClientRect();
-      if (this.vertical) return this.set(((e.clientY - r.top) / r.height) * 100);
+      if (this.vertical) return this.drag(((e.clientY - r.top) / r.height) * 100);
       const rtl = getComputedStyle(box).direction === "rtl";
-      this.set(((rtl ? r.right - e.clientX : e.clientX - r.left) / r.width) * 100);
+      this.drag(((rtl ? r.right - e.clientX : e.clientX - r.left) / r.width) * 100);
     });
     const end = () => {
       this.dragging = false;
@@ -1003,12 +1089,17 @@ export class KashiSplitter extends HTMLBase {
     };
     handle.addEventListener("pointerup", end);
     handle.addEventListener("pointercancel", end);
-    handle.addEventListener("dblclick", () => this.set(this.num("size", 40)));
+    handle.addEventListener("dblclick", () => {
+      if (this.edge === null) return this.set(this.num("size", 40));
+      closeMoveMenu();
+      this.flip();
+    });
     // کلیک یا لمس بدون کشیدن: منوی «کوچک‌تر، بزرگ‌تر، اندازهٔ پیش‌فرض» (WCAG 2.5.7)
     handle.addEventListener("click", () => {
       if (this.press?.moved) return;
       const S = msg().splitter, min = this.num("min", 15), max = this.num("max", 85);
       moveMenu(this, handle, S.menu, () => [
+        ...(this.edge === null ? [] : [{ label: this.collapsed ? S.expand : S.collapse, run: () => this.flip() }]),
         { label: S.smaller, keepOpen: true, disabled: this.current <= min, run: () => this.set(this.current - 5) },
         { label: S.larger, keepOpen: true, disabled: this.current >= max, run: () => this.set(this.current + 5) },
         { label: S.reset, run: () => this.set(this.num("size", 40)) },
@@ -1020,6 +1111,7 @@ export class KashiSplitter extends HTMLBase {
       if (e.key in keys) this.set(this.current + keys[e.key]);
       else if (e.key === "Home") this.set(this.num("min", 15));
       else if (e.key === "End") this.set(this.num("max", 85));
+      else if (e.key === "Enter" && this.edge !== null) this.flip();
       else return;
       e.preventDefault();
     });
@@ -1033,26 +1125,33 @@ export class KashiSplitter extends HTMLBase {
     box.style.blockSize = h ?? "";
     const handle = box.querySelector<HTMLElement>(".k-splitter__handle")!;
     handle.setAttribute("aria-orientation", this.vertical ? "horizontal" : "vertical");
-    handle.setAttribute("aria-valuemin", String(this.num("min", 15)));
-    handle.setAttribute("aria-valuemax", String(this.num("max", 85)));
+    handle.setAttribute("aria-valuemin", String(this.edge === 0 ? 0 : this.num("min", 15)));
+    handle.setAttribute("aria-valuemax", String(this.edge === 100 ? 100 : this.num("max", 85)));
     handle.setAttribute("aria-label", this.getAttribute("label") ?? msg().splitter.label);
     this.paint();
   }
 
-  private set(p: number, fire = true) {
+  /** exact: لبهٔ بسته هم پذیرفته می‌شود؛ مقدار دادهٔ صفحه (بدون fire) هم همین‌طور */
+  private set(p: number, fire = true, exact = !fire) {
     if (!Number.isFinite(Number(p))) p = this.num("size", 40);
-    const v = Math.round(Math.min(this.num("max", 85), Math.max(this.num("min", 15), p)) * 10) / 10;
+    const v = exact && this.edge !== null && Number(p) === this.edge ? this.edge : Math.round(Math.min(this.num("max", 85), Math.max(this.num("min", 15), p)) * 10) / 10;
     const changed = v !== this.current;
     this.current = v;
+    if (!this.collapsed) this.last = v;
     if (this.built) this.paint();
     if (fire && changed) emit(this, "kashi-change", { value: v });
   }
   private paint() {
     const box = this.firstElementChild as HTMLElement;
-    const pane = box.querySelector<HTMLElement>(".k-splitter__pane")!;
+    const [pane, end] = box.querySelectorAll<HTMLElement>(":scope > .k-splitter__pane");
+    const shut = this.collapsed;
+    pane.toggleAttribute("data-collapsed", shut && this.edge === 0);
+    end.toggleAttribute("data-collapsed", shut && this.edge === 100);
     pane.style.inlineSize = this.vertical ? "" : `${this.current}%`;
     pane.style.blockSize = this.vertical ? `${this.current}%` : "";
     const handle = box.querySelector<HTMLElement>(".k-splitter__handle")!;
+    if (shut) handle.dataset.collapsed = this.edge ? "end" : "start";
+    else delete handle.dataset.collapsed;
     handle.setAttribute("aria-valuenow", String(this.current));
     handle.setAttribute("aria-valuetext", msg().common.percent(num(this, Math.round(this.current))));
   }

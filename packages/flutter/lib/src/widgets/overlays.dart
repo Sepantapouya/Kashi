@@ -972,12 +972,21 @@ class _Arrow extends CustomPainter {
   bool shouldRepaint(_Arrow o) => o.side != side || o.color != color;
 }
 
-/// Kashi's popover, the same as `.k-popover`: non-modal, 8px under its button (or over it with [above]),
+/// Kashi's popover, the same as `.k-popover`: 8px ([offset]) under its button (or over it with [above]),
 /// 320px wide, 16px padding, radius xl, shadow xl, an optional 14/600 title and tertiary body text. Esc or a tap
 /// outside closes it. [builder] gets a `toggle` callback for the button.
 class KashiPopover extends StatefulWidget {
-  const KashiPopover({super.key, required this.builder, this.title, this.content, this.child, this.width, this.alignEnd = false, this.above = false});
+  const KashiPopover({super.key, required this.builder, this.title, this.content, this.child, this.width, this.alignEnd = false, this.above = false, this.initiallyOpen = false, this.offset = KashiSpace.s2, this.modal = false});
   final Widget Function(BuildContext context, VoidCallback toggle, bool open) builder;
+
+  /// open from the start, like `defaultOpen` on the web
+  final bool initiallyOpen;
+
+  /// the distance from the button
+  final double offset;
+
+  /// hides the rest of the page from screen readers while it is open
+  final bool modal;
   final String? title;
 
   /// body text (`.k-popover__body`) …
@@ -992,21 +1001,23 @@ class KashiPopover extends StatefulWidget {
 }
 
 class _KashiPopoverState extends State<KashiPopover> {
-  bool _open = false;
+  late bool _open = widget.initiallyOpen;
   @override
   Widget build(BuildContext context) {
     final k = context.kashi, m = KashiMetrics.of(context);
     return KashiAnchoredPanel(
       open: _open,
       onClose: () => setState(() => _open = false),
-      gap: KashiSpace.s2,
+      gap: widget.offset,
       matchWidth: false,
       alignEnd: widget.alignEnd,
       preferUp: widget.above,
       maxHeight: 0,
       width: math.min(widget.width ?? KashiComponent.popoverWidth, MediaQuery.sizeOf(context).width - KashiSpace.s8),
       target: widget.builder(context, () => setState(() => _open = !_open), _open),
-      panel: (ctx, _) => FocusScope(
+      panel: (ctx, _) => BlockSemantics(
+        blocking: widget.modal,
+        child: FocusScope(
         autofocus: true,
         child: Semantics(
           container: true,
@@ -1026,6 +1037,7 @@ class _KashiPopoverState extends State<KashiPopover> {
               ]),
             ),
           ),
+        ),
         ),
       ),
     );

@@ -37,6 +37,10 @@
   border-radius: inherit;
 }
 
+/* نه تصویر، نه نام */
+.k-avatar__icon { display: grid; }
+.k-avatar__icon svg { inline-size: calc(var(--_s) * 0.5); block-size: calc(var(--_s) * 0.5); }
+
 .k-avatar--xs { --_s: var(--k-avatar-size, var(--k-avatar-size-xs)); }
 .k-avatar--sm { --_s: var(--k-avatar-size, var(--k-avatar-size-sm)); }
 .k-avatar--lg { --_s: var(--k-avatar-size, var(--k-avatar-size-lg)); }

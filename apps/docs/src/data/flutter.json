@@ -56,7 +56,7 @@
  "/docs/components/rating/": ["KashiRating"],
  "/docs/components/reasoning/": ["KashiReasoning", "KashiReasoningStep"],
  "/docs/components/result/": ["KashiResult"],
- "/docs/components/segmented-control/": ["KashiSegmentedControl"],
+ "/docs/components/segmented-control/": ["KashiSegmentedControl", "KashiMultiSegmentedControl"],
  "/docs/components/select/": ["KashiSelect"],
  "/docs/components/side-nav/": ["KashiSideNav"],
  "/docs/components/signature-pad/": ["KashiSignaturePad"],

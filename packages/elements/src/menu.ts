@@ -1,5 +1,5 @@
-import { HTMLBase, afterParse, define, emit, esc, ICONS, uid, keepInView, placeSubmenu, unplaceTip, focusLeft } from "./base.js";
-import { cx, said } from "./parts.js";
+import { bool, HTMLBase, afterParse, define, emit, esc, ICONS, uid, keepInView, placeSubmenu, unplaceTip, focusLeft } from "./base.js";
+import { cx, numAttr, said } from "./parts.js";
 
 const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 10.5 3.2 3L15 7"/></svg>';
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
@@ -25,6 +25,32 @@ const toggleSub = (item: HTMLElement, open: boolean, focus = false) => {
     item.removeAttribute("aria-controls");
   }
 };
+
+/**
+ * همهٔ صفحه جز این عنصر را inert می‌کند (پنجرهٔ مودالی که <dialog> نیست) و تابع برگرداندن را می‌دهد.
+ * ناحیه‌های aria-live و پردهٔ برگهٔ پایین دست نمی‌خورند.
+ */
+function inertOthers(el: HTMLElement): () => void {
+  const off: Element[] = [];
+  for (let at: Element | null = el; at?.parentElement && at !== document.body; at = at.parentElement) {
+    for (const x of at.parentElement.children) {
+      if (x === at || x.hasAttribute("inert") || x.matches("script, style, [aria-live], .k-popup-sheet-scrim")) continue;
+      x.setAttribute("inert", "");
+      off.push(x);
+    }
+  }
+  return () => off.splice(0).forEach((x) => x.removeAttribute("inert"));
+}
+
+/** Tab داخل پنجرهٔ مودال می‌چرخد و به نوار مرورگر نمی‌رود */
+function tabLoop(e: { key: string; shiftKey: boolean; preventDefault(): void }, box: HTMLElement | null) {
+  if (e.key !== "Tab" || !box) return;
+  const all = [...box.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((x) => x.getClientRects().length);
+  const at = document.activeElement, edge = e.shiftKey ? all[0] : all[all.length - 1];
+  if (all.length && at !== edge && at !== box) return;
+  e.preventDefault();
+  (e.shiftKey ? all[all.length - 1] : all[0])?.focus();
+}
 
 /**
  * منوی کشویی با الگوی Menu Button در WAI-ARIA. اولین فرزند دکمهٔ بازکننده است و بقیه گزینه‌ها:
@@ -288,25 +314,31 @@ export class KashiDropdownMenu extends HTMLBase {
 export class KashiPopover extends HTMLBase {
   static slotted = true;
   static live = true;
-  static observedAttributes = ["heading", "placement", "label"];
+  static observedAttributes = ["heading", "placement", "label", "open", "offset", "modal"];
   private panel: HTMLDivElement | null = null;
   private trigger: HTMLElement | null = null;
   private key = uid("kashi-pop");
   /** مقداری که پیش از ساخته شدن داده شده (Vue و Svelte ویژگی‌ها را پیش از اتصال به صفحه می‌گذارند) */
   private wantOpen = false;
+  /** بقیهٔ صفحه را از inert درمی‌آورد (با modal) */
+  private release: (() => void) | null = null;
 
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected || this.panel) return;
       this.build();
-      if (this.wantOpen) this.show();
+      if (this.wantOpen || bool(this, "open")) this.show();
     });
   }
   disconnectedCallback() {
     document.removeEventListener("pointerdown", this.onOutside);
+    this.release?.();
+    this.release = null;
   }
-  attributeChangedCallback() {
-    if (this.panel) this.decorate();
+  attributeChangedCallback(n: string, old: string | null, next: string | null) {
+    if (!this.panel || old === next) return;
+    if (n === "open") this.open = bool(this, "open");
+    else this.decorate();
   }
 
   get open() {
@@ -341,6 +373,7 @@ export class KashiPopover extends HTMLBase {
         e.stopPropagation();
         this.close(true);
       }
+      if (bool(this, "modal")) tabLoop(e, panel);
     });
     panel.addEventListener("focusout", (e) => {
       if (focusLeft(this, (e as FocusEvent).relatedTarget)) this.close(false);
@@ -351,6 +384,10 @@ export class KashiPopover extends HTMLBase {
     const p = this.panel!;
     const [side, align] = (this.getAttribute("placement") ?? "bottom-start").split("-");
     p.className = ["k-popover", side === "top" && "k-popover--top", align === "end" && "k-popover--end"].filter(Boolean).join(" ");
+    if (this.hasAttribute("offset")) p.style.setProperty("--k-popover-offset", `${numAttr(this, "offset", 8)}px`);
+    else p.style.removeProperty("--k-popover-offset");
+    if (bool(this, "modal")) p.setAttribute("aria-modal", "true");
+    else p.removeAttribute("aria-modal");
     const heading = this.getAttribute("heading");
     const title = p.querySelector<HTMLElement>(".k-popover__title")!;
     title.textContent = heading ?? "";
@@ -371,6 +408,7 @@ export class KashiPopover extends HTMLBase {
     this.trigger!.setAttribute("aria-expanded", "true");
     this.trigger!.setAttribute("aria-controls", this.panel.id);
     (this.panel.querySelector<HTMLElement>(`.k-popover__body :is(${FOCUSABLE})`) ?? this.panel).focus();
+    if (bool(this, "modal")) this.release = inertOthers(this.panel);
     document.addEventListener("pointerdown", this.onOutside);
     emit(this, "kashi-open", {});
   }
@@ -378,6 +416,9 @@ export class KashiPopover extends HTMLBase {
   close(focusTrigger = true) {
     if (!this.panel || this.panel.hidden) return;
     this.panel.hidden = true;
+    // دکمه تا وقتی صفحه inert است فوکوس نمی‌گیرد
+    this.release?.();
+    this.release = null;
     this.trigger!.setAttribute("aria-expanded", "false");
     this.trigger!.removeAttribute("aria-controls");
     document.removeEventListener("pointerdown", this.onOutside);
@@ -386,7 +427,8 @@ export class KashiPopover extends HTMLBase {
   }
 
   private onOutside = (e: PointerEvent) => {
-    if (!this.contains(e.target as Node)) this.close(false);
+    const modal = bool(this, "modal");
+    if (!(modal ? this.panel! : this).contains(e.target as Node)) this.close(modal);
   };
 }
 

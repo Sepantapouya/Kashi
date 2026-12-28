@@ -81,7 +81,7 @@ const CSS = {
   "Avatar|Size=md, Type=Initials, Status=None": { h: 40, w: 40, r: 9999 },
   "Chip|Selected=Off, State=Default": { h: 32, pl: 12, r: 9999 },
   "Alert|Tone=Success, Layout=Default": { pl: 16, pt: 16, r: 20, gap: 16 },
-  "Card|Variant=Default, Padding=md": { r: 20 },
+  "Card|Variant=Default, Padding=md, State=Default": { r: 20 },
   "Dialog|Type=Default": { r: 28 },
   "Tooltip|Placement=Top, Style=Short": { child: "Bubble", h: 31, pl: 12, r: 12 },
   "Tabs|Variant=Segmented, Orientation=Horizontal": { pl: 3, r: 12 },

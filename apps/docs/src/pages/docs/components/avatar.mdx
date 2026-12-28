@@ -7,6 +7,7 @@ import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
 import Vars from "../../../components/Vars.astro";
 import { Avatar } from "@kashi-ui/react";
+import { AvatarFallbackDemo } from "../../../components/demos-variants";
 import { AvatarGroupDemo, AvatarAutoDemo } from "../../../components/demos";
 
 ```tsx
@@ -25,6 +26,16 @@ import { Avatar, AvatarGroup } from "@kashi-ui/react";
   <Avatar name="عطیه عبائیان" size="lg" />
   <Avatar name="سپنتا پویا" size="lg" brand />
   <Avatar name="کاشی" size="lg" square />
+</Demo>
+
+## بدون نام و تصویر
+
+وقتی نه تصویر هست و نه نام (کاربر مهمان یا داده‌ای که هنوز نرسیده)، آیکون کاربر دیده می‌شود و صفحه‌خوان «کاربر» می‌خواند. با `icon` آیکون دلخواه بگذارید.
+
+<Demo html={false} code={`<Avatar />
+<Avatar brand status="online" />
+<Avatar square icon={<BuildingIcon />} aria-label="سازمان بی‌نام" />`}>
+  <AvatarFallbackDemo />
 </Demo>
 
 ## اندازه‌ها
@@ -83,7 +94,8 @@ import { Avatar, AvatarGroup } from "@kashi-ui/react";
 ## ویژگی‌ها
 
 <Props rows={[
-  ["name", "string", "", "نام شخص (الزامی)؛ برای نام دسترس‌پذیر و حروف اول"],
+  ["name", "string", "", "نام شخص؛ برای نام دسترس‌پذیر و حروف اول. اگر نام را دارید همیشه بدهید"],
+  ["icon", "ReactNode", "آیکون کاربر", "وقتی نه تصویر هست و نه نام"],
   ["src", "string", "", "آدرس تصویر"],
   ["size", '"xs" | "sm" | "md" | "lg" | "xl" | "2xl"', '"md"', "۲۴ تا ۶۴ پیکسل"],
   ["status", '"online" | "offline" | "busy" | "away"', "", "نشانگر وضعیت حضور"],

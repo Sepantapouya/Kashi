@@ -1,8 +1,10 @@
-/* پنجرهٔ شناور (Popover) — غیرمودال، کنار یک دکمه */
+/* پنجرهٔ شناور (Popover) — کنار یک دکمه
+ * متغیرها: --k-popover-width  --k-popover-padding  --k-popover-radius  --k-popover-offset (فاصله از دکمه)
+ */
 .k-popover-anchor { position: relative; display: inline-flex; vertical-align: middle; }
 .k-popover {
   position: absolute;
-  inset-block-start: calc(100% + 8px);
+  inset-block-start: calc(100% + var(--k-popover-offset, var(--k-space-2)));
   inset-inline-start: 0;
   z-index: var(--k-z-dropdown);
   inline-size: var(--k-popover-width, var(--k-popover-width-default));
@@ -17,6 +19,6 @@
 }
 .k-popover[hidden] { display: none; }
 .k-popover--end { inset-inline: auto 0; }
-.k-popover--top { inset-block: auto calc(100% + 8px); }
+.k-popover--top { inset-block: auto calc(100% + var(--k-popover-offset, var(--k-space-2))); }
 .k-popover__title { margin: 0 0 var(--k-space-1); font-size: var(--k-text-sm); font-weight: var(--k-weight-semibold); }
 .k-popover__body { color: var(--k-text-tertiary); font-size: var(--k-type-body-sm-size); line-height: var(--k-type-body-sm-leading); }

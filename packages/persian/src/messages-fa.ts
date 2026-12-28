@@ -44,7 +44,7 @@ export const faAlert = { close: "بستن" };
 
 export const faBanner = { label: "اطلاعیه", close: "بستن اطلاعیه" };
 
-export const faAvatar = { online: "آنلاین", offline: "آفلاین", busy: "مشغول", away: "غایب", more: (n: string) => `${n} نفر دیگر` };
+export const faAvatar = { online: "آنلاین", offline: "آفلاین", busy: "مشغول", away: "غایب", unknown: "کاربر", more: (n: string) => `${n} نفر دیگر` };
 
 export const faBankCard = { card: "کارت بانکی", cardOf: (bank: string) => `کارت ${bank}`, bank: "بانکی", endingIn: (last4: string) => `مختوم به ${last4}`, expiry: "انقضا", iban: "شبا" };
 
@@ -198,7 +198,7 @@ export const faSwatch = { selected: "انتخاب شده" };
 
 export const faSlider = { from: "حداقل", to: "حداکثر" };
 
-export const faSplitter = { label: "تغییر اندازهٔ پنل‌ها", menu: "اندازهٔ پنل‌ها", smaller: "پنل اول کوچک‌تر", larger: "پنل اول بزرگ‌تر", reset: "اندازهٔ پیش‌فرض" };
+export const faSplitter = { label: "تغییر اندازهٔ پنل‌ها", menu: "اندازهٔ پنل‌ها", smaller: "پنل اول کوچک‌تر", larger: "پنل اول بزرگ‌تر", reset: "اندازهٔ پیش‌فرض", collapse: "بستن پنل", expand: "باز کردن پنل" };
 
 export const faStat = { up: "افزایش", down: "کاهش", flat: "بدون تغییر" };
 
