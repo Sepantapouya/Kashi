@@ -1,5 +1,17 @@
 # @kashi-ui/react
 
+## 2.44.0
+
+### Minor Changes
+
+- 0c0da61: دیالوگ: `role="alertdialog"` برای تأیید کارهای مهم (پس‌زمینه نمی‌بندد و فوکوس روی اولین دکمهٔ پایین می‌رود) و `initialFocus` برای انتخاب فوکوس اولیه؛ در وب‌کامپوننت `alert` و `initial-focus`
+
+### Patch Changes
+
+- @kashi-ui/bank-logos@2.44.0
+  - @kashi-ui/css@2.44.0
+  - @kashi-ui/persian@2.44.0
+
 ## 2.43.0
 
 ### Minor Changes
