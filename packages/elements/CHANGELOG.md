@@ -1,5 +1,14 @@
 # @kashi-ui/elements
 
+## 2.45.1
+
+### Patch Changes
+
+- ff31a95: رفع یافته‌های شکار خودکار باگ (#160): انتخابگرها و منوهای وب‌کامپوننت که کلیک پس از برداشته شدن از صفحه به آن‌ها می‌رسید (مثل ساعت‌های `kashi-business-hours` پس از زدن سوییچ روز) دیگر باز نمی‌شوند و شنونده جا نمی‌گذارند؛ `Citation`، `ProductCard` و `ToolCall` با شماره، تعداد نظر یا نام خراب «undefined» و «Infinity» نمی‌نویسند.
+- @kashi-ui/bank-logos@2.45.1
+  - @kashi-ui/css@2.45.1
+  - @kashi-ui/persian@2.45.1
+
 ## 2.45.0
 
 ### Minor Changes
