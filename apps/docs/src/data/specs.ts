@@ -425,7 +425,7 @@ export const SPECS: Record<string, Spec> = {
       { key: "open", label: "باز و بسته شدن", desc: "پنجره با محو و بزرگ‌شدن کوتاه باز می‌شود، فوکوس به اولین عنصر می‌رود و با Esc بسته می‌شود و فوکوس به دکمهٔ بازکننده برمی‌گردد.", steps: [["wait", 300], ["move", "[data-target]"], ["click", "[data-target]"], ["wait", 1200], ["key", "Escape"], ["wait", 900]] },
     ],
     a11y: {
-      role: "dialog (عنصر بومی <dialog> با showModal)",
+      role: "dialog یا alertdialog (عنصر بومی <dialog> با showModal)",
       keyboard: [["Tab / Shift+Tab", "چرخش فوکوس فقط داخل پنجره"], ["Esc", "بستن و برگشت فوکوس به دکمهٔ بازکننده"]],
       sr: [
         "عنوان و توضیح با aria-labelledby و aria-describedby اعلام می‌شوند.",

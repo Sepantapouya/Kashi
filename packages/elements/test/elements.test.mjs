@@ -175,6 +175,30 @@ test("پنجرهٔ گفتگو: ساختار، عنوان و پاورقی", () =>
   assert.equal(el.id, "del");
 });
 
+test("پنجرهٔ گفتگو: alert و initial-focus", () => {
+  mount('<kashi-dialog alert heading="حذف فایل؟"><input class="reason"><div slot="footer"><button class="no" data-kashi-close>انصراف</button><button class="yes">حذف</button></div></kashi-dialog>');
+  const el = document.querySelector("kashi-dialog"), d = el.querySelector("dialog");
+  assert.equal(d.getAttribute("role"), "alertdialog");
+  assert.equal(el.getAttribute("role"), null);
+  el.show();
+  assert.ok(document.activeElement.classList.contains("no"));
+  d.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  assert.ok(el.open, "کلیک روی پس‌زمینه alertdialog را نمی‌بندد");
+  el.setAttribute("dismissible", "true");
+  d.dispatchEvent(new MouseEvent("click", { bubbles: true }));
+  assert.ok(!el.open);
+  el.setAttribute("initial-focus", ".reason");
+  el.show();
+  assert.ok(document.activeElement.classList.contains("reason"));
+  el.close();
+  el.setAttribute("initial-focus", "[");
+  el.show();
+  assert.ok(document.activeElement.classList.contains("no"));
+  el.close();
+  el.removeAttribute("alert");
+  assert.equal(d.getAttribute("role"), null);
+});
+
 test("زبانه‌ها از روی data-tab، با کیبورد در راست‌به‌چپ", () => {
   const el = mount('<kashi-tabs label="تنظیمات"><section data-tab="پروفایل">۱</section><section data-tab="امنیت" data-value="security">۲</section></kashi-tabs>');
   const tabs = el.querySelectorAll('[role="tab"]');

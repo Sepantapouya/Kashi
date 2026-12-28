@@ -1,5 +1,11 @@
 # @kashi-ui/schemas
 
+## 2.44.0
+
+### Patch Changes
+
+- @kashi-ui/persian@2.44.0
+
 ## 2.43.0
 
 ### Patch Changes

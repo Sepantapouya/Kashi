@@ -1,12 +1,12 @@
 # نقشهٔ راه: کامل‌تر کردن کامپوننت‌ها و داک‌ها در سطح Material
 
-> وضعیت از روی کد `origin/main` (a32660ef، دسامبر ۲۰۲۶) با grep روی `packages/react/src/*.tsx` و `node scripts/audit-components.mjs`.
+> آخرین به‌روزرسانی: ۲۷ دسامبر ۲۰۲۶ (۶ دی ۱۴۰۵)، نسخهٔ 2.42.0، از روی کد `packages/react/src/*.tsx` و `node scripts/audit-components.mjs`.
 > مرجع مقایسه: Material 3، Radix، Ark UI، Polaris و Untitled UI.
 > «✓» یعنی در کد هست (grep پیدا کرد)؛ «—» یعنی نیست و باید اضافه شود.
 
 ## وضعیت کلی (audit)
 
-- ۸۸ صفحهٔ کامپوننت؛ همه در nav، گالری، داده‌های انگلیسی، راهنما و وب کامپوننت هستند (audit: همه ✓). Flutter فقط برای کامپوننت‌های فارسی.
+- ۱۳۷ صفحهٔ کامپوننت؛ همه در nav، داده‌های انگلیسی، راهنما و وب کامپوننت هستند و ۱۳۶ تا در گالری. Flutter ۹۹ صفحه را دارد.
 - همهٔ صفحه‌ها «نمونه + جدول props + متغیرهای CSS + دسترس‌پذیری متنی + راهنمای استفاده» دارند.
 - **کمبود داک‌ها نسبت به Material:** آناتومی شماره‌دار، spec اندازه‌گیری‌شده، جدول حالت‌ها با تصویر، ویدیوی تعامل، تصویر روشن/تیره کنار هم، جدول کیبورد یکدست. جدول `Vars` بعضی صفحه‌ها عدد دستی دارد (مثلاً button: «2.25rem تا 3rem × density») که با توکن‌های `control` همگام نمی‌ماند.
 
@@ -14,30 +14,30 @@
 
 | کار | توضیح | وضعیت |
 |---|---|---|
-| `SpecSections.astro` | بخش‌های ثابت: آناتومی، spec، حالت‌ها، دسترس‌پذیری، رسانه؛ خودکار در `Docs.astro` بعد از محتوای صفحه، از روی `data/specs.ts` | در این PR |
-| `scripts/spec-media.mjs` | Playwright روی صفحهٔ آزمایشگاه `/spec-lab/<slug>/`: اندازه‌گیری هر جزء (getComputedStyle + جعبه)، استخراج توکن از متن CSS، عکس روشن/تیره، ویدیوی تعامل (webm، بدون صدا) | در این PR |
-| spec خودکار | عدد از مرورگر، نام توکن از `var()` در CSS خود کامپوننت؛ هیچ عددی دستی نوشته نمی‌شود | در این PR |
-| رسانهٔ سبک | `loading="lazy"`، ویدیو `preload="none"` + پوستر، با `prefers-reduced-motion` پخش خودکار نمی‌شود؛ سقف حجم در اسکریپت | در این PR |
+| `SpecSections.astro` | بخش‌های ثابت: آناتومی، spec، حالت‌ها، دسترس‌پذیری، رسانه؛ خودکار در `Docs.astro` بعد از محتوای صفحه، از روی `data/specs.ts` | انجام شد |
+| `scripts/spec-media.mjs` | Playwright روی صفحهٔ آزمایشگاه `/spec-lab/<slug>/`: اندازه‌گیری هر جزء (getComputedStyle + جعبه)، استخراج توکن از متن CSS، عکس روشن/تیره، ویدیوی تعامل (webm، بدون صدا) | انجام شد |
+| spec خودکار | عدد از مرورگر، نام توکن از `var()` در CSS خود کامپوننت؛ هیچ عددی دستی نوشته نمی‌شود | انجام شد |
+| رسانهٔ سبک | `loading="lazy"`، ویدیو `preload="none"` + پوستر، با `prefers-reduced-motion` پخش خودکار نمی‌شود؛ سقف حجم در اسکریپت | انجام شد |
 
 ## اولویت ۲ — قابلیت‌های کم در کامپوننت‌های پرکاربرد
 
-| کامپوننت | کم دارد (مرجع) | اولویت |
-|---|---|---|
-| Tooltip | `open`/`defaultOpen`/`onOpenChange` کنترل‌شده (Radix)، `disabled`، `closeDelay`، `shortcut` (Polaris)، tooltip غنی با عنوان (Material rich tooltip) | بالا |
-| Accordion | `value`/`defaultValue`/`onValueChange` کنترل‌شده (Radix, Ark)، `disabled` روی آیتم، `icon` و `description` در سرتیتر (Untitled)، اندازهٔ `sm` | بالا |
-| Switch | `loading` (Ark)، آیکون داخل دستگیره (Material 3) | بالا |
-| Tabs | آیکون و badge روی تب (Material)، تب بستنی `onClose`، اسکرول وقتی جا نیست | بالا |
-| Dialog | `role="alertdialog"` برای تأیید خطرناک (Radix AlertDialog)، `initialFocus`، تمام‌صفحه در موبایل (Material full-screen dialog) | بالا |
-| Stepper | کلیک روی مرحله `onStepClick` (Ark Steps)، وضعیت خطا و «اختیاری» در هر مرحله (Material) | متوسط |
-| Skeleton | `animation: "pulse" \| "wave" \| "none"`، گونه‌های text/rect/circle | متوسط |
-| Popover | `defaultOpen` کنترل‌نشده، `modal`، فاصله `offset` (Radix) | متوسط |
-| Pagination | گونهٔ ساده «قبلی/بعدی + صفحهٔ x از y» (Polaris) | متوسط |
-| SegmentedControl | فقط‌آیکون با برچسب دسترس‌پذیر، چندانتخابی (Material segmented button) | متوسط |
-| Badge | `max` (۹۹+) برای شمارنده (Material) | متوسط |
-| Splitter | جمع‌شدنی `collapsible` با دابل‌کلیک/Enter (Ark) | پایین |
-| TreeView | انتخاب چک‌باکسی سه‌حالته، بارگذاری تنبل فرزندان (Ark) | پایین |
-| Card | `selected`/`disabled` برای کارت انتخابی | پایین |
-| Avatar | آیکون جایگزین وقتی نام و عکس نیست | پایین |
+| کامپوننت | کم داشت (مرجع) | اولویت | وضعیت |
+|---|---|---|---|
+| Tooltip | `open`/`defaultOpen`/`onOpenChange` کنترل‌شده (Radix)، `disabled`، `closeDelay`، `shortcut` (Polaris)، tooltip غنی با عنوان (Material rich tooltip) | بالا | انجام شد |
+| Accordion | `value`/`defaultValue`/`onValueChange` کنترل‌شده (Radix, Ark)، `disabled` روی آیتم، `icon` و `description` در سرتیتر (Untitled)، اندازهٔ `sm` | بالا | انجام شد |
+| Switch | `loading` (Ark)، آیکون داخل دستگیره (Material 3) | بالا | انجام شد |
+| Tabs | آیکون و badge روی تب (Material)، تب بستنی `onClose`، اسکرول وقتی جا نیست | بالا | انجام شد |
+| Dialog | `role="alertdialog"` برای تأیید خطرناک (Radix AlertDialog)، `initialFocus`، تمام‌صفحه در موبایل (Material full-screen dialog) | بالا | انجام شد؛ تمام‌صفحه با `size="full"`، نه خودکار در موبایل |
+| Stepper | کلیک روی مرحله `onStepClick` (Ark Steps)، وضعیت خطا و «اختیاری» در هر مرحله (Material) | متوسط | انجام شد |
+| Skeleton | `animation: "pulse" \| "wave" \| "none"`، گونه‌های text/rect/circle | متوسط | انجام شد |
+| Popover | `defaultOpen` کنترل‌نشده، `modal`، فاصله `offset` (Radix) | متوسط | مانده |
+| Pagination | گونهٔ ساده «قبلی/بعدی + صفحهٔ x از y» (Polaris) | متوسط | انجام شد (`variant="simple"`) |
+| SegmentedControl | فقط‌آیکون با برچسب دسترس‌پذیر، چندانتخابی (Material segmented button) | متوسط | فقط‌آیکون انجام شد؛ چندانتخابی مانده |
+| Badge | `max` (۹۹+) برای شمارنده (Material) | متوسط | مانده |
+| Splitter | جمع‌شدنی `collapsible` با دابل‌کلیک/Enter (Ark) | پایین | مانده |
+| TreeView | انتخاب چک‌باکسی سه‌حالته، بارگذاری تنبل فرزندان (Ark) | پایین | مانده |
+| Card | `selected`/`disabled` برای کارت انتخابی | پایین | `selected` انجام شد؛ `disabled` مانده |
+| Avatar | آیکون جایگزین وقتی نام و عکس نیست | پایین | مانده |
 
 کامپوننت‌هایی که بررسی شد و کمبود جدی ندارند: Button (۷ گونه، ۵ اندازه، loading، href/as)، Input (clearable، revealable، showCount، addon)، Select (group، readOnly، loading)، Slider (range، marks)، Progress (circular، indeterminate)، Toast (promise، loading)، Rating (half)، Combobox، NumberInput، DataTable.
 
@@ -74,14 +74,20 @@
   - import تکراری و خط بلند نصب بدون دسترسی کیبورد در صفحه‌های دارای تب
 - [x] axe روی تب‌های مشخصات و دسترس‌پذیری همهٔ ۸۷ صفحه در روشن و تیره: ۰ خطا
 
+### تا نسخهٔ 2.42.0
+
+- [x] `ActivityHeatmap`: جدول پنهان برای صفحه‌خوان
+- [x] `SwatchGroup` با `single`: رادیوی واقعی، با فلش‌های کیبورد
+- [x] مشخصات بقیهٔ فرم‌ها: input، radio، select، slider، tabs، dialog، segmented-control، number-input
+- [x] Switch: `loading` و آیکون داخل دستگیره؛ Tabs: آیکون، شمارنده و تب بستنی
+- [x] Dialog: `role="alertdialog"` و `initialFocus` (وب کامپوننت: `alert` و `initial-focus`)
+
 ### بعدی
 
-- [ ] `ActivityHeatmap`: صفحه‌خوان فقط جمع سال را می‌شنود؛ جدول پنهان روزها/ماه‌ها مثل `IranMap` اضافه شود
-- [ ] `SwatchGroup` با `single`: role=radiogroup دارد ولی چک‌باکس است و فلش‌ها کار نمی‌کنند؛ به رادیو تبدیل شود
 - [ ] حالت hover بعضی عکس‌ها (slider، rating) روی وسط عنصر است و تفاوت کمی نشان می‌دهد؛ data-target دقیق‌تر
-
-- [ ] مشخصات بقیهٔ فرم‌ها: input، radio، select، slider، tabs، dialog، segmented-control، number-input
-- [ ] Switch: `loading` و آیکون داخل دستگیره؛ Tabs: آیکون/badge و تب بستنی؛ Dialog: alertdialog و initialFocus
 - [ ] جدول «متغیرهای CSS» صفحه‌ها خودکار از CSS (حالا عدد دستی دارد، مثل button)
 - [ ] صفحه‌های پایه (رنگ، تایپوگرافی، فاصله، حرکت، دسترس‌پذیری) با همین زیرساخت
-- [ ] اسکن حلقهٔ فوکوس در همهٔ صفحه‌ها به تست تعامل CI اضافه شود (اسکریپت موقت این دور پیش از رفع، ده‌ها دکمه در صفحه‌های مختلف بدون نشانگر فوکوس پیدا کرد؛ پس از رفع ۸ کنترل در ۸ صفحه مانده: k-slider__input (۲)، k-splitter__handle، k-tabs__tab، k-tree__item، k-otp__input، k-input__control و k-bars__col. ممکن است بعضی نشانگر را روی شبه‌عنصر یا والد نشان بدهند و اسکن ساده آن را نبیند؛ باید با چشم بررسی شوند)
+- [ ] اسکن حلقهٔ فوکوس در همهٔ صفحه‌ها در تست تعامل CI (در دور ۲ هشت کنترل برای بررسی با چشم مانده بود: k-slider__input (۲)، k-splitter__handle، k-tabs__tab، k-tree__item، k-otp__input، k-input__control و k-bars__col)
+- [ ] مانده‌های جدول اولویت ۲: Popover، Badge، SegmentedControl چندانتخابی، Splitter، TreeView، Card و Avatar
+- [ ] Flutter: ۳۸ صفحهٔ باقی‌مانده، تا جایی که در موبایل معنا دارند
+- [ ] Flutter: نقش `alertdialog` برای `KashiDialog`

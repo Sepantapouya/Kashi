@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, type ReactNode } from "react";
+import { useId, useRef, type ReactNode, type RefObject } from "react";
 import { cx } from "./cx.js";
 import { CloseIcon } from "./icons.js";
 import { useMessages } from "./KashiProvider.js";
@@ -14,6 +14,13 @@ export interface DialogProps {
   description?: ReactNode;
   /** آیکون شاخص بالای عنوان */
   icon?: ReactNode;
+  /**
+   * «alertdialog» برای تأییدی که کاربر باید جوابش را بدهد (حذف، خروج بدون ذخیره): صفحه‌خوان آن را هشدار می‌خواند،
+   * کلیک روی پس‌زمینه نمی‌بندد و فوکوس روی اولین دکمهٔ footer می‌رود @default "dialog"
+   */
+  role?: "dialog" | "alertdialog";
+  /** عنصری که با باز شدن پنجره فوکوس می‌گیرد: ref یا تابعی که عنصر را برمی‌گرداند */
+  initialFocus?: RefObject<HTMLElement | null> | (() => HTMLElement | null);
   /** «danger» برای تأیید عملیات مخرب */
   tone?: "default" | "danger";
   /** @default "md" */
@@ -22,7 +29,7 @@ export interface DialogProps {
   placement?: "center" | "start" | "end" | "bottom";
   /** دکمه‌های پایین پنجره */
   footer?: ReactNode;
-  /** بستن با کلیک روی پس‌زمینه @default true */
+  /** بستن با کلیک روی پس‌زمینه؛ پیش‌فرض true و در alertdialog برابر false */
   dismissible?: boolean;
   /** @default "بستن" */
   closeLabel?: string;
@@ -30,13 +37,16 @@ export interface DialogProps {
   children?: ReactNode;
 }
 
+const FOCUSABLE = "button:not(:disabled), a[href], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex='-1'])";
+
 /**
  * پنجرهٔ گفتگو روی <dialog> بومی با showModal:
  * فوکوس داخل پنجره می‌ماند، Esc می‌بندد، بقیهٔ صفحه از دسترس صفحه‌خوان خارج می‌شود
  * و پس از بستن، فوکوس به عنصری که پنجره را باز کرده برمی‌گردد.
  */
 export function Dialog({
-  open, onOpenChange, title, description, icon, tone = "default", size = "md", footer, dismissible = true,
+  open, onOpenChange, title, description, icon, tone = "default", size = "md", footer, role = "dialog", initialFocus,
+  dismissible = role !== "alertdialog",
   closeLabel, placement = "center", className, children,
 }: DialogProps) {
   const M = useMessages({ common: faCommon });
@@ -44,11 +54,14 @@ export function Dialog({
   const ref = useRef<HTMLDialogElement>(null);
   const id = useId();
   // باز و بسته با انیمیشن خروج و برگشت فوکوس
-  const { restoreFocus } = useModalDialog(ref, open);
+  const { restoreFocus } = useModalDialog(ref, open, (d) =>
+    (typeof initialFocus === "function" ? initialFocus() : initialFocus?.current)
+    ?? (role === "alertdialog" ? d.querySelector<HTMLElement>(":scope > .k-dialog__footer")?.querySelector<HTMLElement>(FOCUSABLE) : null));
 
   return (
     <dialog
       ref={ref}
+      role={role === "alertdialog" ? role : undefined}
       data-placement={placement}
       className={cx("k-dialog", size !== "md" && `k-dialog--${size}`, placement !== "center" && `k-dialog--${placement}`, tone === "danger" && "k-dialog--danger", className)}
       aria-labelledby={`${id}-title`}

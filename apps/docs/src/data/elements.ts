@@ -218,7 +218,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     tags: ["kashi-dialog"],
     module: "overlay",
     html: `<button class="k-btn k-btn--danger" data-kashi-open="page-dialog">حذف فایل</button>
-<kashi-dialog id="page-dialog" heading="فایل حذف شود؟" description="این کار قابل بازگشت نیست." tone="danger" size="sm">
+<kashi-dialog id="page-dialog" heading="فایل حذف شود؟" description="این کار قابل بازگشت نیست." tone="danger" size="sm" alert>
   <div slot="footer">
     <button class="k-btn k-btn--secondary" data-kashi-close>انصراف</button>
     <button class="k-btn k-btn--danger" data-kashi-close="delete">حذف</button>
@@ -231,6 +231,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["size", "sm | md | lg | full", "md", "اندازه"],
       ["placement", "start | end | bottom", "center", "کشوی کناری یا برگهٔ پایین"],
       ["open", "بولی", "", "باز بودن"],
+      ["alert", "بولی", "", "alertdialog برای تأیید مهم: پس‌زمینه نمی‌بندد و فوکوس روی اولین دکمهٔ پایین می‌رود"],
+      ["initial-focus", "انتخابگر CSS", "", "عنصری داخل پنجره که با باز شدن فوکوس می‌گیرد"],
       ["dismissible", "false", "", "بسته نشدن با کلیک روی پس‌زمینه"],
     ],
     api: [

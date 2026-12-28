@@ -1,6 +1,6 @@
 // نمونه‌هایی که JSX را به‌عنوان prop می‌دهند باید در فایل React باشند؛
 // در MDX، JSX داخل prop به عنصر React تبدیل نمی‌شود.
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Accordion, AccordionItem, Alert, Avatar, AvatarGroup, Badge, Breadcrumb, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Checkbox, Divider, Switch, Textarea, DataTable, DropdownMenu, EmptyState, Kbd, MenuItem, MenuLabel, MenuSeparator, OtpInput, Pagination, Progress, Skeleton, Spinner, Stepper, Button, Calendar, CardNumberInput, DatePicker, Dialog, IbanInput, Input, MobileInput, NationalIdInput, PriceInput, Radio, RadioGroup, Tab, TabList, TabPanel, Tabs, Toaster, Tooltip, toast } from "@kashi-ui/react";
 import { formatJalali, formatNumber, toISODate, toJalali } from "@kashi-ui/persian";
 import { ArrowIcon, MailIcon, PlusIcon, SearchIcon, TrashIcon, UserIcon } from "./icons";
@@ -168,6 +168,7 @@ export const TabsDemo = ({ variant = "line" }: { variant?: "line" | "pill" | "se
 export const DialogDemo = () => {
   const [open, setOpen] = useState(false);
   const [del, setDel] = useState(false);
+  const email = useRef<HTMLInputElement>(null);
   return (
     <>
       <Button onClick={() => setOpen(true)}>دعوت هم‌تیمی</Button>
@@ -175,16 +176,18 @@ export const DialogDemo = () => {
       <Dialog
         open={open}
         onOpenChange={setOpen}
+        initialFocus={email}
         title="دعوت به تیم"
         description="ایمیل هم‌تیمی را وارد کنید تا دعوت‌نامه برایش ارسال شود."
         icon={<UserIcon />}
         footer={<><Button variant="secondary" onClick={() => setOpen(false)}>انصراف</Button><Button variant="primary" onClick={() => { setOpen(false); toast.success("دعوت‌نامه ارسال شد"); }}>ارسال دعوت</Button></>}
       >
-        <Input label="ایمیل" type="email" placeholder="name@company.com" autoFocus />
+        <Input label="ایمیل" type="email" placeholder="name@company.com" ref={email} />
       </Dialog>
       <Dialog
         open={del}
         onOpenChange={setDel}
+        role="alertdialog"
         tone="danger"
         size="sm"
         title="پروژه حذف شود؟"
