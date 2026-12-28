@@ -3,7 +3,7 @@ import { iconSvg } from "@kashi-ui/icons";
 import { nav } from "../data/nav";
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
 // آیکون هر گروه؛ گروه بی‌آیکون فقط عنوان دارد
-const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پایداری و امنیت": "shield-check", "فارسی": "language" };
+const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پایه‌ها": "layers", "پایداری و امنیت": "shield-check", "فارسی": "language" };
 const firstCategory = nav.findIndex((g) => g.category);
 const total = nav.reduce((n, g) => n + (g.category ? g.items.length : 0), 0);
 // دسته‌های کامپوننت بسته می‌آیند تا همهٔ دسته‌ها یک‌جا دیده شوند؛ دستهٔ صفحهٔ فعلی باز است

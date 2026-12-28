@@ -1,0 +1,143 @@
+---
+// بخش‌های دیداری صفحهٔ رنگ. رنگ‌ها، نام پله‌ها و نسبت کنتراست همه از @kashi-ui/tokens حساب می‌شوند.
+import "../../styles/foundations.css";
+import { checkContrast, palette, themes } from "@kashi-ui/tokens";
+import { iconSvg } from "@kashi-ui/icons";
+import { alias, digits } from "../../lib/foundations";
+interface Props { part: "surfaces" | "roles" | "contrast" | "states" | "palette" | "charts"; group?: "bg" | "text" | "border" }
+const { part, group = "bg" } = Astro.props;
+const n = digits(Astro.url.pathname.startsWith("/en/"));
+const pal = palette as Record<string, Record<string, string>>;
+const T = themes as Record<"light" | "dark", Record<string, string>>;
+
+const ROLES: Record<string, [string, string][]> = {
+  bg: [
+    ["bg-primary", "زمینهٔ اصلی صفحه"], ["bg-secondary", "بخش‌های جداشدهٔ صفحه، نوار کناری"], ["bg-tertiary", "ناحیهٔ فرورفته، کادر کد"], ["bg-elevated", "کارت، منو و پنجره؛ هر چیزی که روی صفحه می‌نشیند"],
+    ["bg-muted", "ریل سگمنت و زبانه‌ها"], ["bg-raised", "دستگیرهٔ انتخاب روی همان ریل"], ["bg-hover", "رفتن ماوس روی ردیف یا دکمهٔ بی‌زمینه"], ["bg-active", "فشردن و ردیف انتخاب‌شده"],
+    ["bg-brand", "دکمهٔ اصلی و کنترل روشن"], ["bg-brand-subtle", "زمینهٔ ملایم برای نشان و انتخاب"], ["bg-error", "دکمهٔ کار برگشت‌ناپذیر"],
+  ],
+  text: [
+    ["text-primary", "عنوان و متن مهم"], ["text-secondary", "متن بدنه"], ["text-tertiary", "توضیح، راهنمای فیلد، زمان"], ["text-quaternary", "آیکون تزئینی و متن غیرفعال؛ برای متن خواندنی نه"],
+    ["text-brand", "لینک و مورد فعال"], ["text-on-brand", "متن روی زمینهٔ برند"],
+  ],
+  border: [
+    ["border-secondary", "جداکننده و دور کارت"], ["border-primary", "مرز پررنگ‌تر بین دو سطح هم‌رنگ"], ["border-control", "فیلد، چک‌باکس و دکمهٔ دورخط؛ دست‌کم ۳ به ۱"], ["border-brand", "مورد انتخاب‌شده"], ["border-error", "فیلد دارای خطا"],
+  ],
+};
+const SURFACES: [string, string][] = [["bg-primary", "صفحه"], ["bg-secondary", "بخش"], ["bg-elevated", "کارت"]];
+const STATES: [string, string, string, string, string][] = [
+  ["success", "success", "موفق", "کار تمام شد یا وضعیت سالم است", "پرداخت انجام شد"],
+  ["warning", "warning", "هشدار", "هنوز خراب نشده، ولی توجه می‌خواهد", "اعتبار رو به پایان است"],
+  ["error", "error", "خطا", "کاری شکست خورده یا برگشت‌ناپذیر است", "کارت پذیرفته نشد"],
+  ["info", "info", "اطلاع", "خبر خنثی که کاری لازم ندارد", "نسخهٔ تازه آماده است"],
+];
+const NAMES: Record<string, [string, string]> = {
+  firoozeh: ["فیروزه‌ای", "رنگ برند؛ از کاشی گنبدها"], lajvard: ["لاجوردی", "اطلاع و نمودار"], zafaran: ["زعفرانی", "هشدار"], anar: ["اناری", "خطا و کار برگشت‌ناپذیر"], pesteh: ["پسته‌ای", "موفقیت"], shab: ["شب", "خاکستری‌های کمی آبی: زمینه، متن، مرز و سایه"],
+};
+const FG = ["text-primary", "text-secondary", "text-tertiary", "text-brand", "text-success", "text-warning", "text-error", "text-info"];
+const BG = ["bg-primary", "bg-secondary", "bg-tertiary"];
+const results = part === "contrast" ? checkContrast({ all: true }).results.filter((r: any) => !r.high) : [];
+const ratio = (theme: string, fg: string, bg: string) => (results as any[]).find((r) => r.theme === theme && r.fg === fg && r.bg === bg)?.ratio as number;
+const lum = (h: string) => { const c = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255).map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; };
+const THEMES = [["light", "روشن"], ["dark", "تیره"]] as const;
+---
+{part === "surfaces" && (
+  <div class="fd-surfaces not-prose">
+    {THEMES.map(([t, label]) => (
+      <div class="fd-surface" data-theme={t} aria-label={`سطح‌ها در تم ${label}`} role="img">
+        <span class="fd-surface__theme">{label}</span>
+        <div class="fd-surface__l1"><span class="fd-surface__tag">{SURFACES[1][1]} <code dir="ltr">{SURFACES[1][0]}</code></span>
+          <div class="fd-surface__l2"><span class="fd-surface__tag">{SURFACES[2][1]} <code dir="ltr">{SURFACES[2][0]}</code></span><b>سفارش ۱۲۴۸</b><small>امروز تحویل می‌شود</small><span class="k-btn k-btn--primary k-btn--sm">پیگیری</span></div>
+        </div>
+        <span class="fd-surface__tag">{SURFACES[0][1]} <code dir="ltr">{SURFACES[0][0]}</code></span>
+      </div>
+    ))}
+  </div>
+)}
+
+{part === "roles" && (
+  <div class="fd-tokens not-prose" role="region" aria-label="توکن‌ها" tabindex="0">
+    <table>
+      <thead><tr><th scope="col">توکن و کاربرد</th>{THEMES.map(([, l]) => <th scope="col">{l}</th>)}</tr></thead>
+      <tbody>
+        {ROLES[group].map(([name, use]) => (
+          <tr>
+            <th scope="row">
+              <button type="button" class="fd-var" data-copy={`var(--k-${name})`} aria-label={`کپی --k-${name}`}><code dir="ltr">--k-{name}</code></button>
+              <span class="fd-use">{use}</span>
+            </th>
+            {THEMES.map(([t]) => (
+              <td>
+                <span class="fd-cell">
+                  <span class={`fd-sw fd-sw--${group}`} data-theme={t} aria-hidden="true"><span style={group === "text" ? `color: var(--k-${name});${name === "text-on-brand" ? "background: var(--k-bg-brand)" : ""}` : group === "border" ? `box-shadow: inset 0 0 0 2px var(--k-${name})` : `background: var(--k-${name})`}>{group !== "text" ? "" : name === "text-quaternary" ? <Fragment set:html={iconSvg("star", { size: 18 }) ?? ""} /> : "متن"}</span></span>
+                  <code class="fd-alias" dir="ltr">{alias(T[t][name], pal)}</code>
+                </span>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+
+{part === "contrast" && (
+  <div class="fd-matrix-wrap not-prose">
+    {THEMES.map(([t, label]) => (
+      <div class="fd-matrix" data-theme={t} role="region" aria-label={`کنتراست در تم ${label}`} tabindex="0">
+        <table>
+          <caption>{label}</caption>
+          <thead><tr><th scope="col"><span class="k-sr-only">رنگ متن</span></th>{BG.map((b) => <th scope="col"><code dir="ltr">{b.slice(3)}</code></th>)}</tr></thead>
+          <tbody>
+            {FG.map((f) => (
+              <tr>
+                <th scope="row"><span class="fd-aa" style={`color: var(--k-${f})`} aria-hidden="true">متن</span><code dir="ltr">{f.slice(5)}</code></th>
+                {BG.map((b) => { const r = ratio(t, f, b); return <td style={`background: var(--k-${b})`}><bdi dir="ltr">{n(r.toFixed(1))}</bdi><span class={`fd-grade${r >= 7 ? " fd-grade--aaa" : ""}`}>{r >= 7 ? "AAA" : r >= 4.5 ? "AA" : "—"}</span></td>; })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ))}
+  </div>
+)}
+
+{part === "states" && (
+  <ul class="fd-states not-prose" role="list">
+    {STATES.map(([tone, icon, name, when, sample]) => (
+      <li style={`--_c: var(--k-text-${tone}); --_b: var(--k-bg-${tone}-subtle)`}>
+        <div class="fd-state__sample"><span set:html={iconSvg(icon, { size: 20 }) ?? ""} />{sample}</div>
+        <strong>{name}</strong><p>{when}</p>
+        <div class="fd-state__vars">{[`text-${tone}`, `bg-${tone}-subtle`].map((v) => <button type="button" class="fd-var" data-copy={`var(--k-${v})`} aria-label={`کپی --k-${v}`}><code dir="ltr">--k-{v}</code></button>)}</div>
+      </li>
+    ))}
+  </ul>
+)}
+
+{part === "palette" && (
+  <div class="fd-palette not-prose">
+    {Object.keys(NAMES).map((name) => (
+      <section aria-labelledby={name}>
+        <h3 id={name}>{NAMES[name][0]} <code dir="ltr">{name}</code><small>{NAMES[name][1]}</small></h3>
+        <ul class="fd-ramp" role="list">
+          {Object.entries(pal[name]).map(([step, hex]) => (
+            <li><button type="button" data-copy={`var(--k-${name}-${step})`} style={`--c: ${hex}; --i: ${lum(hex) < 0.18 ? "#fff" : "#0d0f14"}`} aria-label={`کپی --k-${name}-${step}`} title={hex}><b>{step}</b><span dir="ltr">{hex.slice(1)}</span></button></li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+)}
+
+{part === "charts" && (
+  <div class="fd-charts not-prose">
+    {[["دسته‌ای", "برای دسته‌های بی‌ترتیب؛ همیشه از ۱ شروع کنید", "chart-", 8], ["پیوسته", "کم تا زیادِ یک مقدار", "chart-seq-", 5], ["واگرا", "دو سوی یک نقطهٔ میانی، مثل سود و زیان", "chart-div-", 7]].map(([title, text, prefix, count]) => (
+      <div class="fd-chart">
+        <div class="fd-chart__text"><strong>{title}</strong><p>{text}</p></div>
+        <ul role="list">
+          {Array.from({ length: count as number }, (_, i) => <li><button type="button" data-copy={`var(--k-${prefix}${i + 1})`} style={`background: var(--k-${prefix}${i + 1})`} aria-label={`کپی --k-${prefix}${i + 1}`}></button><small aria-hidden="true">{n(i + 1)}</small></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+)}

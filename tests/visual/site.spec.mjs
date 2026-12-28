@@ -5,7 +5,7 @@ import { test, expect } from "@playwright/test";
 import { box, setup } from "./helpers.mjs";
 
 const PAGES = [
-  "", "docs", "docs/installation", "docs/components", "docs/persian", "docs/compare", "docs/colors", "docs/typography", "docs/theming", "docs/icons", "docs/accessibility", "docs/web-components", "tokens", "font", "en", "en/docs", "en/docs/components/button",
+  "", "docs", "docs/installation", "docs/components", "docs/persian", "docs/compare", "docs/colors", "docs/typography", "docs/spacing", "docs/motion", "docs/theming", "docs/icons", "docs/accessibility", "docs/web-components", "tokens", "font", "en", "en/docs", "en/docs/components/button",
 ];
 
 for (const path of PAGES) {

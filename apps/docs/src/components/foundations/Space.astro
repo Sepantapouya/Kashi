@@ -1,0 +1,124 @@
+---
+// بخش‌های دیداری صفحهٔ فاصله و اندازه؛ همهٔ عددها از @kashi-ui/tokens
+import "../../styles/foundations.css";
+import { breakpoint, control, radius, space, zIndex } from "@kashi-ui/tokens";
+import { digits, px } from "../../lib/foundations";
+interface Props { part: "scale" | "anatomy" | "density" | "radius" | "elevation" | "breakpoints" | "layers" }
+const { part } = Astro.props;
+const n = digits(Astro.url.pathname.startsWith("/en/"));
+const css = (k: string) => k.replace(".", "_");
+const SP = Object.entries(space as Record<string, string>).filter(([k]) => k !== "0" && k !== "px").map(([k, v]) => [k, px(v)] as const).sort((a, b) => a[1] - b[1]);
+const USE: Record<string, string> = { "0.5": "نشان و آیکون چسبیده", "1": "عنوان و زیرعنوانش", "1.5": "برچسب و فیلد", "2": "آیکون و متن، دکمه‌های کنار هم", "3": "ردیف‌های یک فهرست", "4": "فیلدهای یک فرم", "6": "داخل کارت، بین کارت‌ها", "8": "دو گروه جدا", "12": "بخش‌های صفحه", "16": "بخش‌های بزرگ صفحهٔ فرود" };
+const HEIGHTS = Object.entries((control as any).height as Record<string, string>).map(([k, v]) => [k, px(v)] as const);
+const RADII: [string, string][] = [["sm", "نشان، گزینهٔ منو"], ["md", "دکمه، فیلد"], ["lg", "کادر داخل کارت"], ["xl", "کارت، پنجره"], ["2xl", "برگهٔ پایین"], ["full", "آواتار، چیپ"]];
+const SHADOWS: [string, string][] = [["sm", "دستگیرهٔ لغزنده"], ["md", "کارت برجسته"], ["lg", "منو، راهنما، پیام"], ["xl", "پاپ‌اور، تقویم"], ["2xl", "دیالوگ"]];
+const BP: [string, string][] = [["xs", "گوشی بزرگ"], ["sm", "گوشی افقی"], ["md", "تبلت"], ["lg", "تبلت افقی، لپ‌تاپ کوچک"], ["xl", "دسکتاپ"], ["2xl", "نمایشگر پهن"]];
+const Z: [string, string][] = [["raised", "سرستون چسبان داخل یک کامپوننت"], ["dropdown", "منو و فهرست بازشو"], ["sticky", "سربرگ چسبان صفحه"], ["overlay", "پردهٔ پشت پنجره"], ["modal", "پنجره‌ای که خودتان می‌سازید"], ["toast", "پیام؛ همیشه روی همه"]];
+const maxBp = px((breakpoint as any)["2xl"]);
+---
+{part === "scale" && (
+  <ul class="fd-space not-prose" role="list">
+    {SP.map(([k, v]) => (
+      <li>
+        <button type="button" class="fd-var" data-copy={`var(--k-space-${css(k)})`} aria-label={`کپی --k-space-${css(k)}`}><code dir="ltr">space-{css(k)}</code></button>
+        <span class="fd-space__px">{n(v)}</span>
+        <span class="fd-space__bar" style={`inline-size: var(--k-space-${css(k)})`} aria-hidden="true"></span>
+        <span class="fd-space__use">{USE[k] ?? ""}</span>
+      </li>
+    ))}
+  </ul>
+)}
+
+{part === "anatomy" && (
+  <div class="fd-anatomy not-prose">
+    <div class="fd-anatomy__stage" aria-hidden="true">
+      <div class="fd-anatomy__card">
+        <b>نشانی تحویل</b>
+        <i style="block-size: var(--k-space-1)" data-n="1"></i>
+        <span class="fd-anatomy__sub">کجا بفرستیم؟</span>
+        <i style="block-size: var(--k-space-6)" data-n="6"></i>
+        <span class="k-label">شهر</span>
+        <i style="block-size: var(--k-space-1_5)" data-n="1_5"></i>
+        <span class="k-input"><span class="k-input__control">اصفهان</span></span>
+        <i style="block-size: var(--k-space-4)" data-n="4"></i>
+        <span class="k-label">کد پستی</span>
+        <i style="block-size: var(--k-space-1_5)" data-n="1_5"></i>
+        <span class="k-input"><span class="k-input__control">۸۱۷۴۶۷۳۴۴۱</span></span>
+        <i style="block-size: var(--k-space-6)" data-n="6"></i>
+        <span class="k-btn k-btn--primary">ذخیره</span>
+      </div>
+    </div>
+    <ul role="list">
+      <li><code dir="ltr">1</code><span><b>{n(4)} پیکسل</b>چیزی که با هم خوانده می‌شود</span></li>
+      <li><code dir="ltr">1_5</code><span><b>{n(6)} پیکسل</b>برچسب و فیلدش</span></li>
+      <li><code dir="ltr">4</code><span><b>{n(16)} پیکسل</b>دو فیلد هم‌ردیف</span></li>
+      <li><code dir="ltr">6</code><span><b>{n(24)} پیکسل</b>گروه بعدی، و فاصلهٔ داخلی کارت</span></li>
+    </ul>
+  </div>
+)}
+
+{part === "density" && (
+  <div class="fd-density not-prose" data-density-demo style={Object.entries((control as any).height as Record<string, string>).map(([k, v]) => `--k-control-height-${k}: ${v}`).join(";") + ";" + Object.entries((control as any)["padding-x"] as Record<string, string>).map(([k, v]) => `--k-control-padding-x-${k}: ${v}`).join(";")}>
+    <fieldset class="k-segmented fd-density__pick">
+      <legend class="k-sr-only">تراکم</legend>
+      {[["0.875", "جمع‌وجور"], ["1", "عادی"], ["1.125", "جادار"]].map(([v, l]) => <label class="k-segmented__item"><input type="radio" name="fd-density" class="k-sr-only" value={v} checked={v === "1"} /><span>{l}</span></label>)}
+    </fieldset>
+    <div class="fd-density__stage">
+      <div class="k-input"><input class="k-input__control" aria-label="جستجوی سفارش" placeholder="جستجوی سفارش" /></div>
+      <button type="button" class="k-btn k-btn--primary">سفارش تازه</button>
+      <button type="button" class="k-btn k-btn--secondary">خروجی گرفتن</button>
+    </div>
+    <dl class="fd-density__sizes">
+      {HEIGHTS.map(([k, v]) => <div><dt><code dir="ltr">{k}</code></dt><dd data-h={v}>{n(v)}</dd></div>)}
+    </dl>
+  </div>
+)}
+
+{part === "radius" && (
+  <ul class="fd-tiles not-prose" role="list">
+    {RADII.map(([k, use]) => (
+      <li>
+        <span class="fd-tile__shape" style={`border-start-start-radius: var(--k-radius-${k})`} aria-hidden="true"></span>
+        <button type="button" class="fd-var" data-copy={`var(--k-radius-${k})`} aria-label={`کپی --k-radius-${k}`}><code dir="ltr">radius-{k}</code></button>
+        <span class="fd-use">{k === "full" ? "" : `${n(px((radius as any)[k]))} · `}{use}</span>
+      </li>
+    ))}
+  </ul>
+)}
+
+{part === "elevation" && (
+  <ul class="fd-tiles fd-tiles--5 not-prose" role="list">
+    {SHADOWS.map(([k, use]) => (
+      <li>
+        <span class="fd-tile__card" style={`box-shadow: var(--k-shadow-${k})`} aria-hidden="true"></span>
+        <button type="button" class="fd-var" data-copy={`var(--k-shadow-${k})`} aria-label={`کپی --k-shadow-${k}`}><code dir="ltr">shadow-{k}</code></button>
+        <span class="fd-use">{use}</span>
+      </li>
+    ))}
+  </ul>
+)}
+
+{part === "breakpoints" && (
+  <ul class="fd-bps not-prose" role="list">
+    {BP.map(([k, use]) => { const w = px((breakpoint as any)[k]); return (
+      <li><code dir="ltr">{k}</code><span class="fd-bps__track" aria-hidden="true"><span style={`inline-size: ${(w / maxBp) * 100}%`}></span></span><b>{n(w)}</b><span class="fd-use">{use}</span></li>
+    ); })}
+  </ul>
+)}
+
+{part === "layers" && (
+  <ol class="fd-layers not-prose" role="list" reversed>
+    {[...Z].reverse().map(([k, use], i) => (
+      <li style={`--i: ${i}`}><button type="button" class="fd-var" data-copy={`var(--k-z-${k})`} aria-label={`کپی --k-z-${k}`}><code dir="ltr">z-{k}</code></button><span class="fd-use">{use}</span><b>{n((zIndex as any)[k])}</b></li>
+    ))}
+  </ol>
+)}
+
+<script>
+  const nf = (v: number) => document.documentElement.lang === "en" ? String(v) : v.toLocaleString("fa-IR", { useGrouping: false });
+  document.querySelectorAll<HTMLElement>("[data-density-demo]").forEach((box) => box.addEventListener("change", (e) => {
+    const v = Number((e.target as HTMLInputElement).value);
+    box.style.setProperty("--k-density", String(v));
+    box.querySelectorAll<HTMLElement>("[data-h]").forEach((d) => (d.textContent = nf(Math.round(Number(d.dataset.h) * v * 10) / 10)));
+  }));
+</script>

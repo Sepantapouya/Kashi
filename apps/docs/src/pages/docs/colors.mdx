@@ -1,0 +1,103 @@
+---
+layout: ../../layouts/Docs.astro
+title: رنگ
+seoTitle: "رنگ در کاشی: نقش‌ها، کنتراست و پالت ایرانی"
+description: رنگ را با نقشش انتخاب کنید، نه با کدش. هر نقش در تم روشن و تیره مقدار خودش را دارد و کنتراستش پیش از هر انتشار سنجیده می‌شود.
+---
+import Intro from "../../components/foundations/Intro.astro";
+import Color from "../../components/foundations/Color.astro";
+import Pair from "../../components/foundations/Pair.astro";
+import { palette, themes, checkContrast } from "@kashi-ui/tokens";
+
+<Intro current="colors" stats={[
+  [Object.keys(themes.dark).filter((k) => /^(bg|text|border)-/.test(k)).length.toLocaleString("fa-IR"), "نقش رنگ"],
+  ["۲", "تم، با کنتراست بالا"],
+  [checkContrast({ all: true }).results.filter((r) => !r.high).length.toLocaleString("fa-IR"), "جفت سنجیده‌شده"],
+  [Object.values(palette).reduce((n, s) => n + Object.keys(s).length, 0).toLocaleString("fa-IR"), "رنگ پایه"],
+]} />
+
+## چطور رنگ انتخاب کنیم
+
+سه پرسش، به همین ترتیب:
+
+1. **روی چه چیزی است؟** سطح را از `bg-*` بردارید: صفحه، بخش یا کارت.
+2. **چقدر مهم است؟** متن را از `text-primary` تا `text-tertiary` انتخاب کنید.
+3. **معنایی دارد؟** فقط آن وقت سراغ رنگ برند یا موفق، هشدار و خطا بروید.
+
+```css
+.order {
+  background: var(--k-bg-elevated);
+  color: var(--k-text-secondary);
+  border: 1px solid var(--k-border-secondary);
+}
+```
+
+## سطح‌ها
+
+صفحه از خاکستری ساخته می‌شود و هر لایه کمی از لایهٔ زیرش جداست. بیشتر از سه لایه روی هم نگذارید.
+
+<Color part="surfaces" />
+
+<Color part="roles" group="bg" />
+
+## متن
+
+<Color part="roles" group="text" />
+
+## مرز
+
+<Color part="roles" group="border" />
+
+## رنگ‌های معنادار
+
+این چهار رنگ فقط برای وضعیت‌اند. همیشه آیکون یا متن کنارشان بگذارید تا کسی که رنگ‌ها را تشخیص نمی‌دهد هم پیام را بگیرد.
+
+<Color part="states" />
+
+## کنتراست
+
+نسبت متن به زمینه، از روی خود توکن‌ها. متن دست‌کم ۴٫۵ به ۱ (AA) و مرز فیلد دست‌کم ۳ به ۱ است؛ اگر جفتی کمتر شود، انتشار متوقف می‌شود.
+
+<Color part="contrast" />
+
+برای کسی که در سیستم‌عاملش «کنتراست بیشتر» را روشن کرده، متن‌ها خودکار به ۷ به ۱ (AAA) می‌رسند. با `data-contrast="more"` روی هر بخش هم می‌شود آن را دستی روشن کرد.
+
+## درست و نادرست
+
+<Pair do="یک دکمهٔ پررنگ در هر صفحه؛ چشم می‌داند کجا برود." dont="وقتی همه‌چیز پررنگ است، هیچ‌کدام مهم به نظر نمی‌رسد.">
+  <div slot="good" style="display: flex; gap: 0.5rem"><span class="k-btn k-btn--primary">پرداخت</span><span class="k-btn k-btn--secondary">ذخیره</span></div>
+  <div slot="bad" style="display: flex; gap: 0.5rem"><span class="k-btn k-btn--primary">پرداخت</span><span class="k-btn k-btn--primary">ذخیره</span></div>
+</Pair>
+
+<Pair do="وضعیت را با متن هم بگویید." dont="رنگ تنها برای کوررنگی و چاپ سیاه‌وسفید معنایی ندارد.">
+  <div slot="good" style="display: flex; gap: 0.5rem"><span class="k-badge k-badge--success"><span class="k-badge__dot"></span>پرداخت شد</span><span class="k-badge k-badge--error"><span class="k-badge__dot"></span>ناموفق</span></div>
+  <div slot="bad" style="display: flex; gap: 1rem"><span style="inline-size: 0.875rem; block-size: 0.875rem; border-radius: 50%; background: var(--k-text-success)"></span><span style="inline-size: 0.875rem; block-size: 0.875rem; border-radius: 50%; background: var(--k-text-error)"></span></div>
+</Pair>
+
+- در کامپوننت‌ها نقش را بنویسید (`--k-text-secondary`)، نه پله را (`--k-shab-700`). پله در تم دیگر عوض نمی‌شود و متن ناخوانا می‌شود.
+- `text-quaternary` برای متنی که باید خوانده شود کم‌رنگ است.
+- رنگ خطا را برای تأکید یا تزئین به کار نبرید.
+
+## نمودارها
+
+<Color part="charts" />
+
+رنگ‌های دسته‌ای را به ترتیب بردارید؛ ترتیبشان طوری چیده شده که همسایه‌ها با کوررنگی هم از هم جدا بمانند.
+
+## پالت پایه
+
+شش طیف با نام‌های ایرانی. نقش‌های بالا از همین‌ها ساخته شده‌اند؛ مستقیم فقط برای تصویرسازی و موارد خاص به کارشان ببرید. برای کپی روی هر رنگ بزنید.
+
+<Color part="palette" />
+
+## رنگ برند خودتان
+
+یک رنگ بدهید؛ همهٔ پله‌ها و نقش‌های برند از آن ساخته می‌شوند. [تم‌ساز](/docs/theming/) کنتراستش را هم می‌سنجد.
+
+```ts
+import { createTheme } from "@kashi-ui/tokens";
+
+const css = createTheme({ brand: "#5b5bd6" });
+```
+
+همین توکن‌ها در [Tailwind](/docs/tailwind/) و [Flutter](/docs/flutter/) و [کیت فیگما](/docs/figma/) با همین نام‌ها هست. مسیر کامل از رنگ تا دکمه را در [معماری توکن‌ها](/tokens/) ببینید.

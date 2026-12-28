@@ -1,0 +1,16 @@
+---
+// یک جفت «درست / نادرست» با نمونهٔ زنده؛ همان ظاهر راهنمای استفادهٔ کامپوننت‌ها
+import { iconSvg } from "@kashi-ui/icons";
+interface Props { do: string; dont: string }
+const { do: yes, dont: no } = Astro.props;
+---
+<div class="fd-pair not-prose">
+  <figure class="fd-ex fd-ex--do">
+    <div class="fd-ex__stage" inert><slot name="good" /></div>
+    <figcaption><span class="fd-ex__mark"><span set:html={iconSvg("check", { size: 14 }) ?? ""} />درست</span>{yes}</figcaption>
+  </figure>
+  <figure class="fd-ex fd-ex--dont">
+    <div class="fd-ex__stage" inert><slot name="bad" /></div>
+    <figcaption><span class="fd-ex__mark"><span set:html={iconSvg("close", { size: 14 }) ?? ""} />نادرست</span>{no}</figcaption>
+  </figure>
+</div>

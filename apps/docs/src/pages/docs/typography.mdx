@@ -1,13 +1,74 @@
 ---
 layout: ../../layouts/Docs.astro
-title: فونت و تایپوگرافی
-description: فونت کاشی پیش‌فرض دیزاین‌سیستم است و همراه پکیج می‌آید؛ هر فونت دیگری، رایگان یا خریداری‌شده، با یک خط جایش می‌نشیند.
+title: تایپوگرافی
+seoTitle: "تایپوگرافی فارسی در کاشی: نقش متن، اندازه و فونت"
+description: برای هر متن یک نقش آماده هست که اندازه، وزن و ارتفاع خطش برای فارسی تنظیم شده. فونت را هم با یک خط عوض می‌کنید.
 ---
 import FontPlayground from "../../components/FontPlayground.astro";
 import Props from "../../components/Props.astro";
 import { fonts } from "../../data/fonts";
+import Intro from "../../components/foundations/Intro.astro";
+import Type from "../../components/foundations/Type.astro";
+import Pair from "../../components/foundations/Pair.astro";
+import { font, text } from "@kashi-ui/tokens";
 
-## پیش‌نمایش زنده
+<Intro current="typography" stats={[
+  [Object.keys(text).length.toLocaleString("fa-IR"), "نقش متن"],
+  [Object.keys(font.size).length.toLocaleString("fa-IR"), "اندازه"],
+  ["۱۵", "پیکسل، متن بدنه"],
+  ["۱٫۷۵", "ارتفاع خط بدنه"],
+]} />
+
+## نقش‌ها
+
+به‌جای انتخاب جدای اندازه و وزن، نقش متن را بردارید. کامپوننت‌ها هم از همین نقش‌ها می‌خوانند، پس متن شما کنارشان یکدست می‌ماند. با کلیک روی نام، کد CSS کپی می‌شود.
+
+<Type part="roles" />
+
+```css
+.order-title {
+  font-size: var(--k-type-title-size);
+  font-weight: var(--k-type-title-weight);
+  line-height: var(--k-type-title-leading);
+}
+```
+
+## اندازه‌ها
+
+بیشتر صفحه‌ها با سه اندازه کامل‌اند: یکی برای عنوان، یکی برای بدنه و یکی برای توضیح. عددها به پیکسل‌اند.
+
+<Type part="scale" />
+
+## وزن
+
+برای نشان دادن اهمیت، اول وزن را عوض کنید و بعد اندازه را. کج (italic) در فارسی رسم نیست؛ برای تأکید از وزن استفاده کنید.
+
+<Type part="weights" />
+
+## ارتفاع خط
+
+حرف‌های فارسی بالا و پایین خط نقطه و دنباله دارند و از لاتین جای عمودی بیشتری می‌خواهند. هرچه متن کوتاه‌تر و درشت‌تر، خط‌ها نزدیک‌تر.
+
+<Type part="leading" />
+
+## درست و نادرست
+
+<Pair do="حرف‌ها به هم چسبیده می‌مانند." dont="فاصلهٔ حروف، اتصال کلمهٔ فارسی را می‌شکند.">
+  <b slot="good" lang="fa" dir="rtl" style="font-size: 1.5rem">تحویل امروز</b>
+  <b slot="bad" lang="fa" dir="rtl" class="fd-spread" style="font-size: 1.5rem" aria-label="تحویل امروز">{["ت‍", "‍ح‍", "‍و", "ی‍", "‍ل", " ", "ا", "م‍", "‍ر", "و‌", "ز‌"].map((l) => <span aria-hidden="true">{l}</span>)}</b>
+</Pair>
+
+<Pair do="از راست تراز است و فاصلهٔ کلمه‌ها یکدست می‌ماند." dont="تراز دوطرفه در ستون باریک، بین کلمه‌ها سوراخ می‌اندازد.">
+  <p slot="good" lang="fa" dir="rtl" style="max-inline-size: 13rem; margin: 0; line-height: 1.75">برای پیگیری مرسوله، شناسه را در صفحهٔ سفارش‌ها وارد کنید.</p>
+  <p slot="bad" lang="fa" dir="rtl" style="max-inline-size: 13rem; margin: 0; line-height: 1.75; text-align: justify; text-align-last: justify">برای پیگیری مرسوله، شناسه را در صفحهٔ سفارش‌ها وارد کنید.</p>
+</Pair>
+
+- طول خط متن خواندنی را با `max-inline-size: 65ch` نگه دارید.
+- در متن فارسی رقم فارسی بنویسید و عددهای ستونی را با `font-variant-numeric: tabular-nums` تراز کنید.
+- نام لاتین وسط جملهٔ فارسی را در `<bdi>` بگذارید تا ترتیب کلمه‌ها به هم نریزد.
+- متن مهم را کوچک‌تر از `--k-text-xs` نکنید.
+
+## امتحان فونت
 
 فونت‌ها فقط هنگام انتخاب بارگذاری می‌شوند. کد تولیدشده را کپی کنید.
 
@@ -34,7 +95,7 @@ import { fonts } from "../../data/fonts";
 
 راهنمای کامل نصب (وب، React و Next.js، Tailwind، فیگما، ویندوز و مک) و دانلود فایل‌ها در [صفحهٔ فونت کاشی](/font/#install) است.
 
-## سه متغیر برای فونت
+## متغیرهای فونت
 
 | متغیر | پیش‌فرض | کاربرد |
 |---|---|---|
@@ -98,7 +159,7 @@ const css = createTheme({
 // css شامل قواعد @font-face و متغیرهاست؛ آن را در یک <style> یا فایل CSS بگذارید
 ```
 
-نام تنها (مثل `"IRANSansX"`) خودکار با فونت کاشی و فونت‌های سیستم کامل می‌شود تا تا زمان بارگذاری فونت اصلی، متن نامرئی نباشد.
+نام تنها (مثل `"IRANSansX"`) خودکار با فونت کاشی و فونت‌های سیستم کامل می‌شود تا زمان بارگذاری فونت اصلی، متن نامرئی نباشد.
 
 > **حجم:** اگر فونت دیگری استفاده می‌کنید، به‌جای `@kashi-ui/css` فایل `@kashi-ui/css/kashi.nofont.css` را وارد کنید تا فایل‌های فونت در خروجی شما نیاید. مرورگر به‌هرحال فقط فونتی را دانلود می‌کند که واقعاً استفاده شود.
 
@@ -110,7 +171,7 @@ const css = createTheme({
 :root { --k-font-sans: "Inter", "Kashi", Tahoma, sans-serif; }
 ```
 
-## اندازه و ارتفاع خط
+## وقتی فونت درشت‌تر یا ریزتر است
 
 فونت‌ها در یک اندازهٔ یکسان، درشتی متفاوتی دارند. با `textScale` (یا `--k-text-scale`) همهٔ اندازه‌ها را با هم کوچک یا بزرگ کنید، مثلاً `0.95` برای فونتی که درشت‌تر دیده می‌شود. ارتفاع خط با `--k-leading-normal` (پیش‌فرض ۱٫۷۵) قابل‌تغییر است؛ حروف فارسی به‌خاطر نقطه‌ها و دندانه‌ها فضای عمودی بیشتری از لاتین لازم دارند.
 
