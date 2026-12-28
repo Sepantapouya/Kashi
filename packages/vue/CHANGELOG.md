@@ -1,5 +1,13 @@
 # @kashi-ui/vue
 
+## 2.45.0
+
+### Patch Changes
+
+- Updated dependencies [60cbe2e]
+  - @kashi-ui/css@2.45.0
+  - @kashi-ui/elements@2.45.0
+
 ## 2.44.0
 
 ### Patch Changes

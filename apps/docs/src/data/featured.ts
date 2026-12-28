@@ -14,7 +14,7 @@ export const featured: {
   /** پیش‌نمایش کوچک داخل کارت */
   art: FeaturedArt;
 } = {
-  since: "2.44",
+  since: "2.45",
   href: "/docs/agent-setup/",
   title: "راه‌اندازی دستیار",
   text: "رنگ، فونت و گردی برند را انتخاب کنید و AGENTS.md، DESIGN.md، CLAUDE.md و تم آماده بگیرید.",
