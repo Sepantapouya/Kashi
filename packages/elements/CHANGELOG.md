@@ -1,5 +1,18 @@
 # @kashi-ui/elements
 
+## 2.45.0
+
+### Minor Changes
+
+- 60cbe2e: دکمه: گونهٔ `ghost`، متن رنگ برند بدون حاشیه و زمینه، برای عمل سبکی که باید دیده شود («افزودن ردیف»)؛ در React، وب‌کامپوننت، Vue، Svelte، وردپرس، Flutter و کیت فیگما. مبدل MUI هم `variant="text"` با رنگ اصلی را به `ghost` می‌برد. در کیت فیگما فیلد موبایل حالت خطا با نشان اپراتور دارد.
+
+### Patch Changes
+
+- Updated dependencies [60cbe2e]
+  - @kashi-ui/css@2.45.0
+  - @kashi-ui/bank-logos@2.45.0
+  - @kashi-ui/persian@2.45.0
+
 ## 2.44.0
 
 ### Minor Changes
