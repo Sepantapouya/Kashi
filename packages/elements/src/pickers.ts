@@ -117,7 +117,7 @@ export class KashiDateRangePicker extends HTMLBase {
   }
 
   open() {
-    if (this.pop || this.hasAttribute("disabled")) return;
+    if (!this.isConnected || this.pop || this.hasAttribute("disabled")) return;
     this.draft = { ...this.current };
     const wrap = this.querySelector(".k-daterange")!;
     const pop = document.createElement("div");
@@ -668,6 +668,7 @@ export class KashiColorPicker extends HTMLBase {
   }
 
   private openPanel() {
+    if (!this.isConnected) return;
     const anchor = this.querySelector(".k-color__anchor")!;
     const p = document.createElement("div");
     p.className = "k-color__panel";

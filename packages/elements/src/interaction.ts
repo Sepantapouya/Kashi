@@ -225,6 +225,7 @@ export class KashiToolbar extends HTMLBase {
     if (!this.contains(e.target as Node)) this.expand(false);
   };
   private expand(open: boolean) {
+    if (open && !this.isConnected) return;
     // جای نوار در صفحه می‌ماند تا محتوای زیرش نپرد
     if (open) this.style.setProperty("--_bar", `${this.offsetHeight}px`);
     this.toggleAttribute("data-expanded", open);
@@ -362,6 +363,7 @@ export class KashiMenubar extends HTMLBase {
     return key === "ArrowRight" ? (rtl ? -1 : 1) : key === "ArrowLeft" ? (rtl ? 1 : -1) : 0;
   }
   private setOpen(i: number | null, focus: "first" | "last" | null = null) {
+    if (i !== null && !this.isConnected) return;
     this.openIndex = i;
     this.querySelectorAll<HTMLElement>("[role=menu]").forEach((m, j) => (m.hidden = j !== i));
     this.triggers().forEach((t, j) => {

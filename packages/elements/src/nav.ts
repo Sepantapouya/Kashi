@@ -260,6 +260,7 @@ export class KashiContextMenu extends HTMLBase {
   }
 
   private openAt(x: number, y: number) {
+    if (!this.isConnected) return;
     const menu = this.menu!;
     this.returnTo = (document.activeElement as HTMLElement) ?? this;
     menu.hidden = false;

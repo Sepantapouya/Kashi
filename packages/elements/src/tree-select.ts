@@ -278,7 +278,7 @@ export class KashiTreeSelect extends HTMLBase {
   }
 
   private show() {
-    if (this.hasAttribute("disabled") || this.hasAttribute("readonly")) return;
+    if (!this.isConnected || this.hasAttribute("disabled") || this.hasAttribute("readonly")) return;
     this.isOpen = true;
     this.input.setAttribute("aria-expanded", "true");
     this.tree.hidden = false;

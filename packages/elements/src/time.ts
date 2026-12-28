@@ -349,7 +349,7 @@ export class KashiTimePicker extends HTMLBase {
 
   /** باز کردن صفحهٔ ساعت */
   open() {
-    if (this.pop || this.hasAttribute("disabled")) return;
+    if (!this.isConnected || this.pop || this.hasAttribute("disabled")) return;
     const wrap = this.querySelector(".k-timepicker")!;
     const box = this.querySelector<HTMLElement>(".k-input")!;
     const pop = document.createElement("div");

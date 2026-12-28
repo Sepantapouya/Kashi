@@ -5,7 +5,7 @@ import { faCommon, faSources, safeUrl, siteName } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { Tooltip } from "./Tooltip.js";
-import { arr, useHeldFocus } from "./utils.js";
+import { arr, finite, useHeldFocus } from "./utils.js";
 
 export interface Source {
   id?: string;
@@ -87,11 +87,12 @@ export interface CitationProps {
 export function Citation({ index, source, href, className }: CitationProps) {
   const { sources: M, common } = useMessages({ sources: faSources, common: faCommon });
   const { n } = useKashiLocale();
+  const num = n(finite(index) || 1); // شماره‌ای که نرسیده «undefined» نوشته نمی‌شود
   const to = safeUrl(href ?? source?.url), title = source?.title ?? "", site = source?.site ?? siteName(source?.url);
-  const label = title ? M.source(n(index), title) : M.source(n(index), site || n(index));
+  const label = title ? M.source(num, title) : M.source(num, site || num);
   const out = !!to && /^https?:/i.test(to);
   const mark = to
-    ? <a className={cx("k-cite", className)} href={to} target={out ? "_blank" : undefined} rel={out ? "noopener noreferrer nofollow" : undefined} aria-label={label}>{n(index)}</a>
-    : <button type="button" className={cx("k-cite", className)} aria-label={label}>{n(index)}</button>;
+    ? <a className={cx("k-cite", className)} href={to} target={out ? "_blank" : undefined} rel={out ? "noopener noreferrer nofollow" : undefined} aria-label={label}>{num}</a>
+    : <button type="button" className={cx("k-cite", className)} aria-label={label}>{num}</button>;
   return title ? <Tooltip content={site ? `${title}${common.list}${site}` : title}>{mark}</Tooltip> : mark;
 }

@@ -35,3 +35,13 @@ test("نامی که از سرور نرسیده «undefined» خوانده نمی
   assert.doesNotMatch(render(K.BarChart, { title: "فروش", data: [{ value: 3 }] }), JUNK);
   assert.doesNotMatch(render(K.Gallery, { images: [{ src: "a.png" }] }), JUNK);
 });
+
+test("شمارهٔ منبع، تعداد نظر و نام ابزار خراب در متن نوشته نمی‌شوند", () => {
+  for (const v of [undefined, null, NaN, Infinity]) assert.doesNotMatch(render(K.Citation, { index: v, source: { title: "شرایط بازگشت" } }), JUNK);
+  assert.match(render(K.Citation, { index: 3 }), />۳</);
+  const product = (reviews) => render(K.ProductCard, { title: "کاشی", price: 10, rating: 4.7, reviews });
+  assert.doesNotMatch(product(Infinity), /Infinity|k-product__reviews/);
+  assert.match(product(12), /k-product__reviews/);
+  assert.match(render(K.ToolCall, {}), /aria-label="ابزار"/);
+  assert.match(render(K.ToolCall, { tool: "search" }), /aria-label="ابزار search"/);
+});
