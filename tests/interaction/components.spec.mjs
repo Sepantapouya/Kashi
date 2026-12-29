@@ -327,6 +327,8 @@ test("splitter بسته‌شدنی: Enter، دوبار کلیک، منو و کش
   await page.getByRole("menuitem", { name: "باز کردن پنل" }).click();
   await expect(out(page, "fold")).toHaveText("30");
   await expect(handle).toBeFocused();
+  // با prefers-reduced-motion اندازهٔ تازه یک فریم دیرتر می‌نشیند؛ جای دستگیره پس از آن خوانده شود
+  await expect.poll(async () => (await box.locator(".k-splitter__pane").first().boundingBox()).width).toBeGreaterThan(50);
   const h = await handle.boundingBox(), b = await box.locator(".k-splitter").boundingBox();
   await page.mouse.move(h.x, h.y + 20);
   await page.mouse.down();
