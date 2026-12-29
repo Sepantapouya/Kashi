@@ -1,7 +1,7 @@
 // شناسهٔ قبض، امضا، برش تصویر، گانت، فاکتور، فهرست‌های بلند و جدول حرفه‌ای
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mount, type } from "./setup.mjs";
+import { K, mount, type } from "./setup.mjs";
 import "../dist/index.js";
 
 const key = (el, k, extra = {}) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...extra }));
@@ -239,4 +239,48 @@ test("kashi-infinite-scroll: موردی که هم‌زمان با پایان loa
   s.removeAttribute("loading");
   assert.match(s.querySelector(".k-infinite [aria-live]").textContent, /۲ مورد/);
   assert.equal(s.querySelectorAll(".k-infinite__items > p").length, 3);
+});
+
+test("kashi-tabs: زبانهٔ غیرفعال در آغاز و پس از بستن انتخاب نمی‌شود", () => {
+  const t = mount('<kashi-tabs label="x"><div data-tab="۱" data-value="a" data-disabled></div><div data-tab="۲" data-value="b"></div><div data-tab="۳" data-value="c" data-closable></div><div data-tab="۴" data-value="d" data-disabled></div></kashi-tabs>');
+  assert.equal(t.value, "b");
+  t.value = "c";
+  t.querySelector(".k-tabs__close").dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  assert.equal(t.value, "b");
+});
+
+test("کلاسی که کاربر روی خود عنصر نوشته پاک نمی‌شود", async () => {
+  for (const tag of ["kashi-toolbar", "kashi-toggle-group", "kashi-list", "kashi-navigation-bar", "kashi-split-button", "kashi-emoji-picker", "kashi-event-calendar"]) {
+    const el = mount(`<${tag} class="mt-4 mine" label="x"><button>۱</button></${tag}>`);
+    await new Promise((r) => setTimeout(r));
+    assert.ok(el.classList.contains("mine") && el.classList.contains("mt-4"), tag);
+    assert.ok([...el.classList].some((c) => c.startsWith("k-")), tag);
+  }
+  const t = mount('<kashi-toolbar class="mine" plain label="x"><button>۱</button></kashi-toolbar>');
+  await new Promise((r) => setTimeout(r));
+  t.removeAttribute("plain");
+  assert.equal(t.className, "mine k-toolbar");
+});
+
+test("مقدار ویژگی‌ها کد HTML تزریق نمی‌کند", () => {
+  const evil = 'x" onpwn="1"><img data-pwn>';
+  for (const tag of K.KASHI_ELEMENTS) {
+    for (const a of customElements.get(tag).observedAttributes ?? []) {
+      const el = document.createElement(tag);
+      el.setAttribute("name", "x");
+      el.setAttribute("value", "1");
+      el.setAttribute(a, evil);
+      document.body.append(el);
+      assert.equal(document.querySelector("[onpwn], [data-pwn]"), null, `${tag} ${a}`);
+      el.remove();
+    }
+  }
+});
+
+test("kashi-list-item: با انتخاب شدن، فوکوس روی ردیف می‌ماند", async () => {
+  const el = mount('<kashi-list-item heading="سارا" interactive></kashi-list-item>');
+  el.querySelector("button").focus();
+  el.setAttribute("selected", "");
+  await Promise.resolve();
+  assert.equal(document.activeElement, el.querySelector(".k-list__main"));
 });

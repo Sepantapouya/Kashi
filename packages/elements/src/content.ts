@@ -84,7 +84,7 @@ export class KashiBadge extends Wrap {
 // ---------- آواتار ----------
 const TONES = ["brand", "info", "success", "warning", "error"] as const;
 /** حروف اول دو کلمهٔ اول؛ با نیم‌فاصله تا حروف فارسی به هم نچسبند */
-export const initials = (name: string, max = 2) => name.trim().split(/\s+/).slice(0, max).map((w) => w[0] ?? "").join("‌").toUpperCase();
+export const initials = (name: string, max = 2) => name.trim().split(/\s+/).slice(0, max).map((w) => [...w][0] ?? "").join("‌").toUpperCase();
 /** رنگ ثابت از روی نام */
 export function autoTone(name: string) {
   let h = 0;
@@ -116,7 +116,7 @@ export class KashiAvatar extends HTMLBase {
     const inner = src && !this.failed
       ? `<img class="k-avatar__image" src="${esc(src)}" alt="">`
       : `<span aria-hidden="true">${esc(initials(name, size === "xs" || size === "sm" ? 1 : 2))}</span>`;
-    this.innerHTML = `<span role="img" aria-label="${esc(label)}" data-tone="${tone}" class="${cx("k-avatar", size !== "md" && `k-avatar--${size}`, bool(this, "square") && "k-avatar--square", tone !== "neutral" && `k-avatar--${tone}`)}">${inner}${status ? `<span class="k-avatar__status k-avatar__status--${status}" aria-hidden="true"></span>` : ""}</span>`;
+    this.innerHTML = `<span role="img" aria-label="${esc(label)}" data-tone="${esc(tone)}" class="${cx("k-avatar", size !== "md" && `k-avatar--${esc(size)}`, bool(this, "square") && "k-avatar--square", tone !== "neutral" && `k-avatar--${esc(tone)}`)}">${inner}${status ? `<span class="k-avatar__status k-avatar__status--${esc(status)}" aria-hidden="true"></span>` : ""}</span>`;
     this.querySelector("img")?.addEventListener("error", () => {
       this.failed = true;
       this.render();
@@ -144,7 +144,7 @@ export class KashiAvatarGroup extends Wrap {
     if (!extra) return;
     const size = this.getAttribute("size") ?? "md";
     const label = this.getAttribute("more-label")?.replace("{n}", num(this, extra)) ?? msg().avatar.more(num(this, extra));
-    this.box.insertAdjacentHTML("beforeend", `<span data-more role="img" aria-label="${esc(label)}" class="${cx("k-avatar", size !== "md" && `k-avatar--${size}`)}"><span aria-hidden="true">+${num(this, extra)}</span></span>`);
+    this.box.insertAdjacentHTML("beforeend", `<span data-more role="img" aria-label="${esc(label)}" class="${cx("k-avatar", size !== "md" && `k-avatar--${esc(size)}`)}"><span aria-hidden="true">+${num(this, extra)}</span></span>`);
   }
 }
 

@@ -149,7 +149,7 @@ export class KashiTabs extends HTMLBase {
   private setup() {
     if (!this.list) this.build();
     this.decorate();
-    this.select(this.getAttribute("value") ?? this.panels[0]?.dataset.value ?? "", false);
+    this.select(this.getAttribute("value") ?? "", false);
     if (typeof ResizeObserver !== "undefined" && !this.ro) {
       this.ro = new ResizeObserver(() => this.measure());
       this.ro.observe(this.list!);
@@ -278,7 +278,7 @@ export class KashiTabs extends HTMLBase {
 
   private select(value: string, user: boolean) {
     const tabs = [...this.list!.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
-    if (!tabs.some((t) => t.dataset.value === value)) value = tabs[0]?.dataset.value ?? "";
+    if (!tabs.some((t) => t.dataset.value === value)) value = (tabs.find((t) => !t.disabled) ?? tabs[0])?.dataset.value ?? "";
     for (const t of tabs) {
       const on = t.dataset.value === value;
       t.setAttribute("aria-selected", String(on));
@@ -313,7 +313,9 @@ export class KashiTabs extends HTMLBase {
   private closeTab(tab: HTMLButtonElement) {
     const value = tab.dataset.value!;
     if (!this.dispatchEvent(new CustomEvent("kashi-close", { bubbles: true, cancelable: true, detail: { value } }))) return;
-    const tabs = [...this.list!.querySelectorAll<HTMLButtonElement>('[role="tab"]')], i = tabs.indexOf(tab), next = tabs[i + 1] ?? tabs[i - 1];
+    const tabs = [...this.list!.querySelectorAll<HTMLButtonElement>('[role="tab"]')], i = tabs.indexOf(tab);
+    // زبانهٔ غیرفعال نه انتخاب می‌شود نه فوکوس می‌گیرد
+    const next = tabs.slice(i + 1).find((t) => !t.disabled) ?? tabs.slice(0, i).reverse().find((t) => !t.disabled);
     const active = tab.getAttribute("aria-selected") === "true", focused = tab === document.activeElement;
     this.panels.find((p) => p.dataset.value === value)?.remove();
     tab.remove();

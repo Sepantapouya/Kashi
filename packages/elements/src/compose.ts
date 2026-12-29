@@ -2,7 +2,7 @@ import {
   diffHunks, diffLines, diffStats, EMOJI_CATEGORIES, emojiList, formatJalali, fromISODate, getIranHoliday, jalaliMonthLength, jalaliWeekday,
   persianFilter, searchEmoji, toGregorian, toISODate, toJalali, type EmojiCategory, type EmojiItem,
 } from "@kashi-ui/persian";
-import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
+import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, num, uid, hostClass } from "./base.js";
 import { jsonAttr, templateNodes, toList } from "./parts.js";
 
 // ---------- Mention ----------
@@ -251,7 +251,7 @@ export class KashiEmojiPicker extends HTMLBase {
     const E = msg().emoji;
     const cats = this.cats();
     const all = this.items.filter((e) => cats.includes(e.category));
-    this.className = "k-emoji" + (this.hasAttribute("inline") ? " k-emoji--inline" : "");
+    hostClass(this, "k-emoji" + (this.hasAttribute("inline") ? " k-emoji--inline" : ""));
     this.setAttribute("role", "group");
     this.setAttribute("aria-label", E.label);
     const rec = this.recent();
@@ -569,7 +569,7 @@ export class KashiEventCalendar extends HTMLBase {
       }
       body = `<div class="k-evcal__grid" role="grid" aria-labelledby="${this.key}-title"><div class="k-evcal__weekdays" role="row">${weekdays.map((w, i) => `<div role="columnheader" class="k-evcal__weekday" aria-label="${esc(w)}"><span aria-hidden="true">${esc(weekdaysShort[i])}</span></div>`).join("")}</div>${rows.join("")}</div>`;
     }
-    this.className = "k-evcal";
+    hostClass(this, "k-evcal");
     this.dataset.view = view;
     this.innerHTML = header + body;
 

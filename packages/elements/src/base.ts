@@ -1105,3 +1105,12 @@ export function openerOf(): HTMLElement | null {
   const hit = ev?.type === "click" && ev.target instanceof Element ? ev.target.closest<HTMLElement>("button, a[href], [tabindex]") : null;
   return hit && (!at || at === document.body || (at !== hit && at.contains(hit))) ? hit : at;
 }
+
+const hostClasses = new WeakMap<Element, string[]>();
+/** کلاس‌های کاشی روی خود عنصر؛ کلاس‌هایی که کاربر نوشته (class="mt-4") دست نمی‌خورند */
+export function hostClass(el: Element, names: string) {
+  const next = names.split(/\s+/).filter(Boolean);
+  for (const c of hostClasses.get(el) ?? []) if (!next.includes(c)) el.classList.remove(c);
+  el.classList.add(...next);
+  hostClasses.set(el, next);
+}

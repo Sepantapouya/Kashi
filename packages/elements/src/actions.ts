@@ -1,5 +1,5 @@
 // دکمهٔ دوبخشی، دکمهٔ شناور، پیوند و برچسب با توضیح
-import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, svg } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, svg, hostClass } from "./base.js";
 import { cx, takeSlot } from "./parts.js";
 import { KashiDropdownMenu } from "./menu.js";
 
@@ -53,7 +53,7 @@ export class KashiSplitButton extends HTMLBase {
     const disabled = bool(this, "disabled");
     const cls = cx("k-btn", `k-btn--${this.getAttribute("variant") ?? "primary"}`, size !== "md" && `k-btn--${size}`);
     this.setAttribute("role", "group");
-    this.className = cx("k-split", bool(this, "block") && "k-split--block");
+    hostClass(this, cx("k-split", bool(this, "block") && "k-split--block"));
     main.className = cls;
     main.type = this.getAttribute("type") === "submit" ? "submit" : "button";
     main.disabled = disabled;
