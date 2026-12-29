@@ -35,8 +35,8 @@ function CardNumberInput({ value, defaultValue, onValueChange, digits, showBank 
     <div data-slot="card-number-input" className="relative" dir="ltr">
       <Input
         placeholder={digits === "latin" ? "0000 0000 0000 0000" : "۰۰۰۰ ۰۰۰۰ ۰۰۰۰ ۰۰۰۰"}
-        aria-invalid={invalid || props["aria-invalid"] || undefined}
         {...props}
+        aria-invalid={invalid || props["aria-invalid"] || undefined}
         {...field.inputProps}
         autoComplete="cc-number"
         ref={mergeRefs(ref, field.inputProps.ref)}
