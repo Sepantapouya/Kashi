@@ -54,6 +54,7 @@ export function Lightbox({ images: imagesProp, index, onIndexChange, thumbnails 
   const [dir, setDir] = useState<1 | -1>(1);
   const swipe = useRef<{ x: number; y: number; id: number } | null>(null);
   const [dx, setDx] = useState(0);
+  const dragged = useRef(false); // click پس از کشیدن، نه بزرگ‌نمایی است نه بستن
   const titleId = useId();
   const last = useRef(0);
   if (index !== null) last.current = index;
@@ -121,6 +122,7 @@ export function Lightbox({ images: imagesProp, index, onIndexChange, thumbnails 
         else onIndexChange(null);
       }}
       onClick={(e) => {
+        if (dragged.current) return;
         if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains("k-lightbox__stage")) onIndexChange(null);
       }}
     >
@@ -137,6 +139,7 @@ export function Lightbox({ images: imagesProp, index, onIndexChange, thumbnails 
       <div
         className="k-lightbox__stage"
         onPointerDown={(e) => {
+          dragged.current = false;
           if (zoom || (e.target as HTMLElement).closest("button")) return;
           swipe.current = { x: e.clientX, y: e.clientY, id: e.pointerId };
         }}
@@ -147,6 +150,8 @@ export function Lightbox({ images: imagesProp, index, onIndexChange, thumbnails 
           setDx(0);
           if (!s || s.id !== e.pointerId) return;
           const d = e.clientX - s.x;
+          dragged.current = Math.hypot(d, e.clientY - s.y) > 4;
+          if (dragged.current) setTimeout(() => { dragged.current = false; }, 0);
           if (Math.abs(d) > 60 && Math.abs(d) > Math.abs(e.clientY - s.y)) {
             // کشیدن به سمت شروع خط یعنی بعدی
             const rtl = isRtl(ref.current);
@@ -170,7 +175,7 @@ export function Lightbox({ images: imagesProp, index, onIndexChange, thumbnails 
               data-zoom={zoom ? "" : undefined}
               style={zoom ? ({ transformOrigin: `${zoom.x}% ${zoom.y}%` } as CSSProperties) : undefined}
               onClick={(e) => {
-                if (Math.abs(dx) > 4) return;
+                if (dragged.current) return;
                 const r = e.currentTarget.getBoundingClientRect();
                 setZoom(zoom ? null : { x: ((e.clientX - r.left) / r.width) * 100, y: ((e.clientY - r.top) / r.height) * 100 });
               }}

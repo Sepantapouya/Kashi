@@ -19,15 +19,26 @@ export class KashiSignaturePad extends HTMLBase {
   private key = uid("kashi-sign");
   private canvas: HTMLCanvasElement | null = null;
   private ro: ResizeObserver | null = null;
+  private theme: MutationObserver | null = null;
   private built = false;
 
   /** پس از setLocale */
   relocale() { this.build(); }
   connectedCallback() {
     if (!this.built) this.build();
+    else if (this.canvas) {
+      this.ro?.observe(this.canvas); // جابه‌جا شدن در صفحه
+      this.redraw();
+    }
+    // رنگ جوهر از تم می‌آید
+    if (typeof MutationObserver !== "undefined") {
+      this.theme ??= new MutationObserver(() => this.redraw());
+      this.theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    }
   }
   disconnectedCallback() {
     this.ro?.disconnect();
+    this.theme?.disconnect();
   }
   attributeChangedCallback(_n: string, old: string | null, next: string | null) {
     if (this.built && old !== next) this.build();

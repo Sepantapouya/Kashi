@@ -43,7 +43,9 @@ export function ContextMenu({ children, menu, label, className }: ContextMenuPro
   };
   useEffect(() => cancelPress, []);
   const openAt = (x: number, y: number) => {
-    returnTo.current = (document.activeElement as HTMLElement) ?? area.current;
+    cancelPress(); // اندروید هم contextmenu می‌فرستد و هم زمان‌سنج لمس تمام می‌شود
+    const from = document.activeElement as HTMLElement | null;
+    if (!list.current?.contains(from)) returnTo.current = from ?? area.current;
     setPos({ x, y });
   };
 

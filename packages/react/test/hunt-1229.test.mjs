@@ -269,3 +269,35 @@ test("InlineEdit: دو بار زدن ذخیره یک بار ذخیره می‌ک
   await act(async () => fail(new Error("x")));
   assert.equal(document.activeElement, box.querySelector("input"));
 });
+
+test("نمودارها: کوتاه شدن داده وسط hover صفحه را نمی‌اندازد", async () => {
+  const data = [{ label: "الف", value: 3 }, { label: "ب", value: 2 }, { label: "پ", value: 1 }];
+  for (const [C, sel] of [[K.BarList, ".k-barlist__row"], [K.ProportionBar, ".k-proportion__seg"], [K.PieChart, ".k-pie__legend li"]]) {
+    const { box, root } = await mount(h(C, { title: "فروش", data }));
+    const last = [...box.querySelectorAll(sel)].at(-1);
+    await act(async () => last.dispatchEvent(new win.PointerEvent("pointerover", { bubbles: true })));
+    await act(async () => root.render(h(C, { title: "فروش", data: data.slice(0, 1) })));
+    assert.equal(box.querySelectorAll(sel).length, 1);
+  }
+});
+
+test("JsonViewer: داده‌ای که دیرتر می‌رسد باز است و همیشه یک گره در ترتیب Tab هست", async () => {
+  const { box, root } = await mount(h(K.JsonViewer, { data: undefined }));
+  await act(async () => root.render(h(K.JsonViewer, { data: { a: { b: 1 }, c: 2 } })));
+  assert.equal(box.querySelectorAll("[role=treeitem]").length, 3);
+  await click(box.querySelector('[data-path="$.c"] .k-json__row'));
+  await act(async () => root.render(h(K.JsonViewer, { data: { z: 1 } })));
+  assert.equal(box.querySelectorAll('[role=treeitem][tabindex="0"]').length, 1);
+});
+
+test("Lightbox: رها کردن تصویر پس از کشیدن آن را بزرگ نمی‌کند", async () => {
+  const { box } = await mount(h(K.Lightbox, { images: [{ src: "a.png", alt: "الف" }, { src: "b.png", alt: "ب" }], index: 0, onIndexChange() {} }));
+  const img = box.querySelector(".k-lightbox__img");
+  const fire = (type, x) => act(async () => img.dispatchEvent(new win.PointerEvent(type, { bubbles: true, pointerId: 1, clientX: x, clientY: 0 })));
+  await fire("pointerdown", 100);
+  await fire("pointermove", 130);
+  img.dispatchEvent(new win.PointerEvent("pointerup", { bubbles: true, pointerId: 1, clientX: 130, clientY: 0 }));
+  img.dispatchEvent(new win.MouseEvent("click", { bubbles: true }));
+  await act(async () => {});
+  assert.equal(box.querySelector("[data-zoom]"), null);
+});

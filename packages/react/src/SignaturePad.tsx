@@ -57,7 +57,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
   const fieldId = id ?? autoId;
   const root = useHeldFocus<HTMLDivElement>();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const strokes = useRef<SignatureStroke[]>(defaultStrokes);
+  const strokes = useRef<SignatureStroke[]>(defaultStrokes ?? []);
   const current = useRef<SignatureStroke | null>(null);
   const [count, setCount] = useState(defaultStrokes?.length ?? 0);
   const [mode, setMode] = useState<"draw" | "type">("draw");
@@ -117,7 +117,9 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
     // رنگ جوهر از تم می‌آید؛ با عوض شدن تم دوباره بکش
     const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
     mq?.addEventListener?.("change", redraw);
-    return () => { ro.disconnect(); mq?.removeEventListener?.("change", redraw); };
+    const theme = new MutationObserver(redraw);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    return () => { ro.disconnect(); theme.disconnect(); mq?.removeEventListener?.("change", redraw); };
   }, [redraw, mode]);
 
   const exportImage = useCallback((type = "image/png"): string | null => {
@@ -153,8 +155,14 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
     if (announce) setLive(announce);
   }, [exportImage, onChange]);
 
+  const seen = useRef<string | null>(null);
   useEffect(() => {
-    if (mode === "type") commit();
+    const now = `${mode}:${typed}`, before = seen.current;
+    seen.current = now;
+    // امضای آغازین (defaultStrokes) هم باید با فرم فرستاده شود
+    if (before === null) setData(exportImage());
+    // برگشتن از «تایپ» به «کشیدن» مقدار را هم برمی‌گرداند
+    else if (before !== now) commit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [typed, mode]);
 

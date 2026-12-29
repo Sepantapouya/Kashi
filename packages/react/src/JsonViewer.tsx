@@ -59,7 +59,17 @@ export function JsonViewer({
   }, [data, json]);
   const value = parsed.ok ? parsed.value : undefined;
   const [open, setOpen] = useState<Set<string>>(() => allPaths(value, rootName, 0, defaultExpandDepth, new Set()));
-  const [active, setActive] = useState(rootName);
+  // داده‌ای که دیرتر می‌رسد هم تا defaultExpandDepth باز می‌شود
+  const [was, setWas] = useState(value);
+  if (was !== value) {
+    setWas(value);
+    if (!isBranch(was)) setOpen(allPaths(value, rootName, 0, defaultExpandDepth, new Set()));
+  }
+  const [picked, setActive] = useState(rootName);
+  // با عوض شدن داده یا بسته شدن شاخه، گرهٔ فعال شاید دیگر نباشد؛ آن وقت Tab باید به ریشه برسد
+  const shown = (v: unknown, path: string): boolean =>
+    path === picked || (isBranch(v) && open.has(path) && picked.startsWith(path) && entries(v).some(([k, c]) => shown(c, childPath(path, k))));
+  const active = shown(value, rootName) ? picked : rootName;
   const [copied, setCopied] = useState("");
   const tree = useRef<HTMLUListElement>(null);
 

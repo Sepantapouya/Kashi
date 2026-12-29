@@ -297,8 +297,9 @@ export class KashiEmojiPicker extends HTMLBase {
     input.addEventListener("input", () => { this.query = input.value; paint(); });
     input.addEventListener("keydown", (e) => {
       const f = cells()[0];
-      if (!f || !(e.key === "ArrowDown" || (e.key === "Enter" && this.query))) return;
-      e.preventDefault();
+      if (!(e.key === "ArrowDown" || (e.key === "Enter" && this.query))) return;
+      e.preventDefault(); // Enter بی‌نتیجه هم فرم بیرونی را نمی‌فرستد
+      if (!f) return;
       if (e.key === "Enter") f.click();
       else focusCell(f);
     });

@@ -223,6 +223,7 @@ export class KashiContextMenu extends HTMLBase {
     this.addEventListener("contextmenu", (e) => {
       if (menu.contains(e.target as Node)) return;
       e.preventDefault();
+      cancel();
       this.openAt(e.clientX, e.clientY);
     });
     // نگه‌داشتن انگشت: Safari در iOS رویداد contextmenu نمی‌فرستد
@@ -261,7 +262,9 @@ export class KashiContextMenu extends HTMLBase {
   private openAt(x: number, y: number) {
     if (!this.isConnected) return;
     const menu = this.menu!;
-    this.returnTo = (document.activeElement as HTMLElement) ?? this;
+    // اندروید برای یک لمس بلند دو بار می‌رسد؛ بار دوم فوکوس داخل خود منو است
+    const from = document.activeElement as HTMLElement | null;
+    if (!menu.contains(from)) this.returnTo = from ?? this;
     menu.hidden = false;
     // در لایهٔ بالای صفحه (popover) تا داخل ظرف‌های overflow بریده نشود؛ مرورگرهای قدیمی بدون آن
     const pop = menu as unknown as { showPopover?: () => void };
