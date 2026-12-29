@@ -88,7 +88,7 @@ final class Kashi_CF7 {
 	public static function validate( $result, $tag ) {
 		// CF7 checks its own nonce before validation runs.
 		// phpcs:ignore WordPress.Security.NonceVerification.Missing
-		$raw   = isset( $_POST[ $tag->name ] ) ? sanitize_text_field( wp_unslash( $_POST[ $tag->name ] ) ) : '';
+		$raw = isset( $_POST[ $tag->name ] ) ? sanitize_text_field( wp_unslash( $_POST[ $tag->name ] ) ) : '';
 		if ( '' === $raw ) {
 			if ( $tag->is_required() ) {
 				$result->invalidate( $tag, wpcf7_get_message( 'invalid_required' ) );
