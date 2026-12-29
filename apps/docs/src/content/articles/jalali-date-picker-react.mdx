@@ -1,14 +1,28 @@
 ---
 title: "تقویم شمسی در React؛ انتخاب تاریخ، تبدیل و ذخیره درست"
-seoTitle: "تقویم شمسی و انتخاب تاریخ جلالی در React"
+seoTitle: "تاریخ شمسی در React؛ نمایش، تبدیل و DatePicker"
 description: "چطور در React تاریخ شمسی بگیریم و نمایش دهیم: تبدیل جلالی و میلادی، دام منطقهٔ زمانی ایران، ذخیره در سرور، تعطیلی‌ها و یک DatePicker آماده."
 date: 2026-11-10
+updated: 2026-12-29
 category: "توسعه"
 tags: ["تقویم شمسی", "React", "تاریخ جلالی", "DatePicker"]
 coverAlt: "کاشی‌های آبی با آیکون تقویم، نماد انتخاب تاریخ شمسی"
 coverIcons: ["calendar", "calendar-check", "clock"]
-related: ["persian-digits-javascript", "persian-form-design", "persian-dashboard-design"]
+related: ["jalali-date-nextjs", "gregorian-to-jalali-javascript", "persian-dashboard-design"]
 ---
+
+**پاسخ کوتاه:** برای نمایش تاریخ شمسی در React کتابخانه لازم نیست. برای گرفتن تاریخ از کاربر، یک `DatePicker` شمسی بگذارید که `Date` معمولی برمی‌گرداند:
+
+```tsx
+import { DatePicker } from "@kashi-ui/react";
+import "@kashi-ui/css";
+
+<time>{date.toLocaleDateString("fa-IR", { dateStyle: "long" })}</time> // «۱۸ آبان ۱۴۰۵»
+
+<DatePicker label="تاریخ" name="date" value={date} onChange={setDate} />
+```
+
+با Next.js کار می‌کنید؟ [تاریخ شمسی در Next.js](/articles/jalali-date-nextjs/) را هم ببینید تا خطای hydration نگیرید.
 
 تاریخ، یکی از جاهایی است که تفاوت یک محصول فارسی خوب و معمولی زود معلوم می‌شود. کاربر ایرانی «۱۸ آبان» را می‌شناسد، نه «November 9»؛ هفته‌اش از شنبه شروع می‌شود و جمعه تعطیل است. در این مقاله می‌بینیم تاریخ شمسی را در React چطور درست بگیریم، نشان دهیم و ذخیره کنیم.
 
@@ -31,7 +45,7 @@ formatJalali(new Date(), { style: "long" }); // «۱۸ آبان ۱۴۰۵»
 formatJalali(new Date(), { style: "full" }); // «دوشنبه ۱۸ آبان ۱۴۰۵»
 ```
 
-مرورگرها هم با `Intl` می‌توانند تاریخ شمسی نشان دهند (`calendar: "persian"`)، ولی خروجی‌شان در مرورگرهای مختلف یکی نیست و برای گرفتن تاریخ از کاربر هیچ کمکی نمی‌کنند.
+مرورگرها هم با `Intl` می‌توانند تاریخ شمسی نشان دهند، ولی جزئیات خروجی در مرورگرهای مختلف ممکن است فرق کند و برای گرفتن تاریخ از کاربر هیچ کمکی نمی‌کنند.
 
 ## دام منطقهٔ زمانی: toISOString را صدا نزنید
 

@@ -16,13 +16,6 @@ const iconCount = Object.keys(icons).length;
 const npx = "npx -y @kashi-ui/mcp";
 const claudeCmd = `claude mcp add kashi -- ${npx}`;
 
-const stats: [string, string][] = [
-  [fa(9), "ابزار برای دستیار"],
-  [fa(docCount), "صفحهٔ مستندات"],
-  [fa(iconCount), "آیکون قابل جستجو"],
-  [fa(0), "کلید API و سرور"],
-];
-
 const clientNames = ["Claude Code", "Cursor", "VS Code", "Windsurf", "Claude Desktop", "Zed"];
 
 const json = (key: string) => JSON.stringify({ [key]: { kashi: { command: "npx", args: ["-y", "@kashi-ui/mcp"] } } }, null, 2);
@@ -50,6 +43,13 @@ const toolGroups: { title: string; icon: string; tools: [string, string, string]
   { title: "ابزارهای فارسی", icon: "id-card", tools: [
     ["kashi_persian", "اعتبارسنجی و تبدیل", "کد ملی، شبا و کارت با نام بانک، موبایل با اپراتور، تاریخ شمسی، عدد به حروف"],
   ] },
+];
+
+const stats: [string, string][] = [
+  [fa(toolGroups.flatMap((g) => g.tools).length), "ابزار برای دستیار"],
+  [fa(docCount), "صفحهٔ مستندات"],
+  [fa(iconCount), "آیکون قابل جستجو"],
+  [fa(0), "کلید API و سرور"],
 ];
 
 const prompts = [
@@ -245,15 +245,16 @@ const headings = [
   <div class="ai-files">
     <a class="ai-file" href="/llms.txt">
       <span class="ai-file__icon" set:html={ic("file-text", 22)} />
-      <span><code dir="ltr">/llms.txt</code><small>فهرست همهٔ صفحه‌ها با یک خط توضیح</small></span>
+      <span><code dir="ltr">/llms.txt</code><small>فهرست همهٔ صفحه‌ها و مقاله‌ها با یک خط توضیح</small></span>
       <span class="ai-file__arrow" aria-hidden="true">←</span>
     </a>
     <a class="ai-file" href="/llms-full.txt">
       <span class="ai-file__icon" set:html={ic("book-open", 22)} />
-      <span><code dir="ltr">/llms-full.txt</code><small>کل مستندات در یک فایل، برای ضمیمه کردن به گفتگو</small></span>
+      <span><code dir="ltr">/llms-full.txt</code><small>کل مستندات و مقاله‌ها در یک فایل، برای ضمیمه کردن به گفتگو</small></span>
       <span class="ai-file__arrow" aria-hidden="true">←</span>
     </a>
   </div>
+  <p>هر دو فایل با هر انتشار دوباره ساخته می‌شوند و نسخهٔ کاشی بالایشان نوشته شده است.</p>
 
   <!-- ───── پرسش‌های رایج ───── -->
   <h2 id="faq">پرسش‌های رایج</h2>

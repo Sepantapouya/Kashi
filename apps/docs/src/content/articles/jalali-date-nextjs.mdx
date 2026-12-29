@@ -1,0 +1,74 @@
+---
+title: "تاریخ شمسی در Next.js بدون خطای hydration"
+seoTitle: "تاریخ شمسی در Next.js؛ رفع خطای hydration"
+description: "چرا تاریخ شمسی در Next.js خطای hydration می‌دهد یا یک روز عقب است، و یک تابع کوتاه که روی سرور و مرورگر همیشه همان روز تهران را نشان می‌دهد."
+date: 2026-12-29
+category: "توسعه"
+tags: ["تاریخ شمسی", "Next.js", "React", "hydration"]
+coverAlt: "کاشی‌های آبی با آیکون تقویم و سرور، نماد تاریخ شمسی در Next.js"
+coverIcons: ["calendar", "server", "clock"]
+related: ["jalali-date-picker-react", "gregorian-to-jalali-javascript", "persian-digits-javascript"]
+---
+
+**پاسخ کوتاه:** سرور معمولاً با ساعت UTC کار می‌کند و مرورگر کاربر با ساعت تهران. اول روز را صریح در منطقهٔ `Asia/Tehran` حساب کنید، بعد به شمسی تبدیلش کنید:
+
+```ts
+// lib/date.ts
+import { formatJalali, fromISODate } from "@kashi-ui/persian";
+
+const tehranDay = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Tehran" });
+
+/** زمان ذخیره‌شده در سرور ← تاریخ شمسی به وقت تهران */
+export function jalali(value: string | Date) {
+  const day = fromISODate(tehranDay.format(new Date(value))); // "2026-03-21"
+  return day ? formatJalali(day, { style: "long" }) : "";
+}
+
+jalali("2026-03-20T21:00:00Z"); // «۱ فروردین ۱۴۰۵»، روی سرور و مرورگر
+```
+
+`sv-SE` فقط برای این است که خروجی به شکل `2026-03-21` باشد؛ کاربر آن را نمی‌بیند.
+
+## چرا خطای hydration می‌گیریم؟
+
+Next.js صفحه را یک بار روی سرور می‌سازد و یک بار در مرورگر. اگر متن این دو یکی نباشد، React خطای hydration می‌دهد. برای تاریخ، دو علت رایج‌تر است:
+
+- **منطقهٔ زمانی:** ساعت ۲۱:۰۰ به وقت UTC در تهران ۰۰:۳۰ روز بعد است. پس همان لحظه روی سرور «۲۹ اسفند» و در مرورگر «۱ فروردین» می‌شود.
+- **زمان حال:** `new Date()` روی سرور و مرورگر دو لحظهٔ متفاوت است. نزدیک نیمه‌شب، یا در متن‌هایی مثل «همین الان»، نتیجه فرق می‌کند.
+
+<Figure n={1} alt="یک لحظهٔ مشترک، ساعت ۲۱ به وقت UTC، روی سرور ۲۹ اسفند و در مرورگر تهران ۱ فروردین نشان داده می‌شود" caption="یک لحظه، دو روز متفاوت: سرور در UTC و مرورگر در تهران." />
+
+## «امروز» و زمان نسبی
+
+تاریخی را که به لحظهٔ حال وابسته است، در مرورگر بسازید. اگر صفحه از پیش ساخته شده باشد، «امروزِ» روی سرور روز ساخت صفحه است، نه امروز کاربر:
+
+```tsx
+"use client";
+import { useEffect, useState } from "react";
+import { jalali } from "@/lib/date";
+
+export function Today() {
+  const [today, setToday] = useState("");
+  useEffect(() => setToday(jalali(new Date())), []);
+  return <span>{today || "…"}</span>;
+}
+```
+
+`suppressHydrationWarning` فقط هشدار را پنهان می‌کند و متن غلط سرور ممکن است روی صفحه بماند. برای تاریخ به آن تکیه نکنید.
+
+## گرفتن تاریخ از کاربر
+
+`DatePicker` کاشی در Next.js هم کار می‌کند. مقدارش یک `Date` معمولی است و در فرم به شکل میلادی فرستاده می‌شود:
+
+```tsx
+"use client";
+import { DatePicker } from "@kashi-ui/react";
+
+export function BirthField() {
+  return <DatePicker label="تاریخ تولد" name="birth" />; // در فرم: 1991-09-22
+}
+```
+
+<Figure n={2} alt="سه قاعده: ذخیره به میلادی، محاسبهٔ روز در منطقهٔ تهران و ساختن امروز در مرورگر" caption="سه قاعده‌ای که جلوی بیشتر خطاهای تاریخ در Next.js را می‌گیرد." />
+
+برای جزئیات انتخاب‌گر تاریخ، [تقویم شمسی در React](/articles/jalali-date-picker-react/) و [مستندات DatePicker](/docs/persian/date-picker/) را ببینید.
