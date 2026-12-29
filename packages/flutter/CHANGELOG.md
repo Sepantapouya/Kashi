@@ -1,5 +1,11 @@
 ## Unreleased
 
+- Fixed: dialogs, bottom sheets, drawers and toasts stay above the on-screen keyboard and inside the safe area; a sheet that a `PopScope` keeps open goes back to its place.
+- Fixed: a long `KashiMenu` scrolls to the row chosen with the keyboard.
+- Fixed: `KashiSignaturePad` in a scrolling page draws downward strokes instead of scrolling, and a tap draws a dot.
+- Fixed: `KashiTimeClock` moves on to the minutes with a tap inside a scroll view, "now" stays inside `min` and `max`, and `KashiTimeField` follows a value changed by its parent.
+- Fixed: `KashiDataTable` sorts booleans and mixed values, keeps equal rows in order and sorts Persian text by the Persian alphabet (`comparePersian`).
+- Fixed: `KashiRangeSlider` reaches `max` when the step does not divide the range; `KashiSelect` and `KashiCarousel` survive losing options or slides; `JalaliMonthPicker` opens inside its range.
 - Fixed: `KashiNumberInput` kept no decimals with `thousands`, and stepping by 0.1 or 0.2 left float noise.
 - Fixed: `KashiPriceRange` rounded a value and called `onChanged` when a field was only passed through.
 - Fixed: `JalaliCalendar` opens inside `firstDate`/`lastDate` and no longer jumps to Farvardin after the last month; `JalaliDateField` follows a value changed by its parent.

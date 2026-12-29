@@ -43,6 +43,8 @@ class KashiTimeClock extends StatefulWidget {
 class _KashiTimeClockState extends State<KashiTimeClock> {
   KashiClockView _innerView = KashiClockView.hour;
   KashiClockView get _view => widget.view ?? _innerView;
+  // what the finger chose last; the parent may not have rebuilt with it yet
+  TimeOfDay? _hit;
   bool _focus = false;
 
   int get _lo => widget.min == null ? 0 : _mins(widget.min!);
@@ -166,6 +168,12 @@ class _KashiTimeClockState extends State<KashiTimeClock> {
     final handR = (hourView && h != null && _isInner(h) ? KashiTimeClock.inner : KashiTimeClock.outer) * size;
     final free = !hourView && mi != null && mi % 5 != 0;
 
+    void done() {
+      final t = _hit;
+      if (t == null) return; // an hour outside min and max
+      hourView ? _setView(KashiClockView.minute) : widget.onComplete?.call(t);
+    }
+
     final dial = Focus(
       autofocus: widget.autofocus,
       onKeyEvent: _key,
@@ -175,15 +183,11 @@ class _KashiTimeClockState extends State<KashiTimeClock> {
         label: hourView ? s.hour : s.minute,
         value: cur == null ? null : f('${_two(cur.hour)}:${_two(cur.minute)}'),
         child: GestureDetector(
-          onPanDown: (d) => _fromPoint(d.localPosition, size),
-          onPanUpdate: (d) => _fromPoint(d.localPosition, size),
-          onPanEnd: (_) {
-            if (hourView) {
-              _setView(KashiClockView.minute);
-            } else if (widget.value != null) {
-              widget.onComplete?.call(widget.value!);
-            }
-          },
+          onPanDown: (d) => _hit = _fromPoint(d.localPosition, size),
+          onPanUpdate: (d) => _hit = _fromPoint(d.localPosition, size) ?? _hit,
+          onPanEnd: (_) => done(),
+          // inside a scroll view a tap never becomes a pan
+          onTapUp: (_) => done(),
           child: Container(
             width: size,
             height: size,
@@ -358,7 +362,11 @@ Future<TimeOfDay?> showKashiTimePicker(BuildContext context, {TimeOfDay? initial
                   label: s.now,
                   onPressed: () {
                     final n = TimeOfDay.now();
-                    final mins = ((n.hour * 60 + n.minute) / step).round() * step % (24 * 60);
+                    final st = math.max(1, step), now = n.hour * 60 + n.minute, near = (now / st).round() * st;
+                    // 23:58 stays today, and «now» keeps inside min and max
+                    var mins = near < 24 * 60 ? near : now ~/ st * st;
+                    if (max != null) mins = math.min(mins, _mins(max));
+                    if (min != null) mins = math.max(mins, _mins(min));
                     set(() => draft = _tod(mins));
                   },
                 ),
@@ -394,6 +402,14 @@ class _KashiTimeFieldState extends State<KashiTimeField> {
   void initState() {
     super.initState();
     _v = widget.value;
+  }
+
+  @override
+  void didUpdateWidget(KashiTimeField old) {
+    super.didUpdateWidget(old);
+    if (widget.value == old.value || widget.value == _v) return;
+    _v = widget.value;
+    _c.text = _show(_v);
   }
 
   @override

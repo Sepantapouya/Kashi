@@ -2,6 +2,7 @@
 // navigation and the invoice — the same parts as the matching files in packages/css/src/components.
 import 'dart:math' as math;
 
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -309,7 +310,13 @@ class JalaliMonthPicker extends StatefulWidget {
 
 class _JalaliMonthPickerState extends State<JalaliMonthPicker> {
   late final _now = toJalali(widget.today ?? DateTime.now());
-  late int _year = widget.value?.year ?? _now.year;
+  // opened outside min and max, both arrows would be off
+  late int _year = () {
+    var y = widget.value?.year ?? _now.year;
+    if (widget.max != null) y = math.min(y, widget.max!.year);
+    if (widget.min != null) y = math.max(y, widget.min!.year);
+    return y;
+  }();
   bool _ok(int y, int mo) {
     final n = y * 12 + mo, a = widget.min, b = widget.max;
     return (a == null || n >= a.year * 12 + a.month) && (b == null || n <= b.year * 12 + b.month);
@@ -524,7 +531,7 @@ class _KashiChartState extends State<KashiChart> {
                         behavior: HitTestBehavior.opaque,
                         onTapDown: (e) => setState(() => _at = hit(e.localPosition)),
                         onHorizontalDragUpdate: (e) => setState(() => _at = hit(e.localPosition)),
-                        child: CustomPaint(painter: _ChartPainter(type: widget.type, n: n, values: [for (final x in widget.series) [for (var i = 0; i < n; i++) at(x, i)]], colors: colors, lo: lo, hi: hi, ticks: ticks, grid: k.borderSecondary, base: k.borderPrimary, band: k.bgHover, surface: k.bgPrimary, at: _at, rtl: rtl)),
+                        child: CustomPaint(painter: _ChartPainter(type: widget.type, n: n, values: [for (final x in widget.series) [for (var i = 0; i < n; i++) at(x, i)]], colors: colors, lo: lo, hi: hi, ticks: ticks, grid: k.borderSecondary, base: k.borderPrimary, band: k.bgHover, surface: k.bgPrimary, at: _at != null && _at! < n ? _at : null, rtl: rtl)),
                       ),
                     ),
                   ),
@@ -707,6 +714,13 @@ class KashiSignaturePad extends StatefulWidget {
 
 class _KashiSignaturePadState extends State<KashiSignaturePad> {
   late var _strokes = [for (final s in widget.initial) [...s]];
+  int? _pen;
+  void _lift(PointerEvent e) {
+    if (e.pointer != _pen) return;
+    _pen = null;
+    _tell(_strokes);
+  }
+
   void _tell(List<List<Offset>> next) {
     setState(() => _strokes = next);
     widget.onChanged?.call([for (final s in next) List.unmodifiable(s)]);
@@ -731,16 +745,28 @@ class _KashiSignaturePadState extends State<KashiSignaturePad> {
             height: widget.height,
             clipBehavior: Clip.antiAlias,
             decoration: BoxDecoration(color: on ? k.bgPrimary : k.bgSecondary, borderRadius: BorderRadius.circular(m.radiusLg), border: Border.all(color: k.borderControl)),
-            child: GestureDetector(
+            // the pad takes the finger at once: in a scrolling form a downward stroke would scroll the page, and a
+            // tap (the dot of a letter) is a stroke too
+            child: RawGestureDetector(
+              gestures: {if (on) EagerGestureRecognizer: GestureRecognizerFactoryWithHandlers<EagerGestureRecognizer>(EagerGestureRecognizer.new, (_) {})},
+              child: Listener(
               behavior: HitTestBehavior.opaque,
-              onPanStart: on ? (e) => setState(() => _strokes = [..._strokes, [e.localPosition]]) : null,
-              onPanUpdate: on ? (e) => setState(() => _strokes.last.add(e.localPosition)) : null,
-              onPanEnd: on ? (_) => _tell(_strokes) : null,
+              onPointerDown: on
+                  ? (e) {
+                      if (_pen != null) return;
+                      _pen = e.pointer;
+                      setState(() => _strokes = [..._strokes, [e.localPosition]]);
+                    }
+                  : null,
+              onPointerMove: (e) => e.pointer == _pen && _strokes.isNotEmpty ? setState(() => _strokes.last.add(e.localPosition)) : null,
+              onPointerUp: _lift,
+              onPointerCancel: _lift,
               child: Stack(fit: StackFit.expand, children: [
                 PositionedDirectional(start: KashiSpace.s6, end: KashiSpace.s6, bottom: widget.height * 0.25, child: Container(height: 1, color: k.borderSecondary)),
                 if (empty) Center(child: Text(s.signHere, style: m.text(KashiText.bodySm, color: k.textTertiary))),
                 CustomPaint(painter: _InkPainter(_strokes, k.textPrimary)),
               ]),
+            ),
             ),
           ),
         ),
@@ -763,6 +789,10 @@ class _InkPainter extends CustomPainter {
       ..strokeJoin = StrokeJoin.round;
     for (final s in strokes) {
       if (s.isEmpty) continue;
+      if (s.length == 1) {
+        canvas.drawCircle(s.first, 1.5, Paint()..color = color);
+        continue;
+      }
       final path = Path()..moveTo(s.first.dx, s.first.dy);
       // curves through the middle of each pair of points, so the line has no corners
       for (var i = 1; i < s.length; i++) {
@@ -879,7 +909,7 @@ class KashiInfiniteList extends StatelessWidget {
     }
     return NotificationListener<ScrollMetricsNotification>(
       onNotification: (e) {
-        _ask(e.metrics);
+        if (e.depth == 0) _ask(e.metrics); // not a row that scrolls inside an item
         return false;
       },
       child: NotificationListener<ScrollUpdateNotification>(

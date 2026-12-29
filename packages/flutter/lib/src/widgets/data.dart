@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 
+import '../persian/persian.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
 import 'controls.dart';
@@ -208,7 +209,8 @@ class _KashiDataTableState<T> extends State<KashiDataTable<T>> {
 
   static String _group(num v) {
     final neg = v < 0;
-    final parts = v.abs().toString().split('.');
+    // 3.0 reads «۳»
+    final parts = (v is double && v == v.truncateToDouble() && v.abs() < 1e15 ? v.toInt() : v).abs().toString().split('.');
     final int = parts[0].replaceAllMapped(RegExp(r'\B(?=(\d{3})+(?!\d))'), (_) => ',');
     return '${neg ? '-' : ''}$int${parts.length > 1 ? '.${parts[1]}' : ''}';
   }
@@ -216,19 +218,32 @@ class _KashiDataTableState<T> extends State<KashiDataTable<T>> {
   /// 0 or a negative page size means no paging
   int? get _size => (widget.pageSize ?? 0) > 0 ? widget.pageSize : null;
 
+  static int _compare(Object? x, Object? y) {
+    if (x == null || y == null) return x == y ? 0 : x == null ? -1 : 1;
+    if (x is num && y is num) return x.compareTo(y);
+    if (x is bool && y is bool) return x == y ? 0 : (x ? 1 : -1);
+    if (x is String || y is String || x is! Comparable) return comparePersian('$x', '$y');
+    try {
+      return x.compareTo(y);
+    } catch (_) {
+      return comparePersian('$x', '$y'); // a column of mixed types
+    }
+  }
+
   List<T> _sorted() {
     final s = _effectiveSort;
     if (s == null) return widget.rows;
     if (widget.columns.isEmpty) return widget.rows;
     final c = widget.columns.firstWhere((c) => c.key == s.key, orElse: () => widget.columns.first);
-    Comparable<Object?>? key(T r) => c.sortValue?.call(r) ?? (c.value?.call(r) as Comparable<Object?>?);
-    final list = [...widget.rows];
+    Object? key(T r) => c.sortValue?.call(r) ?? c.value?.call(r);
+    final list = [for (final (i, r) in widget.rows.indexed) (i, key(r), r)];
+    // Dart's sort is not stable: equal rows keep their order by index
     list.sort((a, b) {
-      final x = key(a), y = key(b);
-      final r = x == null ? (y == null ? 0 : -1) : y == null ? 1 : x.compareTo(y);
+      final r = _compare(a.$2, b.$2);
+      if (r == 0) return a.$1.compareTo(b.$1);
       return s.direction == KashiSortDirection.ascending ? r : -r;
     });
-    return list;
+    return [for (final x in list) x.$3];
   }
 
   @override

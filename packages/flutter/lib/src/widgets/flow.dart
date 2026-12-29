@@ -754,6 +754,14 @@ class KashiCarousel extends StatefulWidget {
 class _KashiCarouselState extends State<KashiCarousel> {
   final _c = PageController();
   int _at = 0;
+
+  @override
+  void didUpdateWidget(KashiCarousel old) {
+    super.didUpdateWidget(old);
+    // a slide was removed while the last one was on screen
+    _at = _at.clamp(0, math.max(0, widget.children.length - 1));
+  }
+
   @override
   void dispose() {
     _c.dispose();

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kashi/kashi.dart';
@@ -66,5 +67,105 @@ void main() {
     expect(find.text('۱۴۰۵/۰۱/۰۱'), findsOneWidget);
     await tester.pumpWidget(app(const JalaliDateField()));
     expect(find.text('۱۴۰۵/۰۱/۰۱'), findsNothing);
+  });
+
+  test('Persian alphabetical order', () {
+    expect(['یاس', 'پرستو', 'گلاب', 'بهار', 'ژاله', 'واحد ۱۰', 'واحد ۲', 'چنار']..sort(comparePersian), ['بهار', 'پرستو', 'چنار', 'ژاله', 'گلاب', 'واحد ۲', 'واحد ۱۰', 'یاس']);
+  });
+
+  testWidgets('table sorts booleans and keeps equal rows in order', (tester) async {
+    final rows = [for (var i = 0; i < 40; i++) (i, i.isEven)];
+    await tester.pumpWidget(app(SingleChildScrollView(
+      child: KashiDataTable<(int, bool)>(rows: rows, rowId: (r) => '${r.$1}', columns: [
+        KashiColumn(key: 'n', header: 'شماره', value: (r) => 'r${r.$1}'),
+        KashiColumn(key: 'ok', header: 'فعال', value: (r) => r.$2, sortable: true),
+      ]),
+    )));
+    await tester.tap(find.text('فعال'));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    final y = [for (var i = 1; i < 40; i += 2) tester.getTopLeft(find.text('r$i')).dy];
+    expect(y, [...y]..sort());
+  });
+
+  testWidgets('clock moves to minutes with a tap inside a scroll view', (tester) async {
+    TimeOfDay? v;
+    KashiClockView? view;
+    await tester.pumpWidget(app(StatefulBuilder(
+      builder: (_, set) => ListView(children: [KashiTimeClock(value: v, onChanged: (t) => set(() => v = t), onViewChange: (x) => view = x)]),
+    )));
+    await tester.tap(find.text('۳'));
+    await tester.pump();
+    expect(v?.hour, 3);
+    expect(view, KashiClockView.minute);
+  });
+
+  testWidgets('time field and month picker', (tester) async {
+    await tester.pumpWidget(app(const KashiTimeField(value: TimeOfDay(hour: 9, minute: 30))));
+    await tester.pumpWidget(app(const KashiTimeField()));
+    expect(find.text('۰۹:۳۰'), findsNWidgets(1)); // only the hint is left
+    await tester.pumpWidget(app(JalaliMonthPicker(value: null, max: (year: 1390, month: 5), onChanged: (_) {})));
+    expect(find.text('۱۳۹۰'), findsOneWidget);
+  });
+
+  testWidgets('select survives options that shrink while open', (tester) async {
+    Widget sel(int n) => app(KashiSelect<int>(options: [for (var i = 0; i < n; i++) KashiOption(i, 'گزینه $i')], value: null, onChanged: (_) {}));
+    await tester.pumpWidget(sel(5));
+    await tester.tap(find.byType(KashiSelect<int>));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.end);
+    await tester.pumpWidget(sel(2));
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pump();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('signature in a scrolling form draws downward strokes and dots', (tester) async {
+    List<List<Offset>> got = [];
+    final c = ScrollController();
+    await tester.pumpWidget(app(ListView(controller: c, children: [KashiSignaturePad(onChanged: (v) => got = v), const SizedBox(height: 2000)])));
+    final at = tester.getCenter(find.byType(KashiSignaturePad));
+    await tester.dragFrom(at, const Offset(0, -40));
+    await tester.pump();
+    await tester.tapAt(at);
+    await tester.pump();
+    expect(got.length, 2);
+    expect(c.offset, 0);
+    c.dispose();
+  });
+
+  testWidgets('dialog, sheet and drawer stay above the keyboard', (tester) async {
+    tester.view.physicalSize = const Size(390, 800);
+    tester.view.devicePixelRatio = 1;
+    tester.view.viewInsets = const FakeViewPadding(bottom: 300);
+    addTearDown(tester.view.reset);
+    late BuildContext c;
+    await tester.pumpWidget(app(Builder(builder: (x) { c = x; return const SizedBox(); })));
+    Widget body(BuildContext _) => const Column(mainAxisSize: MainAxisSize.min, children: [SizedBox(height: 120), TextField()]);
+    for (final open in [
+      () => showKashiDialog<void>(c, builder: (x) => KashiDialog(title: 'نام', actions: [KashiButton(label: 'ذخیره', onPressed: () {})], child: body(x))),
+      () => showKashiBottomSheet<void>(c, title: 'نام', builder: body, actions: [KashiButton(label: 'ذخیره', onPressed: () {})]),
+      () => showKashiDrawer<void>(c, title: 'نام', builder: body, actions: [KashiButton(label: 'ذخیره', onPressed: () {})]),
+    ]) {
+      open();
+      await tester.pumpAndSettle();
+      expect(tester.getBottomLeft(find.text('ذخیره')).dy, lessThanOrEqualTo(500));
+      expect(tester.takeException(), isNull);
+      Navigator.of(c, rootNavigator: true).pop();
+      await tester.pumpAndSettle();
+    }
+  });
+
+  testWidgets('a long menu scrolls to the row chosen with the keyboard', (tester) async {
+    await tester.pumpWidget(app(KashiMenu(
+      items: [for (var i = 0; i < 30; i++) KashiMenuItem('item $i', onSelected: () {})],
+      builder: (_, toggle, __) => KashiButton(label: 'منو', onPressed: toggle),
+    )));
+    await tester.tap(find.text('منو'));
+    await tester.pumpAndSettle();
+    await tester.sendKeyEvent(LogicalKeyboardKey.end);
+    await tester.pumpAndSettle();
+    expect(find.text('item 29').hitTestable(), findsOneWidget);
   });
 }

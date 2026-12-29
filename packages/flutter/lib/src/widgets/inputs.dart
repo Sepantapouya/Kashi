@@ -61,6 +61,13 @@ class _KashiSelectState<T> extends State<KashiSelect<T>> {
   Timer? _typeTimer;
 
   @override
+  void didUpdateWidget(KashiSelect<T> old) {
+    super.didUpdateWidget(old);
+    // options that shrink while the list is open (a live search, a reload)
+    if (_active >= widget.options.length) _active = _chosen >= 0 ? _chosen : _first;
+  }
+
+  @override
   void dispose() {
     _own?.dispose();
     _scroll.dispose();
@@ -96,7 +103,7 @@ class _KashiSelectState<T> extends State<KashiSelect<T>> {
   void _close() => setState(() => _open = false);
 
   void _choose(int i) {
-    if (i < 0 || widget.options[i].disabled) return;
+    if (i < 0 || i >= widget.options.length || widget.options[i].disabled) return;
     widget.onChanged?.call(widget.options[i].value);
     _close();
   }
@@ -574,6 +581,19 @@ class KashiNumberInput extends StatefulWidget {
   State<KashiNumberInput> createState() => _KashiNumberInputState();
 }
 
+int _decimals(num n) {
+  final t = '$n';
+  if (t.contains('e')) return 20;
+  final i = t.indexOf('.');
+  return i < 0 || t.endsWith('.0') ? 0 : t.length - i - 1;
+}
+
+/// [n] with no more decimals than the numbers it was made from: 0.1 + 0.2 is 0.3, not 0.30000000000000004
+num _exact(num n, num a, num b) {
+  final d = math.max(_decimals(a), _decimals(b));
+  return d == 0 || d > 15 || !n.isFinite ? n : num.parse(n.toStringAsFixed(d));
+}
+
 class _KashiNumberInputState extends State<KashiNumberInput> {
   late num? _v = _given;
   late final TextEditingController _c = TextEditingController(text: _show(_v));
@@ -639,20 +659,7 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
     widget.onChanged?.call(n);
   }
 
-  static int _decimals(num n) {
-    final t = '$n';
-    if (t.contains('e')) return 20;
-    final i = t.indexOf('.');
-    return i < 0 || t.endsWith('.0') ? 0 : t.length - i - 1;
-  }
-
-  /// 0.1 + 0.2 is 0.3 here, not 0.30000000000000004
-  num _add(num a, num by) {
-    final d = math.max(_decimals(a), _decimals(by));
-    return d == 0 || d > 15 ? a + by : num.parse((a + by).toStringAsFixed(d));
-  }
-
-  void _bump(int k) => _set(_clamp(_add(_v ?? widget.min ?? 0, k * widget.step)));
+  void _bump(int k) => _set(_clamp(_exact((_v ?? widget.min ?? 0) + k * widget.step, _v ?? widget.min ?? 0, widget.step)));
 
   @override
   Widget build(BuildContext context) {
@@ -686,8 +693,8 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
           slider: true,
           value: _show(_v),
           // an empty field has no value to compare with; Flutter asserts on one without the other
-          increasedValue: _v == null ? '' : _show(_clamp(_add(_v!, widget.step))),
-          decreasedValue: _v == null ? '' : _show(_clamp(_add(_v!, -widget.step))),
+          increasedValue: _v == null ? '' : _show(_clamp(_exact(_v! + widget.step, _v!, widget.step))),
+          decreasedValue: _v == null ? '' : _show(_clamp(_exact(_v! - widget.step, _v!, widget.step))),
           onIncrease: widget.enabled ? () => _bump(1) : null,
           onDecrease: widget.enabled ? () => _bump(-1) : null,
           child: MouseRegion(
@@ -800,7 +807,11 @@ class _KashiRangeSliderState extends State<KashiRangeSlider> {
   num _in(num v, num fallback) => (v.isNaN ? fallback : v).clamp(widget.min, _max);
   (num, num) get _values => (_in(widget.values.$1, widget.min), _in(widget.values.$2, _max));
 
-  num _snap(num v) => widget.step > 0 ? (((v - widget.min) / widget.step).round() * widget.step + widget.min).clamp(widget.min, _max) : _in(v, widget.min);
+  num _snap(num v) {
+    // max is reachable even when it is not on a step
+    if (widget.step <= 0 || v.isNaN || v >= _max) return _in(v, widget.min);
+    return _exact(((v - widget.min) / widget.step).round() * widget.step + widget.min, widget.min, widget.step).clamp(widget.min, _max);
+  }
 
   void _move(int which, num v) {
     var (lo, hi) = _values;

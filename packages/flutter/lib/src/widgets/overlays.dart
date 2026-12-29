@@ -61,7 +61,9 @@ class KashiDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final k = context.kashi, m = KashiMetrics.of(context), screen = MediaQuery.sizeOf(context);
+    // the part of the screen the keyboard leaves free (showKashiDialog moves the dialog into it)
+    final k = context.kashi, m = KashiMetrics.of(context), full = MediaQuery.sizeOf(context);
+    final screen = Size(full.width, math.max(KashiSpace.s24, full.height - MediaQuery.viewInsetsOf(context).bottom - MediaQuery.paddingOf(context).vertical));
     const p = KashiSpace.s6;
     final narrow = screen.width <= KashiBreakpoint.xs;
     final subtle = danger ? k.bgErrorSubtle : k.bgBrandSubtle;
@@ -204,6 +206,28 @@ class _RenderBleed extends RenderShiftedBox {
 
 Color _backdrop(BuildContext context) => context.kashi.backdrop;
 
+/// Lifts a dialog or sheet over the on-screen keyboard, so the field being typed in stays visible.
+class _AboveKeyboard extends StatelessWidget {
+  const _AboveKeyboard({required this.child});
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => AnimatedPadding(
+        padding: EdgeInsets.only(bottom: MediaQuery.viewInsetsOf(context).bottom),
+        duration: kashiStill(context) ? Duration.zero : KashiMotion.fast,
+        curve: KashiMotion.standard,
+        child: child,
+      );
+}
+
+/// SafeArea hides the padding it used from its child; the dialog still needs it for its own height limit.
+class _KeepPadding extends StatelessWidget {
+  const _KeepPadding(this.from, {required this.child});
+  final BuildContext from;
+  final Widget child;
+  @override
+  Widget build(BuildContext context) => MediaQuery(data: MediaQuery.of(from), child: child);
+}
+
 /// A modal route with its own exit duration (the web's exits are quicker than its entrances).
 Future<T?> _overlayRoute<T>(BuildContext context,
     {required bool barrierDismissible,
@@ -236,7 +260,7 @@ Future<T?> showKashiDialog<T>(BuildContext context, {required WidgetBuilder buil
     barrierColor: Colors.transparent,
     transitionDuration: KashiMotion.normal,
     reverseTransitionDuration: KashiMotion.fast,
-    pageBuilder: (ctx, _, __) => Center(child: Builder(builder: builder)),
+    pageBuilder: (ctx, _, __) => _AboveKeyboard(child: SafeArea(child: Center(child: _KeepPadding(ctx, child: Builder(builder: builder))))),
     transitionBuilder: (ctx, a, _, child) {
       final closing = a.status == AnimationStatus.reverse;
       // k-dialog-in: from opacity 0, scale 0.96, 8px down; k-dialog-out: to opacity 0, scale 0.97, 6px down
@@ -320,6 +344,7 @@ Future<T?> showKashiDrawer<T>(BuildContext context,
           child: Container(
             width: math.min(w, screen.width),
             height: screen.height,
+            padding: EdgeInsets.only(top: MediaQuery.paddingOf(ctx).top, bottom: math.max(MediaQuery.paddingOf(ctx).bottom, MediaQuery.viewInsetsOf(ctx).bottom)),
             decoration: BoxDecoration(
               color: k.bgElevated,
               border: fromLeft ? Border(right: edge) : Border(left: edge),
@@ -391,7 +416,7 @@ Future<T?> showKashiBottomSheet<T>(BuildContext context, {String? title, String?
     barrierColor: Colors.transparent,
     transitionDuration: KashiMotion.slow,
     reverseTransitionDuration: KashiMotion.normal,
-    pageBuilder: (ctx, _, __) => Align(alignment: Alignment.bottomCenter, child: _Sheet(title: title, description: description, builder: builder, actions: actions)),
+    pageBuilder: (ctx, _, __) => _AboveKeyboard(child: Align(alignment: Alignment.bottomCenter, child: _Sheet(title: title, description: description, builder: builder, actions: actions))),
     transitionBuilder: (ctx, a, _, child) {
       final t = KashiMotion.standard.transform(a.value);
       return Stack(children: [
@@ -434,7 +459,7 @@ class _SheetState extends State<_Sheet> {
       offset: Offset(0, _drag),
       child: Container(
         width: math.min(KashiComponent.dialogWidthLg, screen.width),
-        constraints: BoxConstraints(maxHeight: screen.height * 0.9),
+        constraints: BoxConstraints(maxHeight: math.min(screen.height * 0.9, screen.height - MediaQuery.viewInsetsOf(context).bottom - MediaQuery.paddingOf(context).top)),
         decoration: BoxDecoration(
           color: k.bgElevated,
           borderRadius: BorderRadius.only(topLeft: r, topRight: r),
@@ -458,10 +483,13 @@ class _SheetState extends State<_Sheet> {
                   behavior: HitTestBehavior.opaque,
                   onVerticalDragStart: (_) => setState(() => _dragging = true),
                   onVerticalDragUpdate: (d) => setState(() => _drag = math.max(0, _drag + d.delta.dy)),
-                  onVerticalDragEnd: (d) {
+                  onVerticalDragEnd: (d) async {
                     setState(() => _dragging = false);
                     if (_drag > KashiSpace.s24 || (d.primaryVelocity ?? 0) > 700) {
-                      Navigator.maybePop(context);
+                      final route = ModalRoute.of(context);
+                      await Navigator.maybePop(context);
+                      // a PopScope kept it open («unsaved changes»): back to its place
+                      if (mounted && (route?.isCurrent ?? false)) setState(() => _drag = 0);
                     } else {
                       setState(() => _drag = 0);
                     }
@@ -502,7 +530,8 @@ class _SheetState extends State<_Sheet> {
                 ),
               Flexible(
                 child: SingleChildScrollView(
-                  padding: const EdgeInsets.fromLTRB(p, KashiSpace.s5, p, p),
+                  // without actions the body itself clears the home indicator
+                  padding: EdgeInsets.fromLTRB(p, KashiSpace.s5, p, widget.actions == null ? math.max(p, MediaQuery.paddingOf(context).bottom) : p),
                   child: DefaultTextStyle.merge(style: m.text(KashiText.body, color: k.textPrimary), child: Builder(builder: widget.builder)),
                 ),
               ),
@@ -599,7 +628,7 @@ class KashiToasterState extends State<KashiToaster> {
           left: inset,
           right: inset,
           top: top ? inset + MediaQuery.paddingOf(context).top : null,
-          bottom: top ? null : inset + MediaQuery.paddingOf(context).bottom,
+          bottom: top ? null : inset + math.max(MediaQuery.paddingOf(context).bottom, MediaQuery.viewInsetsOf(context).bottom),
           child: Align(
             alignment: AlignmentDirectional(h.start, 0),
             child: SizedBox(
@@ -1084,6 +1113,17 @@ class _KashiMenuState extends State<KashiMenu> {
   int _active = -1;
   final _node = FocusNode();
 
+  // rows by path, to scroll the active one into view with the keyboard
+  final _rowKeys = <String, GlobalKey>{};
+  void _reveal() => WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted || !_open || _active < 0 || _active >= _rows.length) return;
+        final row = _rowKeys[_rows[_active].path]?.currentContext;
+        if (row == null) return;
+        for (final to in ScrollPositionAlignmentPolicy.values.skip(1)) {
+          Scrollable.ensureVisible(row, alignmentPolicy: to);
+        }
+      });
+
   // open submenus, by the path of labels
   final _expanded = <String>{};
 
@@ -1184,6 +1224,7 @@ class _KashiMenuState extends State<KashiMenu> {
     } else {
       return KeyEventResult.ignored;
     }
+    _reveal();
     return KeyEventResult.handled;
   }
 
@@ -1269,7 +1310,7 @@ class _KashiMenuState extends State<KashiMenu> {
               child: IntrinsicWidth(
                 child: SingleChildScrollView(
                   padding: const EdgeInsets.all(KashiSpace.s1_5),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (var i = 0; i < rows.length; i++) entry(i)]),
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [for (var i = 0; i < rows.length; i++) KeyedSubtree(key: _rowKeys[rows[i].path] ??= GlobalKey(), child: entry(i))]),
                 ),
               ),
             ),
