@@ -97,6 +97,11 @@ test("شبا", () => {
   assert.equal(P.isValidIban("IR12"), false);
   assert.equal(P.getBankByIban(iban)?.name, "بانک ملی");
   assert.equal(P.getBankByIban(makeIban("0120000000000000000001"))?.name, "بانک ملت");
+  assert.equal(P.getBankByIban(makeIban("0750000000000000000001"))?.name, "موسسه اعتباری ملل");
+  assert.equal(P.getBankByIban(makeIban("0510000000000000000001"))?.name, "موسسه اعتباری توسعه");
+  assert.equal(P.getBankByIban(makeIban("0800000000000000000001"))?.name, "موسسه اعتباری نور");
+  assert.equal(P.getBankByIban(makeIban("0520000000000000000001"))?.name, "بانک قوامین");
+  assert.equal(P.getBankByIban(makeIban("0790000000000000000001"))?.name, "بانک مهر اقتصاد");
   assert.equal(P.formatIban(iban).split(" ").length, 7);
   assert.equal(P.formatIban(iban).replace(/ /g, ""), iban);
   // هر رقم اشتباه یا جابه‌جایی دو رقم مجاور باید رد شود
