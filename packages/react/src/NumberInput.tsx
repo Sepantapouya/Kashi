@@ -1,11 +1,12 @@
 "use client";
 
-import { forwardRef, useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { formatNumber, parseNumber, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faNumberInput } from "@kashi-ui/persian";
+import { useFormReset, mergeRefs } from "./utils.js";
 
 export interface NumberInputProps {
   label?: ReactNode;
@@ -57,6 +58,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const given = value !== undefined ? value : inner;
   const current = Number.isFinite(given) ? given : null;
   const [draft, setDraft] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  useFormReset(input, () => { setInner(inner); setDraft(null); });
   const { increment = M.numberInput.increment, decrement = M.numberInput.decrement } = labels;
 
   const clamp = (n: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n));
@@ -97,7 +100,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         <div className="k-input" data-state={error ? "invalid" : disabled ? "disabled" : undefined}>
           <button type="button" className="k-number__step" tabIndex={-1} aria-label={decrement} hidden={readOnly} disabled={disabled || (min !== undefined && (current ?? 0) <= min)} onClick={() => bump(-1)}><Minus /></button>
           <input
-            ref={ref}
+            ref={mergeRefs(ref, input)}
             id={inputId}
             className="k-input__control"
             type="text"

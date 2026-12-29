@@ -2,7 +2,7 @@
 
 import { useReducer, useRef, useState, type ChangeEvent, type RefObject } from "react";
 import { onlyDigits } from "@kashi-ui/persian";
-import { useIsomorphicLayoutEffect } from "./utils.js";
+import { useIsomorphicLayoutEffect, useFormReset } from "./utils.js";
 
 export interface DigitsInputOptions {
   value?: string;
@@ -60,6 +60,7 @@ export function useDigitsInput({ value, defaultValue = "", maxDigits, format, no
   const formatted = format(raw);
   const inputRef = useRef<HTMLInputElement>(null);
   const { draft, track } = useComposition(inputRef);
+  useFormReset(inputRef, () => setInner(inner));
   const shown = draft ?? (digits === "fa" ? fa(formatted) : formatted);
   const caret = useRef<number | null>(null);
   // وقتی فقط جداکننده پاک می‌شود ارقام همان‌اند و React رسم نمی‌کند؛ بدون این رسم، مکان‌نما به ته فیلد می‌پرد

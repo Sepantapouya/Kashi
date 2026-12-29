@@ -4,7 +4,7 @@ import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useRef,
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon, faSignature } from "@kashi-ui/persian";
-import { useHeldFocus } from "./utils.js";
+import { useHeldFocus, useFormReset } from "./utils.js";
 
 /** یک خط امضا: نقطه‌ها به نسبت کادر (۰ تا ۱) و فشار قلم، تا با تغییر اندازه دوباره کشیده شود */
 export type SignatureStroke = Array<[x: number, y: number, pressure: number]>;
@@ -165,6 +165,21 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
     else if (before !== now) commit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [typed, mode]);
+
+  const resets = useFormReset(root, () => {
+    strokes.current = defaultStrokes ?? [];
+    current.current = null;
+    seen.current = "draw:";
+    setMode("draw");
+    setTyped("");
+    setCount(strokes.current.length);
+  });
+  useEffect(() => {
+    if (!resets) return;
+    redraw();
+    setData(exportImage());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resets]);
 
   const clear = () => { strokes.current = []; current.current = null; setTyped(""); redraw(); commit(S.cleared); };
   const undo = () => { strokes.current = strokes.current.slice(0, -1); redraw(); commit(); };

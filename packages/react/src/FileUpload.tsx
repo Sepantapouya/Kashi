@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { Progress } from "./Progress.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
+import { useFormReset } from "./utils.js";
 
 export type FileStatus = "uploading" | "done" | "error";
 export interface FileItem {
@@ -164,6 +165,13 @@ export function FileUpload({
     notify.current?.(next);
   };
 
+  // پاک شدن فرم فیلد file را خالی می‌کند؛ فهرست روی صفحه هم باید خالی شود
+  useFormReset(inputRef, () => {
+    itemsRef.current.forEach((it) => it.previewUrl && URL.revokeObjectURL(it.previewUrl));
+    itemsRef.current = [];
+    setItems([]);
+    setAnnounce("");
+  });
   // فیلد file واقعی فرم همیشه همان فایل‌های پذیرفته‌شدهٔ فهرست را دارد
   useEffect(() => {
     const el = formRef.current;

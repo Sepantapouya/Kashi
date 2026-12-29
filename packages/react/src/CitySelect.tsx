@@ -1,10 +1,11 @@
 "use client";
 
-import { forwardRef, useMemo, useState } from "react";
+import { forwardRef, useMemo, useRef, useState } from "react";
 import { CITIES, getCities } from "@kashi-ui/persian";
 import { Combobox, searchText, type ComboboxOption, type ComboboxProps } from "./Combobox.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCity } from "@kashi-ui/persian";
+import { useFormReset, mergeRefs } from "./utils.js";
 
 export interface CitySelectProps extends Omit<ComboboxProps, "options" | "value" | "defaultValue" | "onChange"> {
   /** فقط شهرهای این استان؛ بدون استان، همهٔ شهرها با نام استانشان */
@@ -33,6 +34,8 @@ export const CitySelect = forwardRef<HTMLInputElement, CitySelectProps>(function
   label ??= M.city.label;
   const [query, setQuery] = useState("");
   const [inner, setInner] = useState<string | null>(defaultValue);
+  const field = useRef<HTMLInputElement>(null);
+  useFormReset(field, () => { setInner(inner); setQuery(""); });
   const city = value !== undefined ? value : inner;
 
   const options = useMemo<ComboboxOption[]>(() => {
@@ -52,7 +55,7 @@ export const CitySelect = forwardRef<HTMLInputElement, CitySelectProps>(function
 
   return (
     <Combobox
-      ref={ref}
+      ref={mergeRefs(ref, field)}
       label={label}
       placeholder={placeholder ?? (province ? M.city.search : M.city.hint)}
       options={options}

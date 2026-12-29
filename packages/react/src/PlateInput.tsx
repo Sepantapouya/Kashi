@@ -5,6 +5,7 @@ import { PLATE_LETTERS, formatPlate, isValidPlate, onlyDigits, plateColor, plate
 import { Field, describedBy } from "./Field.js";
 import { useMessages } from "./KashiProvider.js";
 import { faInvalid, faPlate } from "@kashi-ui/persian";
+import { useFormReset } from "./utils.js";
 
 export interface PlateInputProps {
   label?: ReactNode;
@@ -50,6 +51,7 @@ export function PlateInput({
   const listRef = useRef<HTMLDivElement>(null);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  useFormReset(pickerRef, () => { setInner(inner); setDraft(null); setTouched(false); setOpen(false); });
   const listId = `${groupId}-letters`;
   const complete = plate.first.length === 2 && plate.letter && plate.middle.length === 3 && plate.region.length === 2;
   const valid = isValidPlate(plate);

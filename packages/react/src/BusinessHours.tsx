@@ -8,7 +8,7 @@ import { faBusinessHours, faCommon, faTimePicker } from "@kashi-ui/persian";
 import { TimePicker } from "./TimePicker.js";
 import { toFaDigits } from "@kashi-ui/persian";
 import { ClockBoundary } from "./ClockBoundary.js";
-import { useHeldFocus, arr } from "./utils.js";
+import { useHeldFocus, arr, useFormReset } from "./utils.js";
 
 export interface WeekdayPickerProps {
   /** روزهای انتخاب‌شده؛ ۰ شنبه … ۶ جمعه */
@@ -86,6 +86,7 @@ function BusinessHoursView({
   const week = Array.from({ length: 7 }, (_, i) => ({ open: !!given[i]?.open, ranges: arr(given[i]?.ranges) }));
   const legendId = useId();
   const root = useHeldFocus<HTMLFieldSetElement>();
+  useFormReset(root, () => setInner(inner));
   const valid = week.every((d) => invalidRanges(d).length === 0);
 
   const commit = (next: WeekHours) => {

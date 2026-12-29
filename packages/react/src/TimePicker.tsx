@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { formatTime, parseTime, toFaDigits } from "@kashi-ui/persian";
 import { TimeClock, type TimeClockView } from "./TimeClock.js";
 import { TimeInput, type TimeInputProps } from "./TimeInput.js";
-import { keepInView, useIsomorphicLayoutEffect, focusLeft } from "./utils.js";
+import { keepInView, useIsomorphicLayoutEffect, focusLeft, useFormReset } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTimePicker } from "@kashi-ui/persian";
 
@@ -39,6 +39,7 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
   const [view, setView] = useState<TimeClockView>("hour");
   const [top, setTop] = useState(0);
   const wrap = useRef<HTMLDivElement>(null);
+  useFormReset(wrap, () => setInner(inner));
   const button = useRef<HTMLButtonElement>(null);
   const confirm = useRef<HTMLButtonElement>(null);
 

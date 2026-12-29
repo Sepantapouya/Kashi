@@ -5,7 +5,7 @@ import { faCascader, faCommon, persianMatch } from "@kashi-ui/persian";
 import { highlight } from "./Combobox.js";
 import { Field, describedBy } from "./Field.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
-import { mergeRefs, arr } from "./utils.js";
+import { mergeRefs, arr, useFormReset } from "./utils.js";
 
 export interface CascaderOption {
   value: string;
@@ -113,6 +113,7 @@ export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cas
   const [labelsCache, setLabelsCache] = useState<{ key: string; labels: string[] } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  useFormReset(wrap, () => { setInner(inner); setTyping(false); setQuery(""); setExpanded([]); setOpen(false); });
 
   const selectedPath = useMemo(() => (selected?.length ? resolveCascaderPath(options, selected, loaded) : []), [options, selected, loaded]);
   const labels = selected?.length ? (selectedPath.length === selected.length ? selectedPath.map((o) => o.label) : (labelsCache?.key === keyOf(selected) ? labelsCache.labels : selected)) : [];

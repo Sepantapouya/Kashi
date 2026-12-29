@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useRef, useState, type ReactNode } from "
 import { formatJalali, parseJalali, toISODate } from "@kashi-ui/persian";
 import { Calendar, sameDay, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Input, type InputProps } from "./Input.js";
-import { keepInView, mergeRefs, useIsomorphicLayoutEffect, validDate, focusLeft } from "./utils.js";
+import { keepInView, mergeRefs, useIsomorphicLayoutEffect, validDate, focusLeft, useFormReset } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faDatePicker } from "@kashi-ui/persian";
 
@@ -63,12 +63,13 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   const wrap = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const button = useRef<HTMLButtonElement>(null);
+  const resets = useFormReset(wrap, () => setInner(inner));
 
   // همگام‌سازی متن با مقدار کنترل‌شده
   useEffect(() => {
     setText(fmt(selected));
     setInvalid(false);
-  }, [selected?.getTime(), digits]);
+  }, [selected?.getTime(), digits, resets]);
 
   // تقویم درست زیر کادر فیلد باز می‌شود (نه زیر متن راهنما)
   useIsomorphicLayoutEffect(() => {

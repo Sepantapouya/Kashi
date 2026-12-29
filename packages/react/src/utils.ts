@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, type Ref, type RefCallback } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, type Ref, type RefCallback, type RefObject } from "react";
 
 export { toFaDigits } from "@kashi-ui/persian";
 
@@ -18,6 +18,38 @@ export function isDev(): boolean {
 
 /** useLayoutEffect در مرورگر، useEffect در سرور؛ تا در Next.js و رندر سمت سرور هشدار ندهد */
 export const useIsomorphicLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : useEffect;
+
+/**
+ * با پاک شدن فرم (type="reset"، form.reset() یا form action در React 19) فیلد را به مقدار اول برمی‌گرداند.
+ * مرورگر فقط فیلدهای بومی را برمی‌گرداند؛ state و فیلد پنهان کاشی می‌ماند و فرم مقدار قدیمی را می‌فرستاد.
+ * restore از رندر اول گرفته می‌شود، پس state داخل آن همان مقدار آغازین است: useFormReset(ref, () => setInner(inner)).
+ * خروجی شمارندهٔ پاک شدن است؛ افکتی که متن را از مقدار می‌سازد آن را در وابستگی‌ها بگذارد.
+ * مثل فیلد بومی onChange صدا نمی‌خورد و مقدار کنترل‌شده همان می‌ماند.
+ */
+export function useFormReset(ref: RefObject<Element | null>, restore: () => void): number {
+  const first = useRef(restore);
+  // رندر دوباره حتی با state یکسان: مرورگر checked و option انتخاب‌شده را عوض کرده و React باید مقدار خودش را برگرداند
+  const [count, bump] = useReducer((n: number) => n + 1, 0);
+  useEffect(() => {
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const onReset = (e: Event) => {
+      const el = ref.current as (Element & { form?: HTMLFormElement | null }) | null;
+      if (!el || e.defaultPrevented || (el.form ?? el.closest("form")) !== e.target) return;
+      // رویداد پیش از پاک شدن فیلدهای بومی می‌رسد
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        first.current();
+        bump();
+      });
+    };
+    document.addEventListener("reset", onReset);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("reset", onReset);
+    };
+  }, []);
+  return count;
+}
 
 const deprecations = new Set<string>();
 /**

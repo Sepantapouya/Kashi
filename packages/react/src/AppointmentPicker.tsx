@@ -5,7 +5,7 @@ import { JALALI_MONTHS, WEEKDAYS, formatJalali, formatTime, getIranHoliday, pars
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faAppointment, faCommon } from "@kashi-ui/persian";
-import { validDate } from "./utils.js";
+import { validDate, useFormReset } from "./utils.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
 export interface AppointmentSlot {
@@ -131,6 +131,7 @@ function AppointmentPickerView({
   const current = list[active] ?? list[0];
   const daysRef = useRef<HTMLDivElement>(null);
   const timesRef = useRef<HTMLDivElement>(null);
+  useFormReset(daysRef, () => { setInner(inner); setActive(active); });
 
   const label2 = (d: Date) => (same(d, now) ? M.common.today : same(d, day(now, 1)) ? M.common.tomorrow : WD[(d.getDay() + 1) % 7]);
   const pick = (time: string) => {

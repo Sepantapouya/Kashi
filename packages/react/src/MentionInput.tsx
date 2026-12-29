@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { faMention, persianFilter } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { useFormReset } from "./utils.js";
 import { describedBy, Field } from "./Field.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 
@@ -83,6 +84,7 @@ export function MentionInput({
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(0);
   const area = useRef<HTMLTextAreaElement>(null);
+  useFormReset(area, () => { setInner(inner); setPicked([]); setQuery(null); });
   const caretAfter = useRef<number | null>(null);
 
   const alive = (text: string, list: Mention[]) => aliveMentions(text, list, trigger);

@@ -5,7 +5,7 @@ import { persianFilter } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faSearchSuggest } from "@kashi-ui/persian";
-import { arr, useIsomorphicLayoutEffect } from "./utils.js";
+import { arr, useIsomorphicLayoutEffect, useFormReset } from "./utils.js";
 import { normalizePersian } from "@kashi-ui/persian";
 
 export interface SearchSuggestProps {
@@ -83,6 +83,7 @@ export function SearchSuggest({
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  useFormReset(boxRef, () => { setInner(inner); setOpen(false); });
   const showList = list.length > 0;
   const popular = arr(popularProp);
   const showIdle = !q.trim() && (history.length > 0 || popular.length > 0);

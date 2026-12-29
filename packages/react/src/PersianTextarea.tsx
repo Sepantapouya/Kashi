@@ -6,7 +6,7 @@ import { Button } from "./Button.js";
 import { Textarea, type TextareaProps } from "./Input.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faTextFix } from "@kashi-ui/persian";
-import { mergeRefs } from "./utils.js";
+import { mergeRefs, useFormReset } from "./utils.js";
 
 type Base = Omit<TextareaProps, "value" | "defaultValue" | "onChange">;
 
@@ -36,6 +36,7 @@ export const PersianTextarea = forwardRef<HTMLTextAreaElement, PersianTextareaPr
   const result = useMemo(() => fixPersianText(current, { digits: fixDigits }), [current, fixDigits]);
   // دکمهٔ «اصلاح» پس از زدن می‌رود؛ فوکوس به متن برمی‌گردد
   const field = useRef<HTMLTextAreaElement>(null);
+  useFormReset(field, () => setInner(inner));
   const mergedRef = useMemo(() => mergeRefs(ref, field), [ref]);
   const update = (next: string) => {
     if (value === undefined) setInner(next);

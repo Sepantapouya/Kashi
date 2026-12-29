@@ -4,7 +4,7 @@ import { forwardRef, useEffect, useId, useMemo, useRef, useState, type KeyboardE
 import { normalizePersian, persianMatch, toFaDigits, matchRange } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
-import { mergeRefs, arr } from "./utils.js";
+import { mergeRefs, arr, useFormReset } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCombobox, faCommon } from "@kashi-ui/persian";
 
@@ -108,11 +108,12 @@ export const Combobox = forwardRef<HTMLInputElement, ComboboxProps>(function Com
   const [active, setActive] = useState(-1);
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const resets = useFormReset(wrapRef, () => { setInner(inner); setTyping(false); setOpen(false); });
 
   // وقتی مقدار از بیرون عوض شد، متن فیلد هم هماهنگ شود
   useEffect(() => {
     if (!typing) setQuery(selectedOption?.label ?? "");
-  }, [selectedOption?.label]);
+  }, [selectedOption?.label, resets]);
 
   const filtered = useMemo(() => (typing ? options.filter((o) => filter(o, query)) : options), [options, query, typing, filter]);
   const enabled = filtered.map((o, i) => (o.disabled ? -1 : i)).filter((i) => i >= 0);

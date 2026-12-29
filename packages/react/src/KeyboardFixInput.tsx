@@ -3,7 +3,7 @@
 import { forwardRef, useRef, useState, type ReactNode } from "react";
 import { fixKeyboardLayout, looksLikeWrongLayout } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
-import { mergeRefs } from "./utils.js";
+import { mergeRefs, useFormReset } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faKeyboardFix } from "@kashi-ui/persian";
 
@@ -32,6 +32,7 @@ export const KeyboardFixInput = forwardRef<HTMLInputElement, KeyboardFixInputPro
   const [inner, setInner] = useState(defaultValue);
   const current = value ?? inner;
   const el = useRef<HTMLInputElement>(null);
+  useFormReset(el, () => setInner(inner));
   const latin = /[a-z]/i.test(current) && !/[؀-ۿ]/.test(current);
   const show = suggest === "always" ? latin : looksLikeWrongLayout(current);
   const fixed = show ? fixKeyboardLayout(current) : "";

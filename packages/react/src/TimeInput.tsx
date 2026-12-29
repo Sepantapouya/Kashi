@@ -1,10 +1,11 @@
 "use client";
 
-import { forwardRef, useEffect, useState, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { formatTime, parseTime, toFaDigits, type Time } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faInvalid } from "@kashi-ui/persian";
+import { useFormReset, mergeRefs } from "./utils.js";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "min" | "max" | "step">;
 
@@ -49,10 +50,12 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
   const show = (s: string | null) => (s ? (digits === "fa" ? toFaDigits(s) : s) : "");
   const [text, setText] = useState(show(current));
   const [invalid, setInvalid] = useState<false | "format" | "range">(false);
+  const input = useRef<HTMLInputElement>(null);
+  const resets = useFormReset(input, () => setInner(inner));
   useEffect(() => {
     setText(show(current));
     setInvalid(false);
-  }, [current, digits]);
+  }, [current, digits, resets]);
 
   // مرز ناخوانا (مثل "24:00") نادیده گرفته می‌شود؛ پیش‌تر کل صفحه را می‌شکست
   const from = parseTime(min ?? ""), to = parseTime(max ?? "");
@@ -79,7 +82,7 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
   return (
     <>
       <Input
-        ref={ref}
+        ref={mergeRefs(ref, input)}
         type="text"
         inputMode="numeric"
         dir="ltr"

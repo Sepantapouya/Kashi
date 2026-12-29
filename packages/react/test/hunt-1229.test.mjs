@@ -301,3 +301,85 @@ test("Lightbox: رها کردن تصویر پس از کشیدن آن را بزر
   await act(async () => {});
   assert.equal(box.querySelector("[data-zoom]"), null);
 });
+
+// ---- پاک کردن فرم: هر فیلد کنترل‌نشده به مقدار اول برمی‌گردد
+const wait = () => act(async () => { await new Promise((r) => setTimeout(r, 15)); });
+const reset = async (form) => { await act(async () => form.reset()); await wait(); };
+const fieldsOf = (form) => [...form.querySelectorAll("input[name], select[name], textarea[name]")]
+  .filter((el) => !/^(checkbox|radio)$/.test(el.type) || el.checked).map((el) => [el.name, el.value]);
+const OPTS = [{ value: "a", label: "الف" }, { value: "b", label: "ب" }, { value: "c", label: "پ" }];
+const TREE = [{ id: "p", label: "پدر", children: [{ id: "a", label: "الف" }, { id: "b", label: "ب" }] }];
+const day = (d) => new Date(2026, 2, d);
+/** [نام، مقدار اول، مقدار تازه، نام prop رویداد]؛ مقدار تازه از راه خود کامپوننت با دکمه و تایپ داده می‌شود */
+const typed = (text) => async (form) => typeInto(form.querySelector("input:not([type=hidden])"), text);
+const press = (sel, i = 0) => async (form) => click(form.querySelectorAll(sel)[i]);
+const CASES = [
+  ["NationalIdInput", { defaultValue: "0499370899" }, typed("12")],
+  ["MobileInput", {}, typed("0912")],
+  ["TaxIdInput", { defaultValue: "A1" }, typed("B2B2")],
+  ["OtpInput", { defaultValue: "12" }, typed("4567")],
+  ["NumberInput", { defaultValue: 5 }, typed("77")],
+  ["PlateInput", {}, typed("12")],
+  ["DatePicker", { defaultValue: day(10) }, async (f) => { await typed("۱۴۰۵/۰۲/۰۱")(f); await key(f.querySelector("input"), "Enter"); }],
+  ["TimeInput", { defaultValue: "09:30" }, async (f) => { await typed("11:15")(f); await key(f.querySelector("input"), "Enter"); }],
+  ["TimePicker", { defaultValue: "09:30" }, async (f) => { await typed("11:15")(f); await key(f.querySelector("input"), "Enter"); }],
+  ["DateTimePicker", { defaultValue: new Date(2026, 2, 10, 9, 30) }, async (f) => { await typed("۱۴۰۵/۰۲/۰۱")(f); await key(f.querySelector("input"), "Enter"); }],
+  ["Combobox", { options: OPTS, defaultValue: "a" }, async (f) => { const i = f.querySelector("input"); await click(i); await typeInto(i, "ب"); await key(i, "ArrowDown"); await key(i, "Enter"); }],
+  ["MultiSelect", { options: OPTS, defaultValue: ["a"] }, async (f) => { await click(f.querySelector("input")); await key(f.querySelector("input"), "ArrowDown"); await click(f.querySelectorAll('[role="option"]')[1]); }],
+  ["Select", { options: OPTS, defaultValue: "b" }, async (f) => { await click(f.querySelector("button")); await click(f.querySelectorAll('[role="option"]')[2]); }],
+  ["SegmentedControl", { options: OPTS, defaultValue: "b" }, press("input", 2)],
+  ["Rating", { defaultValue: 2 }, press("input", 3)],
+  ["SwatchGroup", { options: OPTS.map((o) => ({ ...o, color: "#000" })), defaultValue: ["a"] }, press("input", 1)],
+  ["TagInput", { defaultValue: ["یک"] }, async (f) => { await typed("دو")(f); await key(f.querySelector("input"), "Enter"); }],
+  ["TreeSelect", { items: TREE, defaultValue: "a" }, async (f) => { await key(f.querySelector("input"), "Escape"); }],
+  ["ColorPicker", { defaultValue: "#112233", swatches: ["#ff0000", "#00ff00"].map((value) => ({ value, name: value })) }, press("input[type=radio]", 1)],
+  ["KeyboardFixInput", { defaultValue: "سلام" }, typed("khbar")],
+];
+
+test("پاک کردن فرم فیلدهای کنترل‌نشده را به مقدار اول برمی‌گرداند و onChange نمی‌زند", async () => {
+  for (const [name, props, change] of CASES) {
+    let calls = 0;
+    const count = () => { calls++; };
+    const { box, root } = await mount(h("form", null, h(K[name], { label: "x", "aria-label": "x", name: "f", ...props, [name === "KeyboardFixInput" || /^(NationalId|Mobile|TaxId)/.test(name) ? "onValueChange" : "onChange"]: count })));
+    const form = box.querySelector("form");
+    const first = fieldsOf(form), shown = form.querySelector("input:not([type=hidden])")?.value;
+    await change(form);
+    assert.notDeepEqual(fieldsOf(form), first, `${name}: مقدار در آزمون عوض نشد`);
+    const before = calls;
+    await reset(form);
+    assert.deepEqual(fieldsOf(form), first, name);
+    if (!/^(SegmentedControl|Rating|SwatchGroup|ColorPicker)$/.test(name)) assert.equal(form.querySelector("input:not([type=hidden])")?.value, shown, `${name}: متن روی صفحه`);
+    assert.equal(calls, before, `${name}: onChange`);
+    // دست نخورده هم درست می‌ماند (مرورگر گزینهٔ اول select را برمی‌گرداند)
+    await reset(form);
+    assert.deepEqual(fieldsOf(form), first, `${name}: بار دوم`);
+    await act(async () => root.unmount());
+  }
+});
+
+test("پاک کردن فرم: متن نیمه‌کاره می‌رود، مقدار کنترل‌شده و فرم لغوشده دست نمی‌خورد", async () => {
+  // متن نیمه‌کارهٔ ثبت‌نشده
+  let m = await mount(h("form", null, h(K.Combobox, { label: "x", options: OPTS, defaultValue: "a" })));
+  await typeInto(m.box.querySelector("input"), "چیز");
+  await reset(m.box.querySelector("form"));
+  assert.equal(m.box.querySelector("input").value, "الف");
+  // کنترل‌شده
+  m = await mount(h("form", null, h(K.NumberInput, { label: "x", name: "n", value: 9, defaultValue: 1 })));
+  await reset(m.box.querySelector("form"));
+  assert.equal(m.box.querySelector("[name=n]").value, "9");
+  // preventDefault
+  m = await mount(h("form", null, h(K.TagInput, { label: "x", name: "t" })));
+  const form = m.box.querySelector("form");
+  await typeInto(form.querySelector("input"), "یک");
+  await key(form.querySelector("input"), "Enter");
+  form.addEventListener("reset", (e) => e.preventDefault(), { once: true });
+  await act(async () => form.dispatchEvent(new win.Event("reset", { bubbles: true, cancelable: true })));
+  await wait();
+  assert.deepEqual(fieldsOf(form), [["t", "یک"]]);
+  // شمارندهٔ متن
+  m = await mount(h("form", null, h(K.Input, { label: "x", showCount: true, defaultValue: "ab" })));
+  await typeInto(m.box.querySelector("input"), "abcdef");
+  assert.match(m.box.querySelector(".k-counter").textContent, /۶/);
+  await reset(m.box.querySelector("form"));
+  assert.match(m.box.querySelector(".k-counter").textContent, /۲/);
+});

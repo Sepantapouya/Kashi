@@ -4,6 +4,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent, type ReactNode 
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faRichText } from "@kashi-ui/persian";
+import { useFormReset } from "./utils.js";
 
 export type RichTextTool =
   | "bold" | "italic" | "underline" | "strike" | "heading" | "quote" | "bullet" | "ordered" | "link" | "direction" | "undo" | "clear" | "|";
@@ -169,6 +170,7 @@ export function RichTextEditor({
   const [linkOpen, setLinkOpen] = useState(false);
   const [url, setUrl] = useState("https://");
   const [focusTool, setFocusTool] = useState(0);
+  const resets = useFormReset(area, () => { setHtml(html); setLinkOpen(false); });
   const id = useId();
 
   // مقدار اولیه یا کنترل‌شده در DOM؛ اگر همان چیزی است که کاربر نوشته، دست نمی‌خورد تا مکان‌نما نپرد
@@ -182,7 +184,7 @@ export function RichTextEditor({
     last.current = next;
     setText(plainText(el));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [value]);
+  }, [value, resets]);
 
   useEffect(() => {
     if (!area.current) return;
