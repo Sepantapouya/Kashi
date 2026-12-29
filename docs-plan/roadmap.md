@@ -30,16 +30,16 @@
 | Dialog | `role="alertdialog"` برای تأیید خطرناک (Radix AlertDialog)، `initialFocus`، تمام‌صفحه در موبایل (Material full-screen dialog) | بالا | انجام شد؛ تمام‌صفحه با `size="full"`، نه خودکار در موبایل |
 | Stepper | کلیک روی مرحله `onStepClick` (Ark Steps)، وضعیت خطا و «اختیاری» در هر مرحله (Material) | متوسط | انجام شد |
 | Skeleton | `animation: "pulse" \| "wave" \| "none"`، گونه‌های text/rect/circle | متوسط | انجام شد |
-| Popover | `defaultOpen` کنترل‌نشده، `modal`، فاصله `offset` (Radix) | متوسط | مانده |
+| Popover | `defaultOpen` کنترل‌نشده، `modal`، فاصله `offset` (Radix) | متوسط | انجام شد |
 | Pagination | گونهٔ ساده «قبلی/بعدی + صفحهٔ x از y» (Polaris) | متوسط | انجام شد (`variant="simple"`) |
-| SegmentedControl | فقط‌آیکون با برچسب دسترس‌پذیر، چندانتخابی (Material segmented button) | متوسط | فقط‌آیکون انجام شد؛ چندانتخابی مانده |
-| Badge | `max` (۹۹+) برای شمارنده (Material) | متوسط | مانده |
-| Splitter | جمع‌شدنی `collapsible` با دابل‌کلیک/Enter (Ark) | پایین | مانده |
-| TreeView | انتخاب چک‌باکسی سه‌حالته، بارگذاری تنبل فرزندان (Ark) | پایین | مانده |
-| Card | `selected`/`disabled` برای کارت انتخابی | پایین | `selected` انجام شد؛ `disabled` مانده |
-| Avatar | آیکون جایگزین وقتی نام و عکس نیست | پایین | مانده |
+| SegmentedControl | فقط‌آیکون با برچسب دسترس‌پذیر، چندانتخابی (Material segmented button) | متوسط | انجام شد (`iconOnly` و `multiple`) |
+| Badge | `max` (۹۹+) برای شمارنده (Material) | متوسط | انجام شد (`count` و `max`) |
+| Splitter | جمع‌شدنی `collapsible` با دابل‌کلیک/Enter (Ark) | پایین | انجام شد؛ اسپلیتر هنوز در Flutter نیست |
+| TreeView | انتخاب چک‌باکسی سه‌حالته، بارگذاری تنبل فرزندان (Ark) | پایین | انجام شد (`checkable` و `loadChildren`) |
+| Card | `selected`/`disabled` برای کارت انتخابی | پایین | انجام شد |
+| Avatar | آیکون جایگزین وقتی نام و عکس نیست | پایین | انجام شد |
 
-کامپوننت‌هایی که بررسی شد و کمبود جدی ندارند: Button (۷ گونه، ۵ اندازه، loading، href/as)، Input (clearable، revealable، showCount، addon)، Select (group، readOnly، loading)، Slider (range، marks)، Progress (circular، indeterminate)، Toast (promise، loading)، Rating (half)، Combobox، NumberInput، DataTable.
+کامپوننت‌هایی که بررسی شد و کمبود جدی ندارند: Button (۸ گونه، ۵ اندازه، loading، href/as)، Input (clearable، revealable، showCount، addon)، Select (group، readOnly، loading)، Slider (range، marks)، Progress (circular، indeterminate)، Toast (promise، loading)، Rating (half)، Combobox، NumberInput، DataTable.
 
 ## اولویت ۳ — داک‌ها در سطح Material، صفحه به صفحه
 
@@ -88,6 +88,6 @@
 - [ ] جدول «متغیرهای CSS» صفحه‌ها خودکار از CSS (حالا عدد دستی دارد، مثل button)
 - [ ] صفحه‌های پایه (رنگ، تایپوگرافی، فاصله، حرکت، دسترس‌پذیری) با همین زیرساخت
 - [ ] اسکن حلقهٔ فوکوس در همهٔ صفحه‌ها در تست تعامل CI (در دور ۲ هشت کنترل برای بررسی با چشم مانده بود: k-slider__input (۲)، k-splitter__handle، k-tabs__tab، k-tree__item، k-otp__input، k-input__control و k-bars__col)
-- [ ] مانده‌های جدول اولویت ۲: Popover، Badge، SegmentedControl چندانتخابی، Splitter، TreeView، Card و Avatar
+- [x] مانده‌های جدول اولویت ۲: Popover، Badge، SegmentedControl چندانتخابی، Splitter، TreeView، Card و Avatar
 - [ ] Flutter: ۳۸ صفحهٔ باقی‌مانده، تا جایی که در موبایل معنا دارند
 - [ ] Flutter: نقش `alertdialog` برای `KashiDialog`

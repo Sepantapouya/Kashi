@@ -266,6 +266,94 @@ void main() {
       expect(find.text('پرونده'), findsNothing);
     });
 
+    testWidgets('tree with check boxes: a branch ticks its enabled leaves, half ticked in between', (t) async {
+      var checked = <String>{'c'};
+      const nodes = [KashiTreeNode('a', 'پوشه', children: [KashiTreeNode('b', 'یک'), KashiTreeNode('c', 'دو'), KashiTreeNode('d', 'سه', disabled: true)])];
+      await t.pumpWidget(app(StatefulBuilder(builder: (_, set) => KashiTreeView(nodes: nodes, initiallyExpanded: const {'a'}, checked: checked, onCheckedChanged: (v) => set(() => checked = v)))));
+      expect(t.getSemantics(find.bySemanticsLabel('پوشه')), isSemantics(isCheckStateMixed: true));
+      await t.tap(find.text('پوشه'));
+      await t.pump();
+      expect(checked, {'b', 'c'});
+      await t.tap(find.text('سه'));
+      await t.pump();
+      expect(checked, {'b', 'c'}, reason: 'disabled');
+      await t.tap(find.text('پوشه'));
+      await t.pump();
+      expect(checked, isEmpty);
+      expect(find.text('یک'), findsOneWidget, reason: 'a tap on the row does not close the branch');
+    });
+
+    testWidgets('tree loads a branch once, and closes it when that fails', (t) async {
+      var asked = 0;
+      await t.pumpWidget(app(KashiTreeView(
+        nodes: const [KashiTreeNode('a', 'پوشه'), KashiTreeNode('x', 'خراب'), KashiTreeNode('f', 'پرونده', isLeaf: true)],
+        loadChildren: (n) async {
+          asked++;
+          if (n.id == 'x') throw Exception('offline');
+          return const [KashiTreeNode('b', 'فرزند', isLeaf: true)];
+        },
+      )));
+      await t.tap(find.text('پوشه'));
+      await t.pumpAndSettle();
+      expect(find.text('فرزند'), findsOneWidget);
+      await t.tap(find.text('پوشه'));
+      await t.pump();
+      await t.tap(find.text('پوشه'));
+      await t.pump();
+      expect(asked, 1);
+      await t.tap(find.text('خراب'));
+      await t.pumpAndSettle();
+      await t.tap(find.text('خراب'));
+      await t.pumpAndSettle();
+      expect(asked, 3, reason: 'a failed branch asks again');
+      await t.tap(find.text('پرونده'));
+      await t.pump();
+      expect(asked, 3);
+    });
+
+    testWidgets('badge counter, nameless avatar, disabled card, many segments', (t) async {
+      var taps = 0;
+      var on = <int>{};
+      await t.pumpWidget(app(StatefulBuilder(
+        builder: (_, set) => Column(children: [
+          const KashiBadge('پیام', count: 120),
+          const KashiBadge('', count: 7),
+          const KashiAvatar(status: KashiAvatarStatus.online),
+          KashiCard(title: 'پلن', disabled: true, onTap: () => taps++, child: KashiButton(label: 'انتخاب', onPressed: () => taps++)),
+          KashiMultiSegmentedControl<int>(values: on, onChanged: (v) => set(() => on = v), options: const [KashiSegment(1, 'یک'), KashiSegment(2, 'دو'), KashiSegment(3, 'سه', disabled: true)]),
+        ]),
+      )));
+      expect(find.text('۹۹+'), findsOneWidget);
+      expect(find.text('۷'), findsOneWidget);
+      expect(find.bySemanticsLabel('کاربر، آنلاین'), findsOneWidget);
+      await t.tap(find.text('انتخاب'), warnIfMissed: false);
+      expect(taps, 0);
+      for (final x in ['دو', 'یک', 'سه']) {
+        await t.tap(find.text(x));
+        await t.pump();
+      }
+      expect(on.toList(), [1, 2], reason: 'in the order of the options');
+      await t.tap(find.text('دو'));
+      await t.pump();
+      expect(on, {1});
+    });
+
+    testWidgets('popover: open from the start, its own offset, modal hides the page', (t) async {
+      final handle = t.ensureSemantics();
+      Widget pop(bool modal) => app(KashiPopover(key: ValueKey(modal), initiallyOpen: true, offset: 20, modal: modal, title: 'فیلتر', builder: (_, toggle, __) => KashiButton(label: 'باز کن', onPressed: toggle)));
+      await t.pumpWidget(pop(false));
+      await t.pumpAndSettle();
+      expect(find.text('فیلتر'), findsOneWidget);
+      expect(find.semantics.byLabel('باز کن'), findsOne);
+      await t.pumpWidget(pop(true));
+      await t.pumpAndSettle();
+      expect(find.semantics.byLabel('باز کن'), findsNothing);
+      await t.sendKeyEvent(LogicalKeyboardKey.escape);
+      await t.pumpAndSettle();
+      expect(find.text('فیلتر'), findsNothing);
+      handle.dispose();
+    });
+
     testWidgets('carousel arrows stop at both ends', (t) async {
       final at = <int>[];
       await t.pumpWidget(app(KashiCarousel(height: 80, onChanged: at.add, children: const [Text('۱'), Text('۲')]), still: true));

@@ -365,3 +365,29 @@ export const reducedMotion = () => typeof matchMedia === "function" && matchMedi
  */
 export const focusLeft = (box: Node | null | undefined, next: EventTarget | null) =>
   !!next && !box?.contains(next as Node) && !(box && (next as Node).contains(box));
+
+/**
+ * همهٔ صفحه جز این عنصر را inert می‌کند (پنجرهٔ مودالی که <dialog> نیست) و تابع برگرداندن را می‌دهد.
+ * ناحیه‌های aria-live و پردهٔ برگهٔ پایین دست نمی‌خورند.
+ */
+export function inertOthers(el: HTMLElement): () => void {
+  const off: Element[] = [];
+  for (let at: Element | null = el; at?.parentElement && at !== document.body; at = at.parentElement) {
+    for (const x of at.parentElement.children) {
+      if (x === at || x.hasAttribute("inert") || x.matches("script, style, [aria-live], .k-popup-sheet-scrim")) continue;
+      x.setAttribute("inert", "");
+      off.push(x);
+    }
+  }
+  return () => off.splice(0).forEach((x) => x.removeAttribute("inert"));
+}
+
+/** Tab داخل پنجرهٔ مودال می‌چرخد و به نوار مرورگر نمی‌رود */
+export function tabLoop(e: { key: string; shiftKey: boolean; preventDefault(): void }, box: HTMLElement | null) {
+  if (e.key !== "Tab" || !box) return;
+  const all = [...box.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((x) => x.getClientRects().length);
+  const at = document.activeElement, edge = e.shiftKey ? all[0] : all[all.length - 1];
+  if (all.length && at !== edge && at !== box) return;
+  e.preventDefault();
+  (e.shiftKey ? all[all.length - 1] : all[0])?.focus();
+}

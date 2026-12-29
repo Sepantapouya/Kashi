@@ -98,7 +98,7 @@ export type { TimelineItem, TimelineProps } from "./Timeline.js";
 export { SideNav } from "./SideNav.js";
 export type { SideNavItem, SideNavSection, SideNavProps } from "./SideNav.js";
 export { SegmentedControl } from "./SegmentedControl.js";
-export type { SegmentedOption, SegmentedControlProps } from "./SegmentedControl.js";
+export type { SegmentedOption, SegmentedControlProps, SegmentedMultipleProps } from "./SegmentedControl.js";
 export { CopyButton } from "./CopyButton.js";
 export type { CopyButtonProps } from "./CopyButton.js";
 export { Banner } from "./Banner.js";

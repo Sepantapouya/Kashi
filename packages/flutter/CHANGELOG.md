@@ -1,5 +1,11 @@
 ## Unreleased
 
+- `KashiBadge.count` and `max` for counters: 120 reads «۹۹+».
+- `KashiAvatar` with no name and no image shows a person (or your own `icon`) and is read as «کاربر».
+- `KashiCard.disabled`: faded, and nothing in it reacts.
+- `KashiPopover.initiallyOpen`, `offset` and `modal`.
+- `KashiMultiSegmentedControl`: a segmented control with any number of segments on.
+- `KashiTreeView.onCheckedChanged` adds check boxes with a half-ticked state for branches; `loadChildren` loads a branch when it opens; `KashiTreeNode.disabled` and `isLeaf`.
 - Fixed: `KashiProgress` and `KashiProgressRing` with `NaN` (0 of 0) threw; `KashiAvatar` shows the initials when its photo does not load.
 - Fixed: `KashiTimeField` accepts "9:30" and "930", keeps the caret in place and its arrow keys stay inside `min` and `max`; `JalaliDateRangeField` follows a value changed by its parent.
 - Fixed: dialogs, bottom sheets, drawers and toasts stay above the on-screen keyboard and inside the safe area; a sheet that a `PopScope` keeps open goes back to its place.

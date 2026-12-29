@@ -9,7 +9,7 @@ import 'package:flutter/services.dart';
 import '../persian/persian.dart';
 import '../theme.dart';
 import '../tokens.g.dart';
-import 'display.dart' show kashiDigits;
+import 'display.dart' show KashiSpinner, KashiSpinnerSize, kashiDigits;
 import 'fields.dart';
 import 'shared.dart';
 import 'surfaces.dart';
@@ -666,37 +666,111 @@ class _KashiTagInputState extends State<KashiTagInput> {
 // ─── tree ───────────────────────────────────────────────────────────────────────────────────────────────────
 
 class KashiTreeNode {
-  const KashiTreeNode(this.id, this.label, {this.icon, this.children = const []});
+  const KashiTreeNode(this.id, this.label, {this.icon, this.children = const [], this.disabled = false, this.isLeaf = false});
   final String id, label;
   final IconData? icon;
   final List<KashiTreeNode> children;
+  final bool disabled;
+
+  /// has no children, even with [KashiTreeView.loadChildren]
+  final bool isLeaf;
 }
 
 /// Folders and items inside each other. In RTL ← opens a branch and → closes it, like the web.
+///
+/// With [onCheckedChanged] every row has a check box: ticking a branch ticks the leaves under it, and a branch with
+/// some of them ticked shows a dash. A tap on the row ticks it and only the arrow opens it.
 class KashiTreeView extends StatefulWidget {
-  const KashiTreeView({super.key, required this.nodes, this.selected, this.onSelected, this.initiallyExpanded = const {}, this.label});
+  const KashiTreeView({super.key, required this.nodes, this.selected, this.onSelected, this.initiallyExpanded = const {}, this.label, this.checked = const {}, this.onCheckedChanged, this.loadChildren});
   final List<KashiTreeNode> nodes;
   final String? selected;
   final ValueChanged<KashiTreeNode>? onSelected;
   final Set<String> initiallyExpanded;
   final String? label;
+
+  /// ids of the ticked leaves; the id of a branch stands for every leaf under it
+  final Set<String> checked;
+
+  /// the ids of the ticked leaves
+  final ValueChanged<Set<String>>? onCheckedChanged;
+
+  /// asked once, when a branch with no children opens; a failure closes it again
+  final Future<List<KashiTreeNode>> Function(KashiTreeNode node)? loadChildren;
   @override
   State<KashiTreeView> createState() => _KashiTreeViewState();
 }
 
 class _KashiTreeViewState extends State<KashiTreeView> {
   late final _open = {...widget.initiallyExpanded};
+  final _loaded = <String, List<KashiTreeNode>>{};
+  final _busy = <String>{};
+
+  List<KashiTreeNode> _kids(KashiTreeNode n) => n.children.isNotEmpty ? n.children : _loaded[n.id] ?? const [];
+  bool _branch(KashiTreeNode n) => !n.isLeaf && (_kids(n).isNotEmpty || (widget.loadChildren != null && !_loaded.containsKey(n.id)));
 
   Iterable<(KashiTreeNode, int)> _rows(List<KashiTreeNode> l, int depth) sync* {
     for (final n in l) {
       yield (n, depth);
-      if (_open.contains(n.id)) yield* _rows(n.children, depth + 1);
+      if (_open.contains(n.id)) yield* _rows(_kids(n), depth + 1);
     }
+  }
+
+  Iterable<KashiTreeNode> _leaves(KashiTreeNode n) sync* {
+    final c = _kids(n);
+    if (c.isEmpty) yield n;
+    for (final x in c) {
+      yield* _leaves(x);
+    }
+  }
+
+  Set<String> _ticked() {
+    final out = <String>{};
+    void walk(List<KashiTreeNode> l, bool all) {
+      for (final n in l) {
+        final on = all || widget.checked.contains(n.id), c = _kids(n);
+        if (c.isNotEmpty) {
+          walk(c, on);
+        } else if (on) {
+          out.add(n.id);
+        }
+      }
+    }
+
+    walk(widget.nodes, false);
+    return out;
+  }
+
+  void _tick(KashiTreeNode n) {
+    // a disabled leaf keeps its tick
+    final next = _ticked(), leaves = _leaves(n).where((l) => !l.disabled).map((l) => l.id).toSet();
+    leaves.isNotEmpty && next.containsAll(leaves) ? next.removeAll(leaves) : next.addAll(leaves);
+    widget.onCheckedChanged!(next);
+  }
+
+  void _set(KashiTreeNode n, bool open) {
+    setState(() => open ? _open.add(n.id) : _open.remove(n.id));
+    if (open && _kids(n).isEmpty && widget.loadChildren != null && !_loaded.containsKey(n.id) && !_busy.contains(n.id)) unawaited(_load(n));
+  }
+
+  Future<void> _load(KashiTreeNode n) async {
+    setState(() => _busy.add(n.id));
+    List<KashiTreeNode>? list;
+    try {
+      list = await widget.loadChildren!(n);
+    } catch (_) {
+      // closed below, so the next open asks again
+    }
+    if (!mounted) return;
+    setState(() {
+      _busy.remove(n.id);
+      list == null ? _open.remove(n.id) : _loaded[n.id] = list;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final k = context.kashi, m = KashiMetrics.of(context), s = KashiStrings.of(context), rtl = Directionality.of(context) == TextDirection.rtl;
+    final checks = widget.onCheckedChanged != null, ticked = checks ? _ticked() : const <String>{};
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -704,31 +778,69 @@ class _KashiTreeViewState extends State<KashiTreeView> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
         for (final (n, depth) in _rows(widget.nodes, 0))
           Builder(key: ValueKey(n.id), builder: (context) {
-            final branch = n.children.isNotEmpty, open = _open.contains(n.id), on = widget.selected == n.id;
-            void set(bool v) => setState(() => v ? _open.add(n.id) : _open.remove(n.id));
+            final branch = _branch(n), open = _open.contains(n.id), on = !checks && widget.selected == n.id, busy = _busy.contains(n.id);
+            final under = checks ? _leaves(n).toList() : const <KashiTreeNode>[], count = under.where((l) => ticked.contains(l.id)).length;
+            final bool? state = count == 0 ? false : count == under.length ? true : null;
             void tap() {
-              if (branch) set(!open);
+              if (checks) return _tick(n);
+              if (branch) _set(n, !open);
               widget.onSelected?.call(n);
             }
 
+            final text = n.disabled ? k.textQuaternary : on ? k.textBrand : k.textPrimary;
             return KashiPressable(
-              onTap: tap,
+              onTap: n.disabled && !(branch && !checks) ? null : n.disabled ? () => _set(n, !open) : tap,
               onKey: (e) {
                 if (e is KeyUpEvent || !branch) return KeyEventResult.ignored;
                 final opens = e.logicalKey == (rtl ? LogicalKeyboardKey.arrowLeft : LogicalKeyboardKey.arrowRight), closes = e.logicalKey == (rtl ? LogicalKeyboardKey.arrowRight : LogicalKeyboardKey.arrowLeft);
                 if (!(opens && !open) && !(closes && open)) return KeyEventResult.ignored;
-                set(opens);
+                _set(n, opens);
                 return KeyEventResult.handled;
               },
-              semantics: (c) => Semantics(button: true, selected: on, expanded: branch ? open : null, label: n.label, onTap: tap, child: ExcludeSemantics(child: c)),
+              semantics: (c) => Semantics(
+                button: checks ? null : true,
+                selected: checks ? null : on,
+                checked: checks ? state == true : null,
+                mixed: checks ? state == null : null,
+                enabled: !n.disabled,
+                expanded: branch ? open : null,
+                onExpand: branch && !open ? () => _set(n, true) : null,
+                onCollapse: branch && open ? () => _set(n, false) : null,
+                label: n.label,
+                onTap: n.disabled ? null : tap,
+                child: ExcludeSemantics(child: c),
+              ),
               builder: (_, hover, focus, __) => Container(
                 constraints: const BoxConstraints(minHeight: 36),
                 padding: EdgeInsetsDirectional.only(start: KashiSpace.s2 + math.min(depth, 8) * KashiSpace.s5, end: KashiSpace.s2),
                 decoration: BoxDecoration(color: on ? k.bgBrandSubtle : hover ? k.bgHover : null, borderRadius: BorderRadius.circular(m.radiusMd), boxShadow: focus ? kashiRing(k.ringBrand, m) : null),
                 child: Row(children: [
-                  SizedBox(width: 20, child: branch ? KashiGlyph(open ? GlyphShape.chevronDown : rtl ? GlyphShape.chevronLeft : GlyphShape.chevronRight, size: 16) : null),
+                  if (checks && branch)
+                    GestureDetector(
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () => _set(n, !open),
+                      child: SizedBox(width: 28, height: 36, child: Center(child: KashiGlyph(open ? GlyphShape.chevronDown : rtl ? GlyphShape.chevronLeft : GlyphShape.chevronRight, size: 16))),
+                    )
+                  else
+                    SizedBox(width: checks ? 28 : 20, child: branch ? KashiGlyph(open ? GlyphShape.chevronDown : rtl ? GlyphShape.chevronLeft : GlyphShape.chevronRight, size: 16) : null),
+                  if (busy) ...[KashiSpinner(size: KashiSpinnerSize.sm, label: s.loading), const SizedBox(width: KashiSpace.s2)],
+                  if (checks) ...[
+                    // .k-tree__box
+                    Container(
+                      width: 18,
+                      height: 18,
+                      alignment: Alignment.center,
+                      decoration: BoxDecoration(
+                        color: state == false ? k.bgElevated : k.bgBrand,
+                        border: Border.all(color: state == false ? k.borderInput : k.bgBrand),
+                        borderRadius: BorderRadius.circular(m.componentCheckboxRadius),
+                      ),
+                      child: state == false ? null : KashiGlyph(state == null ? GlyphShape.checkboxDash : GlyphShape.checkboxCheck, size: KashiSpace.s3, color: k.textOnBrand),
+                    ),
+                    const SizedBox(width: KashiSpace.s2),
+                  ],
                   if (n.icon != null) ...[Icon(n.icon, size: 18, color: on ? k.textBrand : k.textTertiary), const SizedBox(width: KashiSpace.s2)],
-                  Expanded(child: Text(n.label, style: m.text(KashiText.label, color: on ? k.textBrand : k.textPrimary))),
+                  Expanded(child: Text(n.label, style: m.text(KashiText.label, color: text))),
                 ]),
               ),
             );

@@ -364,6 +364,8 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["heading", "متن", "", "عنوان پنجره"],
       ["placement", "bottom-start | bottom-end | top-start | top-end", "bottom-start", "جای پنجره"],
       ["label", "متن", "", "نام برای صفحه‌خوان وقتی عنوان ندارد"],
+      ["open / modal", "بولی", "", "باز بودن در شروع؛ بسته بودن بقیهٔ صفحه تا پنجره باز است"],
+      ["offset", "عدد", "8", "فاصله از دکمه به پیکسل"],
     ],
     api: [["element.show() / close()", "باز و بستن"], ["kashi-open / kashi-close", "باز و بسته شدن"]],
   },
@@ -908,9 +910,9 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
     <li data-id="readme">README.md</li>
   </ul>
 </kashi-tree-view>`,
-    note: "ساختار همان فهرست تودرتوی `<ul>` و `<li>` است (`data-id`، `data-meta`، `data-disabled`) یا `element.items`.",
-    attrs: [["label", "متن", "", "نام درخت"], ["selected", "شناسه", "", "گرهٔ انتخاب‌شده"], ["expanded", "شناسه‌ها با «,»", "", "گره‌های باز"]],
-    api: [["kashi-change", "detail: { value, node }"], ["kashi-expand", "detail: { expanded: [...] }"], ["element.items", "درخت با JavaScript: [{ id, label, children }]"]],
+    note: "ساختار همان فهرست تودرتوی `<ul>` و `<li>` است (`data-id`، `data-meta`، `data-disabled`، `data-leaf`) یا `element.items`.",
+    attrs: [["label", "متن", "", "نام درخت"], ["selected", "شناسه", "", "گرهٔ انتخاب‌شده"], ["expanded", "شناسه‌ها با «,»", "", "گره‌های باز"], ["checkable", "بولی", "", "چک‌باکس کنار هر گره، با حالت نیمه‌تیک والد"], ["checked", "شناسه‌ها با «,»", "", "گره‌های تیک‌خورده"], ["check-strategy", "child | parent | all", "child", "مقدار: فقط برگ‌ها، والد کامل به‌جای فرزندانش، یا همه"]],
+    api: [["kashi-change", "detail: { value, node }؛ با checkable: { value: [...], nodes }"], ["kashi-expand", "detail: { expanded: [...] }"], ["element.items", "درخت با JavaScript: [{ id, label, isLeaf, children }]"], ["element.checked", "آرایهٔ گره‌های تیک‌خورده"], ["element.loadChildren", "async (node) => [...] هنگام باز شدن گره؛ اگر خطا بدهد گره بسته می‌شود و kashi-load-error می‌آید"]],
   },
   "/docs/components/description-list/": {
     tags: ["kashi-description-list"],
@@ -1076,8 +1078,9 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["min / max", "درصد", "15 / 85", "محدودهٔ اندازه"],
       ["orientation", "vertical", "", "پنل‌ها زیر هم"],
       ["height / label", "طول CSS / متن", "", "ارتفاع و نام جداکننده"],
+      ["collapsible", "start | end", "", "پنلی که با Enter یا دوبار کلیک بسته می‌شود"],
     ],
-    api: [["kashi-change", "detail: { value }"]],
+    api: [["kashi-change", "detail: { value }؛ در حالت بسته ۰ (یا ۱۰۰ برای end)"], ["element.collapsed", "خواندن یا عوض کردن حالت بسته"]],
   },
   "/docs/components/side-nav/": {
     tags: ["kashi-side-nav"],
@@ -1176,6 +1179,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["dot / square", "بولی", "", "نقطهٔ رنگی و گوشهٔ کم"],
       ["removable / remove-label", "بولی / متن", "حذف {متن}", "دکمهٔ حذف، مثل برچسب فیلتر"],
       ["pulse", "بولی", "", "نقطهٔ تپنده"],
+      ["count / max", "عدد", "99", "شمارنده؛ بیشتر از max به شکل «۹۹+»"],
     ],
     api: [["kashi-remove", "پیش از حذف؛ با event.preventDefault() حذف نمی‌شود"]],
   },
@@ -1195,7 +1199,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["kashi-avatar-group", "آواتارهای روی هم؛ با max بقیه «+n» می‌شوند"],
     ],
     attrs: [
-      ["name", "متن", "", "نام شخص؛ برای صفحه‌خوان و حروف اول"],
+      ["name", "متن", "", "نام شخص؛ برای صفحه‌خوان و حروف اول. بدون نام و تصویر آیکون کاربر می‌آید"],
       ["src", "نشانی", "", "تصویر"],
       ["size", "xs | sm | md | lg | xl | 2xl", "md", "اندازه"],
       ["color", "auto | brand | info | success | warning | error", "neutral", "auto یعنی رنگ ثابت از روی نام"],
@@ -1247,6 +1251,7 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["padding", "none | sm | md | lg", "md", "فاصلهٔ داخلی"],
       ["flat / interactive", "بولی", "", "بدون سایه و قابل‌کلیک (با a.k-card__link داخلش)"],
       ["selected / loading", "بولی", "", "قاب انتخاب و نوار بارگذاری"],
+      ["disabled", "بولی", "", "کم‌رنگ؛ لینک و دکمهٔ داخلش کار نمی‌کند"],
       ["orientation", "vertical | horizontal", "vertical", "تصویر بالا یا کنار متن"],
     ],
   },
@@ -1870,8 +1875,9 @@ export const ELEMENT_DOCS: Record<string, ElementDoc> = {
       ["size / block", "sm / بولی", "", "اندازه و تمام‌عرض"],
       ["disabled / readonly", "بولی", "", "حالت‌ها"],
       ["variant", "soft | brand | outline", "soft", "ظاهر"],
+      ["multiple", "بولی", "", "چند گزینه هم‌زمان؛ value با «,» و در رویداد آرایه"],
     ],
-    api: [["kashi-change", "detail: { value }"]],
+    api: [["kashi-change", "detail: { value }؛ با multiple آرایه"]],
   },
   "/docs/components/breadcrumb/": {
     tags: ["kashi-breadcrumb"],

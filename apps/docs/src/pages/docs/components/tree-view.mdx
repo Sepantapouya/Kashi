@@ -5,6 +5,7 @@ description: نمایش ساختار سلسله‌مراتبی مثل پوشه�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { TreeCheckDemo, TreeLazyDemo } from "../../../components/demos-variants";
 import { TreeDemo } from "../../../components/demos";
 
 ```tsx
@@ -36,6 +37,36 @@ import { TreeView, type TreeNode } from "@kashi-ui/react";
   ["aria-label", "string", "", "نام درخت (الزامی)"],
 ]} />
 
+## انتخاب با چک‌باکس
+
+با `checkable` کنار هر گره چک‌باکس می‌آید. تیک والد همهٔ زیرشاخه‌های فعالش را می‌گیرد و اگر فقط بعضی تیک داشته باشند، والد نیمه‌تیک می‌شود. کلیک روی ردیف تیک می‌زند و فقط فلش باز و بسته می‌کند.
+
+<Demo html={false} code={`const [checked, setChecked] = useState(["gilan", "bushehr"]);
+
+<TreeView checkable aria-label="استان‌های زیر پوشش" items={regions}
+  checked={checked} onCheckedChange={setChecked} />`}>
+  <TreeCheckDemo client:load />
+</Demo>
+
+<Props caption="ویژگی‌های چک‌باکس" rows={[
+  ["checkable", "boolean", "false", "چک‌باکس کنار هر گره؛ selected و onSelect به کار نمی‌روند"],
+  ["checked / defaultChecked", "string[]", "[]", "شناسهٔ گره‌های تیک‌خورده"],
+  ["onCheckedChange", "(ids: string[], nodes: TreeNode[]) => void", "", ""],
+  ["checkStrategy", '"child" | "parent" | "all"', '"child"', "فقط برگ‌ها، والد کامل به‌جای فرزندانش، یا همه"],
+]} />
+
+برای انتخاب از درخت در یک فیلد فرم، [انتخاب درختی](/docs/components/tree-select/) را ببینید.
+
+## بارگذاری هنگام باز شدن
+
+اگر زیرشاخه‌ها از سرور می‌آیند، `loadChildren` بار اول که گره باز می‌شود صدا زده می‌شود. اگر خطا بدهد گره دوباره بسته می‌شود تا کاربر باز امتحان کند. گره‌ای را که زیرشاخه ندارد با `isLeaf` مشخص کنید تا فلش نگیرد.
+
+<Demo html={false} code={`<TreeView aria-label="بایگانی"
+  items={[{ id: "1405", label: "سال ۱۴۰۵" }, { id: "help", label: "راهنما", isLeaf: true }]}
+  loadChildren={(node) => getFolder(node.id)} />`}>
+  <TreeLazyDemo client:load />
+</Demo>
+
 ## کیبورد
 
 | کلید | عمل |
@@ -44,10 +75,10 @@ import { TreeView, type TreeNode } from "@kashi-ui/react";
 | <kbd>←</kbd> (در RTL) | باز کردن، یا رفتن به اولین زیرشاخه |
 | <kbd>→</kbd> (در RTL) | بستن، یا رفتن به والد |
 | <kbd>Home</kbd> / <kbd>End</kbd> | اولین / آخرین ردیف |
-| <kbd>Enter</kbd> / <kbd>Space</kbd> | انتخاب |
+| <kbd>Enter</kbd> / <kbd>Space</kbd> | انتخاب، یا با `checkable` زدن و برداشتن تیک |
 
 در صفحه‌های چپ‌به‌راست، جهت ← و → برعکس است.
 
 ## دسترس‌پذیری
 
-الگوی Tree در WAI-ARIA با `role="tree"`، `treeitem` و `group`؛ هر گره `aria-level` و `aria-expanded` دارد و فقط یک گره در ترتیب Tab است (roving tabindex). زیرشاخه‌های بسته رندر نمی‌شوند.
+الگوی Tree در WAI-ARIA با `role="tree"`، `treeitem` و `group`؛ هر گره `aria-level` و `aria-expanded` دارد و فقط یک گره در ترتیب Tab است (roving tabindex). زیرشاخه‌های بسته رندر نمی‌شوند. با `checkable` وضعیت هر گره با `aria-checked` (درست، نادرست یا `mixed`) خوانده می‌شود و شروع بارگذاری و خطای `loadChildren` اعلام می‌شود.

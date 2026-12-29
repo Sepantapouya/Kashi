@@ -15,6 +15,9 @@ test("هر عنصر صفحهٔ کامپوننت خودش را دارد و در �
     assert.ok(page.includes(`\`<${tag}>\``), `${tag} در جدول web-components.mdx نیست`);
     assert.ok(readme.includes(`\`${tag}\``), `${tag} در README پکیج نیست`);
   }
+  const count = K.KASHI_ELEMENTS.length;
+  assert.ok(read("../../../README.md").includes(`<b>${count.toLocaleString("fa-IR")}</b>`), "تعداد وب کامپوننت‌ها در README.md درست نیست");
+  assert.ok(read("../../../README.en.md").includes(`<b>${count}</b>`), "تعداد وب کامپوننت‌ها در README.en.md درست نیست");
   assert.ok(page.includes(`${K.KASHI_ELEMENTS.length.toLocaleString("fa-IR")} عنصر`), "تعداد عنصرها در web-components.mdx درست نیست");
 });
 

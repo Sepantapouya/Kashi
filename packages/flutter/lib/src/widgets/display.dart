@@ -398,19 +398,7 @@ class _KashiSegmentedControlState<T> extends State<KashiSegmentedControl<T>> {
           return KeyEventResult.handled;
         },
         semantics: (c) => Semantics(checked: selected, inMutuallyExclusiveGroup: true, enabled: !o.disabled, label: o.label, child: ExcludeSemantics(child: c)),
-        builder: (context, hover, focus, down) {
-          final color = o.disabled ? k.textQuaternary : selected || hover ? k.textPrimary : k.textTertiary;
-          return AnimatedContainer(
-            duration: KashiMotion.fast,
-            height: h,
-            padding: const EdgeInsets.symmetric(horizontal: KashiSpace.s3),
-            decoration: BoxDecoration(borderRadius: BorderRadius.circular(radius), boxShadow: focus ? kashiRing(k.ringBrand, m) : null),
-            child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
-              if (o.icon != null) ...[Icon(o.icon, size: m.controlActionIconSize, color: color), const SizedBox(width: KashiSpace.s1_5)],
-              Text(o.label, maxLines: 1, softWrap: false, style: m.text(KashiText.label, color: color).copyWith(fontWeight: KashiWeight.semibold, height: KashiLeading.normal)),
-            ]),
-          );
-        },
+        builder: (context, hover, focus, down) => _segmentFace(context, o, height: h, radius: radius, selected: selected, hover: hover, focus: focus),
       );
     }
 
@@ -423,13 +411,72 @@ class _KashiSegmentedControlState<T> extends State<KashiSegmentedControl<T>> {
         ],
       ]),
     ]);
-    rail = Container(
-      padding: const EdgeInsets.all(inset),
-      decoration: BoxDecoration(color: k.bgMuted, borderRadius: BorderRadius.circular(m.radiusControl)),
-      child: rail,
+    return _segmentRail(context, rail, block: widget.block, label: widget.label);
+  }
+}
+
+Widget _segmentFace(BuildContext context, KashiSegment<Object?> o, {required double height, required double radius, required bool selected, required bool hover, required bool focus, Color? fill}) {
+  final k = context.kashi, m = KashiMetrics.of(context);
+  final color = o.disabled ? k.textQuaternary : selected || hover ? k.textPrimary : k.textTertiary;
+  return AnimatedContainer(
+    duration: KashiMotion.fast,
+    height: height,
+    padding: const EdgeInsets.symmetric(horizontal: KashiSpace.s3),
+    decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(radius), boxShadow: focus ? kashiRing(k.ringBrand, m) : null),
+    child: Row(mainAxisSize: MainAxisSize.min, mainAxisAlignment: MainAxisAlignment.center, children: [
+      if (o.icon != null) ...[Icon(o.icon, size: m.controlActionIconSize, color: color), const SizedBox(width: KashiSpace.s1_5)],
+      Text(o.label, maxLines: 1, softWrap: false, style: m.text(KashiText.label, color: color).copyWith(fontWeight: KashiWeight.semibold, height: KashiLeading.normal)),
+    ]),
+  );
+}
+
+Widget _segmentRail(BuildContext context, Widget items, {required bool block, String? label}) {
+  final k = context.kashi, m = KashiMetrics.of(context);
+  Widget rail = Container(
+    padding: const EdgeInsets.all(KashiComponent.segmentedInset),
+    decoration: BoxDecoration(color: k.bgMuted, borderRadius: BorderRadius.circular(m.radiusControl)),
+    child: items,
+  );
+  if (!block) rail = Align(alignment: AlignmentDirectional.centerStart, widthFactor: 1, heightFactor: 1, child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: rail));
+  return Semantics(container: true, explicitChildNodes: true, label: label, child: rail);
+}
+
+/// [KashiSegmentedControl] with any number of segments on, like `<SegmentedControl multiple>`: every segment is a
+/// check box of its own (Tab moves, Space or Enter turns it on and off) and none has to be on.
+class KashiMultiSegmentedControl<T> extends StatelessWidget {
+  const KashiMultiSegmentedControl({super.key, required this.options, required this.values, required this.onChanged, this.small = false, this.block = false, this.label});
+  final List<KashiSegment<T>> options;
+  final Set<T> values;
+
+  /// the new set, in the order of [options]
+  final ValueChanged<Set<T>> onChanged;
+  final bool small, block;
+  final String? label;
+
+  @override
+  Widget build(BuildContext context) {
+    final k = context.kashi, m = KashiMetrics.of(context);
+    final h = (small ? m.controlHeightSm : m.controlHeightMd) - 2 * KashiComponent.segmentedInset;
+    Widget item(KashiSegment<T> o) {
+      final on = values.contains(o.value);
+      return KashiPressable(
+        onTap: o.disabled ? null : () => onChanged({for (final x in options) if (values.contains(x.value) != (x.value == o.value)) x.value}),
+        semantics: (c) => Semantics(checked: on, enabled: !o.disabled, label: o.label, child: ExcludeSemantics(child: c)),
+        builder: (context, hover, focus, down) => _segmentFace(context, o, height: h, radius: m.radiusControl - KashiSpace.s1, selected: on, hover: hover, focus: focus, fill: on ? k.bgRaised : null),
+      );
+    }
+
+    return _segmentRail(
+      context,
+      Row(mainAxisSize: block ? MainAxisSize.max : MainAxisSize.min, children: [
+        for (final (i, o) in options.indexed) ...[
+          if (i > 0) const SizedBox(width: KashiSpace.s0_5),
+          block ? Expanded(child: item(o)) : item(o),
+        ],
+      ]),
+      block: block,
+      label: label,
     );
-    if (!widget.block) rail = Align(alignment: AlignmentDirectional.centerStart, widthFactor: 1, heightFactor: 1, child: SingleChildScrollView(scrollDirection: Axis.horizontal, child: rail));
-    return Semantics(container: true, explicitChildNodes: true, label: widget.label, child: rail);
   }
 }
 
@@ -457,8 +504,13 @@ enum KashiBadgeVariant { soft, solid, outline }
 /// the tone's subtle background and text, and a border of the text color at 20% (outline: 45%). Optional
 /// leading [icon] or [dot], and a remove button ([onRemove]).
 class KashiBadge extends StatelessWidget {
-  const KashiBadge(this.label, {super.key, this.tone = KashiTone.neutral, this.size = KashiBadgeSize.md, this.variant = KashiBadgeVariant.soft, this.square = false, this.icon, this.dot = false, this.onRemove, this.removeLabel, this.dense = false});
+  const KashiBadge(this.label, {super.key, this.tone = KashiTone.neutral, this.size = KashiBadgeSize.md, this.variant = KashiBadgeVariant.soft, this.square = false, this.icon, this.dot = false, this.onRemove, this.removeLabel, this.dense = false, this.count, this.max = 99});
   final String label;
+
+  /// a counter after the label (`.k-badge__count`), in the digits of the page; above [max] it reads «۹۹+». Pass an
+  /// empty label for a bare counter.
+  final int? count;
+  final int max;
   final KashiTone tone;
   final KashiBadgeSize size;
   final KashiBadgeVariant variant;
@@ -495,7 +547,11 @@ class KashiBadge extends StatelessWidget {
           if (dot) ...[Container(width: KashiSpace.s1_5, height: KashiSpace.s1_5, decoration: BoxDecoration(color: text, shape: BoxShape.circle)), const SizedBox(width: KashiSpace.s1)],
           // .k-badge svg: 0.875em
           if (icon != null) ...[Icon(icon, size: fs * 0.875, color: text), const SizedBox(width: KashiSpace.s1)],
-          Flexible(child: Text(label, style: style, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis)),
+          if (label.isNotEmpty || count == null) Flexible(child: Text(label, style: style, maxLines: 1, softWrap: false, overflow: TextOverflow.ellipsis)),
+          if (count != null) ...[
+            if (label.isNotEmpty) const SizedBox(width: KashiSpace.s1),
+            Text(count! > max ? '${kashiDigits(context, max)}+' : kashiDigits(context, count!), style: style, maxLines: 1, softWrap: false),
+          ],
           if (onRemove != null) ...[
             const SizedBox(width: KashiSpace.s1 + KashiSpace.s0_5),
             _BadgeRemove(onTap: onRemove!, color: text, label: removeLabel ?? KashiStrings.of(context).remove(label)),
@@ -705,8 +761,12 @@ String kashiInitials(String name) => name.trim().split(RegExp(r'\s+')).where((w)
 /// [name] at 0.34 of the size (semibold, `text-secondary` on `bg-tertiary`, or the [tone]'s pair), a 1px inner ring
 /// and an optional [status] dot (0.28 of the size, at least 8px, in a 2px ring of the page color).
 class KashiAvatar extends StatelessWidget {
-  const KashiAvatar({super.key, required this.name, this.image, this.size = KashiAvatarSize.md, this.square = false, this.tone = KashiTone.neutral, this.status, this.inGroup = false});
+  const KashiAvatar({super.key, this.name = '', this.icon, this.image, this.size = KashiAvatarSize.md, this.square = false, this.tone = KashiTone.neutral, this.status, this.inGroup = false});
+  /// empty with no [image]: a person icon, read as «کاربر»
   final String name;
+
+  /// replaces the person icon
+  final IconData? icon;
   final ImageProvider? image;
   final KashiAvatarSize size;
   final bool square;
@@ -736,10 +796,14 @@ class KashiAvatar extends StatelessWidget {
       KashiAvatarStatus.away => s.away,
       null => null,
     };
-    Widget initials() => Text(kashiInitials(name), maxLines: 1, style: TextStyle(fontFamily: m.fontFamily, fontSize: px * 0.34, fontWeight: KashiWeight.semibold, height: 1, color: fg));
+    final who = name.trim().isEmpty ? s.avatarUnknown : name;
+    // without an image: the initials, or a person (or [icon]) when there is no name either
+    Widget fallback() => name.trim().isEmpty
+        ? (icon != null ? Icon(icon, size: px * 0.5, color: fg) : KashiGlyph(GlyphShape.person, size: px * 0.5, color: fg))
+        : Text(kashiInitials(name), maxLines: 1, style: TextStyle(fontFamily: m.fontFamily, fontSize: px * 0.34, fontWeight: KashiWeight.semibold, height: 1, color: fg));
     return Semantics(
       image: true,
-      label: statusLabel == null ? name : '$name، $statusLabel',
+      label: statusLabel == null ? who : '$who، $statusLabel',
       child: ExcludeSemantics(
         child: SizedBox.square(
           dimension: px,
@@ -755,9 +819,9 @@ class KashiAvatar extends StatelessWidget {
                 foregroundDecoration: inGroup ? null : BoxDecoration(borderRadius: radius, border: Border.all(color: k.textPrimary.withValues(alpha: k.textPrimary.a * 0.08))),
                 alignment: Alignment.center,
                 child: image == null
-                    ? initials()
-                    // a photo that does not load shows the initials, like the web
-                    : ClipRRect(borderRadius: radius, child: Image(image: image!, width: px, height: px, fit: BoxFit.cover, gaplessPlayback: true, excludeFromSemantics: true, errorBuilder: (_, __, ___) => Center(child: initials()))),
+                    ? fallback()
+                    // a photo that does not load shows the fallback, like the web
+                    : ClipRRect(borderRadius: radius, child: Image(image: image!, width: px, height: px, fit: BoxFit.cover, gaplessPlayback: true, excludeFromSemantics: true, errorBuilder: (_, __, ___) => Center(child: fallback()))),
               ),
             ),
             if (status != null)

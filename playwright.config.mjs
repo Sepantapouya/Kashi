@@ -17,7 +17,8 @@ export default defineConfig({
   snapshotPathTemplate: "tests/visual/__screenshots__/{platform}/{projectName}/{arg}{ext}",
   fullyParallel: true,
   workers: process.env.CI ? 2 : 4,
-  reporter: [["list"], ["html", { outputFolder: "tests/visual/report", open: "never" }]],
+  // github: در CI متن خطای هر تست را روی خود PR می‌نویسد تا بدون دانلود گزارش دیده شود
+  reporter: [["list"], ["html", { outputFolder: "tests/visual/report", open: "never" }], ...(process.env.CI ? [["github"]] : [])],
   outputDir: "tests/visual/results",
   timeout: 60_000,
   expect: { toHaveScreenshot: { maxDiffPixelRatio: 0.002, animations: "disabled", caret: "hide", scale: "css" } },

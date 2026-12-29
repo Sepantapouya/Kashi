@@ -20,6 +20,14 @@ class KashiGlyph extends StatelessWidget {
       );
 }
 
+Path _personPath() => Path()
+  ..moveTo(4.2, 15.3)
+  ..cubicTo(4.2, 13.1, 6.8, 12, 10, 12)
+  ..cubicTo(13.2, 12, 15.8, 13.1, 15.8, 15.3)
+  ..cubicTo(15.8, 17.5, 13.2, 17.7, 10, 17.7)
+  ..cubicTo(6.8, 17.7, 4.2, 17.5, 4.2, 15.3)
+  ..close();
+
 /// Polylines in a square view box, as in the web's inline SVGs.
 class GlyphShape {
   const GlyphShape(this.box, this.stroke, this.lines, {this.circles = const [], this.dots = const [], this.path});
@@ -40,6 +48,8 @@ class GlyphShape {
   // checkbox.css: M11.5 3.5 5.5 10 2.5 7 in 0 0 14 14, stroke 2; indeterminate M3 7h8
   static const checkboxCheck = GlyphShape(14, 2, [[Offset(11.5, 3.5), Offset(5.5, 10), Offset(2.5, 7)]]);
   static const checkboxDash = GlyphShape(14, 2, [[Offset(3, 7), Offset(11, 7)]]);
+  // Avatar.tsx: the person shown when there is neither a name nor an image, stroke 1.5
+  static const person = GlyphShape(20, 1.5, [], circles: [(Offset(10, 6.5), 3.4)], path: _personPath);
   // NumberInput.tsx: M10 5v10M5 10h10 and M5 10h10, stroke 1.8
   static const plus = GlyphShape(20, 1.8, [[Offset(10, 5), Offset(10, 15)], [Offset(5, 10), Offset(15, 10)]]);
   static const minus = GlyphShape(20, 1.8, [[Offset(5, 10), Offset(15, 10)]]);
