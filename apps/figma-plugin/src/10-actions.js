@@ -110,15 +110,15 @@ function buildActions() {
     });
   }));
 
-  safe("Segmented", () => section(root, "Segmented control · کنترل بخش‌بندی", "انتخاب یکی از چند گزینه؛ مثل تب کوچک.", (h) => {
+  safe("Segmented", () => section(root, "Segmented control · کنترل بخش‌بندی", "انتخاب یکی از چند گزینه؛ مثل تب کوچک. «1+2» حالت چندانتخابی است.", (h) => {
     componentSet(h, "Segmented control", {
-      axes: { Size: ["sm", "md"], Selected: ["1", "2", "3"] },
+      axes: { Size: ["sm", "md"], Selected: ["1", "2", "3", "1+2"] },
       build: (p) => {
         const items = ["فهرست", "جدول", "نقشه"];
         // نسخهٔ ۲ k-segmented: ریل پُرزمینه بدون حاشیه، فاصلهٔ ۳، گوشهٔ ۱۲؛ هر بخش ۳۴ (کوچک ۳۰) با گوشهٔ ۸
         return F({ name: "Segmented", dir: "H", gap: 2, p: 3, radius: "radius/md", fill: "bg-muted", css: p.Size === "sm" ? "k-segmented k-segmented--sm" : "k-segmented" },
           items.map((label, i) => {
-            const on = String(i + 1) === p.Selected;
+            const on = p.Selected.split("+").includes(String(i + 1));
             return F({ name: "Segment", dir: "H", gap: "space/1.5", h: p.Size === "sm" ? 30 : 34, px: "space/3", cross: "center", radius: 8, fill: on ? "bg-raised" : undefined, css: on ? undefined : "k-segmented__item", cssCheck: ["padx", "radius", "gap", "bg"] }, [
               T(label, { style: "Text sm/Semibold", color: on ? "text-primary" : "text-tertiary", css: on ? undefined : "k-segmented__item" }),
             ]);

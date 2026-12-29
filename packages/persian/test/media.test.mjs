@@ -57,6 +57,17 @@ class Recorder extends EventTarget {
   }
 }
 
+test("startRecorder: میکروفن جداشده مدت ضبط را صفر نمی‌کند", async () => {
+  devices(async () => stream());
+  stub("MediaRecorder", Recorder);
+  const rec = await P.startRecorder();
+  await wait(120);
+  Recorder.last.stop();
+  await wait(60);
+  const { duration } = await rec.stop();
+  assert.ok(duration > 0.1 && duration < 0.17, String(duration));
+});
+
 test("startRecorder: دلیل باز نشدن میکروفن", async () => {
   const code = (c) => (e) => e instanceof P.RecorderError && e.name === "RecorderError" && e.code === c;
   stub("isSecureContext", false);

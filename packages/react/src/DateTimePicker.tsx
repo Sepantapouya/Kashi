@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { faDateTime, formatJalali, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { DatePicker } from "./DatePicker.js";
 import { TimeInput } from "./TimeInput.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
-import { validDate } from "./utils.js";
+import { validDate, useFormReset } from "./utils.js";
 
 export interface DateTimePickerProps {
   /** عنوان کل (legend)، مثل «زمان نوبت» */
@@ -65,13 +65,15 @@ export function DateTimePicker({
   const [date, setDate] = useState<Date | null>(value);
   const [time, setTime] = useState<string | null>(value ? hhmm(value) : null);
   const [needDate, setNeedDate] = useState(false);
+  const root = useRef<HTMLFieldSetElement>(null);
+  const resets = useFormReset(root, () => { setInner(inner); setDate(date); setTime(time); setNeedDate(false); });
 
   // همگام با مقدار کنترل‌شده
   useEffect(() => {
     if (!controlled) return;
     setDate(value);
     setTime(value ? hhmm(value) : null);
-  }, [controlled, value?.getTime()]);
+  }, [controlled, value?.getTime(), resets]);
 
   const combine = (day: Date | null, t: string | null): Date | null => {
     if (!day) return null;
@@ -90,7 +92,7 @@ export function DateTimePicker({
     ? M.dateTime.summary(formatJalali(value, { style: "long", locale, digits: d }), d === "fa" ? toFaDigits(hhmm(value)) : hhmm(value))
     : null;
   return (
-    <fieldset className={cx("k-datetime", className)} disabled={disabled} aria-describedby={[error ? `${id}-error` : null, hint ? `${id}-hint` : null].filter(Boolean).join(" ") || undefined}>
+    <fieldset ref={root} className={cx("k-datetime", className)} disabled={disabled} aria-describedby={[error ? `${id}-error` : null, hint ? `${id}-hint` : null].filter(Boolean).join(" ") || undefined}>
       {label && <legend className="k-datetime__legend">{label}{required && <span className="k-label__required" aria-hidden="true">*</span>}</legend>}
       <div className="k-datetime__row">
         <DatePicker

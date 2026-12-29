@@ -351,7 +351,7 @@ export const SPECS: Record<string, Spec> = {
     ],
     a11y: {
       role: "radiogroup با رادیوهای بومی پنهان",
-      keyboard: [["Tab", "ورود به گروه"], ["← → ↑ ↓", "گزینهٔ قبلی و بعدی"]],
+      keyboard: [["Tab", "ورود به گروه"], ["← → ↑ ↓", "گزینهٔ قبلی و بعدی"], ["Space", "با multiple: روشن و خاموش کردن گزینه"]],
       sr: ["aria-label گروه لازم است («بازهٔ زمانی»).", "گزینهٔ فقط‌آیکون aria-label خودش را می‌خواهد."],
       target: ".k-segmented__item",
     },
@@ -561,7 +561,7 @@ export const SPECS: Record<string, Spec> = {
     a11y: {
       role: "dialog غیرمودال؛ دکمه با aria-haspopup=dialog و aria-expanded",
       keyboard: [["Enter / Space", "باز کردن"], ["Tab", "حرکت داخل پنل"], ["Esc", "بستن و برگشت فوکوس به دکمه"]],
-      sr: ["عنوان پنل با aria-labelledby خوانده می‌شود.", "کلیک بیرون هم می‌بندد؛ برای کار مهم از Dialog استفاده کنید."],
+      sr: ["عنوان پنل با aria-labelledby خوانده می‌شود.", "کلیک بیرون هم می‌بندد؛ برای کار مهم از Dialog استفاده کنید.", "با modal بقیهٔ صفحه inert می‌شود و Tab داخل پنل می‌چرخد."],
       target: "[aria-haspopup=dialog]",
     },
   },
@@ -1214,8 +1214,8 @@ export const SPECS: Record<string, Spec> = {
     ],
     a11y: {
       role: "tree، treeitem و group (الگوی Tree View در APG)",
-      keyboard: [["↑ ↓", "گره قبلی و بعدی"], ["← (RTL) / → (LTR)", "باز کردن، و بعد رفتن به اولین فرزند"], ["→ (RTL) / ← (LTR)", "بستن، و بعد رفتن به والد"], ["Home / End", "اولین و آخرین گره"], ["Enter / Space", "انتخاب"]],
-      sr: ["سطح، وضعیت باز و انتخاب با aria-level، aria-expanded و aria-selected خوانده می‌شود.", "فقط یک گره در ترتیب Tab است (roving tabindex)."],
+      keyboard: [["↑ ↓", "گره قبلی و بعدی"], ["← (RTL) / → (LTR)", "باز کردن، و بعد رفتن به اولین فرزند"], ["→ (RTL) / ← (LTR)", "بستن، و بعد رفتن به والد"], ["Home / End", "اولین و آخرین گره"], ["Enter / Space", "انتخاب، یا با checkable تیک"]],
+      sr: ["با checkable وضعیت تیک با aria-checked خوانده می‌شود، نیمه‌تیک هم.", "سطح، وضعیت باز و انتخاب با aria-level، aria-expanded و aria-selected خوانده می‌شود.", "فقط یک گره در ترتیب Tab است (roving tabindex)."],
       target: ".k-tree__row",
     },
   },
@@ -1352,7 +1352,7 @@ export const SPECS: Record<string, Spec> = {
     ],
     a11y: {
       role: "separator فوکوس‌پذیر (الگوی Window Splitter در APG)",
-      keyboard: [["← →", "۵٪ (در جهت صفحه)"], ["↑ ↓", "۵٪ در حالت عمودی"], ["Home / End", "کمینه و بیشینه"]],
+      keyboard: [["← →", "۵٪ (در جهت صفحه)"], ["↑ ↓", "۵٪ در حالت عمودی"], ["Home / End", "کمینه و بیشینه"], ["Enter", "با collapsible: بستن و باز کردن پنل"]],
       sr: ["aria-valuetext اندازهٔ پنل اول را با ارقام فارسی می‌خواند («۴۰٪»).", "label برای دستگیره لازم است («تقسیم فهرست و پیش‌نمایش»)."],
       target: ".k-splitter__handle",
     },

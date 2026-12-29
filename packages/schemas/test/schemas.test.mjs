@@ -105,7 +105,9 @@ for (const { name, S, parse, obj } of ADAPTERS) {
     assert.deepEqual(parse(S.time(), "۹:۵"), { ok: true, value: "09:05" });
     assert.deepEqual(parse(S.time(), "2145"), { ok: true, value: "21:45" });
     assert.deepEqual(parse(S.time(), "8"), { ok: true, value: "08:00" });
-    for (const bad of ["25:00", "ab"]) assert.equal(parse(S.time(), bad).message, fa.invalid.time);
+    assert.deepEqual(parse(S.time(), "۲:۳۰ بعدازظهر"), { ok: true, value: "14:30" });
+    assert.deepEqual(parse(S.time(), "9 pm"), { ok: true, value: "21:00" });
+    for (const bad of ["25:00", "ab", "12 abc", "عصر"]) assert.equal(parse(S.time(), bad).message, fa.invalid.time);
   });
 
   test(`${name}: مبلغ`, () => {

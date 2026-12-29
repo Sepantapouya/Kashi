@@ -404,10 +404,23 @@ class _KashiChatComposerState extends State<KashiChatComposer> {
   void initState() {
     super.initState();
     _focus.addListener(() => setState(() => _focused = _focus.hasFocus));
+    _c.addListener(_changed);
+  }
+
+  // the send button also follows text set from outside, e.g. a restored draft
+  void _changed() => setState(() {});
+
+  @override
+  void didUpdateWidget(KashiChatComposer old) {
+    super.didUpdateWidget(old);
+    if (old.controller == widget.controller) return;
+    (old.controller ?? _own)?.removeListener(_changed);
+    _c.addListener(_changed);
   }
 
   @override
   void dispose() {
+    _c.removeListener(_changed);
     _own?.dispose();
     _focus.dispose();
     super.dispose();

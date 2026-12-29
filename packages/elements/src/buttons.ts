@@ -163,11 +163,17 @@ export class KashiButtonGroup extends HTMLBase {
  */
 export class KashiSegmentedControl extends HTMLBase {
   static slotted = true;
-  static observedAttributes = ["value", "name", "size", "block", "disabled", "readonly", "label", "aria-label", "variant"];
+  static observedAttributes = ["value", "name", "size", "block", "disabled", "readonly", "label", "aria-label", "variant", "multiple"];
   private box: HTMLDivElement | null = null;
-  private current = "";
+  /** مقدارهای انتخاب‌شده؛ بدون multiple همیشه یکی */
+  private current: string[] = [];
   private ro: ResizeObserver | null = null;
   private key = uid("kashi-seg");
+  private initial = "";
+  /** مقدار آغازین بدون ویژگی value */
+  startValue() {
+    return this.initial;
+  }
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected) return;
@@ -185,20 +191,26 @@ export class KashiSegmentedControl extends HTMLBase {
   }
   attributeChangedCallback(n: string, old: string | null, next: string | null) {
     if (!this.box || old === next) return;
-    if (n === "value") this.select(next ?? "", false);
+    if (n === "value") this.select(this.split(next ?? ""), false);
     else this.update();
   }
-  get value() {
-    return this.current;
+  private get many() {
+    return bool(this, "multiple");
   }
-  set value(v: string) {
-    if (this.box) this.select(String(v ?? ""), false);
+  private split(v: string) {
+    return this.many ? v.split(/[,،]/).map((s) => s.trim()).filter(Boolean) : [v];
+  }
+  /** مقدار گزینهٔ انتخاب‌شده؛ با multiple آرایهٔ مقدارها */
+  get value(): string | string[] {
+    return this.many ? [...this.current] : (this.current[0] ?? "");
+  }
+  set value(v: string | string[]) {
+    if (this.box) this.select(Array.isArray(v) ? [...v] : this.split(String(v ?? "")), false);
     else this.setAttribute("value", String(v ?? ""));
   }
   private build() {
     const opts = [...this.querySelectorAll<HTMLOptionElement>(":scope > option")];
     const box = document.createElement("div");
-    box.setAttribute("role", "radiogroup");
     box.innerHTML = '<span class="k-segmented__indicator" aria-hidden="true"></span>';
     for (const o of opts) {
       const l = document.createElement("label");
@@ -218,14 +230,17 @@ export class KashiSegmentedControl extends HTMLBase {
       box.append(l);
     }
     for (const o of opts) o.remove();
-    this.current = this.getAttribute("value") ?? opts.find((o) => o.selected && o.hasAttribute("selected"))?.value ?? opts.find((o) => !o.disabled)?.value ?? "";
+    const given = this.getAttribute("value"), marked = opts.filter((o) => o.hasAttribute("selected")).map((o) => o.value);
+    this.initial = this.many ? marked.join(",") : (marked[0] ?? opts.find((o) => !o.disabled)?.value ?? "");
+    this.current = this.split(given ?? this.initial);
     box.addEventListener("change", (e) => {
       const input = e.target as HTMLInputElement;
       if (bool(this, "readonly")) {
         this.paint();
         return;
       }
-      this.select(input.value, true);
+      // به ترتیب گزینه‌ها، نه ترتیب کلیک
+      this.select(this.many ? [...box.querySelectorAll<HTMLInputElement>("input:checked")].map((x) => x.value) : [input.value], true);
     });
     box.addEventListener("click", (e) => {
       if (bool(this, "readonly") && (e.target as Element).closest("input")) e.preventDefault();
@@ -234,11 +249,10 @@ export class KashiSegmentedControl extends HTMLBase {
     box.addEventListener("keydown", radioArrows);
     this.box = box;
   }
-  private select(v: string, user: boolean) {
-    if (v === this.current && !user) return this.paint();
+  private select(v: string[], user: boolean) {
     this.current = v;
     this.paint();
-    if (user) emit(this, "kashi-change", { value: v });
+    if (user) emit(this, "kashi-change", { value: this.value });
   }
   private update() {
     const box = this.box!;
@@ -249,25 +263,28 @@ export class KashiSegmentedControl extends HTMLBase {
     else box.removeAttribute("aria-label");
     const ro = bool(this, "readonly");
     box.toggleAttribute("data-readonly", ro);
-    if (ro) box.setAttribute("aria-readonly", "true");
+    box.setAttribute("role", this.many ? "group" : "radiogroup");
+    if (ro && !this.many) box.setAttribute("aria-readonly", "true");
     else box.removeAttribute("aria-readonly");
     const name = this.getAttribute("name") ?? this.key;
     const disabled = bool(this, "disabled");
     for (const input of box.querySelectorAll<HTMLInputElement>("input")) {
       input.name = name;
+      input.type = this.many ? "checkbox" : "radio";
       if (disabled) input.disabled = true;
       else if (!input.hasAttribute("data-off")) input.disabled = false;
     }
     this.paint();
   }
   private paint() {
-    for (const input of this.box!.querySelectorAll<HTMLInputElement>("input")) input.checked = input.value === this.current;
+    for (const input of this.box!.querySelectorAll<HTMLInputElement>("input")) input.checked = this.current.includes(input.value);
     this.measure();
   }
   private measure() {
     const box = this.box;
     if (!box) return;
-    const item = [...box.querySelectorAll<HTMLElement>(".k-segmented__item")].find((l) => l.querySelector<HTMLInputElement>("input")!.checked);
+    // چند انتخاب هم‌زمان دستگیرهٔ لغزان ندارد؛ هر گزینه زمینهٔ خودش را می‌گیرد
+    const item = !this.many && [...box.querySelectorAll<HTMLElement>(".k-segmented__item")].find((l) => l.querySelector<HTMLInputElement>("input")!.checked);
     if (!item || !item.offsetWidth) {
       box.removeAttribute("data-indicator");
       return;

@@ -1,8 +1,8 @@
 "use client";
 
-import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { formatNumber } from "@kashi-ui/persian";
-import { arr } from "./utils.js";
+import { arr, useFormReset } from "./utils.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon, faSlider } from "@kashi-ui/persian";
@@ -48,6 +48,8 @@ export function Slider<V extends Val>({
   const id = useId();
   const isRange = Array.isArray(value ?? defaultValue);
   const [inner, setInner] = useState<Val>(defaultValue ?? (isRange ? [min, max] : min));
+  const root = useRef<HTMLDivElement>(null);
+  useFormReset(root, () => setInner(inner));
   const current = (value ?? inner) as Val;
   // مقدار NaN (مثلاً از parseFloat روی رشتهٔ خالی) نوار را «NaN%» و ورودی را خالی می‌کرد
   const fin = (n: number, fallback: number) => (Number.isFinite(n) ? n : fallback);
@@ -97,7 +99,7 @@ export function Slider<V extends Val>({
   };
 
   return (
-    <div className={cx("k-slider", className)} data-range={isRange ? "" : undefined} data-readonly={readOnly || undefined}>
+    <div ref={root} className={cx("k-slider", className)} data-range={isRange ? "" : undefined} data-readonly={readOnly || undefined}>
       {(label || showValue) && (
         <div className="k-slider__head">
           {label && <span className="k-label" id={labelId}>{label}</span>}

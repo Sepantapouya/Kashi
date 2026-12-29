@@ -122,7 +122,7 @@ export abstract class KashiDigitsInput extends HTMLBase {
     const required = this.hasAttribute("required");
     const disabled = this.hasAttribute("disabled");
     const placeholder = this.getAttribute("placeholder") ?? k.placeholder[this.digits];
-    const control = `<div class="k-input${size === "sm" || size === "lg" ? ` k-input--${size}` : ""}" data-size="${size ?? "md"}"${disabled ? ' data-state="disabled"' : ""}><input id="${id}" class="k-input__control" type="${k.type ?? "text"}" inputmode="${k.inputMode ?? "numeric"}" autocomplete="${k.autocomplete ?? "off"}" dir="ltr" spellcheck="false" placeholder="${esc(placeholder)}"${required ? " required" : ""}${disabled ? " disabled" : ""}${this.hasAttribute("readonly") ? " readonly" : ""}${!label && ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : ""}></div>`;
+    const control = `<div class="k-input${size === "sm" || size === "lg" ? ` k-input--${size}` : ""}" data-size="${esc(size ?? "md")}"${disabled ? ' data-state="disabled"' : ""}><input id="${id}" class="k-input__control" type="${k.type ?? "text"}" inputmode="${k.inputMode ?? "numeric"}" autocomplete="${k.autocomplete ?? "off"}" dir="ltr" spellcheck="false" placeholder="${esc(placeholder)}"${required ? " required" : ""}${disabled ? " disabled" : ""}${this.hasAttribute("readonly") ? " readonly" : ""}${!label && ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : ""}></div>`;
     this.querySelector(":scope > .k-field")?.remove();
     this.insertAdjacentHTML("afterbegin", fieldHTML({ id, label, required, control }));
     this.input = this.querySelector("input.k-input__control")!;

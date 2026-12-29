@@ -91,8 +91,11 @@ export class KashiPriceRange extends HTMLBase {
         f.value = d ? this.fmt(Number(d)) : "";
       });
       const commit = () => {
-        let n = Math.round(Number(toEnDigits(f.value).replace(/\D/g, "") || 0) / this.step) * this.step;
-        n = Math.min(this.max, Math.max(this.min, n));
+        // فقط عبور با Tab مقدار را گرد نمی‌کند و رویداد نمی‌فرستد
+        if (f.value === this.fmt(f.dataset.i === "1" ? this.hi : this.lo)) return;
+        // گام‌ها مثل نوار از min شمرده می‌شوند؛ خود max همیشه دست‌یافتنی است
+        const typed = Number(toEnDigits(f.value).replace(/\D/g, "") || 0), grid = this.step > 0 ? this.step : 1;
+        const n = typed >= this.max ? this.max : Math.min(this.max, Math.max(this.min, this.min + Math.round((typed - this.min) / grid) * grid));
         if (f.dataset.i === "1") this.hi = Math.max(n, this.lo); else this.lo = Math.min(n, this.hi);
         f.value = this.fmt(f.dataset.i === "1" ? this.hi : this.lo);
         sync();
@@ -214,7 +217,7 @@ export class KashiSearchSuggest extends HTMLBase {
     input.addEventListener("input", () => { this.q = input.value; this.active = -1; this.setOpen(true); emit(this, "kashi-change", { value: this.q }); });
     input.addEventListener("keydown", (e) => {
       const m = this.hits;
-      if (e.key === "Escape") { if (this.open) { e.preventDefault(); this.setOpen(false); } else { input.value = this.q = ""; } return; }
+      if (e.key === "Escape") { if (this.open) { e.preventDefault(); this.active = -1; this.setOpen(false); } else if (this.q) { input.value = this.q = ""; emit(this, "kashi-change", { value: "" }); } return; }
       if (e.key === "Enter" && !form) { e.preventDefault(); this.search((this.active >= 0 && m[this.active]) || input.value); return; }
       if (!m.length) return;
       if (e.key === "ArrowDown") { e.preventDefault(); this.active = (this.active + 1) % m.length; this.setOpen(true); }

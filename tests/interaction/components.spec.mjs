@@ -245,3 +245,97 @@ test("فیلدهای فارسی: رقمی که کیبورد مرحله‌به‌
   await expect(out(page, "otp-value")).toHaveText("482915");
   await expect(out(page, "otp-done")).toHaveText("1");
 });
+
+test("popover مودال: Tab داخل می‌چرخد، پشتش کلیک نمی‌گیرد و فوکوس به دکمه برمی‌گردد", async ({ page }) => {
+  const trigger = page.locator("#modal-pop-trigger"), behind = page.locator("#modal-pop-behind");
+  await trigger.click();
+  const panel = page.getByRole("dialog", { name: "تغییر نام" });
+  const name = panel.getByLabel("نام"), save = panel.getByRole("button", { name: "ذخیره" });
+  await expect(name).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(save).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(name).toBeFocused();
+  await page.keyboard.press("Shift+Tab");
+  await expect(save).toBeFocused();
+  const box = await behind.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(panel).toBeHidden();
+  await expect(out(page, "hits")).toHaveText("0");
+  await trigger.click();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(trigger).toBeFocused();
+  await expect(page.locator("[inert]")).toHaveCount(0);
+  await behind.click();
+  await expect(out(page, "hits")).toHaveText("1");
+});
+
+test("card غیرفعال: دکمهٔ داخلش نه با کلیک کار می‌کند نه با Enter", async ({ page }) => {
+  const off = page.locator("#card-off");
+  await off.click({ force: true });
+  await off.focus();
+  await page.keyboard.press("Enter");
+  await expect(out(page, "hits")).toHaveText("0");
+});
+
+test("segmented چندانتخابی: Tab و Space، مقدار به ترتیب گزینه‌ها", async ({ page }) => {
+  const g = page.getByRole("group", { name: "روزها" });
+  await g.getByRole("checkbox", { name: "دوشنبه" }).focus();
+  await page.keyboard.press("Space");
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Shift+Tab");
+  await page.keyboard.press("Space");
+  await expect(out(page, "days")).toHaveText("a+c");
+  await page.keyboard.press("Space");
+  await expect(out(page, "days")).toHaveText("c");
+});
+
+test("tree با چک‌باکس: نیمه‌تیک، بارگذاری هنگام باز شدن و بسته شدن پس از خطا", async ({ page }) => {
+  const tree = page.getByRole("tree", { name: "استان‌ها" });
+  const north = tree.getByRole("treeitem", { name: "شمال" }), south = tree.getByRole("treeitem", { name: "جنوب" }), bad = tree.getByRole("treeitem", { name: "خراب" });
+  await north.focus();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Space");
+  await expect(out(page, "ticks")).toHaveText("g");
+  await expect(north).toHaveAttribute("aria-checked", "mixed");
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("Space");
+  await expect(out(page, "ticks")).toHaveText("g+m");
+  await expect(north).toHaveAttribute("aria-checked", "true");
+  await expect(north).toHaveAttribute("aria-expanded", "true");
+  await south.locator(".k-tree__toggle").click();
+  await expect(tree.getByRole("treeitem", { name: "بوشهر" })).toBeVisible();
+  await bad.locator(".k-tree__toggle").click();
+  await expect(bad).toHaveAttribute("aria-expanded", "false");
+  await expect(out(page, "ticks")).toHaveText("g+m");
+});
+
+test("splitter بسته‌شدنی: Enter، دوبار کلیک، منو و کشیدن تا لبه؛ پنل بسته فوکوس نمی‌گیرد", async ({ page }) => {
+  const box = page.locator('[data-fixture="splitter-collapsible"]'), handle = box.getByRole("separator"), inner = page.locator("#fold-inner");
+  await handle.focus();
+  await page.keyboard.press("Enter");
+  await expect(out(page, "fold")).toHaveText("0");
+  await expect(inner).toBeHidden();
+  await page.keyboard.press("Enter");
+  await expect(out(page, "fold")).toHaveText("30");
+  await handle.dblclick();
+  await expect(out(page, "fold")).toHaveText("0");
+  await expect(page.locator(".k-move-menu")).toHaveCount(0);
+  await handle.click();
+  await page.getByRole("menuitem", { name: "باز کردن پنل" }).click();
+  await expect(out(page, "fold")).toHaveText("30");
+  await expect(handle).toBeFocused();
+  // با prefers-reduced-motion اندازهٔ تازه یک فریم دیرتر می‌نشیند؛ جای دستگیره پس از آن خوانده شود
+  await expect.poll(async () => (await box.locator(".k-splitter__pane").first().boundingBox()).width).toBeGreaterThan(50);
+  const h = await handle.boundingBox(), b = await box.locator(".k-splitter").boundingBox();
+  await page.mouse.move(h.x, h.y + 20);
+  await page.mouse.down();
+  await page.mouse.move(b.x + b.width * 0.9, h.y + 20, { steps: 4 });
+  await page.mouse.move(b.x + b.width - 4, h.y + 20, { steps: 4 });
+  await page.mouse.up();
+  await expect(out(page, "fold")).toHaveText("0");
+  await page.keyboard.press("Tab");
+  await expect(inner).not.toBeFocused();
+});

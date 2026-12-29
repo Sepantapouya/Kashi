@@ -99,7 +99,7 @@ export function detect(win: any = typeof window === "undefined" ? undefined : wi
   return { platform: "web", app: null };
 }
 
-const HEX = /^#[0-9a-f]{3,8}$/i;
+const HEX = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i;
 /** رنگ‌های پیام‌رسان به متغیرهای کاشی؛ هر کلید فقط اگر رنگ معتبر #hex باشد (رنگ دلخواه وارد CSS نمی‌شود) */
 const MAP: [keyof ThemeParams, string[]][] = [
   ["bg_color", ["--k-bg-primary"]],
@@ -209,6 +209,7 @@ export function connect(options: ConnectOptions = {}): MiniApp {
   const root: HTMLElement | undefined = options.root ?? win?.document?.documentElement;
   const listeners = new Set<() => void>();
   const set = new Set<string>();
+  const themeBefore = root?.getAttribute?.("data-theme") ?? null;
 
   const paint = () => {
     if (!root) return;
@@ -269,13 +270,16 @@ export function connect(options: ConnectOptions = {}): MiniApp {
       let cur = { ...p };
       const handler = () => cur.onClick();
       const apply = () => {
-        if (b.setParams) b.setParams({ text: cur.text, is_active: !cur.disabled, is_visible: true });
+        // hideProgress در تلگرام دکمه را فعال می‌کند؛ پس اول می‌آید تا disabled بماند
+        if (!cur.loading) call(() => b.hideProgress?.());
+        // متن خالی یا بیش از ۶۴ نویسه در تلگرام خطا می‌دهد؛ نباید برنامه را بیندازد
+        if (b.setParams) call(() => b.setParams!({ text: cur.text, is_active: !cur.disabled, is_visible: true }));
         else {
           call(() => b.setText?.(cur.text));
           call(() => (cur.disabled ? b.disable?.() : b.enable?.()));
           call(() => b.show());
         }
-        call(() => (cur.loading ? b.showProgress?.(false) : b.hideProgress?.()));
+        if (cur.loading) call(() => b.showProgress?.(false));
       };
       b.onClick(handler);
       apply();
@@ -349,6 +353,10 @@ export function connect(options: ConnectOptions = {}): MiniApp {
       if (root) {
         for (const name of set) root.style.removeProperty(name);
         root.removeAttribute("data-miniapp");
+        if (theme && app?.colorScheme) {
+          if (themeBefore === null) root.removeAttribute("data-theme");
+          else root.setAttribute("data-theme", themeBefore);
+        }
       }
       set.clear();
       listeners.clear();

@@ -114,7 +114,7 @@ final class Kashi_Composer {
 	 */
 	private static function pasted( $text, $fields ) {
 		$rows = array();
-		foreach ( preg_split( '/\R/u', trim( $text ) ) as $i => $line ) {
+		foreach ( preg_split( '/\R/u', trim( $text, "\r\n" ) ) as $i => $line ) {
 			if ( '' === trim( $line ) ) {
 				continue;
 			}

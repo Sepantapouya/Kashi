@@ -5,7 +5,7 @@ import { faCommon, faTransfer, persianMatch } from "@kashi-ui/persian";
 import { highlight } from "./Combobox.js";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
-import { useHeldFocus, arr } from "./utils.js";
+import { useHeldFocus, arr, useFormReset } from "./utils.js";
 
 export interface TransferItem {
   key: string;
@@ -87,6 +87,7 @@ export function TransferList({
   const target = value ?? inner;
   const [sides, setSides] = useState<[Side, Side]>(() => [fresh(), fresh()]);
   const [announce, setAnnounce] = useState("");
+  useFormReset(root, () => { setInner(inner); setSides([fresh(), fresh()]); });
 
   const byKey = useMemo(() => new Map(items.map((i) => [i.key, i])), [items]);
   const lists: [TransferItem[], TransferItem[]] = useMemo(() => {

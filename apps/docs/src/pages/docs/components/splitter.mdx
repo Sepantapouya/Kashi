@@ -5,6 +5,7 @@ description: دو پنل کنار هم یا زیر هم که کاربر اندا
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
+import { SplitterCollapsibleDemo } from "../../../components/demos-variants";
 import { SplitterDemo } from "../../../components/demos";
 
 ```tsx
@@ -29,6 +30,21 @@ import { Splitter } from "@kashi-ui/react";
   ["label", "string", "«تغییر اندازهٔ پنل‌ها»", "نام دستگیره"],
 ]} />
 
+## پنل بسته‌شدنی
+
+با `collapsible` پنل اول کاملاً بسته می‌شود و با همان کار به اندازهٔ قبلی برمی‌گردد: <kbd>Enter</kbd> روی دستگیره، دوبار کلیک، کشیدن تا لبه، یا «بستن پنل» در منوی دستگیره. `collapsible="end"` پنل دوم را می‌بندد. در حالت بسته `onSizeChange` عدد ۰ (یا ۱۰۰ برای پنل دوم) می‌دهد.
+
+<Demo html={false} code={`<Splitter collapsible label="اندازهٔ فهرست پوشه‌ها" defaultSize={35} height="12rem">
+  <Folders />
+  <Messages />
+</Splitter>`}>
+  <SplitterCollapsibleDemo client:load />
+</Demo>
+
+<Props caption="ویژگی این حالت" rows={[
+  ["collapsible", 'boolean | "start" | "end"', "false", "پنلی که بسته می‌شود؛ true یعنی پنل اول"],
+]} />
+
 ## دسترس‌پذیری
 
-دستگیره یک `role="separator"` فوکوس‌پذیر با `aria-valuenow` است. با ←→ (یا ↑↓ در حالت عمودی) پنج درصد، و با <kbd>Home</kbd>/<kbd>End</kbd> به کمینه و بیشینه می‌رود. دوبار کلیک اندازهٔ اولیه را برمی‌گرداند. یک کلیک یا لمس (بدون کشیدن) منوی «پنل اول کوچک‌تر، پنل اول بزرگ‌تر، اندازهٔ پیش‌فرض» را باز می‌کند که برای چند قدم پشت‌سرهم باز می‌ماند (WCAG 2.5.7).
+دستگیره یک `role="separator"` فوکوس‌پذیر با `aria-valuenow` است. با ←→ (یا ↑↓ در حالت عمودی) پنج درصد، و با <kbd>Home</kbd>/<kbd>End</kbd> به کمینه و بیشینه می‌رود. دوبار کلیک اندازهٔ اولیه را برمی‌گرداند (با `collapsible` پنل را می‌بندد و باز می‌کند). محتوای پنل بسته فوکوس نمی‌گیرد و خوانده نمی‌شود. یک کلیک یا لمس (بدون کشیدن) منوی «پنل اول کوچک‌تر، پنل اول بزرگ‌تر، اندازهٔ پیش‌فرض» را باز می‌کند که برای چند قدم پشت‌سرهم باز می‌ماند (WCAG 2.5.7).

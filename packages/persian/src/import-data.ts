@@ -56,6 +56,8 @@ const NAMES: Partial<Record<ImportFieldType, string[]>> = {
   postal: ["کد پستی", "کدپستی", "postal code", "zip"],
   email: ["ایمیل", "پست الکترونیک", "email", "e-mail"],
 };
+// علامت فقط اول عدد و ممیز «/» فقط یک بار؛ وگرنه «10-20» عدد ۱۰۲۰ و «1405-02-10» عدد ۱۴۰۵۰۲۱۰ می‌شد
+const NUMBER = /^[-+−]?\s*(?:[\d\s٬,٫.]+(?:\/\d+)?|(?:\d+\.?\d*|\.\d+)e[-+]?\d+)$/i;
 const plain = (s: unknown) => normalizeForSearch(String(s ?? "")).replace(/[\s_\-.:*()/]+/g, "");
 
 /** ستون هر فیلد را از روی سرستون‌ها حدس می‌زند: کلید فیلد ← شمارهٔ ستون یا ‎-1‎. هر ستون فقط به یک فیلد می‌رسد. */
@@ -100,7 +102,7 @@ export function checkImportCell(field: ImportField, raw: XlsxCell): { value: Imp
   const ok = (value: ImportValue) => ({ value, error: null });
   switch (type) {
     case "number": {
-      const n = typeof raw === "number" ? raw : /[^\s\d۰-۹٠-٩٬,٫./+\-−eE]/.test(s) ? null : parseNumber(s);
+      const n = typeof raw === "number" ? raw : NUMBER.test(toEnDigits(s)) ? parseNumber(s) : null;
       if (n === null || !Number.isFinite(n)) return bad("number");
       if (field.min !== undefined && n < field.min) return bad("min", field.min);
       if (field.max !== undefined && n > field.max) return bad("max", field.max);
@@ -118,7 +120,9 @@ export function checkImportCell(field: ImportField, raw: XlsxCell): { value: Imp
     case "postal": return isValidPostalCode(s) ? ok(onlyDigits(s)) : bad(type);
     case "email": return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s) ? ok(s.toLowerCase()) : bad(type);
     case "select": {
-      const hit = field.options?.map((o) => (typeof o === "string" ? { value: o, label: o } : o)).find((o) => plain(o.label) === plain(s) || plain(o.value) === plain(s));
+      const list = field.options?.map((o) => (typeof o === "string" ? { value: o, label: o } : o));
+      // اول خود متن، بعد شکل ساده‌شده‌اش: «1.5» نباید گزینهٔ «15» را بگیرد
+      const hit = list?.find((o) => o.label === s || o.value === s) ?? list?.find((o) => plain(o.label) === plain(s) || plain(o.value) === plain(s));
       return hit ? ok(hit.value) : bad(type);
     }
     default: return ok(s);

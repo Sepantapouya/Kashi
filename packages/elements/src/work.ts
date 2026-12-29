@@ -612,6 +612,12 @@ const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const same = (a: Date, b: Date) => day0(a).getTime() === day0(b).getTime();
 const mins = (d: Date) => d.getHours() * 60 + d.getMinutes();
+// بخشی از رویداد که در روز d است، به دقیقه؛ رویدادی که از نیمه‌شب می‌گذرد در هر دو روز دیده می‌شود
+const clip = (e: { start: Date; end: Date }, d: Date): [number, number] | null => {
+  const next = addDays(d, 1);
+  if (e.start >= next || (e.end <= d && !same(e.start, d))) return null;
+  return [e.start < d ? 0 : mins(e.start), e.end >= next ? 24 * 60 : mins(e.end)];
+};
 const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 /** «2026-11-07» به وقت محلی، نه UTC */
 const parseDay = (v: string | null) => toDate(v);
@@ -863,15 +869,16 @@ export class KashiScheduler extends HTMLBase {
     }).join("");
     const times = Array.from({ length: endH - startH }, (_, h) => `<span class="k-sched__time">${this.t((startH + h) * 60)}</span>`).join("");
     const cols = days.map((d, di) => {
-      const list = events.filter((e) => same(e.start, d) && mins(e.end) > startH * 60 && mins(e.start) < endH * 60);
+      const list = events.filter((e) => { const c = clip(e, d); return !!c && c[1] > startH * 60 && c[0] < endH * 60; });
       const pos = layout(list);
       const isToday = same(d, now);
       const nowMin = mins(now) - startH * 60;
       const slotHtml = Array.from({ length: slots }, (_, s) => `<button type="button" class="k-sched__slot" data-slot="${di}-${s}"${(s * step) % 60 === 0 ? " data-hour" : ""} tabindex="${di === focusD && s === focusS ? 0 : -1}" aria-label="${esc(S.slot(weekdays[jalaliWeekday(d)], this.t(startH * 60 + s * step)))}"></button>`).join("");
       const evHtml = list.map((e) => {
         const p = pos.get(e.id)!;
-        const top = Math.max(0, mins(e.start) - startH * 60);
-        const end = Math.min(total, mins(e.end) - startH * 60);
+        const [from, to] = clip(e, d)!;
+        const top = Math.max(0, from - startH * 60);
+        const end = Math.min(total, to - startH * 60);
         return `<button type="button" class="k-sched__event" data-id="${esc(e.id)}" style="--k-sched-top: ${top / total}; --k-sched-len: ${Math.max(15, end - top) / total}; --k-sched-col: ${p.col}; --k-sched-cols: ${p.cols}; --k-sched-color: ${esc(e.color ?? "var(--k-bg-brand)")}"${end - top < 45 ? " data-short" : ""}><span class="k-sched__event-title" dir="auto">${esc(e.title)}</span><span class="k-sched__event-time"><span class="k-sr-only">${esc(M.common.list)}</span>${this.t(mins(e.start))} – ${this.t(mins(e.end))}</span>${e.description ? `<span class="k-sched__event-desc" dir="auto">${esc(e.description)}</span>` : ""}</button>`;
       }).join("");
       const nowLine = isToday && nowMin >= 0 && nowMin <= total ? `<span class="k-sched__now" style="--k-sched-top: ${nowMin / total}" role="img" aria-label="${esc(`${S.now} ${this.t(mins(now))}`)}"></span>` : "";

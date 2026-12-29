@@ -6,6 +6,7 @@ import { cx } from "./cx.js";
 import { AudioPlayer, wavePath } from "./AudioPlayer.js";
 import { Field, describedBy } from "./Field.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
+import { useFormReset } from "./utils.js";
 
 export interface AudioRecorderProps {
   label?: ReactNode;
@@ -90,6 +91,7 @@ export function AudioRecorder({ label, hint, error, required, disabled, onChange
     }
   };
   const drop = () => { run.current++; rec.current?.cancel(); rec.current = null; const had = !!result; setResult(null); moved.current = true; setState("idle"); if (had) put(null); };
+  useFormReset(root, () => { run.current++; rec.current?.cancel(); rec.current = null; setResult(null); setProblem(null); setState("idle"); });
   const pause = () => { if (state === "recording") { rec.current?.pause(); setState("paused"); } else { rec.current?.resume(); setState("recording"); } };
   const active = state === "recording" || state === "paused";
   const shown = error ?? (problem && M.errors[problem]);

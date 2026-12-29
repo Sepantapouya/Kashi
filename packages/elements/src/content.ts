@@ -34,7 +34,7 @@ const X = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-wid
  * با removable دکمهٔ حذف می‌گیرد؛ رویداد kashi-remove قابل لغو است و بدون لغو خود نشان حذف می‌شود.
  */
 export class KashiBadge extends Wrap {
-  static observedAttributes = ["tone", "variant", "size", "dot", "pulse", "square", "removable", "remove-label"];
+  static observedAttributes = ["tone", "variant", "size", "dot", "pulse", "count", "max", "square", "removable", "remove-label"];
   private box!: HTMLSpanElement;
   private text!: HTMLSpanElement;
   protected build() {
@@ -71,6 +71,11 @@ export class KashiBadge extends Wrap {
     const pulse = bool(this, "pulse");
     this.box.querySelector(":scope > .k-badge__dot")?.remove();
     if (bool(this, "dot") || pulse) this.box.insertAdjacentHTML("afterbegin", `<span class="${cx("k-badge__dot", pulse && "k-badge__dot--pulse")}" aria-hidden="true"></span>`);
+    this.box.querySelector(":scope > .k-badge__count")?.remove();
+    if (this.hasAttribute("count")) {
+      const count = numAttr(this, "count", 0), max = numAttr(this, "max", 99);
+      this.text.insertAdjacentHTML("afterend", `<span class="k-badge__count">${count > max ? `${num(this, max)}+` : num(this, count)}</span>`);
+    }
     const btn = this.box.querySelector<HTMLButtonElement>(":scope > .k-badge__remove");
     if (removable) {
       const text = this.text.textContent?.trim() ?? "";
@@ -84,7 +89,7 @@ export class KashiBadge extends Wrap {
 // ---------- آواتار ----------
 const TONES = ["brand", "info", "success", "warning", "error"] as const;
 /** حروف اول دو کلمهٔ اول؛ با نیم‌فاصله تا حروف فارسی به هم نچسبند */
-export const initials = (name: string, max = 2) => name.trim().split(/\s+/).slice(0, max).map((w) => w[0] ?? "").join("‌").toUpperCase();
+export const initials = (name: string, max = 2) => name.trim().split(/\s+/).slice(0, max).map((w) => [...w][0] ?? "").join("‌").toUpperCase();
 /** رنگ ثابت از روی نام */
 export function autoTone(name: string) {
   let h = 0;
@@ -93,6 +98,8 @@ export function autoTone(name: string) {
 }
 
 /** تصویر یا حروف اول شخص؛ با status نشان آنلاین، و color="auto" رنگ ثابت از روی نام */
+const PERSON = icon('<circle cx="10" cy="6.5" r="3.4"/><path d="M4.2 15.3c0-2.2 2.6-3.3 5.8-3.3s5.8 1.1 5.8 3.3-2.6 2.4-5.8 2.4-5.8-.2-5.8-2.4Z"/>', 1.5);
+
 export class KashiAvatar extends HTMLBase {
   static observedAttributes = ["name", "src", "size", "square", "brand", "color", "status", "status-label"];
   private failed = false;
@@ -105,18 +112,21 @@ export class KashiAvatar extends HTMLBase {
     this.render();
   }
   private render() {
-    const name = this.getAttribute("name") ?? "";
+    const name = (this.getAttribute("name") ?? "").trim();
     const size = this.getAttribute("size") ?? "md";
     const color = this.getAttribute("color");
     const tone = color === "auto" ? autoTone(name) : color ?? (bool(this, "brand") ? "brand" : "neutral");
     const status = this.getAttribute("status") as "online" | "offline" | "busy" | "away" | null;
     const statusText = status ? this.getAttribute("status-label") ?? msg().avatar[status] : null;
     const src = this.getAttribute("src");
-    const label = statusText ? `${name}${msg().common.list}${statusText}` : name;
+    // بدون نام و تصویر: آیکون کاربر و نام عمومی برای صفحه‌خوان
+    const who = name || msg().avatar.unknown;
+    const label = statusText ? `${who}${msg().common.list}${statusText}` : who;
     const inner = src && !this.failed
       ? `<img class="k-avatar__image" src="${esc(src)}" alt="">`
+      : !name ? `<span class="k-avatar__icon" aria-hidden="true">${PERSON}</span>`
       : `<span aria-hidden="true">${esc(initials(name, size === "xs" || size === "sm" ? 1 : 2))}</span>`;
-    this.innerHTML = `<span role="img" aria-label="${esc(label)}" data-tone="${tone}" class="${cx("k-avatar", size !== "md" && `k-avatar--${size}`, bool(this, "square") && "k-avatar--square", tone !== "neutral" && `k-avatar--${tone}`)}">${inner}${status ? `<span class="k-avatar__status k-avatar__status--${status}" aria-hidden="true"></span>` : ""}</span>`;
+    this.innerHTML = `<span role="img" aria-label="${esc(label)}" data-tone="${esc(tone)}" class="${cx("k-avatar", size !== "md" && `k-avatar--${esc(size)}`, bool(this, "square") && "k-avatar--square", tone !== "neutral" && `k-avatar--${esc(tone)}`)}">${inner}${status ? `<span class="k-avatar__status k-avatar__status--${esc(status)}" aria-hidden="true"></span>` : ""}</span>`;
     this.querySelector("img")?.addEventListener("error", () => {
       this.failed = true;
       this.render();
@@ -144,7 +154,7 @@ export class KashiAvatarGroup extends Wrap {
     if (!extra) return;
     const size = this.getAttribute("size") ?? "md";
     const label = this.getAttribute("more-label")?.replace("{n}", num(this, extra)) ?? msg().avatar.more(num(this, extra));
-    this.box.insertAdjacentHTML("beforeend", `<span data-more role="img" aria-label="${esc(label)}" class="${cx("k-avatar", size !== "md" && `k-avatar--${size}`)}"><span aria-hidden="true">+${num(this, extra)}</span></span>`);
+    this.box.insertAdjacentHTML("beforeend", `<span data-more role="img" aria-label="${esc(label)}" class="${cx("k-avatar", size !== "md" && `k-avatar--${esc(size)}`)}"><span aria-hidden="true">+${num(this, extra)}</span></span>`);
   }
 }
 
@@ -195,7 +205,7 @@ export class KashiSkeleton extends HTMLBase {
  * بقیهٔ محتوا بدنهٔ کارت است. variant، padding، flat و interactive مثل React.
  */
 export class KashiCard extends Wrap {
-  static observedAttributes = ["heading", "description", "heading-level", "variant", "padding", "flat", "interactive", "selected", "orientation", "loading"];
+  static observedAttributes = ["heading", "description", "heading-level", "variant", "padding", "flat", "interactive", "selected", "disabled", "orientation", "loading"];
   private box!: HTMLElement;
   private header!: HTMLElement;
   protected build() {
@@ -204,6 +214,12 @@ export class KashiCard extends Wrap {
     const footer = takeSlot(this, "footer");
     const body = unslotted(this);
     this.box = document.createElement("article");
+    // Enter و Space هم به‌شکل کلیک می‌رسند، پس کیبورد هم متوقف می‌شود
+    this.box.addEventListener("click", (e) => {
+      if (!bool(this, "disabled")) return;
+      e.preventDefault();
+      e.stopPropagation();
+    }, true);
     for (const m of media) {
       m.classList.add("k-card__media");
       if (m instanceof HTMLImageElement && !m.style.aspectRatio) m.style.aspectRatio = "16 / 9";
@@ -237,6 +253,8 @@ export class KashiCard extends Wrap {
     const pad = this.getAttribute("padding") ?? "md";
     this.box.className = cx("k-card", bool(this, "flat") && "k-card--flat", bool(this, "interactive") && "k-card--interactive", variant !== "outlined" && `k-card--${variant}`, pad !== "md" && `k-card--pad-${pad}`, this.getAttribute("orientation") === "horizontal" && "k-card--horizontal");
     this.box.toggleAttribute("data-selected", bool(this, "selected"));
+    if (bool(this, "disabled")) this.box.setAttribute("aria-disabled", "true");
+    else this.box.removeAttribute("aria-disabled");
     if (bool(this, "loading")) this.box.setAttribute("aria-busy", "true");
     else this.box.removeAttribute("aria-busy");
     this.box.dataset.variant = variant;

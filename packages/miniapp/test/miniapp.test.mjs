@@ -212,3 +212,17 @@ test("waitForMiniApp: پس از load پنجره (اسکریپت خطا داده)
   assert.equal(m.platform, "web");
   assert.ok(Date.now() - t0 < 100);
 });
+
+test("mainButton غیرفعال بعد از hideProgress هم غیرفعال می‌ماند و خطای تلگرام برنامه را نمی‌اندازد", () => {
+  const { app } = fakeApp();
+  let active = null;
+  app.MainButton.hideProgress = () => { active = true; }; // تلگرام دکمه را فعال می‌کند
+  app.MainButton.setParams = (p) => {
+    if (!p.text) throw new Error("WebAppBottonParamInvalid");
+    active = p.is_active;
+  };
+  const m = connect({ window: { Telegram: { WebApp: app } }, root: fakeRoot() });
+  m.mainButton({ text: "پرداخت", disabled: true, onClick() {} });
+  assert.equal(active, false);
+  assert.doesNotThrow(() => m.mainButton({ text: "", onClick() {} }));
+});

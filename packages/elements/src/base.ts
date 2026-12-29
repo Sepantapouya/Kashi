@@ -520,6 +520,7 @@ function textProperties(ctor: CustomElementConstructor) {
         if (typeof v === "string" && observed.includes(attr)) {
           const now = d.get?.call(this) as unknown;
           if (typeof now === "boolean" || (typeof now === "object" && now !== null) || (now == null && /^\s*[[{]/.test(v))) {
+            if (attr === "value" && this.isConnected && !firstValue.has(this)) firstValue.set(this, this.getAttribute(attr));
             if (this.getAttribute(attr) === v) this.removeAttribute(attr);
             return this.setAttribute(attr, v);
           }
@@ -793,7 +794,10 @@ export function setMessages(field: Element, control: HTMLElement, id: string, er
 }
 
 /** فیلد پنهان برای ارسال مقدار خام در فرم HTML معمولی */
+/** ویژگی value در آغاز؛ بعضی عنصرها مقدار تازه را در همان ویژگی می‌نویسند و با reset فرم باید مقدار آغازین برگردد */
+const firstValue = new WeakMap<Element, string | null>();
 export function syncHidden(host: Element, name: string | null, value: string) {
+  if (!firstValue.has(host)) firstValue.set(host, host.getAttribute("value"));
   let hidden = host.querySelector<HTMLInputElement>(":scope > input[type=hidden][data-kashi-value]");
   if (!name) {
     hidden?.remove();
@@ -1104,4 +1108,39 @@ export function openerOf(): HTMLElement | null {
   const at = document.activeElement as HTMLElement | null, ev = window.event;
   const hit = ev?.type === "click" && ev.target instanceof Element ? ev.target.closest<HTMLElement>("button, a[href], [tabindex]") : null;
   return hit && (!at || at === document.body || (at !== hit && at.contains(hit))) ? hit : at;
+}
+
+const hostClasses = new WeakMap<Element, string[]>();
+/** کلاس‌های کاشی روی خود عنصر؛ کلاس‌هایی که کاربر نوشته (class="mt-4") دست نمی‌خورند */
+export function hostClass(el: Element, names: string) {
+  const next = names.split(/\s+/).filter(Boolean);
+  for (const c of hostClasses.get(el) ?? []) if (!next.includes(c)) el.classList.remove(c);
+  el.classList.add(...next);
+  hostClasses.set(el, next);
+}
+
+// دکمهٔ «پاک کردن فرم» (type="reset") فقط فیلدهای بومی را برمی‌گرداند؛ مقدار پنهان عنصرهای کاشی می‌ماند و فرم مقدار قدیمی را می‌فرستاد
+if (typeof document !== "undefined") {
+  document.addEventListener("reset", (e) => {
+    if (e.defaultPrevented) return;
+    const form = e.target as HTMLFormElement;
+    // پس از پاک شدن فیلدهای بومی
+    queueMicrotask(() => setTimeout(() => {
+      const hosts = new Set<HTMLElement>();
+      for (const c of [...form.elements]) {
+        let host: HTMLElement | null = null;
+        for (let n: HTMLElement | null = c as HTMLElement; n && n !== form; n = n.parentElement) {
+          if (n instanceof HTMLBase && ((n.constructor as { observedAttributes?: string[] }).observedAttributes ?? []).includes("value")) host = n;
+        }
+        if (host) hosts.add(host);
+      }
+      for (const h of hosts as Set<HTMLElement & { value?: unknown; startValue?: () => string; attributeChangedCallback(n: string, o: string | null, v: string | null): void }>) {
+        const now = h.getAttribute("value"), first = firstValue.has(h) ? firstValue.get(h)! : now;
+        if (h.startValue && first === null) h.value = h.startValue();
+        else if (now === first) h.attributeChangedCallback("value", "\u0000", first);
+        else if (first === null) h.removeAttribute("value");
+        else h.setAttribute("value", first);
+      }
+    }));
+  });
 }

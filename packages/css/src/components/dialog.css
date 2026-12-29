@@ -96,6 +96,7 @@
 .k-dialog--start[open]:dir(ltr) { animation-name: k-drawer-end; }
 .k-dialog--end[open]:dir(ltr) { animation-name: k-drawer-start; }
 
+.k-dialog:is(.k-dialog--bottom, .k-dialog--start, .k-dialog--end) .k-dialog__footer { padding-block-end: max(var(--_p), env(safe-area-inset-bottom)); }
 .k-dialog--bottom {
   inline-size: min(var(--k-dialog-width, var(--k-dialog-width-lg)), 100vw);
   max-block-size: 90dvh;

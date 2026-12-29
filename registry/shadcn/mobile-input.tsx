@@ -37,9 +37,10 @@ function MobileInput({ value, defaultValue, onValueChange, digits, showOperator 
       <Input
         type="tel"
         placeholder={digits === "latin" ? "0912 345 6789" : "۰۹۱۲ ۳۴۵ ۶۷۸۹"}
-        aria-invalid={invalid || props["aria-invalid"] || undefined}
         {...props}
+        aria-invalid={invalid || props["aria-invalid"] || undefined}
         {...field.inputProps}
+        autoComplete="tel-national"
         ref={mergeRefs(ref, field.inputProps.ref)}
         className={cn(showOperator && "pe-24", className)}
       />

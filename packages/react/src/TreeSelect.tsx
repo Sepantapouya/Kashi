@@ -1,6 +1,6 @@
 "use client";
 
-import { arr } from "./utils.js";
+import { arr, useFormReset } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from "react";
 import { faCommon, faTreeSelect, persianMatch } from "@kashi-ui/persian";
 import { Badge } from "./Badge.js";
@@ -8,18 +8,18 @@ import { highlight } from "./Combobox.js";
 import { Field, describedBy } from "./Field.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { cx } from "./cx.js";
-import { findTreeNode, flattenTree, treeArrowKeys, type TreeNode } from "./TreeView.js";
+import {
+  TreeCheck, findTreeNode, flattenTree, leavesOf, toggleLeaves, treeArrowKeys, treeCheckState, treeCheckedLeaves, treeCheckedValue, type TreeCheckStrategy, type TreeNode,
+} from "./TreeView.js";
 
 export interface TreeSelectNode extends Omit<TreeNode, "children"> {
   children?: TreeSelectNode[];
-  /** گره آخر است و زیرشاخه ندارد، حتی با loadChildren */
-  isLeaf?: boolean;
   /** کلمه‌های اضافه برای جستجو */
   keywords?: string[];
 }
 
-/** در حالت چندتایی، مقدار شامل کدام گره‌های تیک‌خورده باشد */
-export type TreeCheckStrategy = "child" | "parent" | "all";
+export { treeCheckState, treeCheckedLeaves, treeCheckedValue };
+export type { TreeCheckStrategy };
 
 export interface TreeSelectProps {
   label?: ReactNode;
@@ -60,63 +60,6 @@ export interface TreeSelectProps {
 
 const Chevron = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5" /></svg>;
 const Down = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 8 4 4 4-4" /></svg>;
-const Check = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m5 10.5 3.2 3L15 7" /></svg>;
-const Dash = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" aria-hidden="true"><path d="M5.5 10h9" /></svg>;
-
-type Kids = (n: TreeSelectNode) => TreeSelectNode[] | undefined;
-
-/** برگ‌های قابل‌مشاهدهٔ یک گره (گرهٔ بدون زیرشاخهٔ شناخته‌شده خودش برگ است) */
-function leavesOf(n: TreeSelectNode, kids: Kids): TreeSelectNode[] {
-  const c = kids(n);
-  return c?.length ? c.flatMap((x) => leavesOf(x, kids)) : [n];
-}
-
-/**
- * وضعیت تیک‌ها از روی مقدار: مجموعهٔ برگ‌های تیک‌خورده. گره‌ای که در مقدار است (هر strategyای) همهٔ برگ‌هایش را تیک می‌زند.
- */
-export function treeCheckedLeaves(items: TreeSelectNode[], value: readonly string[], kids: Kids = (n) => n.children && arr(n.children)): Set<string> {
-  const out = new Set<string>();
-  const want = new Set(value);
-  const walk = (nodes: TreeSelectNode[], inherited: boolean) => {
-    for (const n of nodes) {
-      const on = inherited || want.has(n.id);
-      const c = kids(n);
-      if (c?.length) walk(c, on);
-      else if (on) out.add(n.id);
-    }
-  };
-  walk(items, false);
-  return out;
-}
-
-/** وضعیت یک گره: true، false یا "mixed" */
-export function treeCheckState(n: TreeSelectNode, leaves: ReadonlySet<string>, kids: Kids = (x) => x.children && arr(x.children)): boolean | "mixed" {
-  const all = leavesOf(n, kids);
-  const on = all.filter((l) => leaves.has(l.id)).length;
-  return on === 0 ? false : on === all.length ? true : "mixed";
-}
-
-/** مقدار از روی برگ‌های تیک‌خورده، بر اساس strategy */
-export function treeCheckedValue(items: TreeSelectNode[], leaves: ReadonlySet<string>, strategy: TreeCheckStrategy, kids: Kids = (n) => n.children && arr(n.children)): string[] {
-  const out: string[] = [];
-  const walk = (nodes: TreeSelectNode[]) => {
-    for (const n of nodes) {
-      const c = kids(n);
-      if (!c?.length) {
-        if (leaves.has(n.id)) out.push(n.id);
-        continue;
-      }
-      const state = treeCheckState(n, leaves, kids);
-      if (state === true && strategy === "parent") out.push(n.id);
-      else {
-        if (state === true && strategy === "all") out.push(n.id);
-        if (state !== false) walk(c);
-      }
-    }
-  };
-  walk(items);
-  return out;
-}
 
 /**
  * انتخاب از درخت داخل فهرست کشویی (الگوی Combobox با popup از نوع tree در WAI-ARIA).
@@ -148,8 +91,9 @@ export function TreeSelect({
   const [announce, setAnnounce] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  useFormReset(wrap, () => { setInner(inner); setQuery(""); setOpen(false); });
 
-  const kids: Kids = (n) => (n.children?.length ? arr(n.children) : loaded[n.id]);
+  const kids = (n: TreeSelectNode): TreeSelectNode[] | undefined => (n.children?.length ? arr(n.children) : loaded[n.id]);
   const hasKids = (n: TreeSelectNode) => !n.isLeaf && (!!kids(n)?.length || (!!loadChildren && !n.children && !(n.id in loaded)));
   const find = (nid: string) => findTreeNode(items, nid, kids);
 
@@ -217,6 +161,8 @@ export function TreeSelect({
     }
   };
 
+  /** مقدارهایی که شاخه‌شان هنوز بارگذاری نشده؛ با تیک زدن گرهٔ دیگر نباید گم شوند */
+  const unknown = () => values.filter((v) => !find(v));
   const pick = (n: TreeSelectNode) => {
     if (n.disabled || readOnly) return;
     if (!multiple) {
@@ -227,15 +173,8 @@ export function TreeSelect({
       setQuery("");
       return;
     }
-    // فقط برگ‌های فعال: اگر همه تیک دارند برداشته می‌شوند، وگرنه همه تیک می‌خورند (برگ غیرفعال دست نمی‌خورد)
-    const enabled = leavesOf(n, kids).filter((l) => !l.disabled);
-    const off = enabled.length > 0 && enabled.every((l) => leaves.has(l.id));
-    const next = new Set(leaves);
-    for (const l of enabled) {
-      if (off) next.delete(l.id);
-      else next.add(l.id);
-    }
-    setValue(treeCheckedValue(items, next, checkStrategy, kids));
+    const { next, off } = toggleLeaves(n, leaves, kids);
+    setValue([...unknown(), ...treeCheckedValue(items, next, checkStrategy, kids)]);
     setAnnounce(off ? M.common.removed(n.label) : M.common.selected(n.label));
   };
 
@@ -317,7 +256,7 @@ export function TreeSelect({
             }}>
             {expandable ? <span className="k-tree__toggle" aria-hidden="true"><Chevron /></span> : <span className="k-tree__spacer" />}
             {busy === n.id && <span className="k-spinner k-spinner--sm" aria-hidden="true" />}
-            {multiple && <span className="k-tree-select__box" aria-hidden="true">{state === true ? <Check /> : state === "mixed" ? <Dash /> : null}</span>}
+            {multiple && <span className="k-tree-select__box" aria-hidden="true"><TreeCheck state={state} /></span>}
             {n.icon && <span className="k-tree__icon" aria-hidden="true">{n.icon}</span>}
             <span className="k-tree__label">{searching && matches.has(n.id) ? highlight(n.label, query) : n.label}</span>
             {n.meta && <span className="k-tree__meta">{n.meta}</span>}
@@ -365,7 +304,7 @@ export function TreeSelect({
                 const node = find(t.id);
                 const next = new Set(leaves);
                 for (const l of node ? leavesOf(node, kids) : [t]) next.delete(l.id);
-                setValue(treeCheckedValue(items, next, checkStrategy, kids).filter((x) => x !== t.id));
+                setValue([...unknown(), ...treeCheckedValue(items, next, checkStrategy, kids)].filter((x) => x !== t.id));
               }} removeLabel={M.common.remove(t.label)}>{t.label}</Badge>
             ))}
             {extra > 0 && <Badge tone="neutral">{M.treeSelect.more(N(extra))}</Badge>}

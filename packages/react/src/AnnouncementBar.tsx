@@ -46,7 +46,11 @@ export function AnnouncementBar({ items: itemsProp, tone = "brand", interval = 6
   const hold = useRef(false);
   const root = useRef<HTMLElement>(null);
   // پیش از نقاشی، تا نوار بسته‌شده لحظه‌ای دیده نشود و صفحه نپرد
+  const lastKey = useRef(storageKey);
   useIsomorphicLayoutEffect(() => {
+    // اعلان تازه (کلید تازه) با بسته شدن اعلان قبلی پنهان نمی‌ماند
+    if (lastKey.current !== storageKey) setHidden(false);
+    lastKey.current = storageKey;
     if (closedBefore(storageKey) || (until && until.getTime() <= Date.now())) setHidden(true);
   }, [storageKey, until?.getTime()]);
   const many = items.length > 1, auto = many && interval > 0;

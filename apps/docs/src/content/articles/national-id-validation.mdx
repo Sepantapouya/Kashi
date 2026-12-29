@@ -3,12 +3,32 @@ title: "اعتبارسنجی کد ملی در جاوااسکریپت؛ الگو�
 seoTitle: "اعتبارسنجی کد ملی در جاوااسکریپت و React"
 description: "الگوریتم رقم کنترل کد ملی ایران قدم‌به‌قدم، کد جاوااسکریپت آن، خطاهای رایج مثل ارقام فارسی و صفر اول، و طراحی یک فیلد کد ملی خوب در فرم."
 date: 2026-11-10
+updated: 2026-12-29
 category: "توسعه"
 tags: ["کد ملی", "اعتبارسنجی", "جاوااسکریپت", "فرم"]
 coverAlt: "کاشی‌های آبی با آیکون کارت شناسایی، نماد اعتبارسنجی کد ملی"
 coverIcons: ["id-card", "check", "shield-check"]
-related: ["card-iban-validation", "persian-form-design", "persian-digits-javascript"]
+related: ["company-national-id-validation", "persian-form-validation-zod", "persian-digits-javascript"]
 ---
+
+**پاسخ کوتاه:** این تابع ساختار کد ملی را بررسی می‌کند و ارقام فارسی و عربی را هم می‌پذیرد:
+
+```js
+const toEnDigits = (s) => String(s)
+  .replace(/[۰-۹]/g, (d) => d.charCodeAt(0) - 0x06f0)
+  .replace(/[٠-٩]/g, (d) => d.charCodeAt(0) - 0x0660);
+
+function isValidNationalId(input) {
+  const id = toEnDigits(input).replace(/\D/g, "");
+  if (!/^\d{10}$/.test(id) || /^(\d)\1{9}$/.test(id)) return false;
+  let sum = 0;
+  for (let i = 0; i < 9; i++) sum += Number(id[i]) * (10 - i);
+  const r = sum % 11;
+  return Number(id[9]) === (r < 2 ? r : 11 - r);
+}
+
+isValidNationalId("۱۲۳۴۵۶۷۸۹۱"); // true
+```
 
 کد ملی در فرم‌های ایرانی همه‌جا هست: ثبت‌نام، احراز هویت، خرید بلیت و فاکتور. خوشبختانه کد ملی یک رقم کنترل دارد و می‌شود بدون تماس با هیچ سروری فهمید که آیا عددِ واردشده اصلاً می‌تواند کد ملی باشد یا نه. این کار جلوی بیشتر اشتباه‌های تایپی را همان لحظه می‌گیرد.
 
@@ -28,20 +48,7 @@ related: ["card-iban-validation", "persian-form-design", "persian-digits-javascr
 
 یک مثال ساختگی: برای `1234567891`، جمع حاصل‌ضرب‌ها ۲۱۰ است. باقی‌ماندهٔ ۲۱۰ بر ۱۱ می‌شود ۱، که کمتر از ۲ است؛ پس رقم کنترل باید ۱ باشد، و هست.
 
-```js
-function isValidNationalId(input) {
-  const id = toEnglishDigits(input).replace(/\D/g, "");
-  if (!/^\d{10}$/.test(id)) return false;
-  if (/^(\d)\1{9}$/.test(id)) return false; // ۱۱۱۱۱۱۱۱۱۱ و مانند آن
-  let sum = 0;
-  for (let i = 0; i < 9; i++) sum += Number(id[i]) * (10 - i);
-  const r = sum % 11;
-  const check = Number(id[9]);
-  return r < 2 ? check === r : check === 11 - r;
-}
-```
-
-چرا خط مربوط به ارقام تکراری؟ کدهایی مثل `1111111111` از نظر ریاضی رقم کنترل درستی دارند، ولی صادر نمی‌شوند و بیشتر وقت‌ها کاربر برای رد شدن از فرم آن‌ها را تایپ می‌کند.
+این همان محاسبه‌ای است که تابع بالای صفحه انجام می‌دهد. چرا ارقام تکراری را جدا رد می‌کند؟ کدهایی مثل `1111111111` از نظر ریاضی رقم کنترل درستی دارند، ولی صادر نمی‌شوند و بیشتر وقت‌ها کاربر برای رد شدن از فرم آن‌ها را تایپ می‌کند.
 
 ## سه خطای رایج
 
@@ -98,7 +105,7 @@ import { PersianInput } from "@kashi-ui/react";
 <kashi-national-id name="national_id" required></kashi-national-id>
 ```
 
-برای شناسهٔ ملی شرکت‌ها (یازده رقمی) هم `kind="legal-id"` هست. همهٔ فیلدهای ایرانی را در [صفحهٔ ورودی‌های فارسی](/docs/persian/input/) ببینید.
+برای شناسهٔ ملی شرکت‌ها (یازده رقمی) هم `kind="legal-id"` هست؛ الگوریتمش را در [اعتبارسنجی شناسهٔ ملی شرکت](/articles/company-national-id-validation/) گفته‌ایم. همهٔ فیلدهای ایرانی را در [صفحهٔ ورودی‌های فارسی](/docs/persian/input/) ببینید.
 
 ## جمع‌بندی
 

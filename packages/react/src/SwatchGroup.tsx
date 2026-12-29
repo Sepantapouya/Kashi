@@ -1,7 +1,7 @@
 "use client";
 
-import { arr } from "./utils.js";
-import { useId, useState, type CSSProperties, type ReactNode } from "react";
+import { arr, useFormReset } from "./utils.js";
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon, faSwatch } from "@kashi-ui/persian";
@@ -39,6 +39,8 @@ export function SwatchGroup({ options: optionsProp, value, defaultValue, onChang
   const M = useMessages({ common: faCommon, swatch: faSwatch });
   const id = useId();
   const [inner, setInner] = useState<string[]>(defaultValue ?? []);
+  const root = useRef<HTMLFieldSetElement>(null);
+  useFormReset(root, () => setInner(inner));
   const selected = value ?? inner;
 
   const toggle = (v: string) => {
@@ -49,7 +51,7 @@ export function SwatchGroup({ options: optionsProp, value, defaultValue, onChang
   };
 
   return (
-    <fieldset className={cx("k-swatches", size !== "md" && `k-swatches--${size}`, className)} aria-readonly={readOnly || undefined} data-readonly={readOnly || undefined}>
+    <fieldset ref={root} className={cx("k-swatches", size !== "md" && `k-swatches--${size}`, className)} aria-readonly={readOnly || undefined} data-readonly={readOnly || undefined}>
       {label && <legend className="k-label k-swatches__legend">{label}</legend>}
       <div className="k-swatches__grid" role={single ? "radiogroup" : undefined}>
         {options.map((o) => {

@@ -1,11 +1,12 @@
 "use client";
 
-import { forwardRef, useId, useState, type KeyboardEvent, type ReactNode } from "react";
+import { forwardRef, useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { formatNumber, parseNumber, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faNumberInput } from "@kashi-ui/persian";
+import { useFormReset, mergeRefs } from "./utils.js";
 
 export interface NumberInputProps {
   label?: ReactNode;
@@ -34,7 +35,11 @@ export interface NumberInputProps {
 }
 
 /** تعداد رقم اعشار یک عدد: 0.25 → 2 */
-const decimals = (n?: number) => (n === undefined || Number.isInteger(n) ? 0 : (String(n).split(".")[1] ?? "").length);
+const decimals = (n?: number | null) => {
+  if (n == null || Number.isInteger(n)) return 0;
+  const [m, e = "0"] = String(n).split("e"); // «1e-7» هم هفت رقم اعشار دارد
+  return Math.min(100, Math.max(0, (m.split(".")[1] ?? "").length - Number(e)));
+};
 
 const Minus = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true"><path d="M5 10h10" /></svg>;
 const Plus = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true"><path d="M10 5v10M5 10h10" /></svg>;
@@ -53,11 +58,14 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
   const given = value !== undefined ? value : inner;
   const current = Number.isFinite(given) ? given : null;
   const [draft, setDraft] = useState<string | null>(null);
+  const input = useRef<HTMLInputElement>(null);
+  useFormReset(input, () => { setInner(inner); setDraft(null); });
   const { increment = M.numberInput.increment, decrement = M.numberInput.decrement } = labels;
 
   const clamp = (n: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n));
   // گام اعشاری: ۰٫۱ + ۰٫۲ باید ۰٫۳ بماند، نه ۰٫۳۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴
-  const places = Math.max(decimals(step), decimals(min));
+  // اعشار خود مقدار هم می‌ماند: ۲٫۵ با گام ۱ می‌شود ۳٫۵، نه ۴
+  const places = Math.max(decimals(step), decimals(min), decimals(current));
   const round = (n: number) => Number(n.toFixed(places));
   const show = (n: number | null) => {
     if (n === null) return "";
@@ -92,7 +100,7 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
         <div className="k-input" data-state={error ? "invalid" : disabled ? "disabled" : undefined}>
           <button type="button" className="k-number__step" tabIndex={-1} aria-label={decrement} hidden={readOnly} disabled={disabled || (min !== undefined && (current ?? 0) <= min)} onClick={() => bump(-1)}><Minus /></button>
           <input
-            ref={ref}
+            ref={mergeRefs(ref, input)}
             id={inputId}
             className="k-input__control"
             type="text"

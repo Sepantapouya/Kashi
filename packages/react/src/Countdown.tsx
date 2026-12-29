@@ -39,6 +39,9 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", warnAt, 
   const secondsLeft = () => Math.max(0, Math.ceil((end.current - Date.now()) / 1000)) || 0;
   const [left, setLeft] = useState(secondsLeft);
   const done = useRef(false);
+  // onComplete همان تابع آخرین رندر است، نه تابع لحظهٔ شروع
+  const complete = useRef(onComplete);
+  useEffect(() => { complete.current = onComplete; });
 
   useEffect(() => {
     end.current = to?.getTime() ?? Date.now() + finite(seconds ?? 0) * 1000;
@@ -48,7 +51,7 @@ export function Countdown({ to, seconds, onComplete, variant = "clock", warnAt, 
       setLeft(s);
       if (s === 0 && !done.current) {
         done.current = true;
-        onComplete?.();
+        complete.current?.();
       }
     };
     tick();

@@ -30,7 +30,7 @@ export const PostalCodeInput = forwardRef<HTMLInputElement, PostalCodeInputProps
   const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.postal;
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 10, format: formatPostalCode, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 10, format: formatPostalCode, digits, onReset: () => setTouched(false) });
   const [touched, setTouched] = useState(false);
   const showInvalid = raw.length > 0 && (touched || raw.length === 10) && !isValidPostalCode(raw);
   return (

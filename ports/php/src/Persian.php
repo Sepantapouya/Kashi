@@ -236,7 +236,11 @@ final class Persian
     {
         $d = self::onlyDigits($value);
         if (str_starts_with($d, '0098')) {
-            return '0' . substr($d, 4);
+            return substr($d, 4, 1) === '0' ? substr($d, 4) : '0' . substr($d, 4);
+        }
+        // +98 0912…
+        if (str_starts_with($d, '980') && strlen($d) >= 12) {
+            return substr($d, 2);
         }
         if (str_starts_with($d, '98') && strlen($d) === 12) {
             return '0' . substr($d, 2);
@@ -271,7 +275,11 @@ final class Persian
     {
         $d = self::onlyDigits($value);
         if (str_starts_with($d, '0098')) {
-            return '0' . substr($d, 4);
+            return substr($d, 4, 1) === '0' ? substr($d, 4) : '0' . substr($d, 4);
+        }
+        // +98 0912…
+        if (str_starts_with($d, '980') && strlen($d) >= 12) {
+            return substr($d, 2);
         }
         if (str_starts_with($d, '98') && strlen($d) === 12) {
             return '0' . substr($d, 2);

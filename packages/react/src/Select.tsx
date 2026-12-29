@@ -6,7 +6,7 @@ import {
 } from "react";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
-import { useIsomorphicLayoutEffect, openAsSheet, arr } from "./utils.js";
+import { useIsomorphicLayoutEffect, openAsSheet, arr, useFormReset } from "./utils.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 import { normalizePersian } from "@kashi-ui/persian";
@@ -122,6 +122,7 @@ function CustomSelect({
 
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  useFormReset(nativeRef, () => { setInner(inner); setOpen(false); });
   const [up, setUp] = useState(false);
   const typed = useRef({ text: "", at: 0 });
 

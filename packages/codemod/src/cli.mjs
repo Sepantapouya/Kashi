@@ -64,7 +64,8 @@ function* files(p) {
     return;
   }
   for (const entry of readdirSync(p, { withFileTypes: true })) {
-    if (SKIP.has(entry.name) || entry.name.startsWith(".")) continue;
+    // پیوند نمادین دنبال نمی‌شود: پیوند شکسته ابزار را می‌انداخت و پیوند به پوشهٔ بالاتر تمام نمی‌شد
+    if (SKIP.has(entry.name) || entry.name.startsWith(".") || entry.isSymbolicLink()) continue;
     yield* files(join(p, entry.name));
   }
 }

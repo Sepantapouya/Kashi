@@ -212,27 +212,28 @@ export class KashiDataTable extends HTMLBase {
     input.focus();
     input.select();
     let done = false;
-    const finish = (save: boolean) => {
+    const finish = (save: boolean, focus = true) => {
       if (done) return;
       done = true;
       input.remove();
       box.hidden = false;
       if (save) {
-        const n = numeric && /^(?!.*\/.*\/)[\s\d۰-۹٠-٩٬,٫./\-−]+$/.test(input.value) ? parseNumber(input.value) : null;
+        const n = numeric && /^(?!.*\/.*\/)\s*[-−]?[\s\d۰-۹٠-٩٬,٫./]+$/.test(input.value) ? parseNumber(input.value) : null;
         const value: string | number = n !== null && Number.isFinite(n) ? n : numeric ? input.value.trim() : input.value;
         td.dataset.value = String(value);
         box.textContent = numeric && typeof value === "number" ? formatNumber(value, { digits: digitsOf(this) }) : String(value);
         if (this.live) this.live.textContent = msg().table.saved;
         emit(this, "kashi-cell-edit", { id: tr.dataset.id, column: th.dataset.key ?? this.dataIndex([...th.parentElement!.children].indexOf(th)), value });
       }
-      box.focus();
+      // با کلیک روی جای دیگر، فوکوس همان‌جا بماند و به خانه برنگردد
+      if (focus) box.focus();
       this.watch?.takeRecords();
     };
     input.addEventListener("keydown", (e) => {
       if (e.key === "Enter") { e.preventDefault(); finish(true); }
       else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); finish(false); }
     });
-    input.addEventListener("blur", () => finish(true));
+    input.addEventListener("blur", () => finish(true, false));
   }
 
   // ---------- خروجی اکسل

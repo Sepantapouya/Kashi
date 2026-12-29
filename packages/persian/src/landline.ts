@@ -13,7 +13,9 @@ const AREA: Record<string, string> = {
 /** +98 21…، 0098… و 21… را به شکل ۰۲۱xxxxxxxx درمی‌آورد */
 export function normalizeLandline(value: string): string {
   let d = onlyDigits(value);
-  if (d.startsWith("0098")) d = "0" + d.slice(4);
+  if (d.startsWith("0098")) d = d[4] === "0" ? d.slice(4) : "0" + d.slice(4);
+  // «+98 0912…» و «+98 (0)21…»: صفر پیش‌شماره کنار کد کشور هم مانده است؛ از رقم دوازدهم، تا هنگام تایپ هم به هم نریزد
+  else if (d.startsWith("980") && d.length >= 12) d = d.slice(2);
   else if (d.startsWith("98") && d.length === 12) d = "0" + d.slice(2);
   else if (/^[1-8]/.test(d) && d.length === 10) d = "0" + d;
   return d;

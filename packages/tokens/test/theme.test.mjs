@@ -34,3 +34,7 @@ test("createTheme: فونت پولی خودمیزبان + فونت عنوان + 
 test("createTheme: بدون گزینه خروجی خالی است", () => {
   assert.equal(createTheme(), "");
 });
+
+test("createTheme: عدد نامعتبر CSS خراب نمی‌سازد", () => {
+  assert.equal(createTheme({ radius: NaN, density: NaN, textScale: NaN }), createTheme({}));
+});

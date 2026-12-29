@@ -123,6 +123,19 @@ final class Kashi_Fields {
 	}
 
 	/**
+	 * Server-side check of a value as it was posted. Letters in a number field are dropped by normalize();
+	 * without this, “abc” would count as an empty value and pass.
+	 *
+	 * @param string $kind Field kind.
+	 * @param string $raw  Posted value.
+	 * @return true|string True or an error message.
+	 */
+	public static function check_raw( $kind, $raw ) {
+		$value = self::normalize( $kind, $raw );
+		return self::check( $kind, '' === $value ? sanitize_text_field( (string) $raw ) : $value );
+	}
+
+	/**
 	 * Submitted value, normalized to what the Kashi element sends (Latin digits, no separators).
 	 *
 	 * @param string $kind  Field kind.

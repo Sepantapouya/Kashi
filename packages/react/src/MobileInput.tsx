@@ -43,6 +43,7 @@ export const MobileInput = forwardRef<HTMLInputElement, MobileInputProps>(functi
     normalize: normalizeMobile,
     format: formatMobile,
     digits,
+    onReset: () => setTouched(false),
   });
   const operator = showOperator ? getMobileOperator(raw) : null;
   const showInvalid = raw.length > 0 && (touched || raw.length === 11) && !isValidMobile(raw);

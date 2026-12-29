@@ -1,5 +1,23 @@
 ## Unreleased
 
+- `KashiBadge.count` and `max` for counters: 120 reads «۹۹+».
+- `KashiAvatar` with no name and no image shows a person (or your own `icon`) and is read as «کاربر».
+- `KashiCard.disabled`: faded, and nothing in it reacts.
+- `KashiPopover.initiallyOpen`, `offset` and `modal`.
+- `KashiMultiSegmentedControl`: a segmented control with any number of segments on.
+- `KashiTreeView.onCheckedChanged` adds check boxes with a half-ticked state for branches; `loadChildren` loads a branch when it opens; `KashiTreeNode.disabled` and `isLeaf`.
+- Fixed: `KashiProgress` and `KashiProgressRing` with `NaN` (0 of 0) threw; `KashiAvatar` shows the initials when its photo does not load.
+- Fixed: `KashiTimeField` accepts "9:30" and "930", keeps the caret in place and its arrow keys stay inside `min` and `max`; `JalaliDateRangeField` follows a value changed by its parent.
+- Fixed: dialogs, bottom sheets, drawers and toasts stay above the on-screen keyboard and inside the safe area; a sheet that a `PopScope` keeps open goes back to its place.
+- Fixed: a long `KashiMenu` scrolls to the row chosen with the keyboard.
+- Fixed: `KashiSignaturePad` in a scrolling page draws downward strokes instead of scrolling, and a tap draws a dot.
+- Fixed: `KashiTimeClock` moves on to the minutes with a tap inside a scroll view, "now" stays inside `min` and `max`, and `KashiTimeField` follows a value changed by its parent.
+- Fixed: `KashiDataTable` sorts booleans and mixed values, keeps equal rows in order and sorts Persian text by the Persian alphabet (`comparePersian`).
+- Fixed: `KashiRangeSlider` reaches `max` when the step does not divide the range; `KashiSelect` and `KashiCarousel` survive losing options or slides; `JalaliMonthPicker` opens inside its range.
+- Fixed: `KashiNumberInput` kept no decimals with `thousands`, and stepping by 0.1 or 0.2 left float noise.
+- Fixed: `KashiPriceRange` rounded a value and called `onChanged` when a field was only passed through.
+- Fixed: `JalaliCalendar` opens inside `firstDate`/`lastDate` and no longer jumps to Farvardin after the last month; `JalaliDateField` follows a value changed by its parent.
+- Fixed: the `KashiTextarea` counter and the `KashiChatComposer` send button follow text set through the controller.
 - Fixed: a half-typed number (mobile, card, national ID and the like) showed no error after leaving the field; now it does, like the web, and the operator or bank name stays next to it.
 - `KashiButtonVariant.ghost`: brand-colored text with no border or background, and a soft brand fill on hover (`.k-btn--ghost`).
 - `KashiBankCard.iban` shows the IBAN (شبا) under the card number.

@@ -39,7 +39,7 @@ export const CardNumberInput = forwardRef<HTMLInputElement, CardNumberInputProps
   const autoId = useId();
   const inputId = id ?? autoId;
   const [touched, setTouched] = useState(false);
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 16, format: formatCardNumber, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 16, format: formatCardNumber, digits, onReset: () => setTouched(false) });
   const bank = showBank ? getBankByCard(raw) : null;
   const showInvalid = raw.length > 0 && (touched || raw.length === 16) && !isValidCardNumber(raw);
   const bankId = `${inputId}-bank`;

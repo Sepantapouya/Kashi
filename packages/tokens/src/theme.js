@@ -69,9 +69,10 @@ export function createTheme({
     const scale = typeof brand === "string" ? brandScale(brand) : brand;
     for (const [k, v] of Object.entries(scale)) vars[`--k-brand-${k}`] = v;
   }
-  if (radius != null) vars["--k-radius-factor"] = String(radius);
-  if (density != null) vars["--k-density"] = String(density);
-  if (textScale != null) vars["--k-text-scale"] = String(textScale);
+  const ok = (n) => n != null && n !== "" && Number.isFinite(Number(n)); // فیلد خالی تم‌ساز NaN می‌دهد
+  if (ok(radius)) vars["--k-radius-factor"] = String(radius);
+  if (ok(density)) vars["--k-density"] = String(density);
+  if (ok(textScale)) vars["--k-text-scale"] = String(textScale);
   if (fontFamily) vars["--k-font-sans"] = fontStack(fontFamily);
   if (displayFontFamily) vars["--k-font-display"] = fontStack(displayFontFamily, "var(--k-font-sans)");
   if (monoFontFamily) vars["--k-font-mono"] = fontStack(monoFontFamily, 'ui-monospace, Menlo, Consolas, "Kashi", monospace');

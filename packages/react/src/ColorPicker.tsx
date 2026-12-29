@@ -4,7 +4,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEv
 import { toFaDigits } from "@kashi-ui/persian";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
-import { radioArrows } from "./utils.js";
+import { radioArrows, useFormReset } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faColorPicker, faCommon } from "@kashi-ui/persian";
 
@@ -214,6 +214,7 @@ export function ColorPicker({ label, hint, value, defaultValue = "#0b8077", onCh
   const [text, setText] = useState<string | null>(null);
   const [open, setOpen] = useState(false);
   const trigger = useRef<HTMLButtonElement>(null);
+  useFormReset(trigger, () => { setInner(inner); setText(null); });
   const set = (hex: string) => {
     if (value === undefined) setInner(hex);
     setText(null);

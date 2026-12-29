@@ -16,7 +16,7 @@ export function initials(name: string, max = 2): string {
     .trim()
     .split(/\s+/)
     .slice(0, max)
-    .map((w) => w[0])
+    .map((w) => [...w][0])
     .join("‌")
     .toUpperCase();
 }
@@ -31,9 +31,11 @@ export function autoTone(name: string): (typeof TONES)[number] {
 }
 
 export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
-  /** نام شخص — برای alt تصویر و حروف اول جایگزین */
-  name: string;
+  /** نام شخص — برای alt تصویر و حروف اول جایگزین؛ بدون نام و تصویر، آیکون کاربر دیده می‌شود */
+  name?: string;
   src?: string;
+  /** آیکون وقتی نه تصویر هست و نه نام @default آیکون کاربر */
+  icon?: ReactNode;
   /** @default "md" */
   size?: AvatarSize;
   square?: boolean;
@@ -46,26 +48,32 @@ export interface AvatarProps extends HTMLAttributes<HTMLSpanElement> {
   statusLabels?: Partial<Record<AvatarStatus, string>>;
 }
 
+const Person = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round"><circle cx="10" cy="6.5" r="3.4" /><path d="M4.2 15.3c0-2.2 2.6-3.3 5.8-3.3s5.8 1.1 5.8 3.3-2.6 2.4-5.8 2.4-5.8-.2-5.8-2.4Z" /></svg>;
+
 export const Avatar = forwardRef<HTMLSpanElement, AvatarProps>(function Avatar(
-  { name, src, size = "md", square = false, brand = false, color, status, statusLabels, className, ...rest },
+  { name: nameProp, src, icon, size = "md", square = false, brand = false, color, status, statusLabels, className, ...rest },
   ref,
 ) {
+  const name = (nameProp ?? "").trim();
   const [failed, setFailed] = useState(false);
   const showImage = src && !failed;
   const tone = color === "auto" ? autoTone(name) : color ?? (brand ? "brand" : "neutral");
   const M = useMessages({ avatar: faAvatar, common: faCommon });
   const statusText = status ? (statusLabels?.[status] ?? M.avatar[status]) : undefined;
+  const label = name || M.avatar.unknown;
   return (
     <span
       ref={ref}
       role="img"
-      aria-label={statusText ? `${name}${M.common.list}${statusText}` : name}
+      aria-label={statusText ? `${label}${M.common.list}${statusText}` : label}
       data-tone={tone}
       className={cx("k-avatar", size !== "md" && `k-avatar--${size}`, square && "k-avatar--square", tone !== "neutral" && `k-avatar--${tone}`, className)}
       {...rest}
     >
       {showImage ? (
         <img className="k-avatar__image" src={src} alt="" onError={() => setFailed(true)} />
+      ) : !name ? (
+        <span className="k-avatar__icon" aria-hidden="true">{icon ?? <Person />}</span>
       ) : (
         <span aria-hidden="true">{initials(name, size === "xs" || size === "sm" ? 1 : 2)}</span>
       )}

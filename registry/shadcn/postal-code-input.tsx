@@ -30,8 +30,8 @@ function PostalCodeInput({ value, defaultValue, onValueChange, digits, ref, ...p
   return (
     <Input
       placeholder={digits === "latin" ? "00000-00000" : "۰۰۰۰۰-۰۰۰۰۰"}
-      aria-invalid={invalid || props["aria-invalid"] || undefined}
       {...props}
+      aria-invalid={invalid || props["aria-invalid"] || undefined}
       {...field.inputProps}
       autoComplete="postal-code"
       ref={mergeRefs(ref, field.inputProps.ref)}

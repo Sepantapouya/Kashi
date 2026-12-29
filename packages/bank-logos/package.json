@@ -1,6 +1,6 @@
 {
   "name": "@kashi-ui/bank-logos",
-  "version": "2.45.1",
+  "version": "2.46.1",
   "description": "لوگوی SVG بانک‌های ایران برای کاشی",
   "type": "module",
   "main": "./dist/index.js",

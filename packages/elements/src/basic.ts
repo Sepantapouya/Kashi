@@ -64,7 +64,7 @@ export class KashiInput extends HTMLBase {
     const control = this.multiline
       ? `<textarea id="${id}" class="k-input__control" rows="${Number(this.getAttribute("rows")) || 4}"${attrs}${flags}></textarea>`
       : `<input id="${id}" class="k-input__control" type="${esc(type === "password" && this.revealed ? "text" : type)}"${attrs}${flags}${code && !this.hasAttribute("spellcheck") ? ' spellcheck="false" autocapitalize="off" autocorrect="off"' : ""}${code && !this.hasAttribute("autocomplete") ? ' autocomplete="off"' : ""}${!code && !this.hasAttribute("autocomplete") && INFER[type] ? ` autocomplete="${INFER[type]}"` : ""}>`;
-    const box = `<div class="k-input${code ? " k-input--code" : ""}${this.multiline ? " k-input--textarea" : ""}${bool(this, "autoresize") ? " k-input--autoresize" : ""}${size === "sm" || size === "lg" ? ` k-input--${size}` : ""}" data-size="${size ?? "md"}"${disabled ? ' data-state="disabled"' : ""}>${control}<span class="k-input__end"></span></div>`;
+    const box = `<div class="k-input${code ? " k-input--code" : ""}${this.multiline ? " k-input--textarea" : ""}${bool(this, "autoresize") ? " k-input--autoresize" : ""}${size === "sm" || size === "lg" ? ` k-input--${size}` : ""}" data-size="${esc(size ?? "md")}"${disabled ? ' data-state="disabled"' : ""}>${control}<span class="k-input__end"></span></div>`;
     const optional = this.getAttribute("optional");
     this.querySelector(":scope > .k-field")?.remove();
     this.insertAdjacentHTML("afterbegin", fieldHTML({ id, label, required: this.hasAttribute("required"), optional: optional === null ? null : optional || msg().common.optional, control: box }));

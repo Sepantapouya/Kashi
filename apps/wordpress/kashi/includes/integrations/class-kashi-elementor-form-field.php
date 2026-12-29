@@ -97,11 +97,7 @@ class Kashi_Elementor_Form_Field extends Field_Base {
 	 * @param object $ajax_handler Ajax handler.
 	 */
 	public function validation( $field, $record, $ajax_handler ) {
-		$value = Kashi_Fields::normalize( $this->kashi_kind, isset( $field['value'] ) ? $field['value'] : '' );
-		if ( '' === $value ) {
-			return;
-		}
-		$check = Kashi_Fields::check( $this->kashi_kind, $value );
+		$check = Kashi_Fields::check_raw( $this->kashi_kind, isset( $field['value'] ) ? $field['value'] : '' );
 		if ( true !== $check ) {
 			$ajax_handler->add_error( $field['id'], $check );
 		}

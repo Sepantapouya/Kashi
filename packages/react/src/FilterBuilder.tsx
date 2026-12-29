@@ -1,6 +1,6 @@
 "use client";
 
-import { arr } from "./utils.js";
+import { arr, useFormReset } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   coerceRuleValue, createFilterRule, describeFilter, emptyFilter, faCommon, faFilter, faMoney, filterId, fromISODate, isFilterGroup, normalizeFilter, operatorArity,
@@ -72,6 +72,7 @@ export function FilterBuilder({
   const [announce, setAnnounce] = useState("");
   const focusNext = useRef<string | null>(null);
   const root = useRef<HTMLDivElement>(null);
+  useFormReset(root, () => setInner(inner));
 
   useEffect(() => {
     const target = focusNext.current;

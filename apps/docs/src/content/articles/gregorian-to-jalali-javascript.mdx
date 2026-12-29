@@ -1,0 +1,78 @@
+---
+title: "تبدیل تاریخ میلادی به شمسی در جاوااسکریپت و برعکس"
+seoTitle: "تبدیل تاریخ میلادی به شمسی در جاوااسکریپت"
+description: "تبدیل میلادی به شمسی با Intl و بدون کتابخانه، تبدیل شمسی به میلادی، سال کبیسه، طول ماه‌ها و خطای یک روز عقب افتادن، با نمونه کد کوتاه."
+date: 2026-12-29
+category: "توسعه"
+tags: ["تاریخ شمسی", "جاوااسکریپت", "Intl", "تقویم جلالی"]
+coverAlt: "کاشی‌های آبی با آیکون تقویم و فلش جابه‌جایی، نماد تبدیل تاریخ میلادی و شمسی"
+coverIcons: ["calendar", "swap", "code"]
+related: ["jalali-date-nextjs", "jalali-date-picker-react", "iran-holidays-javascript"]
+---
+
+**پاسخ کوتاه:** برای نمایش، خود جاوااسکریپت کافی است و کتابخانه لازم ندارید:
+
+```js
+const date = new Date(2026, 2, 21); // ۲۱ مارس؛ ماه از صفر شمرده می‌شود
+
+date.toLocaleDateString("fa-IR");                        // «۱۴۰۵/۱/۱»
+date.toLocaleDateString("fa-IR", { dateStyle: "long" }); // «۱ فروردین ۱۴۰۵»
+date.toLocaleDateString("fa-IR-u-nu-latn");              // "1405/1/1"
+```
+
+برای تبدیل شمسی به میلادی، `Intl` راهی ندارد و به یک تابع آماده نیاز دارید.
+
+## هر دو جهت با کتابخانه
+
+```bash
+npm i @kashi-ui/persian
+```
+
+```js
+import { toJalali, toGregorian, formatJalali, parseJalali, toISODate } from "@kashi-ui/persian";
+
+toJalali(new Date(2026, 2, 21));     // { jy: 1405, jm: 1, jd: 1 }
+toGregorian(1405, 1, 1);             // Date: ۲۱ مارس ۲۰۲۶
+
+formatJalali(new Date(2026, 2, 21)); // «۱۴۰۵/۰۱/۰۱»
+
+toISODate(parseJalali("۱۴۰۵/۱/۱")); // "2026-03-21"؛ آمادهٔ فرستادن به سرور
+parseJalali("1405/12/30");           // null؛ ۱۴۰۵ کبیسه نیست
+```
+
+ماه در `toJalali` و `toGregorian` از ۱ شمرده می‌شود، برخلاف `Date` که از صفر شروع می‌کند.
+
+<Figure n={1} alt="جدول تبدیل سه تاریخ شمسی به میلادی: ۱ فروردین ۱۴۰۵، ۳۱ شهریور ۱۴۰۵ و ۲۹ اسفند ۱۴۰۵" caption="چند تاریخ برای امتحان کردن تابع خودتان." />
+
+## خطای یک روز عقب افتادن
+
+```js
+new Date(2026, 2, 21).toISOString().slice(0, 10); // "2026-03-20" در ایران؛ غلط
+toISODate(new Date(2026, 2, 21));                 // "2026-03-21"
+```
+
+`toISOString` زمان را به UTC می‌برد و نیمه‌شب تهران در UTC هنوز روز قبل است. برای تاریخ بدون ساعت از `toISODate` استفاده کنید. اگر کدتان روی سرور اجرا می‌شود، [تاریخ شمسی در Next.js](/articles/jalali-date-nextjs/) را هم بخوانید.
+
+## طول ماه و سال کبیسه
+
+شش ماه اول ۳۱ روز، پنج ماه بعد ۳۰ روز و اسفند ۲۹ روز است. در سال کبیسه اسفند ۳۰ روز می‌شود:
+
+```js
+import { isLeapJalaliYear, jalaliMonthLength } from "@kashi-ui/persian";
+
+isLeapJalaliYear(1403);      // true
+jalaliMonthLength(1403, 12); // 30
+jalaliMonthLength(1405, 12); // 29
+```
+
+کبیسه را با «هر چهار سال» حساب نکنید؛ گاهی فاصله پنج سال است. مثلاً بعد از ۱۴۰۳، سال کبیسهٔ بعدی ۱۴۰۸ است، نه ۱۴۰۷.
+
+<Figure n={2} alt="طول ماه‌های شمسی: شش ماه ۳۱ روزه، پنج ماه ۳۰ روزه و اسفند ۲۹ یا ۳۰ روزه" caption="طول ماه‌ها در تقویم شمسی." />
+
+## کدام را انتخاب کنیم؟
+
+- **فقط نمایش:** `toLocaleDateString("fa-IR")`.
+- **گرفتن تاریخ از کاربر، یا محاسبه روی ماه و سال شمسی:** تابع‌های بالا.
+- **فرم در React:** [DatePicker شمسی](/docs/persian/date-picker/) که همهٔ این‌ها را در خودش دارد.
+
+فهرست کامل تابع‌های تاریخ در [ابزارهای فارسی](/docs/persian/utilities/) است.

@@ -3,6 +3,7 @@
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode, type TextareaHTMLAttributes } from "react";
 import { faMention, persianFilter } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
+import { useFormReset } from "./utils.js";
 import { describedBy, Field } from "./Field.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 
@@ -48,6 +49,19 @@ interface Query {
   text: string;
 }
 
+/** اشاره‌هایی که هنوز در متن هستند؛ «@علی» داخل «@علیرضا» حساب نمی‌شود */
+function aliveMentions(text: string, list: Mention[], trigger: string): Mention[] {
+  const left = new Set<Mention>();
+  let rest = text;
+  for (const m of [...list].sort((a, b) => b.label.length - a.label.length)) {
+    const tag = `${trigger}${m.label}`;
+    if (!rest.includes(tag)) continue;
+    left.add(m);
+    rest = rest.split(tag).join("\n");
+  }
+  return list.filter((m) => left.has(m));
+}
+
 /**
  * ورودی متن با اشاره (@) برای نظرها و گفتگو: با نوشتن @ فهرست افراد باز می‌شود و جستجوی فارسی دارد
  * (ي/ی، نیم‌فاصله، فینگلیش و چیدمان اشتباه صفحه‌کلید). الگوی combobox با aria-activedescendant:
@@ -70,9 +84,10 @@ export function MentionInput({
   const [loading, setLoading] = useState(false);
   const [active, setActive] = useState(0);
   const area = useRef<HTMLTextAreaElement>(null);
+  useFormReset(area, () => { setInner(inner); setPicked([]); setQuery(null); });
   const caretAfter = useRef<number | null>(null);
 
-  const alive = (text: string, list: Mention[]) => list.filter((m) => text.includes(`${trigger}${m.label}`));
+  const alive = (text: string, list: Mention[]) => aliveMentions(text, list, trigger);
 
   const emit = (text: string, list: Mention[]) => {
     const kept = alive(text, list);

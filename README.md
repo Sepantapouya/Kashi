@@ -19,29 +19,39 @@ RTL از روز اول، تم تیره و روشن، دسترس‌پذیر (WCAG
   <a href="https://kashi.sepantapouya.com/docs/figma/">فیگما</a> ·
   <a href="https://kashi.sepantapouya.com/academy/">آکادمی</a> ·
   <a href="https://t.me/kashidesign">تلگرام</a> ·
-  <a href="#english">English</a>
+  <a href="README.en.md"><b>English</b></a>
 </p>
 
 <p align="center">
   <a href="https://github.com/Sepantapouya/Kashi/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Sepantapouya/Kashi/actions/workflows/ci.yml/badge.svg"></a>
   <a href="https://www.npmjs.com/package/@kashi-ui/react"><img alt="npm" src="https://img.shields.io/npm/v/@kashi-ui/react?color=0b8077&label=npm"></a>
   <a href="https://www.npmjs.com/package/@kashi-ui/react"><img alt="npm downloads" src="https://img.shields.io/npm/dm/@kashi-ui/react?label=downloads%2Fmonth&color=3d5ef8&cacheSeconds=3600"></a>
-  <a href="https://github.com/Sepantapouya/Kashi/stargazers"><img alt="Stars" src="https://img.shields.io/github/stars/Sepantapouya/Kashi?style=flat&logo=github&label=stars&color=0b8077&cacheSeconds=3600"></a>
+  <a href="https://github.com/Sepantapouya/Kashi"><img alt="Stars" src="https://img.shields.io/github/stars/Sepantapouya/Kashi?style=flat&logo=github&label=stars&color=0b8077&cacheSeconds=3600"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-0b8077"></a>
   <a href="https://t.me/kashidesign"><img alt="Telegram" src="https://img.shields.io/badge/Telegram-@kashidesign-26A5E4?logo=telegram&logoColor=white"></a>
 </p>
 
 کاشی برای محصول فارسی ساخته شده، نه یک رابط انگلیسی که فقط راست‌به‌چپ شده باشد. جزئیاتی که هر تیم ایرانی معمولاً خودش از صفر می‌سازد، اینجا آماده و تست‌شده است: تاریخ و ساعت شمسی با تعطیلات رسمی، کد ملی و شناسهٔ ملی، شماره کارت با لوگوی بانک، شبا، پلاک خودرو، کد پستی، شناسهٔ صیادی چک، کد اقتصادی و شمارهٔ مالیاتی مودیان، فرم نشانی با استان و شهر، و نقشهٔ ایران.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/assets/demo-fa-dark.gif">
+    <source media="(prefers-color-scheme: light)" srcset=".github/assets/demo-fa-light.gif">
+    <img alt="کاشی در عمل: فیلد کارت بانک را می‌شناسد و مبلغ را به حروف می‌نویسد، تقویم شمسی با کیبورد کار می‌کند و استان‌ها روی نقشهٔ ایران انتخاب می‌شوند" src=".github/assets/demo-fa-light.gif" width="880">
+  </picture>
+</p>
+
 <table>
 <tr>
-<td align="center"><b>۱۳۹</b><br>کامپوننت در کیت فیگما</td>
+<td align="center"><b>۱۵۶</b><br>کامپوننت در کیت فیگما</td>
 <td align="center"><b>۵۰</b><br>لوگوی بانک و درگاه</td>
 <td align="center"><b>۱۵٬۰۰۰</b><br>آیکون در شش سبک</td>
-<td align="center"><b>۱۵۵</b><br>وب کامپوننت با نسخهٔ Vue و Svelte</td>
-<td align="center"><b>+۱۰۰</b><br>کامپوننت React</td>
+<td align="center"><b>۱۷۳</b><br>وب کامپوننت با نسخهٔ Vue و Svelte</td>
+<td align="center"><b>+۱۵۰</b><br>کامپوننت React</td>
 </tr>
 </table>
+
+کاشی به کارتان آمد؟ با یک [ستاره](https://github.com/Sepantapouya/Kashi) کمک کنید بقیه هم پیدایش کنند.
 
 **فهرست:** [شروع سریع](#start) · [پکیج‌ها](#packages) · [کامپوننت‌ها](#components) · [ابزارهای فارسی](#persian) · [تم و سفارشی‌سازی](#theming) · [فیگما](#figma) · [هوش مصنوعی](#ai) · [کیفیت و پایداری](#quality) · [یادگیری](#learn) · [توسعه](#develop) · [مشارکت](#contributing)
 
@@ -203,8 +213,8 @@ suggestBrand("#facc15");                  // "#c29500"
 
 پلاگین **Kashi UI Kit** کل دیزاین‌سیستم را از روی همین کد در فیگما می‌سازد، پس طرح و کد همیشه یکی‌اند:
 
-- **۱۳۹ کامپوننت با ۱۰۵۷ variant**، هر کدام در صفحهٔ خودش و با پیوند به صفحهٔ مستندات، شامل کامپوننت‌های فارسی و لوگوی بانک‌ها
-- **۲۸۷ متغیر (Variable)** برای تم تیره و روشن، گردی، تراکم، فونت و سایه؛ بدون Style
+- **۱۵۶ کامپوننت با ۱۲۰۲ variant**، هر کدام در صفحهٔ خودش و با پیوند به صفحهٔ مستندات، شامل کامپوننت‌های فارسی و لوگوی بانک‌ها
+- **۳۴۸ متغیر (Variable)** برای تم تیره و روشن، گردی، تراکم، فونت و سایه؛ بدون Style
 - به‌روزرسانی درجا با هر نسخهٔ تازه؛ تست خودکار اندازه‌ها، رنگ‌ها و فاصله‌ها را با CSS واقعی سایت مقایسه می‌کند
 - پلاگین جدای **Kashi Icons** برای جست‌وجوی فارسی و انگلیسی ۱۵٬۰۰۰ آیکون کاشی، حتی در فایل‌هایی که کیت را ندارند
 
@@ -273,23 +283,4 @@ npm run test:visual      # تست تصویری (پس از npm run docs:build)
 <a id="english"></a>
 ## English
 
-Kashi (کاشی) is an open-source design system built for Persian products from the start, not an English interface flipped to right-to-left. Its Persian-first components cover the details that ordinary UI kits leave to each product team: Jalali dates and times with official holidays, national IDs, bank cards with bank logos, IBANs, licence plates, postal codes, cheque (Sayad) IDs, tax IDs, Iranian addresses and an Iran map.
-
-It ships React components, 115 framework-free Web Components with Vue 3 and Svelte 5 bindings, a shadcn registry (`@kashi`), pure-CSS styles, design tokens with a contrast-checking theme builder, a Tailwind preset, the Kashi typeface, 15,000 icons, a code-generated Figma kit and an MCP server for AI assistants. Kashi targets WCAG 2.2 AA and includes an English locale for all built-in strings. `@kashi-ui/eslint-plugin` and `@kashi-ui/stylelint-plugin` lint Persian text and right-to-left CSS in any project, with autofix.
-
-```bash
-npm i @kashi-ui/react @kashi-ui/css
-```
-
-```tsx
-import "@kashi-ui/css";
-import { DatePicker, KashiProvider } from "@kashi-ui/react";
-
-<KashiProvider locale="en">
-  <DatePicker label="Start date" />
-</KashiProvider>
-```
-
-`locale="en"` switches Kashi's built-in strings, digits and month names to English; for a left-to-right page, also set `dir="ltr"` on `<html>`. Vue: `npm i @kashi-ui/vue` · Svelte: `npm i @kashi-ui/svelte` · shadcn: `npx shadcn@latest add @kashi/date-picker`
-
-[English docs](https://kashi.sepantapouya.com/en/docs/) · [Releases](https://github.com/Sepantapouya/Kashi/releases) · [Contributing](CONTRIBUTING.md) · MIT license
+Kashi is an open-source design system for Persian and right-to-left products: React components, Web Components with Vue and Svelte bindings, a shadcn registry, 15,000 icons, a Figma kit and an MCP server. **[Read the full English README](README.en.md)** or go to the [English docs](https://kashi.sepantapouya.com/en/docs/).

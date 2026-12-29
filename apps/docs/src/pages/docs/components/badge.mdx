@@ -5,7 +5,7 @@ description: برچسب کوچک برای وضعیت، دسته‌بندی یا 
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { BadgeVariants } from "../../../components/demos-variants";
+import { BadgeCountDemo, BadgeVariants } from "../../../components/demos-variants";
 import { BadgeExtrasDemo } from "../../../components/demos";
 import Vars from "../../../components/Vars.astro";
 import { Badge } from "@kashi-ui/react";
@@ -89,8 +89,24 @@ import { Badge } from "@kashi-ui/react";
   ["pulse", "boolean", "false", "نقطهٔ تپنده برای وضعیت زنده"],
 ]} />
 
+## شمارنده
+
+`count` عدد را با رقم‌های زبان صفحه می‌نویسد و بیشتر از `max` را به شکل «۹۹+». متن نشان اختیاری است و پیش از عدد می‌آید.
+
+<Demo html={false} code={`<Badge tone="error" variant="solid" size="sm" count={120} aria-label="۱۲۰ پیام خوانده‌نشده" />
+<Badge tone="brand" count={7}>پیام تازه</Badge>
+<Badge count={1284} max={999}>سفارش</Badge>`}>
+  <BadgeCountDemo />
+</Demo>
+
+<Props caption="ویژگی‌های شمارنده" rows={[
+  ["count", "number", "", "عدد شمارنده"],
+  ["max", "number", "99", "بزرگ‌ترین عددی که کامل نوشته می‌شود"],
+]} />
+
 ## دسترس‌پذیری
 
 - همهٔ ترکیب‌های رنگ متن و پس‌زمینه کنتراست حداقل ۴٫۵ به ۱ دارند.
 - رنگ نباید تنها حامل معنا باشد؛ متن نشان باید به‌تنهایی وضعیت را برساند.
 - اگر عدد نشان (مثلاً تعداد پیام‌ها) تغییر می‌کند، تغییر را با یک ناحیهٔ `aria-live` اعلام کنید.
+- شمارندهٔ بی‌متن را با متن کنارش یا `aria-label` معنا کنید؛ «۹۹+» به‌تنهایی نمی‌گوید چه چیزی شمرده شده است.

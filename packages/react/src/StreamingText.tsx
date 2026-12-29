@@ -41,18 +41,25 @@ export function StreamingText({ text, streaming = false, speed, onDone, cursor =
   const done = useRef(onDone);
   done.current = onDone;
 
+  // پیام تازه (نه ادامهٔ همان متن) از کلمهٔ اول نوشته می‌شود
+  const [before, setBefore] = useState(text ?? "");
+  if ((text ?? "") !== before) {
+    setBefore(text ?? "");
+    if (speed && !reduced() && !(text ?? "").startsWith(before)) setShown(0);
+  }
   useEffect(() => {
     if (!speed || reduced()) {
       setShown(all.length);
       return;
     }
     if (shown >= all.length) {
-      done.current?.();
+      // رسیدن به ته متنِ نیمه‌کاره (پاسخ زنده) یا متن خالی، پایان نیست
+      if (all.length && !streaming) done.current?.();
       return;
     }
     const t = setTimeout(() => setShown((n) => n + 1), 1000 / speed);
     return () => clearTimeout(t);
-  }, [speed, shown, all.length]);
+  }, [speed, shown, all.length, streaming]);
 
   const animated = !!speed && !reduced();
   const count = animated ? Math.min(shown, all.length) : all.length;

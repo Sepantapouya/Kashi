@@ -66,11 +66,14 @@ export function Dialog({
       className={cx("k-dialog", size !== "md" && `k-dialog--${size}`, placement !== "center" && `k-dialog--${placement}`, tone === "danger" && "k-dialog--danger", className)}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-desc` : undefined}
-      onClose={() => {
+      onClose={(e) => {
+        // close و cancel فرزندها (پنجرهٔ تودرتو، لغو انتخاب فایل) هم در React بالا می‌آیند
+        if (e.target !== e.currentTarget) return;
         if (open) onOpenChange(false);
         restoreFocus();
       }}
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         // Esc: بستن از طریق state تا والد همگام بماند
         e.preventDefault();
         onOpenChange(false);

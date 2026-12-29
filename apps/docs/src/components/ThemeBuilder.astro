@@ -270,7 +270,11 @@ const fa = (s: string) => toFaDigits(s).replace(".", "٫");
   const setBrand = (c: string) => { brand.value = hex.value = c; render(); };
   brand.addEventListener("input", () => { hex.value = brand.value; render(); });
   hex.addEventListener("change", () => {
-    if (/^#[0-9a-f]{6}$/i.test(hex.value)) setBrand(hex.value.toLowerCase());
+    // «0fa89b» و «#0fa» هم رنگ‌اند؛ متن ناخوانا به رنگ فعلی برمی‌گردد تا فیلد و پیش‌نمایش یکی بمانند
+    let c = hex.value.trim().toLowerCase().replace(/^#?/, "#");
+    if (/^#[0-9a-f]{3}$/.test(c)) c = c.replace(/[0-9a-f]/g, "$&$&");
+    if (/^#[0-9a-f]{6}$/.test(c)) setBrand(c);
+    else hex.value = brand.value;
   });
   radius.addEventListener("input", render);
   density.addEventListener("input", render);

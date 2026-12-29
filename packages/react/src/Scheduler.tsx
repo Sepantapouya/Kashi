@@ -54,6 +54,12 @@ const day0 = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
 const addDays = (d: Date, n: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
 const same = (a: Date, b: Date) => day0(a).getTime() === day0(b).getTime();
 const mins = (d: Date) => d.getHours() * 60 + d.getMinutes();
+// بخشی از رویداد که در روز d است، به دقیقه؛ رویدادی که از نیمه‌شب می‌گذرد در هر دو روز دیده می‌شود
+const clip = (e: { start: Date; end: Date }, d: Date): [number, number] | null => {
+  const next = addDays(d, 1);
+  if (e.start >= next || (e.end <= d && !same(e.start, d))) return null;
+  return [e.start < d ? 0 : mins(e.start), e.end >= next ? 24 * 60 : mins(e.end)];
+};
 const svg = (d: string) => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={d} /></svg>;
 
 /** ستون‌بندی رویدادهای هم‌پوشان یک روز تا کنار هم بنشینند */
@@ -101,6 +107,7 @@ function SchedulerView({
   // ساعت‌ها در یک شبانه‌روزند؛ عدد خراب به پیش‌فرض برمی‌گردد
   startHour = Number.isFinite(startHour) ? Math.min(23, Math.max(0, startHour)) : 8;
   endHour = Number.isFinite(endHour) ? Math.min(24, Math.max(startHour + 1, endHour)) : Math.max(20, startHour + 1);
+  step = Number.isFinite(step) ? Math.max(5, step) : 30;
   const H = headingTag(headingLevel, 2);
   const M = useMessages({ common: faCommon, scheduler: faScheduler });
   const { locale, digits, weekdays, weekdaysShort, months, n } = useKashiLocale();
@@ -210,7 +217,7 @@ function SchedulerView({
           </div>
           <div ref={grid} className="k-sched__body" role="group" aria-label={S.label} onKeyDown={onGridKey}>
             {days.map((d, di) => {
-              const list = events.filter((e) => same(e.start, d) && mins(e.end) > startHour * 60 && mins(e.start) < endHour * 60);
+              const list = events.filter((e) => { const c = clip(e, d); return !!c && c[1] > startHour * 60 && c[0] < endHour * 60; });
               const pos = layout(list);
               const isToday = same(d, now);
               const nowMin = mins(now) - startHour * 60;
@@ -231,8 +238,9 @@ function SchedulerView({
                   ))}
                   {list.map((e) => {
                     const p = pos.get(e.id)!;
-                    const top = Math.max(0, mins(e.start) - startHour * 60);
-                    const end = Math.min(total, mins(e.end) - startHour * 60);
+                    const [from, to] = clip(e, d)!;
+                    const top = Math.max(0, from - startHour * 60);
+                    const end = Math.min(total, to - startHour * 60);
                     const range = `${t(mins(e.start))} – ${t(mins(e.end))}`;
                     return (
                       <button

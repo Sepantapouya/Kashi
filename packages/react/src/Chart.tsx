@@ -79,7 +79,7 @@ function DataTable({ caption, labels, series, format }: { caption: string; label
       <table>
         <caption>{caption}</caption>
         <thead><tr><th scope="col">{M.chart.period}</th>{series.map((s) => <th key={s.name} scope="col">{s.name}</th>)}</tr></thead>
-        <tbody>{labels.map((l, i) => <tr key={l}><th scope="row">{l}</th>{series.map((s) => <td key={s.name}>{s.values[i] === undefined ? "—" : format(s.values[i])}</td>)}</tr>)}</tbody>
+        <tbody>{labels.map((l, i) => <tr key={i}><th scope="row">{l}</th>{series.map((s) => <td key={s.name}>{s.values[i] === undefined ? "—" : format(s.values[i])}</td>)}</tr>)}</tbody>
       </table>
     </div>
   );
@@ -153,7 +153,8 @@ export function BarChart({ title, data: dataProp, series: seriesProp, labels, fo
     stacked ? `${cats[i]}: ${stacked.map((s) => `${s.name ?? ""} ${format!(s.values[i] ?? 0)}`.trim()).join(M.common.list)}${M.common.list}${M.common.total} ${format!(totals[i])}` : `${cats[i]}: ${format(totals[i])}`;
   const box = useRef<HTMLDivElement>(null);
   const bars = useRef<HTMLDivElement>(null);
-  const [tip, setTip] = useState<Tip>(null);
+  const [hover, setTip] = useState<Tip>(null);
+  const tip = hover && hover.i < cats.length ? hover : null; // داده شاید وسط hover کوتاه‌تر شود
   const [labelStep, setLabelStep] = useState(1);
   const show = (e: { currentTarget: HTMLElement }, i: number) => setTip(tipAt(e.currentTarget, box.current, i, e.currentTarget.querySelector<HTMLElement>(".k-bars__bar, .k-bars__stack")));
   const catsKey = cats.join("\u0000");
@@ -248,7 +249,8 @@ export function BarList({ title, data: dataProp, format, className, loading, emp
   const total = data.reduce((n, d) => n + d.value, 0) || 1;
   const share = (v: number) => T.pct(v, total);
   const box = useRef<HTMLOListElement>(null);
-  const [tip, setTip] = useState<Tip>(null);
+  const [hover, setTip] = useState<Tip>(null);
+  const tip = hover && hover.i < data.length ? hover : null; // داده شاید وسط hover کوتاه‌تر شود
   if (loading || !data?.length) return <ChartPlaceholder title={title} loading={loading} emptyMessage={emptyMessage} className={className} />;
   return (
     <figure className={cx("k-chart", className)} aria-labelledby={`${id}-t`} style={{ margin: 0 }}>
@@ -302,7 +304,8 @@ export function ProportionBar({ title, data: dataProp, percent = true, format, c
   const pct = (v: number) => T.pct(v, total);
   const color = (i: number) => ({ "--_c": chartColor(i) }) as CSSProperties;
   const box = useRef<HTMLDivElement>(null);
-  const [tip, setTip] = useState<Tip>(null);
+  const [hover, setTip] = useState<Tip>(null);
+  const tip = hover && hover.i < parts.length ? hover : null; // داده شاید وسط hover کوتاه‌تر شود
   if (loading || !data?.length) return <ChartPlaceholder title={title} loading={loading} emptyMessage={emptyMessage} className={className} />;
   return (
     <figure className={cx("k-chart", className)} aria-labelledby={`${id}-t`} style={{ margin: 0 }}>
@@ -378,7 +381,8 @@ export function PieChart({ title, data: dataProp, variant = "donut", format, tot
   const R = 50, r = donut ? 40 : 25, w = donut ? 16 : 50;
   const C = 2 * Math.PI * r;
   const gap = parts.length > 1 ? (donut ? 1.6 : 0.8) : 0;
-  const [active, setActive] = useState<number | null>(null);
+  const [hover, setActive] = useState<number | null>(null);
+  const active = hover !== null && hover < parts.length ? hover : null;
   const box = useRef<HTMLDivElement>(null);
   let acc = 0;
   const arcs = parts.map((d) => {
@@ -507,8 +511,10 @@ export function LineChart({ title, labels: labelsProp, series: seriesProp, forma
   format ??= T.fmt;
   const id = useId();
   const plot = useRef<HTMLDivElement>(null);
+  const blank = !!loading || !labels.length || !series.length;
   const [size, setSize] = useState({ w: 600, h: 220, rtl: true });
-  const [active, setActive] = useState<number | null>(null);
+  const [hover, setActive] = useState<number | null>(null);
+  const active = hover !== null && hover < labels.length ? hover : null;
   // سری می‌تواند از برچسب‌ها کوتاه‌تر باشد (ماه جاری هنوز نیامده) یا بلندتر؛ نقطهٔ بی‌برچسب رسم نمی‌شود
   const shown = cleanSeries((series ?? []).slice(0, 4)).map((s) => ({ ...s, values: s.values.slice(0, labels?.length ?? 0) }));
 
@@ -521,7 +527,8 @@ export function LineChart({ title, labels: labelsProp, series: seriesProp, forma
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+    // پس از loading یا خالی بودن، ناحیهٔ نمودار تازه ساخته می‌شود
+  }, [blank]);
 
   const pad = { top: 12, bottom: 24, start: 52, end: shown.length > 1 ? 64 : 16 };
   const max = Math.max(0, ...shown.flatMap((s) => s.values));
@@ -559,14 +566,14 @@ export function LineChart({ title, labels: labelsProp, series: seriesProp, forma
     const next = { ArrowLeft: size.rtl ? 1 : -1, ArrowRight: size.rtl ? -1 : 1 }[e.key];
     if (next) {
       e.preventDefault();
-      setActive((a) => Math.min(labels.length - 1, Math.max(0, (a ?? (next > 0 ? -1 : labels.length)) + next)));
+      setActive(Math.min(labels.length - 1, Math.max(0, (active ?? (next > 0 ? -1 : labels.length)) + next)));
     } else if (e.key === "Home") setActive(0);
     else if (e.key === "End") setActive(labels.length - 1);
     else if (e.key === "Escape") setActive(null);
   };
 
   const step = Math.max(1, Math.ceil(labels.length / Math.max(2, Math.floor(innerW / 64))));
-  if (loading || !labels?.length || !series?.length) return <ChartPlaceholder title={title} loading={loading} emptyMessage={emptyMessage} className={className} />;
+  if (blank) return <ChartPlaceholder title={title} loading={loading} emptyMessage={emptyMessage} className={className} />;
   return (
     <figure className={cx("k-chart", className)} aria-labelledby={`${id}-t`} style={{ margin: 0, ...(height ? ({ "--k-chart-height": height } as CSSProperties) : {}) }}>
       <figcaption className="k-chart__head">
@@ -594,7 +601,7 @@ export function LineChart({ title, labels: labelsProp, series: seriesProp, forma
             {ticks.map((t) => <line key={t} x1={pad.start - (size.rtl ? 0 : 0)} x2={size.w - pad.end} y1={y(t)} y2={y(t)} transform={size.rtl ? `translate(${pad.end - pad.start} 0)` : undefined} />)}
           </g>
           {ticks.map((t) => <text key={t} className="k-chart__tick" x={tickX} y={y(t) + 4} textAnchor={anchor}>{T.compact(t)}</text>)}
-          {labels.map((l, i) => (i % step === 0 || i === labels.length - 1) && <text key={l} className="k-chart__tick" x={x(i)} y={size.h - 6} textAnchor="middle">{l}</text>)}
+          {labels.map((l, i) => (i % step === 0 || i === labels.length - 1) && <text key={i} className="k-chart__tick" x={x(i)} y={size.h - 6} textAnchor="middle">{l}</text>)}
           <defs>
             <linearGradient id={`${id}-fade`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0" style={{ stopColor: "var(--k-chart-1)", stopOpacity: 0.28 }} />

@@ -2,7 +2,7 @@ import {
   diffHunks, diffLines, diffStats, EMOJI_CATEGORIES, emojiList, formatJalali, fromISODate, getIranHoliday, jalaliMonthLength, jalaliWeekday,
   persianFilter, searchEmoji, toGregorian, toISODate, toJalali, type EmojiCategory, type EmojiItem,
 } from "@kashi-ui/persian";
-import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, num, uid } from "./base.js";
+import { afterParse, bool, calendarNames, define, digitsOf, emit, esc, fieldHTML, HTMLBase, ICONS, lang, msg, num, uid, hostClass } from "./base.js";
 import { jsonAttr, templateNodes, toList } from "./parts.js";
 
 // ---------- Mention ----------
@@ -66,7 +66,16 @@ export class KashiMentionInput extends HTMLBase {
     else this.initial = v;
   }
   get mentions() {
-    return this.picked.filter((m) => this.value.includes(`${this.trigger}${m.label}`));
+    // «@علی» داخل «@علیرضا» حساب نمی‌شود: برچسب‌های بلندتر اول از متن برداشته می‌شوند
+    let rest = this.value;
+    const left = new Set<unknown>();
+    for (const m of [...this.picked].sort((a, b) => b.label.length - a.label.length)) {
+      const tag = `${this.trigger}${m.label}`;
+      if (!rest.includes(tag)) continue;
+      left.add(m);
+      rest = rest.split(tag).join("\n");
+    }
+    return this.picked.filter((m) => left.has(m));
   }
   private get trigger() {
     return this.getAttribute("trigger") || "@";
@@ -130,7 +139,11 @@ export class KashiMentionInput extends HTMLBase {
           if (this.query?.text !== q) return;
           this.results = r.slice(0, 8);
           this.paint(false);
-        }, () => this.paint(false));
+        }, () => {
+          if (this.query?.text !== q) return;
+          this.results = [];
+          this.paint(false);
+        });
       }, 200);
     }
   }
@@ -238,7 +251,7 @@ export class KashiEmojiPicker extends HTMLBase {
     const E = msg().emoji;
     const cats = this.cats();
     const all = this.items.filter((e) => cats.includes(e.category));
-    this.className = "k-emoji" + (this.hasAttribute("inline") ? " k-emoji--inline" : "");
+    hostClass(this, "k-emoji" + (this.hasAttribute("inline") ? " k-emoji--inline" : ""));
     this.setAttribute("role", "group");
     this.setAttribute("aria-label", E.label);
     const rec = this.recent();
@@ -284,8 +297,9 @@ export class KashiEmojiPicker extends HTMLBase {
     input.addEventListener("input", () => { this.query = input.value; paint(); });
     input.addEventListener("keydown", (e) => {
       const f = cells()[0];
-      if (!f || !(e.key === "ArrowDown" || (e.key === "Enter" && this.query))) return;
-      e.preventDefault();
+      if (!(e.key === "ArrowDown" || (e.key === "Enter" && this.query))) return;
+      e.preventDefault(); // Enter بی‌نتیجه هم فرم بیرونی را نمی‌فرستد
+      if (!f) return;
       if (e.key === "Enter") f.click();
       else focusCell(f);
     });
@@ -512,7 +526,7 @@ export class KashiEventCalendar extends HTMLBase {
         return s ? [{ e, s, en: parseWhen(e.end) ?? (e.allDay ? s : new Date(s.getTime() + 3_600_000)) }] : [];
       })
       .sort((a, b) => Number(!!b.e.allDay) - Number(!!a.e.allDay) || a.s.getTime() - b.s.getTime());
-    const onDay = (d: Date) => evs.filter((x) => sod(x.s) <= d && sod(x.en) >= d);
+    const onDay = (d: Date) => evs.filter((x) => sod(x.s) <= d && (x.en > d || sod(x.en).getTime() === sod(x.s).getTime() || (!!x.e.allDay && sod(x.en) >= d)));
     const fmt = (d: Date, style: "long" | "full" = "full") => formatJalali(d, { style, locale, digits });
     const when = (x: (typeof evs)[number]) => (x.e.allDay ? (sameDay(x.s, x.en) ? E.allDay : E.range(fmt(x.s, "long"), fmt(x.en, "long"))) : E.range(n(hm(x.s)), n(hm(x.en))));
     const evBtn = (x: (typeof evs)[number], tab: number, style = "") =>
@@ -555,7 +569,7 @@ export class KashiEventCalendar extends HTMLBase {
       }
       body = `<div class="k-evcal__grid" role="grid" aria-labelledby="${this.key}-title"><div class="k-evcal__weekdays" role="row">${weekdays.map((w, i) => `<div role="columnheader" class="k-evcal__weekday" aria-label="${esc(w)}"><span aria-hidden="true">${esc(weekdaysShort[i])}</span></div>`).join("")}</div>${rows.join("")}</div>`;
     }
-    this.className = "k-evcal";
+    hostClass(this, "k-evcal");
     this.dataset.view = view;
     this.innerHTML = header + body;
 

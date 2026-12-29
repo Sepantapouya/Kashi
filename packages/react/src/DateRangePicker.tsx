@@ -5,7 +5,7 @@ import { faDateRange, fiscalYearOf, fiscalYearRange, formatJalali, jalaliSeason,
 import { Calendar, type CalendarLabels, type CalendarProps } from "./Calendar.js";
 import { Field } from "./Field.js";
 import { cx } from "./cx.js";
-import { keepInView, validDate, focusLeft } from "./utils.js";
+import { keepInView, validDate, focusLeft, useFormReset } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faCommon } from "@kashi-ui/persian";
 
@@ -135,6 +135,7 @@ export function DateRangePicker({
   const [nav, setNav] = useState(0);
   const wrap = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
+  useFormReset(wrap, () => setInner(inner));
 
   const fmt = (d: Date) => formatJalali(d, { digits, locale });
   const text = current.start && current.end ? `${fmt(current.start)}${separator}${fmt(current.end)}` : null;

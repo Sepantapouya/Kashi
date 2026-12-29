@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useIsomorphicLayoutEffect, arr, radioArrows } from "./utils.js";
+import { useIsomorphicLayoutEffect, arr, radioArrows, useFormReset } from "./utils.js";
 
 export interface SegmentedOption {
   value: string;
@@ -13,11 +13,8 @@ export interface SegmentedOption {
   "aria-label"?: string;
 }
 
-export interface SegmentedControlProps {
+interface SegmentedBase {
   options: SegmentedOption[];
-  value?: string;
-  defaultValue?: string;
-  onChange?: (value: string) => void;
   /** نام گروه برای صفحه‌خوان (الزامی اگر برچسب دیداری ندارد) */
   "aria-label"?: string;
   "aria-labelledby"?: string;
@@ -36,21 +33,50 @@ export interface SegmentedControlProps {
   className?: string;
 }
 
-/** انتخاب یکی از چند گزینهٔ کوتاه، مثل «فهرست / جدول / کارت»؛ روی رادیوی بومی با پیمایش ↑↓←→ */
+export interface SegmentedControlProps extends SegmentedBase {
+  multiple?: false;
+  value?: string;
+  defaultValue?: string;
+  onChange?: (value: string) => void;
+}
+
+/** چندانتخابی: هر گزینه یک چک‌باکس مستقل است و هیچ‌کدام هم می‌تواند انتخاب نباشد */
+export interface SegmentedMultipleProps extends SegmentedBase {
+  multiple: true;
+  value?: string[];
+  /** @default [] */
+  defaultValue?: string[];
+  /** مقدارها به ترتیب گزینه‌ها */
+  onChange?: (value: string[]) => void;
+}
+
+/**
+ * انتخاب یکی از چند گزینهٔ کوتاه، مثل «فهرست / جدول / کارت»؛ روی رادیوی بومی با پیمایش ↑↓←→
+ * با multiple چند گزینه هم‌زمان، روی چک‌باکس بومی: Tab بین گزینه‌ها و Space برای روشن و خاموش.
+ */
 export function SegmentedControl({
-  options: optionsProp, value, defaultValue, onChange, name, size = "md", variant = "soft", iconOnly, block, disabled, readOnly, className,
+  options: optionsProp, multiple, value, defaultValue, onChange, name, size = "md", variant = "soft", iconOnly, block, disabled, readOnly, className,
   "aria-label": ariaLabel, "aria-labelledby": labelledBy,
-}: SegmentedControlProps) {
+}: SegmentedControlProps | SegmentedMultipleProps) {
   const options = arr(optionsProp);
   const autoName = useId();
-  const [inner, setInner] = useState(defaultValue ?? options.find((o) => !o.disabled)?.value);
+  const [inner, setInner] = useState<string | string[] | undefined>(defaultValue ?? (multiple ? [] : options.find((o) => !o.disabled)?.value));
   const current = value ?? inner;
+  const on = (v: string) => (multiple ? Array.isArray(current) && current.includes(v) : current === v);
+  const pick = (v: string) => {
+    const next = multiple ? options.filter((o) => on(o.value) !== (o.value === v)).map((o) => o.value) : v;
+    if (value === undefined) setInner(next);
+    (onChange as ((x: string | string[]) => void) | undefined)?.(next);
+  };
   // ریزتعامل: دستگیرهٔ انتخاب با تغییر گزینه می‌لغزد؛ تا اندازه‌گیری نشده، سبک ایستای CSS نمایش داده می‌شود
   const ref = useRef<HTMLDivElement>(null);
+  useFormReset(ref, () => setInner(inner));
   const [box, setBox] = useState<{ x: number; w: number } | null>(null);
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;
     if (!el) return;
+    // چند انتخاب هم‌زمان دستگیرهٔ لغزان ندارد؛ هر گزینه زمینهٔ خودش را می‌گیرد
+    if (multiple) return setBox(null);
     const measure = () => {
       const item = el.querySelector<HTMLElement>(".k-segmented__item:has(:checked)");
       setBox(item ? { x: item.offsetLeft, w: item.offsetWidth } : null);
@@ -60,15 +86,15 @@ export function SegmentedControl({
     const ro = new ResizeObserver(measure);
     ro.observe(el);
     return () => ro.disconnect();
-  }, [current]);
+  }, [current, multiple]);
   return (
     <div
       ref={ref}
-      role="radiogroup"
-      onKeyDown={radioArrows}
+      role={multiple ? "group" : "radiogroup"}
+      onKeyDown={multiple ? undefined : radioArrows}
       aria-label={ariaLabel}
       aria-labelledby={labelledBy}
-      aria-readonly={readOnly || undefined}
+      aria-readonly={(!multiple && readOnly) || undefined}
       data-readonly={readOnly || undefined}
       className={cx("k-segmented", size !== "md" && `k-segmented--${size}`, variant !== "soft" && `k-segmented--${variant}`, iconOnly && "k-segmented--icons", block && "k-segmented--block", className)}
       data-indicator={box ? "" : undefined}
@@ -78,17 +104,15 @@ export function SegmentedControl({
       {options.map((o) => (
         <label key={o.value} className="k-segmented__item" title={iconOnly && o.icon && typeof o.label === "string" ? o.label : undefined}>
           <input
-            type="radio"
+            type={multiple ? "checkbox" : "radio"}
             className="k-sr-only"
             name={name ?? autoName}
             value={o.value}
-            checked={current === o.value}
+            checked={on(o.value)}
             disabled={disabled || o.disabled}
             aria-label={o["aria-label"]}
             onChange={() => {
-              if (readOnly) return;
-              if (value === undefined) setInner(o.value);
-              onChange?.(o.value);
+              if (!readOnly) pick(o.value);
             }}
           />
           {o.icon}

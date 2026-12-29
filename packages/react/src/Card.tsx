@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, type ElementType, type HTMLAttributes, type ImgHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, type ElementType, type HTMLAttributes, type ImgHTMLAttributes, type MouseEvent, type ReactNode } from "react";
 import { cx } from "./cx.js";
 
 export interface CardProps extends HTMLAttributes<HTMLElement> {
@@ -14,6 +14,8 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
   variant?: "outlined" | "elevated" | "filled";
   /** انتخاب‌شده: قاب برند و تیک گوشه؛ وضعیت واقعی را چک‌باکس، رادیو یا aria-pressed داخل کارت می‌گوید */
   selected?: boolean;
+  /** در دسترس نیست: کم‌رنگ، و لینک و دکمهٔ داخلش کار نمی‌کند؛ متن خواندنی می‌ماند و دلیل را در خود کارت بنویسید */
+  disabled?: boolean;
   /** «horizontal» تصویر کنار محتوا؛ در جای کم خودش زیر هم می‌رود @default "vertical" */
   orientation?: "vertical" | "horizontal";
   /** داده در راه است: نوار باریک بالای کارت و aria-busy */
@@ -23,7 +25,7 @@ export interface CardProps extends HTMLAttributes<HTMLElement> {
 }
 
 export const Card = forwardRef<HTMLElement, CardProps>(function Card(
-  { as: Tag = "article", flat = false, interactive = false, variant = "outlined", padding = "md", selected = false, orientation = "vertical", loading = false, className, ...rest },
+  { as: Tag = "article", flat = false, interactive = false, variant = "outlined", padding = "md", selected = false, disabled = false, orientation = "vertical", loading = false, className, onClickCapture, ...rest },
   ref,
 ) {
   return (
@@ -31,9 +33,12 @@ export const Card = forwardRef<HTMLElement, CardProps>(function Card(
       ref={ref}
       data-variant={variant}
       data-selected={selected || undefined}
+      aria-disabled={disabled || undefined}
       aria-busy={loading || undefined}
       className={cx("k-card", flat && "k-card--flat", interactive && "k-card--interactive", variant !== "outlined" && `k-card--${variant}`, padding !== "md" && `k-card--pad-${padding}`, orientation === "horizontal" && "k-card--horizontal", className)}
       {...rest}
+      // Enter و Space هم به‌شکل کلیک می‌رسند، پس کیبورد هم متوقف می‌شود
+      onClickCapture={disabled ? (e: MouseEvent<HTMLElement>) => { e.preventDefault(); e.stopPropagation(); } : onClickCapture}
     />
   );
 });

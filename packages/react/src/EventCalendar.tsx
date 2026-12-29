@@ -55,7 +55,9 @@ const key = (d: Date) => toISODate(d);
 const endOf = (e: CalendarEvent) => e.end ?? (e.allDay ? e.start : new Date(e.start.getTime() + 3_600_000));
 /** رویداد در این روز هست؟ */
 const onDay = (e: CalendarEvent, d: Date) => {
-  const s = startOfDay(e.start).getTime(), en = startOfDay(endOf(e)).getTime(), t = d.getTime();
+  // پایان درست سر نیمه‌شب (۲۲:۰۰ تا ۰۰:۰۰) روز بعد را نمی‌گیرد
+  const end = endOf(e), last = !e.allDay && end > e.start ? new Date(end.getTime() - 1) : end;
+  const s = startOfDay(e.start).getTime(), en = startOfDay(last).getTime(), t = d.getTime();
   return t >= s && t <= en;
 };
 const hhmm = (d: Date) => `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
@@ -239,8 +241,9 @@ function EventCalendarView({
                   {timed.map((ev) => {
                     const s = Math.max(h0, ev.start.getHours() + ev.start.getMinutes() / 60 + (startOfDay(ev.start) < d ? -24 : 0));
                     const en = Math.min(h1, endOf(ev).getHours() + endOf(ev).getMinutes() / 60 + (startOfDay(endOf(ev)) > d ? 24 : 0));
-                    const top = ((Math.max(s, h0) - h0) / span) * 100;
                     const height = Math.max(((en - Math.max(s, h0)) / span) * 100, 100 / span / 2);
+                    // رویداد بیرون از ساعت‌های دیدنی به لبهٔ ستون می‌چسبد، نه بیرون از تقویم
+                    const top = Math.min(((Math.max(s, h0) - h0) / span) * 100, 100 - height);
                     return eventButton(ev, focus, { insetBlockStart: `${top}%`, blockSize: `${height}%` });
                   })}
                 </div>

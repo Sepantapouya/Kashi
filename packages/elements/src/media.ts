@@ -116,6 +116,7 @@ export class KashiGallery extends HTMLBase {
     this.append(d);
     this.box = d;
     d.addEventListener("cancel", (e) => {
+      if (e.target !== e.currentTarget) return;
       e.preventDefault();
       if (this.zoom) {
         this.zoom = null;
@@ -138,6 +139,7 @@ export class KashiGallery extends HTMLBase {
     });
     d.addEventListener("click", (e) => {
       const t = e.target as HTMLElement;
+      if (Math.abs(this.dx) > 4) return; // پایان کشیدن است، نه بستن
       if (t === d || t.classList.contains("k-lightbox__stage")) return this.close();
       const act = t.closest<HTMLElement>("[data-act]")?.dataset.act;
       if (act === "close") this.close();

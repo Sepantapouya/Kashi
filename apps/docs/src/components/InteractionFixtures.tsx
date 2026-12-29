@@ -2,10 +2,10 @@
 // متن‌ها و گزینه‌ها عمداً ساده و پایدارند تا تست به محتوای مستندات وابسته نباشد. در فهرست سایت نیست.
 import { useRef, useState } from "react";
 import {
-  Accordion, AccordionItem, Button, Combobox, Dialog, Drawer, DropdownMenu, Input, MenuItem,
+  Accordion, AccordionItem, Button, Card, Combobox, Dialog, Drawer, DropdownMenu, Input, MenuItem,
   Radio, RadioGroup, Select, Tab, TabList, TabPanel, Tabs,
   ChatComposer, Gallery, Gantt, ImageCropper, Kanban, Scheduler, SortableList, Splitter, type GanttTask, type KanbanColumn,
-  CardNumberInput, CommandPalette, DatePicker, NationalIdInput, NumberInput, OtpInput, PlateInput, Popover, PriceInput, Rating,
+  CardNumberInput, CommandPalette, DatePicker, NationalIdInput, NumberInput, OtpInput, PlateInput, Popover, PriceInput, Rating, SegmentedControl,
   Slider, TagInput, TaxIdInput, Tooltip, TreeView,
 } from "@kashi-ui/react";
 
@@ -20,6 +20,11 @@ export default function InteractionFixtures() {
   const [dialog, setDialog] = useState(false);
   const [alertDialog, setAlertDialog] = useState(false);
   const [focusDialog, setFocusDialog] = useState(false);
+  const [hits, setHits] = useState(0);
+  const [days, setDays] = useState<string[]>([]);
+  const [ticks, setTicks] = useState("");
+  const [fold, setFold] = useState(30);
+  const loads = useRef(0);
   const nameField = useRef<HTMLInputElement>(null);
   const [drawer, setDrawer] = useState(false);
   const [city, setCity] = useState<string | null>(null);
@@ -215,6 +220,40 @@ export default function InteractionFixtures() {
         <Popover trigger={<Button id="popover-trigger">فیلتر</Button>} title="فیلتر قیمت">
           <Input label="حداکثر" />
         </Popover>
+      </section>
+
+      <section data-fixture="popover-modal">
+        <Popover modal trigger={<Button id="modal-pop-trigger">نام تازه</Button>} title="تغییر نام">
+          <Input label="نام" />
+          <Button>ذخیره</Button>
+        </Popover>
+        <Button id="modal-pop-behind" onClick={() => setHits((x) => x + 1)}>پشت پنجره</Button>
+      </section>
+
+      <section data-fixture="card-disabled">
+        <Card interactive disabled><Button id="card-off" onClick={() => setHits((x) => x + 1)}>انتخاب</Button></Card>
+        <output id="hits">{hits}</output>
+      </section>
+
+      <section data-fixture="segmented-multiple">
+        <SegmentedControl multiple aria-label="روزها" value={days} onChange={setDays} options={[{ value: "a", label: "شنبه" }, { value: "b", label: "یکشنبه" }, { value: "c", label: "دوشنبه" }]} />
+        <output id="days">{days.join("+")}</output>
+      </section>
+
+      <section data-fixture="tree-check">
+        <TreeView
+          checkable
+          aria-label="استان‌ها"
+          items={[{ id: "n", label: "شمال", children: [{ id: "g", label: "گیلان" }, { id: "m", label: "مازندران" }] }, { id: "s", label: "جنوب" }, { id: "bad", label: "خراب" }]}
+          loadChildren={async (x) => { loads.current++; if (x.id === "bad") throw new Error("offline"); return [{ id: "b", label: "بوشهر", isLeaf: true }]; }}
+          onCheckedChange={(ids) => setTicks(ids.join("+"))}
+        />
+        <output id="ticks">{ticks}</output>
+      </section>
+
+      <section data-fixture="splitter-collapsible">
+        <Splitter collapsible label="فهرست" defaultSize={30} onSizeChange={setFold} height="120px">{[<button key="a" id="fold-inner">داخل پنل</button>, <div key="b">دو</div>]}</Splitter>
+        <output id="fold">{fold}</output>
       </section>
 
       <section data-fixture="command">

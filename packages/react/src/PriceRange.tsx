@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useId, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { formatNumber, toEnDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faPriceRange } from "@kashi-ui/persian";
 import { Slider } from "./Slider.js";
+import { useFormReset } from "./utils.js";
 
 export interface PriceRangeProps {
   /** کمترین و بیشترین قیمت ممکن */
@@ -48,12 +49,17 @@ export function PriceRange({
 
   // متن فیلدها جدا از عدد نگه داشته می‌شود تا هنگام تایپ پرش نکند؛ با خروج از فیلد یا Enter اعمال می‌شود
   const [text, setText] = useState<[string, string]>([fmt(lo), fmt(hi)]);
-  useEffect(() => setText([fmt(lo), fmt(hi)]), [lo, hi, D]);
+  const root = useRef<HTMLDivElement>(null);
+  const resets = useFormReset(root, () => setInner(inner));
+  useEffect(() => setText([fmt(lo), fmt(hi)]), [lo, hi, D, resets]);
 
   const parse = (s: string) => Number(toEnDigits(s).replace(/\D/g, "") || "0");
   const commit = (which: 0 | 1) => {
-    let n = Math.round(parse(text[which]) / step) * step;
-    n = Math.min(max, Math.max(min, n));
+    // فقط عبور با Tab مقدار را گرد نمی‌کند و رویداد نمی‌فرستد
+    if (text[which] === fmt(which === 0 ? lo : hi)) return;
+    // گام‌ها مثل نوار از min شمرده می‌شوند؛ خود max همیشه دست‌یافتنی است
+    const typed = parse(text[which]), grid = step > 0 ? step : 1;
+    const n = typed >= max ? max : Math.min(max, Math.max(min, min + Math.round((typed - min) / grid) * grid));
     const next: [number, number] = which === 0 ? [Math.min(n, hi), hi] : [lo, Math.max(n, lo)];
     set(next);
     setText([fmt(next[0]), fmt(next[1])]);
@@ -84,7 +90,7 @@ export function PriceRange({
   );
 
   return (
-    <div className={cx("k-price-range", className)} role="group" aria-labelledby={label ? `${id}-l` : undefined} aria-label={label ? undefined : M.priceRange.range}>
+    <div ref={root} className={cx("k-price-range", className)} role="group" aria-labelledby={label ? `${id}-l` : undefined} aria-label={label ? undefined : M.priceRange.range}>
       {label && <span className="k-label k-price-range__label" id={`${id}-l`}>{label}</span>}
       <div className="k-price-range__fields">{field(0)}{field(1)}</div>
       <Slider

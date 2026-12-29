@@ -45,7 +45,8 @@ export function ActivityHeatmap({ data: dataProp, year: yearProp, label, unit, c
   const total = days.reduce((s, d) => s + d.value, 0);
   const monthly = MONTHS.map((name, m) => ({ name, sum: days.filter((d) => toJalali(d.date).jm === m + 1).reduce((s, d) => s + d.value, 0) }));
   const box = useRef<HTMLElement>(null);
-  const [tip, setTip] = useState<{ x: number; y: number; i: number } | null>(null);
+  const [hover, setTip] = useState<{ x: number; y: number; i: number } | null>(null);
+  const tip = hover && hover.i < days.length ? hover : null; // سال کبیسه یک خانه بیشتر دارد
   const name = label ?? H.inYear(unit, n(year));
 
   return (

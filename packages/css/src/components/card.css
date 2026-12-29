@@ -103,6 +103,13 @@
   animation: k-check-pop var(--k-duration-normal) var(--k-ease-spring);
 }
 .k-card[data-selected]:has(> .k-card__header--actions)::after { content: none; }
+/* در دسترس نیست: محتوا کم‌رنگ ولی خواندنی؛ hover و کلیک خاموش */
+.k-card[aria-disabled="true"] { --k-highlight: 0 0 transparent; background: var(--k-card-bg, var(--k-bg-secondary)); box-shadow: none; }
+.k-card[aria-disabled="true"] > * { opacity: 0.75; }
+.k-card[aria-disabled="true"] :is(.k-card__title, .k-card__description) { color: var(--k-text-secondary); }
+.k-card[aria-disabled="true"] > .k-card__media { filter: grayscale(1); }
+.k-card[aria-disabled="true"] :is(a, button, label, input, .k-card__link) { cursor: not-allowed; }
+.k-card--interactive[aria-disabled="true"]:hover { border-color: var(--k-card-border, var(--k-border-secondary)); box-shadow: none; }
 /* تصویر کنار محتوا؛ در ظرف باریک زیر هم */
 .k-card--horizontal { display: grid; grid-template-columns: minmax(8rem, 2fr) minmax(0, 3fr); grid-auto-rows: auto; }
 .k-card--horizontal > * { grid-column: 2; }
@@ -113,4 +120,7 @@
 .k-card[aria-busy="true"]::before { content: ""; position: absolute; inset-block-start: 0; inset-inline: 0; z-index: var(--k-z-raised); block-size: 2px; background: linear-gradient(90deg, transparent, var(--k-bg-brand), transparent) 0 0 / 40% 100% no-repeat; animation: k-card-load 1.4s var(--k-ease-standard) infinite alternate; }
 @keyframes k-card-load { from { background-position: 0 0; } to { background-position: 100% 0; } }
 @media (prefers-reduced-motion: reduce) { .k-card[aria-busy="true"]::before { background-position: 50% 0; animation: none; } }
-@media (forced-colors: active) { .k-card[data-selected] { outline: 2px solid Highlight; } }
+@media (forced-colors: active) {
+  .k-card[data-selected] { outline: 2px solid Highlight; }
+  .k-card[aria-disabled="true"] { border-color: GrayText; color: GrayText; }
+}

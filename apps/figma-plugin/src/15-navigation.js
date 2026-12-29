@@ -259,17 +259,19 @@ function buildNavigation() {
     });
   }));
 
-  safe("Splitter", () => section(root, "Splitter · اسپلیتر", "دو پنل با دستگیرهٔ قابل کشیدن (با کیبورد هم).", (h) => {
+  safe("Splitter", () => section(root, "Splitter · اسپلیتر", "دو پنل با دستگیرهٔ قابل کشیدن (با کیبورد هم)؛ با collapsible پنل اول بسته می‌شود.", (h) => {
     componentSet(h, "Splitter", {
-      axes: { Orientation: ["Horizontal", "Vertical"] },
+      axes: { Orientation: ["Horizontal", "Vertical"], State: ["Open", "Collapsed"] },
+      renamed: (n) => (n.includes("State=") ? n : `${n}, State=Open`),
       build: (p) => {
+        const shut = p.State === "Collapsed";
         const hz = p.Orientation === "Horizontal";
         // k-splitter: خط ۱ پیکسلی با دستگیرهٔ ۶×۳۲ وسط آن
         const pane = (label) => F({ name: "Pane", dir: "V", grow: true, p: "space/2", align: "center", cross: "center", w: hz ? undefined : "fill", h: hz ? "fill" : undefined, css: "k-splitter__pane", cssCheck: ["pad"] }, [T(label, { style: "Text sm/Medium", color: "text-tertiary" })]);
         const handle = F({ name: "Handle", dir: hz ? "V" : "H", w: hz ? 1 : "fill", h: hz ? "fill" : 1, align: "center", cross: "center", fill: "border-secondary", css: "k-splitter__handle", cssCheck: ["bg"] }, [
           R({ w: hz ? 6 : 32, h: hz ? 32 : 6, radius: "radius/full", fill: "bg-elevated", stroke: "border-primary", name: "Grip" }),
         ]);
-        return F({ name: "Splitter", dir: hz ? "H" : "V", gap: 0, w: 480, h: 220, radius: "radius/xl", stroke: "border-secondary", clip: true, css: "k-splitter" }, [pane("فهرست"), handle, pane("جزئیات")]);
+        return F({ name: "Splitter", dir: hz ? "H" : "V", gap: 0, w: 480, h: 220, radius: "radius/xl", stroke: "border-secondary", clip: true, css: "k-splitter" }, [!shut && pane("فهرست"), handle, pane("جزئیات")]);
       },
       docs: "splitter",
     });
