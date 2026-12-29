@@ -106,7 +106,7 @@ test("kashi-infinite-scroll: دکمهٔ نمایش بیشتر، خطا و پای
   s.querySelector("[data-more]").click();
   assert.equal(n, 1);
   s.setAttribute("loading", "");
-  assert.equal(s.querySelector(".k-infinite__items").getAttribute("aria-busy"), "");
+  assert.equal(s.querySelector(".k-infinite__items").getAttribute("aria-busy"), "true"); // مقدار خالی یعنی false
   const a = document.createElement("article");
   a.textContent = "دو";
   s.list.append(a);
@@ -216,4 +216,27 @@ test("kashi-splitter: پنل تودرتو دستهٔ خودش را به‌روز
   assert.equal(o.value, 0);
   o.setAttribute("min", "20");
   assert.equal(o.value, 20);
+});
+
+test("kashi-virtual-list: اضافه شدن به ته فهرست ردیف‌ها و فوکوس را نگه می‌دارد", () => {
+  const v = mount('<kashi-virtual-list height="200px"></kashi-virtual-list>');
+  v.renderItem = (x) => `<button>${x}</button>`;
+  v.items = ["الف", "ب", "پ"];
+  const b = v.querySelector("button");
+  b.focus();
+  v.items = [...v.items, "ت", "ث"];
+  assert.equal(document.activeElement, b);
+  assert.equal(v.querySelectorAll("button").length, 5);
+  assert.equal(b.closest("[role=listitem]").getAttribute("aria-setsize"), "5");
+  v.items = ["ج"];
+  assert.equal(v.querySelector("button").textContent, "ج");
+  assert.equal(v.querySelectorAll("button").length, 1);
+});
+
+test("kashi-infinite-scroll: موردی که هم‌زمان با پایان loading به خود عنصر اضافه شده شمرده می‌شود", () => {
+  const s = mount('<kashi-infinite-scroll has-more loading label="اخبار"><p>یک</p></kashi-infinite-scroll>');
+  s.append(document.createElement("p"), document.createElement("p"));
+  s.removeAttribute("loading");
+  assert.match(s.querySelector(".k-infinite [aria-live]").textContent, /۲ مورد/);
+  assert.equal(s.querySelectorAll(".k-infinite__items > p").length, 3);
 });
