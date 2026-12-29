@@ -249,8 +249,10 @@ export function Carousel({
           if (step) {
             e.preventDefault();
             go(index + step);
-          } else if (e.key === "Home") go(0);
-          else if (e.key === "End") go(pages - 1);
+          } else if (e.key === "Home" || e.key === "End") {
+            e.preventDefault(); // وگرنه خود صفحه هم به بالا یا پایین می‌پرد
+            go(e.key === "Home" ? 0 : pages - 1);
+          }
           else if (lightbox && e.key === "Enter" && e.target === e.currentTarget) openBox(index);
         }}
       >

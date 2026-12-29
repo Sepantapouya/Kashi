@@ -110,7 +110,11 @@ export class KashiCommandPalette extends HTMLBase {
       if (li?.dataset.i) this.run(this.filtered()[Number(li.dataset.i)]);
     });
     d.addEventListener("click", (e) => e.target === d && this.close());
-    d.addEventListener("close", () => (this.opener as HTMLElement | null)?.focus?.());
+    // اگر خود دستور فوکوس را جای دیگری برده (مثل فیلد جستجوی صفحه)، پس گرفته نمی‌شود
+    d.addEventListener("close", () => {
+      const at = document.activeElement;
+      if (!at || at === document.body || d.contains(at)) (this.opener as HTMLElement | null)?.focus?.();
+    });
   }
 
   private filtered() {
@@ -143,6 +147,7 @@ export class KashiCommandPalette extends HTMLBase {
   private paint() {
     const d = this.dialog!;
     const list = this.filtered();
+    this.active = Math.max(0, Math.min(this.active, list.length - 1)); // فهرست تازه شاید کوتاه‌تر باشد
     const q = search(this.query.trim());
     const mark = (t: string) => {
       const r = q ? matchRange(t, q) : null; // اندیس روی متن اصلی، نه متن یکدست‌شده
@@ -182,7 +187,7 @@ export class KashiContextMenu extends HTMLBase {
     this.menu?.setAttribute("aria-label", this.getAttribute("label") ?? msg().contextMenu.label);
   }
   disconnectedCallback() {
-    document.removeEventListener("pointerdown", this.onOutside);
+    this.close(false);
   }
 
   private build() {
@@ -282,7 +287,7 @@ export class KashiContextMenu extends HTMLBase {
     menu.style.setProperty("--_y", `${ny}px`);
     items(menu)[0]?.focus({ preventScroll: true });
     document.addEventListener("pointerdown", this.onOutside);
-    setTimeout(() => addEventListener("scroll", this.onScroll, { passive: true, once: true }), 150);
+    setTimeout(() => !menu.hidden && addEventListener("scroll", this.onScroll, { passive: true, once: true }), 150);
   }
 
   close(focusBack = true) {
@@ -362,10 +367,15 @@ export class KashiCarousel extends HTMLBase {
   private aim: number | null = null;
 
   connectedCallback() {
-    afterParse(() => this.isConnected && !this.track && this.build());
+    // جابه‌جا شدن در صفحه ناظر و پخش خودکار را قطع می‌کند؛ دوباره ساخته می‌شود
+    afterParse(() => this.isConnected && (this.track ? this.moved && this.rebuild() : this.build()));
   }
+  private moved = false;
   attributeChangedCallback(_n: string, old: string | null, next: string | null) {
-    if (!this.track || old === next) return;
+    if (this.track && old !== next) this.rebuild();
+  }
+  private rebuild() {
+    this.moved = false;
     const at = this.index;
     this.io?.disconnect();
     clearTimeout(this.timer);
@@ -387,6 +397,7 @@ export class KashiCarousel extends HTMLBase {
     this.setIndex(i, true);
   }
   disconnectedCallback() {
+    this.moved = true;
     this.io?.disconnect();
     clearTimeout(this.timer);
     document.removeEventListener("visibilitychange", this.onVisibility);
@@ -470,8 +481,10 @@ export class KashiCarousel extends HTMLBase {
       if (step) {
         e.preventDefault();
         this.go(this.index + step);
-      } else if (e.key === "Home") this.go(0);
-      else if (e.key === "End") this.go(this.pages - 1);
+      } else if (e.key === "Home" || e.key === "End") {
+        e.preventDefault(); // وگرنه خود صفحه هم به بالا یا پایین می‌پرد
+        this.go(e.key === "Home" ? 0 : this.pages - 1);
+      }
       else if (lightbox && e.key === "Enter" && e.target === track) this.openBox(this.index);
     });
     if (this.fade) onSwipe(track, (n) => this.go(this.index + n));

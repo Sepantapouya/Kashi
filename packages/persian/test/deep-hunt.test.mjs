@@ -71,3 +71,9 @@ test("parseTime: «پیش از ظهر» و «بامداد»", async () => {
   assert.deepEqual(p("۲ پیش از ظهر"), { hours: 2, minutes: 0 });
   assert.deepEqual(p("۱۲:۱۵ بامداد"), { hours: 0, minutes: 15 });
 });
+
+test("matchFilter: مقدار فقط‌فاصله شرط ناقص است", async () => {
+  const { matchFilter } = await import("../dist/index.js");
+  const fields = [{ name: "a", label: "الف", type: "text" }];
+  for (const operator of ["contains", "notContains", "eq"]) assert.equal(matchFilter({ a: "سلام" }, { combinator: "and", rules: [{ field: "a", operator, value: " " }] }, fields), true);
+});

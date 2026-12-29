@@ -141,7 +141,8 @@ export function isFilterRuleComplete(rule: FilterRule, fields: readonly FilterFi
   if (arity === 0) return true;
   if (arity === 2) return Array.isArray(rule.value) && rule.value.length === 2 && (!blank(rule.value[0]) || !blank(rule.value[1]));
   if (arity === "list") return (coerceRuleValue(rule.value, rule.operator) as string[]).length > 0;
-  return !blank(rule.value) && !Array.isArray(rule.value);
+  // فقط فاصله هم هنوز مقدار نیست؛ «شامل نیست» با یک فاصله همهٔ ردیف‌ها را پنهان می‌کرد
+  return !blank(rule.value) && !Array.isArray(rule.value) && (field.type !== "text" || norm(rule.value) !== "");
 }
 
 /** تعداد شرط‌ها (کامل یا ناقص) در همهٔ گروه‌ها */

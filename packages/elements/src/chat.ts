@@ -284,6 +284,7 @@ export class KashiChatComposer extends HTMLBase {
     afterParse(() => {
       if (!this.isConnected) return;
       if (!this.box) this.build();
+      else if (this.files.length) this.renderFiles(); // با جابه‌جا شدن در صفحه، نشانی پیش‌نمایش عکس‌ها باطل شده است
       this.update();
     });
   }

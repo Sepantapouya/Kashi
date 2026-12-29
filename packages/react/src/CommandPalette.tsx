@@ -54,7 +54,7 @@ export function CommandPalette({
   const inputRef = useRef<HTMLInputElement>(null);
   const opener = useRef<Element | null>(null);
   const [query, setQuery] = useState("");
-  const [active, setActive] = useState(0);
+  const [activeAt, setActive] = useState(0);
   const { title = M.command.title, navigate = M.command.navigate, select = M.command.select, close = M.common.close, results = (x: number) => M.common.results(N(x)) } = labels;
 
   // میان‌بر سراسری
@@ -86,6 +86,7 @@ export function CommandPalette({
     () => items.filter((it) => defaultFilter({ value: it.id, label: it.label, description: it.description, keywords: it.keywords } as ComboboxOption, query)),
     [items, query],
   );
+  const active = Math.max(0, Math.min(activeAt, filtered.length - 1)); // فهرست تازه شاید کوتاه‌تر باشد
 
   useEffect(() => {
     document.getElementById(`${listId}-${active}`)?.scrollIntoView({ block: "nearest" });
@@ -101,8 +102,8 @@ export function CommandPalette({
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     const n = filtered.length;
     if (!n) return;
-    if (e.key === "ArrowDown") setActive((a) => (a + 1) % n);
-    else if (e.key === "ArrowUp") setActive((a) => (a - 1 + n) % n);
+    if (e.key === "ArrowDown") setActive((active + 1) % n);
+    else if (e.key === "ArrowUp") setActive((active - 1 + n) % n);
     else if (e.key === "Home") setActive(0);
     else if (e.key === "End") setActive(n - 1);
     else if (e.key === "Enter") run(filtered[active]);

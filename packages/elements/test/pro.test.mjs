@@ -173,3 +173,33 @@ test("kashi-signature-pad: کلیدهای جهت حالت را عوض می‌ک�
   assert.equal(document.activeElement.dataset.mode, "type");
   assert.equal(document.activeElement.getAttribute("aria-checked"), "true");
 });
+
+test("kashi-carousel: پس از جابه‌جا شدن در صفحه ناظرش دوباره کار می‌کند", async () => {
+  let live = 0;
+  const Old = globalThis.IntersectionObserver;
+  globalThis.IntersectionObserver = class { observe() { this.on ??= !!++live; } disconnect() { if (this.on) live--; this.on = null; } unobserve() {} };
+  try {
+    const c = mount('<kashi-carousel label="محصول"><div>۱</div><div>۲</div><div>۳</div></kashi-carousel>');
+    c.go(1);
+    const box = document.createElement("div");
+    document.body.append(box);
+    box.append(c);
+    await new Promise((r) => setTimeout(r));
+    assert.equal(live, 1);
+    assert.equal(c.querySelectorAll(".k-carousel__slide").length, 3);
+    assert.equal(c.querySelectorAll('.k-carousel__dot')[1].getAttribute("aria-current"), "true");
+  } finally {
+    globalThis.IntersectionObserver = Old;
+  }
+});
+
+test("kashi-command-palette: فهرست کوتاه‌تر ردیف فعال را گم نمی‌کند", () => {
+  const p = mount("<kashi-command-palette></kashi-command-palette>");
+  p.items = [1, 2, 3].map((n) => ({ id: `${n}`, label: `دستور ${n}` }));
+  p.show();
+  const input = p.querySelector("input");
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  p.items = [{ id: "a", label: "تنها" }];
+  assert.equal(p.querySelectorAll('[aria-selected="true"]').length, 1);
+  p.close();
+});

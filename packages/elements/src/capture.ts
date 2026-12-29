@@ -266,6 +266,10 @@ export class KashiImageCropper extends HTMLBase {
   relocale() { this.build(); }
   connectedCallback() {
     if (!this.stage) this.build();
+    else {
+      this.ro?.observe(this.stage); // جابه‌جا شدن در صفحه
+      this.layout();
+    }
   }
   disconnectedCallback() {
     this.ro?.disconnect();
