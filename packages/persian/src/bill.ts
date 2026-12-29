@@ -75,6 +75,8 @@ export function parseBill(billId: string, paymentId: string): BillInfo | null {
   if (!isValidBillId(b) || !/^\d{6,13}$/.test(p)) return null;
   if (checkDigit(p.slice(0, -2)) !== Number(p[p.length - 2])) return null;
   if (checkDigit(b + p.slice(0, -1)) !== Number(p[p.length - 1])) return null;
+  // دوره از 1 تا 99 است و مبلغ صفر قبض واقعی نیست، حتی اگر رقم های کنترل درست باشند
+  if (Number(p.slice(-4, -2)) === 0 || Number(p.slice(0, -5) || "0") === 0) return null;
   return {
     service: billService(b)!,
     amount: Number(p.slice(0, -5) || "0") * 1000,

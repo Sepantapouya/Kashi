@@ -317,6 +317,7 @@ test("شناسهٔ قبض و پرداخت: رقم کنترل، نوع خدمت �
   assert.equal(P.isValidPaymentId("7748317800142", "1770160"), true);
   assert.equal(P.isValidPaymentId("7748317800142", "1770161"), false);
   assert.deepEqual(P.parseBill("7748317800142", "1770160"), { service: "landline", amount: 17000, year: 7, period: 1 });
+  assert.equal(P.parseBill("123420", "050024"), null);
   assert.equal(P.parseBill("1", "1770160"), null);
 });
 
