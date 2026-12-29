@@ -203,3 +203,17 @@ test("kashi-command-palette: فهرست کوتاه‌تر ردیف فعال را
   assert.equal(p.querySelectorAll('[aria-selected="true"]').length, 1);
   p.close();
 });
+
+test("kashi-splitter: پنل تودرتو دستهٔ خودش را به‌روز می‌کند و size=0 معتبر است", () => {
+  const o = mount('<kashi-splitter id="o" size="30" min="0" label="بیرونی"><kashi-splitter id="i" size="60" label="درونی"><p>۱</p><p>۲</p></kashi-splitter><p>۳</p></kashi-splitter>');
+  const own = (el) => el.firstElementChild.querySelector(":scope > .k-splitter__handle");
+  const inner = o.querySelector("#i");
+  o.value = 50;
+  assert.equal(own(o).getAttribute("aria-valuenow"), "50");
+  assert.equal(own(inner).getAttribute("aria-valuenow"), "60");
+  assert.equal(own(o).getAttribute("aria-label"), "بیرونی");
+  o.setAttribute("size", "0");
+  assert.equal(o.value, 0);
+  o.setAttribute("min", "20");
+  assert.equal(o.value, 20);
+});

@@ -846,9 +846,9 @@ export class KashiTour extends HTMLBase {
   /** شروع تور از مرحلهٔ اول */
   start() {
     if (!this.steps.length) return;
-    this.returnTo = document.activeElement as HTMLElement;
+    if (!this.card) this.returnTo = document.activeElement as HTMLElement; // شروع دوباره وسط تور
     this.i = 0;
-    addEventListener("scroll", this.place, { passive: true });
+    addEventListener("scroll", this.place, { passive: true, capture: true }); // اسکرول ظرف‌های داخلی هم
     addEventListener("resize", this.place);
     this.show();
   }
@@ -857,7 +857,7 @@ export class KashiTour extends HTMLBase {
     this.spot?.remove();
     this.card?.remove();
     this.spot = this.card = null;
-    removeEventListener("scroll", this.place);
+    removeEventListener("scroll", this.place, { capture: true });
     removeEventListener("resize", this.place);
     if (focusBack) this.returnTo?.focus?.();
   }
@@ -909,8 +909,9 @@ export class KashiTour extends HTMLBase {
 
   private place = () => {
     const card = this.card;
-    if (!card) return;
-    const el = document.querySelector<HTMLElement>(this.steps[this.i].target);
+    const step = this.steps[this.i];
+    if (!card || !step) return;
+    const el = document.querySelector<HTMLElement>(step.target);
     const rect = el?.getBoundingClientRect() ?? null;
     if (rect) {
       if (!this.spot) {
@@ -959,8 +960,9 @@ export class KashiSplitter extends HTMLBase {
   }
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
     if (!this.built || old === next) return;
-    if (name === "size") this.set(Number(next) || 40, false);
-    else this.decorate();
+    if (name !== "size") this.decorate();
+    // min و max تازه هم اندازهٔ کنونی را در بازه نگه می‌دارند
+    this.set(name === "size" ? this.num("size", 40) : this.current, false);
   }
   /** اندازهٔ پنل اول به درصد */
   get value() {
@@ -1048,7 +1050,7 @@ export class KashiSplitter extends HTMLBase {
     box.className = `k-splitter${this.vertical ? " k-splitter--vertical" : ""}`;
     const h = this.getAttribute("height");
     box.style.blockSize = h ?? "";
-    const handle = box.querySelector<HTMLElement>(".k-splitter__handle")!;
+    const handle = box.querySelector<HTMLElement>(":scope > .k-splitter__handle")!;
     handle.setAttribute("aria-orientation", this.vertical ? "horizontal" : "vertical");
     handle.setAttribute("aria-valuemin", String(this.num("min", 15)));
     handle.setAttribute("aria-valuemax", String(this.num("max", 85)));
@@ -1069,7 +1071,7 @@ export class KashiSplitter extends HTMLBase {
     const pane = box.querySelector<HTMLElement>(".k-splitter__pane")!;
     pane.style.inlineSize = this.vertical ? "" : `${this.current}%`;
     pane.style.blockSize = this.vertical ? `${this.current}%` : "";
-    const handle = box.querySelector<HTMLElement>(".k-splitter__handle")!;
+    const handle = box.querySelector<HTMLElement>(":scope > .k-splitter__handle")!;
     handle.setAttribute("aria-valuenow", String(this.current));
     handle.setAttribute("aria-valuetext", msg().common.percent(num(this, Math.round(this.current))));
   }
