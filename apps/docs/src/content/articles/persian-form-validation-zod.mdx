@@ -1,0 +1,96 @@
+---
+title: "اعتبارسنجی فرم فارسی با Zod و React Hook Form"
+seoTitle: "اعتبارسنجی فرم فارسی با Zod و React Hook Form"
+description: "اسکیمای آمادهٔ Zod برای کد ملی، موبایل، شبا و تاریخ شمسی با پیام خطای فارسی، اتصال به React Hook Form و استفاده از همان اسکیما روی سرور."
+date: 2026-12-29
+category: "توسعه"
+tags: ["Zod", "React Hook Form", "اعتبارسنجی", "فرم"]
+coverAlt: "کاشی‌های آبی با آیکون فرم و تیک، نماد اعتبارسنجی فرم فارسی"
+coverIcons: ["shield-check", "check", "code"]
+related: ["national-id-validation", "persian-error-messages", "iran-mobile-number-validation"]
+---
+
+**پاسخ کوتاه:** پکیج `@kashi-ui/schemas` اسکیمای آمادهٔ داده‌های ایرانی را به Zod اضافه می‌کند. ارقام فارسی را می‌پذیرد، پیام خطای فارسی دارد و مقدار یکدست برمی‌گرداند:
+
+```bash
+npm i @kashi-ui/schemas zod
+```
+
+```ts
+import { z } from "zod";
+import { nationalId, iranMobile, jalaliDate, landline, optional } from "@kashi-ui/schemas/zod";
+
+export const SignUp = z.object({
+  fullName: z.string().trim().min(1, "نام را وارد کنید."),
+  nationalId: nationalId(),
+  mobile: iranMobile(),
+  birth: jalaliDate({ output: "iso" }),
+  phone: optional(landline()),
+});
+```
+
+<Figure n={1} alt="ورودی کاربر با ارقام فارسی و پیش‌شماره، در برابر خروجی یکدست با ارقام لاتین" caption="هر چه کاربر تایپ کند، یک شکل ثابت به سرور می‌رسد." />
+
+## پیام‌های خطا
+
+```ts
+const result = SignUp.safeParse(data);
+if (!result.success) z.flattenError(result.error).fieldErrors;
+// { nationalId: ["کد ملی معتبر نیست."], mobile: ["این بخش را پر کنید."] }
+```
+
+`z.flattenError` در Zod 4 است؛ در Zod 3 بنویسید `result.error.flatten()`. برای عوض کردن متن یک فیلد:
+
+```ts
+nationalId({ message: "کد ملی را دوباره بررسی کنید.", requiredMessage: "کد ملی لازم است." });
+```
+
+## اتصال به React Hook Form
+
+```bash
+npm i react-hook-form @hookform/resolvers @kashi-ui/react @kashi-ui/css
+```
+
+```tsx
+import { useForm, Controller } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { NationalIdInput, Button } from "@kashi-ui/react";
+import { SignUp } from "./schema";
+
+export function SignUpForm() {
+  const { control, handleSubmit } = useForm({ resolver: zodResolver(SignUp) });
+  return (
+    <form noValidate onSubmit={handleSubmit((values) => save(values))}>
+      <Controller name="nationalId" control={control} render={({ field, fieldState }) => (
+        <NationalIdInput label="کد ملی" value={field.value ?? ""} onValueChange={field.onChange}
+          onBlur={field.onBlur} error={fieldState.error?.message} />
+      )} />
+      {/* بقیهٔ فیلدها به همین شکل */}
+      <Button type="submit">ثبت‌نام</Button>
+    </form>
+  );
+}
+```
+
+`noValidate` پیام‌های خود مرورگر را خاموش می‌کند تا کاربر دو پیام متفاوت نبیند.
+
+<Figure n={2} alt="فرم ثبت‌نام با سه فیلد؛ زیر کد ملی پیام خطای فارسی دیده می‌شود" caption="هر پیام زیر فیلد خودش می‌نشیند و می‌گوید چه چیزی درست نیست." />
+
+## همان اسکیما روی سرور
+
+بررسی در مرورگر برای راحتی کاربر است و می‌شود از آن رد شد. همان فایل را روی سرور هم اجرا کنید:
+
+```ts
+export async function POST(request: Request) {
+  const result = SignUp.safeParse(await request.json());
+  if (!result.success) return Response.json(z.flattenError(result.error), { status: 422 });
+  await db.users.create(result.data); // مقدارها یکدست شده‌اند
+  return Response.json({ ok: true });
+}
+```
+
+رقم کنترل فقط می‌گوید شماره ساختار درستی دارد، نه اینکه مال همین کاربر است. برای آن باید استعلام بگیرید.
+
+## اسکیماهای دیگر
+
+کارت بانکی، شبا، کد پستی، تلفن ثابت، شناسهٔ ملی شرکت، مبلغ، قبض و پلاک هم هستند، و همه برای Yup هم آماده‌اند. فهرست کامل با نمونهٔ Formik در [صفحهٔ اسکیماها](/docs/schemas/) است. برای لحن پیام‌ها [پیام خطای فارسی](/articles/persian-error-messages/) را ببینید.
