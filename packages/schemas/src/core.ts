@@ -149,9 +149,12 @@ export function checkJalali(input: unknown, output: JalaliOutput, msgs: SchemaMe
 
 // ── ساعت
 
+const DAY_PART = "(?:(?:ق|ب)\\.?\\s?ظ\\.?|(?:قبل|پیش|بعد)[\\s\\u200c]*از[\\s\\u200c]*ظهر|صبح|بامداد|ظهر|عصر|شب|[ap]\\.?m\\.?)?\\s*";
+
 export function checkTime(input: unknown, msgs: SchemaMessages, message?: string): Check<string> {
   if (isEmpty(input)) return { ok: false, message: msgs.required };
-  const t = typeof input === "string" && new RegExp(`^[${D}:٫.،,\\s]+$`).test(input) ? parseTime(input) : null;
+  // فقط رقم، جداکننده و بخش روز («۲:۳۰ بعدازظهر»)، همان که TimeInput می‌پذیرد
+  const t = typeof input === "string" && new RegExp(`^[${D}:٫.،,\\s]+${DAY_PART}$`, "i").test(input) ? parseTime(input) : null;
   return t ? { ok: true, value: formatTime(t) } : { ok: false, message: message ?? msgs.time };
 }
 

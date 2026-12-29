@@ -4,7 +4,7 @@ import { forwardRef, useCallback, useEffect, useId, useImperativeHandle, useRef,
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon, faSignature } from "@kashi-ui/persian";
-import { useHeldFocus } from "./utils.js";
+import { useHeldFocus, useFormReset } from "./utils.js";
 
 /** یک خط امضا: نقطه‌ها به نسبت کادر (۰ تا ۱) و فشار قلم، تا با تغییر اندازه دوباره کشیده شود */
 export type SignatureStroke = Array<[x: number, y: number, pressure: number]>;
@@ -57,7 +57,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
   const fieldId = id ?? autoId;
   const root = useHeldFocus<HTMLDivElement>();
   const canvas = useRef<HTMLCanvasElement>(null);
-  const strokes = useRef<SignatureStroke[]>(defaultStrokes);
+  const strokes = useRef<SignatureStroke[]>(defaultStrokes ?? []);
   const current = useRef<SignatureStroke | null>(null);
   const [count, setCount] = useState(defaultStrokes?.length ?? 0);
   const [mode, setMode] = useState<"draw" | "type">("draw");
@@ -117,7 +117,9 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
     // رنگ جوهر از تم می‌آید؛ با عوض شدن تم دوباره بکش
     const mq = window.matchMedia?.("(prefers-color-scheme: dark)");
     mq?.addEventListener?.("change", redraw);
-    return () => { ro.disconnect(); mq?.removeEventListener?.("change", redraw); };
+    const theme = new MutationObserver(redraw);
+    theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class", "style"] });
+    return () => { ro.disconnect(); theme.disconnect(); mq?.removeEventListener?.("change", redraw); };
   }, [redraw, mode]);
 
   const exportImage = useCallback((type = "image/png"): string | null => {
@@ -153,10 +155,31 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
     if (announce) setLive(announce);
   }, [exportImage, onChange]);
 
+  const seen = useRef<string | null>(null);
   useEffect(() => {
-    if (mode === "type") commit();
+    const now = `${mode}:${typed}`, before = seen.current;
+    seen.current = now;
+    // امضای آغازین (defaultStrokes) هم باید با فرم فرستاده شود
+    if (before === null) setData(exportImage());
+    // برگشتن از «تایپ» به «کشیدن» مقدار را هم برمی‌گرداند
+    else if (before !== now) commit();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [typed, mode]);
+
+  const resets = useFormReset(root, () => {
+    strokes.current = defaultStrokes ?? [];
+    current.current = null;
+    seen.current = "draw:";
+    setMode("draw");
+    setTyped("");
+    setCount(strokes.current.length);
+  });
+  useEffect(() => {
+    if (!resets) return;
+    redraw();
+    setData(exportImage());
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [resets]);
 
   const clear = () => { strokes.current = []; current.current = null; setTyped(""); redraw(); commit(S.cleared); };
   const undo = () => { strokes.current = strokes.current.slice(0, -1); redraw(); commit(); };
@@ -184,7 +207,15 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
       {allowTyped && !locked && (
         <div className="k-signature__modes" role="radiogroup" aria-label={typeof label === "string" ? label : S.label}>
           {(["draw", "type"] as const).map((m) => (
-            <button key={m} type="button" role="radio" aria-checked={mode === m} className="k-signature__mode" onClick={() => setMode(m)}>
+            <button
+              key={m} type="button" role="radio" aria-checked={mode === m} tabIndex={mode === m ? 0 : -1} className="k-signature__mode" onClick={() => setMode(m)}
+              onKeyDown={(e) => {
+                if (!/^Arrow(Up|Down|Left|Right)$/.test(e.key)) return;
+                e.preventDefault();
+                setMode(m === "draw" ? "type" : "draw");
+                ((e.currentTarget.nextElementSibling ?? e.currentTarget.previousElementSibling) as HTMLElement | null)?.focus();
+              }}
+            >
               {S[m]}
             </button>
           ))}
@@ -197,7 +228,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
             className="k-signature__canvas"
             role="img"
             aria-label={`${S.area}${empty ? `${M.common.comma}${S.empty}` : ""}`}
-            aria-describedby={[hint || !locked ? hintId : "", error ? errId : ""].filter(Boolean).join(" ") || undefined}
+            aria-describedby={error ? errId : hint || !locked ? hintId : undefined}
             onPointerDown={(e) => {
               if (locked || (e.pointerType === "mouse" && e.button !== 0)) return;
               e.currentTarget.setPointerCapture(e.pointerId);

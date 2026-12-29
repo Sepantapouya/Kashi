@@ -96,7 +96,8 @@ export function findFiles(paths, { cwd = process.cwd(), useGitignore = true, ext
       const child = join(abs, e.name);
       if (useGitignore && ignored(own, child, e.isDirectory())) continue;
       if (e.isDirectory()) walk(child, own);
-      else if (want(child) && !skipPath(child)) files.add(child);
+      // پیوند شکسته ابزار را می‌انداخت؛ خود فایل اصلی از مسیر خودش خوانده می‌شود
+      else if (!e.isSymbolicLink() && want(child) && !skipPath(child)) files.add(child);
     }
   };
   for (const p of paths) {

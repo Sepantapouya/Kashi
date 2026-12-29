@@ -69,7 +69,9 @@ const PERSIAN = {
   validate_postal_code: (v) => ({ valid: persian.isValidPostalCode(v), formatted: persian.formatPostalCode(v) }),
   to_jalali: (v) => {
     // «2026-11-01» همان روز است، نه نیمه‌شب UTC که در آمریکا روز قبل می‌شود
-    const d = persian.fromISODate(String(v).trim()) ?? new Date(v);
+    const iso = String(v).trim();
+    // «2026-02-31» را new Date به ۳ مارس می‌برد؛ روزی که وجود ندارد باید خطا بدهد
+    const d = persian.fromISODate(iso) ?? (/^\d{4}-\d{1,2}-\d{1,2}$/.test(iso) ? new Date(NaN) : new Date(iso));
     if (Number.isNaN(d.getTime())) throw new Error("تاریخ میلادی معتبر نیست؛ مثلاً 2026-11-01");
     return { jalali: persian.toJalali(d), formatted: persian.formatJalali(d, { style: "full" }) };
   },

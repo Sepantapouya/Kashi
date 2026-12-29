@@ -314,7 +314,10 @@ function mdx(out) {
     const line = s.slice(i, nl);
     const fence = line.match(/^\s*(```+|~~~+)/);
     if (fence) {
-      const close = s.indexOf(`\n${fence[1]}`, nl);
+      // بلوک کد داخل فهرست شماره‌دار تورفتگی دارد
+      const end = s.slice(nl).search(new RegExp(`\\n[ \\t]*${fence[1]}`));
+      if (end < 0) throw new Error(`unclosed code fence: ${line.trim()}`);
+      const close = nl + end;
       code(out, nl + 1, close);
       i = s.indexOf("\n", close + 1) + 1 || s.length;
       continue;

@@ -73,8 +73,11 @@ export async function startRecorder({ onLevel, peaks: bars = 48 }: RecorderOptio
   // webm در Chrome و Firefox، mp4 در Safari
   const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/ogg;codecs=opus"].find((t) => MediaRecorder.isTypeSupported?.(t));
   const rec = new MediaRecorder(stream, type ? { mimeType: type } : undefined), chunks: Blob[] = [], levels: number[] = [];
-  let seconds = 0, from = performance.now();
-  const elapsed = () => seconds + (rec.state === "recording" ? (performance.now() - from) / 1000 : 0);
+  let seconds = 0, from = performance.now(), running = true;
+  const elapsed = () => seconds + (running ? (performance.now() - from) / 1000 : 0);
+  const freeze = () => { seconds = elapsed(); running = false; };
+  // میکروفن که جدا شود مرورگر خودش ضبط را می‌بندد؛ مدت تا همان لحظه می‌ماند، نه صفر
+  rec.addEventListener("stop", freeze);
   const Ctx = globalThis.AudioContext, ctx = Ctx ? new Ctx() : null, node = ctx?.createAnalyser();
   if (ctx && node) { node.fftSize = 1024; ctx.createMediaStreamSource(stream).connect(node); }
   const buf = new Float32Array(1024);
@@ -91,8 +94,8 @@ export async function startRecorder({ onLevel, peaks: bars = 48 }: RecorderOptio
   rec.addEventListener("dataavailable", (e) => { if (e.data.size) chunks.push(e.data); });
   rec.start(1000);
   return {
-    pause() { if (rec.state === "recording") { seconds = elapsed(); rec.pause(); } },
-    resume() { if (rec.state === "paused") { from = performance.now(); rec.resume(); } },
+    pause() { if (rec.state === "recording") { freeze(); rec.pause(); } },
+    resume() { if (rec.state === "paused") { from = performance.now(); running = true; rec.resume(); } },
     cancel() { if (rec.state !== "inactive") rec.stop(); end(); },
     stop: () => new Promise((resolve) => {
       const duration = elapsed();

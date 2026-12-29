@@ -324,7 +324,9 @@ final _prefixes = {
 String normalizeMobile(String value) {
   var d = onlyDigits(value);
   if (d.startsWith('0098')) {
-    d = '0${d.substring(4)}';
+    d = d.startsWith('00980') ? d.substring(4) : '0${d.substring(4)}';
+  } else if (d.startsWith('980') && d.length >= 12) {
+    d = d.substring(2); // +98 0912…
   } else if (d.startsWith('98') && d.length == 12) {
     d = '0${d.substring(2)}';
   } else if (d.startsWith('9') && d.length == 10) {
@@ -582,4 +584,26 @@ List<T> persianFilter<T>(List<T> items, String query, [String Function(T)? toTex
   }
   scored.sort((a, b) => b.$3 != a.$3 ? b.$3.compareTo(a.$3) : a.$2.compareTo(b.$2));
   return scored.map((e) => e.$1).toList();
+}
+
+const _alphabet = 'آابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی';
+
+/// Persian alphabetical order for `list.sort(comparePersian)`: «پ» comes after «ب», not after «ی» as in Unicode,
+/// Arabic «ي» and «ك» count as Persian letters, and numbers inside the text compare by value («۲» before «۱۰»).
+int comparePersian(String a, String b) {
+  final num = RegExp(r'\d+|\D');
+  List<String> parts(String s) => [for (final x in num.allMatches(toEnDigits(s).replaceAll('ي', 'ی').replaceAll('ك', 'ک').replaceAll('\u200c', ' ').toLowerCase())) x[0]!];
+  final x = parts(a), y = parts(b);
+  for (var i = 0; i < x.length && i < y.length; i++) {
+    if (x[i] == y[i]) continue;
+    final m = BigInt.tryParse(x[i]), n = BigInt.tryParse(y[i]);
+    if (m != null && n != null) {
+      if (m != n) return m.compareTo(n);
+      continue;
+    }
+    final p = _alphabet.indexOf(x[i]), q = _alphabet.indexOf(y[i]);
+    if (p >= 0 && q >= 0) return p.compareTo(q);
+    return x[i].compareTo(y[i]);
+  }
+  return x.length.compareTo(y.length);
 }

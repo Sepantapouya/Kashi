@@ -168,7 +168,7 @@ export class KashiDateTile extends HTMLBase {
     const greg = this.getAttribute("gregorian") !== "false";
     let gtext = (locale === "en" ? gregEn : gregFa).format(date);
     if (locale !== "en" && digitsOf(this) === "latin") gtext = toEnDigits(gtext);
-    this.innerHTML = `<time datetime="${toISODate(date)}" class="${cx("k-datetile", `k-datetile--${size}`)}"${holiday ? " data-holiday" : ""}><span class="k-datetile__head">${esc(months[jm - 1])} ${num(this, jy)}</span><span class="k-datetile__day">${num(this, jd)}</span><span class="k-datetile__weekday">${esc(weekdays[jalaliWeekday(date)])}</span>${occasion ? `<span class="k-datetile__occasion">${esc(occasion)}</span>` : ""}${greg ? `<span class="k-datetile__greg">${esc(gtext)}</span>` : ""}</time>`;
+    this.innerHTML = `<time datetime="${toISODate(date)}" class="${cx("k-datetile", `k-datetile--${esc(size)}`)}"${holiday ? " data-holiday" : ""}><span class="k-datetile__head">${esc(months[jm - 1])} ${num(this, jy)}</span><span class="k-datetile__day">${num(this, jd)}</span><span class="k-datetile__weekday">${esc(weekdays[jalaliWeekday(date)])}</span>${occasion ? `<span class="k-datetile__occasion">${esc(occasion)}</span>` : ""}${greg ? `<span class="k-datetile__greg">${esc(gtext)}</span>` : ""}</time>`;
   }
 }
 

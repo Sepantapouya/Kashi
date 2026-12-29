@@ -1,7 +1,7 @@
 // شناسهٔ قبض، امضا، برش تصویر، گانت، فاکتور، فهرست‌های بلند و جدول حرفه‌ای
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mount, type } from "./setup.mjs";
+import { K, mount, type } from "./setup.mjs";
 import "../dist/index.js";
 
 const key = (el, k, extra = {}) => el.dispatchEvent(new KeyboardEvent("keydown", { key: k, bubbles: true, cancelable: true, ...extra }));
@@ -106,7 +106,7 @@ test("kashi-infinite-scroll: دکمهٔ نمایش بیشتر، خطا و پای
   s.querySelector("[data-more]").click();
   assert.equal(n, 1);
   s.setAttribute("loading", "");
-  assert.equal(s.querySelector(".k-infinite__items").getAttribute("aria-busy"), "");
+  assert.equal(s.querySelector(".k-infinite__items").getAttribute("aria-busy"), "true"); // مقدار خالی یعنی false
   const a = document.createElement("article");
   a.textContent = "دو";
   s.list.append(a);
@@ -162,4 +162,150 @@ test("kashi-combobox: جستجوی فینگلیش", async () => {
   await new Promise((r) => setTimeout(r, 0));
   const opts = [...c.querySelectorAll('[role="option"]')].map((o) => o.textContent.trim());
   assert.deepEqual(opts, ["شیراز"]);
+});
+
+test("kashi-signature-pad: کلیدهای جهت حالت را عوض می‌کنند و توضیح به خطا وصل است", () => {
+  const s = mount('<kashi-signature-pad label="امضا" error="امضا لازم است"></kashi-signature-pad>');
+  const ref = s.querySelector("canvas").getAttribute("aria-describedby");
+  assert.equal(document.getElementById(ref)?.textContent, "امضا لازم است");
+  s.querySelector('[data-mode="draw"]').focus();
+  document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }));
+  assert.equal(document.activeElement.dataset.mode, "type");
+  assert.equal(document.activeElement.getAttribute("aria-checked"), "true");
+});
+
+test("kashi-carousel: پس از جابه‌جا شدن در صفحه ناظرش دوباره کار می‌کند", async () => {
+  let live = 0;
+  const Old = globalThis.IntersectionObserver;
+  globalThis.IntersectionObserver = class { observe() { this.on ??= !!++live; } disconnect() { if (this.on) live--; this.on = null; } unobserve() {} };
+  try {
+    const c = mount('<kashi-carousel label="محصول"><div>۱</div><div>۲</div><div>۳</div></kashi-carousel>');
+    c.go(1);
+    const box = document.createElement("div");
+    document.body.append(box);
+    box.append(c);
+    await new Promise((r) => setTimeout(r));
+    assert.equal(live, 1);
+    assert.equal(c.querySelectorAll(".k-carousel__slide").length, 3);
+    assert.equal(c.querySelectorAll('.k-carousel__dot')[1].getAttribute("aria-current"), "true");
+  } finally {
+    globalThis.IntersectionObserver = Old;
+  }
+});
+
+test("kashi-command-palette: فهرست کوتاه‌تر ردیف فعال را گم نمی‌کند", () => {
+  const p = mount("<kashi-command-palette></kashi-command-palette>");
+  p.items = [1, 2, 3].map((n) => ({ id: `${n}`, label: `دستور ${n}` }));
+  p.show();
+  const input = p.querySelector("input");
+  input.dispatchEvent(new KeyboardEvent("keydown", { key: "End", bubbles: true }));
+  p.items = [{ id: "a", label: "تنها" }];
+  assert.equal(p.querySelectorAll('[aria-selected="true"]').length, 1);
+  p.close();
+});
+
+test("kashi-splitter: پنل تودرتو دستهٔ خودش را به‌روز می‌کند و size=0 معتبر است", () => {
+  const o = mount('<kashi-splitter id="o" size="30" min="0" label="بیرونی"><kashi-splitter id="i" size="60" label="درونی"><p>۱</p><p>۲</p></kashi-splitter><p>۳</p></kashi-splitter>');
+  const own = (el) => el.firstElementChild.querySelector(":scope > .k-splitter__handle");
+  const inner = o.querySelector("#i");
+  o.value = 50;
+  assert.equal(own(o).getAttribute("aria-valuenow"), "50");
+  assert.equal(own(inner).getAttribute("aria-valuenow"), "60");
+  assert.equal(own(o).getAttribute("aria-label"), "بیرونی");
+  o.setAttribute("size", "0");
+  assert.equal(o.value, 0);
+  o.setAttribute("min", "20");
+  assert.equal(o.value, 20);
+});
+
+test("kashi-virtual-list: اضافه شدن به ته فهرست ردیف‌ها و فوکوس را نگه می‌دارد", () => {
+  const v = mount('<kashi-virtual-list height="200px"></kashi-virtual-list>');
+  v.renderItem = (x) => `<button>${x}</button>`;
+  v.items = ["الف", "ب", "پ"];
+  const b = v.querySelector("button");
+  b.focus();
+  v.items = [...v.items, "ت", "ث"];
+  assert.equal(document.activeElement, b);
+  assert.equal(v.querySelectorAll("button").length, 5);
+  assert.equal(b.closest("[role=listitem]").getAttribute("aria-setsize"), "5");
+  v.items = ["ج"];
+  assert.equal(v.querySelector("button").textContent, "ج");
+  assert.equal(v.querySelectorAll("button").length, 1);
+});
+
+test("kashi-infinite-scroll: موردی که هم‌زمان با پایان loading به خود عنصر اضافه شده شمرده می‌شود", () => {
+  const s = mount('<kashi-infinite-scroll has-more loading label="اخبار"><p>یک</p></kashi-infinite-scroll>');
+  s.append(document.createElement("p"), document.createElement("p"));
+  s.removeAttribute("loading");
+  assert.match(s.querySelector(".k-infinite [aria-live]").textContent, /۲ مورد/);
+  assert.equal(s.querySelectorAll(".k-infinite__items > p").length, 3);
+});
+
+test("kashi-tabs: زبانهٔ غیرفعال در آغاز و پس از بستن انتخاب نمی‌شود", () => {
+  const t = mount('<kashi-tabs label="x"><div data-tab="۱" data-value="a" data-disabled></div><div data-tab="۲" data-value="b"></div><div data-tab="۳" data-value="c" data-closable></div><div data-tab="۴" data-value="d" data-disabled></div></kashi-tabs>');
+  assert.equal(t.value, "b");
+  t.value = "c";
+  t.querySelector(".k-tabs__close").dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  assert.equal(t.value, "b");
+});
+
+test("کلاسی که کاربر روی خود عنصر نوشته پاک نمی‌شود", async () => {
+  for (const tag of ["kashi-toolbar", "kashi-toggle-group", "kashi-list", "kashi-navigation-bar", "kashi-split-button", "kashi-emoji-picker", "kashi-event-calendar"]) {
+    const el = mount(`<${tag} class="mt-4 mine" label="x"><button>۱</button></${tag}>`);
+    await new Promise((r) => setTimeout(r));
+    assert.ok(el.classList.contains("mine") && el.classList.contains("mt-4"), tag);
+    assert.ok([...el.classList].some((c) => c.startsWith("k-")), tag);
+  }
+  const t = mount('<kashi-toolbar class="mine" plain label="x"><button>۱</button></kashi-toolbar>');
+  await new Promise((r) => setTimeout(r));
+  t.removeAttribute("plain");
+  assert.equal(t.className, "mine k-toolbar");
+});
+
+test("مقدار ویژگی‌ها کد HTML تزریق نمی‌کند", () => {
+  const evil = 'x" onpwn="1"><img data-pwn>';
+  for (const tag of K.KASHI_ELEMENTS) {
+    for (const a of customElements.get(tag).observedAttributes ?? []) {
+      const el = document.createElement(tag);
+      el.setAttribute("name", "x");
+      el.setAttribute("value", "1");
+      el.setAttribute(a, evil);
+      document.body.append(el);
+      assert.equal(document.querySelector("[onpwn], [data-pwn]"), null, `${tag} ${a}`);
+      el.remove();
+    }
+  }
+});
+
+test("kashi-list-item: با انتخاب شدن، فوکوس روی ردیف می‌ماند", async () => {
+  const el = mount('<kashi-list-item heading="سارا" interactive></kashi-list-item>');
+  el.querySelector("button").focus();
+  el.setAttribute("selected", "");
+  await Promise.resolve();
+  assert.equal(document.activeElement, el.querySelector(".k-list__main"));
+});
+
+test("پاک کردن فرم (reset) مقدار آغازین فیلدهای کاشی را برمی‌گرداند", async () => {
+  const wait = () => new Promise((r) => setTimeout(r, 15));
+  const f = mount(`<form>
+    <kashi-number-input name="n" value="12"></kashi-number-input>
+    <kashi-tag-input name="t" value="الف"></kashi-tag-input>
+    <kashi-cascader name="c" value="a"></kashi-cascader>
+    <kashi-select name="s"><option value="x">x</option><option value="y">y</option></kashi-select>
+    <kashi-color-picker name="k"></kashi-color-picker>
+    <kashi-date-picker name="d"></kashi-date-picker>
+  </form>`);
+  await wait();
+  const el = (n) => f.querySelector(`:scope > [name=${n}]`);
+  const send = () => Object.fromEntries([...f.elements].filter((e) => /^[ntcskd]$/.test(e.name)).map((e) => [e.name, e.value]));
+  const start = send();
+  assert.equal(start.n, "12");
+  Object.entries({ n: 99, t: "ب", c: ["b"], s: "y", k: "#00ff00", d: "2026-11-07" }).forEach(([n, v]) => (el(n).value = v));
+  await wait();
+  const changed = send();
+  for (const n of Object.keys(start)) assert.notEqual(changed[n], start[n], n);
+  f.reset();
+  await wait();
+  assert.deepEqual(send(), start);
+  assert.equal(el("n").value, 12);
 });

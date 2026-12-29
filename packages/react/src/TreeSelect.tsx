@@ -1,6 +1,6 @@
 "use client";
 
-import { arr } from "./utils.js";
+import { arr, useFormReset } from "./utils.js";
 import { useEffect, useId, useMemo, useRef, useState, type ChangeEvent, type KeyboardEvent, type ReactNode } from "react";
 import { faCommon, faTreeSelect, persianMatch } from "@kashi-ui/persian";
 import { Badge } from "./Badge.js";
@@ -91,6 +91,7 @@ export function TreeSelect({
   const [announce, setAnnounce] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  useFormReset(wrap, () => { setInner(inner); setQuery(""); setOpen(false); });
 
   const kids = (n: TreeSelectNode): TreeSelectNode[] | undefined => (n.children?.length ? arr(n.children) : loaded[n.id]);
   const hasKids = (n: TreeSelectNode) => !n.isLeaf && (!!kids(n)?.length || (!!loadChildren && !n.children && !(n.id in loaded)));
@@ -160,6 +161,8 @@ export function TreeSelect({
     }
   };
 
+  /** مقدارهایی که شاخه‌شان هنوز بارگذاری نشده؛ با تیک زدن گرهٔ دیگر نباید گم شوند */
+  const unknown = () => values.filter((v) => !find(v));
   const pick = (n: TreeSelectNode) => {
     if (n.disabled || readOnly) return;
     if (!multiple) {
@@ -171,7 +174,7 @@ export function TreeSelect({
       return;
     }
     const { next, off } = toggleLeaves(n, leaves, kids);
-    setValue(treeCheckedValue(items, next, checkStrategy, kids));
+    setValue([...unknown(), ...treeCheckedValue(items, next, checkStrategy, kids)]);
     setAnnounce(off ? M.common.removed(n.label) : M.common.selected(n.label));
   };
 
@@ -301,7 +304,7 @@ export function TreeSelect({
                 const node = find(t.id);
                 const next = new Set(leaves);
                 for (const l of node ? leavesOf(node, kids) : [t]) next.delete(l.id);
-                setValue(treeCheckedValue(items, next, checkStrategy, kids).filter((x) => x !== t.id));
+                setValue([...unknown(), ...treeCheckedValue(items, next, checkStrategy, kids)].filter((x) => x !== t.id));
               }} removeLabel={M.common.remove(t.label)}>{t.label}</Badge>
             ))}
             {extra > 0 && <Badge tone="neutral">{M.treeSelect.more(N(extra))}</Badge>}

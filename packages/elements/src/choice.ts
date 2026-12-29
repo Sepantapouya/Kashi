@@ -264,7 +264,7 @@ export class KashiSelect extends HTMLBase {
       if (!this.isConnected) return;
       if (!this.rendered) {
         if (this.list === null) this.list = this.readOptions();
-        if (this.current === null) this.current = this.getAttribute("value") ?? (this.hasAttribute("placeholder") ? "" : this.enabled()[0]?.value ?? "");
+        if (this.current === null) this.current = this.getAttribute("value") ?? this.startValue();
       }
       this.render();
     });
@@ -296,6 +296,10 @@ export class KashiSelect extends HTMLBase {
     (this.trigger ?? this.nativeEl)?.focus(options);
   }
 
+  /** مقدار آغازین بدون ویژگی value */
+  startValue() {
+    return this.hasAttribute("placeholder") ? "" : (this.enabled()[0]?.value ?? "");
+  }
   private readOptions(): SelectOption[] {
     const out: SelectOption[] = [];
     for (const el of this.querySelectorAll<HTMLOptionElement>(":scope > option, :scope > optgroup > option")) {
@@ -329,10 +333,10 @@ export class KashiSelect extends HTMLBase {
     const nameAttr = this.getAttribute("name") ? ` name="${esc(this.getAttribute("name"))}"` : "";
     let control: string;
     if (native) {
-      control = `<div class="${cx("k-select", size !== "md" && `k-select--${size}`)}"><select id="${id}" class="k-select__control"${nameAttr}${required ? " required" : ""}${disabled ? " disabled" : ""}${!label && ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : ""}>${placeholder !== null ? `<option value="" disabled>${esc(placeholder)}</option>` : ""}${optionTags}</select></div>`;
+      control = `<div class="${cx("k-select", size !== "md" && `k-select--${esc(size)}`)}"><select id="${id}" class="k-select__control"${nameAttr}${required ? " required" : ""}${disabled ? " disabled" : ""}${!label && ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : ""}>${placeholder !== null ? `<option value="" disabled>${esc(placeholder)}</option>` : ""}${optionTags}</select></div>`;
     } else {
       const listId = `${id}-list`;
-      control = `<div class="${cx("k-select", "k-select--custom", size !== "md" && `k-select--${size}`)}"${readonly ? " data-readonly" : ""}${bool(this, "loading") ? ' aria-busy="true"' : ""}><button id="${id}" type="button" role="combobox" class="k-select__control" aria-haspopup="listbox" aria-expanded="false" aria-controls="${listId}"${required ? ' aria-required="true"' : ""}${readonly ? ' aria-readonly="true"' : ""}${disabled ? " disabled" : ""}${!label && ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : ""}><span class="k-select__value"></span>${CHEVRON}</button><ul id="${listId}" role="listbox" aria-labelledby="${id}" class="k-listbox k-select__list" hidden tabindex="-1" popover="manual"></ul><select class="k-select__native" tabindex="-1" aria-hidden="true"${nameAttr}${required ? " required" : ""}${disabled ? " disabled" : ""}><option value=""></option>${opts.map((o) => `<option value="${esc(o.value)}"${o.disabled ? " disabled" : ""}>${esc(o.label)}</option>`).join("")}</select></div>`;
+      control = `<div class="${cx("k-select", "k-select--custom", size !== "md" && `k-select--${esc(size)}`)}"${readonly ? " data-readonly" : ""}${bool(this, "loading") ? ' aria-busy="true"' : ""}><button id="${id}" type="button" role="combobox" class="k-select__control" aria-haspopup="listbox" aria-expanded="false" aria-controls="${listId}"${required ? ' aria-required="true"' : ""}${readonly ? ' aria-readonly="true"' : ""}${disabled ? " disabled" : ""}${!label && ariaLabel ? ` aria-label="${esc(ariaLabel)}"` : ""}><span class="k-select__value"></span>${CHEVRON}</button><ul id="${listId}" role="listbox" aria-labelledby="${id}" class="k-listbox k-select__list" hidden tabindex="-1" popover="manual"></ul><select class="k-select__native" tabindex="-1" aria-hidden="true"${nameAttr}${required ? " required" : ""}${disabled ? " disabled" : ""}><option value=""></option>${opts.map((o) => `<option value="${esc(o.value)}"${o.disabled ? " disabled" : ""}>${esc(o.label)}</option>`).join("")}</select></div>`;
     }
     this.querySelector(":scope > .k-field")?.remove();
     this.insertAdjacentHTML("afterbegin", fieldHTML({ id, label, required, control }));

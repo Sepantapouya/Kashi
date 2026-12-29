@@ -2,7 +2,7 @@
 
 import { useId, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { useIsomorphicLayoutEffect, arr, radioArrows } from "./utils.js";
+import { useIsomorphicLayoutEffect, arr, radioArrows, useFormReset } from "./utils.js";
 
 export interface SegmentedOption {
   value: string;
@@ -70,6 +70,7 @@ export function SegmentedControl({
   };
   // ریزتعامل: دستگیرهٔ انتخاب با تغییر گزینه می‌لغزد؛ تا اندازه‌گیری نشده، سبک ایستای CSS نمایش داده می‌شود
   const ref = useRef<HTMLDivElement>(null);
+  useFormReset(ref, () => setInner(inner));
   const [box, setBox] = useState<{ x: number; w: number } | null>(null);
   useIsomorphicLayoutEffect(() => {
     const el = ref.current;

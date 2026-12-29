@@ -5,7 +5,7 @@ import { isValidTaxId, normalizeTaxId } from "@kashi-ui/persian";
 import { Input, type InputProps } from "./Input.js";
 import { useMessages } from "./KashiProvider.js";
 import { useComposition } from "./useDigitsInput.js";
-import { mergeRefs } from "./utils.js";
+import { mergeRefs, useFormReset } from "./utils.js";
 import { faInvalid } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "inputMode">;
@@ -31,6 +31,7 @@ export const TaxIdInput = forwardRef<HTMLInputElement, TaxIdInputProps>(function
   const [inner, setInner] = useState(() => normalizeTaxId(defaultValue).slice(0, 22));
   const [touched, setTouched] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
+  useFormReset(inputRef, () => { setInner(inner); setTouched(false); });
   const { draft, track } = useComposition(inputRef);
   const raw = value !== undefined ? normalizeTaxId(value).slice(0, 22) : inner;
   const showInvalid = raw.length > 0 && (touched || raw.length === 22) && !isValidTaxId(raw);

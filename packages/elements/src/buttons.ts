@@ -169,6 +169,11 @@ export class KashiSegmentedControl extends HTMLBase {
   private current: string[] = [];
   private ro: ResizeObserver | null = null;
   private key = uid("kashi-seg");
+  private initial = "";
+  /** مقدار آغازین بدون ویژگی value */
+  startValue() {
+    return this.initial;
+  }
   connectedCallback() {
     afterParse(() => {
       if (!this.isConnected) return;
@@ -226,7 +231,8 @@ export class KashiSegmentedControl extends HTMLBase {
     }
     for (const o of opts) o.remove();
     const given = this.getAttribute("value"), marked = opts.filter((o) => o.hasAttribute("selected")).map((o) => o.value);
-    this.current = given !== null ? this.split(given) : this.many ? marked : [marked[0] ?? opts.find((o) => !o.disabled)?.value ?? ""];
+    this.initial = this.many ? marked.join(",") : (marked[0] ?? opts.find((o) => !o.disabled)?.value ?? "");
+    this.current = this.split(given ?? this.initial);
     box.addEventListener("change", (e) => {
       const input = e.target as HTMLInputElement;
       if (bool(this, "readonly")) {

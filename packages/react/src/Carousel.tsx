@@ -104,13 +104,17 @@ export function Carousel({
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndexState] = useState(0);
   const [boxIndex, setBoxIndex] = useState<number | null>(null);
-  const pages = Math.max(1, slides.length - perView + 1);
+  const pages = Math.max(1, Math.ceil(slides.length - perView + 1));
 
+  // observer بین رندرها زنده می‌ماند؛ آخرین callback و آخرین اسلاید از ref خوانده می‌شوند
+  const shown = useRef(0);
+  const notify = useRef(onIndexChange);
+  notify.current = onIndexChange;
   const setIndex = (i: number) => {
-    setIndexState((old) => {
-      if (old !== i) onIndexChange?.(i);
-      return i;
-    });
+    if (shown.current === i) return;
+    shown.current = i;
+    setIndexState(i);
+    notify.current?.(i);
   };
 
   // اسلاید فعال از روی موقعیت اسکرول (فقط در حالت slide)
@@ -245,8 +249,10 @@ export function Carousel({
           if (step) {
             e.preventDefault();
             go(index + step);
-          } else if (e.key === "Home") go(0);
-          else if (e.key === "End") go(pages - 1);
+          } else if (e.key === "Home" || e.key === "End") {
+            e.preventDefault(); // وگرنه خود صفحه هم به بالا یا پایین می‌پرد
+            go(e.key === "Home" ? 0 : pages - 1);
+          }
           else if (lightbox && e.key === "Enter" && e.target === e.currentTarget) openBox(index);
         }}
       >
@@ -326,8 +332,9 @@ export function Carousel({
           ref={dialog}
           className="k-carousel__lightbox"
           aria-label={M.carousel.lightbox(label)}
-          onClose={() => { closeBox(); boxOpener.current?.focus({ preventScroll: true }); }}
+          onClose={(e) => { if (e.target !== e.currentTarget) return; closeBox(); boxOpener.current?.focus({ preventScroll: true }); }}
           onCancel={(e) => {
+            if (e.target !== e.currentTarget) return;
             e.preventDefault();
             closeBox();
           }}

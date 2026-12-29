@@ -13,6 +13,7 @@ import { applyMeasurements, buildOffsets, canMeasure, indexAt, measureElement, s
 export class KashiVirtualList extends HTMLBase {
   static observedAttributes = ["estimate-size", "fixed-size", "gap", "overscan", "height", "label"];
   private list: unknown[] = [];
+  private seen = 0;
   private render_: ((item: unknown, index: number) => string | Node) | null = null;
   private sizes = new Map<number, number>();
   private offsets: Float64Array = new Float64Array(1);
@@ -42,10 +43,21 @@ export class KashiVirtualList extends HTMLBase {
     return this.list;
   }
   set items(v: unknown[]) {
+    const old = this.list, count = this.seen;
     this.list = Array.isArray(v) ? v : v == null ? [] : Array.from(v as Iterable<unknown>);
-    this.sizes.clear();
+    // قد موردهای دست‌نخورده می‌ماند؛ وگرنه با اضافه شدن موردهای تازه به ته فهرست، جای اسکرول می‌پرید
+    let same = 0;
+    while (same < count && same < this.list.length && old[same] === this.list[same]) same++;
+    for (const i of [...this.sizes.keys()]) if (i >= same) this.sizes.delete(i);
+    this.seen = this.list.length;
     this.endFired = -1;
-    if (this.box) this.measureAll();
+    if (!this.box) return;
+    if (!same || same !== count || this.list.length === count) { this.measureAll(); return; }
+    // فقط به ته اضافه شده: ردیف‌های ساخته‌شده و فوکوس داخلشان دست نمی‌خورند
+    this.computeOffsets();
+    this.applyAttrs();
+    for (const el of this.space!.children) el.setAttribute("aria-setsize", String(this.list.length));
+    this.update();
   }
   get renderItem() {
     return this.render_;
@@ -254,6 +266,9 @@ export class KashiInfiniteScroll extends HTMLBase {
   }
 
   private announce() {
+    // موردهایی که همین لحظه به خود عنصر اضافه شده‌اند هنوز به فهرست نرفته‌اند
+    const root = this.firstElementChild;
+    for (const node of [...this.childNodes]) if (node !== root && node !== this.items) this.items!.append(node);
     const now = this.items!.children.length;
     if (now > this.count && this.count > 0) this.liveEl!.textContent = msg().infinite.loaded(num(this, now - this.count));
     this.count = now;
@@ -281,7 +296,8 @@ export class KashiInfiniteScroll extends HTMLBase {
     const hasMore = bool(this, "has-more");
     const loading = this.hasAttribute("loading");
     const error = this.hasAttribute("error");
-    this.items!.toggleAttribute("aria-busy", loading);
+    if (loading) this.items!.setAttribute("aria-busy", "true");
+    else this.items!.removeAttribute("aria-busy");
     const button = this.getAttribute("mode") === "button";
     let html = "";
     if (loading) html += `<div class="k-infinite__loader" aria-hidden="true">${"<span class=\"k-skeleton k-infinite__sk\"></span>".repeat(3)}</div><span class="k-sr-only" role="status">${esc(L.loading)}</span>`;

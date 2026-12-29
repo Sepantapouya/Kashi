@@ -71,8 +71,14 @@ export function DropdownMenu({ trigger, label, align = "start", side = "bottom",
         "aria-haspopup": "menu",
         "aria-expanded": open,
         "aria-controls": open ? `${id}-menu` : undefined,
-        onClick: () => (open ? close(false) : openWith("first")),
+        onClick: (e: unknown) => {
+          (trigger.props.onClick as ((e: unknown) => void) | undefined)?.(e);
+          if (open) close(false);
+          else openWith("first");
+        },
         onKeyDown: (e: KeyboardEvent) => {
+          (trigger.props.onKeyDown as ((e: KeyboardEvent) => void) | undefined)?.(e);
+          if (e.defaultPrevented) return;
           if (e.key === "ArrowDown" || e.key === "ArrowUp") {
             e.preventDefault();
             openWith(e.key === "ArrowUp" ? "last" : "first");
@@ -113,7 +119,7 @@ export function menuKeyDown(e: KeyboardEvent<HTMLElement>, menu: HTMLElement | n
   else if (e.key === "End") go(list.length - 1);
   else if (e.key === "Escape") close();
   else if (e.key === "Tab") return dismiss();
-  else if (e.key.length === 1 && /\S/.test(e.key)) {
+  else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
     // پرش با حرف اول
     const k = e.key.toLowerCase();
     const start = i + 1;
@@ -162,7 +168,7 @@ export function MenuItem({ onSelect, icon, shortcut, tone = "default", disabled,
   return (
     <li role="none">
       {href && !disabled ? (
-        <a role="menuitem" tabIndex={-1} className={cls} href={href} onClick={() => ctx?.close(false)}>{content}</a>
+        <a role="menuitem" tabIndex={-1} className={cls} href={href} onClick={() => { onSelect?.(); ctx?.close(false); }}>{content}</a>
       ) : (
         <button type="button" role={checkable ? "menuitemcheckbox" : "menuitem"} aria-checked={checkable ? checked : undefined} tabIndex={-1} className={cls} aria-disabled={disabled || undefined} onClick={select}>{content}</button>
       )}

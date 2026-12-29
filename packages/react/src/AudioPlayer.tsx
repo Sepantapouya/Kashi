@@ -45,11 +45,12 @@ export function AudioPlayer({ src, title, peaks, duration, rates: ratesProp = [1
   const wave = peaks === "auto" ? auto : peaks ?? [];
 
   useEffect(() => {
-    setTime(0);
-    setPlaying(false);
+    const a = audio.current;
+    // فقط با src تازه از اول؛ رسیدن duration وسط پخش، دکمه را به «پخش» برنمی‌گرداند
+    setTime(a?.currentTime ?? 0);
+    setPlaying(!!a && !a.paused);
     setFailed(false);
     setLength(duration ?? 0);
-    const a = audio.current;
     // فراداده شاید پیش از آماده شدن React رسیده باشد
     if (a && a.readyState > 0 && Number.isFinite(a.duration)) setLength(a.duration);
   }, [src, duration]);

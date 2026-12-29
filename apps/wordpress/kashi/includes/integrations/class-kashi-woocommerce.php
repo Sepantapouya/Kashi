@@ -199,6 +199,10 @@ final class Kashi_WooCommerce {
 	 */
 	public static function validate_classic( $data, $errors ) {
 		foreach ( array( 'billing', 'shipping' ) as $group ) {
+			// Without a separate address WooCommerce copies billing to shipping: one mistake, one message.
+			if ( 'shipping' === $group && isset( $data['ship_to_different_address'] ) && ! $data['ship_to_different_address'] ) {
+				continue;
+			}
 			$country = isset( $data[ $group . '_country' ] ) ? $data[ $group . '_country' ] : '';
 			foreach ( array( 'national_id', 'phone', 'postcode' ) as $key ) {
 				$name = $group . '_' . $key;
@@ -210,7 +214,7 @@ final class Kashi_WooCommerce {
 				if ( 'national_id' !== $key && 'IR' !== $country ) {
 					continue;
 				}
-				$check = Kashi_Fields::check( $kind, Kashi_Fields::normalize( $kind, $data[ $name ] ) );
+				$check = Kashi_Fields::check_raw( $kind, $data[ $name ] );
 				if ( true !== $check ) {
 					$errors->add( $name . '_validation', $check, array( 'id' => $name ) );
 				}
@@ -234,7 +238,7 @@ final class Kashi_WooCommerce {
 			if ( ! $kind || empty( $fields[ $key ] ) ) {
 				continue;
 			}
-			$check = Kashi_Fields::check( $kind, Kashi_Fields::normalize( $kind, $fields[ $key ] ) );
+			$check = Kashi_Fields::check_raw( $kind, $fields[ $key ] );
 			if ( true !== $check ) {
 				$errors->add( 'kashi_invalid_' . $group . '_' . $key, $check );
 			}

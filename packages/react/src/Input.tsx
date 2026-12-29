@@ -1,12 +1,9 @@
 "use client";
 
-import {
-  forwardRef, useId, useRef, useState,
-  type ChangeEvent, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes,
-} from "react";
+import { forwardRef, useId, useRef, useState, type ChangeEvent, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes, type RefObject } from "react";
 import { cx } from "./cx.js";
 import { Field, describedBy, type FieldClassNames } from "./Field.js";
-import { mergeRefs, useIsomorphicLayoutEffect } from "./utils.js";
+import { mergeRefs, useIsomorphicLayoutEffect, useFormReset } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faInput } from "@kashi-ui/persian";
 
@@ -81,8 +78,9 @@ const X = () => (
 );
 
 /** طول متن فعلی، برای کنترل‌شده و کنترل‌نشده */
-function useLength(value: unknown, defaultValue: unknown) {
+function useLength(ref: RefObject<Element | null>, value: unknown, defaultValue: unknown) {
   const [len, setLen] = useState(() => String(defaultValue ?? "").length);
+  useFormReset(ref, () => setLen(len));
   const controlled = value !== undefined;
   return [controlled ? String(value ?? "").length : len, (e: { target: { value: string } }) => !controlled && setLen(e.target.value.length)] as const;
 }
@@ -115,7 +113,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const inputId = id ?? autoId;
   const inner = useRef<HTMLInputElement>(null);
   const [revealed, setRevealed] = useState(false);
-  const [length, trackLength] = useLength(value, defaultValue);
+  const [length, trackLength] = useLength(inner, value, defaultValue);
   const isPassword = type === "password";
   const M = useMessages({ input: faInput });
   const { clear = M.input.clear, show = M.input.show, hide = M.input.hide, loading: loadingLabel = M.input.checking } = labels;
@@ -203,7 +201,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   const autoId = useId();
   const inputId = id ?? autoId;
   const inner = useRef<HTMLTextAreaElement>(null);
-  const [length, trackLength] = useLength(value, defaultValue);
+  const [length, trackLength] = useLength(inner, value, defaultValue);
   const counterId = `${inputId}-count`;
 
   // ارتفاع خودکار: در مرورگرهای جدید با field-sizing، وگرنه با اندازه‌گیری scrollHeight

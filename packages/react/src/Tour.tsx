@@ -55,11 +55,11 @@ export function Tour({ steps: stepsProp, open, onOpenChange, onFinish, labels = 
     const update = () => setRect(el.getBoundingClientRect());
     update();
     const t = setTimeout(update, 400);
-    addEventListener("scroll", update, { passive: true });
+    addEventListener("scroll", update, { passive: true, capture: true });
     addEventListener("resize", update);
     return () => {
       clearTimeout(t);
-      removeEventListener("scroll", update);
+      removeEventListener("scroll", update, true);
       removeEventListener("resize", update);
     };
   }, [open, i, s?.target]);
@@ -73,8 +73,11 @@ export function Tour({ steps: stepsProp, open, onOpenChange, onFinish, labels = 
     const top = below ? rect.bottom + 12 : Math.max(12, rect.top - 12 - c.height);
     const left = Math.min(innerWidth - c.width - 12, Math.max(12, rect.left + rect.width / 2 - c.width / 2));
     setCardPos({ top, left });
-    card.current.focus({ preventScroll: true });
   }, [rect, open, i]);
+  // فقط با باز شدن و عوض شدن مرحله؛ وگرنه با هر اسکرول فوکوس از دکمهٔ «بعدی» به خود کارت می‌پرید
+  useIsomorphicLayoutEffect(() => {
+    if (open) card.current?.focus({ preventScroll: true });
+  }, [open, i]);
 
   if (!open || !s) return null;
   const last = i === steps.length - 1;

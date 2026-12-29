@@ -104,7 +104,7 @@ export function Pagination({
             <label className="k-pagination__tool">
               <span className="k-select k-select--sm">
                 <select className="k-select__control" value={pageSize} onChange={(e) => onPageSizeChange(Number(e.target.value))}>
-                  {pageSizes.map((sz) => <option key={sz} value={sz}>{n(sz)}</option>)}
+                  {(pageSize === undefined || pageSizes.includes(pageSize) ? pageSizes : [...pageSizes, pageSize].sort((a, b) => a - b)).map((sz) => <option key={sz} value={sz}>{n(sz)}</option>)}
                 </select>
               </span>
               <span>{perPage}</span>

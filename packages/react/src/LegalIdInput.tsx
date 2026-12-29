@@ -31,7 +31,7 @@ export const LegalIdInput = forwardRef<HTMLInputElement, LegalIdInputProps>(func
   digits ??= D;
   invalidMessage ??= M.invalid.legalId;
   const [touched, setTouched] = useState(false);
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 11, format: (d) => d, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 11, format: (d) => d, digits, onReset: () => setTouched(false) });
   const showInvalid = raw.length > 0 && (touched || raw.length === 11) && !isValidLegalId(raw);
 
   return (

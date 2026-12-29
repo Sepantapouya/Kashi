@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { EMPTY_ADDRESS, getCities, type IranAddress } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { CitySelect } from "./CitySelect.js";
@@ -10,6 +10,7 @@ import { PostalCodeInput } from "./PostalCodeInput.js";
 import { ProvinceSelect } from "./ProvinceSelect.js";
 import { useMessages } from "./KashiProvider.js";
 import { faAddress, faIranMap } from "@kashi-ui/persian";
+import { useFormReset } from "./utils.js";
 
 type Field = keyof IranAddress;
 
@@ -43,6 +44,8 @@ export function AddressForm({
 }: AddressFormProps) {
   const errors = errorsProp ?? {};
   const [inner, setInner] = useState<IranAddress>({ ...EMPTY_ADDRESS, ...defaultValue });
+  const root = useRef<HTMLFieldSetElement>(null);
+  useFormReset(root, () => setInner(inner));
   const address = value ?? inner;
   const M = useMessages({ address: faAddress, iranMap: faIranMap });
   const A = M.address;
@@ -63,7 +66,7 @@ export function AddressForm({
   };
 
   return (
-    <fieldset className={cx("k-address", map && "k-address--map", className)} disabled={disabled}>
+    <fieldset ref={root} className={cx("k-address", map && "k-address--map", className)} disabled={disabled}>
       {legend && <legend className="k-address__legend">{legend}</legend>}
       {/* چیدمان روی این div است، نه fieldset (address.css) */}
       <div className="k-address__body">

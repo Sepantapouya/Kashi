@@ -33,7 +33,7 @@ export class KashiGantt extends HTMLBase {
   static observedAttributes = ["tasks", "from", "to", "today", "editable", "holidays", "label", "task-header", "reschedule-menu"];
   private data: Task[] | null = null;
   private moved = false;
-  private drag: { id: string; x: number; kind: "move" | "end"; start: Date; end: Date; px: number; dir: number; moved: boolean; delta: number } | null = null;
+  private drag: { id: string; x: number; kind: "move" | "end"; start: Date; end: Date; px: number; dir: number; moved: boolean; delta: number; at: number } | null = null;
 
   connectedCallback() {
     this.render();
@@ -54,7 +54,7 @@ export class KashiGantt extends HTMLBase {
   private norm(list: GanttTaskInput[]): Task[] {
     return list.map((t) => ({
       id: String(t.id), name: t.name, start: mid(dt(t.start) ?? new Date()), end: mid(dt(t.end) ?? dt(t.start) ?? new Date()),
-      progress: Math.max(0, Math.min(100, Number.isFinite(t.progress) ? t.progress! : 0)), color: t.color, dependsOn: t.dependsOn ?? [], milestone: !!t.milestone,
+      progress: Math.max(0, Math.min(100, Number.isFinite(t.progress) ? t.progress! : 0)), color: t.color, dependsOn: Array.isArray(t.dependsOn) ? t.dependsOn : typeof t.dependsOn === "string" ? [t.dependsOn] : [], milestone: !!t.milestone,
     }));
   }
 
@@ -148,7 +148,7 @@ export class KashiGantt extends HTMLBase {
         const r = bar.getBoundingClientRect(), rtl = isRtl(bar), k = t();
         const edge = rtl ? e.clientX - r.left : r.right - e.clientX;
         const len = k.milestone ? 1 : diff(k.start, k.end) + 1;
-        this.drag = { id, x: e.clientX, kind: !k.milestone && edge < 10 ? "end" : "move", start: k.start, end: k.end, px: r.width / len, dir: rtl ? -1 : 1, moved: false, delta: 0 };
+        this.drag = { id, x: e.clientX, kind: !k.milestone && edge < 10 ? "end" : "move", start: k.start, end: k.end, px: k.milestone ? (bar.parentElement!.scrollWidth || r.width) / (parseInt(this.querySelector<HTMLElement>(".k-gantt")!.style.getPropertyValue("--k-gantt-days")) || 1) : r.width / len, dir: rtl ? -1 : 1, moved: false, delta: 0, at: Number(bar.style.getPropertyValue("--start")) };
       });
       bar.addEventListener("pointermove", (e) => {
         const d = this.drag;
@@ -159,7 +159,8 @@ export class KashiGantt extends HTMLBase {
         bar.setAttribute("data-dragging", "");
         const start = d.kind === "move" ? add(d.start, d.delta) : d.start;
         const end = d.kind === "move" ? add(d.end, d.delta) : add(d.end, Math.max(d.delta, -diff(d.start, d.end)));
-        bar.style.transform = `translateX(${(d.kind === "move" ? d.delta : 0) * d.px * d.dir}px)`;
+        // نه transform: لوزیِ نقطهٔ عطف چرخیده است و مورب جابه‌جا می‌شد
+        if (d.kind === "move") bar.style.setProperty("--start", String(d.at + d.delta));
         if (d.kind === "end") bar.style.inlineSize = `calc(${diff(start, end) + 1} * var(--_day) - 4px)`;
       });
       bar.addEventListener("pointerup", () => {

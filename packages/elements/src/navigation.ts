@@ -1,5 +1,5 @@
 // نوار پیمایش پایین و فهرست ردیف‌ها. فرزندان جابه‌جا نمی‌شوند، پس v-for و {#each} و innerHTML هم ردیف کم و زیاد می‌کنند.
-import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, num, svg, uid } from "./base.js";
+import { afterParse, bool, define, emit, esc, HTMLBase, ICONS, msg, num, svg, uid, hostClass } from "./base.js";
 import { cx, isRtl, takeSlot, said } from "./parts.js";
 
 const DOTS = '<svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="16" cy="10" r="1.6"/></svg>';
@@ -80,7 +80,7 @@ export class KashiNavigationBar extends HTMLBase {
     const labels = this.getAttribute("labels");
     this.setAttribute("role", "navigation");
     this.setAttribute("aria-label", this.getAttribute("label") ?? msg().navigationBar.label);
-    this.className = cx("k-navigation", bool(this, "fixed") && "k-navigation--fixed", bool(this, "mobile-only") && "k-navigation--mobile", labels === "selected" && "k-navigation--labels-selected", labels === "never" && "k-navigation--labels-none");
+    hostClass(this, cx("k-navigation", bool(this, "fixed") && "k-navigation--fixed", bool(this, "mobile-only") && "k-navigation--mobile", labels === "selected" && "k-navigation--labels-selected", labels === "never" && "k-navigation--labels-none"));
     const value = this.value;
     for (const el of this.entries) {
       const on = el.dataset.value === value;
@@ -117,7 +117,7 @@ export class KashiList extends HTMLBase {
   }
   private update() {
     this.setAttribute("role", "list");
-    this.className = cx("k-list", this.getAttribute("variant") === "card" && "k-list--card", bool(this, "divided", true) && "k-list--divided", this.getAttribute("size") === "sm" && "k-list--sm");
+    hostClass(this, cx("k-list", this.getAttribute("variant") === "card" && "k-list--card", bool(this, "divided", true) && "k-list--divided", this.getAttribute("size") === "sm" && "k-list--sm"));
     const header = this.getAttribute("header");
     const name = this.getAttribute("label") ?? header;
     if (name) this.setAttribute("aria-label", name);
@@ -251,6 +251,12 @@ export class KashiListItem extends HTMLBase {
     text.append(this.titleEl);
     if (description) text.insertAdjacentHTML("beforeend", `<span class="k-list__description">${esc(description)}</span>`);
     main.append(text);
+    // عوض شدن selected یا heading ردیف را از نو می‌سازد؛ فوکوس کاربر نباید گم شود
+    const held = document.activeElement;
+    const back = held && row.contains(held) ? (held.classList.contains("k-list__main") ? ".k-list__main" : held === this.more ? ".k-list__more" : null) : null;
+    if (back) queueMicrotask(() => {
+      if (!this.contains(document.activeElement)) row.querySelector<HTMLElement>(`a${back}, button${back}`)?.focus();
+    });
     row.replaceChildren(main);
 
     const chevron = bool(this, "chevron", !!href);

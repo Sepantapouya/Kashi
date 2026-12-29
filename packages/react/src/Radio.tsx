@@ -1,8 +1,8 @@
 "use client";
 
-import { createContext, forwardRef, useContext, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
+import { createContext, forwardRef, useContext, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { cx } from "./cx.js";
-import { isDev, radioArrows } from "./utils.js";
+import { isDev, radioArrows, useFormReset } from "./utils.js";
 
 interface Ctx { name: string; value: string | undefined; setValue: (v: string) => void; invalid?: boolean; disabled?: boolean; readOnly?: boolean }
 const RadioCtx = createContext<Ctx | null>(null);
@@ -33,10 +33,13 @@ export function RadioGroup({
 }: RadioGroupProps) {
   const id = useId();
   const [inner, setInner] = useState(defaultValue);
+  const root = useRef<HTMLFieldSetElement>(null);
+  useFormReset(root, () => setInner(inner));
   const current = value !== undefined ? value : inner;
   const describedBy = [error && `${id}-error`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
   return (
     <fieldset
+      ref={root}
       className={cx("k-radio-group", variant !== "list" && `k-radio-group--${variant}`, className)}
       onKeyDown={radioArrows}
       aria-describedby={describedBy}

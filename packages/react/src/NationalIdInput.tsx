@@ -32,7 +32,7 @@ export const NationalIdInput = forwardRef<HTMLInputElement, NationalIdInputProps
   digits ??= D;
   invalidMessage ??= M.invalid.nationalId;
   const [touched, setTouched] = useState(false);
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 10, format: (d) => d, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 10, format: (d) => d, digits, onReset: () => setTouched(false) });
   // خطا فقط پس از خروج از فیلد یا کامل شدن ۱۰ رقم نمایش داده می‌شود
   const showInvalid = raw.length > 0 && (touched || raw.length === 10) && !isValidNationalId(raw);
 

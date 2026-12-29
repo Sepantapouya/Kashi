@@ -4,7 +4,7 @@ import { forwardRef, useId, useRef, useState, type ReactNode } from "react";
 import { onlyDigits, toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { Field, describedBy } from "./Field.js";
-import { mergeRefs } from "./utils.js";
+import { mergeRefs, useFormReset } from "./utils.js";
 import { useKashiLocale } from "./KashiProvider.js";
 import { useComposition } from "./useDigitsInput.js";
 
@@ -54,6 +54,7 @@ export const OtpInput = forwardRef<HTMLInputElement, OtpInputProps>(function Otp
   const code = value !== undefined ? onlyDigits(value).slice(0, length) : inner;
   const [caret, setCaret] = useState(code.length);
   const inputRef = useRef<HTMLInputElement>(null);
+  useFormReset(inputRef, () => { setInner(inner); setCaret(caret); });
   const { draft, track } = useComposition(inputRef);
   const d = (c: string) => (digits === "fa" ? toFaDigits(c) : c);
   const active = Math.min(caret, length - 1);

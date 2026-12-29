@@ -1,4 +1,4 @@
-import { bool, afterParse, define, emit, esc, fitRow, HTMLBase, keepInView, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement } from "./base.js";
+import { bool, afterParse, define, emit, esc, fitRow, HTMLBase, keepInView, msg, num, placeTip, unplaceTip, uid, warnIfUnnamed, type TipPlacement, hostClass } from "./base.js";
 import { jsonAttr, templateNodes, toList } from "./parts.js";
 
 const FOCUSABLE = 'button:not([disabled]), a[href], input:not([disabled]):not([type="hidden"]), select:not([disabled]), [tabindex]:not([disabled])';
@@ -161,7 +161,7 @@ export class KashiToggleGroup extends HTMLBase {
     const vertical = this.getAttribute("orientation") === "vertical";
     if (vertical) this.setAttribute("aria-orientation", "vertical");
     else this.removeAttribute("aria-orientation");
-    this.className = ["k-toggle-group", this.getAttribute("variant") === "attached" && "k-toggle-group--attached", vertical && "k-toggle-group--vertical"].filter(Boolean).join(" ");
+    hostClass(this, ["k-toggle-group", this.getAttribute("variant") === "attached" && "k-toggle-group--attached", vertical && "k-toggle-group--vertical"].filter(Boolean).join(" "));
     const on = (this.getAttribute("value") ?? "").split(",").map((s) => s.trim());
     for (const t of this.querySelectorAll<KashiToggle>("kashi-toggle[value]")) t.pressed = on.includes(t.getAttribute("value")!);
     for (const t of this.querySelectorAll<KashiToggle>("kashi-toggle")) t.refresh?.();
@@ -284,10 +284,11 @@ export class KashiToolbar extends HTMLBase {
     this.setAttribute("role", "toolbar");
     const label = this.getAttribute("label");
     if (label) this.setAttribute("aria-label", label);
+    else this.removeAttribute("aria-label");
     const o = this.getAttribute("orientation") === "vertical" ? "vertical" : "horizontal";
     this.setAttribute("aria-orientation", o);
     const collapse = o === "horizontal" && this.getAttribute("overflow") === "menu";
-    this.className = ["k-toolbar", o === "vertical" && "k-toolbar--vertical", this.hasAttribute("plain") && "k-toolbar--plain", collapse && "k-toolbar--overflow"].filter(Boolean).join(" ");
+    hostClass(this, ["k-toolbar", o === "vertical" && "k-toolbar--vertical", this.hasAttribute("plain") && "k-toolbar--plain", collapse && "k-toolbar--overflow"].filter(Boolean).join(" "));
     this.collapse(collapse);
     // جداکننده عمود بر جهت نوار است
     for (const sep of this.querySelectorAll(".k-toolbar__separator")) {

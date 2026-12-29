@@ -169,8 +169,8 @@ export function EmojiPicker({
             onKeyDown={(e) => {
               if (e.key === "ArrowDown" || (e.key === "Enter" && query)) {
                 const first = cells()[0];
+                e.preventDefault(); // Enter بی‌نتیجه هم فرم بیرونی را نمی‌فرستد
                 if (!first) return;
-                e.preventDefault();
                 if (e.key === "Enter") first.click();
                 else focusCell(first);
               }

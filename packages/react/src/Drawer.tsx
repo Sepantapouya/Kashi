@@ -46,11 +46,14 @@ export function Drawer({
       className={cx("k-dialog k-drawer", `k-dialog--${side}`, size !== "md" && `k-drawer--${size}`, className)}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-desc` : undefined}
-      onClose={() => {
+      onClose={(e) => {
+        // close و cancel فرزندها (پنجرهٔ تودرتو، لغو انتخاب فایل) هم در React بالا می‌آیند
+        if (e.target !== e.currentTarget) return;
         if (open) onOpenChange(false);
         restoreFocus();
       }}
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onOpenChange(false);
       }}

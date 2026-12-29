@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from "node:fs";
+import { mkdtempSync, writeFileSync, readFileSync, rmSync, symlinkSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -63,6 +63,22 @@ test("CLI: --dry چیزی نمی‌نویسد و بدون آن فایل عوض �
     execFileSync(process.execPath, [cli, "v3", dir], { stdio: "ignore" });
     assert.match(readFileSync(file, "utf8"), /placement="top-end"/);
     assert.equal(typeof out, "string");
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test("cli: a broken or looping symlink doesn't stop the run", () => {
+  const dir = mkdtempSync(join(tmpdir(), "kashi-codemod-"));
+  try {
+    writeFileSync(join(dir, "a.tsx"), "export const a = 1;\n");
+    symlinkSync("missing.tsx", join(dir, "broken.tsx"));
+    symlinkSync(".", join(dir, "loop"));
+    const cli = fileURLToPath(new URL("../src/cli.mjs", import.meta.url));
+    for (const args of [["v3", dir, "--dry"], ["migrate", "--from", "mui", dir, "--dry-run"]]) {
+      const r = spawnSync(process.execPath, [cli, ...args], { encoding: "utf8" });
+      assert.equal(r.status, 0, r.stderr);
+    }
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }

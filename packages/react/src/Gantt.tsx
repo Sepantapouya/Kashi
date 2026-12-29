@@ -73,7 +73,7 @@ function GanttView({ tasks: allTasksProp, label, from, to, today: todayProp, onT
   const today = midnight(validDate(todayProp) ?? new Date());
   const [live, setLive] = useState("");
   const [preview, setPreview] = useState<{ id: string; start: Date; end: Date } | null>(null);
-  const dragRef = useRef<{ id: string; x: number; kind: "move" | "end"; start: Date; end: Date; dayPx: number; dir: number; moved: boolean } | null>(null);
+  const dragRef = useRef<{ id: string; x: number; kind: "move" | "end"; start: Date; end: Date; dayPx: number; dir: number; moved: boolean; at?: { start: Date; end: Date } } | null>(null);
 
   const range = useMemo(() => {
     const starts = tasks.map((t) => midnight(t.start).getTime());
@@ -202,7 +202,8 @@ function GanttView({ tasks: allTasksProp, label, from, to, today: todayProp, onT
                       const edge = rtl ? e.clientX - r.left : r.right - e.clientX;
                       dragRef.current = {
                         id: t.id, x: e.clientX, kind: !t.milestone && edge < 10 ? "end" : "move", start: t.start, end: t.end,
-                        dayPx: r.width / len, dir: rtl ? -1 : 1, moved: false,
+                        // نقطهٔ عطف لوزی چرخیده است و پهنایش یک روز نیست
+                        dayPx: t.milestone ? (el.parentElement!.scrollWidth || r.width) / range.days : r.width / len, dir: rtl ? -1 : 1, moved: false,
                       };
                     }}
                     onPointerMove={(e) => {
@@ -211,13 +212,15 @@ function GanttView({ tasks: allTasksProp, label, from, to, today: todayProp, onT
                       const delta = Math.round(((e.clientX - d.x) * d.dir) / d.dayPx);
                       if (delta !== 0) d.moved = true;
                       if (!d.moved) return;
-                      setPreview(d.kind === "move"
-                        ? { id: t.id, start: addDays(d.start, delta), end: addDays(d.end, delta) }
-                        : { id: t.id, start: d.start, end: addDays(d.end, Math.max(delta, -diffDays(d.start, d.end))) });
+                      d.at = d.kind === "move"
+                        ? { start: addDays(d.start, delta), end: addDays(d.end, delta) }
+                        : { start: d.start, end: addDays(d.end, Math.max(delta, -diffDays(d.start, d.end))) };
+                      setPreview({ id: t.id, ...d.at });
                     }}
                     onPointerUp={() => {
                       const d = dragRef.current;
-                      if (d?.moved && preview) commit(t, preview.start, preview.end);
+                      // نه preview: رندر آخرین حرکت شاید هنوز نرسیده باشد
+                      if (d?.moved && d.at) commit(t, d.at.start, d.at.end);
                       setPreview(null);
                       setTimeout(() => { dragRef.current = null; });
                     }}

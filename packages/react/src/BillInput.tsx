@@ -34,7 +34,7 @@ export const BillIdInput = forwardRef<HTMLInputElement, BillIdInputProps>(functi
   const { digits: D } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.billId;
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 13, format: (d) => d, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 13, format: (d) => d, digits, onReset: () => setTouched(false) });
   const [touched, setTouched] = useState(false);
   const valid = isValidBillId(raw);
   const service = valid ? billService(raw) : null;
@@ -95,7 +95,7 @@ export const PaymentIdInput = forwardRef<HTMLInputElement, PaymentIdInputProps>(
   const { digits: D, locale } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.paymentId;
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 13, format: (d) => d, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 13, format: (d) => d, digits, onReset: () => setTouched(false) });
   const [touched, setTouched] = useState(false);
   const billOk = isValidBillId(billId);
   const info = parseBill(billId, raw);

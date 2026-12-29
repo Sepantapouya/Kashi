@@ -46,7 +46,7 @@ export function PasswordStrength({ password: passwordProp, rules, showRules = tr
   const met = rules.map((r) => r.test(password));
   const n = met.filter(Boolean).length;
   // امتیاز ۰ تا ۴ به نسبت شرط‌های برآورده‌شده
-  const score = password ? Math.max(1, Math.round((n / rules.length) * 4)) : 0;
+  const score = password ? Math.max(1, rules.length ? Math.round((n / rules.length) * 4) : 1) : 0;
   const persianTyped = warnPersian && /[؀-ۿ]/.test(password);
   return (
     <div id={id} className={cx("k-strength", className)} data-score={score}>

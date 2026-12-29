@@ -16,7 +16,7 @@ export function initials(name: string, max = 2): string {
     .trim()
     .split(/\s+/)
     .slice(0, max)
-    .map((w) => w[0])
+    .map((w) => [...w][0])
     .join("‌")
     .toUpperCase();
 }

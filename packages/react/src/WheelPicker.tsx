@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { formatTime, jalaliMonthLength, parseTime, toGregorian, toISODate, toJalali, faWheel } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
-import { validDate, arr, reducedMotion } from "./utils.js";
+import { validDate, arr, reducedMotion, useFormReset } from "./utils.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { ClockBoundary } from "./ClockBoundary.js";
 
@@ -189,6 +189,8 @@ function DateWheels({ value, defaultValue, onChange, min, max, name, visible, di
   const { n, months, digits: D } = useKashiLocale();
   const f = (x: number) => n(x, digits ?? D);
   const [inner, setInner] = useState<Date | null>(() => validDate(defaultValue));
+  const hidden = useRef<HTMLInputElement>(null);
+  useFormReset(hidden, () => setInner(inner));
   const picked = value !== undefined ? validDate(value) : inner;
   const today = toJalali(new Date());
   const lo = validDate(min) ?? toGregorian(today.jy - 100, 1, 1), hi = validDate(max) ?? toGregorian(today.jy + 10, 12, 29);
@@ -218,7 +220,7 @@ function DateWheels({ value, defaultValue, onChange, min, max, name, visible, di
           { key: "year", label: M.year, options: range(toJalali(lo).jy, toJalali(hi).jy).map((y) => ({ value: String(y), label: f(y) })) },
         ]}
       />
-      {name && <input type="hidden" name={name} value={picked ? toISODate(picked) : ""} />}
+      {name && <input ref={hidden} type="hidden" name={name} value={picked ? toISODate(picked) : ""} />}
     </>
   );
 }
@@ -246,6 +248,8 @@ export function TimeWheelPicker({ value, defaultValue, onChange, step = 1, name,
   const M = useMessages({ wheel: faWheel }).wheel;
   const { n, digits: D } = useKashiLocale();
   const [inner, setInner] = useState<string | null>(defaultValue ?? null);
+  const hidden = useRef<HTMLInputElement>(null);
+  useFormReset(hidden, () => setInner(inner));
   const picked = value !== undefined ? value : inner;
   const t = (picked && parseTime(picked)) || { hours: 0, minutes: 0 };
   const gap = Math.min(30, Math.max(1, Math.floor(step) || 1));
@@ -271,7 +275,7 @@ export function TimeWheelPicker({ value, defaultValue, onChange, step = 1, name,
           { key: "minute", label: M.minute, options: minutes.map(opt) },
         ]}
       />
-      {name && <input type="hidden" name={name} value={picked ?? ""} />}
+      {name && <input ref={hidden} type="hidden" name={name} value={picked ?? ""} />}
     </>
   );
 }

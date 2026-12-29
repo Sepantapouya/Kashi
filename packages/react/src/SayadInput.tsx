@@ -30,7 +30,7 @@ export const SayadInput = forwardRef<HTMLInputElement, SayadInputProps>(function
   const { digits: D } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.sayad;
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 16, format: formatSayad, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 16, format: formatSayad, digits, onReset: () => setTouched(false) });
   const [touched, setTouched] = useState(false);
   const showInvalid = raw.length > 0 && touched && !isValidSayad(raw);
   return (

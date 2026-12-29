@@ -1,6 +1,6 @@
 "use client";
 
-import { arr } from "./utils.js";
+import { arr, useFormReset } from "./utils.js";
 import { useId, useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { Badge } from "./Badge.js";
@@ -65,6 +65,7 @@ export function MultiSelect({
   const [announce, setAnnounce] = useState("");
   const input = useRef<HTMLInputElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
+  useFormReset(wrap, () => { setInner(inner); setQuery(""); setOpen(false); });
   const filtered = useMemo(() => options.filter((o) => filter(o, query)), [options, query, filter]);
   const full = max !== undefined && chosen.length >= max;
 

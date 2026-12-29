@@ -5,7 +5,7 @@ import { persianFilter } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faSearchSuggest } from "@kashi-ui/persian";
-import { arr, useIsomorphicLayoutEffect } from "./utils.js";
+import { arr, useIsomorphicLayoutEffect, useFormReset } from "./utils.js";
 import { normalizePersian } from "@kashi-ui/persian";
 
 export interface SearchSuggestProps {
@@ -57,7 +57,7 @@ export function SearchSuggest({
   const [stored, setStored] = useState<string[]>([]);
   useEffect(() => {
     if (!storageKey) return;
-    try { setStored(JSON.parse(localStorage.getItem(storageKey) ?? "[]")); } catch { /* حالت خصوصی */ }
+    try { const v: unknown = JSON.parse(localStorage.getItem(storageKey) ?? "[]"); setStored(Array.isArray(v) ? v.filter((x) => typeof x === "string") : []); } catch { /* حالت خصوصی */ }
   }, [storageKey]);
   const history = recent ?? stored;
   const remember = (s: string) => {
@@ -83,6 +83,7 @@ export function SearchSuggest({
   const inputRef = useRef<HTMLInputElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const boxRef = useRef<HTMLDivElement>(null);
+  useFormReset(boxRef, () => { setInner(inner); setOpen(false); });
   const showList = list.length > 0;
   const popular = arr(popularProp);
   const showIdle = !q.trim() && (history.length > 0 || popular.length > 0);
@@ -128,12 +129,12 @@ export function SearchSuggest({
   useEffect(() => setActive(-1), [q]);
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === "Escape") { if (open) { e.preventDefault(); setOpen(false); } else if (q) setQ(""); return; }
+    if (e.key === "Escape") { if (open) { e.preventDefault(); setOpen(false); setActive(-1); } else if (q) setQ(""); return; }
     if (!showList) return;
     if (e.key === "ArrowDown") { e.preventDefault(); setOpen(true); setActive((a) => (a + 1) % list.length); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => (a <= 0 ? list.length - 1 : a - 1)); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); setOpen(true); setActive((a) => (a <= 0 ? list.length - 1 : a - 1)); }
   };
-  const onSubmit = (e: FormEvent) => { e.preventDefault(); submit(active >= 0 && list[active] ? list[active] : q); };
+  const onSubmit = (e: FormEvent) => { e.preventDefault(); submit(visible && active >= 0 && list[active] ? list[active] : q); };
 
   const chip = (s: string, kind: "recent" | "popular") => (
     <li key={`${kind}-${s}`}>

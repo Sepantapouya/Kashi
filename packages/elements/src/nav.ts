@@ -111,7 +111,11 @@ export class KashiCommandPalette extends HTMLBase {
       if (li?.dataset.i) this.run(this.filtered()[Number(li.dataset.i)]);
     });
     d.addEventListener("click", (e) => e.target === d && this.close());
-    d.addEventListener("close", () => (this.opener as HTMLElement | null)?.focus?.());
+    // اگر خود دستور فوکوس را جای دیگری برده (مثل فیلد جستجوی صفحه)، پس گرفته نمی‌شود
+    d.addEventListener("close", () => {
+      const at = document.activeElement;
+      if (!at || at === document.body || d.contains(at)) (this.opener as HTMLElement | null)?.focus?.();
+    });
   }
 
   private filtered() {
@@ -144,6 +148,7 @@ export class KashiCommandPalette extends HTMLBase {
   private paint() {
     const d = this.dialog!;
     const list = this.filtered();
+    this.active = Math.max(0, Math.min(this.active, list.length - 1)); // فهرست تازه شاید کوتاه‌تر باشد
     const q = search(this.query.trim());
     const mark = (t: string) => {
       const r = q ? matchRange(t, q) : null; // اندیس روی متن اصلی، نه متن یکدست‌شده
@@ -183,7 +188,7 @@ export class KashiContextMenu extends HTMLBase {
     this.menu?.setAttribute("aria-label", this.getAttribute("label") ?? msg().contextMenu.label);
   }
   disconnectedCallback() {
-    document.removeEventListener("pointerdown", this.onOutside);
+    this.close(false);
   }
 
   private build() {
@@ -224,6 +229,7 @@ export class KashiContextMenu extends HTMLBase {
     this.addEventListener("contextmenu", (e) => {
       if (menu.contains(e.target as Node)) return;
       e.preventDefault();
+      cancel();
       this.openAt(e.clientX, e.clientY);
     });
     // نگه‌داشتن انگشت: Safari در iOS رویداد contextmenu نمی‌فرستد
@@ -262,7 +268,9 @@ export class KashiContextMenu extends HTMLBase {
   private openAt(x: number, y: number) {
     if (!this.isConnected) return;
     const menu = this.menu!;
-    this.returnTo = (document.activeElement as HTMLElement) ?? this;
+    // اندروید برای یک لمس بلند دو بار می‌رسد؛ بار دوم فوکوس داخل خود منو است
+    const from = document.activeElement as HTMLElement | null;
+    if (!menu.contains(from)) this.returnTo = from ?? this;
     menu.hidden = false;
     // در لایهٔ بالای صفحه (popover) تا داخل ظرف‌های overflow بریده نشود؛ مرورگرهای قدیمی بدون آن
     const pop = menu as unknown as { showPopover?: () => void };
@@ -280,7 +288,7 @@ export class KashiContextMenu extends HTMLBase {
     menu.style.setProperty("--_y", `${ny}px`);
     items(menu)[0]?.focus({ preventScroll: true });
     document.addEventListener("pointerdown", this.onOutside);
-    setTimeout(() => addEventListener("scroll", this.onScroll, { passive: true, once: true }), 150);
+    setTimeout(() => !menu.hidden && addEventListener("scroll", this.onScroll, { passive: true, once: true }), 150);
   }
 
   close(focusBack = true) {
@@ -360,10 +368,15 @@ export class KashiCarousel extends HTMLBase {
   private aim: number | null = null;
 
   connectedCallback() {
-    afterParse(() => this.isConnected && !this.track && this.build());
+    // جابه‌جا شدن در صفحه ناظر و پخش خودکار را قطع می‌کند؛ دوباره ساخته می‌شود
+    afterParse(() => this.isConnected && (this.track ? this.moved && this.rebuild() : this.build()));
   }
+  private moved = false;
   attributeChangedCallback(_n: string, old: string | null, next: string | null) {
-    if (!this.track || old === next) return;
+    if (this.track && old !== next) this.rebuild();
+  }
+  private rebuild() {
+    this.moved = false;
     const at = this.index;
     this.io?.disconnect();
     clearTimeout(this.timer);
@@ -385,6 +398,7 @@ export class KashiCarousel extends HTMLBase {
     this.setIndex(i, true);
   }
   disconnectedCallback() {
+    this.moved = true;
     this.io?.disconnect();
     clearTimeout(this.timer);
     document.removeEventListener("visibilitychange", this.onVisibility);
@@ -405,7 +419,7 @@ export class KashiCarousel extends HTMLBase {
     return [...(this.track?.children ?? [])] as HTMLElement[];
   }
   private get pages() {
-    return Math.max(1, this.slides.length - this.perView + 1);
+    return Math.max(1, Math.ceil(this.slides.length - this.perView + 1));
   }
 
   private build(at = 0) {
@@ -468,8 +482,10 @@ export class KashiCarousel extends HTMLBase {
       if (step) {
         e.preventDefault();
         this.go(this.index + step);
-      } else if (e.key === "Home") this.go(0);
-      else if (e.key === "End") this.go(this.pages - 1);
+      } else if (e.key === "Home" || e.key === "End") {
+        e.preventDefault(); // وگرنه خود صفحه هم به بالا یا پایین می‌پرد
+        this.go(e.key === "Home" ? 0 : this.pages - 1);
+      }
       else if (lightbox && e.key === "Enter" && e.target === track) this.openBox(this.index);
     });
     if (this.fade) onSwipe(track, (n) => this.go(this.index + n));
@@ -893,9 +909,9 @@ export class KashiTour extends HTMLBase {
   /** شروع تور از مرحلهٔ اول */
   start() {
     if (!this.steps.length) return;
-    this.returnTo = document.activeElement as HTMLElement;
+    if (!this.card) this.returnTo = document.activeElement as HTMLElement; // شروع دوباره وسط تور
     this.i = 0;
-    addEventListener("scroll", this.place, { passive: true });
+    addEventListener("scroll", this.place, { passive: true, capture: true }); // اسکرول ظرف‌های داخلی هم
     addEventListener("resize", this.place);
     this.show();
   }
@@ -904,7 +920,7 @@ export class KashiTour extends HTMLBase {
     this.spot?.remove();
     this.card?.remove();
     this.spot = this.card = null;
-    removeEventListener("scroll", this.place);
+    removeEventListener("scroll", this.place, { capture: true });
     removeEventListener("resize", this.place);
     if (focusBack) this.returnTo?.focus?.();
   }
@@ -956,8 +972,9 @@ export class KashiTour extends HTMLBase {
 
   private place = () => {
     const card = this.card;
-    if (!card) return;
-    const el = document.querySelector<HTMLElement>(this.steps[this.i].target);
+    const step = this.steps[this.i];
+    if (!card || !step) return;
+    const el = document.querySelector<HTMLElement>(step.target);
     const rect = el?.getBoundingClientRect() ?? null;
     if (rect) {
       if (!this.spot) {
@@ -1008,8 +1025,9 @@ export class KashiSplitter extends HTMLBase {
   }
   attributeChangedCallback(name: string, old: string | null, next: string | null) {
     if (!this.built || old === next) return;
-    if (name === "size") this.set(this.num("size", 40), false);
-    else this.decorate();
+    if (name !== "size") this.decorate();
+    // min و max تازه هم اندازهٔ کنونی را در بازه نگه می‌دارند
+    this.set(name === "size" ? this.num("size", 40) : this.current, false);
   }
   /** اندازهٔ پنل اول به درصد */
   get value() {
@@ -1124,7 +1142,7 @@ export class KashiSplitter extends HTMLBase {
     box.className = `k-splitter${this.vertical ? " k-splitter--vertical" : ""}`;
     const h = this.getAttribute("height");
     box.style.blockSize = h ?? "";
-    const handle = box.querySelector<HTMLElement>(".k-splitter__handle")!;
+    const handle = box.querySelector<HTMLElement>(":scope > .k-splitter__handle")!;
     handle.setAttribute("aria-orientation", this.vertical ? "horizontal" : "vertical");
     handle.setAttribute("aria-valuemin", String(this.edge === 0 ? 0 : this.num("min", 15)));
     handle.setAttribute("aria-valuemax", String(this.edge === 100 ? 100 : this.num("max", 85)));
@@ -1150,7 +1168,7 @@ export class KashiSplitter extends HTMLBase {
     end.toggleAttribute("data-collapsed", shut && this.edge === 100);
     pane.style.inlineSize = this.vertical ? "" : `${this.current}%`;
     pane.style.blockSize = this.vertical ? `${this.current}%` : "";
-    const handle = box.querySelector<HTMLElement>(".k-splitter__handle")!;
+    const handle = box.querySelector<HTMLElement>(":scope > .k-splitter__handle")!;
     if (shut) handle.dataset.collapsed = this.edge ? "end" : "start";
     else delete handle.dataset.collapsed;
     handle.setAttribute("aria-valuenow", String(this.current));

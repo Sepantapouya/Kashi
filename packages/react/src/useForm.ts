@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useCallback, useId, useRef, useState, type FormEvent } from "react";
 import {
   isValidCardNumber, isValidIban, isValidLandline, isValidLegalId, isValidMobile, isValidNationalId, isValidPostalCode, toEnDigits,
 } from "@kashi-ui/persian";
@@ -17,6 +17,8 @@ const isEmpty = (v: unknown) => v === undefined || v === null || v === "" || v =
 const str = (v: unknown) => toEnDigits(String(v ?? "")).trim();
 /** قاعده‌ای که مقدار خالی را رد نمی‌کند؛ خالی بودن کار required است */
 const check = (ok: (v: unknown, values: Values) => boolean, msg: Message): FormRule => (v, values) => (isEmpty(v) || ok(v, values) ? null : msg);
+// «۱٬۲۵۰٫۵» هم عدد است
+const num = (v: unknown) => Number(str(v).replace(/[٬,]/g, "").replace("٫", "."));
 const len = (v: unknown) => [...String(v ?? "")].length;
 
 /**
@@ -27,9 +29,12 @@ export const rules = {
   required: (message?: string): FormRule => Object.assign((v: unknown) => (isEmpty(typeof v === "string" ? v.trim() : v) ? message ?? ((M: KashiMessages) => M.form.required) : null), { isRequired: true }),
   minLength: (n: number, message?: string) => check((v) => len(v) >= n, message ?? ((M, f) => M.form.minLength(f(n)))),
   maxLength: (n: number, message?: string) => check((v) => len(v) <= n, message ?? ((M, f) => M.form.maxLength(f(n)))),
-  min: (n: number, message?: string) => check((v) => Number(str(v)) >= n, message ?? ((M, f) => M.form.min(f(n)))),
-  max: (n: number, message?: string) => check((v) => Number(str(v)) <= n, message ?? ((M, f) => M.form.max(f(n)))),
-  pattern: (re: RegExp, message?: string) => check((v) => re.test(String(v)), message ?? ((M) => M.form.pattern)),
+  min: (n: number, message?: string) => check((v) => num(v) >= n, message ?? ((M, f) => M.form.min(f(n)))),
+  max: (n: number, message?: string) => check((v) => num(v) <= n, message ?? ((M, f) => M.form.max(f(n)))),
+  pattern: (re: RegExp, message?: string) => check((v) => {
+    re.lastIndex = 0; // الگوی /g جای جستجوی قبلی را نگه می‌دارد و یک‌درمیان جواب اشتباه می‌داد
+    return re.test(String(v));
+  }, message ?? ((M) => M.form.pattern)),
   email: (message?: string) => check((v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(str(v)), message ?? ((M) => M.form.email)),
   nationalId: (message?: string) => check((v) => isValidNationalId(str(v)), message ?? ((M) => M.invalid.nationalId)),
   legalId: (message?: string) => check((v) => isValidLegalId(str(v)), message ?? ((M) => M.invalid.legalId)),
@@ -199,7 +204,8 @@ export function useForm<V extends Values>({ defaultValues, rules: fieldRules = {
   };
 
   const errorCount = Object.values(errors).filter(Boolean).length;
-  const isDirty = useMemo(() => Object.keys(values).some((k) => values[k] !== initial.current[k]), [values]);
+  // بی useMemo: reset(values) پس از ذخیره مقدارها را عوض نمی‌کند، فقط مبدأ مقایسه را
+  const isDirty = Object.keys(values).some((k) => values[k] !== initial.current[k]);
 
   return {
     values, errors, touched, field, setValue,

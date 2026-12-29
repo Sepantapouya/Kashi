@@ -36,7 +36,7 @@ export const LandlineInput = forwardRef<HTMLInputElement, LandlineInputProps>(fu
   const autoId = useId();
   const inputId = id ?? autoId;
   const [touched, setTouched] = useState(false);
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 11, normalize: normalizeLandline, format: formatLandline, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 11, normalize: normalizeLandline, format: formatLandline, digits, onReset: () => setTouched(false) });
   const province = showProvince ? getLandlineProvince(raw) : null;
   const showInvalid = raw.length > 0 && (touched || raw.length === 11) && !isValidLandline(raw);
   const provId = `${inputId}-province`;

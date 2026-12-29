@@ -1,7 +1,7 @@
 "use client";
 
-import { finite, radioArrows } from "./utils.js";
-import { useId, useState } from "react";
+import { finite, radioArrows, useFormReset } from "./utils.js";
+import { useId, useRef, useState } from "react";
 import { toFaDigits } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
@@ -60,6 +60,8 @@ export function Rating({
   const id = useId();
   const [inner, setInner] = useState(defaultValue);
   const [hover, setHover] = useState<number | null>(null);
+  const root = useRef<HTMLFieldSetElement>(null);
+  useFormReset(root, () => setInner(inner));
   const current = finite(value ?? inner);
   const shown = hover ?? current;
   // max نامعتبر (Infinity، منفی، اعشاری، NaN) پیش‌تر «Invalid array length» می‌داد و کل صفحه را می‌انداخت
@@ -82,7 +84,7 @@ export function Rating({
   }
 
   return (
-    <fieldset className={cls} onKeyDown={radioArrows} onPointerLeave={() => setHover(null)}>
+    <fieldset ref={root} className={cls} onKeyDown={radioArrows} onPointerLeave={() => setHover(null)}>
       <legend className="k-sr-only">{label}</legend>
       {stars.map((n) => (
         <label key={n} className="k-rating__star" data-filled={n <= shown ? "" : undefined} onPointerEnter={() => !disabled && setHover(n)}>
