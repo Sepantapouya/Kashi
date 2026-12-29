@@ -42,6 +42,7 @@
 
 .k-badge__icon { display: inline-flex; }
 .k-badge__icon svg { inline-size: 0.875em; block-size: 0.875em; }
+.k-badge__count { font-variant-numeric: tabular-nums; }
 .k-badge--removable { padding-inline-end: calc(var(--_px) * 0.4); }
 .k-badge__remove {
   display: inline-grid;

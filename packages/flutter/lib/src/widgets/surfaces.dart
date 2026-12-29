@@ -136,13 +136,16 @@ enum KashiCardPadding { none, sm, md, lg }
 /// a header (17/600 title, 14px tertiary description, 4px apart), a body and a footer with a top border.
 /// Padding is `--k-control-surface-padding-*` (24 by default); the footer uses 0.66 of it vertically.
 class KashiCard extends StatelessWidget {
-  const KashiCard({super.key, this.title, this.description, this.actions, this.child, this.footer, this.variant = KashiCardVariant.outlined, this.padding = KashiCardPadding.md, this.onTap});
+  const KashiCard({super.key, this.title, this.description, this.actions, this.child, this.footer, this.variant = KashiCardVariant.outlined, this.padding = KashiCardPadding.md, this.onTap, this.disabled = false});
   final String? title, description;
   final List<Widget>? actions, footer;
   final Widget? child;
   final KashiCardVariant variant;
   final KashiCardPadding padding;
   final VoidCallback? onTap;
+
+  /// faded, and neither [onTap] nor anything inside reacts; the text can still be read, so say why in it
+  final bool disabled;
 
   @override
   Widget build(BuildContext context) {
@@ -155,25 +158,25 @@ class KashiCard extends StatelessWidget {
     };
     final hasHeader = title != null || description != null || actions != null;
     final heading = Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-      if (title != null) Text(title!, style: t.titleLarge!.merge(m.text(KashiText.title, color: k.textPrimary))),
+      if (title != null) Text(title!, style: t.titleLarge!.merge(m.text(KashiText.title, color: disabled ? k.textSecondary : k.textPrimary))),
       if (title != null && description != null) const SizedBox(height: KashiSpace.s1),
-      if (description != null) Text(description!, style: t.bodyMedium!.merge(m.text(KashiText.bodySm, color: k.textTertiary))),
+      if (description != null) Text(description!, style: t.bodyMedium!.merge(m.text(KashiText.bodySm, color: disabled ? k.textSecondary : k.textTertiary))),
     ]);
     final card = Container(
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
-        color: variant == KashiCardVariant.filled ? k.bgSecondary : k.bgElevated,
+        color: disabled || variant == KashiCardVariant.filled ? k.bgSecondary : k.bgElevated,
         borderRadius: BorderRadius.circular(m.radiusSurface),
         border: Border.all(color: variant == KashiCardVariant.outlined ? k.borderSecondary : Colors.transparent),
         // .k-card--elevated: --k-shadow-lg plus a 1px ring of border-secondary
-        boxShadow: variant == KashiCardVariant.elevated
+        boxShadow: variant == KashiCardVariant.elevated && !disabled
             ? [
                 BoxShadow(color: k.borderSecondary, spreadRadius: 1),
                 ...KashiShadows.of(context).lg,
               ]
             : null,
       ),
-      child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
+      child: Opacity(opacity: disabled ? 0.75 : 1, child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
         if (hasHeader)
           Padding(
             padding: EdgeInsets.all(p),
@@ -192,8 +195,9 @@ class KashiCard extends StatelessWidget {
             decoration: BoxDecoration(border: Border(top: BorderSide(color: k.borderSecondary))),
             child: Wrap(alignment: WrapAlignment.end, spacing: KashiSpace.s3, runSpacing: KashiSpace.s3, children: footer!),
           ),
-      ]),
+      ])),
     );
+    if (disabled) return Semantics(container: true, enabled: false, child: ExcludeFocus(child: IgnorePointer(child: card)));
     return onTap == null ? card : Material(type: MaterialType.transparency, child: InkWell(borderRadius: BorderRadius.circular(m.radiusSurface), onTap: onTap, child: card));
   }
 }

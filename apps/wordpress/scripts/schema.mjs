@@ -50,6 +50,9 @@ warn-at=Turn red at (seconds left)|قرمز شدن در این ثانیهٔ ما
 indicator=Open and close sign|نشانهٔ باز و بسته
 animation=Animation|حرکت
 pulse=Pulsing dot|نقطهٔ تپنده
+modal=Block the rest of the page|بسته بودن بقیهٔ صفحه
+count=Counter|شمارنده
+checkable=Checkbox for each item|چک‌باکس کنار هر مورد
 segments=Number of segments|تعداد تکه‌ها
 clickable=Go back by clicking a step|برگشت با کلیک روی مرحله
 icons=Check and cross|تیک و ضربدر
@@ -464,6 +467,10 @@ export const ATTR_LABELS = Object.fromEntries(LABELS.trim().split("\n").map((l) 
 
 /** نام دقیق‌تر یک ویژگی در یک عنصر مشخص */
 export const LABELS_FOR = {
+  "badge.max": "Largest number written in full|بزرگ‌ترین عددی که کامل نوشته می‌شود",
+  "popover.offset": "Distance from the button (pixels)|فاصله از دکمه (پیکسل)",
+  "tree-view.checked": "Checked items|موردهای تیک‌خورده",
+  "splitter.collapsible": "Panel that can close|پنلی که بسته می‌شود",
   "money.value": "Amount|مبلغ", "money.from": "The amount is in|واحد مبلغ واردشده", "money.unit": "Show in|نمایش به",
   "countdown.to": "End time|زمان پایان", "copy-button.value": "Text to copy|متن برای کپی", "copy-button.target": "Or copy the text of (selector)|یا کپی متن این بخش (سلکتور)",
   "button.target": "Open the link in|باز شدن پیوند در", "stat-card.value": "Number|عدد", "qr-code.value": "Text or link|متن یا پیوند",

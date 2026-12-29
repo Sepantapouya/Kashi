@@ -219,7 +219,7 @@ function buildFeedback() {
     });
   }));
 
-  safe("Popover", () => section(root, "Popover · پاپ‌اور", "محتوای تعاملی کنار یک دکمه؛ فوکوس داخل آن به دام می‌افتد.", (h) => {
+  safe("Popover", () => section(root, "Popover · پاپ‌اور", "محتوای تعاملی کنار یک دکمه؛ با modal بقیهٔ صفحه تا بسته شدن در دسترس نیست.", (h) => {
     componentSet(h, "Popover", {
       // k-popover: عرض ۳۲۰، فاصلهٔ ۱۶، گوشهٔ ۱۶
       build: () => F({ name: "Popover", dir: "V", gap: 0, p: "space/4", w: TOKENS.component.popover.width, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover", css: "k-popover" }, [

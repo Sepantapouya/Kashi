@@ -5,7 +5,7 @@ description: انتخاب یکی از چند گزینهٔ کوتاه کنار ه
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { SegmentedVariants } from "../../../components/demos-variants";
+import { SegmentedMultipleDemo, SegmentedVariants } from "../../../components/demos-variants";
 import { SegmentedDemo, SegmentedScrollDemo } from "../../../components/demos";
 
 ```tsx
@@ -66,6 +66,25 @@ import { SegmentedControl } from "@kashi-ui/react";
   ["size", '"sm" | "md" | "lg"', '"md"', "اندازه"],
 ]} />
 
+## چند انتخاب هم‌زمان
+
+با `multiple` هر گزینه جدا روشن و خاموش می‌شود و `value` و `onChange` آرایه می‌گیرند و می‌دهند. هیچ گزینه‌ای هم می‌تواند انتخاب نباشد؛ اگر دست‌کم یکی لازم است، خودتان در `onChange` نگه دارید.
+
+<Demo html={false} code={`const [days, setDays] = useState(["sat", "mon"]);
+
+<SegmentedControl multiple aria-label="روزهای کاری" value={days} onChange={setDays}
+  options={[{ value: "sat", label: "شنبه" }, { value: "sun", label: "یکشنبه" }, …]} />`}>
+  <SegmentedMultipleDemo client:load />
+</Demo>
+
+<Props caption="ویژگی‌های چندانتخابی" rows={[
+  ["multiple", "boolean", "false", "چند گزینه هم‌زمان"],
+  ["value / defaultValue", "string[]", "[]", "با multiple"],
+  ["onChange", "(value: string[]) => void", "", "مقدارها به ترتیب گزینه‌ها"],
+]} />
+
 ## دسترس‌پذیری
 
 روی رادیوهای بومی ساخته شده: <kbd>Tab</kbd> وارد گروه می‌شود و <kbd>←</kbd>/<kbd>→</kbd> گزینه را عوض می‌کند. گروه `role="radiogroup"` با نام دارد و گزینهٔ انتخاب‌شده با سطح برجسته و سایه، نه فقط رنگ، مشخص است. اگر گزینه فقط آیکون دارد، `aria-label` بدهید.
+
+با `multiple` گزینه‌ها چک‌باکس بومی‌اند و گروه `role="group"` دارد: <kbd>Tab</kbd> بین گزینه‌ها می‌رود و <kbd>Space</kbd> روشن و خاموش می‌کند.

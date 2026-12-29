@@ -35,6 +35,14 @@
 .k-splitter__handle:focus-visible::after { box-shadow: var(--k-ring-brand); border-color: var(--k-border-brand); }
 .k-splitter[data-dragging] { user-select: none; cursor: col-resize; }
 .k-splitter--vertical[data-dragging] { cursor: row-resize; }
+/* پنل بسته: نه دیده می‌شود، نه فوکوس می‌گیرد، نه خوانده می‌شود؛ دستگیره کامل داخل کادر می‌ماند */
+.k-splitter__pane[data-collapsed] { visibility: hidden; }
+.k-splitter__handle[data-collapsed="start"]::after, .k-splitter__handle[data-collapsed="end"]:dir(rtl)::after { translate: 2px -50%; }
+.k-splitter__handle[data-collapsed="end"]::after, .k-splitter__handle[data-collapsed="start"]:dir(rtl)::after { translate: calc(-100% - 2px) -50%; }
+.k-splitter--vertical .k-splitter__handle[data-collapsed="start"]::after { translate: -50% 2px; }
+.k-splitter--vertical .k-splitter__handle[data-collapsed="start"]:dir(rtl)::after { translate: 50% 2px; }
+.k-splitter--vertical .k-splitter__handle[data-collapsed="end"]::after { translate: -50% calc(-100% - 2px); }
+.k-splitter--vertical .k-splitter__handle[data-collapsed="end"]:dir(rtl)::after { translate: 50% calc(-100% - 2px); }
 /* حالت رنگ اجباری (High Contrast ویندوز): زمینه و سایه حذف می‌شوند؛ حالت با رنگ‌های سیستمی نشان داده می‌شود */
 @media (forced-colors: active) {
   .k-splitter__handle { background: CanvasText; }

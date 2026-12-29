@@ -2306,15 +2306,15 @@ function buildActions() {
     });
   }));
 
-  safe("Segmented", () => section(root, "Segmented control · کنترل بخش‌بندی", "انتخاب یکی از چند گزینه؛ مثل تب کوچک.", (h) => {
+  safe("Segmented", () => section(root, "Segmented control · کنترل بخش‌بندی", "انتخاب یکی از چند گزینه؛ مثل تب کوچک. «1+2» حالت چندانتخابی است.", (h) => {
     componentSet(h, "Segmented control", {
-      axes: { Size: ["sm", "md"], Selected: ["1", "2", "3"] },
+      axes: { Size: ["sm", "md"], Selected: ["1", "2", "3", "1+2"] },
       build: (p) => {
         const items = ["فهرست", "جدول", "نقشه"];
         // نسخهٔ ۲ k-segmented: ریل پُرزمینه بدون حاشیه، فاصلهٔ ۳، گوشهٔ ۱۲؛ هر بخش ۳۴ (کوچک ۳۰) با گوشهٔ ۸
         return F({ name: "Segmented", dir: "H", gap: 2, p: 3, radius: "radius/md", fill: "bg-muted", css: p.Size === "sm" ? "k-segmented k-segmented--sm" : "k-segmented" },
           items.map((label, i) => {
-            const on = String(i + 1) === p.Selected;
+            const on = p.Selected.split("+").includes(String(i + 1));
             return F({ name: "Segment", dir: "H", gap: "space/1.5", h: p.Size === "sm" ? 30 : 34, px: "space/3", cross: "center", radius: 8, fill: on ? "bg-raised" : undefined, css: on ? undefined : "k-segmented__item", cssCheck: ["padx", "radius", "gap", "bg"] }, [
               T(label, { style: "Text sm/Semibold", color: on ? "text-primary" : "text-tertiary", css: on ? undefined : "k-segmented__item" }),
             ]);
@@ -2588,6 +2588,12 @@ function jalaliGrid({ range, selected = 6, w = 300, bare } = {}) {
   ]);
 }
 
+// k-tree__box: چک‌باکس گره در نمای درختی و انتخاب درختی
+const treeBox = (state) => F({ name: "Checkbox", dir: "H", w: 16, h: 16, align: "center", cross: "center", radius: "radius/checkbox", fill: state ? "bg-brand" : "bg-elevated", stroke: state ? "bg-brand" : "border-input" }, [
+  state === "on" && I("check", 12, "text-on-brand"),
+  state === "mixed" && R({ w: 9, h: 2, radius: 1, fill: "text-on-brand", name: "Dash" }),
+]);
+
 function buildForms() {
   const root = kitPage("📝", "Forms", "فرم‌ها", "فیلدها با برچسب، راهنما و پیام خطا؛ حاشیهٔ فیلدها کنتراست ۳:۱ دارد (WCAG 1.4.11) و حلقهٔ فوکوس همیشه دیده می‌شود.");
 
@@ -2726,10 +2732,6 @@ function buildForms() {
   }));
 
   safe("TreeSelect", () => section(root, "Tree select · انتخاب درختی", "درخت در فهرست بازشو؛ تک‌انتخابی یا چندتایی با چک‌باکس والد و فرزند (نیمه‌تیک).", (h) => {
-    const box = (state) => F({ name: "Checkbox", dir: "H", w: 16, h: 16, align: "center", cross: "center", radius: "radius/checkbox", fill: state ? "bg-brand" : "bg-elevated", stroke: state ? "bg-brand" : "border-input" }, [
-      state === "on" && I("check", 12, "text-on-brand"),
-      state === "mixed" && R({ w: 9, h: 2, radius: 1, fill: "text-on-brand", name: "Dash" }),
-    ]);
     componentSet(h, "Tree select", {
       axes: { Mode: ["Single", "Multiple"], State: ["Default", "Open"] },
       build: (p) => {
@@ -2747,7 +2749,7 @@ function buildForms() {
             // k-tree__row: ارتفاع ۳۶ و تورفتگی هر سطح ۲۰
             F({ name: "Node", dir: "H", gap: "space/1.5", h: 36, ps: 8 + lvl * 20, pe: 8, w: "fill", cross: "center", radius: "radius/md", fill: sel ? "bg-brand-subtle" : undefined }, [
               F({ name: "Toggle", dir: "H", w: 20, h: 20, align: "center", cross: "center" }, [openNode ? I("chevron-down", 16, "text-tertiary") : closed ? I("chevron-left", 16, "text-tertiary") : null]),
-              multi && box(st),
+              multi && treeBox(st),
               T(label, { style: "Text sm/Medium", color: sel ? "text-brand" : "text-secondary", name: "Label" }),
             ]))));
         }
@@ -4239,7 +4241,7 @@ function buildFeedback() {
     });
   }));
 
-  safe("Popover", () => section(root, "Popover · پاپ‌اور", "محتوای تعاملی کنار یک دکمه؛ فوکوس داخل آن به دام می‌افتد.", (h) => {
+  safe("Popover", () => section(root, "Popover · پاپ‌اور", "محتوای تعاملی کنار یک دکمه؛ با modal بقیهٔ صفحه تا بسته شدن در دسترس نیست.", (h) => {
     componentSet(h, "Popover", {
       // k-popover: عرض ۳۲۰، فاصلهٔ ۱۶، گوشهٔ ۱۶
       build: () => F({ name: "Popover", dir: "V", gap: 0, p: "space/4", w: TOKENS.component.popover.width, radius: "radius/xl", fill: "bg-elevated", stroke: "border-secondary", shadow: "Popover", css: "k-popover" }, [
@@ -4400,7 +4402,7 @@ const BADGE_TONES = {
   Error: { fg: "text-error", bg: "bg-error-subtle" },
 };
 
-function badge({ tone = "Neutral", variant = "Soft", size = "md", label = "فعال", dot = true, removable = false } = {}) {
+function badge({ tone = "Neutral", variant = "Soft", size = "md", label = "فعال", dot = true, count, removable = false } = {}) {
   const t = BADGE_TONES[tone];
   const solid = variant === "Solid";
   const outline = variant === "Outline";
@@ -4413,6 +4415,7 @@ function badge({ tone = "Neutral", variant = "Soft", size = "md", label = "فع�
   }, [
     (() => { const d = R({ ellipse: true, w: 6, h: 6, fill: fg, name: "Dot" }); d.visible = dot; return d; })(),
     T(label, { style: size === "sm" ? "Text xs/Medium" : "Text sm/Medium", color: fg, name: "Label" }),
+    count && (() => { const c = T(count, { style: size === "sm" ? "Text xs/Medium" : "Text sm/Medium", color: fg, name: "Count" }); c.visible = false; return c; })(),
     removable && F({ name: "Remove", dir: "H", w: 18, h: 18, align: "center", cross: "center", radius: "radius/full" }, [I("close", 12, fg)]),
   ]);
 }
@@ -4424,7 +4427,7 @@ function avatar({ size = "md", type = "Initials", tone = "Neutral", status, init
   const t = BADGE_TONES[tone] || BADGE_TONES.Brand;
   const kids = [];
   if (type === "Initials") kids.push(T(initials, { style: "Text sm/Semibold", color: t.fg, align: "center", size: Math.round(s * 0.34), weight: "semibold", leading: 1 }));
-  else if (type === "Icon") kids.push(I("user", Math.round(s * 0.5), "text-tertiary"));
+  else if (type === "Icon") kids.push(I("user", Math.round(s * 0.5), "text-secondary"));
   else kids.push(R({ w: s, h: s, fill: "firoozeh/700", name: "Photo" }));
   const a = F({ name: "Avatar", dir: "H", w: s, h: s, align: "center", cross: "center", radius: "radius/full", fill: type === "Initials" ? t.bg : "bg-tertiary", stroke: "text-primary", strokeOpacity: 0.08, clip: type === "Image",
     css: type === "Initials" ? ["k-avatar", size !== "md" && `k-avatar--${size}`, tone !== "Neutral" && `k-avatar--${tone.toLowerCase()}`].filter(Boolean).sort().join(" ") : undefined, cssCheck: ["radius", "bg", "h", "w"] }, kids);
@@ -4436,18 +4439,18 @@ function avatar({ size = "md", type = "Initials", tone = "Neutral", status, init
   ]);
 }
 
-function card({ variant = "Default", padding = "md", title = "گزارش ماهانه", description = "خلاصهٔ عملکرد تیم در آبان", media, footer = true, w = 360 } = {}) {
-  const fill = variant === "Filled" ? "bg-secondary" : "bg-elevated";
+function card({ variant = "Default", padding = "md", title = "گزارش ماهانه", description = "خلاصهٔ عملکرد تیم در آبان", media, footer = true, w = 360, disabled = false } = {}) {
+  const fill = disabled || variant === "Filled" ? "bg-secondary" : "bg-elevated";
   const stroke = variant === "Default" || variant === "Flat" ? "border-secondary" : variant === "Elevated" ? "border-secondary" : undefined;
-  const shadow = variant === "Elevated" ? "Elevated" : variant === "Default" ? "Surface" : variant === "Flat" ? "highlight-only" : undefined;
+  const shadow = disabled ? undefined : variant === "Elevated" ? "Elevated" : variant === "Default" ? "Surface" : variant === "Flat" ? "highlight-only" : undefined;
   const pad = `card/padding/${padding}`;
   const cardCss = { Default: "k-card", Filled: "k-card k-card--filled" }[variant];
-  return F({ name: "Card", dir: "V", gap: 0, w, radius: "radius/xl", fill, stroke, shadow, clip: true, css: padding === "md" ? cardCss : undefined, cssCheck: ["radius", "bg", "border"] }, [
+  const node = F({ name: "Card", dir: "V", gap: 0, w, radius: "radius/xl", fill, stroke, shadow, clip: true, css: padding === "md" && !disabled ? cardCss : undefined, cssCheck: ["radius", "bg", "border"] }, [
     media && R({ w, h: 160, fill: "bg-tertiary", name: "Media" }),
     F({ name: "Header", dir: "H", gap: "space/4", p: pad, w: "fill", cross: "start" }, [
       F({ name: "Heading", dir: "V", gap: "space/1", grow: true }, [
-        T(title, { style: "Display lg/Semibold", color: "text-primary", name: "Title", css: "k-card__title" }),
-        T(description, { style: "Text sm/Regular", color: "text-tertiary", name: "Description", css: "k-card__description" }),
+        T(title, { style: "Display lg/Semibold", color: disabled ? "text-secondary" : "text-primary", name: "Title", css: disabled ? undefined : "k-card__title" }),
+        T(description, { style: "Text sm/Regular", color: disabled ? "text-secondary" : "text-tertiary", name: "Description", css: disabled ? undefined : "k-card__description" }),
       ]),
       I("more-vertical", 20, "text-quaternary"),
     ]),
@@ -4459,17 +4462,20 @@ function card({ variant = "Default", padding = "md", title = "گزارش ماه�
       button({ variant: "Secondary", size: "sm", label: "مشاهدهٔ گزارش" }),
     ]),
   ]);
+  // k-card[aria-disabled]: محتوا با شفافیت ۰٫۷۵ و متن text-secondary
+  if (disabled) for (const c of node.children) c.opacity = 0.75;
+  return node;
 }
 
 function buildData() {
   const root = kitPage("📊", "Data display", "نمایش داده", "نشان، آواتار، کارت، آمار، جدول، خط زمان، درخت، آکاردئون و نمودار.");
 
-  safe("Badge", () => section(root, "Badge · بج", "شش لحن × سه سبک × سه اندازه؛ نقطه قابل خاموش شدن است.", (h) => {
+  safe("Badge", () => section(root, "Badge · بج", "شش لحن × سه سبک × سه اندازه؛ نقطه و شمارنده روشن و خاموش می‌شوند.", (h) => {
     componentSet(h, "Badge", {
       axes: { Tone: Object.keys(BADGE_TONES), Variant: ["Soft", "Solid", "Outline"], Size: ["sm", "md", "lg"] },
-      build: (p) => badge({ tone: p.Tone, variant: p.Variant, size: p.Size, label: { Neutral: "پیش‌نویس", Brand: "جدید", Info: "در حال بررسی", Success: "فعال", Warning: "در انتظار", Error: "لغو شده" }[p.Tone] }),
-      text: { Label: ["Label", "فعال"] },
-      bools: { Dot: ["Dot", true] },
+      build: (p) => badge({ tone: p.Tone, variant: p.Variant, size: p.Size, count: "۹۹+", label: { Neutral: "پیش‌نویس", Brand: "جدید", Info: "در حال بررسی", Success: "فعال", Warning: "در انتظار", Error: "لغو شده" }[p.Tone] }),
+      text: { Label: ["Label", "فعال"], Count: ["Count", "۹۹+"] },
+      bools: { Dot: ["Dot", true], "Show count": ["Count", false] },
       cols: 9,
       gap: 16,
       docs: "badge",
@@ -4529,10 +4535,11 @@ function buildData() {
     });
   }));
 
-  safe("Card", () => section(root, "Card · کارت", "چهار گونه و سه فاصلهٔ داخلی؛ هدر با دکمه‌های عملیات.", (h) => {
+  safe("Card", () => section(root, "Card · کارت", "چهار گونه، سه فاصلهٔ داخلی و حالت غیرفعال؛ هدر با دکمه‌های عملیات.", (h) => {
     componentSet(h, "Card", {
-      axes: { Variant: ["Default", "Flat", "Elevated", "Filled"], Padding: ["sm", "md", "lg"] },
-      build: (p) => card({ variant: p.Variant, padding: p.Padding }),
+      axes: { Variant: ["Default", "Flat", "Elevated", "Filled"], Padding: ["sm", "md", "lg"], State: ["Default", "Disabled"] },
+      build: (p) => card({ variant: p.Variant, padding: p.Padding, disabled: p.State === "Disabled" }),
+      renamed: (n) => (n.includes("State=") ? n : `${n}, State=Default`),
       text: { Title: ["Title", "گزارش ماهانه"], Description: ["Description", "خلاصهٔ عملکرد تیم در آبان"] },
       bools: { "Show footer": ["Footer", true] },
       cols: 3,
@@ -4655,6 +4662,19 @@ function buildData() {
             F({ name: "Toggle", dir: "H", w: 20, h: 20, align: "center", cross: "center" }, [icon === "folder" ? I(open ? "chevron-down" : "chevron-left", 16, "text-tertiary") : null]),
             I(icon, 18, sel ? "text-brand" : "text-tertiary"),
             T(label, { style: "Text sm/Medium", color: sel ? "text-brand" : "text-secondary", ltr: true, css: sel ? undefined : "k-tree__label" }),
+          ]),
+        ));
+      },
+      docs: "tree-view",
+    });
+    componentSet(h, "Tree view checkable", {
+      build: () => {
+        const rows = [[0, "تهران", true, "mixed"], [1, "شمیرانات", false, "on"], [1, "ری", false, null], [0, "اصفهان", false, "on", true], [0, "فارس", false, null, true]];
+        return F({ name: "Tree", dir: "V", gap: 2, p: "space/2", w: 280, radius: "radius/lg", fill: "bg-elevated", stroke: "border-secondary" }, rows.map(([lvl, label, open, state, closed]) =>
+          F({ name: "Node", dir: "H", gap: "space/1.5", h: 36, ps: 8 + lvl * 20, pe: 8, w: "fill", cross: "center", radius: "radius/md" }, [
+            F({ name: "Toggle", dir: "H", w: 20, h: 20, align: "center", cross: "center" }, [open ? I("chevron-down", 16, "text-tertiary") : closed ? I("chevron-left", 16, "text-tertiary") : null]),
+            treeBox(state),
+            T(label, { style: "Text sm/Medium", color: "text-secondary", name: "Label" }),
           ]),
         ));
       },
@@ -5122,17 +5142,19 @@ function buildNavigation() {
     });
   }));
 
-  safe("Splitter", () => section(root, "Splitter · اسپلیتر", "دو پنل با دستگیرهٔ قابل کشیدن (با کیبورد هم).", (h) => {
+  safe("Splitter", () => section(root, "Splitter · اسپلیتر", "دو پنل با دستگیرهٔ قابل کشیدن (با کیبورد هم)؛ با collapsible پنل اول بسته می‌شود.", (h) => {
     componentSet(h, "Splitter", {
-      axes: { Orientation: ["Horizontal", "Vertical"] },
+      axes: { Orientation: ["Horizontal", "Vertical"], State: ["Open", "Collapsed"] },
+      renamed: (n) => (n.includes("State=") ? n : `${n}, State=Open`),
       build: (p) => {
+        const shut = p.State === "Collapsed";
         const hz = p.Orientation === "Horizontal";
         // k-splitter: خط ۱ پیکسلی با دستگیرهٔ ۶×۳۲ وسط آن
         const pane = (label) => F({ name: "Pane", dir: "V", grow: true, p: "space/2", align: "center", cross: "center", w: hz ? undefined : "fill", h: hz ? "fill" : undefined, css: "k-splitter__pane", cssCheck: ["pad"] }, [T(label, { style: "Text sm/Medium", color: "text-tertiary" })]);
         const handle = F({ name: "Handle", dir: hz ? "V" : "H", w: hz ? 1 : "fill", h: hz ? "fill" : 1, align: "center", cross: "center", fill: "border-secondary", css: "k-splitter__handle", cssCheck: ["bg"] }, [
           R({ w: hz ? 6 : 32, h: hz ? 32 : 6, radius: "radius/full", fill: "bg-elevated", stroke: "border-primary", name: "Grip" }),
         ]);
-        return F({ name: "Splitter", dir: hz ? "H" : "V", gap: 0, w: 480, h: 220, radius: "radius/xl", stroke: "border-secondary", clip: true, css: "k-splitter" }, [pane("فهرست"), handle, pane("جزئیات")]);
+        return F({ name: "Splitter", dir: hz ? "H" : "V", gap: 0, w: 480, h: 220, radius: "radius/xl", stroke: "border-secondary", clip: true, css: "k-splitter" }, [!shut && pane("فهرست"), handle, pane("جزئیات")]);
       },
       docs: "splitter",
     });

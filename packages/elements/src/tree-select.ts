@@ -1,4 +1,5 @@
 import { toList, said } from "./parts.js";
+import { checkMark, checkState, checkedLeaves, checkedValue, leavesOf, toggleLeaves } from "./tree-core.js";
 import { matchRange, persianMatch } from "@kashi-ui/persian";
 import { afterParse, bool, define, emit, esc, fieldHTML, HTMLBase, msg, num, setMessages, svg, uid, sel } from "./base.js";
 
@@ -14,8 +15,6 @@ export interface TreeSelectNode {
 
 const CHEVRON = svg('<path d="m8 5 5 5-5 5"/>', 1.8);
 const DOWN = svg('<path d="m6 8 4 4 4-4"/>');
-const CHECK = svg('<path d="m5 10.5 3.2 3L15 7"/>', 2);
-const DASH = svg('<path d="M5.5 10h9"/>', 2.2);
 const X = svg('<path d="m6 6 8 8M14 6l-8 8"/>', 2);
 
 /**
@@ -124,49 +123,14 @@ export class KashiTreeSelect extends HTMLBase {
     }
     return null;
   }
-  private leavesOf(n: TreeSelectNode): TreeSelectNode[] {
-    const c = this.kids(n);
-    return c?.length ? c.flatMap((x) => this.leavesOf(x)) : [n];
+  private leavesOf(n: TreeSelectNode) {
+    return leavesOf(n, this.kids);
   }
-  private checkedLeaves(): Set<string> {
-    const out = new Set<string>();
-    const want = new Set(this.vals);
-    const walk = (ns: TreeSelectNode[], inh: boolean) => {
-      for (const n of ns) {
-        const on = inh || want.has(n.id);
-        const c = this.kids(n);
-        if (c?.length) walk(c, on);
-        else if (on) out.add(n.id);
-      }
-    };
-    walk(this.items, false);
-    return out;
+  private checkedLeaves() {
+    return checkedLeaves(this.items, this.vals, this.kids);
   }
-  private state(n: TreeSelectNode, leaves: Set<string>): boolean | "mixed" {
-    const all = this.leavesOf(n);
-    const on = all.filter((l) => leaves.has(l.id)).length;
-    return on === 0 ? false : on === all.length ? true : "mixed";
-  }
-  private valueFrom(leaves: Set<string>): string[] {
-    const strategy = this.getAttribute("check-strategy") ?? "child";
-    const out: string[] = [];
-    const walk = (ns: TreeSelectNode[]) => {
-      for (const n of ns) {
-        const c = this.kids(n);
-        if (!c?.length) {
-          if (leaves.has(n.id)) out.push(n.id);
-          continue;
-        }
-        const st = this.state(n, leaves);
-        if (st === true && strategy === "parent") out.push(n.id);
-        else {
-          if (st === true && strategy === "all") out.push(n.id);
-          if (st !== false) walk(c);
-        }
-      }
-    };
-    walk(this.items);
-    return out;
+  private valueFrom(leaves: Set<string>) {
+    return checkedValue(this.items, leaves, this.getAttribute("check-strategy"), this.kids);
   }
 
   private search() {
@@ -367,13 +331,7 @@ export class KashiTreeSelect extends HTMLBase {
       return;
     }
     const leaves = this.checkedLeaves();
-    // فقط برگ‌های فعال: اگر همه تیک دارند برداشته می‌شوند، وگرنه همه تیک می‌خورند (برگ غیرفعال دست نمی‌خورد)
-    const enabled = this.leavesOf(n).filter((l) => !l.disabled);
-    const off = enabled.length > 0 && enabled.every((l) => leaves.has(l.id));
-    for (const l of enabled) {
-      if (off) leaves.delete(l.id);
-      else leaves.add(l.id);
-    }
+    const off = toggleLeaves(n, leaves, this.kids);
     this.setValue(this.valueFrom(leaves), off ? M.removed(n.label) : M.selected(n.label));
   }
   private async toggle(n: TreeSelectNode, to = !this.open.has(n.id)) {
@@ -424,8 +382,8 @@ export class KashiTreeSelect extends HTMLBase {
       const can = this.expandable(n);
       const open = exp.has(n.id);
       const c = this.kids(n);
-      const st = multi ? this.state(n, leaves) : undefined;
-      return `<li id="${this.key}-tree-${esc(n.id)}" role="treeitem" class="k-tree__item" data-id="${esc(n.id)}" aria-level="${level}"${can ? ` aria-expanded="${open}"` : ""}${multi ? ` aria-checked="${st}"` : ` aria-selected="${this.vals[0] === n.id}"`}${n.disabled ? ' aria-disabled="true"' : ""}${this.busy === n.id ? ' aria-busy="true"' : ""}><div class="k-tree__row">${can ? `<span class="k-tree__toggle" aria-hidden="true">${CHEVRON}</span>` : '<span class="k-tree__spacer"></span>'}${this.busy === n.id ? '<span class="k-spinner k-spinner--sm" aria-hidden="true"></span>' : ""}${multi ? `<span class="k-tree-select__box" aria-hidden="true">${st === true ? CHECK : st === "mixed" ? DASH : ""}</span>` : ""}<span class="k-tree__label">${s?.matches.has(n.id) ? mark(n.label) : esc(n.label)}</span>${n.meta ? `<span class="k-tree__meta">${esc(n.meta)}</span>` : ""}</div>${can && open && c?.length ? `<ul role="group">${html(c, level + 1)}</ul>` : ""}</li>`;
+      const st = multi ? checkState(n, leaves, this.kids) : undefined;
+      return `<li id="${this.key}-tree-${esc(n.id)}" role="treeitem" class="k-tree__item" data-id="${esc(n.id)}" aria-level="${level}"${can ? ` aria-expanded="${open}"` : ""}${multi ? ` aria-checked="${st}"` : ` aria-selected="${this.vals[0] === n.id}"`}${n.disabled ? ' aria-disabled="true"' : ""}${this.busy === n.id ? ' aria-busy="true"' : ""}><div class="k-tree__row">${can ? `<span class="k-tree__toggle" aria-hidden="true">${CHEVRON}</span>` : '<span class="k-tree__spacer"></span>'}${this.busy === n.id ? '<span class="k-spinner k-spinner--sm" aria-hidden="true"></span>' : ""}${multi ? `<span class="k-tree-select__box" aria-hidden="true">${checkMark(st!)}</span>` : ""}<span class="k-tree__label">${s?.matches.has(n.id) ? mark(n.label) : esc(n.label)}</span>${n.meta ? `<span class="k-tree__meta">${esc(n.meta)}</span>` : ""}</div>${can && open && c?.length ? `<ul role="group">${html(c, level + 1)}</ul>` : ""}</li>`;
     }).join("");
     const body = html(this.items, 1);
     this.tree.innerHTML = body || `<li role="presentation" class="k-tree-select__empty">${esc(this.getAttribute("empty-message") ?? msg().common.noResults)}</li>`;

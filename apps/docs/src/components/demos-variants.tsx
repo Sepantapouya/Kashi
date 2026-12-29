@@ -1,6 +1,6 @@
 import { useState, type CSSProperties } from "react";
 import {
-  Accordion, AccordionItem, Badge, Breadcrumb, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Checkbox, ChipGroup, Countdown, Divider, Pagination,
+  Accordion, AccordionItem, Avatar, Badge, Button, Breadcrumb, Card, CardBody, CardDescription, CardHeader, CardMedia, CardTitle, Checkbox, ChipGroup, Countdown, Divider, Pagination, Popover, Splitter, TreeView, type TreeNode,
   Progress, Rating, SegmentedControl, Skeleton, Spinner, StatCard, Stepper, Switch, Tab, TabList, TabPanel, Tabs, Timeline,
 } from "@kashi-ui/react";
 import { Icon } from "./LiteIcon";
@@ -128,3 +128,79 @@ export const CheckboxVariants = () => (
   </div>
 );
 export const CountdownVariants = () => <div style={row}><Countdown seconds={45} warnAt={60} aria-label="مهلت پرداخت" /><Countdown seconds={45} warnAt={60} variant="blocks" aria-label="مهلت پرداخت، کادری" /></div>;
+
+export const BadgeCountDemo = () => (
+  <div style={row}>
+    <Badge tone="error" variant="solid" size="sm" count={120} aria-label="۱۲۰ پیام خوانده‌نشده" />
+    <Badge tone="brand" count={7}>پیام تازه</Badge>
+    <Badge count={1284} max={999}>سفارش</Badge>
+  </div>
+);
+export const AvatarFallbackDemo = () => (
+  <div style={row}>
+    <Avatar size="sm" />
+    <Avatar size="lg" />
+    <Avatar size="lg" brand status="online" />
+    <Avatar size="lg" square name="" icon={<Icon name="building" />} aria-label="سازمان بی‌نام" />
+  </div>
+);
+export const CardDisabledDemo = () => (
+  <div style={{ ...stack, gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 15rem), 1fr))" }}>
+    <Card interactive>
+      <CardHeader><CardTitle><a className="k-card__link" href="#card-disabled" style={{ color: "inherit", textDecoration: "none" }}>ارسال با پیک</a></CardTitle><CardDescription>امروز، ۱۰ تا ۱۴</CardDescription></CardHeader>
+    </Card>
+    <Card interactive disabled>
+      <CardHeader><CardTitle><a className="k-card__link" href="#card-disabled" style={{ color: "inherit", textDecoration: "none" }}>تحویل حضوری</a></CardTitle><CardDescription>این شعبه امروز تعطیل است</CardDescription></CardHeader>
+    </Card>
+  </div>
+);
+export const PopoverModalDemo = () => (
+  <div style={row}>
+    <Popover modal title="تغییر نام پوشه" trigger={<Button>تغییر نام</Button>}>
+      <div style={stack}>
+        <span>تا این پنجره باز است، بقیهٔ صفحه در دسترس نیست.</span>
+        <Checkbox label="زیرپوشه‌ها هم عوض شوند" />
+      </div>
+    </Popover>
+    <Popover offset={20} placement="bottom-end" aria-label="راهنما" trigger={<Button variant="tertiary">با فاصلهٔ بیشتر</Button>}>
+      این پنجره ۲۰ پیکسل از دکمه فاصله دارد.
+    </Popover>
+  </div>
+);
+export function SegmentedMultipleDemo() {
+  const [days, setDays] = useState(["sat", "mon"]);
+  return (
+    <SegmentedControl
+      multiple aria-label="روزهای کاری" value={days} onChange={setDays}
+      options={[["sat", "شنبه"], ["sun", "یکشنبه"], ["mon", "دوشنبه"], ["tue", "سه‌شنبه"]].map(([value, label]) => ({ value, label }))}
+    />
+  );
+}
+const REGIONS: TreeNode[] = [
+  { id: "north", label: "شمال", children: [{ id: "gilan", label: "گیلان" }, { id: "mazandaran", label: "مازندران" }, { id: "golestan", label: "گلستان" }] },
+  { id: "south", label: "جنوب", children: [{ id: "bushehr", label: "بوشهر" }, { id: "hormozgan", label: "هرمزگان", disabled: true }] },
+];
+export function TreeCheckDemo() {
+  const [checked, setChecked] = useState(["gilan", "bushehr"]);
+  return (
+    <div style={{ ...stack, inlineSize: "min(100%, 22rem)" }}>
+      <TreeView checkable aria-label="استان‌های زیر پوشش" items={REGIONS} checked={checked} onCheckedChange={setChecked} defaultExpanded={["north"]} />
+    </div>
+  );
+}
+const loadFolder = (n: TreeNode) =>
+  new Promise<TreeNode[]>((done) => setTimeout(() => done([{ id: `${n.id}-1`, label: `${n.label}، بخش اول`, isLeaf: true }, { id: `${n.id}-2`, label: `${n.label}، بخش دوم`, isLeaf: true }]), 700));
+export const TreeLazyDemo = () => (
+  <div style={{ ...stack, inlineSize: "min(100%, 22rem)" }}>
+    <TreeView aria-label="بایگانی" items={[{ id: "y1404", label: "سال ۱۴۰۴" }, { id: "y1405", label: "سال ۱۴۰۵" }, { id: "help", label: "راهنما", isLeaf: true }]} loadChildren={loadFolder} />
+  </div>
+);
+const pane: CSSProperties = { padding: "var(--k-space-4)", color: "var(--k-text-secondary)", fontSize: "var(--k-text-sm)", whiteSpace: "nowrap" };
+export const SplitterCollapsibleDemo = () => (
+  <div style={{ inlineSize: "100%" }}>
+    <Splitter collapsible label="اندازهٔ فهرست پوشه‌ها" defaultSize={35} height="12rem">
+      <div style={pane}>پوشه‌ها</div>
+      <div style={pane}>نامه‌ها</div>
+    </Splitter>
+  </div>
+);

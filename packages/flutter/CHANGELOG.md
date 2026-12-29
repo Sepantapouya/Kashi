@@ -1,5 +1,11 @@
 ## Unreleased
 
+- `KashiBadge.count` and `max` for counters: 120 reads «۹۹+».
+- `KashiAvatar` with no name and no image shows a person (or your own `icon`) and is read as «کاربر».
+- `KashiCard.disabled`: faded, and nothing in it reacts.
+- `KashiPopover.initiallyOpen`, `offset` and `modal`.
+- `KashiMultiSegmentedControl`: a segmented control with any number of segments on.
+- `KashiTreeView.onCheckedChanged` adds check boxes with a half-ticked state for branches; `loadChildren` loads a branch when it opens; `KashiTreeNode.disabled` and `isLeaf`.
 - Fixed: a half-typed number (mobile, card, national ID and the like) showed no error after leaving the field; now it does, like the web, and the operator or bank name stays next to it.
 - `KashiButtonVariant.ghost`: brand-colored text with no border or background, and a soft brand fill on hover (`.k-btn--ghost`).
 - `KashiBankCard.iban` shows the IBAN (شبا) under the card number.

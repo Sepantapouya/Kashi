@@ -5,7 +5,7 @@ description: ظرفی برای گروه‌بندی محتوای مرتبط، ب�
 ---
 import Demo from "../../../components/Demo.astro";
 import Props from "../../../components/Props.astro";
-import { CardVariants } from "../../../components/demos-variants";
+import { CardDisabledDemo, CardVariants } from "../../../components/demos-variants";
 import { CardExtrasDemo } from "../../../components/demos";
 import Vars from "../../../components/Vars.astro";
 import { Badge, Button, Card, CardBody, CardDescription, CardFooter, CardHeader, CardTitle } from "@kashi-ui/react";
@@ -119,6 +119,23 @@ import { Card, CardHeader, CardTitle, CardDescription, CardBody, CardFooter } fr
   ["selected", "boolean", "false", "ظاهر انتخاب‌شده؛ وضعیت را چک‌باکس یا aria-pressed داخل کارت می‌گوید"],
   ["orientation", '"vertical" | "horizontal"', '"vertical"', "تصویر بالا یا کنار متن"],
   ["loading", "boolean", "false", "داده در راه است؛ aria-busy"],
+]} />
+
+## غیرفعال
+
+`disabled` کارت را کم‌رنگ می‌کند و لینک، دکمه و چک‌باکس داخلش دیگر کار نمی‌کنند، چه با ماوس و چه با کیبورد. متن خواندنی می‌ماند؛ دلیل در دسترس نبودن را در خود کارت بنویسید.
+
+<Demo align="stretch" html={false} code={`<Card interactive disabled>
+  <CardHeader>
+    <CardTitle><a className="k-card__link" href="/pickup">تحویل حضوری</a></CardTitle>
+    <CardDescription>این شعبه امروز تعطیل است</CardDescription>
+  </CardHeader>
+</Card>`}>
+  <CardDisabledDemo client:load />
+</Demo>
+
+<Props caption="ویژگی این حالت" rows={[
+  ["disabled", "boolean", "false", "کم‌رنگ و بدون واکنش؛ aria-disabled روی کارت"],
 ]} />
 
 ## دسترس‌پذیری
