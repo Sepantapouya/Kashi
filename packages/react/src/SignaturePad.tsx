@@ -192,7 +192,15 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
       {allowTyped && !locked && (
         <div className="k-signature__modes" role="radiogroup" aria-label={typeof label === "string" ? label : S.label}>
           {(["draw", "type"] as const).map((m) => (
-            <button key={m} type="button" role="radio" aria-checked={mode === m} className="k-signature__mode" onClick={() => setMode(m)}>
+            <button
+              key={m} type="button" role="radio" aria-checked={mode === m} tabIndex={mode === m ? 0 : -1} className="k-signature__mode" onClick={() => setMode(m)}
+              onKeyDown={(e) => {
+                if (!/^Arrow(Up|Down|Left|Right)$/.test(e.key)) return;
+                e.preventDefault();
+                setMode(m === "draw" ? "type" : "draw");
+                ((e.currentTarget.nextElementSibling ?? e.currentTarget.previousElementSibling) as HTMLElement | null)?.focus();
+              }}
+            >
               {S[m]}
             </button>
           ))}
@@ -205,7 +213,7 @@ export const SignaturePad = forwardRef<SignaturePadHandle, SignaturePadProps>(fu
             className="k-signature__canvas"
             role="img"
             aria-label={`${S.area}${empty ? `${M.common.comma}${S.empty}` : ""}`}
-            aria-describedby={[hint || !locked ? hintId : "", error ? errId : ""].filter(Boolean).join(" ") || undefined}
+            aria-describedby={error ? errId : hint || !locked ? hintId : undefined}
             onPointerDown={(e) => {
               if (locked || (e.pointerType === "mouse" && e.button !== 0)) return;
               e.currentTarget.setPointerCapture(e.pointerId);

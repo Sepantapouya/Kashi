@@ -44,6 +44,9 @@ final class ValidationTest extends TestCase {
 		$this->assertSame( '09123456789', Kashi_Fields::normalize( 'mobile', '+۹۸ ۹۱۲ ۳۴۵ ۶۷۸۹' ) );
 		$this->assertSame( '1345678910', Kashi_Fields::normalize( 'postal_code', '۱۳۴۵۶-۷۸۹۱۰' ) );
 		$this->assertSame( '', Kashi_Fields::normalize( 'national_id', '<b></b>' ) );
+		$this->assertNotTrue( Kashi_Fields::check_raw( 'national_id', 'abc' ) );
+		$this->assertTrue( Kashi_Fields::check_raw( 'national_id', ' ' ) );
+		$this->assertTrue( Kashi_Fields::check_raw( 'mobile', '+98 912 345 6789' ) );
 	}
 
 	public function test_woocommerce_states_are_kashi_provinces(): void {

@@ -59,15 +59,15 @@ export class KashiSignaturePad extends HTMLBase {
     const typed = bool(this, "allow-typed", true) && !this.locked;
     this.innerHTML = `<div class="k-field k-signature"${this.hasAttribute("disabled") ? " data-disabled" : ""}${err ? " data-invalid" : ""}>
       ${label ? `<span class="k-label">${esc(label)}${this.hasAttribute("required") ? '<span class="k-label__required" aria-hidden="true">*</span>' : ""}</span>` : ""}
-      ${typed ? `<div class="k-signature__modes" role="radiogroup" aria-label="${esc(label ?? S.label)}">${(["draw", "type"] as const).map((m) => `<button type="button" role="radio" class="k-signature__mode" data-mode="${m}" aria-checked="${this.mode === m}">${esc(S[m])}</button>`).join("")}</div>` : ""}
+      ${typed ? `<div class="k-signature__modes" role="radiogroup" aria-label="${esc(label ?? S.label)}">${(["draw", "type"] as const).map((m) => `<button type="button" role="radio" class="k-signature__mode" data-mode="${m}" aria-checked="${this.mode === m}" tabindex="${this.mode === m ? 0 : -1}">${esc(S[m])}</button>`).join("")}</div>` : ""}
       <div class="k-signature__pad">
         ${this.mode === "draw"
-          ? `<canvas class="k-signature__canvas" role="img" aria-describedby="${this.key}-hint"></canvas>`
+          ? `<canvas class="k-signature__canvas" role="img"${err || hint ? ` aria-describedby="${this.key}-hint"` : ""}></canvas>`
           : `<label class="k-signature__typed"><span class="k-sr-only">${esc(S.typedLabel)}</span><input class="k-signature__typed-input" placeholder="${esc(S.typedLabel)}" autocomplete="name" value="${esc(this.typed)}"></label>`}
         <span class="k-signature__line" aria-hidden="true">×</span>
         ${this.locked ? "" : `<div class="k-signature__tools">${this.mode === "draw" ? `<button type="button" class="k-signature__tool" data-undo aria-label="${esc(S.undo)}" title="${esc(S.undo)}"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 5 4 8.5 7.5 12M4.5 8.5h7a4 4 0 0 1 0 8H9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : ""}<button type="button" class="k-signature__tool" data-clear>${esc(S.clear)}</button></div>`}
       </div>
-      ${err ? `<p class="k-hint k-hint--error" role="alert">${esc(err)}</p>` : hint ? `<p class="k-hint" id="${this.key}-hint">${esc(hint)}</p>` : ""}
+      ${err ? `<p class="k-hint k-hint--error" id="${this.key}-hint" role="alert">${esc(err)}</p>` : hint ? `<p class="k-hint" id="${this.key}-hint">${esc(hint)}</p>` : ""}
       <span class="k-sr-only" aria-live="polite"></span>
     </div>`;
     this.built = true;
@@ -78,6 +78,14 @@ export class KashiSignaturePad extends HTMLBase {
       (this.querySelector(".k-signature__typed-input") as HTMLInputElement | null)?.focus();
       this.commit();
     }));
+    root.querySelector(".k-signature__modes")?.addEventListener("keydown", (e) => {
+      if (!/^Arrow(Up|Down|Left|Right)$/.test((e as KeyboardEvent).key)) return;
+      e.preventDefault();
+      this.mode = this.mode === "draw" ? "type" : "draw";
+      this.build();
+      this.querySelector<HTMLElement>(`[data-mode="${this.mode}"]`)?.focus();
+      this.commit();
+    });
     root.querySelector("[data-undo]")?.addEventListener("click", () => this.undo());
     root.querySelector("[data-clear]")?.addEventListener("click", () => this.clear());
     const input = root.querySelector<HTMLInputElement>(".k-signature__typed-input");

@@ -163,3 +163,13 @@ test("kashi-combobox: جستجوی فینگلیش", async () => {
   const opts = [...c.querySelectorAll('[role="option"]')].map((o) => o.textContent.trim());
   assert.deepEqual(opts, ["شیراز"]);
 });
+
+test("kashi-signature-pad: کلیدهای جهت حالت را عوض می‌کنند و توضیح به خطا وصل است", () => {
+  const s = mount('<kashi-signature-pad label="امضا" error="امضا لازم است"></kashi-signature-pad>');
+  const ref = s.querySelector("canvas").getAttribute("aria-describedby");
+  assert.equal(document.getElementById(ref)?.textContent, "امضا لازم است");
+  s.querySelector('[data-mode="draw"]').focus();
+  document.activeElement.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowLeft", bubbles: true, cancelable: true }));
+  assert.equal(document.activeElement.dataset.mode, "type");
+  assert.equal(document.activeElement.getAttribute("aria-checked"), "true");
+});
