@@ -16,8 +16,6 @@ export default defineConfig({
   integrations: [mdx(), react(), pmGateDev(), stripNul(), english(), sitemap({ site: "https://kashi.sepantapouya.com", lastmod: articleDates() }), trimFiles()],
   devToolbar: { enabled: false },
   redirects: {
-    // «کاشی برای shadcn/ui» حالا بخشی از صفحهٔ نصب است
-    "/docs/shadcn/": "/docs/installation/#رجیستری-shadcn",
     // آیکون‌هایی که طرحشان تکراری بود و نام قدیمی‌شان به آیکون اصلی می‌رسد
     ...Object.fromEntries(Object.entries(iconAliases).map(([old, to]) => [`/docs/icons/${old}/`, `/docs/icons/${to}/`])),
     // فیلدهای فارسی در یک صفحه (PersianInput) جمع شده‌اند؛ نشانی‌های قدیمی به بخش همان نوع می‌روند

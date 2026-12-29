@@ -6,6 +6,7 @@ export const PAGES = [
   "font.astro",
   "docs/index.mdx",
   "docs/installation.mdx",
+  "docs/shadcn.mdx",
   "docs/theming.mdx",
   "docs/atomic.mdx",
   "docs/colors.mdx",

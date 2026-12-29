@@ -22,7 +22,9 @@ const kindOf = (v: string, i: number) => {
 };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 // `کد`، **درشت** و پیوند در یادداشت‌ها
-const rich = (s: string) => esc(s)
+const uncomment = (s: string) => s.replace(/<!--[\s\S]*?-->/g, "").trim();
+const plain = (s: string) => esc(uncomment(s)).replace(/[`*]/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1");
+const rich = (s: string) => esc(uncomment(s))
   .replace(/`([^`]+)`/g, '<code dir="ltr">$1</code>')
   .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
   .replace(/\[([^\]]+)\]\((https?:[^)\s"]+|\/[^)\s"]*)\)/g, '<a href="$2">$1</a>');
@@ -90,7 +92,19 @@ const removed = [...unreleased, ...versions.flatMap((v) => v.commits)].reduce((a
         </p>
       </header>
 
-      {v.notes.length > 0 ? (
+      {i > 2 && v.notes.length > 0 ? (
+        <details class="rl-fold">
+          <summary><span class="rl-fold__first" set:html={plain(v.notes[0].text)} /><span class="rl-fold__n">{fa(v.notes.length)} تغییر</span></summary>
+          <ul class="rl-notes" role="list">
+            {v.notes.map((n) => (
+              <li>
+                <span set:html={rich(n.text)} />
+                {n.sub.length > 0 && <ul role="list">{n.sub.map((s) => <li set:html={rich(s)} />)}</ul>}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : v.notes.length > 0 ? (
         <ul class="rl-notes" role="list">
           {v.notes.map((n) => (
             <li>
@@ -155,6 +169,14 @@ const removed = [...unreleased, ...versions.flatMap((v) => v.commits)].reduce((a
   .rl-notes ul { margin: var(--k-space-2) 0 0; padding-inline-start: var(--k-space-5); }
   .rl-pkgs { display: flex; flex-wrap: wrap; gap: var(--k-space-1); margin-block-start: var(--k-space-1); }
   .rl-pkgs code { font-size: var(--k-text-xs); }
+  .rl-fold { margin-block-start: var(--k-space-2); }
+  .rl-fold > summary { display: flex; align-items: baseline; justify-content: space-between; gap: var(--k-space-4); color: var(--k-text-secondary); font-size: var(--k-text-sm); cursor: pointer; list-style: none; }
+  .rl-fold > summary::-webkit-details-marker { display: none; }
+  .rl-fold > summary:hover .rl-fold__n { text-decoration: underline; }
+  .rl-fold > summary:focus-visible { outline: 2px solid transparent; border-radius: var(--k-radius-sm); box-shadow: var(--k-ring-brand); }
+  .rl-fold__first { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+  .rl-fold__n { flex: none; color: var(--k-text-brand); }
+  .rl-fold[open] > summary .rl-fold__first { visibility: hidden; -webkit-line-clamp: 1; }
   .rl-empty { color: var(--k-text-tertiary); }
 
   .rl-more { margin-block-start: var(--k-space-3); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-lg); background: var(--k-bg-secondary); }

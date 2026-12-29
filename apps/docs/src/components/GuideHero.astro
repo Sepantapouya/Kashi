@@ -1,0 +1,100 @@
+---
+// سربرگ صفحه‌های راهنما (Vue، Flutter، وردپرس…): مشخصات و دستور نصب کنار یک نمونهٔ دیداری. داده در data/guides.ts
+import "../styles/guides.css";
+import { iconSvg } from "@kashi-ui/icons";
+import { GUIDES } from "../data/guides";
+const path = (Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`).replace(/^\/en(?=\/)/, "");
+const g = GUIDES[path];
+const ic = (n: string, size = 18) => iconSvg(n, { size }) ?? "";
+// eslint-disable-next-line kashi/no-arabic-chars, kashi/zwnj -- نمونهٔ همان اشتباهی که لینت می‌گیرد
+const WRONG = ["كتاب ها", "ميخواهيد"];
+const mini = path === "/docs/miniapp/";
+---
+{g && (
+  <section class="gd not-prose" aria-label="در یک نگاه">
+    <div class="gd__info">
+      <dl class="gd__facts">
+        {g.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+      </dl>
+      {g.install && (
+        <div class="gd__cmd"><code dir="ltr">{g.install}</code><button type="button" class="k-btn k-btn--tertiary k-btn--icon k-btn--sm" data-copy={g.install} aria-label="کپی دستور نصب" set:html={ic("copy", 16)} /></div>
+      )}
+      {g.download && <a class="k-btn k-btn--primary gd__dl" href={g.download.href} download><span set:html={ic("download")} />{g.download.label}</a>}
+    </div>
+    <div class={`gd__art gd__art--${g.art}`} aria-hidden="true" inert>
+      {g.art === "form" && (
+        <div class="gd-window">
+          <div class="gd-window__bar"><i></i><i></i><i></i></div>
+          <code class="gd-code" dir="ltr">{g.code}</code>
+          <div class="gd-window__body">
+            <span class="gd-field"><span class="k-label">موبایل</span><span class="k-input"><span class="k-input__control" dir="ltr">۰۹۱۲ ۳۴۵ ۶۷۸۹</span></span></span>
+            <span class="gd-field"><span class="k-label">تاریخ تولد</span><span class="k-input"><span class="k-input__control">۱۲ مرداد ۱۳۷۲</span><span class="gd-field__icon" set:html={ic("calendar")} /></span></span>
+            <span class="k-btn k-btn--primary">ثبت‌نام</span>
+          </div>
+        </div>
+      )}
+      {g.art === "phone" && (
+        <div class="gd-phone">
+          <div class="gd-phone__head"><b>{mini ? "کافه کاشی" : "سفارش‌ها"}</b><span set:html={ic(mini ? "close" : "search", 16)} /></div>
+          <ul role="list">
+            {(mini ? [["لاته", "۹۸٬۰۰۰ تومان"], ["کیک هویج", "۷۵٬۰۰۰ تومان"], ["چای دارچین", "۴۵٬۰۰۰ تومان"]] : [["سفارش ۱۲۴۸", "امروز، در راه"], ["سفارش ۱۲۴۱", "دیروز، تحویل شد"], ["سفارش ۱۲۳۶", "۱۴ آذر، تحویل شد"]]).map(([a, b], i) => (
+              <li><span class="gd-phone__pic" set:html={ic(mini ? "coffee" : "package", 16)} /><span><b>{a}</b><small>{b}</small></span>{i === 0 && <span class="k-badge k-badge--sm k-badge--brand">{mini ? "۲" : "تازه"}</span>}</li>
+            ))}
+          </ul>
+          {mini ? <span class="k-btn k-btn--primary gd-phone__main">پرداخت ۱۹۶٬۰۰۰ تومان</span> : <div class="gd-phone__nav">{["home", "package", "user"].map((n, i) => <span class={i === 1 ? "is-on" : undefined} set:html={ic(n)} />)}</div>}
+        </div>
+      )}
+      {g.art === "sheet" && (
+        <div class="gd-phone gd-phone--sheet">
+          <div class="gd-phone__page"><span class="gd-field"><span class="k-label">شهر</span><span class="k-input"><span class="k-input__control">انتخاب کنید</span></span></span></div>
+          <div class="gd-sheet"><i></i><b>شهر</b><ul role="list">{["اصفهان", "تهران", "شیراز"].map((c, i) => <li class={i === 1 ? "is-on" : undefined}>{c}{i === 1 && <span set:html={ic("check")} />}</li>)}</ul></div>
+        </div>
+      )}
+      {g.art === "server" && (
+        <div class="gd-server">
+          <div class="gd-server__node"><small>مرورگر</small><b dir="ltr">0013542419</b></div>
+          <span class="gd-server__line" set:html={ic("chevron-down")} />
+          <ul role="list">{["PHP", "Python", "Go"].map((l) => <li><span dir="ltr">{l}</span><span class="gd-ok" set:html={ic("check", 16)} /></li>)}</ul>
+          <span class="gd-server__line" set:html={ic("chevron-down")} />
+          <div class="gd-server__node gd-server__node--ok"><small>جواب هر سه</small><b>کد ملی معتبر است</b></div>
+        </div>
+      )}
+      {g.art === "wordpress" && (
+        <div class="gd-window gd-wp">
+          <div class="gd-window__bar"><i></i><i></i><i></i></div>
+          <div class="gd-wp__body">
+            <ul role="list"><li class="gd-wp__cat">کاشی</li>{[["calendar", "دیت‌پیکر"], ["user", "کد ملی"], ["map", "نقشهٔ ایران"], ["table", "جدول"]].map(([i, t], n) => <li class={n === 0 ? "is-on" : undefined}><span set:html={ic(i, 16)} />{t}</li>)}</ul>
+            <div class="gd-wp__block"><span class="gd-field"><span class="k-label">تاریخ تحویل</span><span class="k-input"><span class="k-input__control">۱۶ آذر ۱۴۰۵</span></span></span></div>
+          </div>
+        </div>
+      )}
+      {g.art === "editor" && (
+        <div class="gd-editor" dir="ltr">
+          <pre><span>&lt;button class="</span><b>k-btn k-</b><i></i><span>"&gt;</span></pre>
+          <ul role="list">{["k-btn--primary", "k-btn--secondary", "k-btn--tertiary", "k-btn--sm"].map((c, i) => <li class={i === 0 ? "is-on" : undefined}><span>{c}</span></li>)}</ul>
+        </div>
+      )}
+      {g.art === "locales" && (
+        <div class="gd-locales">
+          <div class="gd-locale" dir="rtl"><small>fa</small><b>۱۶ آبان ۱۴۰۵</b><span>۱٬۲۵۰٬۰۰۰ تومان</span><span class="k-btn k-btn--primary k-btn--sm">تأیید</span></div>
+          <div class="gd-locale" dir="ltr"><small>en</small><b>16 Aban 1405</b><span>1,250,000 Toman</span><span class="k-btn k-btn--primary k-btn--sm">Apply</span></div>
+        </div>
+      )}
+      {g.art === "states" && (
+        <ul class="gd-states" role="list">
+          <li><span class="k-input"><span class="k-input__control">در حال دریافت…</span><span class="k-spinner k-spinner--sm"></span></span><small>بارگذاری</small></li>
+          <li><span class="k-input"><span class="k-input__control">چیزی پیدا نشد</span></span><small>خالی</small></li>
+          <li class="is-error"><span class="k-input"><span class="k-input__control">۰۰۱۲۳</span></span><small>خطا</small></li>
+          <li class="is-disabled"><span class="k-input"><span class="k-input__control">تهران</span></span><small>غیرفعال</small></li>
+          <li class="is-readonly"><span class="k-input"><span class="k-input__control">تهران</span></span><small>فقط‌خواندنی</small></li>
+        </ul>
+      )}
+      {g.art === "lint" && (
+        <div class="gd-lint">
+          <div><small>پیش از ذخیره</small><p dir="rtl"><u>{WRONG[0]}</u> <u>{WRONG[1]}</u></p><code dir="ltr"><u>margin-left</u>: 8px</code></div>
+          <div class="is-fixed"><small>بعد از ذخیره</small><p dir="rtl">کتاب‌ها می‌خواهید</p><code dir="ltr">margin-inline-end: 8px</code></div>
+        </div>
+      )}
+    </div>
+  </section>
+)}

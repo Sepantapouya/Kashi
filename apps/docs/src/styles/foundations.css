@@ -49,7 +49,7 @@
 .prose .fd-matrix code { padding: 0; border: 0; background: none; color: var(--k-text-tertiary); font-size: 0.6875rem; }
 .prose .fd-matrix tbody tr { border-block-start: 1px solid var(--k-border-secondary); }
 .prose .fd-aa { display: inline-block; margin-inline-end: var(--k-space-2); font-weight: var(--k-weight-bold); }
-.prose .fd-grade { display: block; color: var(--k-text-tertiary); font-size: 0.625rem; letter-spacing: 0.04em; }
+.prose .fd-grade { display: block; color: var(--k-text-tertiary); font-size: 0.625rem; }
 .prose .fd-grade--aaa { color: var(--k-text-success); }
 
 /* رنگ‌های معنا */

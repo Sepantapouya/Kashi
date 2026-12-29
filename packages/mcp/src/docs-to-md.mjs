@@ -92,6 +92,8 @@ function dropJsx(body) {
     if (/^\s*<\/[A-Z]/.test(line) || /^\s*\{\/\*.*\*\/\}\s*$/.test(line)) continue;
     // لنگرهای خالی صفحه (مثل <span id="mobile"></span>) برای خواننده معنایی ندارند
     if (/^\s*<(span|div|a)\b[^>]*>\s*<\/\1>\s*$/.test(line)) continue;
+    // قاب‌های ظاهری قدم‌ها و کارت‌ها؛ خود فهرست داخلشان می‌ماند
+    if (/^<div class="gd-[\w-]+">$|^<\/div>$/.test(line.trim())) continue;
     out.push(line);
   }
   return out.join("\n");

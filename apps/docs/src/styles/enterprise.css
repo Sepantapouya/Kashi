@@ -52,6 +52,8 @@ html { scrollbar-color: var(--k-border-primary) transparent; }
 .sidebar__filter .k-input__addon svg { transition: scale var(--k-duration-normal) var(--k-ease-spring), color var(--k-duration-fast); }
 .sidebar__filter .k-input:focus-within .k-input__addon svg { scale: 1.1; color: var(--k-text-brand); }
 .sidebar__empty { margin: 0 0 var(--k-space-4); padding-inline: var(--k-space-3); color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+/* نوار اسکرول مک روی محتوا می‌نشیند؛ این فاصله جای آن است تا روی کادر فیلتر و نشان‌ها نیفتد */
+.docs__sidebar, .docs__toc { padding-inline-end: var(--k-space-4); }
 .docs__sidebar { padding-block-start: var(--k-space-6); scroll-padding-block-start: 4rem; mask-image: linear-gradient(#000, #000 calc(100% - 2rem), transparent); }
 
 /* گروه‌های تاشو */
