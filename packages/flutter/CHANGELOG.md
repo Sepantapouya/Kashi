@@ -1,5 +1,7 @@
 ## Unreleased
 
+- Fixed: `KashiProgress` and `KashiProgressRing` with `NaN` (0 of 0) threw; `KashiAvatar` shows the initials when its photo does not load.
+- Fixed: `KashiTimeField` accepts "9:30" and "930", keeps the caret in place and its arrow keys stay inside `min` and `max`; `JalaliDateRangeField` follows a value changed by its parent.
 - Fixed: dialogs, bottom sheets, drawers and toasts stay above the on-screen keyboard and inside the safe area; a sheet that a `PopScope` keeps open goes back to its place.
 - Fixed: a long `KashiMenu` scrolls to the row chosen with the keyboard.
 - Fixed: `KashiSignaturePad` in a scrolling page draws downward strokes instead of scrolling, and a tap draws a dot.

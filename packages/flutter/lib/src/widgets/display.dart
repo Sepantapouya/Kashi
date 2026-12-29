@@ -736,6 +736,7 @@ class KashiAvatar extends StatelessWidget {
       KashiAvatarStatus.away => s.away,
       null => null,
     };
+    Widget initials() => Text(kashiInitials(name), maxLines: 1, style: TextStyle(fontFamily: m.fontFamily, fontSize: px * 0.34, fontWeight: KashiWeight.semibold, height: 1, color: fg));
     return Semantics(
       image: true,
       label: statusLabel == null ? name : '$name، $statusLabel',
@@ -748,13 +749,15 @@ class KashiAvatar extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: bg,
                   borderRadius: radius,
-                  image: image == null ? null : DecorationImage(image: image!, fit: BoxFit.cover),
                   boxShadow: inGroup ? [BoxShadow(color: k.bgPrimary, spreadRadius: KashiSpace.s0_5)] : null,
                 ),
                 // box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--k-text-primary) 8%, transparent)
                 foregroundDecoration: inGroup ? null : BoxDecoration(borderRadius: radius, border: Border.all(color: k.textPrimary.withValues(alpha: k.textPrimary.a * 0.08))),
                 alignment: Alignment.center,
-                child: image != null ? null : Text(kashiInitials(name), maxLines: 1, style: TextStyle(fontFamily: m.fontFamily, fontSize: px * 0.34, fontWeight: KashiWeight.semibold, height: 1, color: fg)),
+                child: image == null
+                    ? initials()
+                    // a photo that does not load shows the initials, like the web
+                    : ClipRRect(borderRadius: radius, child: Image(image: image!, width: px, height: px, fit: BoxFit.cover, gaplessPlayback: true, excludeFromSemantics: true, errorBuilder: (_, __, ___) => Center(child: initials()))),
               ),
             ),
             if (status != null)
@@ -980,6 +983,9 @@ class _Shimmer extends CustomPainter {
 /// `.k-progress--sm` (4px), default (8px), `--lg` (12px).
 enum KashiProgressSize { sm, md, lg }
 
+/// 0 to 1; 0 / 0 of an empty list is nothing done, not a crash
+double? _part(double? v) => v == null ? null : v.isNaN ? 0 : v.clamp(0.0, 1.0);
+
 Color _progressColor(BuildContext context, KashiTone t) {
   final k = context.kashi;
   return switch (t) { KashiTone.success => k.textSuccess, KashiTone.warning => k.textWarning, KashiTone.error => k.textError, _ => k.bgBrand };
@@ -1036,7 +1042,7 @@ class _KashiProgressState extends State<KashiProgress> with SingleTickerProvider
     final k = context.kashi, m = KashiMetrics.of(context), s = KashiStrings.of(context);
     final h = switch (widget.size) { KashiProgressSize.sm => KashiSpace.s1, KashiProgressSize.md => KashiComponent.progressHeight, KashiProgressSize.lg => KashiSpace.s3 };
     final color = _progressColor(context, widget.tone);
-    final v = widget.value?.clamp(0.0, 1.0);
+    final v = _part(widget.value);
     final still = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final bar = ClipRRect(
@@ -1135,7 +1141,7 @@ class _KashiProgressRingState extends State<KashiProgressRing> with SingleTicker
   Widget build(BuildContext context) {
     final k = context.kashi, m = KashiMetrics.of(context), s = KashiStrings.of(context);
     final px = switch (widget.size) { KashiRingSize.sm => KashiComponent.progressRingSizeSm, KashiRingSize.md => KashiComponent.progressRingSizeMd, KashiRingSize.lg => KashiComponent.progressRingSizeLg };
-    final v = widget.value?.clamp(0.0, 1.0);
+    final v = _part(widget.value);
     final rtl = Directionality.of(context) == TextDirection.rtl;
     final color = _progressColor(context, widget.tone);
     Widget ring(double value, double turn) => CustomPaint(size: Size.square(px), painter: _Ring(value, turn, k.bgTertiary, color, rtl));

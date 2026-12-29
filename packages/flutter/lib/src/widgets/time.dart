@@ -431,8 +431,18 @@ class _KashiTimeFieldState extends State<KashiTimeField> {
   }
 
   void _bump(int dir) {
-    final base = _v == null ? 0 : _mins(_v!);
-    _commit(_tod((base + dir * widget.step + 24 * 60) % (24 * 60)));
+    final base = _v == null ? 0 : _mins(_v!), next = base + dir * widget.step;
+    if (widget.min == null && widget.max == null) return _commit(_tod((next + 24 * 60) % (24 * 60)));
+    final lo = widget.min == null ? 0 : _mins(widget.min!), hi = widget.max == null ? 24 * 60 - 1 : _mins(widget.max!);
+    _commit(_tod(next.clamp(lo, math.max(lo, hi))));
+  }
+
+  /// leaving the field: "9:30", "930" and "9" are times too, as on the web; anything else goes back
+  void _settle() {
+    final d = onlyDigits(_c.text);
+    if (d.isEmpty || d.length == 4 && _v != null && d == onlyDigits(_show(_v))) return;
+    final h = int.parse(d.length <= 2 ? d : d.substring(0, d.length - 2)), mm = d.length <= 2 ? 0 : int.parse(d.substring(d.length - 2));
+    h < 24 && mm < 60 ? _commit(TimeOfDay(hour: h, minute: mm)) : setState(() => _c.text = _show(_v));
   }
 
   @override
@@ -441,7 +451,7 @@ class _KashiTimeFieldState extends State<KashiTimeField> {
     final body = m.text(KashiText.body, color: k.textPrimary).copyWith(leadingDistribution: TextLeadingDistribution.even);
     Future<void> open() async {
       final t = await showKashiTimePicker(context, initialTime: _v, step: widget.step, min: widget.min, max: widget.max, persianDigits: widget.persianDigits);
-      if (t != null) _commit(t);
+      if (t != null && mounted) _commit(t);
     }
 
     return KashiField(
@@ -454,8 +464,13 @@ class _KashiTimeFieldState extends State<KashiTimeField> {
           const SingleActivator(LogicalKeyboardKey.arrowUp): () => _bump(1),
           const SingleActivator(LogicalKeyboardKey.arrowDown): () => _bump(-1),
         },
-        child: TextField(
+        child: Focus(
+          canRequestFocus: false,
+          skipTraversal: true,
+          onFocusChange: (on) => on ? null : _settle(),
+          child: TextField(
           controller: _c,
+          onSubmitted: (_) => _settle(),
           keyboardType: TextInputType.datetime,
           textDirection: TextDirection.ltr,
           textAlign: TextAlign.end,
@@ -484,6 +499,7 @@ class _KashiTimeFieldState extends State<KashiTimeField> {
             ),
             suffixIconConstraints: const BoxConstraints(),
           ),
+        ),
         ),
       ),
     );
@@ -538,7 +554,11 @@ class _TimeFormatter extends TextInputFormatter {
     if (d.length > 4) d = d.substring(0, 4);
     var out = d.length > 2 ? '${d.substring(0, 2)}:${d.substring(2)}' : d;
     if (persian) out = toFaDigits(out);
-    return TextEditingValue(text: out, selection: TextSelection.collapsed(offset: out.length));
+    // the caret stays after the same digit, so the hour can be corrected without jumping to the end
+    final sel = newValue.selection.extentOffset;
+    final before = sel < 0 || sel >= newValue.text.length ? 4 : onlyDigits(newValue.text.substring(0, sel)).length;
+    final at = before >= d.length ? out.length : before > 2 ? before + 1 : before;
+    return TextEditingValue(text: out, selection: TextSelection.collapsed(offset: at));
   }
 }
 
@@ -729,12 +749,18 @@ class _JalaliDateRangeFieldState extends State<JalaliDateRangeField> {
   bool _hover = false, _focus = false;
 
   @override
+  void didUpdateWidget(JalaliDateRangeField old) {
+    super.didUpdateWidget(old);
+    if (widget.value != old.value) _v = widget.value;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final s = KashiStrings.of(context), k = context.kashi, m = KashiMetrics.of(context);
     final text = _v == null ? s.dateRangePlaceholder : '${formatJalali(_v!.from, persianDigits: widget.persianDigits)}${s.range}${formatJalali(_v!.to, persianDigits: widget.persianDigits)}';
     Future<void> open() async {
       final r = await showJalaliDateRangePicker(context, initialRange: _v, firstDate: widget.firstDate, lastDate: widget.lastDate, presets: widget.presets, persianDigits: widget.persianDigits);
-      if (r != null) {
+      if (r != null && mounted) {
         setState(() => _v = r);
         widget.onChanged?.call(r);
       }

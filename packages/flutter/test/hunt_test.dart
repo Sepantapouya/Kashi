@@ -168,4 +168,32 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('item 29').hitTestable(), findsOneWidget);
   });
+
+  testWidgets('progress with NaN shows 0 and does not throw', (tester) async {
+    await tester.pumpWidget(app(const Column(children: [KashiProgress(value: double.nan, label: 'x'), KashiProgressRing(value: double.nan)])));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('avatar with a broken photo shows the initials', (tester) async {
+    await tester.pumpWidget(app(KashiAvatar(name: 'Sara', image: MemoryImage(Uint8List.fromList([1, 2, 3])))));
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+    await tester.pumpAndSettle();
+    expect(find.text('S'), findsOneWidget);
+  });
+
+  testWidgets('time field takes "930" when it loses focus and follows min and max with the arrows', (tester) async {
+    TimeOfDay? got;
+    await tester.pumpWidget(app(Column(children: [KashiTimeField(onChanged: (v) => got = v, max: const TimeOfDay(hour: 9, minute: 40)), const TextField(key: Key('b'))])));
+    await tester.enterText(find.byType(TextField).first, '930');
+    await tester.tap(find.byKey(const Key('b')));
+    await tester.pump();
+    expect(got, const TimeOfDay(hour: 9, minute: 30));
+    await tester.tap(find.byType(TextField).first);
+    await tester.pump();
+    for (var i = 0; i < 4; i++) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowUp);
+    }
+    expect(got, const TimeOfDay(hour: 9, minute: 40));
+  });
 }

@@ -192,6 +192,21 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
 
   const zoomBy = (f: number) => { const z = latest.current.zoom * f; set({ ...latest.current, zoom: z }, C.zoomed(n(Math.round(clampN(z, 1, maxZoom) * 100)))); };
 
+  // React شنوندهٔ wheel را passive می‌گذارد و preventDefault در آن کار نمی‌کند: صفحه هم‌زمان با بزرگ‌نمایی اسکرول می‌شد
+  const wheel = useRef<(e: WheelEvent) => void>(() => {});
+  wheel.current = (e) => {
+    if (!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
+    e.preventDefault();
+    set({ ...latest.current, zoom: latest.current.zoom * Math.exp(-e.deltaY / 400) });
+  };
+  useEffect(() => {
+    const el = stage.current;
+    if (!el) return;
+    const on = (e: WheelEvent) => wheel.current(e);
+    el.addEventListener("wheel", on, { passive: false });
+    return () => el.removeEventListener("wheel", on);
+  }, []);
+
   const nudge = (dx: number, dy: number) => {
     const next = clampState({ ...latest.current, x: latest.current.x + dx, y: latest.current.y + dy });
     set(next, C.moved(n(Math.round((0.5 - next.x) * 100)), n(Math.round((0.5 - next.y) * 100))));
@@ -247,11 +262,6 @@ export const ImageCropper = forwardRef<ImageCropperHandle, ImageCropperProps>(fu
         }}
         aria-haspopup="menu"
         aria-expanded={!!menu}
-        onWheel={(e) => {
-          if (!e.ctrlKey && Math.abs(e.deltaY) < 1) return;
-          e.preventDefault();
-          set({ ...latest.current, zoom: latest.current.zoom * Math.exp(-e.deltaY / 400) });
-        }}
         onKeyDown={(e) => {
           const step = e.shiftKey ? 0.1 : 0.02;
           const moves: Record<string, [number, number]> = { ArrowLeft: [step, 0], ArrowRight: [-step, 0], ArrowUp: [0, step], ArrowDown: [0, -step] };
