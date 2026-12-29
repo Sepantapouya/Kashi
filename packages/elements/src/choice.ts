@@ -264,7 +264,7 @@ export class KashiSelect extends HTMLBase {
       if (!this.isConnected) return;
       if (!this.rendered) {
         if (this.list === null) this.list = this.readOptions();
-        if (this.current === null) this.current = this.getAttribute("value") ?? (this.hasAttribute("placeholder") ? "" : this.enabled()[0]?.value ?? "");
+        if (this.current === null) this.current = this.getAttribute("value") ?? this.startValue();
       }
       this.render();
     });
@@ -296,6 +296,10 @@ export class KashiSelect extends HTMLBase {
     (this.trigger ?? this.nativeEl)?.focus(options);
   }
 
+  /** مقدار آغازین بدون ویژگی value */
+  startValue() {
+    return this.hasAttribute("placeholder") ? "" : (this.enabled()[0]?.value ?? "");
+  }
   private readOptions(): SelectOption[] {
     const out: SelectOption[] = [];
     for (const el of this.querySelectorAll<HTMLOptionElement>(":scope > option, :scope > optgroup > option")) {

@@ -284,3 +284,28 @@ test("kashi-list-item: با انتخاب شدن، فوکوس روی ردیف م�
   await Promise.resolve();
   assert.equal(document.activeElement, el.querySelector(".k-list__main"));
 });
+
+test("پاک کردن فرم (reset) مقدار آغازین فیلدهای کاشی را برمی‌گرداند", async () => {
+  const wait = () => new Promise((r) => setTimeout(r, 15));
+  const f = mount(`<form>
+    <kashi-number-input name="n" value="12"></kashi-number-input>
+    <kashi-tag-input name="t" value="الف"></kashi-tag-input>
+    <kashi-cascader name="c" value="a"></kashi-cascader>
+    <kashi-select name="s"><option value="x">x</option><option value="y">y</option></kashi-select>
+    <kashi-color-picker name="k"></kashi-color-picker>
+    <kashi-date-picker name="d"></kashi-date-picker>
+  </form>`);
+  await wait();
+  const el = (n) => f.querySelector(`:scope > [name=${n}]`);
+  const send = () => Object.fromEntries([...f.elements].filter((e) => /^[ntcskd]$/.test(e.name)).map((e) => [e.name, e.value]));
+  const start = send();
+  assert.equal(start.n, "12");
+  Object.entries({ n: 99, t: "ب", c: ["b"], s: "y", k: "#00ff00", d: "2026-11-07" }).forEach(([n, v]) => (el(n).value = v));
+  await wait();
+  const changed = send();
+  for (const n of Object.keys(start)) assert.notEqual(changed[n], start[n], n);
+  f.reset();
+  await wait();
+  assert.deepEqual(send(), start);
+  assert.equal(el("n").value, 12);
+});

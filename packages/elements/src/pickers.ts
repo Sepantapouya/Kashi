@@ -594,6 +594,10 @@ export class KashiColorPicker extends HTMLBase {
     if (name === "value") this.value = next ?? "";
     else this.render();
   }
+  /** مقدار آغازین بدون ویژگی value */
+  startValue() {
+    return "#0b8077";
+  }
   /** کد HEX، مثل «#0b8077» */
   get value() {
     return this.current;
