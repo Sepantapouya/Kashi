@@ -1,5 +1,9 @@
 ## Unreleased
 
+- Fixed: `KashiNumberInput` kept no decimals with `thousands`, and stepping by 0.1 or 0.2 left float noise.
+- Fixed: `KashiPriceRange` rounded a value and called `onChanged` when a field was only passed through.
+- Fixed: `JalaliCalendar` opens inside `firstDate`/`lastDate` and no longer jumps to Farvardin after the last month; `JalaliDateField` follows a value changed by its parent.
+- Fixed: the `KashiTextarea` counter and the `KashiChatComposer` send button follow text set through the controller.
 - Fixed: a half-typed number (mobile, card, national ID and the like) showed no error after leaving the field; now it does, like the web, and the operator or bank name stays next to it.
 - `KashiButtonVariant.ghost`: brand-colored text with no border or background, and a soft brand fill on hover (`.k-btn--ghost`).
 - `KashiBankCard.iban` shows the IBAN (شبا) under the card number.

@@ -117,11 +117,14 @@ export function CommandPalette({
       ref={ref}
       className={cx("k-dialog", "k-command", className)}
       aria-label={title}
-      onClose={() => {
+      onClose={(e) => {
+        // close و cancel فرزندها (پنجرهٔ تودرتو، لغو انتخاب فایل) هم در React بالا می‌آیند
+        if (e.target !== e.currentTarget) return;
         onOpenChange(false);
         (opener.current as HTMLElement | null)?.focus?.();
       }}
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onOpenChange(false);
       }}

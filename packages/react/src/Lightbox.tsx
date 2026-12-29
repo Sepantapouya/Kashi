@@ -108,11 +108,14 @@ export function Lightbox({ images: imagesProp, index, onIndexChange, thumbnails 
       className={cx("k-lightbox", className)}
       aria-labelledby={titleId}
       onKeyDown={onKey}
-      onClose={() => {
+      onClose={(e) => {
+        // close و cancel فرزندها (پنجرهٔ تودرتو، لغو انتخاب فایل) هم در React بالا می‌آیند
+        if (e.target !== e.currentTarget) return;
         if (open) onIndexChange(null);
         restoreFocus();
       }}
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         if (zoom) setZoom(null);
         else onIndexChange(null);

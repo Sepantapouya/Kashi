@@ -995,7 +995,9 @@ export class KashiInlineEdit extends HTMLBase {
     this.querySelector("[data-cancel]")!.addEventListener("click", () => this.render(true));
   }
 
+  private saving = false;
   private async commit(raw: string) {
+    if (this.saving) return;
     const v = raw.trim();
     const err = this.validate?.(v);
     if (err) return this.edit(err, raw);
@@ -1006,11 +1008,14 @@ export class KashiInlineEdit extends HTMLBase {
     this.text = v;
     if (pending) {
       this.querySelector<HTMLButtonElement>("[data-save]")?.setAttribute("aria-busy", "true");
+      this.saving = true;
       try {
         await pending;
       } catch {
         this.text = prev;
         return this.edit(msg().inlineEdit.failed, raw);
+      } finally {
+        this.saving = false;
       }
     }
     this.render(true);

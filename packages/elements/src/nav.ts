@@ -404,7 +404,7 @@ export class KashiCarousel extends HTMLBase {
     return [...(this.track?.children ?? [])] as HTMLElement[];
   }
   private get pages() {
-    return Math.max(1, this.slides.length - this.perView + 1);
+    return Math.max(1, Math.ceil(this.slides.length - this.perView + 1));
   }
 
   private build(at = 0) {

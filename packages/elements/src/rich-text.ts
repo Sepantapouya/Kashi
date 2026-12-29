@@ -211,18 +211,19 @@ export class KashiRichText extends HTMLBase {
       form.hidden = true;
       const url = input.value.trim();
       if (/^(https?:\/\/|mailto:)\S+$/i.test(url)) this.exec("createLink", url);
-      else this.area.focus();
+      else this.cancelLink();
     });
     input.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
         e.preventDefault();
         e.stopPropagation();
         form.hidden = true;
-        this.area.focus();
+        this.cancelLink();
       } else if (e.key === "Enter") {
         // فرم داخلی نباید فرم والد صفحه را ارسال کند
         e.preventDefault();
-        form.requestSubmit?.() ?? form.dispatchEvent(new Event("submit", { cancelable: true }));
+        if (form.requestSubmit) form.requestSubmit();
+        else form.dispatchEvent(new Event("submit", { cancelable: true }));
       }
     });
     this.renderBar();
@@ -270,6 +271,15 @@ export class KashiRichText extends HTMLBase {
     this.paintTools();
   };
 
+  /** بستن کادر پیوند بدون پیوند: انتخاب متن برمی‌گردد و برای فرمان بعدی نمی‌ماند */
+  private cancelLink() {
+    this.area.focus();
+    const range = this.saved, sel = document.getSelection();
+    this.saved = null;
+    if (!range || !sel) return;
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
   private exec(cmd: string, arg?: string) {
     this.area.focus();
     if (this.saved) {

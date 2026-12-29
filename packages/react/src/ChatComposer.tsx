@@ -162,6 +162,8 @@ export function ChatComposer({
         }}
         onPaste={(e) => {
           if (!attach) return;
+          // Word و Excel کنار متن یک تصویر هم در کلیپ‌بورد می‌گذارند؛ متن مهم‌تر است
+          if (e.clipboardData.getData("text/plain").trim() && e.clipboardData.getData("text/html")) return;
           const pasted = Array.from(e.clipboardData.files);
           if (pasted.length) {
             e.preventDefault();

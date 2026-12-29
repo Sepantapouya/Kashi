@@ -163,6 +163,7 @@ export function RichTextEditor({
   const [html, setHtml] = useState(() => sanitizeRichText(value ?? defaultValue ?? ""));
   // محتوای اولیه یک بار (و در رندر سرور) نوشته می‌شود؛ بعد از آن DOM دست خود کاربر است
   const initial = useRef(html);
+  const last = useRef(html);
   const [text, setText] = useState("");
   const [state, setState] = useState<Record<string, boolean>>({});
   const [linkOpen, setLinkOpen] = useState(false);
@@ -176,6 +177,9 @@ export function RichTextEditor({
     if (!el) return;
     const next = sanitizeRichText(value ?? html);
     if (el.innerHTML !== next) el.innerHTML = next;
+    // فیلد پنهان فرم و حالت خالی هم با مقدار تازهٔ والد همگام می‌شوند
+    setHtml(next);
+    last.current = next;
     setText(plainText(el));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [value]);
@@ -217,6 +221,8 @@ export function RichTextEditor({
     const plain = plainText(el);
     setHtml(out);
     setText(plain);
+    if (out === last.current) return;
+    last.current = out;
     onChange?.(out, plain.trim());
   };
 
@@ -269,10 +275,20 @@ export function RichTextEditor({
     }
   };
 
+  /** بستن کادر پیوند بدون پیوند: انتخاب متن برمی‌گردد و برای فرمان بعدی نمی‌ماند */
+  const cancelLink = () => {
+    setLinkOpen(false);
+    area.current?.focus();
+    const range = saved.current, sel = document.getSelection();
+    saved.current = null;
+    if (!range || !sel) return;
+    sel.removeAllRanges();
+    sel.addRange(range);
+  };
   const applyLink = () => {
     setLinkOpen(false);
     if (/^(https?:\/\/|mailto:)\S+$/i.test(url.trim())) exec("createLink", url.trim());
-    else area.current?.focus();
+    else cancelLink();
   };
 
   tools ??= DEFAULT_TOOLS;
@@ -344,8 +360,7 @@ export function RichTextEditor({
                   applyLink();
                 } else if (e.key === "Escape") {
                   e.preventDefault();
-                  setLinkOpen(false);
-                  area.current?.focus();
+                  cancelLink();
                 }
               }}
             />

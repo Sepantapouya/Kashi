@@ -142,7 +142,8 @@ export function ChatMessage({
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const who = name ?? (from === "user" ? C.you : from === "assistant" ? C.assistant : undefined);
-  const timeText = time instanceof Date ? formatRelative(time, { locale, digits }) : time;
+  const at = time instanceof Date && !Number.isNaN(time.getTime()) ? time : undefined;
+  const timeText = time instanceof Date && !at ? undefined : at ? formatRelative(at, { locale, digits }) : (time as string | undefined);
   const statusIcon = status === "sending" ? <Clock /> : status === "failed" ? <Alert /> : status === "sent" ? <Tick /> : status ? <Ticks /> : null;
   const hasActions = copyText !== undefined || onRetry || onFeedback || actions;
 
@@ -159,7 +160,7 @@ export function ChatMessage({
         {(timeText || status || edited) && (
           <div className="k-msg__meta">
             {edited && <span>{C.edited}</span>}
-            {timeText && <time dateTime={time instanceof Date ? time.toISOString() : undefined}>{timeText}</time>}
+            {timeText && <time dateTime={at?.toISOString()}>{timeText}</time>}
             {status && <span className="k-msg__status" data-status={status} role="img" aria-label={C[status]}>{statusIcon}</span>}
           </div>
         )}

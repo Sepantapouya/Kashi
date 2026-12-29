@@ -116,6 +116,7 @@ export class KashiGallery extends HTMLBase {
     this.append(d);
     this.box = d;
     d.addEventListener("cancel", (e) => {
+      if (e.target !== e.currentTarget) return;
       e.preventDefault();
       if (this.zoom) {
         this.zoom = null;

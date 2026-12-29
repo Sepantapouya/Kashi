@@ -334,8 +334,26 @@ class _KashiTextareaState extends State<KashiTextarea> {
   TextEditingController? _own;
   TextEditingController get _c => widget.controller ?? (_own ??= TextEditingController());
 
+  // The counter also follows text set from outside, e.g. controller.clear() after sending.
+  void _changed() => setState(() {});
+
+  @override
+  void initState() {
+    super.initState();
+    _c.addListener(_changed);
+  }
+
+  @override
+  void didUpdateWidget(KashiTextarea old) {
+    super.didUpdateWidget(old);
+    if (old.controller == widget.controller) return;
+    (old.controller ?? _own)?.removeListener(_changed);
+    _c.addListener(_changed);
+  }
+
   @override
   void dispose() {
+    _c.removeListener(_changed);
     _own?.dispose();
     super.dispose();
   }
@@ -366,10 +384,7 @@ class _KashiTextareaState extends State<KashiTextarea> {
           keyboardType: TextInputType.multiline,
           textDirection: widget.textDirection,
           style: body,
-          onChanged: (v) {
-            setState(() {});
-            widget.onChanged?.call(v);
-          },
+          onChanged: widget.onChanged,
           decoration: decoration.copyWith(
             hintText: widget.placeholder,
             hintStyle: body.copyWith(color: k.textTertiary),
@@ -598,8 +613,11 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
 
   String _show(num? n) {
     if (n == null) return '';
-    final s = widget.thousands ? formatNumber(n.toInt(), persianDigits: false) : '$n';
-    return widget.persianDigits ? toFaDigits(s).replaceAll(',', '٬') : s;
+    // 3.0 reads «3», and a decimal value keeps its decimals next to the grouped digits
+    final plain = n is double && n == n.truncateToDouble() && n.abs() < 1e15 ? '${n.toInt()}' : '$n';
+    final dot = plain.indexOf('.'), exp = plain.contains('e');
+    final s = !widget.thousands || exp ? plain : '${n < 0 && n > -1 ? '-' : ''}${formatNumber(n.toInt(), persianDigits: false)}${dot < 0 ? '' : plain.substring(dot)}';
+    return widget.persianDigits ? toFaDigits(s).replaceAll(',', '٬').replaceAll('.', '٫') : s;
   }
 
   /// typed text to a number: Persian digits, «٫» or "." for decimals; more digits than an int holds become a double
@@ -621,7 +639,20 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
     widget.onChanged?.call(n);
   }
 
-  void _bump(int k) => _set(_clamp((_v ?? widget.min ?? 0) + k * widget.step));
+  static int _decimals(num n) {
+    final t = '$n';
+    if (t.contains('e')) return 20;
+    final i = t.indexOf('.');
+    return i < 0 || t.endsWith('.0') ? 0 : t.length - i - 1;
+  }
+
+  /// 0.1 + 0.2 is 0.3 here, not 0.30000000000000004
+  num _add(num a, num by) {
+    final d = math.max(_decimals(a), _decimals(by));
+    return d == 0 || d > 15 ? a + by : num.parse((a + by).toStringAsFixed(d));
+  }
+
+  void _bump(int k) => _set(_clamp(_add(_v ?? widget.min ?? 0, k * widget.step)));
 
   @override
   Widget build(BuildContext context) {
@@ -655,10 +686,10 @@ class _KashiNumberInputState extends State<KashiNumberInput> {
           slider: true,
           value: _show(_v),
           // an empty field has no value to compare with; Flutter asserts on one without the other
-          increasedValue: _v == null ? '' : _show(_clamp(_v! + widget.step)),
-          decreasedValue: _v == null ? '' : _show(_clamp(_v! - widget.step)),
-          onIncrease: () => _bump(1),
-          onDecrease: () => _bump(-1),
+          increasedValue: _v == null ? '' : _show(_clamp(_add(_v!, widget.step))),
+          decreasedValue: _v == null ? '' : _show(_clamp(_add(_v!, -widget.step))),
+          onIncrease: widget.enabled ? () => _bump(1) : null,
+          onDecrease: widget.enabled ? () => _bump(-1) : null,
           child: MouseRegion(
             onEnter: (_) => setState(() => _hover = true),
             onExit: (_) => setState(() => _hover = false),
@@ -939,11 +970,14 @@ class _KashiPriceRangeState extends State<KashiPriceRange> {
 
   void _commit(int which) {
     final (lo, hi) = widget.values;
+    // leaving the field without typing neither rounds the value nor calls onChanged
+    if (_c[which].text == _fmt(which == 0 ? lo : hi)) return;
     final d = onlyDigits(_c[which].text);
     final top = math.max(widget.min, widget.max);
     // more than 18 digits does not fit an int: take the top of the range
     var n = d.isEmpty ? 0 : int.tryParse(d) ?? top;
-    if (widget.step > 0) n = (n / widget.step).round() * widget.step;
+    // steps count from min, like the slider; max itself is always reachable
+    if (widget.step > 0 && n < top) n = widget.min + ((n - widget.min) / widget.step).round() * widget.step;
     n = n.clamp(widget.min, top);
     final next = which == 0 ? (math.min(n, hi), hi) : (lo, math.max(n, lo));
     widget.onChanged?.call(next);

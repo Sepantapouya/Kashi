@@ -335,6 +335,8 @@ export class KashiChatComposer extends HTMLBase {
     });
     this.area.addEventListener("paste", (e) => {
       if (!this.hasAttribute("attach")) return;
+      // Word و Excel کنار متن یک تصویر هم در کلیپ‌بورد می‌گذارند؛ متن مهم‌تر است
+      if (e.clipboardData?.getData("text/plain").trim() && e.clipboardData.getData("text/html")) return;
       const pasted = [...(e.clipboardData?.files ?? [])];
       if (pasted.length) {
         e.preventDefault();
@@ -534,8 +536,7 @@ export class KashiStreamingText extends HTMLBase {
   attributeChangedCallback(n: string, old: string | null, next: string | null) {
     if (old === next) return;
     if (n === "text") {
-      this.full = next ?? "";
-      this.textSet = true;
+      this.replaceText(next ?? "");
     }
     if (this.root) this.tick();
   }
@@ -543,9 +544,14 @@ export class KashiStreamingText extends HTMLBase {
     return this.full;
   }
   set text(v: string) {
-    this.full = String(v ?? "");
-    this.textSet = true;
+    this.replaceText(String(v ?? ""));
     if (this.root) this.tick();
+  }
+  /** پیام تازه (نه ادامهٔ همان متن) از کلمهٔ اول نوشته می‌شود */
+  private replaceText(v: string) {
+    if (!v.startsWith(this.full)) this.shown = this.seen = 0;
+    this.full = v;
+    this.textSet = true;
   }
   /** افزودن تکهٔ تازهٔ پاسخ */
   appendText(chunk: string) {

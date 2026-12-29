@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 import { cx } from "./cx.js";
 import { useMessages } from "./KashiProvider.js";
 import { faCommon, faInlineEdit } from "@kashi-ui/persian";
@@ -38,6 +38,7 @@ export function InlineEdit({ value, defaultValue = "", onSave, label, placeholde
   const input = useRef<HTMLInputElement>(null);
   const view = useRef<HTMLButtonElement>(null);
   const back = useRef(false);
+  const errId = `${useId()}-err`;
 
   useEffect(() => {
     if (editing) input.current?.select();
@@ -46,6 +47,14 @@ export function InlineEdit({ value, defaultValue = "", onSave, label, placeholde
       view.current?.focus();
     }
   }, [editing]);
+
+  // حین ذخیره فیلد خاموش است و فوکوس را از دست می‌دهد؛ اگر ذخیره نشد به فیلد برمی‌گردد
+  const failed = useRef(false);
+  useEffect(() => {
+    if (busy || !failed.current) return;
+    failed.current = false;
+    input.current?.focus();
+  }, [busy]);
 
   const start = () => {
     setDraft(current);
@@ -57,6 +66,7 @@ export function InlineEdit({ value, defaultValue = "", onSave, label, placeholde
     setEditing(false);
   };
   const commit = async () => {
+    if (busy) return;
     const v = draft.trim();
     const err = validate?.(v);
     if (err) return setError(err);
@@ -70,6 +80,7 @@ export function InlineEdit({ value, defaultValue = "", onSave, label, placeholde
     } catch {
       if (value === undefined) setInner(prev);
       setError(M.inlineEdit.failed);
+      failed.current = true;
     } finally {
       setBusy(false);
     }
@@ -85,7 +96,6 @@ export function InlineEdit({ value, defaultValue = "", onSave, label, placeholde
       </span>
     );
   }
-  const errId = `${label}-err`.replace(/\s/g, "-");
   return (
     <span className={cx("k-inline-edit", className)}>
       <span className="k-field" style={{ gap: 4 }}>

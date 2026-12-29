@@ -110,12 +110,12 @@ export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cas
   const [active, setActive] = useState<[number, number]>([0, -1]);
   const [resultIdx, setResultIdx] = useState(-1);
   const [announce, setAnnounce] = useState("");
-  const [labelsCache, setLabelsCache] = useState<string[] | null>(null);
+  const [labelsCache, setLabelsCache] = useState<{ key: string; labels: string[] } | null>(null);
   const input = useRef<HTMLInputElement>(null);
   const wrap = useRef<HTMLDivElement>(null);
 
   const selectedPath = useMemo(() => (selected?.length ? resolveCascaderPath(options, selected, loaded) : []), [options, selected, loaded]);
-  const labels = selected?.length ? (selectedPath.length === selected.length ? selectedPath.map((o) => o.label) : (labelsCache ?? selected)) : [];
+  const labels = selected?.length ? (selectedPath.length === selected.length ? selectedPath.map((o) => o.label) : (labelsCache?.key === keyOf(selected) ? labelsCache.labels : selected)) : [];
   const display = labels.length ? (displayRender ? displayRender(labels, selectedPath) : labels.join(M.cascader.separator)) : "";
 
   const isLeaf = (o: CascaderOption, pathValues: string[]) => o.isLeaf === true || (!o.children?.length && !loadChildren) || (!!loaded[keyOf(pathValues)] && loaded[keyOf(pathValues)].length === 0 && !o.children?.length);
@@ -160,7 +160,7 @@ export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cas
   const commit = (path: CascaderOption[], close = true) => {
     const values = path.map((o) => o.value);
     if (value === undefined) setInner(values.length ? values : null);
-    setLabelsCache(path.map((o) => o.label));
+    setLabelsCache({ key: keyOf(values), labels: path.map((o) => o.label) });
     onChange?.(values.length ? values : null, path);
     setAnnounce(values.length ? M.cascader.selected(path.map((o) => o.label).join(comma)) : "");
     setTyping(false);
@@ -172,7 +172,11 @@ export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cas
   };
 
   /** commitIfEmpty: اگر زیرشاخهٔ بارشده خالی بود، همین گزینه برگ است و انتخاب می‌شود */
+  // پاسخ دیررس فقط وقتی فوکوس یا انتخاب را عوض می‌کند که کاربر هنوز روی همان گزینه باشد
+  const job = useRef(0);
+  useEffect(() => { if (!open) job.current++; }, [open]);
   const expand = async (col: number, o: CascaderOption, focusChild: boolean, commitIfEmpty = false) => {
+    const mine = ++job.current;
     const values = [...expanded.slice(0, col), o.value];
     setExpanded(values);
     setActive([col, columns[col].indexOf(o)]);
@@ -189,6 +193,7 @@ export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cas
       const list = await loadChildren(o, path);
       setLoaded((prev) => ({ ...prev, [k]: list }));
       setAnnounce(M.common.results(N(list.length)));
+      if (mine !== job.current) return;
       if (focusChild && list.length) setActive([col + 1, firstEnabled(list)]);
       if (commitIfEmpty && !list.length) commit(path);
     } catch {
@@ -263,6 +268,7 @@ export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cas
         i = (i + d + list.length) % list.length;
         if (!list[i].disabled) break;
       }
+      job.current++;
       setActive([col, i]);
       // در ستون‌های جلوتر، مسیر بازشده تا همین ستون کوتاه می‌شود
       setExpanded((exp) => exp.slice(0, col));
@@ -281,6 +287,7 @@ export const Cascader = forwardRef<HTMLInputElement, CascaderProps>(function Cas
     } else if (e.key === backKey && !query) {
       if (col > 0) {
         e.preventDefault();
+        job.current++;
         const parentIdx = (columns[col - 1] ?? []).findIndex((o) => o.value === expanded[col - 1]);
         setActive([col - 1, parentIdx]);
         setExpanded((exp) => exp.slice(0, col - 1));

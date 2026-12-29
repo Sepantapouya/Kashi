@@ -243,7 +243,7 @@ export function Menubar({ menus: menusProp, "aria-label": label, className }: Me
     else if (e.key === "Tab") {
       setOpen(null);
       return;
-    } else if (e.key.length === 1 && /\S/.test(e.key)) {
+    } else if (e.key.length === 1 && /\S/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
       const k = e.key.toLowerCase();
       const rest = [...list.slice(at + 1), ...list.slice(0, at + 1)];
       rest.find((el) => el.textContent?.trim().toLowerCase().startsWith(k))?.focus();
@@ -292,7 +292,7 @@ export function Menubar({ menus: menusProp, "aria-label": label, className }: Me
               isItem(it) ? (
                 <li role="none" key={j}>
                   {it.href && !it.disabled ? (
-                    <a role="menuitem" tabIndex={-1} className={cx("k-menu__item", it.tone === "danger" && "k-menu__item--danger")} href={it.href} onClick={() => setOpen(null)}>
+                    <a role="menuitem" tabIndex={-1} className={cx("k-menu__item", it.tone === "danger" && "k-menu__item--danger")} href={it.href} onClick={() => { it.onSelect?.(); setOpen(null); }}>
                       {it.icon}
                       <span>{it.label}</span>
                       {it.shortcut && <span className="k-menu__shortcut" aria-hidden="true">{it.shortcut}</span>}

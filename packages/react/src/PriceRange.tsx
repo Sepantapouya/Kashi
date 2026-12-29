@@ -52,8 +52,11 @@ export function PriceRange({
 
   const parse = (s: string) => Number(toEnDigits(s).replace(/\D/g, "") || "0");
   const commit = (which: 0 | 1) => {
-    let n = Math.round(parse(text[which]) / step) * step;
-    n = Math.min(max, Math.max(min, n));
+    // فقط عبور با Tab مقدار را گرد نمی‌کند و رویداد نمی‌فرستد
+    if (text[which] === fmt(which === 0 ? lo : hi)) return;
+    // گام‌ها مثل نوار از min شمرده می‌شوند؛ خود max همیشه دست‌یافتنی است
+    const typed = parse(text[which]), grid = step > 0 ? step : 1;
+    const n = typed >= max ? max : Math.min(max, Math.max(min, min + Math.round((typed - min) / grid) * grid));
     const next: [number, number] = which === 0 ? [Math.min(n, hi), hi] : [lo, Math.max(n, lo)];
     set(next);
     setText([fmt(next[0]), fmt(next[1])]);

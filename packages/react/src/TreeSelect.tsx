@@ -217,6 +217,8 @@ export function TreeSelect({
     }
   };
 
+  /** مقدارهایی که شاخه‌شان هنوز بارگذاری نشده؛ با تیک زدن گرهٔ دیگر نباید گم شوند */
+  const unknown = () => values.filter((v) => !find(v));
   const pick = (n: TreeSelectNode) => {
     if (n.disabled || readOnly) return;
     if (!multiple) {
@@ -235,7 +237,7 @@ export function TreeSelect({
       if (off) next.delete(l.id);
       else next.add(l.id);
     }
-    setValue(treeCheckedValue(items, next, checkStrategy, kids));
+    setValue([...unknown(), ...treeCheckedValue(items, next, checkStrategy, kids)]);
     setAnnounce(off ? M.common.removed(n.label) : M.common.selected(n.label));
   };
 
@@ -365,7 +367,7 @@ export function TreeSelect({
                 const node = find(t.id);
                 const next = new Set(leaves);
                 for (const l of node ? leavesOf(node, kids) : [t]) next.delete(l.id);
-                setValue(treeCheckedValue(items, next, checkStrategy, kids).filter((x) => x !== t.id));
+                setValue([...unknown(), ...treeCheckedValue(items, next, checkStrategy, kids)].filter((x) => x !== t.id));
               }} removeLabel={M.common.remove(t.label)}>{t.label}</Badge>
             ))}
             {extra > 0 && <Badge tone="neutral">{M.treeSelect.more(N(extra))}</Badge>}

@@ -354,8 +354,12 @@ export class KashiTreeSelect extends HTMLBase {
     const n = this.find(id);
     const leaves = this.checkedLeaves();
     for (const l of n ? this.leavesOf(n) : [{ id }]) leaves.delete(l.id);
-    this.setValue(this.valueFrom(leaves).filter((x) => x !== id), msg().common.removed(n?.label ?? id));
+    this.setValue([...this.unknown(), ...this.valueFrom(leaves)].filter((x) => x !== id), msg().common.removed(n?.label ?? id));
     this.input.focus();
+  }
+  /** مقدارهایی که شاخه‌شان هنوز بارگذاری نشده؛ با تیک زدن گرهٔ دیگر نباید گم شوند */
+  private unknown() {
+    return this.vals.filter((v) => !this.find(v));
   }
   private pick(n: TreeSelectNode) {
     if (n.disabled || this.hasAttribute("readonly")) return;
@@ -374,7 +378,7 @@ export class KashiTreeSelect extends HTMLBase {
       if (off) leaves.delete(l.id);
       else leaves.add(l.id);
     }
-    this.setValue(this.valueFrom(leaves), off ? M.removed(n.label) : M.selected(n.label));
+    this.setValue([...this.unknown(), ...this.valueFrom(leaves)], off ? M.removed(n.label) : M.selected(n.label));
   }
   private async toggle(n: TreeSelectNode, to = !this.open.has(n.id)) {
     if (!to) {

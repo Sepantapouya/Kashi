@@ -136,3 +136,136 @@ test("Countdown: آخرین onComplete صدا می‌خورد", async () => {
   assert.deepEqual(calls, ["new"]);
   await act(async () => root.unmount());
 });
+
+test("Dialog: لغو انتخاب فایل یا بستن پنجرهٔ داخلی، پنجرهٔ بیرونی را نمی‌بندد", async () => {
+  let closed = 0;
+  const { box, root } = await mount(h(K.Dialog, { open: true, onOpenChange: () => closed++, title: "x" }, h("input", { type: "file" }), h("dialog", { id: "inner" })));
+  await act(async () => box.querySelector("input").dispatchEvent(new win.Event("cancel", { bubbles: true, cancelable: true })));
+  await act(async () => box.querySelector("#inner").dispatchEvent(new win.Event("close")));
+  assert.equal(closed, 0);
+  await act(async () => box.querySelector(".k-dialog").dispatchEvent(new win.Event("cancel", { cancelable: true })));
+  assert.equal(closed, 1);
+  await act(async () => root.unmount());
+});
+
+test("DropdownMenu: onClick خود دکمه و onSelect پیوند اجرا می‌شوند", async () => {
+  const log = [];
+  const { box } = await mount(h(K.DropdownMenu, { trigger: h("button", { onClick: () => log.push("trigger") }, "m") }, h(K.MenuItem, { href: "#a", onSelect: () => log.push("link") }, "a")));
+  await click(box.querySelector("button"));
+  await click(box.querySelector("a"));
+  assert.deepEqual(log, ["trigger", "link"]);
+});
+
+test("TreeSelect: مقداری که شاخه‌اش بارگذاری نشده با انتخاب بعدی گم نمی‌شود", async () => {
+  let got;
+  const { box } = await mount(h(K.TreeSelect, { label: "x", multiple: true, items: [{ id: "a", label: "a" }, { id: "b", label: "b" }], defaultValue: ["far"], onChange: (v) => { got = v; }, loadChildren: async () => [] }));
+  await click(box.querySelector("input"));
+  await click([...box.querySelectorAll(".k-tree__row")][0]);
+  assert.deepEqual(got, ["far", "a"]);
+});
+
+test("Chat: تاریخ نامعتبر صفحه را نمی‌اندازد", () => {
+  assert.match(render(h(K.ChatMessage, { time: new Date("x") }, "سلام")), /سلام/);
+  assert.match(render(h(K.ChatMessage, { time: "۱۲:۳۰" }, "سلام")), /۱۲:۳۰/);
+});
+
+test("SearchSuggest: پس از Esc، Enter متن خود کاربر را جستجو می‌کند و تاریخچهٔ خراب خطا نمی‌دهد", async () => {
+  Object.defineProperty(globalThis, "localStorage", { value: { getItem: () => "null", setItem() {}, removeItem() {} }, configurable: true });
+  const sent = [];
+  const { box } = await mount(h(K.SearchSuggest, { suggestions: ["کفش ورزشی", "کفش رسمی"], defaultValue: "کفش", storageKey: "k", onSearch: (s) => sent.push(s) }));
+  const input = box.querySelector("input");
+  await key(input, "ArrowDown");
+  await key(input, "Escape");
+  await act(async () => box.querySelector("form").dispatchEvent(new win.Event("submit", { bubbles: true, cancelable: true })));
+  assert.deepEqual(sent, ["کفش"]);
+});
+
+test("Cascader: پاسخ دیررس گزینهٔ قبلی، انتخاب کاربر را عوض نمی‌کند", async () => {
+  const wait = {}, got = [];
+  const { box } = await mount(h(K.Cascader, { label: "x", options: [{ value: "a", label: "a" }, { value: "b", label: "b" }], loadChildren: (o) => new Promise((r) => { wait[o.value] = r; }), onChange: (v) => got.push(v) }));
+  await click(box.querySelector("input"));
+  const opts = () => box.querySelectorAll('[role="option"]');
+  await click(opts()[0]);
+  await click(opts()[1]);
+  await act(async () => wait.a([]));
+  assert.deepEqual(got, []);
+  await act(async () => wait.b([]));
+  assert.deepEqual(got, [["b"]]);
+});
+
+test("MentionInput: پاک شدن «@علی» کنار «@علیرضا» دیده می‌شود", async () => {
+  let seen;
+  const { box } = await mount(h(K.MentionInput, { label: "x", options: [{ id: "1", label: "علی" }, { id: "2", label: "علیرضا" }], onChange: (_, m) => { seen = m.map((x) => x.id); } }));
+  const a = box.querySelector("textarea");
+  const type = (t) => act(async () => {
+    Object.getOwnPropertyDescriptor(win.HTMLTextAreaElement.prototype, "value").set.call(a, t);
+    a.setSelectionRange(t.length, t.length);
+    a.dispatchEvent(new win.Event("input", { bubbles: true }));
+  });
+  const pick = async (label) => click([...box.querySelectorAll('[role="option"]')].find((o) => o.textContent === label));
+  await type("@علی");
+  await pick("علی");
+  await type(`${a.value}@علیرضا`);
+  await pick("علیرضا");
+  assert.deepEqual(seen, ["1", "2"]);
+  await type("@علیرضا ");
+  assert.deepEqual(seen, ["2"]);
+});
+
+test("RichTextEditor: فیلد پنهان با مقدار تازهٔ والد همگام می‌شود", async () => {
+  const { box, root } = await mount(h(K.RichTextEditor, { name: "n", value: "<p>یک</p>", label: "x" }));
+  await act(async () => root.render(h(K.RichTextEditor, { name: "n", value: "", label: "x" })));
+  assert.equal(box.querySelector('input[name="n"]').value, "");
+});
+
+test("Carousel: perView اعشاری صفحهٔ آخر دارد", async () => {
+  const { box } = await mount(h(K.Carousel, { label: "x", perView: 1.5 }, [1, 2, 3, 4].map((i) => h("p", { key: i }, i))));
+  assert.equal(box.querySelectorAll(".k-carousel__dot").length, 4);
+});
+
+const blur = (el) => act(async () => el.dispatchEvent(new win.FocusEvent("focusout", { bubbles: true })));
+test("PriceRange: عبور از فیلد بدون تایپ مقدار را گرد نمی‌کند و گام از min شمرده می‌شود", async () => {
+  const got = [];
+  const { box } = await mount(h(K.PriceRange, { min: 500, max: 1234567, step: 1000, defaultValue: [1800, 1234567], onChange: (v) => got.push(v) }));
+  const [a] = box.querySelectorAll(".k-price-range__input");
+  await blur(a);
+  assert.deepEqual(got, []);
+  await typeInto(a, "2400");
+  await blur(a);
+  assert.deepEqual(got, [[2500, 1234567]]);
+});
+
+test("StreamingText: پیام تازه از اول نوشته می‌شود و onDone وسط پاسخ زنده صدا نمی‌خورد", async () => {
+  globalThis.matchMedia = undefined;
+  let done = 0;
+  const el = (text, streaming) => h(K.StreamingText, { text, speed: 500, streaming, onDone: () => done++ });
+  const { box, root } = await mount(el("", true));
+  // هر act یک کلمه را جلو می‌برد
+  const wait = async () => { for (let i = 0; i < 10; i++) await act(async () => { await new Promise((r) => setTimeout(r, 6)); }); };
+  await act(async () => root.render(el("یک دو", true)));
+  await wait();
+  assert.equal(done, 0);
+  await act(async () => root.render(el("یک دو سه", false)));
+  await wait();
+  assert.equal(done, 1);
+  await act(async () => root.render(el("پیام دیگر چهار کلمه", false)));
+  assert.doesNotMatch(box.textContent, /کلمه/);
+  assert.equal(done, 1);
+  await wait();
+  assert.equal(done, 2);
+  await act(async () => root.unmount());
+});
+
+test("InlineEdit: دو بار زدن ذخیره یک بار ذخیره می‌کند و پس از خطا فوکوس در فیلد می‌ماند", async () => {
+  let n = 0, fail;
+  const { box } = await mount(h(K.InlineEdit, { label: "نام", defaultValue: "الف", onSave: () => { n++; return new Promise((_, r) => { fail = r; }); } }));
+  await click(box.querySelector("button"));
+  const input = box.querySelector("input");
+  await typeInto(input, "ب");
+  await click(box.querySelector(".k-btn--primary"));
+  await click(box.querySelector(".k-btn--primary"));
+  assert.equal(n, 1);
+  document.activeElement?.blur?.();
+  await act(async () => fail(new Error("x")));
+  assert.equal(document.activeElement, box.querySelector("input"));
+});

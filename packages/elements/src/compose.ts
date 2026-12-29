@@ -66,7 +66,16 @@ export class KashiMentionInput extends HTMLBase {
     else this.initial = v;
   }
   get mentions() {
-    return this.picked.filter((m) => this.value.includes(`${this.trigger}${m.label}`));
+    // «@علی» داخل «@علیرضا» حساب نمی‌شود: برچسب‌های بلندتر اول از متن برداشته می‌شوند
+    let rest = this.value;
+    const left = new Set<unknown>();
+    for (const m of [...this.picked].sort((a, b) => b.label.length - a.label.length)) {
+      const tag = `${this.trigger}${m.label}`;
+      if (!rest.includes(tag)) continue;
+      left.add(m);
+      rest = rest.split(tag).join("\n");
+    }
+    return this.picked.filter((m) => left.has(m));
   }
   private get trigger() {
     return this.getAttribute("trigger") || "@";
@@ -130,7 +139,11 @@ export class KashiMentionInput extends HTMLBase {
           if (this.query?.text !== q) return;
           this.results = r.slice(0, 8);
           this.paint(false);
-        }, () => this.paint(false));
+        }, () => {
+          if (this.query?.text !== q) return;
+          this.results = [];
+          this.paint(false);
+        });
       }, 200);
     }
   }

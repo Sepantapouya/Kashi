@@ -41,7 +41,11 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
   @override
   void initState() {
     super.initState();
-    final j = toJalali(widget.selected ?? DateTime.now());
+    // a birthday calendar that ends in 1385 opens in 1385, not in today's month
+    var at = widget.selected ?? DateTime.now();
+    if (widget.lastDate != null && at.isAfter(widget.lastDate!)) at = widget.lastDate!;
+    if (widget.firstDate != null && at.isBefore(widget.firstDate!)) at = widget.firstDate!;
+    final j = toJalali(at);
     _y = j.year;
     _m = j.month;
   }
@@ -52,8 +56,17 @@ class _JalaliCalendarState extends State<JalaliCalendar> {
   void _go(int y, int m) => setState(() {
         while (m < 1) { m += 12; y--; }
         while (m > 12) { m -= 12; y++; }
-        _y = y.clamp(_minYear, _maxYear);
-        _m = m;
+        // past the last year stays on the last month instead of jumping back to its first
+        if (y > _maxYear) {
+          _y = _maxYear;
+          _m = 12;
+        } else if (y < _minYear) {
+          _y = _minYear;
+          _m = 1;
+        } else {
+          _y = y;
+          _m = m;
+        }
       });
 
   @override
@@ -283,6 +296,12 @@ class _JalaliDateFieldState extends State<JalaliDateField> {
   void initState() {
     super.initState();
     _v = widget.value;
+  }
+
+  @override
+  void didUpdateWidget(JalaliDateField old) {
+    super.didUpdateWidget(old);
+    if (widget.value != old.value) _v = widget.value;
   }
 
   @override

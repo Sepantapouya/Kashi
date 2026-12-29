@@ -54,6 +54,8 @@ abstract class Modal extends HTMLBase {
     this.replaceChildren(d);
     this.dialog = d;
     d.addEventListener("cancel", (e) => {
+      // لغو انتخاب فایل داخل پنجره هم رویداد cancel می‌فرستد
+      if (e.target !== e.currentTarget) return;
       e.preventDefault();
       this.close();
     });
@@ -228,13 +230,16 @@ export class KashiBottomSheet extends Modal {
     if (e.button !== 0 || (e.target as HTMLElement).closest(".k-dialog__close")) return;
     const d = this.dialog!;
     this.drag = { y: e.clientY, t: e.timeStamp, h: d.getBoundingClientRect().height, dy: 0, v: 0 };
-    (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
+    // با capture رویداد click به نوار می‌رسد نه به دستگیره، و زدن دستگیره کاری نمی‌کرد؛ برای دستگیره با اولین حرکت گرفته می‌شود
+    if (!(e.target as HTMLElement).closest("button.k-sheet__handle")) (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     d.setAttribute("data-dragging", "");
   }
   private move(e: PointerEvent) {
     const s = this.drag;
     if (!s) return;
     const dy = e.clientY - s.y;
+    const bar = e.currentTarget as HTMLElement;
+    if (Math.abs(dy) > 3 && !bar.hasPointerCapture?.(e.pointerId)) bar.setPointerCapture?.(e.pointerId);
     s.v = (dy - s.dy) / Math.max(1, e.timeStamp - s.t);
     s.dy = dy;
     s.t = e.timeStamp;

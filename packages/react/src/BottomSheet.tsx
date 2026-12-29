@@ -76,7 +76,8 @@ export function BottomSheet({
     const d = ref.current;
     if (!d) return;
     drag.current = { y: e.clientY, t: e.timeStamp, h: d.getBoundingClientRect().height, dy: 0, v: 0 };
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    // با capture رویداد click به نوار می‌رسد نه به دستگیره، و زدن دستگیره کاری نمی‌کرد؛ برای دستگیره با اولین حرکت گرفته می‌شود
+    if (!(e.target as HTMLElement).closest("button.k-sheet__handle")) e.currentTarget.setPointerCapture(e.pointerId);
     d.setAttribute("data-dragging", "");
   };
   const onPointerMove = (e: RPointerEvent<HTMLElement>) => {
@@ -84,6 +85,7 @@ export function BottomSheet({
     const d = ref.current;
     if (!s || !d) return;
     const dy = e.clientY - s.y;
+    if (Math.abs(dy) > 3 && !e.currentTarget.hasPointerCapture?.(e.pointerId)) e.currentTarget.setPointerCapture?.(e.pointerId);
     const dt = Math.max(1, e.timeStamp - s.t);
     s.v = (dy - s.dy) / dt;
     s.dy = dy;
@@ -105,6 +107,8 @@ export function BottomSheet({
       if (!points || current === 0 || s.v > FLING * 1.5 || target < points[0] * innerHeight * 0.6) {
         d.style.translate = `0 ${Math.max(0, s.dy)}px`;
         onOpenChange(false);
+        // اگر والد نبست (مثلاً «تغییرها ذخیره نشده»)، برگه سر جایش برمی‌گردد
+        setTimeout(() => { if (d.open && !d.hasAttribute("data-closing")) d.style.translate = ""; }, 60);
         return;
       }
     }
@@ -130,12 +134,15 @@ export function BottomSheet({
       style={style}
       aria-labelledby={`${id}-title`}
       aria-describedby={description ? `${id}-desc` : undefined}
-      onClose={() => {
+      onClose={(e) => {
+        // close و cancel فرزندها (پنجرهٔ تودرتو، لغو انتخاب فایل) هم در React بالا می‌آیند
+        if (e.target !== e.currentTarget) return;
         if (ref.current) ref.current.style.translate = "";
         if (open) onOpenChange(false);
         restoreFocus();
       }}
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onOpenChange(false);
       }}
