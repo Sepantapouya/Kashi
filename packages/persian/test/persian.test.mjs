@@ -57,6 +57,7 @@ test("کد ملی", () => {
   assert.equal(P.isValidNationalId("001-354241-9"), true);
   assert.equal(P.isValidNationalId("0013542418"), false);
   assert.equal(P.isValidNationalId("1111111111"), false);
+  assert.equal(P.isValidNationalId("00135a42419"), false);
   assert.equal(P.isValidNationalId("12345"), false);
   // همهٔ رقم‌های کنترل ممکن: برای ۹ رقم ثابت فقط دقیقاً یک رقم کنترل معتبر است
   const valid = [...Array(10).keys()].filter((c) => P.isValidNationalId(`123456789${c}`));
@@ -66,6 +67,7 @@ test("کد ملی", () => {
 test("شماره کارت", () => {
   assert.equal(P.isValidCardNumber("4111 1111 1111 1111"), true); // عدد آزمایشی استاندارد Luhn
   assert.equal(P.isValidCardNumber("4111111111111112"), false);
+  assert.equal(P.isValidCardNumber("4111a11111111111"), false);
   assert.equal(P.isValidCardNumber("411111111111111"), false);
   assert.equal(P.formatCardNumber("۶۰۳۷۹۹۱۲۳۴"), "6037 9912 34");
   assert.equal(P.getBankByCard("6037 99")?.name, "بانک ملی");
@@ -113,6 +115,7 @@ test("موبایل", () => {
   }
   assert.equal(P.isValidMobile("0912345678"), false);
   assert.equal(P.isValidMobile("08123456789"), false);
+  assert.equal(P.isValidMobile("0912a345678"), false);
   assert.equal(P.getMobileOperator("0912")?.name, "همراه اول");
   assert.equal(P.getMobileOperator("0935")?.name, "ایرانسل");
   assert.equal(P.getMobileOperator("0921")?.name, "رایتل");

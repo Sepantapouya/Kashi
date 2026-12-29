@@ -1,4 +1,4 @@
-import { onlyDigits, toEnDigits } from "./digits.js";
+import { identifierDigits, onlyDigits, toEnDigits } from "./digits.js";
 import { isValidLegalId } from "./legal-id.js";
 import { isValidNationalId } from "./national-id.js";
 
@@ -15,7 +15,7 @@ export function economicCodeType(value: string): EconomicCodeType | null {
 
 /** کد اقتصادی: ۱۰ رقم با رقم کنترل کد ملی، ۱۱ رقم با رقم کنترل شناسهٔ ملی، یا ۱۲ رقم قدیمی (فقط طول) */
 export function isValidEconomicCode(value: string): boolean {
-  const d = onlyDigits(value);
+  const d = identifierDigits(value) ?? "";
   const type = economicCodeType(d);
   if (type === "person") return isValidNationalId(d);
   if (type === "company") return isValidLegalId(d);

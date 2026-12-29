@@ -1,4 +1,4 @@
-import { onlyDigits } from "./digits.js";
+import { onlyDigits, toEnDigits } from "./digits.js";
 
 export interface Operator {
   name: string;
@@ -35,6 +35,8 @@ export function normalizeMobile(value: string): string {
 
 /** شماره موبایل ایران: ۱۱ رقم که با ۰۹ شروع می‌شود */
 export function isValidMobile(value: string): boolean {
+  // حرف وسط شماره یعنی ورودی خراب است؛ فقط رقم و فاصله و خط تیره و + اول شماره پذیرفته می شود
+  if (!/^\+?[\d\s-]*$/.test(toEnDigits(value).trim())) return false;
   return /^09\d{9}$/.test(normalizeMobile(value));
 }
 

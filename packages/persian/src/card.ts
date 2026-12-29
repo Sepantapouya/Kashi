@@ -1,4 +1,4 @@
-import { onlyDigits } from "./digits.js";
+import { identifierDigits, onlyDigits } from "./digits.js";
 
 export interface Bank {
   /** نام فارسی */
@@ -90,7 +90,7 @@ function luhn(digits: string): boolean {
 
 /** اعتبارسنجی شماره کارت ۱۶ رقمی (الگوریتم Luhn) */
 export function isValidCardNumber(value: string): boolean {
-  const n = onlyDigits(value);
+  const n = identifierDigits(value) ?? "";
   // ۱۶ رقم تکراری (۰۰۰۰ ۰۰۰۰ ...) از الگوریتم لون رد می‌شود ولی کارت واقعی نیست
   return /^\d{16}$/.test(n) && !/^(\d)\1{15}$/.test(n) && luhn(n);
 }

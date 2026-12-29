@@ -20,6 +20,15 @@ export function onlyDigits(value: string): string {
   return toEnDigits(value).replace(/\D/g, "");
 }
 
+/**
+ * ارقام یک شناسه را برمی گرداند، به شرطی که ورودی فقط رقم و فاصله و خط تیره باشد.
+ * حرف وسط شماره یعنی ورودی خراب است و نباید بی صدا حذف شود؛ در این حالت null برمی گردد.
+ */
+export function identifierDigits(value: string): string | null {
+  const en = toEnDigits(value);
+  return /^[\d\s-]*$/.test(en) ? en.replace(/\D/g, "") : null;
+}
+
 export interface FormatNumberOptions {
   /** @default "fa" */
   digits?: "fa" | "latin";
