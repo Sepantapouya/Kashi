@@ -65,3 +65,9 @@ test("تقویم: ۱۳۰۰ تا ۱۵۰۰ روزبه‌روز با Intl یکی ا
     if (j.jy !== o.year || j.jm !== o.month || j.jd !== o.day) assert.fail(u.toISOString());
   }
 });
+
+test("parseTime: «پیش از ظهر» و «بامداد»", async () => {
+  const { parseTime: p } = await import("../dist/index.js");
+  assert.deepEqual(p("۲ پیش از ظهر"), { hours: 2, minutes: 0 });
+  assert.deepEqual(p("۱۲:۱۵ بامداد"), { hours: 0, minutes: 15 });
+});

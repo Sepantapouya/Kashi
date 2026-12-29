@@ -204,14 +204,18 @@ export class KashiAnnouncementBar extends HTMLBase {
   disconnectedCallback() {
     clearInterval(this.timer);
   }
-  attributeChangedCallback(_n: string, old: string | null, next: string | null) {
-    if (this.box && old !== next) this.paint();
+  attributeChangedCallback(n: string, old: string | null, next: string | null) {
+    if (!this.box || old === next) return;
+    // اعلان تازه (کلید تازه) با بسته شدن اعلان قبلی پنهان نمی‌ماند
+    if (n === "storage-key" && this.left) this.left = this.hidden = false;
+    this.paint();
   }
+  private left = false;
   private leave(byUser: boolean) {
     const key = this.getAttribute("storage-key");
     if (byUser && key) try { localStorage.setItem(KEY + key, "1"); } catch { /* حالت خصوصی مرورگر */ }
     clearInterval(this.timer);
-    this.hidden = true;
+    this.left = this.hidden = true;
     if (byUser) emit(this, "kashi-close", {});
   }
   private paint() {
