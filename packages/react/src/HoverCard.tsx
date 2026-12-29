@@ -71,6 +71,16 @@ export function HoverCard({
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
   useEffect(() => () => clearTimeout(timer.current), []);
+  // روی صفحه لمسی هاور نیست: تپ بیرون کارت آن را می بندد
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") return;
+      if (!anchor.current?.contains(e.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    return () => document.removeEventListener("pointerdown", onDown);
+  }, [open]);
   // کارت فقط در مرورگر ساخته می‌شود: پیوند معمولاً داخل یک <p> است و HTML سرور با محتوای بلوکی کارت به‌هم می‌ریزد
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
@@ -102,6 +112,13 @@ export function HoverCard({
     <span
       ref={anchor}
       className="k-hovercard-anchor"
+      onClick={(e) => {
+        // تپ اول روی صفحه لمسی کارت را باز می کند و تپ دوم رفتار خود پیوند را انجام می دهد
+        if (matchMedia("(hover: none)").matches && !open && !card.current?.contains(e.target as Node)) {
+          e.preventDefault();
+          show(0);
+        }
+      }}
       onMouseEnter={() => show(openDelay)}
       onMouseLeave={hide}
       onFocus={() => show(0)}
