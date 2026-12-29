@@ -258,7 +258,7 @@ export class KashiCalendar extends HTMLBase {
 <thead><tr>${weekdaysShort.map((s, i) => `<th scope="col" abbr="${weekdays[i]}">${s}</th>`).join("")}</tr></thead>
 <tbody>${rows.join("")}</tbody>
 </table>
-${todayLabel ? `<div class="k-calendar__footer"><button type="button" class="k-btn k-btn--link" data-today>${esc(todayLabel)}</button></div>` : ""}
+${todayLabel ? `<div class="k-calendar__footer"><button type="button" class="k-btn k-btn--link" data-today${this.disabled(today) ? " disabled" : ""}>${esc(todayLabel)}</button></div>` : ""}
 </div>`;
     syncHidden(this, this.getAttribute("name"), this.value);
     this.paintRange();

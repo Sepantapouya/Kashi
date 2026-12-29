@@ -27,7 +27,9 @@ def normalize_mobile(value: str) -> str:
     """+98912…، 0098912…، 98912… و 912… → 0912…؛ اگر ساختار درست نباشد، همان ارقام برمی‌گردد."""
     d = only_digits(value)
     if d.startswith("0098"):
-        d = "0" + d[4:]
+        d = d[4:] if d[4:5] == "0" else "0" + d[4:]
+    elif d.startswith("980") and len(d) >= 12:  # +98 0912…
+        d = d[2:]
     elif d.startswith("98") and len(d) == 12:
         d = "0" + d[2:]
     elif d.startswith("9") and len(d) == 10:
@@ -55,7 +57,9 @@ def normalize_landline(value: str) -> str:
     """+98 21…، 0098… و 21… → 021…"""
     d = only_digits(value)
     if d.startswith("0098"):
-        d = "0" + d[4:]
+        d = d[4:] if d[4:5] == "0" else "0" + d[4:]
+    elif d.startswith("980") and len(d) >= 12:  # +98 0912…
+        d = d[2:]
     elif d.startswith("98") and len(d) == 12:
         d = "0" + d[2:]
     elif d[:1] in ("1", "2", "3", "4", "5", "6", "7", "8") and len(d) == 10:

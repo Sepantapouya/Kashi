@@ -19,8 +19,12 @@ func (o Operator) NameEn() string { return OperatorNamesEn[o.Slug] }
 func NormalizeMobile(value string) string {
 	d := OnlyDigits(value)
 	switch {
+	case strings.HasPrefix(d, "00980"):
+		d = d[4:]
 	case strings.HasPrefix(d, "0098"):
 		d = "0" + d[4:]
+	case strings.HasPrefix(d, "980") && len(d) >= 12: // +98 0912…
+		d = d[2:]
 	case strings.HasPrefix(d, "98") && len(d) == 12:
 		d = "0" + d[2:]
 	case strings.HasPrefix(d, "9") && len(d) == 10:
@@ -51,8 +55,12 @@ func FormatMobile(value string) string { return cut(first(NormalizeMobile(value)
 func NormalizeLandline(value string) string {
 	d := OnlyDigits(value)
 	switch {
+	case strings.HasPrefix(d, "00980"):
+		d = d[4:]
 	case strings.HasPrefix(d, "0098"):
 		d = "0" + d[4:]
+	case strings.HasPrefix(d, "980") && len(d) >= 12: // +98 0912…
+		d = d[2:]
 	case strings.HasPrefix(d, "98") && len(d) == 12:
 		d = "0" + d[2:]
 	case len(d) == 10 && d[0] >= '1' && d[0] <= '8':

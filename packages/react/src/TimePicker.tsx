@@ -79,9 +79,9 @@ export const TimePicker = forwardRef<HTMLInputElement, TimePickerProps>(function
   const now = () => {
     const d = new Date();
     const mins = Math.round((d.getHours() * 60 + d.getMinutes()) / step) * step;
-    const t = parseTime(min ?? "00:00")!;
-    const u = parseTime(max ?? "23:59")!;
-    const v = Math.min(u.hours * 60 + u.minutes, Math.max(t.hours * 60 + t.minutes, mins % (24 * 60)));
+    const t = parseTime(min ?? "") ?? { hours: 0, minutes: 0 };
+    const u = parseTime(max ?? "") ?? { hours: 23, minutes: 59 };
+    const v = Math.min(u.hours * 60 + u.minutes, Math.max(t.hours * 60 + t.minutes, Math.min(mins, Math.floor((24 * 60 - 1) / step) * step)));
     setDraft(formatTime({ hours: Math.floor(v / 60), minutes: v % 60 }));
     setView("minute");
     confirm.current?.focus();

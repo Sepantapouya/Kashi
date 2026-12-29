@@ -324,7 +324,9 @@ final _prefixes = {
 String normalizeMobile(String value) {
   var d = onlyDigits(value);
   if (d.startsWith('0098')) {
-    d = '0${d.substring(4)}';
+    d = d.startsWith('00980') ? d.substring(4) : '0${d.substring(4)}';
+  } else if (d.startsWith('980') && d.length >= 12) {
+    d = d.substring(2); // +98 0912…
   } else if (d.startsWith('98') && d.length == 12) {
     d = '0${d.substring(2)}';
   } else if (d.startsWith('9') && d.length == 10) {

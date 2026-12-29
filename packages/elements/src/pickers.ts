@@ -416,6 +416,7 @@ export class KashiFileUpload extends HTMLBase {
     this.querySelector(".k-dropzone__browse")!.addEventListener("click", () => this.input.click());
     this.input.addEventListener("change", () => {
       if (this.input.files?.length) this.add([...this.input.files]);
+      else this.syncInput(); // لغو پنجرهٔ انتخاب، فایل‌های فیلد را در بعضی مرورگرها خالی می‌کند ولی فهرست سر جایش است
     });
     this.input.addEventListener("invalid", () => zone.setAttribute("data-invalid", ""));
     zone.addEventListener("dragover", (e) => {
@@ -508,7 +509,7 @@ export class KashiFileUpload extends HTMLBase {
     this.querySelector(":scope > .k-sr-only")!.textContent = t;
   }
 
-  private changed() {
+  private syncInput() {
     // فیلد file فرم همیشه همان فایل‌های پذیرفته‌شدهٔ فهرست را دارد
     try {
       const dt = new DataTransfer();
@@ -516,6 +517,10 @@ export class KashiFileUpload extends HTMLBase {
       this.input.files = dt.files;
       if (dt.files.length) this.querySelector(".k-dropzone")?.removeAttribute("data-invalid");
     } catch { /* مرورگر قدیمی */ }
+  }
+
+  private changed() {
+    this.syncInput();
     this.paint();
     emit(this, "kashi-change", { files: this.files });
   }

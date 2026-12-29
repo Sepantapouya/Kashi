@@ -18,6 +18,13 @@ function syncHiddenList(host: Element, name: string | null, values: string[]) {
   }
 }
 
+/** تعداد رقم اعشار؛ «1e-7» هم هفت رقم دارد */
+const decimals = (n: number) => {
+  if (Number.isInteger(n)) return 0;
+  const [m, e = "0"] = String(n).split("e");
+  return Math.min(100, Math.max(0, (m.split(".")[1] ?? "").length - Number(e)));
+};
+
 /**
  * فیلد برچسب: با Enter، «,» یا «،» اضافه، با Backspace حذف آخرین، و چسباندن چند مورد با هم.
  * با name هر برچسب یک فیلد پنهان هم‌نام در فرم است.
@@ -239,8 +246,8 @@ export class KashiNumberInput extends HTMLBase {
 
   private bump(k: number) {
     const step = this.num(this.getAttribute("step")) ?? 1;
-    // گام اعشاری: ۰٫۱ + ۰٫۲ باید ۰٫۳ بماند
-    const places = Math.max(...[step, this.min ?? 0].map((x) => (Number.isInteger(x) ? 0 : (String(x).split(".")[1] ?? "").length)));
+    // گام اعشاری: ۰٫۱ + ۰٫۲ باید ۰٫۳ بماند؛ اعشار خود مقدار هم می‌ماند: ۲٫۵ با گام ۱ می‌شود ۳٫۵، نه ۴
+    const places = Math.max(...[step, this.min ?? 0, this.current ?? 0].map(decimals));
     this.set(this.clamp(Number(((this.current ?? this.min ?? 0) + k * step).toFixed(places))));
   }
 

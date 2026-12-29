@@ -1,3 +1,4 @@
+import { fromISODate } from "./jalali.js";
 import type { XlsxCell } from "./xlsx.js";
 
 /** چرا فایل خوانده نشد: xls قدیمی، قالب ناشناس یا خراب، خالی، یا بزرگ‌تر از سقف */
@@ -94,7 +95,11 @@ function unzip(b: Uint8Array, max: number): (name: string) => Promise<string | n
 
 const colIndex = (ref: string) => { let n = 0; for (const c of ref) { const k = c.charCodeAt(0) - 64; if (k < 1 || k > 26) break; n = n * 26 + k; } return n - 1; };
 /** قالب‌های آمادهٔ تاریخ اکسل، یا قالب دستی که روز، ماه یا سال دارد */
-const dateFormat = (id: number, code = "") => (id >= 14 && id <= 17) || id === 22 || (id >= 27 && id <= 36) || (id >= 50 && id <= 58) || /[ymd]/i.test(code.replace(/"[^"]*"|\[[^\]]*\]|\\./g, "").replace(/general|red/gi, ""));
+const dateFormat = (id: number, code = "") => {
+  const c = code.replace(/"[^"]*"|\[[^\]]*\]|\\./g, "").replace(/general|red/gi, "");
+  // «m» کنار ساعت و ثانیه دقیقه است: «h:mm» ساعت است، نه تاریخ
+  return (id >= 14 && id <= 17) || id === 22 || (id >= 27 && id <= 36) || (id >= 50 && id <= 58) || /[yd]/i.test(c) || (/m/i.test(c) && !/[hs]/i.test(c));
+};
 
 /** سریال تاریخ اکسل ← تاریخ به وقت محلی. اکسل ۲۹ فوریهٔ ۱۹۰۰ را که وجود نداشت می‌شمارد. */
 function serialDate(n: number, epoch1904: boolean): Date {
@@ -137,7 +142,8 @@ export async function readXlsx(data: ArrayBuffer | Uint8Array, { sheet = 0, maxB
         else if (type === "inlineStr") value = runs(body);
         else if (type === "str" || type === "e") value = text(raw);
         else if (type === "b") value = raw === "1";
-        else if (type === "d") { const d = new Date(raw); value = Number.isNaN(d.getTime()) ? raw : d; }
+        // تاریخ بی‌ساعت را new Date به وقت گرینویچ می‌خواند؛ غرب گرینویچ یک روز عقب می‌افتاد
+        else if (type === "d") { const d = fromISODate(raw) ?? new Date(raw); value = Number.isNaN(d.getTime()) ? raw : d; }
         else if (raw !== "") { const n = Number(raw); value = !Number.isFinite(n) ? text(raw) : isDate[Number(attr(tag, "s") ?? 0)] && n >= 0 && n < 2958466 ? serialDate(n, epoch1904) : n; }
         while (row.length < at) row.push(null);
         row[at] = value === "" ? null : value;

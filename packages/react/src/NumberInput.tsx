@@ -34,7 +34,11 @@ export interface NumberInputProps {
 }
 
 /** تعداد رقم اعشار یک عدد: 0.25 → 2 */
-const decimals = (n?: number) => (n === undefined || Number.isInteger(n) ? 0 : (String(n).split(".")[1] ?? "").length);
+const decimals = (n?: number | null) => {
+  if (n == null || Number.isInteger(n)) return 0;
+  const [m, e = "0"] = String(n).split("e"); // «1e-7» هم هفت رقم اعشار دارد
+  return Math.min(100, Math.max(0, (m.split(".")[1] ?? "").length - Number(e)));
+};
 
 const Minus = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true"><path d="M5 10h10" /></svg>;
 const Plus = () => <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.8} strokeLinecap="round" aria-hidden="true"><path d="M10 5v10M5 10h10" /></svg>;
@@ -57,7 +61,8 @@ export const NumberInput = forwardRef<HTMLInputElement, NumberInputProps>(functi
 
   const clamp = (n: number) => Math.min(max ?? Infinity, Math.max(min ?? -Infinity, n));
   // گام اعشاری: ۰٫۱ + ۰٫۲ باید ۰٫۳ بماند، نه ۰٫۳۰۰۰۰۰۰۰۰۰۰۰۰۰۰۰۴
-  const places = Math.max(decimals(step), decimals(min));
+  // اعشار خود مقدار هم می‌ماند: ۲٫۵ با گام ۱ می‌شود ۳٫۵، نه ۴
+  const places = Math.max(decimals(step), decimals(min), decimals(current));
   const round = (n: number) => Number(n.toFixed(places));
   const show = (n: number | null) => {
     if (n === null) return "";

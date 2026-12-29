@@ -161,7 +161,9 @@ function AppointmentPickerView({
     }),
   })).filter((g) => g.slots.length);
   const isSelectedDay = !!selected && same(selected.date, current.date);
-  const timeFocus = isSelectedDay ? selected!.time : current.slots.find((s) => s.available)?.time;
+  // اگر نوبت انتخاب‌شده دیگر آزاد نیست، Tab به اولین ساعت آزاد برسد؛ وگرنه ساعت‌ها با کیبورد دست‌نیافتنی می‌شدند
+  const free = current.slots.filter((s) => s.available);
+  const timeFocus = (isSelectedDay && free.find((s) => s.time === selected!.time) || free[0])?.time;
 
   return (
     <div className={cx("k-appt", className)} role="group" aria-labelledby={`${id}-label`}>

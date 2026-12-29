@@ -154,12 +154,15 @@ export function FileUpload({
     tooMany = (x: number) => M.fileUpload.tooMany(N(x)), done = M.fileUpload.done, uploading = M.fileUpload.uploading,
   } = labels;
 
-  const update = (fn: (list: FileItem[]) => FileItem[]) =>
-    setItems((prev) => {
-      const next = fn(prev);
-      onFilesChange?.(next);
-      return next;
-    });
+  const notify = useRef(onFilesChange);
+  notify.current = onFilesChange;
+  // onFilesChange بیرون از تابع setItems: آنجا در StrictMode دو بار صدا می‌خورد و هشدار «هنگام رندر» می‌داد
+  const update = (fn: (list: FileItem[]) => FileItem[]) => {
+    const next = fn(itemsRef.current);
+    itemsRef.current = next;
+    setItems(next);
+    notify.current?.(next);
+  };
 
   // فیلد file واقعی فرم همیشه همان فایل‌های پذیرفته‌شدهٔ فهرست را دارد
   useEffect(() => {

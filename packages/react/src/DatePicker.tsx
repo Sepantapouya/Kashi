@@ -10,6 +10,8 @@ import { faCommon, faDatePicker } from "@kashi-ui/persian";
 
 type Base = Omit<InputProps, "value" | "defaultValue" | "onChange" | "type" | "addonEnd" | "min" | "max">;
 
+const dayOf = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+
 export interface DatePickerProps extends Base {
   value?: Date | null;
   defaultValue?: Date | null;
@@ -85,6 +87,11 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     return () => document.removeEventListener("pointerdown", onDown);
   }, [open]);
 
+  // مرز با روز سنجیده می‌شود، مثل خود تقویم: با min={new Date()} نوشتن تاریخ امروز خطا می‌داد
+  const outOfRange = (d: Date) => {
+    const lo = validDate(min), hi = validDate(max);
+    return (!!lo && d < dayOf(lo)) || (!!hi && d > dayOf(hi)) || !!isDateDisabled?.(d);
+  };
   const commit = (d: Date | null) => {
     if (value === undefined) setInner(d);
     setText(fmt(d));
@@ -97,7 +104,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     const t = typed.trim();
     if (!t) return commit(null);
     const d = parseJalali(t);
-    if (d && !(min && d < min) && !(max && d > max) && !isDateDisabled?.(d)) commit(d);
+    if (d && !outOfRange(d)) commit(d);
     else setInvalid(true);
   };
 
@@ -183,9 +190,9 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
               <button
                 type="button"
                 className="k-btn k-btn--link"
+                disabled={outOfRange(dayOf(new Date()))}
                 onClick={() => {
-                  const t = new Date();
-                  commit(new Date(t.getFullYear(), t.getMonth(), t.getDate()));
+                  commit(dayOf(new Date()));
                   close();
                 }}
               >

@@ -14,7 +14,8 @@ export interface XlsxOptions {
 }
 
 const enc = new TextEncoder();
-const esc = (s: string) => s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]!).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "");
+// «_x0041_» در اکسل نویسهٔ کدشده است؛ متنی که خودش این شکل را دارد باید _x005F_ بگیرد تا همان بماند
+const esc = (s: string) => s.replace(/[<>&"]/g, (c) => ({ "<": "&lt;", ">": "&gt;", "&": "&amp;", '"': "&quot;" })[c]!).replace(/_(?=x[\dA-Fa-f]{4}_)/g, "_x005F_").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g, "");
 
 let CRC: Uint32Array | null = null;
 function crc32(b: Uint8Array): number {
@@ -78,7 +79,7 @@ export function toXlsx(header: string[], rows: XlsxCell[][], { sheetName = "Shee
   const cell = (v: XlsxCell, r: number, c: number, style = 0) => {
     const ref = `${col(c)}${r + 1}`;
     const s = style ? ` s="${style}"` : "";
-    if (v == null || v === "") return "";
+    if (v == null || v === "" || (typeof v === "number" && Number.isNaN(v))) return "";
     if (typeof v === "number" && Number.isFinite(v)) return `<c r="${ref}"${s}><v>${v}</v></c>`;
     if (typeof v === "boolean") return `<c r="${ref}" t="b"${s}><v>${v ? 1 : 0}</v></c>`;
     const text = v instanceof Date ? (jalali ? formatJalali(v, { digits }) : toISODate(v)) : String(v);

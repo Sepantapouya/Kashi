@@ -512,7 +512,7 @@ export class KashiEventCalendar extends HTMLBase {
         return s ? [{ e, s, en: parseWhen(e.end) ?? (e.allDay ? s : new Date(s.getTime() + 3_600_000)) }] : [];
       })
       .sort((a, b) => Number(!!b.e.allDay) - Number(!!a.e.allDay) || a.s.getTime() - b.s.getTime());
-    const onDay = (d: Date) => evs.filter((x) => sod(x.s) <= d && sod(x.en) >= d);
+    const onDay = (d: Date) => evs.filter((x) => sod(x.s) <= d && (x.en > d || sod(x.en).getTime() === sod(x.s).getTime() || (!!x.e.allDay && sod(x.en) >= d)));
     const fmt = (d: Date, style: "long" | "full" = "full") => formatJalali(d, { style, locale, digits });
     const when = (x: (typeof evs)[number]) => (x.e.allDay ? (sameDay(x.s, x.en) ? E.allDay : E.range(fmt(x.s, "long"), fmt(x.en, "long"))) : E.range(n(hm(x.s)), n(hm(x.en))));
     const evBtn = (x: (typeof evs)[number], tab: number, style = "") =>

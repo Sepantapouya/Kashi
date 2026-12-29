@@ -198,14 +198,15 @@ export function DataTable<T extends Record<string, unknown>>({
     setDraft(v == null ? "" : String(v));
     setEditing({ row: rid, key: c.key });
   };
-  const finishEdit = (r: T, c: Column<T>, save: boolean) => {
+  const finishEdit = (r: T, c: Column<T>, save: boolean, focus = true) => {
     if (!editing) return;
-    refocus.current = `${editing.row}:${editing.key}`;
+    // با کلیک روی جای دیگر، فوکوس همان‌جا بماند و به خانه برنگردد
+    if (focus) refocus.current = `${editing.row}:${editing.key}`;
     setEditing(null);
     if (!save) return;
     const type = c.editType ?? (c.numeric ? "number" : "text");
     // «۱٬۲۵۰٫۵» و «-۳» عدد می‌شوند؛ متنی که جز رقم و جداکننده چیزی دارد همان متن می‌ماند
-    const n = type === "number" && /^(?!.*\/.*\/)[\s\d۰-۹٠-٩٬,٫./\-−]+$/.test(draft) ? parseNumber(draft) : null;
+    const n = type === "number" && /^(?!.*\/.*\/)\s*[-−]?[\s\d۰-۹٠-٩٬,٫./]+$/.test(draft) ? parseNumber(draft) : null;
     const value = n !== null && Number.isFinite(n) ? n : type === "number" ? draft.trim() : draft;
     onCellEdit?.(r, c.key, value);
     setLive(M.table.saved);
@@ -307,7 +308,7 @@ export function DataTable<T extends Record<string, unknown>>({
           <tr aria-rowindex={vOpts ? 1 : undefined}>
             {selectable && (
               <th scope="col" ref={checkHead} className={cx("k-table__check", pinStart && "k-table__pin")} style={pinStart ? { insetInlineStart: 0 } : undefined}>
-                <input ref={allRef} type="checkbox" className="k-checkbox" aria-label={selectAll} checked={all} onChange={() => setSel(all ? [] : ids)} />
+                <input ref={allRef} type="checkbox" className="k-checkbox" aria-label={selectAll} checked={all} onChange={() => setSel(all ? sel.filter((x) => !ids.includes(x)) : [...new Set([...sel, ...ids])])} />
               </th>
             )}
             {columns.map((c) => {
@@ -409,7 +410,7 @@ export function DataTable<T extends Record<string, unknown>>({
                               if (e.key === "Enter") { e.preventDefault(); finishEdit(r, c, true); }
                               else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); finishEdit(r, c, false); }
                             }}
-                            onBlur={() => finishEdit(r, c, true)}
+                            onBlur={() => finishEdit(r, c, true, false)}
                           />
                         ) : editHere ? (
                           <div

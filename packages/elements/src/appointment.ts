@@ -126,7 +126,9 @@ export class KashiAppointmentPicker extends HTMLBase {
       return `<button type="button" role="radio" data-i="${i}" class="k-appt__day" aria-checked="${i === this.active}" tabindex="${i === this.active ? 0 : -1}"${x.closed ? " disabled" : ""} aria-label="${esc(`${formatJalali(x.date, { style: "full", digits, locale })}${M.common.list}${status}`)}"><span class="k-appt__weekday" aria-hidden="true">${wd(x.date)}</span><span class="k-appt__date" aria-hidden="true">${n(jd)}</span><span class="k-appt__month" aria-hidden="true">${months[jm - 1]}</span><span class="k-appt__free" aria-hidden="true">${x.closed ? A.closed : x.free ? A.free(n(x.free)) : A.full}</span></button>`;
     }).join("");
     const selDay = !!this.selected && same(this.selected.date, cur.date);
-    const focusTime = selDay ? this.selected!.time : cur.slots.find((s) => s.available)?.time;
+    // اگر نوبت انتخاب‌شده دیگر آزاد نیست، Tab به اولین ساعت آزاد برسد
+    const free = cur.slots.filter((s) => s.available);
+    const focusTime = ((selDay && free.find((s) => s.time === this.selected!.time)) || free[0])?.time;
     const slotsHtml = cur.closed || !cur.free
       ? `<p class="k-appt__empty">${cur.closed ? A.closedDay : A.noSlots}</p>`
       : PERIODS.map(([title, until], k) => {

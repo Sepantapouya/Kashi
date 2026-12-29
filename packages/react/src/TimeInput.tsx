@@ -49,10 +49,15 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
   const show = (s: string | null) => (s ? (digits === "fa" ? toFaDigits(s) : s) : "");
   const [text, setText] = useState(show(current));
   const [invalid, setInvalid] = useState<false | "format" | "range">(false);
-  useEffect(() => setText(show(current)), [current, digits]);
+  useEffect(() => {
+    setText(show(current));
+    setInvalid(false);
+  }, [current, digits]);
 
-  const lo = min ? toMin(parseTime(min)!) : 0;
-  const hi = max ? toMin(parseTime(max)!) : 24 * 60 - 1;
+  // مرز ناخوانا (مثل "24:00") نادیده گرفته می‌شود؛ پیش‌تر کل صفحه را می‌شکست
+  const from = parseTime(min ?? ""), to = parseTime(max ?? "");
+  const lo = from ? toMin(from) : 0;
+  const hi = to ? toMin(to) : 24 * 60 - 1;
   const commit = (t: Time | null) => {
     const v = t ? formatTime(fromMin(Math.min(hi, Math.max(lo, toMin(t))))) : null;
     if (value === undefined) setInner(v);
@@ -85,11 +90,12 @@ export const TimeInput = forwardRef<HTMLInputElement, TimeInputProps>(function T
         error={error ?? (invalid === "range" ? rangeMessage(show(formatTime(fromMin(lo))), show(formatTime(fromMin(hi)))) : invalid ? invalidMessage : undefined)}
         onChange={(e) => setText(e.target.value)}
         onBlur={(e) => {
-          settle(e.target.value);
+          if (!rest.readOnly) settle(e.target.value);
           onBlur?.(e);
         }}
         onKeyDown={(e: KeyboardEvent<HTMLInputElement>) => {
-          if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+          if (rest.readOnly) { /* فقط خواندنی: کلیدها مقدار را عوض نمی‌کنند */ }
+          else if (e.key === "ArrowUp" || e.key === "ArrowDown") {
             e.preventDefault();
             const base = parseTime(text) ?? parseTime(current ?? "") ?? fromMin(lo);
             const m = toMin(base);
