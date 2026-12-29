@@ -51,6 +51,7 @@ export const PriceInput = forwardRef<HTMLInputElement, PriceInputProps>(function
     normalize: (d) => d.replace(/^0+(?=\d)/, ""),
     format: (d) => (d ? formatNumber(d, { digits: "latin" }).replace(/,/g, digits === "fa" ? "٬" : ",") : ""),
     digits,
+    onReset: () => setTouched(false),
   });
   const n = raw ? Number(raw) : null;
   const outOfRange = n !== null && ((min !== undefined && n < min) || (max !== undefined && n > max));

@@ -46,6 +46,7 @@ export const IbanInput = forwardRef<HTMLInputElement, IbanInputProps>(function I
     maxDigits: 24,
     format: (d) => formatIban(d),
     digits,
+    onReset: () => setTouched(false),
   });
   const bank = showBank ? getBankByIban(raw) : null;
   const showInvalid = raw.length > 0 && (touched || raw.length === 24) && !isValidIban(raw);

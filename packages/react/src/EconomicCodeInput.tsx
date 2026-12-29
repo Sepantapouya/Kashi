@@ -34,7 +34,7 @@ export const EconomicCodeInput = forwardRef<HTMLInputElement, EconomicCodeInputP
   const { digits: D } = useKashiLocale();
   digits ??= D;
   invalidMessage ??= M.invalid.economicCode;
-  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 12, format: (d) => d, digits });
+  const { raw, shown, inputRef, handleChange } = useDigitsInput({ value, defaultValue, maxDigits: 12, format: (d) => d, digits, onReset: () => setTouched(false) });
   const [touched, setTouched] = useState(false);
   const type = economicCodeType(raw);
   const valid = isValidEconomicCode(raw);

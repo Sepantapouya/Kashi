@@ -15,6 +15,8 @@ export interface DigitsInputOptions {
   normalize?: (digits: string) => string;
   /** خط ارقام نمایشی */
   digits: "fa" | "latin";
+  /** با پاک شدن فرم، پس از برگشتن مقدار */
+  onReset?: () => void;
 }
 
 const FA = "۰۱۲۳۴۵۶۷۸۹";
@@ -53,14 +55,14 @@ export function useComposition(inputRef: RefObject<HTMLInputElement | null>) {
  * منطق مشترک فیلدهای عددی قالب‌بندی‌شده (کارت، شبا، موبایل، مبلغ):
  * ارقام فارسی و لاتین را می‌پذیرد، بقیه را حذف می‌کند و مکان‌نما را پس از قالب‌بندی سر جایش نگه می‌دارد.
  */
-export function useDigitsInput({ value, defaultValue = "", maxDigits, format, normalize = (d) => d, digits }: DigitsInputOptions) {
+export function useDigitsInput({ value, defaultValue = "", maxDigits, format, normalize = (d) => d, digits, onReset }: DigitsInputOptions) {
   const clean = (input: string) => normalize(onlyDigits(input)).slice(0, maxDigits);
   const [inner, setInner] = useState(() => clean(defaultValue));
   const raw = value !== undefined ? clean(value) : inner;
   const formatted = format(raw);
   const inputRef = useRef<HTMLInputElement>(null);
   const { draft, track } = useComposition(inputRef);
-  useFormReset(inputRef, () => setInner(inner));
+  useFormReset(inputRef, () => { setInner(inner); onReset?.(); });
   const shown = draft ?? (digits === "fa" ? fa(formatted) : formatted);
   const caret = useRef<number | null>(null);
   // وقتی فقط جداکننده پاک می‌شود ارقام همان‌اند و React رسم نمی‌کند؛ بدون این رسم، مکان‌نما به ته فیلد می‌پرد

@@ -383,3 +383,14 @@ test("پاک کردن فرم: متن نیمه‌کاره می‌رود، مقد�
   await reset(m.box.querySelector("form"));
   assert.match(m.box.querySelector(".k-counter").textContent, /۲/);
 });
+
+test("پاک کردن فرم: فیلد کد ملی دوباره «دست‌نخورده» می‌شود و رقم اول خطا نمی‌دهد", async () => {
+  const { box } = await mount(h("form", null, h(K.NationalIdInput, { label: "x", name: "n" })));
+  const input = box.querySelector("input");
+  await typeInto(input, "12");
+  await act(async () => input.dispatchEvent(new win.FocusEvent("focusout", { bubbles: true })));
+  assert.equal(input.getAttribute("aria-invalid"), "true");
+  await reset(box.querySelector("form"));
+  await typeInto(input, "3");
+  assert.equal(input.getAttribute("aria-invalid"), null);
+});
