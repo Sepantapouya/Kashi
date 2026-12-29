@@ -3,6 +3,7 @@
   --_s: var(--k-otp-size, var(--k-otp-size-md));
   position: relative;
   display: inline-flex;
+  max-inline-size: 100%;
   gap: var(--k-space-2);
   direction: ltr;
 }
@@ -27,6 +28,8 @@
   position: relative;
   display: grid;
   place-items: center;
+  flex: 0 1 var(--_s);
+  min-inline-size: 0;
   inline-size: var(--_s);
   block-size: calc(var(--_s) * 1.15);
   border: 1px solid var(--k-border-control);
