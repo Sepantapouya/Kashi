@@ -1,5 +1,9 @@
 # @kashi-ui/codemod
 
+## 2.46.2
+
+No changes in this release.
+
 ## 2.46.1
 
 ### Patch Changes
