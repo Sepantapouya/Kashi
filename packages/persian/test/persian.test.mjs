@@ -116,6 +116,15 @@ test("موبایل", () => {
   assert.equal(P.getMobileOperator("0912")?.name, "همراه اول");
   assert.equal(P.getMobileOperator("0935")?.name, "ایرانسل");
   assert.equal(P.getMobileOperator("0921")?.name, "رایتل");
+  assert.equal(P.getMobileOperator("09961234567")?.name, "همراه اول");
+  assert.equal(P.getMobileOperator("09231234567")?.name, "رایتل");
+  assert.equal(P.getMobileOperator("09001234567")?.name, "ایرانسل");
+  assert.equal(P.getMobileOperator("09981234567")?.name, "شاتل موبایل");
+  assert.equal(P.getMobileOperator("09991234567")?.name, "آپتل");
+  assert.equal(P.getMobileOperator("09998123456")?.name, "آرین تل");
+  assert.equal(P.getMobileOperator("09999123456")?.name, "سامانتل");
+  assert.equal(P.getMobileOperator("09321234567")?.name, "تالیا");
+  assert.equal(P.getMobileOperator("09951234567"), null);
   assert.equal(P.getMobileOperator("09"), null);
   assert.equal(P.formatMobile("09123456789"), "0912 345 6789");
   assert.equal(P.formatMobile("09123"), "0912 3");
