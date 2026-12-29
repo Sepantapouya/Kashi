@@ -140,6 +140,16 @@ test("یکدست‌سازی متن", () => {
   assert.equal(P.normalizePersian("سلامٌ"), "سلام");
 });
 
+test("یکدست‌سازی: Tab کنار نیم‌فاصله مانند فاصله است و شکست خط حفظ می‌شود", () => {
+  const z = "\u200c";
+  assert.equal(P.normalizePersian(`می${z} روم`), `می${z}روم`);
+  assert.equal(P.normalizePersian(`می${z}\tروم`), `می${z}روم`);
+  assert.equal(P.normalizePersian(`می\t${z}روم`), `می${z}روم`);
+  assert.equal(P.normalizePersian(`می\t${z}\tروم`), `می${z}روم`);
+  assert.equal(P.normalizePersian(`می${z}\nروم`), `می${z}\nروم`);
+  assert.equal(P.normalizePersian(`می${z} \nروم`), `می${z}\nروم`);
+});
+
 test("زمان نسبی", () => {
   const now = new Date(2026, 9, 27, 15, 0, 0); // ۵ آبان ۱۴۰۵، ساعت ۱۵
   const at = (ms) => P.formatRelative(new Date(now.getTime() + ms), { now });
