@@ -31,8 +31,8 @@ function NationalIdInput({ value, defaultValue, onValueChange, digits, ref, ...p
     <Input
       data-slot="national-id-input"
       placeholder={digits === "latin" ? "000-000000-0" : "۰۰۰-۰۰۰۰۰۰-۰"}
-      aria-invalid={invalid || props["aria-invalid"] || undefined}
       {...props}
+      aria-invalid={invalid || props["aria-invalid"] || undefined}
       {...field.inputProps}
       ref={mergeRefs(ref, field.inputProps.ref)}
       className={props.className}

@@ -40,8 +40,8 @@ function IbanInput({ value, defaultValue, onValueChange, digits, showBank = true
       <span className="text-muted-foreground pointer-events-none absolute inset-y-0 start-3 flex items-center text-sm font-medium">IR</span>
       <Input
         placeholder={digits === "latin" ? "00 0000 0000 0000 0000 0000 00" : "۰۰ ۰۰۰۰ ۰۰۰۰ ۰۰۰۰ ۰۰۰۰ ۰۰۰۰ ۰۰"}
-        aria-invalid={invalid || props["aria-invalid"] || undefined}
         {...props}
+        aria-invalid={invalid || props["aria-invalid"] || undefined}
         {...field.inputProps}
         ref={mergeRefs(ref, field.inputProps.ref)}
         className={cn("ps-9 tabular-nums", showBank && "pe-28", className)}
