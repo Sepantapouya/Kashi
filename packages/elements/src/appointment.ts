@@ -1,4 +1,4 @@
-import { JALALI_MONTHS, WEEKDAYS, formatJalali, formatTime, fromISODate, getIranHoliday, parseTime, toFaDigits, toISODate, toJalali } from "@kashi-ui/persian";
+import { JALALI_MONTHS, WEEKDAYS, formatJalali, formatTime, fromISODate, getIranHoliday, parseTime, toEnDigits, toFaDigits, toISODate, toJalali } from "@kashi-ui/persian";
 import { calendarNames, define, digitsOf, emit, esc, HTMLBase, lang, msg, uid } from "./base.js";
 
 export interface AppointmentSlot {
@@ -13,6 +13,7 @@ const minutes = (t: string) => {
   const p = parseTime(t);
   return p ? p.hours * 60 + p.minutes : 0;
 };
+const endMinutes = (t: string) => (toEnDigits(t ?? "").trim() === "24:00" ? 24 * 60 : minutes(t));
 const CLOCK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M10 6v4l2.5 2"/></svg>';
 
 /**
@@ -92,7 +93,7 @@ export class KashiAppointmentPicker extends HTMLBase {
         if (this.getSlots) slots = this.getSlots(d).map((s) => (typeof s === "string" ? { time: s, available: true } : { time: s.time, available: s.available ?? true }));
         else {
           const taken = new Set(booked[toISODate(d)] ?? []);
-          for (let m = minutes(from); m + step <= minutes(to); m += step) {
+          for (let m = minutes(from); m + step <= endMinutes(to); m += step) {
             const time = formatTime({ hours: Math.floor(m / 60), minutes: m % 60 });
             slots.push({ time, available: !taken.has(time) });
           }

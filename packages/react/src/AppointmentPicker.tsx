@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { JALALI_MONTHS, WEEKDAYS, formatJalali, formatTime, getIranHoliday, parseTime, toFaDigits, toISODate, toJalali } from "@kashi-ui/persian";
+import { JALALI_MONTHS, WEEKDAYS, formatJalali, formatTime, getIranHoliday, parseTime, toEnDigits, toFaDigits, toISODate, toJalali } from "@kashi-ui/persian";
 import { cx } from "./cx.js";
 import { useKashiLocale, useMessages } from "./KashiProvider.js";
 import { faAppointment, faCommon } from "@kashi-ui/persian";
@@ -57,6 +57,7 @@ const minutes = (t: string) => {
   const p = parseTime(t);
   return p ? p.hours * 60 + p.minutes : 0;
 };
+const endMinutes = (t: string) => (toEnDigits(t ?? "").trim() === "24:00" ? 24 * 60 : minutes(t));
 const Clock = () => (
   <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7" /><path d="M10 6v4l2.5 2" /></svg>
 );
@@ -73,7 +74,7 @@ export function appointmentSlots(
     list = [];
     // گام صفر، منفی یا نامتناهی حلقه را بی‌پایان می‌کرد و صفحه را قفل می‌کرد
     const gap = Number.isFinite(step) && step > 0 ? step : 30;
-    for (let m = minutes(from); m + gap <= minutes(to); m += gap) {
+    for (let m = minutes(from); m + gap <= endMinutes(to); m += gap) {
       const time = formatTime({ hours: Math.floor(m / 60), minutes: m % 60 });
       list.push({ time, available: !taken.has(time) });
     }
