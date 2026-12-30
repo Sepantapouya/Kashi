@@ -18,7 +18,7 @@ export function normalizePersian(text: string, { digits }: NormalizeOptions = {}
     .replace(/[ً-ٰٟ]/g, "") // اعراب
     .replace(/ـ/g, "") // کشیده
     .replace(/‌{2,}/g, "‌")
-    .replace(/ *‌ */g, "‌")
+    .replace(/[ \t]*‌[ \t]*/g, "‌")
     .replace(/[ \t]{2,}/g, " ")
     .trim();
   if (digits === "fa") out = toFaDigits(toEnDigits(out));
