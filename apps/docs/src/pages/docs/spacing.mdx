@@ -1,0 +1,99 @@
+---
+layout: ../../layouts/Docs.astro
+title: فاصله و اندازه
+seoTitle: "فاصله، اندازه، گوشه و سایه در کاشی"
+description: یک نردبان فاصله، یک ضریب تراکم و چند گوشه و سایهٔ مشترک؛ همین‌ها صفحه را مرتب نگه می‌دارند، بدون اینکه هر بار عددی از نو انتخاب شود.
+---
+import Intro from "../../components/foundations/Intro.astro";
+import Space from "../../components/foundations/Space.astro";
+import Pair from "../../components/foundations/Pair.astro";
+import { space, control, radius } from "@kashi-ui/tokens";
+
+<Intro current="spacing" stats={[
+  ["۴", "پیکسل، واحد پایه"],
+  [Object.keys(space).filter((k) => k !== "0" && k !== "px").length.toLocaleString("fa-IR"), "پلهٔ فاصله"],
+  [Object.keys(control.height).length.toLocaleString("fa-IR"), "ارتفاع کنترل"],
+  [["sm", "md", "lg", "xl", "2xl", "full"].filter((k) => k in radius).length.toLocaleString("fa-IR"), "گردی گوشه"],
+]} />
+
+## فاصله یعنی رابطه
+
+چیزهایی که به هم مربوط‌اند نزدیک‌ترند. فاصلهٔ داخل یک گروه همیشه کمتر از فاصله‌اش تا گروه بعدی است؛ اگر این را رعایت کنید، بیشتر خط‌های جداکننده لازم نیستند.
+
+<Space part="anatomy" />
+
+## نردبان فاصله
+
+واحد پایه ۴ پیکسل است و نیم‌پله‌ها (۲، ۶ و ۱۰) فقط داخل کنترل‌ها به کار می‌روند. اگر بین دو پله مردد هستید، بزرگ‌تر را بردارید.
+
+<Space part="scale" />
+
+```css
+.form { display: grid; gap: var(--k-space-4); }
+.page > section + section { margin-block-start: var(--k-space-12); }
+```
+
+## تراکم و ارتفاع کنترل‌ها
+
+دکمه، فیلد و انتخاب یک ارتفاع مشترک دارند، پس کنار هم همیشه تراز می‌شوند. با `--k-density` همه را یک‌جا جمع‌وجور یا جادار کنید.
+
+<Space part="density" />
+
+جمع‌وجور برای جدول و پنل اداری خوب است؛ برای صفحه‌ای که با انگشت استفاده می‌شود عادی یا جادار بگذارید.
+
+```css
+:root { --k-density: 0.875; }
+```
+
+> این متغیر فقط روی `:root` کار می‌کند؛ ارتفاع‌ها همان‌جا حساب می‌شوند. برای کوچک کردن یک بخش، از `size` خود کامپوننت‌ها استفاده کنید.
+
+## راست‌به‌چپ
+
+فاصله را منطقی بنویسید، نه چپ و راست. همان کد در فارسی و انگلیسی درست می‌ماند.
+
+| بنویسید | ننویسید |
+|---|---|
+| `margin-inline-start` | `margin-right` |
+| `padding-inline` | `padding-left` و `padding-right` |
+| `inset-inline-end` | `left` |
+| `border-start-start-radius` | `border-top-right-radius` |
+
+## گوشه‌ها
+
+کنترل‌ها `md` و سطح‌ها `xl` هستند. گوشهٔ داخلی همیشه از بیرونی کوچک‌تر است تا دو منحنی هم‌مرکز بمانند. با `--k-radius-factor` همه را تیزتر یا گردتر کنید.
+
+<Space part="radius" />
+
+## سایه
+
+سایه می‌گوید چه چیزی موقتی روی صفحه نشسته. کارت معمولی با یک خط نازک جدا می‌شود و سایه نمی‌خواهد.
+
+<Space part="elevation" />
+
+## عرض صفحه
+
+همان نقطه‌های Tailwind، به‌اضافهٔ `xs`. اول برای گوشی بنویسید و با `min-width` بزرگ کنید.
+
+<Space part="breakpoints" />
+
+```css
+@media (min-width: 48rem) { .layout { grid-template-columns: 16rem 1fr; } }
+```
+
+## ترتیب لایه‌ها
+
+عددی مثل `9999` ننویسید؛ نام لایه را بردارید. دیالوگ و کشوی کاشی روی لایهٔ بالایی مرورگر باز می‌شوند و به عدد نیازی ندارند.
+
+<Space part="layers" />
+
+## درست و نادرست
+
+<Pair do="فاصلهٔ برچسب تا فیلد خودش کمتر از فاصله تا فیلد بعدی است." dont="فاصله‌های برابر؛ معلوم نیست برچسب مال کدام فیلد است.">
+  <div slot="good" style="display: grid; gap: 1.25rem; inline-size: 12rem">{["نام", "شهر"].map((l) => <div style="display: grid; gap: 0.375rem"><span class="k-label">{l}</span><span class="k-input"><span class="k-input__control"></span></span></div>)}</div>
+  <div slot="bad" style="display: grid; gap: 0.875rem; inline-size: 12rem">{["نام", "شهر"].map((l) => <><span class="k-label">{l}</span><span class="k-input"><span class="k-input__control"></span></span></>)}</div>
+</Pair>
+
+<Pair do="گوشهٔ داخلی کوچک‌تر؛ فاصلهٔ دو لبه یکدست است." dont="دو گوشهٔ هم‌اندازه؛ کنج‌ها کلفت دیده می‌شوند.">
+  <div slot="good" style="inline-size: 11rem; padding: 0.75rem; border-radius: 1.5rem; background: var(--k-bg-brand)"><div style="block-size: 5rem; border-radius: 0.75rem; background: var(--k-bg-elevated)"></div></div>
+  <div slot="bad" style="inline-size: 11rem; padding: 0.75rem; border-radius: 1.5rem; background: var(--k-bg-brand)"><div style="block-size: 5rem; border-radius: 1.5rem; background: var(--k-bg-elevated)"></div></div>
+</Pair>

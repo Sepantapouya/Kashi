@@ -1,0 +1,26 @@
+---
+// بالای هر چهار صفحهٔ پایه: پیوند به سه صفحهٔ دیگر و چند عددی که از خود توکن‌ها شمرده می‌شود
+import "../../styles/foundations.css";
+import { iconSvg } from "@kashi-ui/icons";
+interface Props { current: "colors" | "typography" | "spacing" | "motion"; stats: [string, string][] }
+const { current, stats } = Astro.props;
+const pages = [
+  { key: "colors", icon: "color-swatch", title: "رنگ" },
+  { key: "typography", icon: "type", title: "تایپوگرافی" },
+  { key: "spacing", icon: "ruler", title: "فاصله و اندازه" },
+  { key: "motion", icon: "sparkle", title: "حرکت" },
+];
+const base = Astro.url.pathname.startsWith("/en/") ? "/en" : "";
+---
+<div class="fd-intro not-prose">
+  <nav class="fd-nav" aria-label="صفحه‌های پایه">
+    {pages.map((p) => (
+      <a class="fd-nav__link" href={`${base}/docs/${p.key}/`} aria-current={p.key === current ? "page" : undefined}>
+        <span class="fd-nav__icon" set:html={iconSvg(p.icon, { size: 18 }) ?? ""} /><span>{p.title}</span>
+      </a>
+    ))}
+  </nav>
+  <dl class="fd-stats">
+    {stats.map(([value, label]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+  </dl>
+</div>

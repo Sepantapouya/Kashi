@@ -1,0 +1,75 @@
+---
+// بخش‌های دیداری صفحهٔ تایپوگرافی؛ نقش‌ها، اندازه‌ها، وزن‌ها و ارتفاع خط از @kashi-ui/tokens
+import "../../styles/foundations.css";
+import { font, text } from "@kashi-ui/tokens";
+import { digits, px } from "../../lib/foundations";
+interface Props { part: "roles" | "scale" | "weights" | "leading" }
+const { part } = Astro.props;
+const n = digits(Astro.url.pathname.startsWith("/en/"));
+const F = font as { size: Record<string, string>; weight: Record<string, string>; leading: Record<string, string> };
+const T = text as Record<string, { family: string; size: string; weight: string; leading: string }>;
+const ROLES: [string, string, string][] = [
+  ["heading", "سفارش‌های این هفته", "عنوان صفحه و بخش"],
+  ["title", "نشانی تحویل", "عنوان کارت و پنجره"],
+  ["body", "بسته فردا بین ساعت ۱۰ تا ۱۴ به دستتان می‌رسد.", "متن بدنه"],
+  ["body-sm", "می‌توانید تا پیش از ارسال، نشانی را عوض کنید.", "توضیح کوتاه"],
+  ["label", "شمارهٔ موبایل", "برچسب فیلد"],
+  ["hint", "با صفر شروع شود، مثل ۰۹۱۲", "راهنما و خطای زیر فیلد"],
+  ["button", "پرداخت و ثبت سفارش", "متن دکمه"],
+  ["caption", "سه‌شنبه", "نوشتهٔ ریز، سرستون"],
+  ["mono", "npm i @kashi-ui/react", "کد و شناسه"],
+];
+const WEIGHTS: Record<string, string> = { light: "فقط در اندازه‌های بزرگ", regular: "متن بدنه", medium: "برچسب و نوشتهٔ ریز", semibold: "دکمه و عنوان کارت", bold: "عنوان صفحه", black: "تیتر تبلیغاتی" };
+---
+{part === "roles" && (
+  <ul class="fd-roles not-prose" role="list">
+    {ROLES.map(([role, sample, use]) => {
+      const r = T[role];
+      return (
+        <li>
+          <p class="fd-roles__sample" dir={role === "mono" ? "ltr" : undefined} style={`font-family: var(--k-type-${role}-family); font-size: var(--k-type-${role}-size); font-weight: var(--k-type-${role}-weight); line-height: var(--k-type-${role}-leading)`}>{sample}</p>
+          <div class="fd-roles__meta">
+            <button type="button" class="fd-var" data-copy={`font: var(--k-type-${role}-weight) var(--k-type-${role}-size) / var(--k-type-${role}-leading) var(--k-type-${role}-family);`} aria-label={`کپی نقش ${role}`}><code dir="ltr">{role}</code></button>
+            <span class="fd-use">{use}</span>
+          </div>
+          <span class="fd-roles__spec"><bdi>{n(px(F.size[r.size]))}</bdi> پیکسل · وزن <bdi>{n(F.weight[r.weight])}</bdi> · خط <bdi>{n(F.leading[r.leading])}</bdi></span>
+        </li>
+      );
+    })}
+  </ul>
+)}
+
+{part === "scale" && (
+  <ol class="fd-scale not-prose" role="list">
+    {Object.entries(F.size).reverse().map(([step, v]) => (
+      <li>
+        <button type="button" class="fd-var" data-copy={`var(--k-text-${step})`} aria-label={`کپی --k-text-${step}`}><code dir="ltr">--k-text-{step}</code></button>
+        <span class="fd-scale__px">{n(px(v))}</span>
+        <span class="fd-scale__sample" lang="fa" dir="rtl" style={`font-size: var(--k-text-${step})`} aria-hidden="true">طراحی<span class="fd-scale__more"> فارسی</span></span>
+      </li>
+    ))}
+  </ol>
+)}
+
+{part === "weights" && (
+  <ul class="fd-weights not-prose" role="list">
+    {Object.entries(F.weight).map(([name, w]) => (
+      <li>
+        <span class="fd-weights__a" style={`font-weight: var(--k-weight-${name})`} aria-hidden="true">کاشی</span>
+        <button type="button" class="fd-var" data-copy={`var(--k-weight-${name})`} aria-label={`کپی --k-weight-${name}`}><code dir="ltr">{name}</code></button>
+        <span class="fd-use">{n(w)} · {WEIGHTS[name]}</span>
+      </li>
+    ))}
+  </ul>
+)}
+
+{part === "leading" && (
+  <div class="fd-leading not-prose">
+    {([["tight", "عنوان و برچسب"], ["cozy", "متن فشرده، جدول"], ["normal", "متن بدنه"]] as const).map(([k, use]) => (
+      <figure>
+        <p lang="fa" dir="rtl" style={`line-height: var(--k-leading-${k})`}><span>فاصلهٔ بین خط‌ها باید جای نقطه‌ها، سرکش گاف و دنبالهٔ حرف‌هایی مثل جیم و عین را بدهد تا خط‌ها به هم نرسند.</span></p>
+        <figcaption><button type="button" class="fd-var" data-copy={`var(--k-leading-${k})`} aria-label={`کپی --k-leading-${k}`}><code dir="ltr">leading-{k}</code></button><span class="fd-use">{n(F.leading[k])} · {use}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+)}

@@ -1,0 +1,72 @@
+---
+// بخش‌های دیداری صفحهٔ حرکت؛ زمان‌ها و منحنی‌ها از @kashi-ui/tokens
+import "../../styles/foundations.css";
+import { motion } from "@kashi-ui/tokens";
+import { iconSvg } from "@kashi-ui/icons";
+import { digits } from "../../lib/foundations";
+interface Props { part: "durations" | "easings" | "sequence" }
+const { part } = Astro.props;
+const n = digits(Astro.url.pathname.startsWith("/en/"));
+const DUR: [string, string][] = [["fast", "فشردن، hover، بستن"], ["normal", "تیک، باز شدن، پیام خطا"], ["slow", "جابه‌جایی: سگمنت، کشو، پیام"]];
+const EASE: [string, string, string][] = [
+  ["standard", "پیش‌فرض", "تند شروع می‌شود و نرم می‌نشیند"],
+  ["spring", "بازخورد", "کمی رد می‌شود و برمی‌گردد؛ تیک و دستگیره"],
+  ["emphasized", "ورود مهم", "پنجره و پیام"],
+  ["exit", "خروج", "آرام شروع می‌شود و زود می‌رود"],
+];
+const D = motion.duration as Record<string, string>, E = motion.easing as Record<string, string>;
+const curve = (v: string) => { const [a, b, c, d] = v.match(/-?[\d.]+/g)!.map(Number); const X = (x: number) => 10 + x * 100, Y = (y: number) => 110 - y * 80; return `M${X(0)} ${Y(0)}C${X(a)} ${Y(b)} ${X(c)} ${Y(d)} ${X(1)} ${Y(1)}`; };
+// زمان‌بندی واقعی دیالوگ (packages/css/src/components/dialog.css)
+const SEQ = [
+  { title: "باز شدن", rows: [["پرده", "normal", "standard"], ["دیالوگ", "normal", "emphasized"]] },
+  { title: "بسته شدن", rows: [["پرده", "fast", "exit"], ["دیالوگ", "fast", "exit"]] },
+];
+const ms = (k: string) => parseInt(D[k]);
+---
+{part === "durations" && (
+  <div class="fd-motion not-prose" data-motion>
+    <button type="button" class="k-btn k-btn--secondary k-btn--sm" data-motion-play><span set:html={iconSvg("play", { size: 16 }) ?? ""} />پخش</button>
+    <ul role="list">
+      {DUR.map(([k, use]) => (
+        <li>
+          <div><button type="button" class="fd-var" data-copy={`var(--k-duration-${k})`} aria-label={`کپی --k-duration-${k}`}><code dir="ltr">duration-{k}</code></button><span class="fd-use">{use}</span></div>
+          <span class="fd-track" aria-hidden="true"><i style={`transition-duration: ${D[k]}`}></i></span>
+          <b>{n(ms(k))}<small>میلی‌ثانیه</small></b>
+        </li>
+      ))}
+    </ul>
+    <p class="fd-reduced">«کاهش حرکت» در سیستم شما روشن است؛ نمونه‌ها بدون حرکت جابه‌جا می‌شوند.</p>
+  </div>
+)}
+
+{part === "easings" && (
+  <div class="fd-motion fd-motion--ease not-prose" data-motion>
+    <button type="button" class="k-btn k-btn--secondary k-btn--sm" data-motion-play><span set:html={iconSvg("play", { size: 16 }) ?? ""} />پخش آهسته</button>
+    <ul role="list">
+      {EASE.map(([k, title, use]) => (
+        <li>
+          <svg viewBox="0 0 120 120" role="img" aria-label={`منحنی ${k}`}><path class="fd-curve__axis" d="M10 10V110H110M10 30H110" /><path class="fd-curve" d={curve(E[k])} /></svg>
+          <span class="fd-track" aria-hidden="true"><i style={`transition-timing-function: ${E[k]}`}></i></span>
+          <strong>{title}</strong>
+          <button type="button" class="fd-var" data-copy={`var(--k-ease-${k})`} aria-label={`کپی --k-ease-${k}`}><code dir="ltr">ease-{k}</code></button>
+          <span class="fd-use">{use}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}
+
+{part === "sequence" && (
+  <div class="fd-seq not-prose">
+    {SEQ.map((s) => (
+      <div>
+        <strong>{s.title}</strong>
+        <ul role="list">{s.rows.map(([name, d, e]) => <li><span>{name}</span><span class="fd-seq__track" aria-hidden="true"><i style={`inline-size: ${(ms(d) / 200) * 100}%`}></i></span><span class="fd-seq__v">{n(ms(d))} <code dir="ltr">{e}</code></span></li>)}</ul>
+      </div>
+    ))}
+  </div>
+)}
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-motion]").forEach((box) => box.querySelector("[data-motion-play]")!.addEventListener("click", () => box.toggleAttribute("data-on")));
+</script>

@@ -1,19 +1,22 @@
 ---
 // اجزای صفحهٔ «معرفی» مستندات: کارت‌های شروع سریع، اصول و پکیج‌ها
 import { iconSvg } from "@kashi-ui/icons";
+import { nav, componentItems } from "../data/nav";
+import { toFaDigits } from "@kashi-ui/persian";
 import pkg from "@kashi-ui/react/package.json";
 
-interface Props { part: "start" | "principles" | "packages" | "status" }
+interface Props { part: "hero" | "roles" | "map" | "principles" | "packages" | "status" }
 const { part } = Astro.props;
 
-const start = [
-  { href: "/docs/installation/", icon: "download", title: "نصب", text: "React، HTML ساده، shadcn یا CDN؛ در کمتر از یک دقیقه." },
-  { href: "/docs/components/", icon: "grid", title: "کامپوننت‌ها", text: "همهٔ کامپوننت‌ها با پیش‌نمایش زنده، کد React و HTML." },
-  { href: "/docs/persian/", icon: "language", title: "ابزارهای فارسی", text: "تقویم شمسی، کد ملی، شبا، پلاک، نقشه و نشانی ایران." },
-  { href: "/docs/theming/", icon: "palette", title: "تم و برند", text: "یک رنگ بدهید؛ طیف کامل، گردی و تراکم ساخته می‌شود." },
-  { href: "/docs/figma/", icon: "pen-tool", title: "فیگما", text: "کیت کامل با یک کلیک، هماهنگ با همین کد." },
-  { href: "/docs/ai/", icon: "ai-chat", title: "هوش مصنوعی", text: "کاشی در Claude، Cursor و Copilot با سرور MCP." },
+// هر نقش سه قدم اول خودش را دارد
+const roles = [
+  { icon: "code", title: "با React کار می‌کنم", links: [["نصب در Next.js و Vite", "/docs/installation/"], ["همهٔ کامپوننت‌ها", "/docs/components/"], ["رنگ و تم خودم", "/docs/theming/"]] },
+  { icon: "blocks", title: "فریم‌ورک دیگری دارم", links: [["Vue", "/docs/vue/"], ["Svelte", "/docs/svelte/"], ["HTML و Angular", "/docs/web-components/"], ["Flutter", "/docs/flutter/"]] },
+  { icon: "pen-tool", title: "طراح هستم", links: [["کیت فیگما", "/docs/figma/"], ["رنگ و تایپوگرافی", "/docs/colors/"], ["نوشتن متن رابط", "/docs/writing/"]] },
+  { icon: "ai-chat", title: "با دستیار هوش مصنوعی می‌سازم", links: [["سرور MCP", "/docs/ai/"], ["راه‌اندازی دستیار", "/docs/agent-setup/"], ["افزونهٔ VS Code", "/docs/vscode/"]] },
 ];
+const GROUP_ICON: Record<string, string> = { "شروع": "rocket", "پلتفرم‌ها": "blocks", "ابزارها": "tool", "پایه‌ها": "layers", "آیکون‌ها": "grid", "راهنمای طراحی": "book-open" };
+const map = nav.filter((g) => GROUP_ICON[g.title]);
 const principles = [
   { icon: "text-rtl", title: "راست‌به‌چپ از پایه", text: "همه‌چیز با Logical Properties؛ همان کد در چپ‌به‌راست هم درست است." },
   { icon: "accessibility", title: "دسترس‌پذیری، شرط انتشار", text: "WCAG 2.2 AA؛ کنتراست و ARIA در هر بیلد خودکار بررسی می‌شود." },
@@ -34,18 +37,48 @@ const packages = [
 ];
 const icon = (n: string, size = 20) => iconSvg(n, { size }) ?? iconSvg("sparkle", { size }) ?? "";
 ---
-{part === "start" && (
-  <ul class="dh-start" role="list">
-    {start.map((c, i) => (
-      <li style={`--i: ${i}`}>
-        <a class={`dh-card glazed glazed--${["firoozeh", "lajvard", "zafaran", "pesteh"][(i * 3) % 4]}`} href={c.href}>
-          <span class="khatam-icon" set:html={icon(c.icon)} />
-          <span class="dh-card__body"><b>{c.title}</b><small>{c.text}</small></span>
-          <span class="dh-card__arrow" aria-hidden="true">←</span>
-        </a>
+{part === "hero" && (
+  <div class="dh-hero not-prose">
+    <div class="dh-hero__text">
+      <p>همان کامپوننت‌هایی که هر محصول فارسی لازم دارد، آماده و آزموده.</p>
+      <dl>
+        <div><dt>کامپوننت</dt><dd>{toFaDigits(String(componentItems.length))}</dd></div>
+        <div><dt>استاندارد دسترس‌پذیری</dt><dd><bdi>AA</bdi></dd></div>
+        <div><dt>مجوز آزاد</dt><dd><bdi>MIT</bdi></dd></div>
+      </dl>
+      <div class="dh-hero__cta"><a class="k-btn k-btn--primary" href="/docs/installation/">نصب کنید</a><a class="k-btn k-btn--secondary" href="/docs/components/">دیدن کامپوننت‌ها</a></div>
+    </div>
+    <div class="dh-hero__art" aria-hidden="true" inert>
+      <div class="dh-mock">
+        <div class="dh-mock__head"><b>تکمیل سفارش</b><span class="k-badge k-badge--sm k-badge--success"><span class="k-badge__dot"></span>موجود</span></div>
+        <span class="dh-mock__f"><span class="k-label">موبایل</span><span class="k-input"><span class="k-input__control" dir="ltr">۰۹۱۲ ۳۴۵ ۶۷۸۹</span></span></span>
+        <span class="dh-mock__f"><span class="k-label">تاریخ تحویل</span><span class="k-input"><span class="k-input__control">یکشنبه ۱۵ آذر</span><span class="dh-mock__i" set:html={icon("calendar", 18)} /></span></span>
+        <p><span>مبلغ</span><b>۱٬۲۵۰٬۰۰۰ تومان</b></p>
+        <span class="k-btn k-btn--primary">پرداخت</span>
+      </div>
+    </div>
+  </div>
+)}
+{part === "roles" && (
+  <ul class="dh-roles not-prose" role="list">
+    {roles.map((r) => (
+      <li>
+        <span class="dh-roles__icon" set:html={icon(r.icon)} />
+        <b>{r.title}</b>
+        <ul role="list">{r.links.map(([t, href]) => <li><a class="dh-link" href={href}>{t}</a></li>)}</ul>
       </li>
     ))}
   </ul>
+)}
+{part === "map" && (
+  <div class="dh-map not-prose">
+    {map.map((g) => (
+      <section aria-label={g.title}>
+        <h3><span set:html={icon(GROUP_ICON[g.title], 18)} />{g.title}</h3>
+        <ul role="list">{g.items.map((it) => <li><a class="dh-link" href={it.href}>{it.title}</a></li>)}</ul>
+      </section>
+    ))}
+  </div>
 )}
 {part === "principles" && (
   <ul class="dh-principles" role="list">
@@ -73,25 +106,44 @@ const icon = (n: string, size = 20) => iconSvg(n, { size }) ?? iconSvg("sparkle"
 )}
 
 <style>
-  .dh-start { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: var(--k-space-3); margin: var(--k-space-6) 0; padding: 0; list-style: none; }
-  .dh-card {
-    display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: var(--k-space-3);
-    block-size: 100%; padding: var(--k-space-4) var(--k-space-4); border-radius: var(--k-radius-xl); color: inherit; text-decoration: none;
-    transition: background-color var(--k-duration-normal);
+  .dh-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); margin-block: var(--k-space-6) var(--k-space-8); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-2xl); background: var(--k-bg-elevated); overflow: hidden; }
+  .dh-hero__text { display: grid; align-content: center; gap: var(--k-space-6); padding: var(--k-space-6); }
+  .dh-hero__text p { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-xl); font-weight: var(--k-weight-semibold); line-height: 1.6; }
+  .dh-hero dl { display: flex; flex-wrap: wrap; gap: var(--k-space-3) var(--k-space-6); margin: 0; }
+  .dh-hero dl > div { display: flex; flex-direction: column-reverse; }
+  .dh-hero dt { color: var(--k-text-tertiary); font-size: var(--k-text-xs); }
+  .dh-hero dd { margin: 0; color: var(--k-text-primary); font-size: var(--k-text-2xl); font-weight: var(--k-weight-bold); line-height: 1.4; }
+  .dh-hero__cta { display: flex; flex-wrap: wrap; gap: var(--k-space-2); }
+  .dh-hero__art { display: grid; place-items: center; padding: var(--k-space-6); border-inline-start: 1px solid var(--k-border-secondary); background: radial-gradient(circle at 50% 0, var(--k-bg-brand-subtle), transparent 70%), var(--k-bg-secondary); }
+  .dh-mock { display: grid; gap: var(--k-space-4); inline-size: min(100%, 18rem); padding: var(--k-space-5); border: 1px solid var(--k-border-primary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); box-shadow: var(--k-shadow-xl); }
+  .dh-mock__head, .dh-mock p { display: flex; align-items: center; justify-content: space-between; margin: 0; color: var(--k-text-tertiary); font-size: var(--k-text-sm); }
+  .dh-mock b { color: var(--k-text-primary); font-size: var(--k-text-md); }
+  .dh-mock__f { display: grid; gap: var(--k-space-1_5); }
+  .dh-mock .k-input__control { display: flex; align-items: center; }
+  .dh-mock .k-input__control[dir="ltr"] { justify-content: flex-end; }
+  :global([dir="ltr"]) .dh-mock .k-input__control[dir="ltr"] { justify-content: flex-start; }
+  .dh-mock__i { display: grid; padding-inline-end: var(--k-space-3); color: var(--k-text-tertiary); }
+  .dh-roles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: var(--k-space-3); margin-block: var(--k-space-6); padding: 0; list-style: none; }
+  .dh-roles > li { display: grid; align-content: start; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--k-space-3); margin: 0; padding: var(--k-space-5); border: 1px solid var(--k-border-secondary); border-radius: var(--k-radius-xl); background: var(--k-bg-elevated); }
+  .dh-roles__icon { display: grid; place-items: center; inline-size: 2.5rem; block-size: 2.5rem; border-radius: var(--k-radius-md); background: var(--k-bg-brand-subtle); color: var(--k-text-brand); }
+  .dh-roles b { color: var(--k-text-primary); }
+  .dh-roles ul { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--k-space-2); margin: 0; padding: 0; list-style: none; }
+  .dh-roles ul li { margin: 0; }
+  .dh-roles .dh-link { display: inline-flex; padding: var(--k-space-1_5) var(--k-space-3); border: 1px solid var(--k-border-primary); border-radius: var(--k-radius-full); color: var(--k-text-secondary); font-size: var(--k-text-sm); text-decoration: none; }
+  .dh-roles .dh-link:hover { border-color: var(--k-border-brand); color: var(--k-text-brand); }
+  .dh-map { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--k-space-8) var(--k-space-6); margin-block: var(--k-space-6); }
+  .dh-map h3 { display: flex; align-items: center; gap: var(--k-space-2); margin: 0 0 var(--k-space-3); color: var(--k-text-primary); font-size: var(--k-text-md); }
+  .dh-map h3 span { display: grid; color: var(--k-text-brand); }
+  .dh-map ul { display: grid; gap: var(--k-space-1); margin: 0; padding: 0; list-style: none; }
+  .dh-map li { margin: 0; }
+  .dh-map .dh-link { display: block; padding-block: var(--k-space-1); color: var(--k-text-secondary); font-size: var(--k-text-sm); text-decoration: none; }
+  .dh-map .dh-link:hover { color: var(--k-text-brand); }
+  .dh-link:focus-visible { outline: 2px solid transparent; border-radius: var(--k-radius-sm); box-shadow: var(--k-ring-brand); }
+  @media (max-width: 48rem) {
+    .dh-hero { grid-template-columns: minmax(0, 1fr); }
+    .dh-hero__art { border-inline-start: 0; border-block-start: 1px solid var(--k-border-secondary); }
+    .dh-map { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  .dh-card:hover { background: color-mix(in srgb, var(--gl) calc(var(--gl-mix) + 9%), var(--k-bg-primary)); }
-  .dh-card:focus-visible { outline: 2px solid transparent; box-shadow: var(--k-ring-brand); }
-  .dh-card__body { display: grid; gap: 2px; }
-  .dh-card__body b { color: var(--k-text-primary); font-size: var(--k-text-md); }
-  .dh-card__body small { color: var(--k-text-secondary); font-size: var(--k-text-sm); line-height: 1.8; }
-  .dh-card__arrow { color: var(--k-text-secondary); transition: translate var(--k-duration-normal) var(--k-ease-spring), color var(--k-duration-fast); }
-  .dh-card:hover .dh-card__arrow { translate: -4px 0; color: var(--k-text-brand); }
-  :global([dir="ltr"]) .dh-card__arrow { scale: -1 1; }
-  @media (prefers-reduced-motion: no-preference) {
-    .dh-start > li { animation: dh-in 480ms var(--k-ease-standard) both; animation-delay: calc(var(--i) * 45ms + 120ms); }
-  }
-  @keyframes dh-in { from { opacity: 0; translate: 0 10px; } }
-
   .dh-principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: var(--k-space-8) var(--k-space-6); margin: var(--k-space-6) 0; padding: 0; list-style: none; }
   .dh-principles li { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px var(--k-space-4); margin: 0; }
   .dh-principles .khatam-icon { grid-row: span 2; }

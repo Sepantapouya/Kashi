@@ -101,7 +101,7 @@ npx shadcn@latest add @kashi/date-picker @kashi/iran-map
 <kashi-date-picker label="تاریخ تولد" name="birth"></kashi-date-picker>
 ```
 
-راهنماها: [نصب](https://kashi.sepantapouya.com/docs/installation/) · [shadcn](https://kashi.sepantapouya.com/docs/installation/#رجیستری-shadcn) · [Vue](https://kashi.sepantapouya.com/docs/vue/) · [Svelte](https://kashi.sepantapouya.com/docs/svelte/) · [Flutter](https://kashi.sepantapouya.com/docs/flutter/) · [وب کامپوننت‌ها](https://kashi.sepantapouya.com/docs/web-components/) · [Tailwind](https://kashi.sepantapouya.com/docs/tailwind/) · [سرور: PHP، Python، Go](https://kashi.sepantapouya.com/docs/server/) · [وردپرس، المنتور و ووکامرس](https://kashi.sepantapouya.com/docs/wordpress/) · [Zod و Yup](https://kashi.sepantapouya.com/docs/schemas/)
+راهنماها: [نصب](https://kashi.sepantapouya.com/docs/installation/) · [shadcn](https://kashi.sepantapouya.com/docs/shadcn/) · [Vue](https://kashi.sepantapouya.com/docs/vue/) · [Svelte](https://kashi.sepantapouya.com/docs/svelte/) · [Flutter](https://kashi.sepantapouya.com/docs/flutter/) · [وب کامپوننت‌ها](https://kashi.sepantapouya.com/docs/web-components/) · [Tailwind](https://kashi.sepantapouya.com/docs/tailwind/) · [سرور: PHP، Python، Go](https://kashi.sepantapouya.com/docs/server/) · [وردپرس، المنتور و ووکامرس](https://kashi.sepantapouya.com/docs/wordpress/) · [Zod و Yup](https://kashi.sepantapouya.com/docs/schemas/)
 
 <a id="packages"></a>
 ## پکیج‌ها

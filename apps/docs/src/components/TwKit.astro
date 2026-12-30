@@ -13,7 +13,8 @@ const ic = (name: string, size = 16) => iconSvg(name, { size }) ?? "";
 
 const semanticCount = tw.semantic.bg.length + tw.semantic.text.length + tw.semantic.border.length;
 const PALETTE_FA: Record<string, string> = { brand: "برند", firoozeh: "فیروزه", lajvard: "لاجورد", zafaran: "زعفران", anar: "انار", pesteh: "پسته", shab: "شب" };
-const palettes = Object.entries(tw.palette as Record<string, string[]>).sort(([a], [b]) => (a === "brand" ? -1 : b === "brand" ? 1 : 0));
+// رنگ‌های نمودار (nemoodar و chart) طیف روشن تا تیره نیستند و پله‌هایشان فرق دارد
+const palettes = Object.entries(tw.palette as Record<string, string[]>).filter(([name]) => PALETTE_FA[name]).sort(([a], [b]) => (a === "brand" ? -1 : b === "brand" ? 1 : 0));
 // پله‌های استاندارد ۵۰ تا ۹۵۰؛ طیف «شب» چند پلهٔ اضافه برای پس‌زمینهٔ تیره دارد که در جدول نمی‌آید
 const steps = palettes[0][1];
 ---

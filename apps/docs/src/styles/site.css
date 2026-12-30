@@ -231,6 +231,7 @@ code, pre, kbd {
   background: var(--k-bg-secondary);
 }
 .prose > blockquote p { margin: 0; }
+.prose > pre + pre { margin-block-start: var(--k-space-3); }
 .prose > .demo, .prose > .codeblock, .prose > .table-wrap, .prose > .k-alert { margin-block: var(--k-space-6); }
 
 /* ───────── بلوک کد ───────── */

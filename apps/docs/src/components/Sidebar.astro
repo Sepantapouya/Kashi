@@ -3,9 +3,11 @@ import { iconSvg } from "@kashi-ui/icons";
 import { nav } from "../data/nav";
 const path = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
 // آیکون هر گروه؛ گروه بی‌آیکون فقط عنوان دارد
-const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پایداری و امنیت": "shield-check", "فارسی": "language" };
+const GROUP_ICONS: Record<string, string> = { "شروع": "rocket", "پلتفرم‌ها": "blocks", "ابزارها": "tool", "پایه‌ها": "layers", "آیکون‌ها": "grid", "راهنمای طراحی": "book-open", "پایداری و امنیت": "shield-check", "فارسی": "language" };
 const firstCategory = nav.findIndex((g) => g.category);
 const total = nav.reduce((n, g) => n + (g.category ? g.items.length : 0), 0);
+// فقط گروه‌های پرکاربرد باز می‌آیند تا همهٔ نام گروه‌ها در یک نگاه دیده شود
+const OPEN = new Set(["شروع", "پلتفرم‌ها", "فارسی"]);
 // دسته‌های کامپوننت بسته می‌آیند تا همهٔ دسته‌ها یک‌جا دیده شوند؛ دستهٔ صفحهٔ فعلی باز است
 const has = (g: (typeof nav)[number]) => g.items.some((i) => i.href === path);
 ---
@@ -24,7 +26,7 @@ const has = (g: (typeof nav)[number]) => g.items.some((i) => i.href === path);
         <span class="k-badge k-badge--sm sidebar__count" aria-hidden="true">{total.toLocaleString("fa-IR")}</span>
       </p>
     )}
-    <details class:list={["sidebar__group", { "sidebar__group--cat": group.category }]} open={!group.category || has(group)} data-side-group={group.category ?? `g${gi}`}>
+    <details class:list={["sidebar__group", { "sidebar__group--cat": group.category }]} open={OPEN.has(group.title) || has(group)} data-side-group={group.category ?? group.title}>
       <summary class="sidebar__title">
         {(group.icon ?? GROUP_ICONS[group.title]) && <span class="sidebar__gicon" set:html={iconSvg(group.icon ?? GROUP_ICONS[group.title], { size: 16 })} />}
         <span class="sidebar__gname">{group.title}</span>

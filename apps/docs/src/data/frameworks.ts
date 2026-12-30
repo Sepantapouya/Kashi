@@ -57,7 +57,7 @@ export function frameworksOf(url: string): Framework[] {
   const names = els.map((e) => e.name);
   const list: Framework[] = [
     { key: "react", name: "React", icon: "brand-react", guide: "/docs/installation/", names: react, lang: "tsx", code: react.length ? `import { ${react.slice(0, 3).join(", ")} } from "@kashi-ui/react";` : undefined },
-    { key: "shadcn", name: "shadcn/ui", icon: "brand-shadcnui", guide: "/docs/installation/#رجیستری-shadcn", names: all.map((it) => it.name), lang: "bash", code: all.length ? `npx shadcn@latest add ${all.slice(0, 3).map((it) => `@kashi/${it.name}`).join(" ")}` : undefined },
+    { key: "shadcn", name: "shadcn/ui", icon: "brand-shadcnui", guide: "/docs/shadcn/", names: all.map((it) => it.name), lang: "bash", code: all.length ? `npx shadcn@latest add ${all.slice(0, 3).map((it) => `@kashi/${it.name}`).join(" ")}` : undefined },
     { key: "html", name: "HTML", icon: "brand-html5", guide: "/docs/web-components/", names: els.map((e) => `<${e.tag}>`), lang: "html", code: el && `<script type="module">\n  import "@kashi-ui/elements/${el.module}.js";\n</script>\n<${el.tag}${s.attrs}>${s.content ? "…" : ""}</${el.tag}>` },
     { key: "vue", name: "Vue", icon: "vue", guide: "/docs/vue/", names, lang: "vue", code: el && [
       "<script setup>", ...(prop ? ['import { ref } from "vue";'] : []), `import { ${el.name} } from "@kashi-ui/vue";`, ...(prop ? ["", "const value = ref();"] : []), "</script>", "",
