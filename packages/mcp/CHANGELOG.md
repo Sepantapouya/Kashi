@@ -1,5 +1,14 @@
 # @kashi-ui/mcp
 
+## 2.46.3
+
+### Patch Changes
+
+- 0a3633f: قاب‌های ظاهری صفحه‌های تازهٔ شروع در متن مستندات سرور MCP و llms.txt نمی‌آیند.
+- @kashi-ui/icons@2.46.3
+  - @kashi-ui/persian@2.46.3
+  - @kashi-ui/tokens@2.46.3
+
 ## 2.46.2
 
 ### Patch Changes

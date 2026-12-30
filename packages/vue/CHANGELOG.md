@@ -1,5 +1,12 @@
 # @kashi-ui/vue
 
+## 2.46.3
+
+### Patch Changes
+
+- @kashi-ui/css@2.46.3
+  - @kashi-ui/elements@2.46.3
+
 ## 2.46.2
 
 ### Patch Changes
