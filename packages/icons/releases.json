@@ -2,8 +2,14 @@
  "generated": "node packages/icons/scripts/releases.mjs",
  "releases": [
   {
-   "version": "2.46.1",
+   "version": "2.46.2",
    "date": "2026-12-29",
+   "total": 15000,
+   "added": []
+  },
+  {
+   "version": "2.46.1",
+   "date": "2026-12-30",
    "total": 15000,
    "added": []
   },
