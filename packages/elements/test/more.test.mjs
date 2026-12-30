@@ -236,3 +236,10 @@ test("انتخاب نوبت: روزها، جمعهٔ تعطیل، نوبت پر�
   assert.equal(el.querySelector('.k-appt__time[aria-checked="true"]'), null);
   f.remove(); // زمان‌سنج دقیقه‌ای عنصر متوقف شود تا تست تمام شود
 });
+
+test("kashi-appointment-picker: پایان «24:00» در to نوبت‌های تا نیمه‌شب را می‌سازد", () => {
+  const el = mount(`<kashi-appointment-picker start="2030-04-20" from="22:00" to="24:00" step="30"></kashi-appointment-picker>`);
+  const times = [...el.querySelectorAll(".k-appt__time")].map((b) => b.dataset.time);
+  assert.deepEqual(times, ["22:00", "22:30", "23:00", "23:30"]);
+  el.remove();
+});

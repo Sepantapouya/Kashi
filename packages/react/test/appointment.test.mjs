@@ -28,3 +28,10 @@ test("ساعت‌ها: getSlots، و ساعت‌های گذشتهٔ امروز �
   const today = K.appointmentSlots(now, { from: "09:00", to: "12:00", step: 60, now });
   assert.deepEqual(today.map((s) => s.available), [false, false, true]);
 });
+
+test("ساعت‌ها: پایان «24:00» در to به‌عنوان پایان روز پذیرفته می‌شود", () => {
+  const late = K.appointmentSlots(start, { from: "22:00", to: "24:00", step: 30 });
+  assert.deepEqual(late.map((s) => s.time), ["22:00", "22:30", "23:00", "23:30"]);
+  const html = render(h(K.AppointmentPicker, { start, from: "22:00", to: "24:00", step: 30 }));
+  assert.equal((html.match(/class="k-appt__time"/g) || []).length, 4);
+});
