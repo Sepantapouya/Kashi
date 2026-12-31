@@ -476,6 +476,7 @@ export class KashiHoverCard extends HTMLBase {
   static observedAttributes = ["placement", "open-delay", "close-delay", "disabled", "label"];
   private card: HTMLElement | null = null;
   private timer: ReturnType<typeof setTimeout> | undefined;
+  private tapped = false;
   private key = uid("kashi-hovercard");
 
   connectedCallback() {
@@ -501,12 +502,30 @@ export class KashiHoverCard extends HTMLBase {
       this.addEventListener("focusout", (e) => {
         if (!this.contains(e.relatedTarget as Node | null)) this.hide();
       });
+      // تپ اول روی صفحه لمسی کارت را باز می کند و تپ دوم رفتار خود پیوند را انجام می دهد
+      this.addEventListener("click", (e) => {
+        if (this.hasAttribute("disabled") || !matchMedia("(hover: none)").matches || !card.hidden || card.contains(e.target as Node)) return;
+        if (this.tapped) {
+          this.tapped = false;
+          return;
+        }
+        this.tapped = true;
+        e.preventDefault();
+        this.show(0);
+      });
+      document.addEventListener("pointerdown", this.onOutside);
     });
   }
   disconnectedCallback() {
     clearTimeout(this.timer);
+    document.removeEventListener("pointerdown", this.onOutside);
     this.close();
   }
+  private onOutside = (e: PointerEvent) => {
+    if (e.pointerType === "mouse" || this.contains(e.target as Node)) return;
+    this.tapped = false;
+    this.close();
+  };
   attributeChangedCallback() {
     if (this.card) this.decorate();
   }
@@ -535,6 +554,7 @@ export class KashiHoverCard extends HTMLBase {
   private open() {
     const c = this.card;
     if (!c || !c.hidden) return;
+    this.tapped = false;
     c.hidden = false;
     const t = this.target();
     if (t !== this) t.setAttribute("aria-describedby", [t.getAttribute("aria-describedby"), this.key].filter(Boolean).join(" "));
