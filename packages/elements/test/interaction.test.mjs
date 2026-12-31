@@ -85,6 +85,35 @@ test("kashi-hover-card: کارت از slot، باز با فوکوس و بستن 
   assert.equal(card.hidden, true);
 });
 
+test("kashi-hover-card: تپ اول کارت، تپ دوم پیوند و حالت غیرفعال آزاد است", async () => {
+  const real = globalThis.matchMedia;
+  globalThis.matchMedia = (q) => ({ matches: q === "(hover: none)", media: q, addEventListener() {}, removeEventListener() {} });
+  try {
+    const hc = mount('<kashi-hover-card><a href="#a">عطیه</a><div slot="card">طراح محصول</div></kashi-hover-card>');
+    await tick();
+    const card = hc.querySelector(".k-hovercard");
+    const link = hc.querySelector("a");
+    const tap = () => {
+      const e = new MouseEvent("click", { bubbles: true, cancelable: true });
+      link.dispatchEvent(e);
+      return e.defaultPrevented;
+    };
+    assert.equal(tap(), true, "تپ اول جلوی پیوند را می گیرد");
+    await tick();
+    assert.equal(card.hidden, false, "تپ اول کارت را باز می کند");
+    assert.equal(tap(), false, "تپ دوم به پیوند می رسد");
+
+    const off = mount('<kashi-hover-card disabled><a href="#a">عطیه</a><div slot="card">طراح محصول</div></kashi-hover-card>');
+    await tick();
+    const e = new MouseEvent("click", { bubbles: true, cancelable: true });
+    off.querySelector("a").dispatchEvent(e);
+    assert.equal(e.defaultPrevented, false, "در حالت غیرفعال پیوند آزاد است");
+    assert.equal(off.querySelector(".k-hovercard").hidden, true);
+  } finally {
+    globalThis.matchMedia = real;
+  }
+});
+
 test("kashi-result: متن پیش‌فرض، نقش و slotها", async () => {
   const r = mount('<kashi-result status="payment-success"><button slot="actions">مشاهدهٔ سفارش</button></kashi-result>');
   await tick();

@@ -42,11 +42,14 @@ export function HoverCard({
   const latest = useRef(open);
   latest.current = open;
   const setOpen = (next: boolean) => {
+    if (next) tapped.current = false;
     if (next === latest.current) return;
     if (!controlled) setInner(next);
     onOpenChange?.(next);
   };
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  // اگر والد open را ثابت بسته نگه دارد کارت باز نمی شود؛ تپ اول را یاد نگه می داریم تا تپ دوم به پیوند برسد
+  const tapped = useRef(false);
   const anchor = useRef<HTMLSpanElement>(null);
   const card = useRef<HTMLSpanElement>(null);
 
@@ -73,10 +76,12 @@ export function HoverCard({
   useEffect(() => () => clearTimeout(timer.current), []);
   // روی صفحه لمسی هاور نیست: تپ بیرون کارت آن را می بندد
   useEffect(() => {
-    if (!open) return;
     const onDown = (e: PointerEvent) => {
       if (e.pointerType === "mouse") return;
-      if (!anchor.current?.contains(e.target as Node)) setOpen(false);
+      if (!anchor.current?.contains(e.target as Node)) {
+        tapped.current = false;
+        setOpen(false);
+      }
     };
     document.addEventListener("pointerdown", onDown);
     return () => document.removeEventListener("pointerdown", onDown);
@@ -114,7 +119,12 @@ export function HoverCard({
       className="k-hovercard-anchor"
       onClick={(e) => {
         // تپ اول روی صفحه لمسی کارت را باز می کند و تپ دوم رفتار خود پیوند را انجام می دهد
-        if (matchMedia("(hover: none)").matches && !open && !card.current?.contains(e.target as Node)) {
+        if (!disabled && matchMedia("(hover: none)").matches && !open && !card.current?.contains(e.target as Node)) {
+          if (tapped.current) {
+            tapped.current = false;
+            return;
+          }
+          tapped.current = true;
           e.preventDefault();
           show(0);
         }
