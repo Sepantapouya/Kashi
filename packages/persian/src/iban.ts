@@ -2,6 +2,8 @@ import { toEnDigits } from "./digits.js";
 import type { Bank } from "./card.js";
 
 // کد سه‌رقمی بانک در شبا (رقم‌های ۵ تا ۷ پس از IR). فهرست ممکن است کامل نباشد.
+// کد بانک های ادغام شده و منحل شده هم هست، چون شبای قدیمی هنوز در سندها و شماره های ذخیره شده دیده می شود.
+// ملل با کد 075 فعال است. نور با کد 080 به بانک ملی منتقل و بعد منحل شد و توسعه با کد 051 منحل شده است.
 const BANK_CODES: Record<string, Bank> = {
   "010": { name: "بانک مرکزی", slug: "markazi" },
   "011": { name: "بانک صنعت و معدن", slug: "bim" },
@@ -16,6 +18,8 @@ const BANK_CODES: Record<string, Bank> = {
   "020": { name: "بانک توسعه صادرات", slug: "edbi" },
   "021": { name: "پست بانک", slug: "postbank" },
   "022": { name: "بانک توسعه تعاون", slug: "tosee-taavon" },
+  "051": { name: "موسسه اعتباری توسعه", slug: "tosee" },
+  "052": { name: "بانک قوامین", slug: "ghavamin" },
   "053": { name: "بانک کارآفرین", slug: "karafarin" },
   "054": { name: "بانک پارسیان", slug: "parsian" },
   "055": { name: "بانک اقتصاد نوین", slug: "eghtesad-novin" },
@@ -26,11 +30,18 @@ const BANK_CODES: Record<string, Bank> = {
   "060": { name: "بانک قرض‌الحسنه مهر ایران", slug: "mehr-iran" },
   "061": { name: "بانک شهر", slug: "shahr" },
   "062": { name: "بانک آینده", slug: "ayandeh" },
+  "063": { name: "بانک انصار", slug: "ansar" },
   "064": { name: "بانک گردشگری", slug: "gardeshgari" },
+  "065": { name: "بانک حکمت ایرانیان", slug: "hekmat" },
   "066": { name: "بانک دی", slug: "dey" },
   "069": { name: "بانک ایران زمین", slug: "iran-zamin" },
   "070": { name: "بانک قرض‌الحسنه رسالت", slug: "resalat" },
+  "073": { name: "موسسه اعتباری کوثر", slug: "kosar" },
+  "075": { name: "موسسه اعتباری ملل", slug: "melal" },
   "078": { name: "بانک خاورمیانه", slug: "khavarmianeh" },
+  "079": { name: "بانک مهر اقتصاد", slug: "mehr-eghtesad" },
+  "080": { name: "موسسه اعتباری نور", slug: "noor" },
+  "095": { name: "بانک مشترک ایران و ونزوئلا", slug: "ivbb" },
 };
 
 /** ۲۴ رقم شبا بدون IR؛ «IR12 0170…» یا «۱۲۰۱۷۰…» را می‌پذیرد */
